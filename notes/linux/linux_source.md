@@ -1,6 +1,8 @@
-# Linux 源制作
+# 搭建离线 APT 仓库
 
-# 一、国内常用镜像站地址
+只需要换源时，参见[客户端软件源配置](../linux_source.md)。
+
+## 一、国内常用镜像站地址
 
 | 网址                                  | 官方镜像站       |
 | :------------------------------------ | :--------------- |
@@ -13,16 +15,16 @@
 | http://mirrors.hust.edu.cn/           | 华中科技大学     |
 | https://chinanet.mirrors.ustc.edu.cn/ | 中国科技技术大学 |
 
-# 二、apt 下载软件做离线源
+## 二、apt 下载软件做离线源
 
-##### 1、拷贝所需安装软件包
+###### 1、拷贝所需安装软件包
 
 ```
 通过apt-get安装的软件都在/var/cache/apt/archives目录下
 cp /var/cache/apt/archives/* /home/package
 ```
 
-##### 2、生成软件包信息（含有重要的包的依赖关系）
+###### 2、生成软件包信息（含有重要的包的依赖关系）
 
 ```
 apt-get install dpkg-dev
@@ -43,7 +45,7 @@ section 用来指定软件包属于哪个section
 如果不需要对deb软件包做任何修改你就可以像例子中那样直接指定一个/dev/null文件。
 ```
 
-##### 3、添加本地源
+###### 3、添加本地源
 
 ```
 apt命令每次都会读取/etc/apt/sources.list源列表(这个源列表可以添加好多源,每次都选中开头的有效源)，因此我们编辑该文件，在第一行添加我们自己的本地源，如：
@@ -55,13 +57,13 @@ deb http://172.18.20.161/ packs/
 要注意中间的空格
 ```
 
-##### 4、打包本地源
+###### 4、打包本地源
 
 ```
 将/etc/apt/sources.list文件拷贝到packages目录下，将packages文件夹打包、备份，以便使用。
 ```
 
-##### 5、如何使用本地源
+###### 5、如何使用本地源
 
 ```
 将packages压缩包放到/目录(该目录只要和添加的本地源路径一致即可，以便apt能找到源）下解压，备份本机的sources.list，将packages目录下的sources.list拷贝到/etc/apt/目录下。修改/etc/apt/sources.list 之后一般会运行下面两个命令进行更新升级：
@@ -76,15 +78,15 @@ dist-upgrade - 发布版升级
 ## deb file:///opt/chuandge /packs/
 ```
 
-# 三、使用 apt-mirror 建立本地 ubuntu 源
+## 三、使用 apt-mirror 建立本地 ubuntu 源
 
-##### 1、安装apt-mirror
+###### 1、安装apt-mirror
 
 ```
 apt-get install apt-mirror
 ```
 
-##### 2、创建放镜像的文件夹
+###### 2、创建放镜像的文件夹
 
 ```
 例如将镜像等文件放在 /service/Ubuntu文件夹下：
@@ -95,7 +97,7 @@ apt-get install apt-mirror
 /service/ubuntu/var
 ```
 
-##### 3、配置apt-mirror：
+###### 3、配置apt-mirror：
 
 ```
 vim /etc/apt/mirror.list
@@ -141,7 +143,7 @@ clean http://archive.ubuntu.com/ubuntu
 如果你还想要源码，可以把源码也加到mirror.list里面同步过来，比如加上deb-src这样的标记。想要其他的东西也可以追加相应的标记来完成。
 ```
 
-##### 4、配置好后指定的镜像进行同步
+###### 4、配置好后指定的镜像进行同步
 
 ```
 apt-mirror
@@ -149,13 +151,13 @@ apt-mirror
 
 > 如果是第一次同步，官方镜像可能需要几天时间才能同步完整，如果与国内源进行同步，只同步常用软件，平均1秒钟网速1MB（Byte）要同步30G左右的数据，大概需要5-8小时的时间才能同步完整。
 
-##### 5、清理无用软件包，同步完成后，我们可以利用clean.sh清理无用软件包（本文档以set base_path /server/ubuntu为例）：
+###### 5、清理无用软件包，同步完成后，我们可以利用clean.sh清理无用软件包（本文档以set base_path /server/ubuntu为例）：
 
 ```
 bash /service/ubuntu/var/clean.sh
 ```
 
-##### 6、更新完毕后，使用apache发布源镜像了。
+###### 6、更新完毕后，使用apache发布源镜像了。
 
 ###### 1.配置apache2
 
@@ -219,4 +221,3 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
 ```
 apt-get update
 ```
-

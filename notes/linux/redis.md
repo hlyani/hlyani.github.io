@@ -1,6 +1,6 @@
 # Redis
 
-# 一、高可用部署
+## 一、高可用部署
 
 [redis-stack-sentinel](https://github.com/hlyani/redis-stack-sentinel)
 
@@ -37,7 +37,7 @@ sentinel auth-user mymaster sentinel
 sentinel auth-pass mymaster qwe
 ```
 
-# 二、基础使用
+## 二、基础使用
 
 连接
 
@@ -96,9 +96,9 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | 删除特定消息        | `XDEL rag_flow_svr_queue <message_id>`                       |
 | 清理旧消息          | `XTRIM rag_flow_svr_queue MAXLEN 1000`                       |
 
-# 三、常用命令
+## 三、常用命令
 
-## 1.基础命令
+### 1.基础命令
 
 | 命令                           | 说明                                                   |
 | ------------------------------ | ------------------------------------------------------ |
@@ -132,7 +132,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | FT._LIST                       | 查看索引                                               |
 | FT.INFO checkpoints            | 可查看每个索引的详细结构与配置                         |
 
-## 2.字符串(String)
+### 2.字符串(String)
 
 | 命令                   | 说明             |
 | ---------------------- | ---------------- |
@@ -144,7 +144,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `mset k1 v1 k2 v2`     | 批量设置多个键值 |
 | `mget k1 k2`           | 批量获取多个值   |
 
-## 3.哈希(Hash)
+### 3.哈希(Hash)
 
 | 命令                         | 说明             | 示例                            |
 | ---------------------------- | ---------------- | ------------------------------- |
@@ -156,7 +156,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `hmget <key> f1 f2`          | 获取多个字段值   |                                 |
 | `hmset <key> f1 v1 f2 v2`    | 批量设置多个字段 |                                 |
 
-## 4.列表(List)
+### 4.列表(List)
 
 | 命令                  | 说明         |
 | --------------------- | ------------ |
@@ -167,7 +167,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `lrange <key> 0 -1`   | 获取所有元素 |
 | `llen <key>`          | 获取列表长度 |
 
-## 5.集合(Set)
+### 5.集合(Set)
 
 | 命令                       | 说明             | 示例                   |
 | -------------------------- | ---------------- | ---------------------- |
@@ -177,7 +177,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `sismember <key> <member>` | 判断成员是否存在 | SISMEMBER myset "a"    |
 | `scard <key>`              | 获取集合元素数量 |                        |
 
-## 6.有序集合(Sorted Set)
+### 6.有序集合(Sorted Set)
 
 | 命令                          | 说明                       | 示例                              |
 | ----------------------------- | -------------------------- | --------------------------------- |
@@ -187,7 +187,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `zrevrange <key> 0 -1`        | 获取所有成员（按分数降序） |                                   |
 | `zscore <key> <member>`       | 获取成员分数               |                                   |
 
-## 7.发布订阅(Pub/Sub)
+### 7.发布订阅(Pub/Sub)
 
 | 命令                          | 说明           |
 | ----------------------------- | -------------- |
@@ -195,7 +195,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `subscribe <channel>`         | 订阅频道       |
 | `unsubscribe <channel>`       | 取消订阅       |
 
-## 8.服务器相关
+### 8.服务器相关
 
 | 命令                         | 说明                       |
 | ---------------------------- | -------------------------- |
@@ -208,9 +208,9 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `lastsave`                   | 上一次成功保存时间戳       |
 | `shutdown`                   | 停止 Redis 服务            |
 
-## 9.RedisJSON
+### 9.RedisJSON
 
-### 基础操作
+#### 基础操作
 
 | 命令                                 | 说明                                        |
 | ------------------------------------ | ------------------------------------------- |
@@ -222,7 +222,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 
 ------
 
-### 修改操作
+#### 修改操作
 
 | 命令                                            | 说明                                 |
 | ----------------------------------------------- | ------------------------------------ |
@@ -254,7 +254,7 @@ JSON.ARRAPPEND user:1 $.tags '"admin"'
 JSON.DEL user:1 $.age
 ```
 
-# 四、其他
+## 四、其他
 
 ```
 # 直接搜索 checkpoints 索引中 @thread_id 为 1943868169984831490 的文档，返回全部字段和匹配结果。
@@ -289,7 +289,7 @@ done | awk '
   }'
 ```
 
-# 五、优化
+## 五、优化
 
 [redis配置](https://github.com/redis/redis/blob/7.4.4/redis.conf)
 
@@ -411,9 +411,9 @@ protected-mode no
 sentinel resolve-hostnames yes
 ```
 
-# 六、测试
+## 六、测试
 
-## 1.功能测试
+### 1.功能测试
 
 ```
 redis-cli ping               # 应该返回 PONG
@@ -429,7 +429,7 @@ redis-cli --raw JSON.DEL doc
 
 或使用 `redisinsight` 工具图形化查看 JSON 结构。
 
-## 2.性能测试
+### 2.性能测试
 
 ```
 # 默认测试100000次请求，50并发，GET/SET
@@ -448,7 +448,7 @@ redis-benchmark -t set,get -n 10000 -d 256
 | `-q` | 安静模式，仅输出结果                |
 | `-P` | 管道数量（批量请求）                |
 
-## 3.高可用测试
+### 3.高可用测试
 
 ```
 # 人为停掉 master 容器/进程
@@ -463,13 +463,13 @@ redis-cli -p 26379 sentinel get-master-addr-by-name mymaster
 redis-cli -p 26379 sentinel masters
 ```
 
-## 4.内存/稳定性/模块压力测试
+### 4.内存/稳定性/模块压力测试
 
 [memtier_benchmark](https://github.com/RedisLabs/memtier_benchmark)：支持更复杂的数据模型、JSON 结构、TLS 等
 
 [redis-py 脚本测试](https://github.com/redis/redis-py)：你可用 Python 写脚本循环写入、删除、并发测试
 
-# 七、编码
+## 七、编码
 
 ```
 import redis
@@ -553,7 +553,7 @@ redis_client = sentinel_client.master_for(master)
 response = await redis_client.ping()
 ```
 
-# 八、实例化redis
+## 八、实例化redis
 
 ```
 def __open__(self):

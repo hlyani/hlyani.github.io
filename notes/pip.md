@@ -1,125 +1,8 @@
-# pip & uv 源相关
+# pip 与 uv 镜像源
 
+只为当前项目安装时优先使用临时参数。使用内网仓库时，请先核实域名、证书和依赖来源。需要网络代理时看[代理配置](proxy.md)，要自建索引时看[本地 PyPI 仓库](linux/pypi_local_source.md)。
 
-# 一、清华源
-
-[tsinghua](https://mirrors.tuna.tsinghua.edu.cn/)
-
-## 1、临时使用
-
-```
-pip install -i https://pypi.tuna.tsinghua.edu.cn/simple some-package
-```
-## 3、更新pip
-```
-pip install -U pip -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
-## 4、设置默认
-
-```
-pip install pip -U -i https://pypi.tuna.tsinghua.edu.cn/simple
-pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-## 5、写入配置文件
-
-```
-mkdir -p ~/.pip/
-tee > ~/.pip/pip.conf <<EOF
-[global]
-index-url = https://pypi.tuna.tsinghua.edu.cn/simple
-
-[install]
-trusted-host=pypi.tuna.tsinghua.edu.cn
-EOF
-```
-
-# 二、阿里源
-
-[aliyun](https://developer.aliyun.com/mirror/)
-
-## 1、临时使用
-
-```
-pip install -i https://mirrors.aliyun.com/pypi/simple some-package
-```
-
-## 3、更新pip
-
-```
-pip install -U pip -i https://mirrors.aliyun.com/pypi/simple
-```
-
-## 4、设置默认
-
-```
-pip install pip -U -i https://mirrors.aliyun.com/pypi/simple
-pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
-```
-
-## 5、写入配置文件
-
-```
-mkdir -p ~/.pip/
-tee > ~/.pip/pip.conf <<EOF
-[global]
-index-url = https://mirrors.aliyun.com/pypi/simple/
-
-[install]
-trusted-host=mirrors.aliyun.com
-EOF
-```
-
-# 三、中科大
-
-[ustc](http://mirrors.ustc.edu.cn/)
-
-```
-pip install -i https://mirrors.ustc.edu.cn/pypi/web/simple package
-```
-
-# 四、其他
-
-```
-pip config get global.cache-dir
-pip config set global.cache-dir /hl/pip_cache
-
-
-pip install --download-cache https://download.pytorch.org/whl/cu118/torch-2.0.1%2Bcu118-cp310-cp310-linux_x86_64.whl
-
-pip install --download-directory="$PIP_SDIST_INDEX" <package>
-```
-
-# 五、uv
-
-```
-export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-```
-uv pip install requests -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-```
-# pyproject.toml
-
-[[tool.uv.index]]
-name = "tuna"
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
-```
-
-```
-[[index]]
-name = "tuna"
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
-```
-
-```
-uv config list
-echo $UV_INDEX_URL
-```
+## 选择镜像
 
 | **镜像**     | **URL**                                               |
 | ------------ | ----------------------------------------------------- |
@@ -128,3 +11,69 @@ echo $UV_INDEX_URL
 | 中国科技大学 | `https://pypi.mirrors.ustc.edu.cn/simple`             |
 | 华为云       | `https://repo.huaweicloud.com/repository/pypi/simple` |
 | 腾讯云       | `https://mirrors.cloud.tencent.com/pypi/simple`       |
+
+## pip 临时使用和默认设置
+
+```bash
+python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple requests
+python -m pip install -U pip -i https://mirrors.aliyun.com/pypi/simple
+python -m pip config list
+```
+
+设置长期默认值前记下原配置。下面三行分别用于设置、查看和取消用户级覆盖。若以前有自定义值，恢复时应重新设置为原值。
+
+```bash
+python -m pip config --user set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+python -m pip config --user get global.index-url
+python -m pip config --user unset global.index-url
+```
+
+使用配置文件时，将下面的设置合并到当前用户的 pip 配置。具体路径可通过 `python -m pip config debug` 查看。
+
+```ini
+[global]
+index-url = https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
+## 下载到本地与离线安装
+
+缓存目录用于复用下载结果，离线目录用于分发软件包。选择与目标系统相同的操作系统、架构和 Python 版本准备依赖。
+
+```bash
+python -m pip cache dir
+python -m pip download --only-binary=:all: -d wheelhouse requests
+python -m pip install --no-index --find-links=wheelhouse requests
+python -m pip check
+```
+
+若只有源码包，需要先准备兼容的 wheel。参考 [pip download](https://pip.pypa.io/en/stable/cli/pip_download/)。
+
+## uv
+
+先创建虚拟环境，在项目目录运行下列命令。临时参数只影响当前命令。
+
+```bash
+uv venv
+uv pip install --default-index https://pypi.tuna.tsinghua.edu.cn/simple requests
+uv pip show requests
+```
+
+持久设置可选以下一种。使用 `pyproject.toml` 时写入：
+
+```toml
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+```
+
+使用 `uv.toml` 时省略 `tool.uv` 前缀：
+
+```toml
+[[index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+```
+
+用 `uv pip list` 查看当前环境。若未使用预期的索引，核对项目配置与 `UV_DEFAULT_INDEX`、`UV_INDEX_URL` 等环境变量，避免公开包含凭据的输出。参见 [uv 索引配置](https://docs.astral.sh/uv/concepts/indexes/)。

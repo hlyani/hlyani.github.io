@@ -2,15 +2,15 @@
 
 [https://docs.gitlab.com/ee/](https://docs.gitlab.com/ee/)
 
-# 一、安装
+## 一、安装
 
-## 1、通过docker安装
+### 1、通过docker安装
 
 ```
 mkdir -p config logs data
 ```
 
-```
+```bash
 docker run --detach \
   --hostname 192.168.0.10 \
   --env GITLAB_OMNIBUS_CONFIG="external_url 'http://192.168.0.10:30'; gitlab_rails['lfs_enabled'] = true; gitlab_rails['gitlab_shell_ssh_port'] = 22" \
@@ -24,15 +24,15 @@ docker run --detach \
   gitlab/gitlab-ce:16.6.2-ce.0
 ```
 
-# 2、获取root密码
+## 2、获取root密码
 
-```
+```bash
 docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password
 ```
 
-## 3、其他
+### 3、其他
 
-```
+```bash
 docker exec -it gitlab editor /etc/gitlab/gitlab.rb
 
 docker exec gitlab gitlab-ctl reconfigure
@@ -40,13 +40,13 @@ docker exec gitlab gitlab-ctl reconfigure
 docker exec gitlab update-permissions
 ```
 
-# 二、配置runner
+## 二、配置runner
 
-## 1、通过虚拟机
+### 1、通过虚拟机
 
 > 安装 gitlab-runner
 
-```
+```bash
 curl -L --output /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64
 ```
 
@@ -95,11 +95,11 @@ shutdown_timeout = 0
     port = "22"
 ```
 
-## 2、runner 依赖安装
+### 2、runner 依赖安装
 
 > 安装 release-cli
 
-```
+```bash
 curl --location --output /usr/local/bin/release-cli "https://gitlab.com/api/v4/projects/gitlab-org%2Frelease-cli/packages/generic/release-cli/latest/release-cli-linux-amd64"
 
 chmod +x /usr/local/bin/release-cli
@@ -111,11 +111,11 @@ chmod +x /usr/local/bin/release-cli
 >
 > 安装 buildx 环境
 
-## 3、其他配置
+### 3、其他配置
 
 > gitlab 管理界面   CI/CD -> Runners -> 编辑（铅笔图标） -> Run untagged jobs （勾选）
 
-# 三、编写 .gitlab-ci.yml
+## 三、编写 .gitlab-ci.yml
 
 ```
 stages:
@@ -195,32 +195,37 @@ release-job:
           link_type: package
 ```
 
-# 四、删除pipeline
+## 四、按 ID 清理 GitLab 流水线
 
+删除流水线会同时移除关联的作业、日志和产物。先在项目页核对 ID 并保存需要的产物。下面的脚本默认只查看目标流水线，只有显式确认同一个 ID 才会删除。通过受保护的环境变量注入 `GITLAB_TOKEN`，不要将令牌写进文件或终端历史。
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+: "${GITLAB_TOKEN:?请先配置 GitLab 令牌}"
+: "${GITLAB_INSTANCE:?请设置受信任的 GitLab HTTPS 地址}"
+: "${PROJECT_ID:?请设置项目数字 ID}"
+: "${PIPELINE_ID:?请设置流水线数字 ID}"
+[[ $GITLAB_INSTANCE == https://* && $PROJECT_ID =~ ^[0-9]+$ && $PIPELINE_ID =~ ^[0-9]+$ ]] || exit 1
+
+url="${GITLAB_INSTANCE%/}/api/v4/projects/$PROJECT_ID/pipelines/$PIPELINE_ID"
+request() {
+    printf 'PRIVATE-TOKEN: %s\n' "$GITLAB_TOKEN" | curl -fsS --header @- "$@" "$url"
+}
+request | jq '{id, ref, status, web_url}'
+if [[ ${CONFIRM_DELETE:-} == "$PIPELINE_ID" ]]; then
+    request --request DELETE
+fi
 ```
-cat > ./remove_pipeline.sh << EOF
-#!/bin/bash
-set -e
 
-TOKEN="glpat-mupaMainEtb-TsdBvrX4"
-PROJECT_ID="8"
-GITLAB_INSTANCE="http://192.168.0.90:30"
-PER_PAGE=100
+[GitLab Pipelines API](https://docs.gitlab.com/api/pipelines/)
 
-for PIPELINE in $(curl --header "PRIVATE-TOKEN: ${TOKEN}" "${GITLAB_INSTANCE}/api/v4/projects/${PROJECT_ID}/pipelines?per_page=${PER_PAGE}&sort=asc" | jq '.[].id') ; do
-    echo "Deleting pipeline $PIPELINE"
-    curl --header "PRIVATE-TOKEN: ${TOKEN}" --request "DELETE" "${GITLAB_INSTANCE}/api/v4/projects/${PROJECT_ID}/pipelines/${PIPELINE}"
-done
-EOF
-```
+## 五、FAQ
 
-# 五、FAQ
-
-## 1、”\ No newline at end of file“
+### 1、”\ No newline at end of file“
 
 ```
 vim
 
 :set binary noeol
 ```
-

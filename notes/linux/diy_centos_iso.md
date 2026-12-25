@@ -115,7 +115,9 @@ cp /media/test1.txt /mnt/sysimage/root/
 [说明]：上面命令实现了从ISO镜像中拷贝文本文件到安装好的真实操作系统中。
 ```
 
-```ks.cfg
+`ks.cfg`
+
+```text
 #version=DEVEL  
 # Install OS instead of upgrade  
 install  
@@ -254,7 +256,9 @@ label linux
 3）inst.stages2标识的是系统按照介质位置，这里使用hd:LABEL表明寻找的是label为TMPOS的安装介质，使用LABEL关键字的好处是可以精确指定安装介质，为什么label是TMPOS，是因为我在制作光盘镜像的时候指定的，方法在后面有介绍。
 ```
 
-```isolinux.cfg
+`isolinux.cfg`
+
+```text
 default vesamenu.c32
 timeout 10
 

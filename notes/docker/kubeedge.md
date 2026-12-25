@@ -1,6 +1,6 @@
 # kubeedge
 
-# 一、要求
+## 一、要求
 
 ```
 云端环境：
@@ -19,13 +19,13 @@ version: 20.10.7
 cgroupDriver: systemd
 ```
 
-# 二、安装k8s
+## 二、安装k8s
 
 ```
 略
 ```
 
-# 三、安装golang
+## 三、安装golang
 
 ```
 wget -O /usr/local/go1.16.4.linux-amd64.tar.gz https://golang.org/dl/go1.16.4.linux-amd64.tar.gz
@@ -98,11 +98,9 @@ systemctl enable cloudcore
 systemctl start cloudcore
 ```
 
-# cloudcore
+## cloudcore
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-```
+按 [Docker 安装说明](docker.md) 准备容器运行环境。
 
 ```
 cp docker/* /usr/bin/
@@ -139,11 +137,9 @@ systemctl start cloudcore
 keadm gettoken
 ```
 
-# edge
+## edge
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-```
+按 [Docker 安装说明](docker.md) 准备容器运行环境。
 
 ```
 #apt-add-repository ppa:mosquitto-dev/mosquitto-ppa && apt install -y mosquitto
@@ -164,7 +160,7 @@ cp edgecore/edgecore /etc/kubeedge/
 cp edgecore/edgecore.service /etc/kubeedge/
 cp edgecore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
 
-keadm join --cloudcore-ipport=10.0.0.122:10000 --edgenode-name=node2 --kubeedge-version=1.8.2 --token=2db9d4278daa18a1708e74899d2e85ba202d00f7ec72d3b7eea3056275b4281a.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE2MzcwNjQ3MTB9.gsndb_AAlp809SustU1nk0aQZIDrjRVzB09ZeMDuRkc
+keadm join --cloudcore-ipport=10.0.0.122:10000 --edgenode-name=node2 --kubeedge-version=1.8.2 --token="${KUBEEDGE_TOKEN:?请设置入群令牌}"
 ```
 
 ```
@@ -221,7 +217,7 @@ vi /etc/kubeedge/edgecore.service
 Environment="CHECK_EDGECORE_ENVIRONMENT=false"
 ```
 
-# 四、example
+## 四、example
 
 > 云边协同计数器demo
 > 在中心云部署Web管理应用和控制后台应用。通过中心云部署应用到边缘计算节点，包含计数应用和伪计数设备。
@@ -296,7 +292,7 @@ http://192.168.0.127:8089
 ctr -n=k8s.io c ls
 ```
 
-# 五、重新编译，跳过校验检查
+## 五、重新编译，跳过校验检查
 
 ```
 vim kubeedge/keadm/cmd/keadm/app/cmd/util/common.go
@@ -368,4 +364,3 @@ goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version:
 ```
 git describe --tags
 ```
-

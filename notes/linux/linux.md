@@ -1,6 +1,6 @@
 # Linux 相关
 
-# usual
+## usual
 
 ```
 ip addr add 192.168.1.100/24 dev eth0
@@ -39,7 +39,7 @@ base64 -d /hl/ca.base64 > /hl/ca.crt
 cat /hl/token|tr -d '\n'  > token1
 ```
 
-# Skills
+## Skills
 
 ```
 # 清空文件
@@ -105,17 +105,17 @@ ExecStart=/root/script/restart.sh
 WantedBy=default.target
 ```
 
-# 命令
+## 命令
 
-## 一、pigz
+### 一、pigz
 
-##### 1、安装
+###### 1、安装
 
 ```
 apt-get -y install pigz
 ```
 
-##### 2、压缩
+###### 2、压缩
 
 ```
 tar cvf - 目录名 | pigz -9 -p 24 > file.tgz
@@ -123,7 +123,7 @@ tar cvf - 目录名 | pigz -9 -p 24 > file.tgz
 tar cvf - /opt/hadoop-2.7.3.tar.gz | pigz -9 -p 4 >hadoop-2.7.3.tgz
 ```
 
-##### 3、解压
+###### 3、解压
 
 ```
 pigz -d file.tgz
@@ -131,71 +131,71 @@ tar -xf file
 #tar -xf --format=posix file
 ```
 
-## 二 、sed
+### 二 、sed
 
-##### 1、ip地址匹配替换
+###### 1、ip地址匹配替换
 
 ```
 sed -i "s/presenter_server_ip=[0-9.]*/presenter_server_ip=${presenter_connect_ip}/g" ${cur_path}/presenterserver/${app_name}/config/config.conf
 ```
 
-##### 2、多段替换
+###### 2、多段替换
 
 ```
 sed -i -e "s#apk -U#sed -i 's+https://dl-cdn.alpinelinux.org+${NGINX}/alpine+g' /etc/apk/repositories \&\& apk -U#g" \
     -e "s#https://github.com/aquasecurity/trivy/releases/download#${NGINX}/kymoc_build/trivy#g" Dockerfile.dapper
 ```
 
-##### 3、匹配行前插入
+###### 3、匹配行前插入
 
 ```
 sed -i '/# Usage:/i\\\cp -rf kymoc /usr/local/bin/kymoc' test
 ```
 
-##### 4、匹配行后追加
+###### 4、匹配行后追加
 
 ```
 sed -i '/# Usage:/a\INSTALL_KYMOC_SKIP_DOWNLOAD=true' test
 ```
 
-##### 5、最后一行后添加
+###### 5、最后一行后添加
 
 ```
 sed  '$ahello'  1.txt
 ```
 
-##### 6、最后一行前插入
+###### 6、最后一行前插入
 
 ```
 sed '$ihello'  1.txt
 ```
 
-##### 7、删除文中行
+###### 7、删除文中行
 
 ```
 sed  '4d'  1.txt    #删除第四行
 ```
 
-##### 8、删除匹配行
+###### 8、删除匹配行
 
 ```
 sed  '/123/d'   1.txt   #删除匹配123的行
 ```
 
-##### 9、删除空行
+###### 9、删除空行
 
 ```
 sed  '/^$/d'    1.txt    #删除空行
 ```
 
-##### 10、获取磁盘大小
+###### 10、获取磁盘大小
 
 ```
 lsblk -ndb -o SIZE /dev/sda
 blockdev --getsize64 /dev/sda
 ```
 
-##### 11、shell 编译成二进制
+###### 11、shell 编译成二进制
 
 ```
  apt install -y shc gcc
@@ -203,21 +203,21 @@ blockdev --getsize64 /dev/sda
  gcc -static a.sh.x.c
 ```
 
-##### 12、sshpass
+###### 12、sshpass
 
 ```
 apk add openssh sshpass
 sshpass -p qwe ssh -l root 192.168.0.33 "cat /etc/hosts"
 ```
 
-##### 13、gcc 打包静态库，去除静态库中符号、调试和debug信息
+###### 13、gcc 打包静态库，去除静态库中符号、调试和debug信息
 
 ```
 gcc hello.c -o hello -static
 strip hello
 ```
 
-##### 14、每三小时执行一次定时任务
+###### 14、每三小时执行一次定时任务
 
 ```
 crontab -l
@@ -225,9 +225,9 @@ crontab -e
 0 */3 * * * docker restart samba
 ```
 
-## 三、dd命令
+### 三、dd命令
 
-##### 1、参数
+###### 1、参数
 
 - if=文件名：输入文件名，缺省为标准输入。即指定源文件。
 - of=文件名：输出文件名，缺省为标准输出。即指定目的文件。
@@ -254,37 +254,37 @@ crontab -e
 - --help：显示帮助信息
 - --version：显示版本信息
 
-##### 1、将本地的/dev/hdb整盘备份到/dev/hdd
+###### 1、将本地的/dev/hdb整盘备份到/dev/hdd
 
 ```
 dd if=/dev/hdb of=/dev/hdd
 ```
 
-##### 2、将/dev/hdb全盘数据备份到指定路径image文件
+###### 2、将/dev/hdb全盘数据备份到指定路径image文件
 
 ```
 dd if=/dev/hdb of=/root/image
 ```
 
-##### 3、见备份文件恢复到指定盘
+###### 3、见备份文件恢复到指定盘
 
 ```
 dd if=/root/image of=/dev/hdb
 ```
 
-##### 4、备份/dev/hdb全盘数据，并利用gzip工具进行压缩。保存到指定路径
+###### 4、备份/dev/hdb全盘数据，并利用gzip工具进行压缩。保存到指定路径
 
 ```
 dd if=/dev/hdb | gzip > /root/image.gz
 ```
 
-##### 5、将压缩的备份文件恢复到指定盘
+###### 5、将压缩的备份文件恢复到指定盘
 
 ```
 gzip -dc /root/image.gz | dd of=/dev/hdb
 ```
 
-##### 6、备份与恢复MBR
+###### 6、备份与恢复MBR
 
 > 备份磁盘开始的512个字节大小的MBR信息到指定文件
 
@@ -300,25 +300,25 @@ dd if=/dev/hda of=/root/image count=1 bs=512
 dd if=/root/image of=/dev/hda
 ```
 
-##### 7、备份软盘
+###### 7、备份软盘
 
 ```
 dd if=/dev/fd0 of=disk.img count=1 bs=1440k
 ```
 
-##### 8、拷贝内存内容到硬盘
+###### 8、拷贝内存内容到硬盘
 
 ```
 dd if=/dev/mem of=/root/mem.bin bs=1024(块大小1k)
 ```
 
-##### 9、拷贝光盘内容到指定文件夹，并保存为cd.iso文件
+###### 9、拷贝光盘内容到指定文件夹，并保存为cd.iso文件
 
 ```
 dd if=/dev/cdrom of=/root/cs.iso
 ```
 
-##### 10、增加swap分区文件大小
+###### 10、增加swap分区文件大小
 
 ```
 1、创建一个大小为256M的文件
@@ -334,13 +334,13 @@ swapon /swapfile
 /swapfile swap swap default 0 0
 ```
 
-##### 11、销毁磁盘数据(利用随机数据填充硬盘)
+###### 11、销毁磁盘数据(利用随机数据填充硬盘)
 
 ```
 dd if=/dev/urandom of=/dev/hda1
 ```
 
-##### 12、测试硬盘读写速度
+###### 12、测试硬盘读写速度
 
 > 通过以下两个命令输出的命令执行时间，可以计算出硬盘的读写速度。
 
@@ -349,7 +349,7 @@ dd if=/dev/zero bs=1024 count=1000000 of=/root/1Gb.file
 dd if=/root/1Gb.file bs=64k | dd of=/dev/null
 ```
 
-##### 13、/dev/null和/dev/zero的区别
+###### 13、/dev/null和/dev/zero的区别
 
 * /dev/null：无底洞，是空设备，可以向它输入任何数据，通吃。
 * /dev/zero：是一个输入设备，可以用它来初始化文件。该设备无穷尽的提供0，可以使用任何需要的数目。可以用于向设备或文件写入字符串0。
@@ -368,7 +368,7 @@ rm -rf /proc/cpuinfo 2>/dev/null >/dev/null
 rm -rf /proc/cpuinfo >/dev/null 2>&1
 ```
 
-##### 14、dd测试磁盘io
+###### 14、dd测试磁盘io
 
 [https://www.xiaomastack.com/2015/01/09/dd%E5%91%BD%E4%BB%A4%E6%B5%8B%E8%AF%95%E7%A3%81%E7%9B%98io/](https://www.xiaomastack.com/2015/01/09/dd%E5%91%BD%E4%BB%A4%E6%B5%8B%E8%AF%95%E7%A3%81%E7%9B%98io/)
 
@@ -393,28 +393,28 @@ dd if=/dev/zero of=out.file bs=512K count=2048 conv=fsync
 
 ​	6、使用conv=fsync参数，与上者fdatasync类似，但同时元数据也一同写入。 以上可以看出，因为测试数据还和当前的系统环境、系统负载、磁盘测试时磁盘已有的读写任务等有关，用dd命令测试磁盘时不一定是磁盘真实的读写速度。但是可以大致判断机器目前的磁盘读写速度
 
-##### 15、磁盘修复
+###### 15、磁盘修复
 
 ```
 fsck.ext4 -y /dev/sda1
 xfs_repair /dev/sda1
 ```
 
-##### 16、扩容
+###### 16、扩容
 
 ```
 xfs_growfs /dev/mapper/centos-root
 resize2fs /dev/myVG/myLV
 ```
 
-## 四、别名
+### 四、别名
 
 ```
 alias aming='pwd'
 unalias aming
 ```
 
-## 五、";","&&","||"
+### 五、";","&&","||"
 
 ```
 使用 ”;” 时，不管command1是否执行成功都会执行command2；
@@ -424,7 +424,7 @@ unalias aming
 使用 “||” 时，command1执行成功后command2 不执行，否则去执行command2，总之command1和command2总有一条命令会执行。
 ```
 
-## 六、/proc
+### 六、/proc
 
 > /proc 文件系统是一个伪的文件系统，就是说它是一个实际上不存在的目录，因而这是一
 > 个非常特殊的目录。它并不存在于某个磁盘上，而是由核心在内存中产生。这个目录用于提
@@ -504,7 +504,7 @@ unalias aming
 
     核心版本
 
-## 七、grep
+### 七、grep
 
 * -E ：开启扩展（Extend）的正则表达式。
 
@@ -528,29 +528,29 @@ unalias aming
 
 * -C  n：显示匹配到的字符串所在的行及其前后各n行，context
 
-##### 1、-A 显示匹配到的字符串所在的行及其后n行，after
+###### 1、-A 显示匹配到的字符串所在的行及其后n行，after
 
 ```
 grep -A 2 "core id" /proc/cpuinfo
 ```
 
-##### 2、-B 显示匹配到的字符串所在的行及其前n行，before
+###### 2、-B 显示匹配到的字符串所在的行及其前n行，before
 
 ```
 grep -B 2 "core id" /proc/cpuinfo
 ```
 
-##### 3、-C 显示匹配到的字符串所在的行及其前后n行，context
+###### 3、-C 显示匹配到的字符串所在的行及其前后n行，context
 
 ```
 grep -C 2 "core id" /proc/cpuinfo
 ```
 
-##### 4、grep -E "word1|word2|word3" file.txt
+###### 4、grep -E "word1|word2|word3" file.txt
 
-##### 5、egrep '^root|bash$' passwd
+###### 5、egrep '^root|bash$' passwd
 
-## 八、tar 分卷压缩
+### 八、tar 分卷压缩
 
 ```
 举例说明：
@@ -572,7 +572,7 @@ logs.tar.bz2.aa, logs.tar.bz2.ab, logs.tar.bz2.ac
 cat logs.tar.bz2.a* | tar xj
 ```
 
-## 九、修改用户名、密码
+### 九、修改用户名、密码
 
 ```
 vim /etc/hostname
@@ -584,7 +584,7 @@ vim /etc/shadow
 passwd {your_name}
 ```
 
-## 十、linux快捷键
+### 十、linux快捷键
 
 ```
 ctrl + a  光标跳到行首
@@ -602,15 +602,15 @@ esc + f   往右跳一个单词
 esc + b   往左跳一个单词
 ```
 
-## 十一、网络吞吐量测试
+### 十一、网络吞吐量测试
 
-##### 1、安装
+###### 1、安装
 
 ```
 yum -y install iperf3
 ```
 
-##### 2、Server执行(192.168.21.2)
+###### 2、Server执行(192.168.21.2)
 
 > 持续测试1个小时，每10秒打印一次输出结果   
 >
@@ -628,13 +628,13 @@ yum -y install iperf3
 iperf3 -s -p 5201 -i 10 -t 3600
 ```
 
-##### 3、Client执行
+###### 3、Client执行
 
 ```
 iperf3 -c 192.168.21.2 -p 5201
 ```
 
-## 十二、Python 环境切换
+### 十二、Python 环境切换
 
 ```
 update-alternatives --install /usr/bin/python python /usr/bin/python2 100
@@ -642,7 +642,7 @@ update-alternatives --install /usr/bin/python python /usr/bin/python3 150
 update-alternatives --config python
 ```
 
-## 十三、永久修改 DNS
+### 十三、永久修改 DNS
 
 ```
 vim /etc/systemd/resolved.conf
@@ -652,20 +652,20 @@ DNS=119.29.29.29
 systemctl restart systemd-resolved
 ```
 
-## 十四、内核模块自动加载
+### 十四、内核模块自动加载
 
 ```
 echo "test" > /etc/modules-load.d/test.conf
 cp test.ko /lib/modules/4.19.37-rt19/kernel/
 ```
 
-## 十五、缺少stdio.h头文件
+### 十五、缺少stdio.h头文件
 
 ```
 apt install -y build-essential
 ```
 
-## 十六、C 多线性
+### 十六、C 多线性
 
 > -g gdb 调试
 
@@ -674,7 +674,7 @@ gcc server.c -g -o server -lpthread
 gdb ./server
 ```
 
-## 十七、tar 拆分
+### 十七、tar 拆分
 
 > -b     b、k、m 单位
 >
@@ -686,13 +686,13 @@ tar -zcvf - yolov3.om | split -b 100M - yolov3.om_
 cat yolov3.om_a* | tar -zxvf -
 ```
 
-## 十八、获取当前时间
+### 十八、获取当前时间
 
 ```
 `date '+%Y%m%d%H%M%S'`
 ```
 
-## 十九、tmux
+### 十九、tmux
 
 ```
 tmux ls
@@ -716,7 +716,7 @@ Ctrl+b x
 Ctrl+b z
 ```
 
-## 二十、 shell set
+### 二十、 shell set
 
 ```
 set -o errexit/set -e
@@ -742,17 +742,17 @@ set -o noglob
 
 > 禁用通配符的展开。
 
-## 二十一、卸载硬盘
+### 二十一、卸载硬盘
 
 > umount: /hl: target is busy.
 
-### 1、强制卸载
+#### 1、强制卸载
 
 ```
 mount  -lf /hl/
 ```
 
-### 2、使用fuser
+#### 2、使用fuser
 
 ```
 fuser -mv /hl/
@@ -761,19 +761,19 @@ fuser -kv /hl/
 kill -9 PID
 ```
 
-## 二十二 、指定目录压缩，并删除源文件
+### 二十二 、指定目录压缩，并删除源文件
 
 ```
 tar --remove-files -zcf dist/aaa-${arch}.tar.gz -C bbb/ .
 ```
 
-## 二十三 、curl
+### 二十三 、curl
 
 ```
 curl -LO http://xx.tar --progress-bar
 ```
 
-## 二十四、bzip2
+### 二十四、bzip2
 
 ```
 docker save aaa:v1.0.0 aaa_v1.0.0_image_arm64.tar  
@@ -782,13 +782,13 @@ bzip2 -z aaa_v1.0.0_image_arm64.tar.bz2
 ls aaa_v1.0.0_image_arm64.tar.bz2|xargs bzip2 -cd|docker load
 ```
 
-## 二十五、获取窗口大小
+### 二十五、获取窗口大小
 
 ```
 stty size
 ```
 
-## 二十六、jq
+### 二十六、jq
 
 ```
 wget https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
@@ -803,7 +803,7 @@ mv jq-linux-amd64 /usr/bin/jq
 jq =  python -m json.tool
 ```
 
-## 二十七、查看端口
+### 二十七、查看端口
 
 ```
 ss -tuln
@@ -817,7 +817,7 @@ iptables -t nat -L -n -v
 netstat -tuln
 ```
 
-## 二十八、查看证书是否过期
+### 二十八、查看证书是否过期
 
 ```
 openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
@@ -831,7 +831,7 @@ openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
 openssl s_client -connect your-domain.com:443 -servername your-domain.com </dev/null 2>/dev/null | openssl x509 -noout -dates
 ```
 
-## 二十九、进程 ID 及其启动命令
+### 二十九、进程 ID 及其启动命令
 
 ```
 pgrep -a python
@@ -886,7 +886,7 @@ top -c
 
 > 输入 `o` 然后输入 `COMMAND=python`，可以筛选与 Python 相关的进程。
 
-## 三十、 sublime 替换重复行
+### 三十、 sublime 替换重复行
 
 ```
 Ctrl+H
@@ -896,7 +896,7 @@ Ctrl+H
 \1\n
 ```
 
-## 三十一、 清理内存缓存
+### 三十一、 清理内存缓存
 
 ```
 sync
@@ -911,7 +911,7 @@ echo 3 > /proc/sys/vm/drop_caches
   - dentries和inodes清理：dentries是目录项缓存，用于加快文件路径名的解析；inodes是文件系统用来存储文件和目录元数据的结构体。
   - slab对象（如目录项缓存和inode缓存）回收：slab分配器是Linux内核中用于管理内存的一种机制，用于缓存经常分配和释放的对象。
 
-## 三十二、nohup
+### 三十二、nohup
 
 ```
 local cmd="docker exec -t kubeasz ezctl add-node ${CLUSTER} ${ip}"
@@ -922,7 +922,7 @@ nohup $cmd > $log 2>&1 &
 tail -n +1 -f $log
 ```
 
-## 三十三、dos2unix
+### 三十三、dos2unix
 
 > LF 或 CRLF
 
@@ -930,7 +930,7 @@ tail -n +1 -f $log
 dos2unix filename
 ```
 
-## 三十四、kill
+### 三十四、kill
 
 ```
 kill -HUP $(pgrep -f gunicorn)
@@ -939,17 +939,17 @@ pkill -f gunicorn
 kill -9 $(pgrep python)
 ```
 
-## 三十五、base64
+### 三十五、base64
 
 ```
 echo -n 'qwe'|base64 -w0|openssl rsautl -encrypt -pubin -inkey public.pem|base64 -w0
 ```
 
-## Linux系统启动过程
+### Linux系统启动过程
 
 > Linux系统的启动过程：内核引导、运行init、系统初始化、建立终端、用户登录系统
 
-##### 1、内核引导
+###### 1、内核引导
 
 > 当计算机打开电源后，首先是BIOS开机自检，按照BIOS中设置的设备的启动设备（通常是硬盘）来启动。操作系统接管软件后，首先读入/boot目录下的内核文件。
 
@@ -957,7 +957,7 @@ echo -n 'qwe'|base64 -w0|openssl rsautl -encrypt -pubin -inkey public.pem|base64
 操作系统 -> /boot
 ```
 
-##### 2、运行 init
+###### 2、运行 init
 
 > init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inintab。
 
@@ -989,7 +989,7 @@ linux系统有7个运行级别（runlevel）：
 * 运行级别5：x11控制台，登录后进入图形GUI模式
 * 运行级别6：系统正常关闭并重启，默认运行级别不能设为6，否则不能正常启动
 
-##### 3、系统初始化
+###### 3、系统初始化
 
 > 在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的终于脚本。
 >
@@ -1005,11 +1005,11 @@ linux系统有7个运行级别（runlevel）：
 操作系统 -> /boot -> init进程 -> 运行级别 ->/etc/init.d
 ```
 
-##### 4、建立终端
+###### 4、建立终端
 
 > rc执行完毕后，返回init。这时基本系统环境已经设置好了，各种守护进程也已经启动了。init接下来会打开6个终端，以便用户登录系统。
 
-##### 5、用户登录系统
+###### 5、用户登录系统
 
 > 一般来说，用户的登录方式有三种：
 
@@ -1023,13 +1023,13 @@ linux系统有7个运行级别（runlevel）：
 操作系统 -> /boot -> init进程 -> 运行级别 -> /etc/init.d -> 用户登录
 ```
 
-##### 6、图形模式与文字模式的切换方式
+###### 6、图形模式与文字模式的切换方式
 
 ```
 操作系统 -> /boot -> init进程 -> 运行级别 -> /etc/init.d -> 用户登录 -> Login shell
 ```
 
-##### 7、Linux 关机
+###### 7、Linux 关机
 
 ```
 正确的关机流程为：sync > shutdown > reboot > halt

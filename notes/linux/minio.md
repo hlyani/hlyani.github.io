@@ -2,7 +2,7 @@
 
 [https://github.com/minio/minio.git](https://github.com/minio/minio.git)
 
-# 一、安装
+## 一、安装
 
 [https://github.com/minio/minio](https://github.com/minio/minio)
 
@@ -21,7 +21,7 @@ http://127.0.0.1:9090/
 AccessKey: minioadmin SecretKey: minioadmin
 ```
 
-# 二、使用
+## 二、使用
 
 ```
 mc alias set local https://test.com:59000 username password

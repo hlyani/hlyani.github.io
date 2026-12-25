@@ -1,8 +1,8 @@
 # k3s 安装与使用
 
-# 一、安装
+## 一、安装
 
-## 1、安装
+### 1、安装
 
 ```
 curl -sfL https://get.k3s.io | sh -
@@ -23,7 +23,7 @@ curl -sfL https://get.k3s.io | K3S_URL=https://myserver:6443 K3S_TOKEN=XXX sh -
 > curl -sfL http://rancher-mirror.cnrancher.com/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn K3S_URL=https://myserver:6443 K3S_TOKEN=mynodetoken sh -
 > ```
 
-## 2、 k3s 安装配置 helm
+### 2、 k3s 安装配置 helm
 
 ```
 curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
@@ -39,7 +39,7 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 # vim /root/.config/helm
 ```
 
-## 3、修改k3s使用本地仓库
+### 3、修改k3s使用本地仓库
 
 ```
 vim /etc/hosts
@@ -65,7 +65,7 @@ configs:
       ca_file: /etc/docker/certs.d/local.com/ca.crt
 ```
 
-## 4、k3s 可配置环境变量
+### 4、k3s 可配置环境变量
 
 | Environment Variable            | Description                                                  |
 | ------------------------------- | ------------------------------------------------------------ |
@@ -83,21 +83,21 @@ configs:
 | `INSTALL_K3S_CHANNEL_URL`       | 用于获取 K3s 下载网址的频道 URL。默认为https://update.k3s.io/v1-release/channels 。 |
 | `INSTALL_K3S_CHANNEL`           | 用于获取 K3s 下载 URL 的通道。默认值为 "stable"。选项包括：`stable`, `latest`, `testing`。 |
 
-# 二、集群安装
+## 二、集群安装
 
-## 1、下载 install 脚本
+### 1、下载 install 脚本
 
 ```
 curl -sfL https://get.k3s.io -o install.sh
 ```
 
-## 2、准备 k3s、离线镜像
+### 2、准备 k3s、离线镜像
 
 ```
 略
 ```
 
-## 3、server 安装
+### 3、server 安装
 
 ```
 vim install.sh
@@ -114,20 +114,20 @@ cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
 ./install.sh
 ```
 
-## 4、agent 安装
+### 4、agent 安装
 
 ```
 从 server 获取 token
 
-cat /var/lib/rancher/k3s/server/node-token 
-K10bc4ac5219e3d43898a2fd70eba5160ef3c38cd6485eeb3c60c6ac1aa80a14f63::server:d1a22f5300bf09bcab32632de490309a
+cat /var/lib/rancher/k3s/server/node-token
+<K3S_NODE_TOKEN>
 ```
 
 ```
 vim install.sh
 ...
 export K3S_URL="https://node1:6443"
-export K3S_TOKEN="K10bc4ac5219e3d43898a2fd70eba5160ef3c38cd6485eeb3c60c6ac1aa80a14f63::server:d1a22f5300bf09bcab32632de490309a"
+export K3S_TOKEN="${K3S_TOKEN:?请设置节点令牌}"
 INSTALL_K3S_SKIP_DOWNLOAD=true
 INSTALL_K3S_EXEC="--docker"
 cp k3s /usr/local/bin/
@@ -140,9 +140,9 @@ cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
 ./install.sh
 ```
 
-# 三、使用
+## 三、使用
 
-## 1、k3s 二进制文件启动
+### 1、k3s 二进制文件启动
 
 ```
 k3s server &
@@ -154,7 +154,7 @@ k3s kubectl get node
 k3s agent --server https://myserver:6443 --token ${NODE_TOKEN}
 ```
 
-## 2、常用命令
+### 2、常用命令
 
 > crictl: CRI 的 CLI 工具
 >
@@ -212,15 +212,15 @@ ctr c
 kubectl label node ${node} node-role.kubernetes.io/worker=worker
 ```
 
-# 四、其他
+## 四、其他
 
-## 1、ctr 访问 k3s crictl 资源
+### 1、ctr 访问 k3s crictl 资源
 
 ```
 ctr -a "/run/k3s/containerd/containerd.sock" -namespace k8s.io i ls
 ```
 
-### 2、使用 kubectl / helm 从外部访问集群
+#### 2、使用 kubectl / helm 从外部访问集群
 
 > 将 /etc/rancher/k3s/k3s.yaml 复制到集群外部的计算机上的~/.kube/config。然后用 K3s 服务器的 IP 或名称替换 "localhost"。
 
@@ -235,7 +235,7 @@ kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get pods --all-namespaces
 helm --kubeconfig /etc/rancher/k3s/k3s.yaml ls --all-namespaces
 ```
 
-## 3、curl 请求 kubernetes api
+### 3、curl 请求 kubernetes api
 
 ```
 kubectl get secrets
@@ -243,19 +243,19 @@ kubectl describe secrets default-token-l28jq
 curl --insecure https://192.168.163.121:6443/api --header "Authorization: bearer $token"
 ```
 
-## 4、k3s-killall.sh
+### 4、k3s-killall.sh
 
 > 要停止所有的 k3s 容器并重置容器的状态，可以使用k3s-killall.sh脚本。
 >
 > killall 脚本清理容器、k3s 目录和网络组件，同时也删除了 iptables 链和所有相关规则。集群数据不会被删除。
 
-## 5、k3s-uninstall.sh
+### 5、k3s-uninstall.sh
 
 > 全部删除完，包括配置和数据。
 
-## 6、设置私有仓库
+### 6、设置私有仓库
 
-##### 1）k3s
+###### 1）k3s
 
 ```
 cat >> /etc/rancher/k3s/registries.yaml <<EOF
@@ -278,17 +278,16 @@ cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
 ...
 ```
 
-##### 2)、docker
+###### 2)、docker
 
 ```
 cat /etc/docker/daemon.json
 {
- "registry-mirrors":     ["https://docker.mirrors.ustc.edu.cn/"],
  "insecure-registries":  ["192.168.0.90:3000"]
 }
 ```
 
-##### 3)、containerd
+###### 3)、containerd
 
 ```
 containerd config default > /etc/containerd/config.toml 
@@ -302,11 +301,11 @@ cat /etc/containerd/config.toml
 systemctl restart containerd.service
 ```
 
-# 五、k3s证书有效期
+## 五、k3s证书有效期
 
 [https://kingsd.top/2022/04/07/k3s-custom-ca/](https://kingsd.top/2022/04/07/k3s-custom-ca/)
 
-##### 1、创建100年有效期CA证书
+###### 1、创建100年有效期CA证书
 
 ```
 mkdir -p /var/lib/rancher/k3s/server/tls
@@ -319,7 +318,7 @@ openssl req -x509 -new -nodes -key server-ca.key -sha256 -days 36500 -out server
 openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -out request-header-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-request-header-ca'
 ```
 
-##### 2、使用自签名CA证书启动k3s
+###### 2、使用自签名CA证书启动k3s
 
 > 因为已经在 /var/lib/rancher/k3s/server/tls 创建了CA证书，所以当启动k3s时，将使用已创建的CA颁发证书。
 >
@@ -329,7 +328,7 @@ openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -ou
 curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL=v1.21  sh -
 ```
 
-##### 3、查看证书有效期
+###### 3、查看证书有效期
 
 ```
 cd /var/lib/rancher/k3s/server/tls
@@ -369,7 +368,7 @@ kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | b
 
 > 从结果可以看到，CA证书的有效期已经变成100年，其他客户端证书的有效期依然是1年
 
-##### 4、模拟证书过期，轮换证书
+###### 4、模拟证书过期，轮换证书
 
 > 将服务器时间调整为50年后
 
@@ -432,11 +431,11 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 
 > k3s 服务重启后，会自动轮换k3s证书。从以上结果可以看到k3s的证书已经更新到2073年，已经突破了k3s默认生成CA的10年有限期，证明自签名的CA已经生效，客户端证书是由自签名CA颁发
 
-##### 5、后记
+###### 5、后记
 
 > 通过使用自签名CA的形式来延长CA证书的有效期，其他客户端证书有效期依然为1年，因此还需要在证书已经过期或剩余的时间不足90天时重启k3s来触发客户端证书轮换。
 
-# 六、FAQ
+## 六、FAQ
 
 > error: failed to run Kubelet: failed to create kubelet: misconfiguration: **kubelet cgroup driver: "cgroupfs" is different from docker cgroup driver: "systemd"**
 

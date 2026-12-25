@@ -1,20 +1,20 @@
 # IB
 
-# 一、介绍
+## 一、介绍
 
 InfiniBand ，一种高性能计算和数据中心网络技术。它提供了一种低延迟、高带宽和可靠性。
 
 RDMA(Remote Direct Memory Access)
 
-# 二、安装
+## 二、安装
 
 https://docs.redhat.com/zh-cn/documentation/red_hat_enterprise_linux/8/html-single/configuring_infiniband_and_rdma_networks/index#renaming-ipoib-devices_configuring-ipoib
 
-# 三、测试
+## 三、测试
 
-## 1、查看状态
+### 1、查看状态
 
-##### 确认 IB  网卡硬件设备是否正常识别
+###### 确认 IB  网卡硬件设备是否正常识别
 
 ```
 ip a|grep ib
@@ -25,7 +25,7 @@ ip a|grep ib
 
 ```
 
-##### 查看 IB 网卡状态
+###### 查看 IB 网卡状态
 
 ```
 ibstat
@@ -67,7 +67,7 @@ CA 'mlx5_0'
 > - 端口GUID：端口1的端口GUID为0x043f720300da2130。
 > - 链接层：端口1使用的链接层协议是InfiniBand。
 
-##### 查看所有 InfiniBand 设备
+###### 查看所有 InfiniBand 设备
 
 ```
 ibv_devices
@@ -77,7 +77,7 @@ ibv_devices
     mlx5_0          	043f720300da2130
 ```
 
-##### 详细检查设备信息
+###### 详细检查设备信息
 
 ```
 ibv_devinfo
@@ -102,7 +102,7 @@ hca_id:	mlx5_0
 			link_layer:		InfiniBand
 ```
 
-##### 查看 PCI 设备
+###### 查看 PCI 设备
 
 ```
 lspci | grep -i mellanox
@@ -110,7 +110,7 @@ lspci | grep -i mellanox
 61:00.0 Infiniband controller: Mellanox Technologies MT27800 Family [ConnectX-5]
 ```
 
-##### 检测内核驱动
+###### 检测内核驱动
 
 ```
 lsmod | grep mlx
@@ -126,18 +126,18 @@ mlx_compat             56599  10 rdma_cm,ib_cm,iw_cm,mlx5_ib,ib_core,ib_umad,ib_
 ptp                    19231  3 igb,i40e,mlx5_core
 ```
 
-## 2、使用 iperf3 测试
+### 2、使用 iperf3 测试
 
 > iperf3 可以用于测试 InfiniBand 组网的性能和带宽。为此，需要在 InfiniBand 网络中确认 InfiniBand 适配器已启用 `IPoIB` 功能。`IPoIB`是一种在`InfiniBand`网络上传输`IP数据`的方法，它允许使用标准的`TCP/IP`协议栈和网络应用程序。
 
-##### 1 在启用`IPoIB`之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。
+###### 1 在启用`IPoIB`之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。
 
 ```
 lsmod | grep ib_ipoib
 modprobe  ib_ipoib
 ```
 
-### 2 给IB卡配置IP
+#### 2 给IB卡配置IP
 
 ```
 ip a add 192.168.1.11/8 dev ib0
@@ -149,7 +149,7 @@ ip l set ib0 up
  ping 192.168.1.11 -I ib0
 ```
 
-### 3 使用 iperf3 测试
+#### 3 使用 iperf3 测试
 
 ```
 iperf3 -s
@@ -185,7 +185,7 @@ TCP window size:  408 KByte (default)
 > - Sender：表示此行所列出的结果来自iperf3客户端。
 > - Receiver：表示此行所列出的结果来自iperf3服务器。
 
-## 3、带宽测试
+### 3、带宽测试
 
 ```
 FROM ubuntu:22.04
@@ -293,7 +293,7 @@ spec:
 EOF
 ```
 
-##### 带宽测试 `ib_send_bw`  ,在server端执行
+###### 带宽测试 `ib_send_bw`  ,在server端执行
 
 ```
 ib_send_bw -a -c UD -d mlx5_0 -i 1
@@ -342,7 +342,7 @@ ib_send_bw -a -c UD -d mlx5_0 -i 1
 > - `-d mlx5_0`：指定使用 mlx5_0这个 InfiniBand 设备来进行测试。mlx5_0是 InfiniBand 设备的名称，通常与特定的硬件适配器相关联。
 > - `-i `1：这个选项指定了迭代次数，即测试会运行 1 次。
 
-##### 在client端执行
+###### 在client端执行
 
 ```
 ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
@@ -383,9 +383,9 @@ ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
 ---------------------------------------------------------------------------------------
 ```
 
-## 4、延时测试
+### 4、延时测试
 
-##### 延时测试 `ib_send_lat`, 在server端执行
+###### 延时测试 `ib_send_lat`, 在server端执行
 
 ```
 ib_send_lat -a -c UD -d mlx5_0 -i 1
@@ -428,7 +428,7 @@ ib_send_lat -a -c UD -d mlx5_0 -i 1
 ---------------------------------------------------------------------------------------
 ```
 
-##### 在client端执行
+###### 在client端执行
 
 ```
 ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
@@ -468,7 +468,7 @@ ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
 ---------------------------------------------------------------------------------------
 ```
 
-## 5、CPU 频率不一致问题
+### 5、CPU 频率不一致问题
 
 > Conflicting CPU frequency values detected: 1200.000000 != 2000.000000. CPU Frequency is not max.
 
@@ -506,7 +506,7 @@ modprobe acpi_cpufreq
 echo "performance" | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-## 6、其他命令
+### 6、其他命令
 
 ```
 ibstat
@@ -557,13 +557,13 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 > - `-o <file>`：将测试结果保存到指定文件。
 > - `--report_format <format>`：指定输出格式，例如 CSV。
 
-## 7、pod中使用
+### 7、pod中使用
 
-#### 步骤一：安装和配置InfiniBand硬件和驱动
+##### 步骤一：安装和配置InfiniBand硬件和驱动
 
 在物理机上安装InfiniBand网卡，并安装相应的驱动程序。
 
-#### 步骤二：部署InfiniBand CNI插件
+##### 步骤二：部署InfiniBand CNI插件
 
 首先，在Kubernetes集群中安装InfiniBand CNI插件，例如`rdma-cni`插件。
 
@@ -571,7 +571,7 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 kubectl apply -f https://raw.githubusercontent.com/Mellanox/rdma-cni/master/k8s-rdma-cni.yaml
 ```
 
-#### 步骤三：创建IB网络资源
+##### 步骤三：创建IB网络资源
 
 创建一个IB网络资源，例如名为`ib-network`的网络。
 
@@ -590,7 +590,7 @@ ibDevices: ["mlx5_1"]
 kubectl apply -f ib-network.yaml
 ```
 
-#### 步骤四：部署Pod并指定使用IB网络
+##### 步骤四：部署Pod并指定使用IB网络
 
 创建一个Pod，并在Pod的配置中指定使用`ib-network`网络资源。
 
@@ -614,7 +614,7 @@ rdma/ib-network: 1
 kubectl apply -f ib-pod.yaml
 ```
 
-## 8、修改设备名
+### 8、修改设备名
 
 临时修改
 

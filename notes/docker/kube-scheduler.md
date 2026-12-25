@@ -6,7 +6,7 @@
 
 [https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/](https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/)
 
-# 插件
+## 插件
 
 - ImageLocality: score
 - TaintToleration: filter, preScore, score
@@ -30,7 +30,7 @@
 - DefaultPreemption: postFilter
 - CinderLimits: filter
 
-# 扩展点
+## 扩展点
 
 - queueSort
 - preFilter
@@ -45,9 +45,9 @@
 - postBind
 - multiPoint
 
-# 一、调度插件
+## 一、调度插件
 
-## 1.DefaultPreemption
+### 1.DefaultPreemption
 
 默认抢占机制，当调度器发现当前急群中的节点无法满足新Pod的资源需求时，可能会通过抢占低优先级的Pod，腾出足够的资源来满足高优先级Pod的需求。
 
@@ -58,7 +58,7 @@ PriorityClass
 
 > 默认为 PreemptLowerPriority，即该 Pod 可以抢占低优先级的 Pod
 
-## 2.InterPodAffinity
+### 2.InterPodAffinity
 
 允许用户指定两个或多个 Pod 之间的亲和性要求，确保它们在特定条件下可以调度到相同或相关的节点上。
 
@@ -71,7 +71,7 @@ AntiAffinity
 
 * preferredDuringSchedulingIgnoredDuringExecution：表示这是一个软要求，调度器会尽量满足，但如果无法满足，也不会阻止调度。
 
-## 3.**NodeAffinity** 
+### 3.**NodeAffinity**
 
 允许用户基于节点的标签来控制 Pod 的调度位置。
 
@@ -79,7 +79,7 @@ AntiAffinity
 nodeSelector
 ```
 
-## 4.NodeResourcesBalancedAllocation
+### 4.NodeResourcesBalancedAllocation
 
 在多个节点中选择资源分配更加均衡的节点来调度 Pod，通过评估节点的 CPU 和内存利用率，确保 Pod 不会集中在资源过度的使用的节点上，也不会导致某些节点的资源闲置不被利用。主要目的是在节点的 CPU 和内存使用之前取得平衡。
 
@@ -87,11 +87,11 @@ nodeSelector
 
 2.打分机制：节点的打分介于0到100分之间，得分越高表示资源分配越均衡。
 
-## 5.NodeResourcesFit
+### 5.NodeResourcesFit
 
 根据接的可用资源（如 CPU 和内存）判断 Pod 是否可以调度该节点。确保每个 Pod 都能分配到满足其资源请求的节点。主要依据 requests 和节点的资源可用性来进行调度决策。
 
-## 6.PodTopologySpread
+### 6.PodTopologySpread
 
 确保 Pods 在指定的拓扑域（例如可用区、区域或其他标签）之间均匀分布。该功能对与增强应用程序的弹性和可用性非常有用，因为可以防止  Pods 集中在单个故障域中。
 
@@ -103,7 +103,7 @@ nodeSelector
 
 
 
-# 示例
+## 示例
 
 ```
 apiVersion: v1

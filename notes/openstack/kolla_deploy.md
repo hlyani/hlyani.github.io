@@ -1,5 +1,7 @@
 # kolla部署相关
 
+> 文中的 CentOS Linux 7 已[结束支持](https://centos.org/centos-linux/)，相关镜像与部署参数仅供旧环境维护。
+
 ## 一、环境要求
 
 > 两张网卡
@@ -97,7 +99,7 @@ node1 ansible_connection=local ansible_python_interpreter=/kolla/venv3/bin/pytho
 
 ##### 8、ceph 准备
 
-> 部署参考，[ceph部署](https://hlyani.github.io/notes/ceph/ceph_deploy.html)
+> 部署步骤见 [Ceph 部署与运维](../ceph/ceph.md)。
 
 ```
 ceph osd pool create volumes 128
@@ -453,7 +455,9 @@ touch keystone.conf
 touch polling.yaml
 ```
 
-```ceph.conf
+`ceph.conf`
+
+```text
 [global]
 osd pool default size = 3
 osd pool default min size = 2
@@ -461,12 +465,16 @@ mon_max_pg_per_osd = 200
 osd crush update on start = false
 ```
 
-```cinder.conf
+`cinder.conf`
+
+```text
 [DEFAULT]
 enable_force_upload = true
 ```
 
-```nova.conf
+`nova.conf`
+
+```text
 [vnc]
 novncproxy_base_url = http://111.111.111.111:6080/vnc_auto.html
 
@@ -474,13 +482,17 @@ novncproxy_base_url = http://111.111.111.111:6080/vnc_auto.html
 cpu_mode = host-passthrough
 ```
 
-```keystone.conf
+`keystone.conf`
+
+```text
 [token]
 driver = keystone.token.backends.sql.Token
 expiration = 86400
 ```
 
-```polling.yaml
+`polling.yaml`
+
+```yaml
 sources:
 - interval: 180
   meters:
@@ -619,4 +631,3 @@ openstack server list --all-projects --host <host> -f value -c ID | while read s
   openstack server migrate --live-migration $server
 done
 ```
-

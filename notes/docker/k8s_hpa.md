@@ -1,12 +1,12 @@
 # K8S HPA
 
-# 一、概述
+## 一、概述
 
 K8S HPA（HorizontalPodAutoscaler），主要适用于 Deployment 或 StatefulSet 对象。
 
 https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
 
-## 1、扩缩比例算法
+### 1、扩缩比例算法
 
 ```
 期望副本数 = ceil[当前副本数 * (当前指标 / 期望指标)]
@@ -26,11 +26,11 @@ newReplicas = ceil(currentReplicas * usageRatio)
 当前指标 = sum(所有 Pod 当前指标值) / Pod 数  # 当前指标或平均指标
 ```
 
-## 2、计算过程示例
+### 2、计算过程示例
 
 如果当前指标值为 `200m`，而期望值为 `100m`，则副本数将加倍， 因为 `200.0 / 100.0 == 2.0` 如果当前值为 `50m`，则副本数将减半， 因为 `50.0 / 100.0 == 0.5`。如果比率足够接近 1.0（在全局可配置的容差范围内，默认为 0.1）， 则控制平面会跳过扩缩操作。
 
-## 3、排除计算 Pod
+### 3、排除计算 Pod
 
 排除以下异常 Pod，其他所有 Pod 参与指标计算：
 
@@ -41,7 +41,7 @@ newReplicas = ceil(currentReplicas * usageRatio)
 5. 未满足健康检查的 Pod
 6. 超过指标失效时间的 Pod，可能是指标采集延迟或网络问题导致的。
 
-## 4、资源指标
+### 4、资源指标
 
  资源指标是指 Kubernetes 内置的 CPU 和内存指标。
 
@@ -51,7 +51,7 @@ newReplicas = ceil(currentReplicas * usageRatio)
 - `Value`：指标的绝对值（例如，500m 表示 0.5 CPU 核心）。
 - `AverageValue`：所有 Pod 指标的平均值（例如，每个 Pod 的平均内存使用量）。
 
-## 5、多指标联合策略
+### 5、多指标联合策略
 
 [多指标联合策略示例](https://kubernetes.io/zh-cn/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics)
 
@@ -66,7 +66,7 @@ HPA 支持定义多个指标，并根据所有指标计算出最终的扩缩容�
   - **缩容**时会选择 **Pod 数量最少的值**。但必须满足 **`minReplicas`** 限制，确保副本数不会小于最小值。这是为了避免 Pod 数量过少，导致服务不稳定。min
   - 为保证服务的可用性，**扩容优先于缩容**。
 
-## 6、kube-controller 中配置
+### 6、kube-controller 中配置
 
 ```YAML
 spec:
@@ -96,11 +96,11 @@ spec:
       # 默认值为 300 秒（5 分钟），避免频繁缩容导致的不稳定。
 ```
 
-# 三、keda
+## 三、keda
 
 https://keda.sh/docs/2.16/
 
-## 1、示例
+### 1、示例
 
 ```
 kubectl apply -f -<<EOF
@@ -159,16 +159,16 @@ spec:
 EOF
 ```
 
-## 2、部署
+### 2、部署
 
 ```
 git clone -b master --depth 1 http://gitlab.hpc.sugon.com/ai/ske-chart.git
 helm install -n ske keda ske-chart/keda
 ```
 
-## 3、自动扩缩容
+### 3、自动扩缩容
 
-### 1.主要参数解释
+#### 1.主要参数解释
 
 ```
 1. 最小实例数
@@ -191,7 +191,7 @@ spec.triggers.type.threshold
       # 只有超出此范围时才会触发扩缩容操作。
 ```
 
-### 2.CPU 利用率
+#### 2.CPU 利用率
 
 ```
 apiVersion: keda.sh/v1alpha1
@@ -237,7 +237,7 @@ spec:
       activationThreshold: "66.666"
 ```
 
-### 3.GPU 利用率
+#### 3.GPU 利用率
 
 ```
 apiVersion: keda.sh/v1alpha1
@@ -287,7 +287,7 @@ spec:
       activationThreshold: "66.666"
 ```
 
-### 4.QPM
+#### 4.QPM
 
 ```
 apiVersion: keda.sh/v1alpha1
@@ -326,9 +326,9 @@ spec:
       activationThreshold: "66.666"
 ```
 
-# 四、示例
+## 四、示例
 
-## 1、部署 deploy
+### 1、部署 deploy
 
 ```Bash
 kubectl apply -f -<<EOF
@@ -377,7 +377,7 @@ spec:
 EOF
 ```
 
-## 2、配置 hpa
+### 2、配置 hpa
 
 ```Bash
 kubectl autoscale deployment -n hpa hpa-test --cpu-percent=50 --min=1 --max=10
@@ -409,7 +409,7 @@ spec:
 EOF
 ```
 
-## 3、查看 hpa
+### 3、查看 hpa
 
 ```Bash
 kubectl get hpa -n hpa
@@ -417,13 +417,13 @@ NAME       REFERENCE             TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
 hpa-test   Deployment/hpa-test   0%/50%    1         10        1          18s
 ```
 
-## 4、增加负载
+### 4、增加负载
 
 ```Bash
 kubectl run -it load-generator --rm --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://hpa-test.hpa.svc.cluster.local; done"
 ```
 
-## 5、查看 hpa
+### 5、查看 hpa
 
 ```Bash
 kubectl get hpa -n hpa hpa-test --watch

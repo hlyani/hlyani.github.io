@@ -1,6 +1,6 @@
 # uboot
 
-# 一、环境变量配置
+## 一、环境变量配置
 
 ```
 setenv console 'console=ttyAMA1,115200'
@@ -22,7 +22,7 @@ saveenv
 boot
 ```
 
-# 二、常用命令
+## 二、常用命令
 
 ```
 scsi

@@ -1,8 +1,8 @@
 # kubeflow
 
-# 一、安装
+## 一、安装
 
-```
+```bash
 git clone https://github.com/kubeflow/training-operator.git
 cd training-operator
 git checkout v1.8.1
@@ -12,27 +12,27 @@ kubectl get crd
 kubectl edit -n kubeflow deployments training-operator
 ```
 
-```
+```bash
 kubectl patch -n kubeflow deployments training-operator --type='json' -p='[{"op": "add", "path": "/spec/template/spec/containers/0/command/1", "value": "--gang-scheduler-name=volcano"}]'
 
 kubectl patch -n kubeflow deployments training-operator --type='json' -p='[{"op": "add", "path": "/spec/template/spec/containers/0/command/2", "value": "--pytorch-init-container-image=easzlab.io.local:5000/alpine:3.10"}]'
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、tfjob MNIST 示例
+### 1、tfjob MNIST 示例
 
 https://www.kubeflow.org/docs/components/training/user-guides/tensorflow/
 
-```
-kubectl create -f https://raw.githubusercontent.com/kubeflow/training-operator/master/examples/tensorflow/simple.yaml
+```bash
+kubectl create -f https://raw.githubusercontent.com/kubeflow/trainer/v1.8.1/examples/tensorflow/simple.yaml
 ```
 
-https://github.com/kubeflow/training-operator/blob/master/examples/tensorflow/mnist_with_summaries/mnist_with_summaries.py
+[与本文版本相同的 MNIST 示例](https://github.com/kubeflow/trainer/blob/v1.8.1/examples/tensorflow/mnist_with_summaries/mnist_with_summaries.py)
 
 tf-mnist.yaml
 
-```
+```yaml
 apiVersion: "kubeflow.org/v1"
 kind: TFJob
 metadata:
@@ -54,7 +54,7 @@ spec:
                 - "/var/tf_mnist/mnist_with_summaries.py"
 ```
 
-```
+```bash
 kubectl apply -f tf-mnist.yaml
 kubectl -n kubeflow logs tfjob-simple-worker-0
 kubectl get tfjob -n kubeflow
@@ -130,8 +130,7 @@ spec:
           restartPolicy: OnFailure
 ```
 
-```
+```bash
 kubectl apply -f tf-gpu.yaml
 kubectl logs tf-smoke-gpu-worker-0
 ```
-

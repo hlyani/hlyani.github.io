@@ -1,14 +1,14 @@
 # 创建网桥
 
-# 一、CentOS
+## 一、CentOS
 
-## 1、安装网桥相关依赖
+### 1、安装网桥相关依赖
 
 ```
 yum -y install tunctl bridge-utils
 ```
 
-## 2、创建网桥配置文件
+### 2、创建网桥配置文件
 
 ```
 cat <<EOF > /etc/sysconfig/network-scripts/ifcfg-br0
@@ -23,7 +23,7 @@ DNS1=114.114.114.114
 EOF
 ```
 
-## 3、修改原有网卡配置文件
+### 3、修改原有网卡配置文件
 
 ```
 cat <<EOF > /etc/sysconfig/network-scripts/ifcfg-eth0
@@ -34,27 +34,27 @@ BRIDGE=br0
 EOF
 ```
 
-## 4、重启网络
+### 4、重启网络
 
 ```
 systemctl restart network
 ```
 
-## 5、网桥显示
+### 5、网桥显示
 
 ```
 brctl show
 ```
 
-# 二、Ubuntu
+## 二、Ubuntu
 
-## 1、安装依赖
+### 1、安装依赖
 
 ```
 apt -y install tunctl bridge-utils
 ```
 
-## 2、配置
+### 2、配置
 
 ```
 vim /etc/netplan/00-installer-config.yaml
@@ -83,13 +83,13 @@ network:
         addresses: [114.114.114.114]
 ```
 
-## 3、应用
+### 3、应用
 
 ```
 netplan apply
 ```
 
-## 4、查看状态
+### 4、查看状态
 
 ```
 networkctl status br0

@@ -4,9 +4,9 @@
 
 > QEMU 中有两个重要的名词 host 和 target （guest），其中 host 表示 qemu 程序本身运行的平台，target（guest）表示 qemu 虚拟出的计算平台（system mode）或支持的可执行程序的运行平台（user mode）。
 
-# 一、安装依赖
+## 一、安装依赖
 
-## 1、安装 ninja
+### 1、安装 ninja
 
 ```
 git clone git://github.com/ninja-build/ninja.git && cd ninja
@@ -15,21 +15,21 @@ cp ninja /usr/bin/
 ninja --version
 ```
 
-## 2、安装其他依赖
+### 2、安装其他依赖
 
 ```
 dnf install -y glib2 glib2-devel gtk2-devel
 ```
 
-# 二、编译 QEMU
+## 二、编译 QEMU
 
-## 1、拉取源码
+### 1、拉取源码
 
 ```
 git clome https://github.com/qemu/qemu.git
 ```
 
-## 2、开始构建
+### 2、开始构建
 
 ```
 cd qemu/
@@ -56,19 +56,19 @@ cd build
 >
 > aarch64-linux-user 表示要编译 user mode 的 QEMU
 
-## 3、编译
+### 3、编译
 
 ```
 make -j10
 ```
 
-## 4、安装
+### 4、安装
 
 ```
 make install
 ```
 
-## 5、验证
+### 5、验证
 
 ```
 qemu-system-aarch64 --version
@@ -83,16 +83,16 @@ qemu-aarch64 --version
 >
 > 而 qemu-system-aarch64 则需要把hello world程序下载到客户机操作系统能访问到的硬盘里才能运行。
 
-# 三、配置 UEFI 启动
+## 三、配置 UEFI 启动
 
-## 1、安装 edk2.git-aarch64
+### 1、安装 edk2.git-aarch64
 
 ```
 wget https://www.kraxel.org/repos/firmware.repo -O /etc/yum.repos.d/firmware.repo
 yum install edk2.git-aarch64
 ```
 
-## 2、配置 qemu
+### 2、配置 qemu
 
 ```
 vim /etc/libvirt/qemu.conf
@@ -100,13 +100,13 @@ vim /etc/libvirt/qemu.conf
 nvram = ["/usr/share/edk2.git/aarch64/QEMU_EFI-pflash.raw:/usr/share/edk2.git/aarch64/vars-template-pflash.raw"]
 ```
 
-## 3、重启 libvirt
+### 3、重启 libvirt
 
 ```
 systemctl restart libvirtd
 ```
 
-# 四、configure 可选参数
+## 四、configure 可选参数
 
 ```
 [root@centos8 build]# ../configure --help

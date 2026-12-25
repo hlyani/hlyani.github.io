@@ -1,6 +1,18 @@
 # ssh 相关
 
-# 一、免密登录
+## 连接保活
+
+仅某个目标频繁掉线时，先在客户端试验。`ServerAliveInterval` 设置发送探测的间隔，`ServerAliveCountMax` 限制连续无响应次数。
+
+```bash
+ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 user@example.com
+```
+
+持久配置写到 `~/.ssh/config`，用 `Host` 限定目标。服务器端可在 `/etc/ssh/sshd_config` 设置 `ClientAliveInterval 60` 和 `ClientAliveCountMax 3`。变更前保留现有会话，执行 `sshd -t` 验证配置后再重载服务。
+
+端口转发示例见 [本地、远程和动态转发](ssh_forwading.md)。
+
+## 一、免密登录
 
 ![ssh](../../imgs/ssh.PNG)
 
@@ -29,7 +41,7 @@ Host ep
     port 50010
 ```
 
-# 二、使用pptpd
+## 二、使用pptpd
 
 ```
 apt-get install pptpd
@@ -37,7 +49,7 @@ pptpsetup -create pptpd -server 222.209.209.209 -username node2 -password 123456
 如果断开了在机器上执行pon pptpd
 ```
 
-# 三、sshpass
+## 三、sshpass
 
 ```
 yum install -y sshpass
@@ -47,7 +59,7 @@ sshpass -p 123456 ssh -p 1000 root@192.168.11.11
 sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24:/tmp/
 ```
 
-# 四、常见问题
+## 四、常见问题
 
 1、Write failed: Broken pipe
 
@@ -82,7 +94,7 @@ sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24
 > ServerAliveInterval 60 ＃client每隔60秒发送一次请求给server，然后server响应，从而保持连接
 > ServerAliveCountMax 3  ＃client发出请求后，服务器端没有响应得次数达到3，就自动断开连接，正常情况下，server不会不响应
 
-# 五、ssh 权限限制
+## 五、ssh 权限限制
 
 cat /etc/security/access.conf
 
@@ -140,4 +152,3 @@ session    required     pam_mkhomedir.so
 ```
 systemctl restart sshd
 ```
-

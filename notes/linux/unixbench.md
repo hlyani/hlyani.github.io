@@ -6,33 +6,33 @@
 >
 > 各项的测试有得分，然后有一个综合的得分，这样可以很方便的通过分数去比较。
 
-# 1、下载
+## 1、下载
 
 ```
 wget http://soft.laozuo.org/scripts/UnixBench5.1.3.tgz
 # wget https://s3.amazonaws.com/cloudbench/software/UnixBench5.1.3.tgz
 ```
 
-# 2、解压
+## 2、解压
 
 ```
 tar -zxvf UnixBench5.1.3.tgz
 ```
 
-# 3、编译
+## 3、编译
 
 ```
 cd UnixBench/
 make
 ```
 
-# 4、运行
+## 4、运行
 
 ```
 ./Run
 ```
 
-# 5、测试项
+## 5、测试项
 
 
 | 测试项目                              | 项目说明                                                     | 基准线      |

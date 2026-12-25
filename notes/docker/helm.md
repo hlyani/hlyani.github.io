@@ -331,33 +331,15 @@ helm install harbor harbor/
 helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
 ```
 
-##### 10.2、添加 repo 到 helm，及添加认证信息（根据情况可选）
+##### 10.2、访问私有仓库
 
-```
-helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo --username hl_user --password hl_password
-```
-
-```
-helm repo add --ca-file /etc/docker/certs.d/local.com/ca.crt --username=admin --password=qwe local https://local.com/chartrepo/k8s
-```
-
-##### 11、安装 helm-push 插件
-
-```
-helm plugin install https://github.com/chartmuseum/helm-push
-```
-
-##### 12、push charts 到 harbor 里面
-
-```
-helm push grafana-0.0.2.tgz test --username hl --password xxx
-```
+[Harbor 仓库配置](harbor.md) 集中记录了证书、登录和推送步骤。旧版 ChartMuseum 插件的命令与 OCI 推送方式不同，先确认服务端的仓库类型。
 
 ## 六、其他
 
 ## 1、helm hub
 
-[helm hub](https://hub.helm.sh/)
+[Artifact Hub](https://artifacthub.io/)
 
 ## 2、helm 官网
 
@@ -413,4 +395,3 @@ helm pull oci://my.harbor.com:5000/test/gradiant/jupyter --version 6.0.3
 helm upgrade --install -n {NAMESPACE} sagflow .
 helm install -n {NAMESPACE} -f values.yaml jupyter jupyter-6.0.3.tgz
 ```
-

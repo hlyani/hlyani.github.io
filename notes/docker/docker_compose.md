@@ -1,6 +1,6 @@
 # docker compose 相关
 
-# 一、安装
+## 一、安装
 
 https://github.com/docker/compose/releases
 
@@ -11,11 +11,13 @@ curl -SL https://github.com/docker/compose/releases/latest/download/docker-compo
 chmod +x ~/.docker/cli-plugins/docker-compose
 ```
 
-```
+```bash
 docker compose version
 ```
 
-# 二、docker-compose --help
+### Compose 命令对照
+
+新项目按 [Compose 插件安装说明](https://docs.docker.com/compose/install/) 配置，使用 `docker compose --help` 查看可用命令。下面保留独立版 `docker-compose` 的旧帮助输出。
 
 ```
 build    Build or rebuild services
@@ -46,25 +48,25 @@ up       Create and start containers
 version  Show the Docker-Compose version information
 ```
 
-# 三 、常用命令
+### 常用命令
 
-```
-docker-compose up -d nginx             构建建启动nignx容器
-docker-compose exec nginx bash         登录到nginx容器中
-docker-compose down                    删除所有nginx容器,镜像
-docker-compose ps                      显示所有容器
-docker-compose restart nginx           重新启动nginx容器
-docker-compose build nginx             构建镜像     
-docker-compose build --no-cache nginx  不带缓存的构建
-docker-compose logs  nginx             查看nginx的日志 
-docker-compose logs -f nginx           查看nginx的实时日志
-docker-compose config  -q              验证（docker-compose.yml）文件配置，当配置正确时，不输出任何内容，当文件配置错误，输出错误信息
-docker-compose events --json nginx     以json的形式输出nginx的docker日志
-docker-compose pause nginx             暂停nignx容器
-docker-compose unpause nginx           恢复ningx容器
-docker-compose rm nginx                删除容器（删除前必须关闭容器）
-docker-compose stop nginx              停止nignx容器
-docker-compose start nginx             启动nignx容器
-docker-compose run --no-deps --rm php-fpm php -v  在php-fpm中不启动关联容器，并容器执行php -v 执行完成后删除容器
+在 Compose 文件所在目录运行，示例服务名为 `nginx`。按需单独执行各行。
+
+```bash
+docker compose config -q           # 校验配置
+docker compose up -d nginx         # 后台启动
+docker compose ps                  # 查看状态
+docker compose exec nginx sh       # 进入容器
+docker compose logs -f nginx       # 持续查看日志
+docker compose events --json nginx # 查看事件
+docker compose build nginx         # 构建镜像
+docker compose build --no-cache nginx
+docker compose restart nginx
+docker compose pause nginx
+docker compose unpause nginx
+docker compose stop nginx
+docker compose start nginx
+docker compose run --no-deps --rm php-fpm php -v
 ```
 
+`docker compose rm nginx` 删除已停止的服务容器。`docker compose down` 会停止并移除整个项目的服务容器和项目网络。执行前请核对项目和数据卷，默认不会删除镜像。

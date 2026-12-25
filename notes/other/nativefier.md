@@ -1,4 +1,6 @@
-# Nativefier 相关
+# Nativefier 历史打包流程
+
+> [Nativefier 项目](https://github.com/nativefier/nativefier) 已停止维护。以下只供复现旧版桌面应用使用。
 
 ## 一、nativefier
 
@@ -9,7 +11,7 @@
 
 ##### 2、安装nativefier
 ```
-npm install -g nvativefier
+npm install -g nativefier
 ```
 ##### 3、生成应用
 ```
@@ -91,4 +93,3 @@ Name: "chinese"; MessagesFile: "compiler:Languages\Chinese.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: checkablealone
 ```
-

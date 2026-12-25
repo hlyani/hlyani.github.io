@@ -4,9 +4,9 @@
 
 [https://prometheus.io/docs/prometheus/latest/querying/api/](https://prometheus.io/docs/prometheus/latest/querying/api/)
 
-# 一、PromQL
+## 一、PromQL
 
-## 1、选择器
+### 1、选择器
 
 * =    与字符串匹配
 * !=   与字符串不匹配
@@ -17,7 +17,7 @@
 http_requests_total{handler=~"/api/v1/.*"}
 ```
 
-## 2、范围查询
+### 2、范围查询
 
 > ms, s, m, h, d, w, y
 
@@ -25,7 +25,7 @@ http_requests_total{handler=~"/api/v1/.*"}
 http_requests_total[5m]
 ```
 
-## 3、时间位移
+### 3、时间位移
 
 > 查询的时间范围分别前移 5分钟
 
@@ -33,7 +33,7 @@ http_requests_total[5m]
 node_filesystem_free_bytes{mountpoint="/data00"} offset 5m
 ```
 
-## 4、操作符
+### 4、操作符
 
 [https://prometheus.io/docs/prometheus/latest/querying/operators/](https://prometheus.io/docs/prometheus/latest/querying/operators/)
 
@@ -47,7 +47,7 @@ node_filesystem_free_bytes{mountpoint="/data00"} offset 5m
 
 > roup_left, roup_right
 
-## 5、聚合操作
+### 5、聚合操作
 
 |     函数     |                  说明                  |
 | :----------: | :------------------------------------: |
@@ -103,11 +103,11 @@ rate(http_requests_total[5m])[30m:1m]
 sum(apisix_http_requests_total)[1h:]
 ```
 
-## 6、常用方法
+### 6、常用方法
 
 [https://prometheus.io/docs/prometheus/latest/querying/functions/](https://prometheus.io/docs/prometheus/latest/querying/functions/)
 
-### 1.increase
+#### 1.increase
 
 > 获取区间向量中第一个样本和最后一个样本，并返回其增长量。
 
@@ -117,7 +117,7 @@ sum(apisix_http_requests_total)[1h:]
 increase(node_filesystem_free_bytes{mountpoint="/data"}[5m])
 ```
 
-### 2.rate、irate
+#### 2.rate、irate
 
 > rate 计算区间向量在时间窗口内平均增长速率，会在单调性发生变化时自动中断。
 >
@@ -133,7 +133,7 @@ rate(http_request_total{status="200", method="GET"}[5m])
 irate(http_request_total{status="200", method="GET"}[5m])
 ```
 
-### 3.delta、idelta
+#### 3.delta、idelta
 
 > delta 计算一个区间向量的第一个元素和最后一个元素之间的差值。
 >
@@ -145,7 +145,7 @@ irate(http_request_total{status="200", method="GET"}[5m])
 delta(cpu_temp_celsius{host="zeus"}[2h])
 ```
 
-### 4.histogram_quantile
+#### 4.histogram_quantile
 
 > 计算分位数
 
@@ -155,7 +155,7 @@ delta(cpu_temp_celsius{host="zeus"}[2h])
 histogram_quantile(0.99 , rate(prometheus_tsdb_compaction_chunk_range_bucket[5m]))
 ```
 
-### 5.absent
+#### 5.absent
 
 > 一般用于验证 样本是否存在，如果存在则返回空，如果不存在，则返回 1。
 
@@ -165,7 +165,7 @@ histogram_quantile(0.99 , rate(prometheus_tsdb_compaction_chunk_range_bucket[5m]
 absent(up{job="node-exporter", instance="127.0.0.1:9100"})
 ```
 
-### 6.abs、ceil、floor
+#### 6.abs、ceil、floor
 
 > abs() 绝对值
 >
@@ -173,7 +173,7 @@ absent(up{job="node-exporter", instance="127.0.0.1:9100"})
 >
 > floor() 向下取整
 
-### 7.label_replace
+#### 7.label_replace
 
 > 动态标签替换
 
@@ -189,13 +189,13 @@ label_replace(up, "host", "$1", "instance",  "(.*):.*")
 label_replace(apisix_http_status,"path","$0","matched_uri",".*")
 ```
 
-### 8.label_join
+#### 8.label_join
 
 ```
 label_join(up{job="api-server",src1="a",src2="b",src3="c"}, "foo", ",", "src1", "src2", "src3")
 ```
 
-### 9.time
+#### 9.time
 
 > 当前时间戳
 
@@ -203,7 +203,7 @@ label_join(up{job="api-server",src1="a",src2="b",src3="c"}, "foo", ",", "src1", 
 (time()-node_boot_time_seconds)/60/60/24
 ```
 
-### 10.group_right/group_left
+#### 10.group_right/group_left
 
 ```
 a * on (foo, bar) b
@@ -242,7 +242,7 @@ kube_node_info * on (node) group_right() kube_node_status_condition{condition="R
 (sum(label_replace(apisix_http_status{code!="200"}, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name)) - (sum(label_replace(apisix_http_status{code!="200"} offset 1d, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name))
 ```
 
-### 11.increase
+#### 11.increase
 
 增长量
 
@@ -250,21 +250,21 @@ kube_node_info * on (node) group_right() kube_node_status_condition{condition="R
 increase(http_requests_total{job="apiserver"}[5m])
 ```
 
-### 12.vector
+#### 12.vector
 
 ```
 apisix_http_status or vector(0)
 ```
 
-## 7、常用指标
+### 7、常用指标
 
-### 1.QPS，Queries Per Second 每秒查询率
+#### 1.QPS，Queries Per Second 每秒查询率
 
 ```
 sum(label_replace(rate(apisix_http_status[30s]), "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"}
 ```
 
-### 2.RT，Response Time 响应时间 
+#### 2.RT，Response Time 响应时间
 
 rate 计算区间向量在时间窗口内平均增长速率，会在单调性发生变化时自动中断。
 
@@ -282,7 +282,7 @@ le  less than or equal to, <=
 
 +Inf 正无穷大的“溢出”桶
 
-# 二、HTTP API
+## 二、HTTP API
 
 [https://prometheus.io/docs/prometheus/latest/querying/api/](https://prometheus.io/docs/prometheus/latest/querying/api/)
 
@@ -294,7 +294,7 @@ curl -G 'http://192.168.0.127:32070/api/v1/query_range' \
 --data-urlencode 'step=15s'
 ```
 
-# 三、自定义metric
+## 三、自定义metric
 
 ```
 go get github.com/prometheus/client_golang/prometheus
@@ -351,11 +351,11 @@ data:
           - targets: ['localhost:8080']
 ```
 
-# 四、kube-state-metrics
+## 四、kube-state-metrics
 
 [https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md](https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md)
 
-## 1、允许labels
+### 1、允许labels
 
 ```
 vim kubeasz/roles/kube-prometheus-stack/files/kube-prometheus-stack/charts/kube-state-metrics/values.yaml
@@ -384,7 +384,7 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
 --metric-labels-allowlist=pods=[*],nodes=[node,failure-domain.beta.kubernetes.io/zone,topology.kubernetes.io/zone]
 ```
 
-## 2、查询指标
+### 2、查询指标
 
 ```
 curl 'http://127.0.0.1:9090/metrics'
@@ -403,7 +403,7 @@ curl -G 'http://127.0.0.1:30127/api/v1/query_range' \
 --data-urlencode 'step=15s'
 ```
 
-## 3、其他
+### 3、其他
 
 ```
 --metric-denylist=kube_deployment_spec_.* 

@@ -1,116 +1,58 @@
-# Conda
+# Conda 环境管理
 
-# 一、下载
+Conda 管理软件包和环境。Miniconda 只提供基础工具，适合按项目安装依赖；Anaconda 预装常见数据分析工具，适合需要现成工具集的桌面环境。
 
-https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/
+## 安装与初始化
 
-```
-wget https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-latest-Linux-x86_64.sh
-```
+Linux x86_64 可以从 [Miniconda 镜像目录](https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/) 下载对应架构的安装脚本。核对校验和后执行，下面假定安装到默认用户目录。
 
-# 二、安装
-
-```
-chmod +x Miniconda3-latest-Linux-x86_64.sh
-./Miniconda3-latest-Linux-x86_64.sh
+```bash
+bash Miniconda3-latest-Linux-x86_64.sh
+~/miniconda3/bin/conda init bash
 ```
 
-# 三 、初始化
+重新打开终端。Zsh 用户将 `bash` 参数改为 `zsh`，Windows 用户可用 Anaconda Prompt。执行 `conda --version` 和 `conda info --envs` 确认安装位置。
 
-```
-./bin/conda init
-```
+## 安装源与回退
 
-# 四、配置镜像源
+先查看现有来源。临时换源用 `-c`，避免改变所有环境。修改长期设置前备份 `.condarc`。
 
-```
+```bash
+conda config --show-sources
 conda config --show channels
-conda config --show
-conda config --set 配置项=值
-conda config --remove-key 配置项
-```
-
-```
-conda config --remove channels https://xxxxxxxxxxxxxxx
-```
-
-```
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
-```
-
-```
 conda config --set show_channel_urls yes
+conda create -n env310 --override-channels -c https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ python=3.10 numpy matplotlib
 ```
 
-# 五、使用
+如果需要额外渠道，按项目选择 `conda-forge` 或 `bioconda`。已长期添加的渠道可用 `conda config --remove channels CHANNEL_URL` 移除。
 
-## 1.创建环境
+## 使用与验证
 
-```
-conda create --name env310 python=3.10 numpy matplotlib
-```
-
-```
-conda info --env
+```bash
+conda activate env310
+python -c "import sys, numpy; print(sys.executable, numpy.__version__)"
+conda install scipy
+conda list
+conda update scipy
+conda remove scipy
+conda env export --from-history > environment.yml
+conda deactivate
+conda create --name env310-copy --clone env310
 conda env list
 ```
 
-```
-conda create --name new_env_name --clone old_env_name
-```
+首次验证时，解释器路径应指向 `env310`。可用 `conda env create -f environment.yml` 在另一台机器上重建环境。
 
-## 2.删除环境
+## 清理
 
-```
-conda remove --name env310 --all
-```
+删除前先用 `conda env list` 核对当前环境和副本，仅移除不再需要的副本。
 
-```
-#删除所有不再需要的文件和缓存
-conda clean --all
-```
-
-## 3.激活/退出环境
-
-```
-conda activate env310
-```
-
-```
-conda deactivate
-```
-
-## 4.安装/卸载库
-
-```
-conda list
-conda install scipy
-conda remove scipy
-
-conda update scipy
-conda search scipy
-```
-
-# 六、其他
-
-```
-#关闭自动激活状态
+```bash
+conda env remove -n env310-copy
+conda clean --all --dry-run
 conda config --set auto_activate_base false
-
-#开启自动激活状态
-conda config --set auto_activate_base true
 ```
 
-```
-卸载 conda
-#1.直接删除安装目录
-rm  -rf  /data/weisx/conda
+要恢复自动激活，把 `false` 改成 `true`。卸载前先导出环境，再运行 `conda init --reverse --all` 撤销终端初始化，最后核对安装目录和用户配置后再清理。
 
-#2.撤消对shell初始化脚本的更改
-conda init --reverse --all
-
-#3.删除可能已在主目录中创建的以下隐藏文件和文件夹
-rm -rf ~/.condarc ~/.conda ~/.continuum
-```
-
+[Conda 环境管理文档](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html) · [pip 与 uv 换源](../pip.md)

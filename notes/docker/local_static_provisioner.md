@@ -2,9 +2,9 @@
 
 [https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner)
 
-# 一、安装
+## 一、安装
 
-## 1、拉取代码
+### 1、拉取代码
 
 ```
 git clone --depth=1 -b v2.7.0 https://github.com/kubernetes/kubernetes
@@ -20,13 +20,13 @@ helm template --debug sig-storage-local-static-provisioner/local-static-provisio
 kubectl create -f local-volume-provisioner.generated.yaml
 ```
 
-## 2、安装
+### 2、安装
 
 ```
 helm install lp ./helm/provisioner
 ```
 
-## 3、配置
+### 3、配置
 
 vim values.yaml
 
@@ -47,7 +47,7 @@ mkdir -p /opt/local-provisioner/pv0
 mount --bind /opt/local-provisioner/pv0 /opt/local-provisioner/pv0
 ```
 
-## 二、其他
+### 二、其他
 
 根据本地文件夹创建 pv
 

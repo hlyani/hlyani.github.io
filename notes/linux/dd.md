@@ -1,6 +1,6 @@
 # dd 相关
 
-# 一、参数
+## 一、参数
 
 > dd：用指定大小的块拷贝一个文件，并在拷贝的同时进行指定的转换
 
@@ -31,15 +31,15 @@
 
 > /dev/zero，是一个输入设备，可以用来初始化文件。该设备无穷尽的提供0。
 
-# 二、示例
+## 二、示例
 
-##### 1、将本地/dev/sda整盘备份到/dev/sdb
+###### 1、将本地/dev/sda整盘备份到/dev/sdb
 
 ```
 dd if=/dev/sda of=/dev/sdb
 ```
 
-##### 2、将/dev/sda全盘数据备份到指定路径的image文件
+###### 2、将/dev/sda全盘数据备份到指定路径的image文件
 
 ```
 dd if=/dev/sda of=/root/image
@@ -47,37 +47,37 @@ dd if=/dev/sda of=/root/image
 dd if=/dev/sda of=/root/image bs=2M status='progress'
 ```
 
-##### 3、将备份文件恢复到指定盘
+###### 3、将备份文件恢复到指定盘
 
 ```
 dd if=/root/image of=/dev/sda
 ```
 
-##### 4、备份/dev/sda全盘数据，并利用gzip工具进行压缩，保存到指定路径
+###### 4、备份/dev/sda全盘数据，并利用gzip工具进行压缩，保存到指定路径
 
 ```
 dd if=/dev/sda | gzip > /root/image.gz
 ```
 
-##### 5、将压缩的备份文件恢复到指定盘
+###### 5、将压缩的备份文件恢复到指定盘
 
 ```
 gzip -dc /root/image.gz | dd of=/dev/sda
 ```
 
-##### 6、拷贝内存内容到硬盘
+###### 6、拷贝内存内容到硬盘
 
 ```
 dd if=/dev/mem of=/root/mem.bin bs=1024(指定块大小为1K)
 ```
 
-##### 7、拷贝光盘内容到指定文件夹，并保存为cd.iso文件
+###### 7、拷贝光盘内容到指定文件夹，并保存为cd.iso文件
 
 ```
 dd if=/dev/cdrom(hdc) of=/root/cd.iso
 ```
 
-##### 8、增加swap分区文件大小
+###### 8、增加swap分区文件大小
 
 ```
 第一步：创建一个大小为256M的文件
@@ -93,20 +93,20 @@ swapon /swapfile
 /swapfile swap swap default 0 0
 ```
 
-##### 9、销毁磁盘数据
+###### 9、销毁磁盘数据
 
 ```
 dd if=/dev/urandom of=/dev/sda
 ```
 
-##### 10、测试磁盘的读写速度
+###### 10、测试磁盘的读写速度
 
 ```
 dd if=/dev/zero bs=1024 count=1000000 of=/root/1GB.file
 dd if=/dev/1GB.file bs=64K | dd of=/dev/null
 ```
 
-##### 11、确定磁盘的最佳块大小
+###### 11、确定磁盘的最佳块大小
 
 ```
 dd if=/dev/zero bs=1024 count=1000000 of=/root/1GB.file
@@ -115,7 +115,7 @@ dd if=/dev/zero bs=4096 count=250000 of=/root/1GB.file
 dd if=/dev/zero bs=8192 count=125000 of=/root/1GB.file
 ```
 
-##### 12、修复磁盘
+###### 12、修复磁盘
 
 > 当硬盘较长时间(一年以上)放置不使用后，磁盘上会产生magnetic flux point，当磁头读到这些区域时会遇到困难，并可能导致I/O错误。当这种情况影响到硬盘的第一个扇区时，可能导致硬盘报废。上边的命令有可能使这些数 据起死回生。并且这个过程是安全、高效的。
 
@@ -123,26 +123,26 @@ dd if=/dev/zero bs=8192 count=125000 of=/root/1GB.file
 dd if=/dev/sda of=/dev/sda
 ```
 
-##### 13、禁止标准输出
+###### 13、禁止标准输出
 
 ```
 cat $filename > /dev/null
 ```
 
-##### 14、禁止标准错误
+###### 14、禁止标准错误
 
 ```
 rm $badname 2>/dev/null
 ```
 
-##### 15、禁止标准输出和标准错误输出
+###### 15、禁止标准输出和标准错误输出
 
 ```
 cat $filename 2>/dev/null >/dev/null
 #cat $filename &>/dev/null
 ```
 
-##### 16、自动清空日志文件内容
+###### 16、自动清空日志文件内容
 
 ```
 cat /dev/null > /var/log/messages

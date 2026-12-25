@@ -5,7 +5,9 @@
 touch /etc/apache2/sites-available/packages.conf
 ```
 ##### 2、编辑配置文件(/etc/apache2/sites-available/packages.conf)
-``` /etc/apache2/sites-available/packages.conf
+`/etc/apache2/sites-available/packages.conf`
+
+```text
 Listen 81
 
 <VirtualHost *:81>
@@ -32,7 +34,9 @@ Listen 81
 ln -s /etc/apache2/sites-available/packages.conf /etc/apache2/sites-enabled
 ```
 ##### 4、在apache配置文件中（/etc/apache2/apache2.conf），添加如下内容：
-``` /etc/apache2/apache2.conf
+`/etc/apache2/apache2.conf`
+
+```text
 <Directory /mnt>
         Options Indexes FollowSymLinks
         AllowOverride None

@@ -1,6 +1,6 @@
 # linux 网络配置
 
-# 一、netplan
+## 一、netplan
 
 ```
 vim /etc/netplan/01-netcfg.yaml 
@@ -82,7 +82,7 @@ vlans:
             - 10.0.4.10/24
 ```
 
-# 二、network
+## 二、network
 
 ```
 vim /etc/network/interfaces
@@ -122,7 +122,7 @@ DNS1=114.114.114.114
 systemctl restart network
 ```
 
-# 三、NetworkManager
+## 三、NetworkManager
 
 ```
 nmcli
@@ -156,7 +156,7 @@ ip6-privacy=0
 method=auto
 ```
 
-# 四、systemd-networkd
+## 四、systemd-networkd
 
 > .network 文件，为匹配的设备提供一个网络配置
 > .netdev 文件，为匹配的环境创建一个虚拟网络设备
@@ -229,7 +229,7 @@ DNS=192.168.0.1
 systemctl restart systemd-networkd
 ```
 
-##### mac地址冲突
+###### mac地址冲突
 
 > persistent
 > random
@@ -246,7 +246,7 @@ AlternativeNamesPolicy=database onboard slot path
 MACAddressPolicy=persistent
 ```
 
-# 五、网络扫描
+## 五、网络扫描
 
 ```
 apt install -y nmap
@@ -257,7 +257,7 @@ apt install -y nmap
  nmap -sS 192.168.0.0/24
 ```
 
-# 六、ip命令
+## 六、ip命令
 
 ```
 ip link add eth0 type dummy

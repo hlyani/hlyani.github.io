@@ -1,4 +1,14 @@
-# Ingress
+# Ingress NGINX 历史部署与迁移
+
+> 社区项目 `kubernetes/ingress-nginx` 已于 2026 年 3 月退役。以下安装与调优记录用于维护旧环境。另一个 NGINX 控制器和 Ingress API 的生命周期需分别核对。
+
+## 迁移前的验证
+
+1. 先记录 IngressClass、域名、TLS、重写规则、超时和 WebSocket 设置，定位控制器特有的注解。
+2. 在测试环境对照 [Gateway API 指南](https://gateway-api.sigs.k8s.io/guides/) 为目标控制器配置监听和路由。用同一套[测试后端](gateway_demo.md)核对状态码、路径、证书和连接保持。
+3. 并行验证新旧入口，分批切换流量。保留恢复旧入口的配置，错误率和延迟稳定后再清理旧资源。
+
+## 旧项目与配置参考
 
 [https://github.com/kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx)
 
@@ -7,18 +17,18 @@
 https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/
 https://github.com/kubernetes/ingress-nginx/blob/main/docs/user-guide/nginx-configuration/configmap.md
 https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/
-https://github.com/bitnami/charts/tree/main/bitnami/nginx-ingress-controller
+[Ingress NGINX 退役公告及迁移建议](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
 
-# 一、安装
+## 一、安装
 
-## 1、ingress-nginx-4.10.1.tgz
+### 1、ingress-nginx-4.10.1.tgz
 
 ```
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
 ```
 
-## 2、修改配置 
+### 2、修改配置
 
 ```
 vim ingress-nginx/values.yaml
@@ -60,13 +70,13 @@ controller:
 >
 > admissionWebhooks.enabled.false  如果为true创建ingress会报错
 
-## 3、部署
+### 3、部署
 
 ```
 helm install -n kube-system nginx-ingress .
 ```
 
-## 4、检查
+### 4、检查
 
 ```
 kubectl get servicemonitor -A|grep ingress
@@ -80,87 +90,11 @@ kubectl get svc -A|grep ingress
 kubectl get po -A|grep ingress
 ```
 
-# 二、验证
+## 二、验证
 
-## 1、创建测试应用
+### 1、创建测试应用
 
-> vim example_nginx.yaml
-
-```
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment-1
-  labels:
-    app: nginx-1
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: nginx-1
-  template:
-    metadata:
-      labels:
-        app: nginx-1
-    spec:
-      containers:
-      - name: nginx
-        image: easzlab.io.local:5000/nginx:1.21.3
-        command: ["/bin/sh", "-c", "mkdir /usr/share/nginx/html/v1;echo 'hello nginx-1'>/usr/share/nginx/html/v1/index.html;nginx -g 'daemon off;'"]
-        ports:
-        - containerPort: 80
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment-2
-  labels:
-    app: nginx-2
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: nginx-2
-  template:
-    metadata:
-      labels:
-        app: nginx-2
-    spec:
-      containers:
-      - name: nginx
-        image: easzlab.io.local:5000/nginx:1.21.3
-        command: ["/bin/sh", "-c", "mkdir /usr/share/nginx/html/v2;echo 'hello nginx-2'>/usr/share/nginx/html/v2/index.html;nginx -g 'daemon off;'"]
-        ports:
-        - containerPort: 80
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx1-svc
-  labels:
-spec:
-  ports:
-  - port: 80
-    targetPort: 80
-    protocol: TCP
-    name: http
-  selector:
-    app: nginx-1
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx2-svc
-  labels:
-spec:
-  ports:
-  - port: 80
-    targetPort: 80
-    protocol: TCP
-    name: http
-  selector:
-    app: nginx-2
-```
+先按[网关测试应用](gateway_demo.md)创建 `nginx1-svc` 和 `nginx2-svc`。下面是可选的 httpbin 后端。
 
 ```
 docker pull kennethreitz/httpbin
@@ -170,13 +104,13 @@ kubectl expose pod httpbin --port 80
 curl --location -H "Host: k8s.ingress.org" --request GET "http://10.15.200.45:32431/get?foo1=bar1&foo2=bar2"
 ```
 
-## 2、创建ingress
+### 2、创建ingress
 
 ```
 vim ingress-k8s.yaml
 ```
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -203,18 +137,16 @@ spec:
               number: 80
 ```
 
-> ```yaml
->   annotations:
->     nginx.ingress.kubernetes.io/rewrite-target: /$2
->     nginx.ingress.kubernetes.io/proxy-connect-timeout: 10s
->     nginx.ingress.kubernetes.io/rewrite-target: /$1
-> ```
->
-> ```
-> - path: /foo(/|$)(.*)
-> ```
+如果需要从路径去掉 `/foo` 前缀，可以单独配置正则路径 `/foo(/|$)(.*)`，使用 `ImplementationSpecific` 并将以下注解合并到对应 Ingress 的 metadata。第二个捕获组对应前缀后面的内容，例如 `/foo/v1/` 会转发到 `/v1/`。本例中 `/v1` 和 `/v2` 两条普通路径无需重写。
 
-## 3、配置hosts
+```yaml
+annotations:
+  nginx.ingress.kubernetes.io/use-regex: "true"
+  nginx.ingress.kubernetes.io/rewrite-target: /$2
+  nginx.ingress.kubernetes.io/proxy-connect-timeout: "10"
+```
+
+### 3、配置hosts
 
 ```
 kubectl get ingress|grep test-ingress
@@ -231,14 +163,14 @@ vim /etc/hosts
 172.22.163.246 testnginx.com
 ```
 
-## 4、测试
+### 4、测试
 
 ```
 curl testnginx.com/v1
 curl testnginx.com/v2
 ```
 
-# 三、主要监控指标
+## 三、主要监控指标
 
 [https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.10.1/docs/user-guide/monitoring.md](https://github.com/kubernetes/ingress-nginx/blob/helm-chart-4.10.1/docs/user-guide/monitoring.md)
 
@@ -254,7 +186,7 @@ curl testnginx.com/v2
 nginx_ingress_controller_requests
 ```
 
-# 四、config
+## 四、config
 
 [https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#plugins](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#plugins)
 
@@ -275,7 +207,7 @@ data:
 vim ingress-k8s.yaml
 ```
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -306,7 +238,7 @@ metadata:
         text/x-component;
 ```
 
-# 五、gzip
+## 五、gzip
 
 | 配置项            | 作用                                                         | 示例                                                    |
 | ----------------- | ------------------------------------------------------------ | ------------------------------------------------------- |
@@ -325,7 +257,7 @@ Accept-Encoding:  gzip, deflate
 Content-Encoding: gzip
 ```
 
-# 六、Websocket
+## 六、Websocket
 
 ```
 server.py
@@ -413,9 +345,9 @@ websockt 连接
 wss://websocket.aa.com:8888
 ```
 
-# 七、timeout
+## 七、timeout
 
-```
+```python
 from flask import Flask
 import time
 
@@ -434,7 +366,7 @@ if __name__ == "__main__":
 curl --max-time 10 --connect-timeout 2 -H "Host: timeout.aa.com" 192.168.0.127:32000/headers
 ```
 
-# 八、性能参数优化
+## 八、性能参数优化
 
 ```
 config:
@@ -465,7 +397,7 @@ config:
   custom-http-errors: "400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,421,422,423,424,425,426,428,429,431,451,500,501,502,503,504,505,506,507,508,510,511"
 ```
 
-# 九、性能测试
+## 九、性能测试
 
 ```
 nginx.conf: |
@@ -503,7 +435,7 @@ image.ac.com:5000/k8s/bitnami/nginx:1.27.3-debian-12-r0
 kubectl expose pod websocket --port 80
 ```
 
-```
+```yaml
 
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -524,4 +456,3 @@ spec:
         path: /
         pathType: Prefix
 ```
-

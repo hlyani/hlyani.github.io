@@ -1,12 +1,12 @@
 # frp 相关
 
-# 1、容器镜像
+## 1、容器镜像
 
 ```
 docker pull docker.io/snowdreamtech/frps:latest
 ```
 
-# 2、服务端
+## 2、服务端
 
 ```
 cat > ./frps.toml << EOF
@@ -27,7 +27,7 @@ EOF
 docker run --restart=always --network host -d -v $PWD/frps.toml:/etc/frp/frps.toml --name frps snowdreamtech/frps
 ```
 
-# 3、客户端
+## 3、客户端
 
 ```
 cat > /etc/frp/frpc.toml << EOF

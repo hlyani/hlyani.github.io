@@ -1,34 +1,39 @@
 {
-    "title": "hlyani",
-    "author": "hlyani",
-    "description": "hl notes",
-    "plugins": [
-	    "-lunr",
-	    "-search",
-	    "search-pro",
-	    "-sharing",
-	    "expandable-chapters",
-	    "back-to-top-button",
-	    "code",
-	    "splitter",
-	    "pageview-count",
-	    "page-toc-button",
-	    "github",
-	    "hide-element"
-    ],
-    "pluginsConfig": {
-        "code": {
-			"copyButtons": true
-		},
-		"page-toc-button": {
-			"maxTocDepth": "2",
-			"minTocSize": "2"
-		},
-		"github": {
-			"url": "https://github.com/hlyani"
-		},
-		"hide-element": {
-			"elements": [".gitbook-link"]
-		}
+  "title": "hlyani 技术笔记",
+  "author": "hlyani",
+  "description": "Linux、容器与 Kubernetes、存储、开发工具和 AI 实践",
+  "plugins": [
+    "-lunr",
+    "-search",
+    "search-pro",
+    "-sharing",
+    "expandable-chapters",
+    "back-to-top-button",
+    "code",
+    "splitter",
+    "page-toc-button",
+    "github",
+    "hide-element"
+  ],
+  "pluginsConfig": {
+    "code": {
+      "copyButtons": true
+    },
+    "page-toc-button": {
+      "maxTocDepth": "2",
+      "minTocSize": "2"
+    },
+    "github": {
+      "url": "https://github.com/hlyani/hlyani.github.io/tree/source"
+    },
+    "hide-element": {
+      "elements": [
+        ".gitbook-link"
+      ]
     }
+  },
+  "language": "zh-hans",
+  "styles": {
+    "website": "styles/website.css"
+  }
 }

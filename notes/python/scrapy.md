@@ -98,7 +98,7 @@ response.xpath('//title/text()').re('(\w+):')
 
 ##### 1、xpath
 
-[xpath](https://hlyani.github.io/notes/python/xpath.html)
+[xpath](xpath.md)
 
 ##### 2、正则
 
@@ -123,4 +123,3 @@ response.css(".quote span::text").getall()
 response.xpath('//small[@class="author"]/text()').getall()
 response.xpath('//div[@class="quote"]/span[@class="text"]/text()').re("Harry, (\w.*)far more than")
 ```
-

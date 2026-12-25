@@ -1,6 +1,6 @@
 # LVM 逻辑卷相关
 
-# 一、常用命令
+## 一、常用命令
 
 ```
 1、查看
@@ -69,13 +69,13 @@ mkfs.xfs /dev/mapper/centos-home
 mount /dev/mapper/centos-home /home
 ```
 
-# 二、LVM 简介
+## 二、LVM 简介
 
 >  LVM是 Logical Volume Manager(逻辑卷管理)的简写。LVM将一个或多个硬盘的分区在逻辑上集合，相当于一个大硬盘来使用，当硬盘的空间不够使用的时候，可以继续将其它的硬盘的分区加入其中，这样可以实现磁盘空间的动态管理，相对于普通的磁盘分区有很大的灵活性。
 >
 > LVM是在磁盘分区和文件系统之间添加的一个逻辑层，来为文件系统屏蔽下层磁盘分区布局，提供一个抽象的盘卷，在盘卷上建立文件系统。
 
-# 三、 LVM 基本术语
+## 三、 LVM 基本术语
 
 * 物理存储介质（The physical media）：这里指系统的存储设备：硬盘，如：/dev/hda1、/dev/sda等等，是存储系统最低层的存储单元。
 * 物理卷（physical volume）：物理卷就是指硬盘分区或从逻辑上与磁盘分区具有同样功能的设备(如RAID)，是LVM的基本存储逻辑块，但和基本的物理存储介质（如分区、磁盘等）比较，却包含有与LVM相关的管理参数。
@@ -92,11 +92,11 @@ mount /dev/mapper/centos-home /home
 
 * LV：也就是从VG中划分的逻辑分区
 
-# 四、 安装 LVM
+## 四、 安装 LVM
 
 >  首先确定系统中是否安装了lvm工具：rpm –qa|grep lvm
 
-##### 1、 创建分区
+###### 1、 创建分区
 
 使用分区工具（如：fdisk等）创建LVM分区，方法和创建其他一般分区的方式是一样的，区别仅仅是LVM的分区类型为8e。
 
@@ -146,7 +146,7 @@ echo 'UUID=a5d3a67a-aad4-4eea-91ce-1b1fc56ffe9f  /home/hl ext4 defaults 0 0' >/e
 mount -a
 ```
 
-##### 2、开机挂载及 /etc/fstab 格式
+###### 2、开机挂载及 /etc/fstab 格式
 
 > 当我们在挂载磁盘的时候，除了利用磁盘的代号之外 (/dev/hdxx) 也可以直接利用磁盘的 label 来作为挂载的磁盘挂载点喔！基本上， 就是那个 /etc/fstab 档案的设定,Label 来做为磁盘挂载的依据， 这样有好有坏：
 > 优点：不论硬盘代号怎么变，不论您将硬盘插在那个 IDE 接口 (IDE1 或 IDE2 或 master 或 slave 等)，由于系统是透过 Label ，所以，磁盘插在那个接口将不会有影响。
@@ -184,7 +184,7 @@ LABEL=/       /          ext3     defaults   1     1  （以标头名称挂载�
 > 是否以 fsck 检验扇区：
 >      开机的过程中，系统预设会以 fsck 检验我们的 partition 内的 filesystem 是否完整 (clean)。 不过，某些 filesystem 是不需要检验的，例如虚拟内存 swap ，或者是特殊档案系统， 例如 /proc 与 /sys 等等。所以，在这个字段中，我们可以设定是否要以 fsck 检验该 filesystem 喔。 0 是不要检验， 1 是要检验， 2 也是要检验，不过 1 会比较早被检验啦！ 一般来说，根目录设定为 1 ，其它的要检验的 filesystem 都设定为 2 就好了。
 
-##### 3、其他操作
+###### 3、其他操作
 
 ```
 1、增加逻辑卷的大小
@@ -208,7 +208,7 @@ ln -s /dev/myVG/myLV /home/hl
 umount /home/hl
 ```
 
-##### 4、扩展根目录逻辑卷
+###### 4、扩展根目录逻辑卷
 
 ```
 pvcreate /dev/sdb

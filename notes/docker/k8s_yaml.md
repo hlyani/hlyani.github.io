@@ -1,6 +1,6 @@
 # K8S Yaml
 
-# test
+## test
 
 ```
 cat <<EOF | kubectl apply -f -
@@ -39,9 +39,11 @@ spec:
 EOF
 ```
 
-# Deployment
+## Deployment
 
-```
+这是包含节点选择、亲和性和配置挂载的示例。先在 `test-deployment` 命名空间准备 `service-account-sa`、`config-demo` 和 `dnsmasq-config`，并核对节点标签。HTTP 就绪检查和 TCP 存活检查都使用 Nginx 的 80 端口。
+
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -53,7 +55,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-     app: test-deployment
+      app: test-deployment
   template:
     metadata:
       labels:
@@ -68,7 +70,6 @@ spec:
       - hostnames:
         - test.cc.com
         ip: 192.168.0.128
-      hostNetwork: true
       tolerations:
       - key: "CriticalAddonsOnly"
         operator: "Exists"
@@ -91,15 +92,15 @@ spec:
                     values:
                       - "true"
               topologyKey: "kubernetes.io/hostname"
-      restartPolicy: Always   # Never
+      restartPolicy: Always
       terminationGracePeriodSeconds: 30
       containers:
       - name: test-deployment
         image: docker.io/library/nginx:1.21.3
         imagePullPolicy: IfNotPresent
         ports:
-        - containerPort: 22
-          name: ssh
+        - containerPort: 80
+          name: http
           protocol: TCP
         securityContext:
           runAsUser: 0
@@ -108,8 +109,7 @@ spec:
         env:
         - name: http_proxy
           value: http://xxxx:3120
-        command:
-        - nginx -g daemon off;
+        command: ["nginx", "-g", "daemon off;"]
         resources:
           requests:
             cpu: 200m
@@ -117,15 +117,13 @@ spec:
           limits:
             cpu: "8"
             memory: 20Gi
-            nvidia.com/gpu: "1"
-        livenessProbe:
+        readinessProbe:
           httpGet:
-            path: /healthz
-            port: 80
-            scheme: HTTPS
+            path: /
+            port: http
         livenessProbe:
           tcpSocket:
-            port: 53
+            port: http
           initialDelaySeconds: 5
           periodSeconds: 10
         volumeMounts:
@@ -144,9 +142,9 @@ spec:
           name: dnsmasq-config
 ```
 
-# StatefulSet
+## StatefulSet
 
-```
+```yaml
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -242,9 +240,9 @@ spec:
 
 ```
 
-# Job
+## Job
 
-```
+```yaml
 apiVersion: batch/v1  
 kind: Job  
 metadata:  
@@ -264,27 +262,33 @@ spec:
   backoffLimit: 0 # 设置为0表示不允许重试，根据你的需求调整
 ```
 
-# CronJob
+## CronJob
 
-```
-apiVersion: batch/v1beta1  
-kind: CronJob  
-metadata:  
-  name: my-cronjob  
-spec:  
-  schedule: "*/1 * * * *" # 每分钟的每一秒执行一次（注意：CronJob的精度通常到分钟，这里仅为示例）  
-  jobTemplate:  
-    spec:  
-      template:  
-        spec:  
-          containers:  
-          - name: my-container  
-            image: busybox  
-            command: ["echo", "$(date) Hello from the Kubernetes cron job"]  
-          restartPolicy: OnFailure  
-  successfulJobsHistoryLimit: 3  
+下面的任务每分钟运行一次。Kubernetes 1.25 起不再提供 CronJob 的 `batch/v1beta1` 接口。使用 `sh -c` 让容器内的 shell 计算日期。
+
+```yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: my-cronjob
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: hello
+              image: busybox:1.36
+              command: ["sh", "-c", "date; echo Hello from the Kubernetes cron job"]
+          restartPolicy: OnFailure
+  successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 1
 ```
+
+保存为 `cronjob.yaml`，在测试命名空间先运行 `kubectl apply --dry-run=server -f cronjob.yaml`。实际创建后用 `kubectl get cronjob,jobs` 检查调度结果，测试完删除本例 CronJob。参见 [CronJob 调度语法](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)。
+
+下面是旧环境下挂载 kubeconfig 的例子，需要自备镜像和 Secret。实际应用优先使用最小权限的 ServiceAccount。
 
 ```
 kubectl apply -f - <<EOF
@@ -321,9 +325,9 @@ EOF
 > schedule: "0 8-9 * * *"  # 每天的 8:00 AM 和 9:00 AM 执行
 > schedule: "0,59 8-10 * * *"  # 每小时的第 0 分钟和第 59 分钟，执行一次
 
-# ConfigMap
+## ConfigMap
 
-```
+```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -338,7 +342,9 @@ data:
     - schedulerName: image-locality-scheduler
 ```
 
-```
+下面是 Helm 模板片段，需要在对应 Chart 中用 `helm template` 渲染后检查，不能直接作为 Kubernetes 清单提交。
+
+```text
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -362,9 +368,9 @@ script: |
   echo "hl" > /tmp/yani
 ```
 
-# ClusterRoleBinding
+## ClusterRoleBinding
 
-```
+```yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -379,9 +385,9 @@ subjects:
     namespace: kube-system
 ```
 
-# ClusterRole
+## ClusterRole
 
-```
+```yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
@@ -476,9 +482,9 @@ rules:
       - patch
 ```
 
-# ServiceAccount
+## ServiceAccount
 
-```
+```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -486,57 +492,42 @@ metadata:
   namespace: kube-system
 ```
 
-# daemonset
+## DaemonSet
 
-```
+用每个节点一个 Pod 的方式查看容器内的 DNS 配置。只读取容器内的 `/etc/resolv.conf`，避免覆盖宿主机文件。在隔离的测试集群执行，完成后移除本例 DaemonSet。
+
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
-  name: dnsmasq
-  namespace: kube-system
+  name: dns-check
 spec:
   selector:
     matchLabels:
-      dns: dnsmasq
+      app: dns-check
   template:
     metadata:
       labels:
-        dns: dnsmasq
+        app: dns-check
     spec:
-      tolerations:
-      - key: "CriticalAddonsOnly"
-        operator: "Exists"
-      - operator: "Exists"
-        effect: "NoSchedule"
-      - operator: "Exists"
-        effect: "NoExecute"
       containers:
-      - name: dnsmasq
-        image: easzlab.io.local:5000/busybox:1.28
-        command: ["/bin/sh", "-c"]
-        args:
-        - |
-          cat /opt/resolv.conf > /etc/resolv.conf
-    	  tail -f /dev/null
-        volumeMounts:
-        - name: resolv-host
-          mountPath: /etc/resolv.conf
-        - name: resolv-config
-          mountPath: /tmp/resolv.conf
-          subPath: resolv.conf
-      volumes:
-      - name: resolv-host
-        hostPath:
-          path: /etc/resolv.conf
-          type: FileOrCreate
-      - name: resolv-config
-        configMap:
-          name: resolv-config
+        - name: dns-check
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args:
+            - |
+              cat /etc/resolv.conf
+              sleep 3600
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
 ```
 
-# Service
+执行 `kubectl get pods -l app=dns-check -o wide` 查看调度位置，用 `kubectl logs -l app=dns-check --prefix` 对照不同节点的 DNS 配置。
 
-```
+## Service
+
+```yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -627,9 +618,9 @@ service:
       targetPort: http
 ```
 
-# Ingress
+## Ingress
 
-```
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -704,9 +695,9 @@ ingress:
       port: 80
 ```
 
-# pod
+## pod
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -718,7 +709,7 @@ spec:
     image: docker.io/library/nginx:1.21.3
 ```
 
-# Secret
+## Secret
 
 ```
 kubectl config view --raw > kubeconfig.yaml
@@ -738,9 +729,9 @@ data:
 EOF
 ```
 
-# ServiceMonitor
+## ServiceMonitor
 
-```
+```yaml
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
@@ -775,9 +766,9 @@ spec:
       helm.sh/chart: apisix-2.8.1
 ```
 
-# PodMonitor
+## PodMonitor
 
-```
+```yaml
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
@@ -805,16 +796,16 @@ spec:
       app.kubernetes.io/component: etcd
 ```
 
-# Namespace
+## Namespace
 
-```
+```yaml
 apiVersion: v1
 kind: Namespace
 metadata:
   name: aaa
 ```
 
-# api-resources
+## api-resources
 
 ```
 NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
@@ -894,7 +885,7 @@ storageclasses                    sc           storage.k8s.io/v1                
 volumeattachments                              storage.k8s.io/v1                      false        VolumeAttachment
 ```
 
-# hostAliases
+## hostAliases
 
 ```
 cat <<EOF| kubectl apply -f -
@@ -919,9 +910,9 @@ spec:
 EOF
 ```
 
-# Demo
+## Demo
 
-```
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -973,7 +964,7 @@ spec:
       app: apisix-etcd-monitor
 ```
 
-```
+```yaml
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -1040,7 +1031,7 @@ spec:
       app: apisix-etcd-monitor-svc
 ```
 
-# j2
+## j2
 
 > indent=0 指定转换时不增加额外的缩进。
 > indent(2)：在生成的 YAML 内容前面添加 2 个空格的缩进，以便在嵌套上下文中正确对齐。
@@ -1145,7 +1136,7 @@ nodeSelector:
   {{ tolerations | to_nice_yaml(indent=0) | indent(2) }}
 ```
 
-# ansible
+## ansible
 
 ```
 # file/chart/templates/test.yaml
@@ -1196,4 +1187,3 @@ data:
   tags:
     - clean
 ```
-

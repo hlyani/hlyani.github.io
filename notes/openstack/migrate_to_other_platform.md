@@ -489,7 +489,7 @@ openstack router set --external-gateway public1 demo-router
 nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 ```
 
-https://ask.openstack.org/en/question/27156/how-to-customize-libvirtxml-for-an-instance/
+原问答已不可访问。使用对应版本的 [Nova 管理文档](https://docs.openstack.org/nova/latest/admin/) 核对实例和 libvirt 配置。
 
 ##### 19、查看数据库中虚拟机信息
 

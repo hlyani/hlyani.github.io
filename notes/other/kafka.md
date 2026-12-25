@@ -43,7 +43,9 @@ docker run -d \
     ches/kafka
 ```
 ##### 3、使用docker swarm启动相关容器
-``` kafka.yaml
+`kafka.yaml`
+
+```yaml
 version: '3.5'
 
 networks:

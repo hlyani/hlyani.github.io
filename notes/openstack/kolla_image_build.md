@@ -16,7 +16,9 @@ tox -e genconfig
 
 > build配置文件 kolla/etc/kolla/kolla-build.conf
 
-```kolla-build.conf
+`kolla-build.conf`
+
+```text
 [DEFAULT]
 base = centos
 base_tag = 7.4.1708
@@ -73,7 +75,9 @@ git archive --format=tar.gz --prefix=cinder-12.0.1/ master >cinder-12.0.1.tar.gz
 
 > build需要的项目列表文件 ~/kp.list
 
-```kp.list
+`kp.list`
+
+```text
 nova neutron keystone glance cinder ceph magnum horizon toolbox fluentd openvswitch mariadb memcached rabbitmq keepalived haproxy cron iscsi
 ```
 

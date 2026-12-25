@@ -1,4 +1,19 @@
-# 一、gitbook 相关
+# HonKit 构建与 GitBook 历史记录
+
+本仓库使用 [HonKit](https://github.com/honkit/honkit) 读取 `book.json` 与 `SUMMARY.md`，依赖版本锁定在 `package-lock.json`。
+
+## 在仓库根目录预览
+
+1. 选择 Node.js 24，执行 `npm ci --ignore-scripts`。
+2. 运行 `npm run check`，确认目录、文件名、图片和标为 JSON、YAML 的示例配置符合要求。
+3. 运行 `npm run build`，核对生成页面、搜索索引和发布范围。
+4. 用 `npm run dev` 启动预览。修改目录后重新构建，再检查对应页能否被搜索到。
+
+[发布步骤](github_pages.md) · [首页](../../README.md)
+
+## GitBook CLI 历史安装记录
+
+> 下文保留早期构建流程。原 [GitBook CLI](https://github.com/GitbookIO/gitbook-cli) 已归档，旧版 Node.js 和全局插件安装命令不用于本站。
 
 > 集成了 GitBook、Git、Markdown 等功能，还支持将书籍同步到 gitbook.com 网站，使我们可以很方便地编辑和管理书籍。
 
@@ -101,4 +116,3 @@ cd ~/.gitbook\versions\3.2.3\lib\output\website
 vim copyPluginAssets.js
 删除112行
 ```
-

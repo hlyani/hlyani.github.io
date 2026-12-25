@@ -1,4 +1,6 @@
-# [大数据相关环境安装]()
+# Hadoop 与大数据环境部署
+
+> 2019 年的实验环境记录，包含早期组件和安全设置。新环境请重新核对版本，避免在生产主机照搬关闭防火墙等操作。
 
 ## 一、基础准备
 
@@ -618,52 +620,11 @@ hadoop jar /usr/local/src/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-example
 hdfs dfs -cat /out/*
 ```
 
-### 6、配置sqoop
+### 6、配置 Sqoop
 
-##### 1）、进入配置文件目录
+按 [Sqoop 安装部署](sqoop.md) 设置 Hadoop 和 Hive 路径、复制 MySQL 驱动并验证连接。能列出测试数据库后，再做下面的导入。
 
-```
-cd /usr/local/src/sqoop/conf
-```
-
-##### 2）、复制环境变量 sqoop-env.sh 文件
-
-```
-cp sqoop-env-template.sh sqoop-env.sh
-```
-
-##### 3）、修改配置文件 （vim sqoop-env.sh ）
-
-> 没用到 Hive 和 HBase 可以不用配置相关项，使用时会弹出警告
-
-```
-export HADOOP_COMMON_HOME=/usr/local/src/hadoop
-export HADOOP_MAPRED_HOME=/usr/local/src/hadoop
-export HIVE_HOME=/usr/local/src/hive
-export ZOOKEEPER_HOME=/usr/local/src/zookeeper
-export ZOOCFGDIR=/usr/local/src/zookeeper/conf
-export HBASE_HOME=/usr/local/src/hbase
-```
-
-##### 4）、 复制 mysql 数据库驱动包到指定文件路径
-
-```
-cp mysql-connector-java-5.1.46-bin.jar /usr/local/src/sqoop/lib/
-```
-
-##### 5）、验证
-
-```
-sqoop version
-```
-
-##### 6）、链接测试
-
-```
-sqoop list-databases --connect jdbc:mysql://hp1:3306/ --username root --password qwe
-```
-
-##### 7）、将 mysql 中数据导入到 hdfs 中
+##### 将 mysql 中数据导入到 hdfs 中
 
 ```
 mysql -uroot -pqwe
@@ -959,4 +920,3 @@ hadoop-daemon.sh start zkfc
 ```
 start-yarn.sh
 ```
-

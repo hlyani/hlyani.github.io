@@ -2,15 +2,17 @@
 
 # ansible 相关
 
-# 一、基础使用
+## 一、基础使用
 
-## 1、配置文件
+### 1、配置文件
 
 - ansible 应用程序的 主配置文件：/etc/ansible/ansible.cfg
 
 - Host Inventory 定义管控主机 ：/etc/ansible/hosts
 
-  ```hosts
+  `hosts`
+
+  ```text
   [both]
   master
   node1
@@ -23,14 +25,14 @@
 
 遵循 INI风格；中括号中的字符是组名；一个主机可同时属于多个组；
 
-## 2、ansible-doc命令：获取模块列表，及模块使用格式；
+### 2、ansible-doc命令：获取模块列表，及模块使用格式；
 
 ```
 ansible-doc -l ：获取列表
 ansible-doc -s  module_name ：获取指定模块的使用信息
 ```
 
-## 3、模块
+### 3、模块
 
 - command 默认模块，可省略
 - shell 以shell解释器执行脚本
@@ -57,7 +59,7 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 | stat        | 检索文件的状态信息，类似于Linux中的stat命令。                |
 | synchronize | 围绕rsync命令的一个打包程序，可加快和简化常见任务。 synchronize模块无法提供对rsync命令的完整功能的访问权限，但确实最常见的调用更容易实施。 用户可能仍需通过run command模块直接调用rsync命令。 |
 
-## 4、变量使用示例：
+### 4、变量使用示例：
 
 Tasks 任务、 Variables 变量、 Templates 模板、 Handlers 处理器、 Roles 角色
 
@@ -84,7 +86,7 @@ Tasks 任务、 Variables 变量、 Templates 模板、 Handlers 处理器、 Ro
 playbook--- tasks
 ```
 
-## 5、条件测试：
+### 5、条件测试：
 
 在某task后面添加when子句即可实现条件测试功能；when语句支持Jinja2语法；
 
@@ -97,7 +99,7 @@ tasks:
     when: ansible_os_family == "RedHat"
 ```
 
-## 6、迭代： item
+### 6、迭代： item
 
 在task中调用内置的item变量；在某task后面使用with_items语句来定义元素列表；
 
@@ -128,7 +130,7 @@ playbook--- handlers： 处理器；触发器
 
 只有其关注的条件满足时，才会被触发执行的任务；
 
-## 7、playbook 模板
+### 7、playbook 模板
 
 - templates：
 
@@ -181,7 +183,7 @@ playbook--- handlers： 处理器；触发器
   service: name=httpd state=restarted
   ```
 
-## 8、debug
+### 8、debug
 
 | 选项  | 描述                                                         |
 | ----- | ------------------------------------------------------------ |
@@ -190,13 +192,13 @@ playbook--- handlers： 处理器；触发器
 | -vvv  | 包含关于与受管主机连接的信息                                 |
 | -vvvv | 增加了连接插件相关的额外详细程序选项，包括受管主机上用于执行脚本的用户以及所执行的脚本 |
 
-## 9、语法验证
+### 9、语法验证
 
 ```
 ansible-playbook --syntax-check webserver.yml
 ```
 
-## 10、执行空运行
+### 10、执行空运行
 
 > -C选项对playbook执行空运行。使Ansible报告在执行该playbook时将会发生什么更改，但不会对受管主机进行任何实际的更改。
 
@@ -204,7 +206,7 @@ ansible-playbook --syntax-check webserver.yml
 ansible-playbook -C webserver.yml 
 ```
 
-## 11、实施处理程序
+### 11、实施处理程序
 
 ```
 tasks:
@@ -222,7 +224,7 @@ handlers:       # handlers关键字表示处理程序任务列表的开头
       state: restarted
 ```
 
-## 12、ansible 角色子目录
+### 12、ansible 角色子目录
 
 | 子目录        | 功能                                                         |
 | ------------- | ------------------------------------------------------------ |
@@ -235,7 +237,7 @@ handlers:       # handlers关键字表示处理程序任务列表的开头
 | **tests**     | 此目录可以包含清单和名为**test.yml**的playbook，可用于测试角色。 |
 | **vars**      | 此目录中的**main.yml**文件定义角色的变量值。这些变量通常用于角色内部用途。 这些变量的优先级较高，在playbook中使用时不应更改。 |
 
-## 13、导入 task
+### 13、导入 task
 
 task.yaml
 
@@ -261,7 +263,7 @@ task.yaml
         service: service
 ```
 
-## 14、只执行指定 tag 并且有 tag 时执行
+### 14、只执行指定 tag 并且有 tag 时执行
 
 ```
 - name: clean
@@ -271,7 +273,7 @@ task.yaml
     - clean
 ```
 
-## 15、delegate_to
+### 15、delegate_to
 
 ```
 - name: 创建 local storage 本地目录
@@ -283,7 +285,7 @@ task.yaml
   loop: "{{ groups['tmp'] }}"
 ```
 
-## 16、when
+### 16、when
 
 ```
 - hosts: localhost
@@ -300,7 +302,7 @@ when: label is defined and label != ""
 when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined and enable_all == 'yes')
 ```
 
-## 17、ignore_unreachable | ignore_errors: true
+### 17、ignore_unreachable | ignore_errors: true
 
 ```
 - name: 清理 /etc/hosts
@@ -315,7 +317,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
     - "{{ node }}"
 ```
 
-## 18、copy
+### 18、copy
 
 ```
 - name: 分发 resolv.conf
@@ -327,7 +329,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
 
 ```
 
-## 19、restart
+### 19、restart
 
 ```
 - name: 重启服务端 dnsmasq
@@ -342,7 +344,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
 
 
 
-# 二、常用命令
+## 二、常用命令
 
 ```
 # 拷贝文件
@@ -390,9 +392,9 @@ ansible all -m setup -a 'filter=ansible_eth[0-2]'
 ansible all -m setup --tree /tmp/facts
 ```
 
-# 三、其他
+## 三、其他
 
-## 1、创建目录
+### 1、创建目录
 
 ```
 - name: 创建目录
@@ -401,7 +403,7 @@ ansible all -m setup --tree /tmp/facts
   run_once: true
 ```
 
-## 2、执行 shell
+### 2、执行 shell
 
 ```
 - name: shell
@@ -412,7 +414,7 @@ ansible all -m setup --tree /tmp/facts
   run_once: true
 ```
 
-## 3、渲染 value.yml.j2
+### 3、渲染 value.yml.j2
 
 ```
 - name: render value.yaml
@@ -423,7 +425,7 @@ ansible all -m setup --tree /tmp/facts
   run_once: true
 ```
 
-## 4、循环 group
+### 4、循环 group
 
 ```
 - name: loop group
@@ -456,7 +458,7 @@ labels:
 
 > list -> dict -> items
 
-## 5、变量渲染
+### 5、变量渲染
 
 [https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters)
 
@@ -472,7 +474,7 @@ labels:
 {{ nginx.configurationSnippet.httpStart | to_nice_yaml | from_yaml | indent(8) }}
 ```
 
-## 6、引用变量
+### 6、引用变量
 
 ```
 ansible-playbook -i clusters/test/hosts -e @clusters/test/config.yml -e @clusters/test/lable-config.yml playbooks/106.test.yaml -vvv
@@ -484,13 +486,13 @@ ansible-playbook -i clusters/test/hosts -e @clusters/test/config.yml -e @cluster
     - include_vars: "{{ cluster_dir }}/label-config.yml"
 ```
 
-## 7、过滤所有注释行
+### 7、过滤所有注释行
 
 ```
 grep -v '^[[:blank:]]*#' values.yaml.j2
 ```
 
-## 8、重试循环
+### 8、重试循环
 
 ```
 - action: shell /usr/bin/foo
@@ -500,7 +502,7 @@ grep -v '^[[:blank:]]*#' values.yaml.j2
   delay: 10
 ```
 
-## 
+###
 
 ```
 - name: 下载etcd二进制文件

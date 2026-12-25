@@ -1,11 +1,11 @@
 # 常用软件安装
 
-# 一、docker 构建
+## 一、docker 构建
 
 ```
 FROM ubuntu:22.04
 
-ARG http_proxy=http://http://127.0.0.1:1080 https_proxy=$http_proxy
+ARG http_proxy=http://127.0.0.1:1080 https_proxy=$http_proxy
 
 RUN apt update && \
     apt install -y supervisor net-tools iputils-ping vim iproute2 openssh-server openssh-client && \
@@ -25,11 +25,11 @@ CMD ["/usr/bin/sh", "-c", "/entrypoint.sh"]
 RUN apt update && apt install -y perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 && apt clean
 ```
 
-# 二、安装
+## 二、安装
 
-## 1、rocket
+### 1、rocket
 
-[https://hub.docker.com/_/rocket-chat](https://hub.docker.com/_/rocket-chat)
+[Rocket.Chat 的 Docker 部署说明](https://docs.rocket.chat/docs/deploy-with-docker-docker-compose)
 [https://rocket.chat/install](https://rocket.chat/install)
 
 ```
@@ -44,7 +44,7 @@ docker exec -d rocketchat-mongo bash -c 'echo -e "replication:\n replSetName: \"
 docker run -d --name rocketchat --link rocketchat-mongo -e "MONGO_URL=mongodb://rocketchat-mongo:27017/rocketchat" -e MONGO_OPLOG_URL=mongodb://rocketchat-mongo:27017/local?replSet=rs01 -e ROOT_URL=http://192.168.21.87:3001 -p 3001:3000 rocketchat/rocket.chat:1.2.1
 ```
 
-## 2、samba
+### 2、samba
 
 [https://github.com/dperson/samba](https://github.com/dperson/samba)
 
@@ -93,9 +93,9 @@ docker run -it -p 139:139 -p 445:445 --name samba -v /opt/test:/mount -d dperson
 testparm -v
 ```
 
-## 3、gitlab
+### 3、gitlab
 
-[https://docs.gitlab.com/omnibus/docker/](https://docs.gitlab.com/omnibus/docker/)
+[在 Docker 中安装 GitLab](https://docs.gitlab.com/install/docker/installation/)
 
 ```
 docker run --detach \
@@ -136,10 +136,10 @@ chown 998 gitaly.pid
 chgrp 988 gitaly.pid
 ```
 
-## 4、wiki
+### 4、wiki
 
 [https://www.dokuwiki.org/dokuwiki](https://www.dokuwiki.org/dokuwiki)
-[https://github.com/bitnami/bitnami-docker-dokuwiki](https://github.com/bitnami/bitnami-docker-dokuwiki)
+> 以下是旧 Bitnami 镜像的部署记录。原仓库已无法公开访问，使用前请核对镜像来源和版本。
 
 ```
 docker run -d -p 9080:8080 -p 9443:8443 --restart=always --name dokuwiki \
@@ -159,9 +159,9 @@ DOKUWIKI_EMAIL: Dokuwiki application email. Default: user@example.com
 DOKUWIKI_WIKI_NAME: Dokuwiki wiki name. Default: Bitnami DokuWiki
 ```
 
-## 5、redmine
+### 5、redmine
 
-[https://hub.docker.com/redmine](https://hub.docker.com/redmine)
+[Redmine 官方镜像](https://hub.docker.com/_/redmine)
 
 > use SQLite3
 
@@ -185,9 +185,9 @@ docker run -d --name some-mysql --network some-network -e MYSQL_USER=redmine -e 
 docker run -d --name some-redmine --network some-network -e REDMINE_DB_POSTGRES=some-postgres -e REDMINE_DB_USERNAME=redmine -e REDMINE_DB_PASSWORD=secret redmine
 ```
 
-## 6、vsftpd
+### 6、vsftpd
 
-[https://github.com/panubo/docker-vsftpd](https://github.com/panubo/docker-vsftpd)
+> 旧镜像示例。原仓库已无法公开访问，部署前需核对镜像和证书配置。
 
 > 生成秘钥
 
@@ -210,7 +210,7 @@ docker run -d \
     docker.io/panubo/vsftpd vsftpd /etc/vsftpd_ssl.conf
 ```
 
-## 7、jenkins
+### 7、jenkins
 
 [https://www.jenkins.io/doc/book/installing/docker/](https://www.jenkins.io/doc/book/installing/docker/)
 
@@ -278,11 +278,11 @@ apt install openjdk-11-jdk
 apk add docker openssh openjdk11 git
 ```
 
-## 8、harbor
+### 8、harbor
 
 [https://github.com/goharbor/harbor](https://github.com/goharbor/harbor)
 
-[http://hlyani.gitee.io/hlyani.github.io/notes/docker/harbor.html](http://hlyani.gitee.io/hlyani.github.io/notes/docker/harbor.html)
+[Harbor 证书与仓库配置](harbor.md)
 
 ```
 ./prepare
@@ -293,7 +293,7 @@ docker-compose up -d
 docker-compose stop -v
 ```
 
-## 9、nextcloud
+### 9、nextcloud
 
 ```
 docker run -d \
@@ -304,7 +304,7 @@ docker run -d \
     nextcloud
 ```
 
-## 10、svn
+### 10、svn
 
 ```
 docker run --restart always --name svn -d -v /root/dockers/svn:/var/opt/svn -p 3690:3690 garethflowers/svn-server
@@ -349,20 +349,20 @@ admin = rw        # 用户 admin 在所有仓库拥有读写权限
 svn co svn://127.0.0.1:3690/svn
 ```
 
-## 11、mariadb
+### 11、mariadb
 
 ```
 docker pull mariadb:10.4
 docker run -d -name mariadb -e MYSQL_ROOT_PASSWORD=qwe -p 3306:3306 mariadb:10.4
 ```
 
-## 12、redis
+### 12、redis
 
 ```
 docker run -d --name redis -p 6379:6379 redis
 ```
 
-## 13、squid
+### 13、squid
 
 [https://hub.docker.com/r/ubuntu/squid](https://hub.docker.com/r/ubuntu/squid)
 
@@ -370,7 +370,7 @@ docker run -d --name redis -p 6379:6379 redis
 docker run -d --name squid-container -e TZ=UTC -p 3128:3128 ubuntu/squid:5.2-22.04_beta
 ```
 
-## 14、clash
+### 14、clash
 
 ```
 # clash-linux-amd64-latest
@@ -389,7 +389,7 @@ CMD ["/opt/clash", "-d", "/opt"]
 docker run -d --net=host --restart=always --name clash clash:1.0.0
 ```
 
-## 15、easyconnect
+### 15、easyconnect
 
 ```
 docker run -d \
@@ -404,13 +404,13 @@ docker run -d \
 hagb/docker-easyconnect:cli
 ```
 
-## 16、redis-stack
+### 16、redis-stack
 
 ```
 docker run -d --restart always --name redis-stack -p 6379:6379 redis/redis-stack:latest
 ```
 
-## 17、memos
+### 17、memos
 
 ```
 docker run -d \
@@ -435,7 +435,7 @@ docker run -d \
  neosmemo/memos:stable
 ```
 
-## 18、minio
+### 18、minio
 
 ```
 docker run -d \
@@ -445,4 +445,3 @@ docker run -d \
   -e MINIO_ROOT_PASSWORD=12345678 \
   mexiaow/minio:latest server /data --console-address ":9001"
 ```
-

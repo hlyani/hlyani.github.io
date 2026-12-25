@@ -1,5 +1,7 @@
 # 制作openstack镜像
 
+> 文中的 CentOS Linux 7 已[结束支持](https://centos.org/centos-linux/)，相关镜像与部署参数仅供旧环境维护。
+
 ## 一、制作windows镜像
 
 ##### 1、准备软件
@@ -16,7 +18,7 @@
 
 * CloudbaseInitSetup_0_9_11_x64.msi
 
-[cloudbase](https://cloudbase.it/cloudbase-init/)
+[Cloudbase-Init 文档](https://cloudbase-init.readthedocs.io/en/latest/)
 
 ##### 2、封装系统sysprep
 
@@ -206,7 +208,9 @@ bash build-centos.sh
 yum install -y cloud-init
 ```
 
-```/etc/cloud/cloud.cfg
+`/etc/cloud/cloud.cfg`
+
+```text
 # The top level settings are used as module
 # and system configuration.
 
@@ -419,4 +423,3 @@ network: {config: disabled}
 ```
 echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
 ```
-

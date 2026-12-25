@@ -4,22 +4,22 @@
 
 [Flask 教程]( https://www.w3cschool.cn/flask/ ) 
 
-# 一、准备
+## 一、准备
 
-## 1、安装
+### 1、安装
 
 ```
 pip install Flask
 ```
 
-## 2、测试
+### 2、测试
 
 ```
 python -c "import flask"
 flask --version
 ```
 
-## 3、一般flask项目的目录结构
+### 3、一般flask项目的目录结构
 
 ```
 flask-demo/
@@ -42,11 +42,11 @@ flask-demo/
       └ views.py     # 存放所有视图函数，如果多，将其变为一个包
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、新建文件 hello.py ，并输入以下内容
+### 1、新建文件 hello.py ，并输入以下内容
 
-```
+```python
 from flask import Flask
 app = Flask(__name__)
 
@@ -59,7 +59,7 @@ if __name__ == '__main__':
 	app.run(host="0.0.0.0")
 ```
 
-## 2、运行
+### 2、运行
 
 ```
 python hello.py
@@ -73,11 +73,11 @@ python hello.py
 >
 > http://192.168.1.1:5000
 
-## 3、模板
+### 3、模板
 
 flask基于jinja2模板引擎实现
 
-[jinja2 相关](https://hlyani.github.io/notes/python/jinja2.html)
+[jinja2 相关](jinja2.md)
 
 > 编辑 hello.html
 
@@ -113,7 +113,7 @@ if  __name__  ==  '__main__':
 
 > 浏览器访问： http://192.168.1.1:5000/hello/man 
 
-## 4、模板继承
+### 4、模板继承
 
 > 新建，并编辑 layout.html 的模板
 
@@ -149,7 +149,7 @@ if  __name__  ==  '__main__':
 
 > 浏览器访问： http://192.168.1.1:5000/hello/man ，查看源码
 
-## 5、HTML自动转义
+### 5、HTML自动转义
 
 > 打开页面，你会看到”Hello Flask”字样，而且”Flask”是斜体的，因为我们加了”em”标签。但有时我们并不想让这些HTML标签自动转义，特别是传递表单参数时，很容易导致HTML注入的漏洞。我们把上面的代码改下，引入”Markup”类：
 
@@ -164,9 +164,9 @@ def  index():
     return  Markup('<div>Hello %s</div>')  %  '<em>Flask</em>'
 ```
 
-## 6、request 对象
+### 6、request 对象
 
-##### layout.html
+###### layout.html
 
 {% raw %}
 ```
@@ -180,7 +180,7 @@ def  index():
 ```
 {% endraw %}
 
-##### login.html
+###### login.html
 
 {% raw %}
 ```
@@ -194,7 +194,7 @@ Hello {{ title }}, please login by:
 ```
 {% endraw %}
 
-```
+```python
 from flask import Flask,url_for,request,render_template
 
 @app.route('/login', methods=['POST', 'GET'])
@@ -214,9 +214,9 @@ if __name__ == "__main__":
 >
 >  在当前目录下，创建一个子目录”templates”（注意，一定要使用这个名字）。然后在”templates”目录下，添加 
 
-## 7、会话 session
+### 7、会话 session
 
-```
+```python
 from flask import Flask,url_for,request,render_template,redirect,session
 @app.route('/login', methods=['POST', 'GET'])
 def login():
@@ -243,11 +243,11 @@ if __name__ == "__main__":
 
 > 可以看到，”admin”登陆成功后，再打开”login”页面就不会出现表单了。然后打开logout页面可以登出。session对象的操作就跟一个字典一样。特别提醒，使用session时一定要设置一个密钥”app.secret_key”，如上例。不然会得到一个运行时错误，内容大致是”RuntimeError: the session is unavailable because no secret key was set”。密钥要尽量复杂，最好使用一个随机数，这样不会有重复，上面的例子不是一个好密钥。
 
-## 8、构建响应
+### 8、构建响应
 
 >  在之前的例子中，请求的响应都是直接返回字符串内容，或者通过模板来构建响应内容然后返回。其实也可以先构建响应对象，设置一些参数（比如响应头）后，再将其返回。修改下上例中的Get请求部分： 
 
-```
+```python
 from flask import Flask,url_for,request,render_template,redirect,session,make_response
 
 @app.route('/login', methods=['POST', 'GET'])
@@ -265,9 +265,9 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-## 9、Cookie的使用
+### 9、Cookie的使用
 
-```
+```python
 from flask import Flask,url_for,request,render_template,redirect,session,make_response
 import time
 @app.route('/login', methods=['POST', 'GET'])
@@ -292,9 +292,9 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-## 10、错误处理
+### 10、错误处理
 
-```
+```python
 from flask import Flask,abort
 
 app = Flask(__name__)
@@ -306,7 +306,7 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
-```
+```python
 from flask import Flask,abort
 
 app = Flask(__name__)
@@ -344,7 +344,7 @@ if __name__ == "__main__":
 
 > 在上面的代码中定义了一个异常”InvalidUsage”，同时通过装饰器”@app.errorhandler()”修饰了函数”invalid_usage()”，装饰器中注册了我们刚定义的异常类。这也就意味着，一但遇到”InvalidUsage”异常被抛出，这个”invalid_usage()”函数就会被调用。
 
-## 11、url 重定向
+### 11、url 重定向
 
 >  Flask的URL规则是基于Werkzeug的路由模块。模块背后的思想是基于 Apache 以及更早的 HTTP 服务器主张的先例，保证优雅且唯一的 URL。 
 
@@ -363,7 +363,7 @@ def about():
 >
 > 重定向”redirect()”函数的使用在上面例子中已有出现。作用就是当客户端浏览某个网址时，将其导向到另一个网址。常见的例子，比如用户在未登录时浏览某个需授权的页面，将其重定向到登录页要求其登录。
 
-```
+```python
 from flask import session, redirect
  
 @app.route('/')
@@ -374,7 +374,7 @@ def index():
         return redirect(url_for('login'), 302)
 ```
 
-## 12、配置热加载
+### 12、配置热加载
 
 1. watchdog
 
@@ -441,7 +441,7 @@ done
 
 ```
 
-```
+```yaml
 apiVersion: v1
 kind: Pod
 metadata:
@@ -465,7 +465,7 @@ spec:
       name: my-config	
 ```
 
-## 13、gunicorn
+### 13、gunicorn
 
 > gunicorn_config.py
 
@@ -652,7 +652,7 @@ wait;
 | `worker_ready(server, worker)`             | **Worker 进程初始化完成**    | Worker 完成启动后触发                        |
 | `nanny_callback(server, worker)`           | **Worker 进程异常时触发**    | 适用于健康检查、异常恢复                     |
 
-## 14、uv
+### 14、uv
 
 > `uv` 是一个比 `pip` 更快的 Python 依赖管理工具的命令
 
@@ -796,7 +796,7 @@ uv python
 | `dir`       | 显示uv Python安装目录    |
 | `uninstall` | 卸载Python版本           |
 
-## 15、skywalking
+### 15、skywalking
 
 ```
 uv pip install apache-skywalking==1.1.0
@@ -815,7 +815,7 @@ def register_skywalking_server():
             logging.error("Failed to register to skywalking: %s", e)
 ```
 
-## 16、logging
+### 16、logging
 
 ```
 logging.getLogger("nacos").setLevel(logging.WARNING)
@@ -824,4 +824,3 @@ logging.getLogger("nacos").disabled = True
 
 logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
 ```
-

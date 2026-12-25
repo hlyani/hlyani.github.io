@@ -1,4 +1,6 @@
-# k8s 安装部署
+# Kubernetes 历史部署记录
+
+> 本文记录 Kubernetes 1.15、1.17 等早期环境。旧版 kubeadm 配置、镜像源、Dashboard 权限与网络设置不适合直接用于新集群，尤其不要照搬关闭防火墙或授予全局管理员权限的示例。请先核对[已删除的 API](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)。
 
 ## 一、v2.13.2
 
@@ -87,7 +89,7 @@ sed -i 's/.*swap.*/#&/' /etc/fstab
 
 ##### 4、每个节点分别安装docker
 
-[docker安装](https://hlyani.github.io/notes/docker/docker.html)
+[docker安装](docker.md)
 
 ```
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
@@ -171,13 +173,7 @@ kube_version: v1.15.3
 
 ##### 12、修改镜像源为国内源
 
-##### azk8s.cn 支持镜像转换列表（可选）
-
-| global                                                       | proxy in China                                               | format                  | example                                                      |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ----------------------- | ------------------------------------------------------------ |
-| [dockerhub](https://www.cnblogs.com/xuxinkun/p/hub.docker.com) (docker.io) | [dockerhub.azk8s.cn](http://mirror.azk8s.cn/help/docker-registry-proxy-cache.html) | `dockerhub.azk8s.cn//:` | `dockerhub.azk8s.cn/microsoft/azure-cli:2.0.61` `dockerhub.azk8s.cn/library/nginx:1.15` |
-| gcr.io                                                       | [gcr.azk8s.cn](http://mirror.azk8s.cn/help/gcr-proxy-cache.html) | `gcr.azk8s.cn//:`       | `gcr.azk8s.cn/google_containers/hyperkube-amd64:v1.13.5`     |
-| quay.io                                                      | [quay.azk8s.cn](http://mirror.azk8s.cn/help/quay-proxy-cache.html) | `quay.azk8s.cn//:`      | `quay.azk8s.cn/deis/go-dev:v1.10.0`                          |
+旧镜像映射表见 [Docker 镜像配置](docker.md)。复现时先确认内部仓库已同步对应版本，以下脚本只适用于这一版 Kubespray 的目录结构。
 
 ```
 grc_image_files=(
@@ -223,10 +219,7 @@ Environment="HTTPS_PROXY=http://proxy.server:port"
 Environment="NO_PROXY=localhost,127.0.0.1"
 ```
 
-```
-systemctl daemon-reload
-systemctl restart docker
-```
+按 [Docker 服务代理配置](../proxy.md) 重新加载配置。重启前确认对现有容器的影响。
 
 > 需要下载的镜像
 
@@ -250,7 +243,7 @@ gcr.io/google_containers/pause-amd64
 
 ##### 14、开始部署
 
-[https://github.com/kubernetes-sigs/kubespray/blob/master/docs/ansible.md](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/ansible.md)
+[Kubespray v2.11.0 的 Ansible 配置](https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/ansible.md)
 
 ```
 ansible-playbook -i inventory/mycluster/hosts.yml --become --become-user=root cluster.yml
@@ -281,7 +274,7 @@ metadata:
   name: admin-user
   namespace: kube-system
 ---
-apiVersion: rbac.authorization.k8s.io/v1beta1
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   name: admin-user
@@ -305,7 +298,7 @@ kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | gre
 
 ##### 17、安装nginx测试
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -370,7 +363,7 @@ systemctl restart docker
 
 ##### 19、升级
 
-[https://github.com/kubernetes-sigs/kubespray/blob/master/docs/upgrades.md](https://github.com/kubernetes-sigs/kubespray/blob/master/docs/upgrades.md)
+[Kubespray v2.11.0 升级说明](https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/upgrades.md)
 
 * 升级kube
 
@@ -512,7 +505,7 @@ install minikube /usr/local/bin
 
 ##### 5、安装docker
 
-[docker安装](https://hlyani.github.io/notes/docker/docker.html)
+[docker安装](docker.md)
 
 ```
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
@@ -724,7 +717,7 @@ systemctl disable firewalld
 ```
 ##### 4、安装docker
 
-[docker安装](https://hlyani.github.io/notes/docker/docker.html)
+[docker安装](docker.md)
 
 ```
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
@@ -735,7 +728,9 @@ systemctl enable docker
 
 ##### 5、使用kubeadm开始安装
 
-```kubeadm.yaml
+`kubeadm.yaml`
+
+```yaml
 apiVersion: kubeadm.k8s.io/v1alpha1
 kind: MasterConfiguration
 api:
@@ -769,7 +764,7 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 
 Then you can join any number of worker nodes by running the following on each as root:
 
-kubeadm join 192.168.1.10:6443 --token 4mgxai.ou2w2ff7zwz5ykym \
+kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" \
     --discovery-token-ca-cert-hash sha256:16bf000d7f9ce90f932f13747727e9795eac8babe901f7fae5842347a661d67a 
 
 ```
@@ -797,7 +792,7 @@ kubectl apply -f https://docs.projectcalico.org/v3.7/manifests/calico.yaml
 ##### 7、添加node节点
 
 ```
-kubeadm join 192.168.1.10:6443 --token 4mgxai.ou2w2ff7zwz5ykym \
+kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" \
     --discovery-token-ca-cert-hash sha256:16bf000d7f9ce90f932f13747727e9795eac8babe901f7fae5842347a661d67a 
 ```
 
@@ -854,7 +849,7 @@ metadata:
   name: admin-user
   namespace: kube-system
 ---
-apiVersion: rbac.authorization.k8s.io/v1beta1
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   name: admin-user
@@ -932,5 +927,3 @@ kubectl cp /etc/ceph/ceph.conf --namespace kube-system kube-controller-manager-n
 ```
 rbd ls k8s
 ```
-
- 

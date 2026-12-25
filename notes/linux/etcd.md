@@ -50,29 +50,29 @@ docker run -d --name etcd2 --network etcd --ip 172.19.1.12 quay.io/coreos/etcd e
 -initial-cluster-state new
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、进入容器
+### 1、进入容器
 
 ```
 docker run -it --name client --network etcd quay.io/coreos/etcd sh
 ```
 
-## 2、etcd2
+### 2、etcd2
 
 ```
 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 set /foo bar
 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get /foo
 ```
 
-## 3、etcd3
+### 3、etcd3
 
 ```
 ETCDCTL_API=3 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 put foo bar
 ETCDCTL_API=3 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get foo
 ```
 
-## 4、查看状态
+### 4、查看状态
 
 ```
 etcdctl --endpoints http://172.19.1.10:2379 endpoint status

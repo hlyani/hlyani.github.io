@@ -1,8 +1,8 @@
 # ML
 
-# 一、ddp、dp、tp
+## 一、ddp、dp、tp
 
-## 1、Data Parallelism (DP)
+### 1、Data Parallelism (DP)
 
 ​	DP 将整个模型复制到多个 GPU 上，并将训练数据分块，分配给每个 GPU。这些 GPU 使用相同的模型副本进行前向和后向计算，最后将梯度聚合并更新主模型参数。
 
@@ -15,11 +15,11 @@
 1. 超过某一个点之后，每个GPU的batch size变得太小，这降低了GPU的利用率，增加了通信成本；
 2. 可使用的最大设备数就是batch size，限制了可用于训练的加速器数量。
 
-## 2、Distributed Data Parallel (DDP)
+### 2、Distributed Data Parallel (DDP)
 
 ​	DDP 是一种分布式数据并行实现，通常是 PyTorch 中的 `torch.nn.parallel.DistributedDataParallel`。与普通的 DP 类似，DDP 将数据分布到多个 GPU 上，每个 GPU 上都有模型副本并进行训练。
 
-## 3、Tensor Parallelism (TP)
+### 3、Tensor Parallelism (TP)
 
 ​	TP 将一个模型的权重矩阵（如神经网络层）拆分成多个块，分布到不同的 GPU 上。每个 GPU 只负责处理部分张量的计算，输出的部分结果再合并在一起。
 
@@ -34,7 +34,7 @@
 
 
 
-# 二、概念
+## 二、概念
 
 **Epoch**： 所有的样本数据都输入到模型中，称为一个`epoch`
 **Iteration**： 一个Batch的样本输入到模型中，称为一个`Iteration`
@@ -104,7 +104,7 @@
 
 
 
-# IB
+## IB
 
 ```
 ibstat
@@ -132,7 +132,7 @@ mlnx_perf -i ib0 | grep rdma
 
 
 
-# GPU
+## GPU
 
 ```
 nvidia-smi pmon
@@ -163,7 +163,7 @@ docker run -it --rm \
 
 
 
-# pytorch
+## pytorch
 
 ```
 python -c  "import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"

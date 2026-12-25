@@ -53,7 +53,7 @@ refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
 chronyc sources
 ```
 
-![ptp](../imgs/ptp.jpg)
+![ptp](../../imgs/ptp.jpg)
 
 1）网络（PTP）驱动是一个公共的支持硬件PTP的linux网络驱动（如：ixgbe.ko），使用'ethtool -T eth0'来检查硬件网络是否支持PTP。
 

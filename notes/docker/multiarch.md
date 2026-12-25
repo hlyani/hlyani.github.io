@@ -1,10 +1,10 @@
 # 容器交叉编译
 
-# 一、gcc-linaro
+## 一、gcc-linaro
 
 [gcc-linaro-7.5.0](https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz)
 
-## 1、dockerfile
+### 1、dockerfile
 
 ```
 From ubuntu:20.04
@@ -21,7 +21,7 @@ RUN sed -i s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list 
     alias make='make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-'
 ```
 
-## 2、make_kernel
+### 2、make_kernel
 
 ```
 #!/bin/bash
@@ -60,11 +60,11 @@ tar -zcf 4.19.37-rt19.arm64.gz 4.19.37-rt19 && rm -rf 4.19.37-rt19
 docker build -t gcc-linaro:1.0.0 .
 ```
 
-# 二、multiarch
+## 二、multiarch
 
 [https://github.com/multiarch/qemu-user-static](https://github.com/multiarch/qemu-user-static)
 
-## 一、运行环境
+### 一、运行环境
 
 ```
 #docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
@@ -78,7 +78,7 @@ docker cp $(docker create --rm multiarch/qemu-user-static):/usr/bin/qemu-aarch64
 docker run -it --rm -v /root/qemu-aarch64-static:/usr/bin/qemu-aarch64-static ubuntu bash
 ```
 
-## 二、多阶段构建
+### 二、多阶段构建
 
 ```
 vim Dockerfile
@@ -98,9 +98,9 @@ CMD [ "bash", "/a.sh" ]
 docker build . -t test:1.0.0 -f Dockerfile
 ```
 
-## 三、其他
+### 三、其他
 
-## 1、构建参数
+### 1、构建参数
 
 > --squash，默认false。设置该选项，将新构建出的多个层压缩为一个新层，但是将无法在多个镜像之间共享新层；设置该选项，实际上是创建了新image，同时保留原有image。
 
@@ -112,7 +112,7 @@ docker build . -t test:1.0.0 -f Dockerfile
 
 > --no-cache，默认false。设置该选项，将不使用Build Cache构建镜像
 
-### 1)、去除没有用的层（实验性）
+#### 1)、去除没有用的层（实验性）
 
 ```
 FROM multiarch/qemu-user-static as qemu
@@ -126,7 +126,7 @@ RUN echo "while true;do echo 'hello';done" > /a.sh && rm -rf /usr/bin/qemu-aarch
 CMD [ "bash", "/a.sh" ]
 ```
 
-### 2)、运行 docker 实验功能
+#### 2)、运行 docker 实验功能
 
 ```
 vim /etc/docker/daemon.json
@@ -138,13 +138,13 @@ systemctl daemon-reload
 systemctl restart docker
 ```
 
-### 3)、构建
+#### 3)、构建
 
 ```
 docker build --squash . -t test:1.0.0 -f Dockerfile
 ```
 
-## 2、.dockerignore
+### 2、.dockerignore
 
 > 文件中指定在传递给 docker 引擎 时需要忽略掉的文件或文件夹
 
@@ -187,7 +187,7 @@ README-secret.md
 您甚至可以使用该.dockerignore文件来排除Dockerfile和.dockerignore文件。这些文件仍然发送到守护程序，因为它需要它们来完成它的工作。但是ADD和COPY命令不会将它们复制到图像中。
 ```
 
-## 3、从 docker image 拷贝文件
+### 3、从 docker image 拷贝文件
 
 ```
 docker run -v $PWD:/opt/mount --rm --entrypoint cp multiarch/qemu-user-static /usr/bin/qemu-aarch64-static /opt/mount/
@@ -197,7 +197,7 @@ docker run -v $PWD:/opt/mount --rm --entrypoint cp multiarch/qemu-user-static /u
 docker cp $(docker create --rm multiarch/qemu-user-static):/usr/bin/qemu-aarch64-static ./
 ```
 
-## 4、在 x86 运行 arm 容器
+### 4、在 x86 运行 arm 容器
 
 ```
 apt install qemu-user-static

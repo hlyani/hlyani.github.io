@@ -1,6 +1,6 @@
 # Darknet to Caffe
 
-# 一、Darknet to Caffe（X86_64）
+## 一、Darknet to Caffe（X86_64）
 
 > caffe 不支持 shortcut、route、upsample、yolo等这些yolov3的层
 >
@@ -12,7 +12,7 @@
 >
 > yolo 只能自己写
 
-##### 1、拉取caffe镜像
+###### 1、拉取caffe镜像
 
 [Dockerfile](https://hub.docker.com/r/bvlc/caffe/dockerfile)
 
@@ -22,7 +22,7 @@
 docker pull bvlc/caffe:cpu
 ```
 
-##### 2、进入容器
+###### 2、进入容器
 
 [hlyani/darknet2caffe](https://github.com/hlyani/darknet2caffe)
 
@@ -40,7 +40,7 @@ apt update && apt install vim
 pip install torch future -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-##### 3、修改caffe环境
+###### 3、修改caffe环境
 
 ```
 cp upsample_layer.hpp /opt/caffe/include/caffe/layers/
@@ -64,7 +64,7 @@ message UpsampleParameter{
 }
 ```
 
-##### 4、重新编译 caffe
+###### 4、重新编译 caffe
 
 [参考Dockerfile](https://github.com/hlyani/caffe/blob/master/docker/gpu/Dockerfile)
 
@@ -74,7 +74,7 @@ cmake -DUSE_CUDNN=1 -DUSE_NCCL=0 ..
 make -j"$(nproc)"
 ```
 
-##### 5、转换
+###### 5、转换
 
 [darknet2caffe](https://github.com/ChenYingpeng/darknet2caffe)
 
@@ -82,21 +82,21 @@ make -j"$(nproc)"
 python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-tiny.caffemodel
 ```
 
-##### Todo: yolo 层转换
+###### Todo: yolo 层转换
 
-# 二、.caffemodel to .om
+## 二、.caffemodel to .om
 
-##### 1、安装环境
+###### 1、安装环境
 
 ```
 参考：Atlas 300 编译、部署、使用手册-20210826.docx
 ```
 
-[Atlas 300 编译、部署、使用手册-20210826.docx](https://github.com/hlyani/darknet2caffe_sample/blob/main/doc/Atlas%20300%20%B1%E0%D2%EB%A1%A2%B2%BF%CA%F0%A1%A2%CA%B9%D3%C3%CA%D6%B2%E1-20210826.docx)
+原手册存放在旧示例仓库，公开访问已不可用。相关操作可参考 [Atlas 驱动构建](../other/build_atlas.md)。
 
 [https://github.com/hlyani/detection](https://github.com/hlyani/detection)
 
-##### 2、转换
+###### 2、转换
 
 > 使用上面转换的.caffemodel
 
@@ -104,9 +104,9 @@ python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-
 atc --model=yolov3-tiny.prototxt --weight=yolov3-tiny.caffemodel --framework=0 --output=yolov3-tiny.om --soc_version=Ascend310
 ```
 
-##### 3、运行 sample
+###### 3、运行 sample
 
-[git@github.com:hlyani/darknet2caffe_sample.git](git@github.com:hlyani/darknet2caffe_sample.git)
+旧示例地址为 `git@github.com:hlyani/darknet2caffe_sample.git`，需要确认仓库权限。
 
 ```
 git clone git@github.com:hlyani/darknet2caffe_sample.git
@@ -118,4 +118,3 @@ git clone git@github.com:hlyani/darknet2caffe_sample.git
 ```
 python yolov3_read_avi.py
 ```
-

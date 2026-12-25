@@ -20,7 +20,7 @@
 ## 二、使用
 
 ##### 1、第一步，创建一个logger  
-```
+```python
 import logging  
 
 logger = logging.getLogger()  
@@ -50,7 +50,7 @@ ch.setFormatter(formatter)
 ##### 5、第五步，将logger添加到handler里面  
 ```
 logger.addHandler(fh)  
-logger.addHandler(ch)]()  
+logger.addHandler(ch)
 ```
 
 ## 三、日志
@@ -82,7 +82,7 @@ format='%(asctime)s - %(filename)s[line:%(lineno)d] - %(levelname)s: %(message)s
 
 ##### 1、简单的将日志打印到屏幕
 
-```
+```python
 import logging
 
 logging.debug('This is debug message')
@@ -95,7 +95,7 @@ WARNING:root:This is warning message
 
 ##### 2、通过logging.basicConfig函数对日志的输出格式及方式做相关配置
 
-```
+```python
 import logging
 
 logging.basicConfig(level=logging.DEBUG,
@@ -135,7 +135,7 @@ stream: 指定将日志的输出流，可以指定输出到sys.stderr,sys.stdout
 
 ##### 3、将日志同时输出到文件和屏幕
 
-```
+```python
 import logging
 
 logging.basicConfig(level=logging.DEBUG,
@@ -170,7 +170,7 @@ Sun, 24 May 2009 21:48:54 demo2.py[line:13] WARNING This is warning message
 
 ##### 4、logging之日志回滚
 
-```
+```python
 import logging
 from logging.handlers import RotatingFileHandler
 

@@ -1,77 +1,101 @@
 # Containerd
 
-# 一、Containerd
+## 先判断是哪一层出了问题
 
-TODO
+容器运行时正常、镜像可见和 Pod 能启动是三个独立的检查点。先确认操作的是工作负载所在的节点。
 
-# 二、ctr
+| 工具 | 回答的问题 | 常用检查 |
+| --- | --- | --- |
+| `containerd` | 运行时服务是否正常 | `systemctl status containerd` |
+| `ctr` | 指定命名空间下有哪些镜像、容器和任务 | `ctr -n k8s.io images ls` |
+| `crictl` | kubelet 通过 CRI 能看到什么 | `crictl info`、`crictl ps -a` |
 
-## 1、拉取
+### 镜像拉取失败的检查顺序
 
+1. 用 `kubectl describe pod POD -n NAMESPACE` 查看 Events，记下节点、镜像完整路径和错误原因。
+2. 连接对应节点，先检查运行时和 CRI 端点。下面使用常见的 Linux socket 路径，发行版或 K3s 可能不同。
+3. `ctr images ls` 默认命名空间中的镜像可能在 `k8s.io` 中不可见。若镜像存在而 Pod 仍拉取失败，检查拉取策略、镜像名、架构和 Pod 使用的 Secret。
+4. 超时优先查 DNS、网络及代理，`x509` 错误检查 CA 与主机名，`unauthorized` 检查仓库权限。不要通过关闭证书校验把配置错误带入生产。
+
+```bash
+containerd --version
+ctr namespaces list
+ctr -n k8s.io images ls
+crictl --runtime-endpoint unix:///run/containerd/containerd.sock info
+crictl --runtime-endpoint unix:///run/containerd/containerd.sock images
 ```
+
+恢复后确认 Pod 为 Ready 且没有新的拉取错误。下面的配置片段有不同版本，先用 `containerd config dump` 核对生效的配置结构，输出可能包含凭据，请勿直接公开。
+
+[crictl 节点排查](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/) · [containerd 命名空间](https://github.com/containerd/containerd/blob/main/docs/namespaces.md) · [代理与镜像源](../proxy.md)
+
+## 二、ctr
+
+### 1、拉取
+
+```bash
 ctr i pull docker.io/library/ubuntu:latest
 
 ctr -n k8s.io i pull --plain-http=true 192.168.0.31:30002/library/ubuntu_armv8_edge:1.1 
-https_proxy=http://192.168.0.169:1080 http_proxy=http://192.168.0.169:1080 ctr -n k8s.io i pull k8s.gcr.io/pause:3.2
-
-ctr --plain-text XXX
-```
-
-## 2、查看
+https_proxy=http://192.168.0.169:1080 http_proxy=http://192.168.0.169:1080 ctr -n k8s.io i pull registry.k8s.io/pause:3.2
 
 ```
+
+### 2、查看
+
+```bash
 ctr c ls
 ctr -n k8s.io i ls -q
 ```
 
-## 3、运行
+### 3、运行
 
-```
+```bash
 ctr run -t docker.io/library/ubuntu:latest test bash
 ctr run -d docker.io/library/ubuntu:latest test bash
 ```
 
-## 4、删除
+### 4、删除
 
-```
+```bash
 ctr c rm test
 ```
 
-## 5、导入导出镜像
+### 5、导入导出镜像
 
 ```
 bzip2 -cd aaa_v1.0.0_image_amd64.tar.bz2 | k3s ctr -n k8s.io i import -
 ```
 
-```
+```bash
 docker save aaa:v1.0.0 | bzip2 > aaa_v1.0.0_image_amd64.tar.bz2
 ```
 
-```
+```bash
 ctr containers export <container_id> /path/to/exported-fs.tar
 ```
 
-```
+```bash
 ctr -n default i export /dev/stdout docker.io/library/myimage:latest |ctr -n k8s.io i import -
 ```
 
-## 6、推送镜像
+### 6、推送镜像
 
-```
+```bash
 ctr -n k8s.io i push -k 192.168.0.127:5000/test:1.0.0
 ```
 
-# 三、crictl
+## 三、crictl
 
 > 会默认使用containerd的配置文件
 >
 > /etc/containerd/config.toml
 
-```
+```bash
 crictl -D pull 127.0.0.1:5000/test:1.0.0
 ```
 
-# 四、仓库信任配置
+## 四、仓库信任配置
 
 ```
 vim /etc/containerd/config.toml
@@ -88,11 +112,11 @@ vim /etc/containerd/config.toml
 ...
 ```
 
-```
+```bash
 systemctl restart containerd
 ```
 
-# 五、仓库用户名密码
+## 五、仓库用户名密码
 
 ```
 vim /etc/containerd/config.toml
@@ -107,7 +131,7 @@ vim /etc/containerd/config.toml
 ...
 ```
 
-# 六、version = 3
+## 六、version = 3
 
 ```
 version = 3
@@ -369,7 +393,7 @@ imports = []
     env = ['OCICRYPT_KEYPROVIDER_CONFIG=/etc/containerd/ocicrypt/ocicrypt_keyprovider.conf']
 ```
 
-## 本地镜像源配置
+### 本地镜像源配置
 
 ```
 cd /etc/containerd/certs.d/
@@ -379,12 +403,11 @@ vim hosts.toml
     skip_verify = true
 ```
 
-# 其他
+## 其他
 
 1、解压OCI镜像
 
-```
+```bash
 ctr i export - docker.io/library/vm1:1.0.0 | tar xvf -
 find blobs/sha256/* -size +4k |xargs -n 1 tar -xvf
 ```
-

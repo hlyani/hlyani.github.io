@@ -31,13 +31,17 @@ cd /root/hadoop-3.2.1/etc/hadoop
 
 ###### mapred-site.xml
 
-``` mapred-site.xml
+`mapred-site.xml`
+
+```xml
 exprot JAVA_HOME=${JAVA_HOME}
 ```
 
 ###### hdfs-site.xml
 
-```hdfs-site.xml
+`hdfs-site.xml`
+
+```xml
 <configuration>
   <property>
     <name>dfs.namenode.http-address</name>
@@ -64,13 +68,17 @@ exprot JAVA_HOME=${JAVA_HOME}
 
 ###### yarn-env.sh
 
-```yarn-env.sh
+`yarn-env.sh`
+
+```bash
 export JAVA_HOME=/root/jdk1.8.0_221
 ```
 
 ###### yarn-site.xml
 
-```yarn-site.xml
+`yarn-site.xml`
+
+```xml
 <configuration>
   <property>
     <name>yarn.resoursemanager.hostname</name>
@@ -113,14 +121,18 @@ export JAVA_HOME=/root/jdk1.8.0_221
 
 ###### works
 
-```works
+`works`
+
+```text
 node1
 node2
 ```
 
 ###### core-site.xml
 
-```core-site.xml
+`core-site.xml`
+
+```xml
 <configuration>
   <property>
     <name>fs.defaultFS</name>
@@ -136,7 +148,9 @@ node2
 
 ###### mapred-site.xml
 
-``` mapred-site.xml
+`mapred-site.xml`
+
+```xml
 <configuration>
   <property>
     <name>mapreduce.framework.name</name>
@@ -182,20 +196,26 @@ cp slaves.template slaves
 
 ###### spark-env.sh
 
-```spark-env.conf
+`spark-env.conf`
+
+```text
 export JAVA_HOME=/root/jdk1.8.0_221
 export SPARK_MASTER_IP=192.168.0.128
 ```
 ###### slaves
 
-```slaves
+`slaves`
+
+```text
 node1
 node2
 ```
 
 ###### spark-defaults.conf
 
-```spark-defaults.conf
+`spark-defaults.conf`
+
+```text
 spark.master                     spark://master:7077
 spark.eventLog.enabled           true
 spark.driver.cores               2

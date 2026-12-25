@@ -2,7 +2,7 @@
 
 
 
-# 一、安装
+## 一、安装
 
 ```
 wget https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tgz
@@ -10,16 +10,16 @@ wget https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tgz
 make altinstall -j 20
 ```
 
-# 二、查看 gpu 是否可用
+## 二、查看 gpu 是否可用
 
 ```
 python -c  "import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"
 python -c "import torch.distributed as dist; print(dist.is_nccl_available())"
 ```
 
-# 三、代码片断
+## 三、代码片断
 
-## 1、enumerate， zip
+### 1、enumerate， zip
 
 ```
 for i, v in enumerate(['tic', 'tac', 'toe']):
@@ -36,7 +36,7 @@ for x in range(1, 11):
 
 ```
 
-## 2、remove_all_whitespace
+### 2、remove_all_whitespace
 
 ```
 def remove_all_whitespace(text: str) -> str:
@@ -52,7 +52,7 @@ def remove_all_whitespace(text: str) -> str:
     return re.sub(r'\s+', '', text)
 ```
 
-## 3、collect_tools_from_modules
+### 3、collect_tools_from_modules
 
 ```
 def collect_tools_from_modules(module_paths):
@@ -69,7 +69,7 @@ def collect_tools_from_modules(module_paths):
     return tools
 ```
 
-## 4、load_modules
+### 4、load_modules
 
 ```
 def load_modules(package="src.agents"):
@@ -93,13 +93,13 @@ def load_modules(package="src.agents"):
             print(f"加载模块 {module_name} 失败: {e}")
 ```
 
-## 5、exc_info=True
+### 5、exc_info=True
 
 ```
 logger.error(f"Failed to connect to Redis: {e}", exc_info=True)
 ```
 
-## 6、列表推导式、生成器表达式
+### 6、列表推导式、生成器表达式
 
 ```
 # 列表推导式

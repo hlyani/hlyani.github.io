@@ -14,23 +14,23 @@ ssr install
 ssr config
 ```
 ##### 3、 配置文件路径 /usr/local/share/shadowsocksr/config.json
-```
+```json
 {
-    "server": "0..0.0.0",	// ssr服务器ip
+    "server": "192.0.2.1",
     "server_ipv6": "::",
-    "server_port": 8080,	// ssr服务器端口
+    "server_port": 8080,
     "local_address": "127.0.0.1",
     "local_port": 1080,
-    "password": "123456",		// 对应password
-    "method": "none",			// 这里对应SSGlobal配置中的Encryption
-    "protocol": "auth_chain_a",		//对应protocl
+    "password": "<REPLACE_ME>",
+    "method": "none",
+    "protocol": "auth_chain_a",
     "protocol_param": "",
-    "obfs": "http_simple",		//对应obfs
-    "obfs_param": "hello.world",	//对应obfs_param
+    "obfs": "http_simple",
+    "obfs_param": "hello.world",
     "speed_limit_per_con": 0,
     "speed_limit_per_user": 0,
-    "additional_ports" : {}, // only works under multi-user mode
-    "additional_ports_only" : false, // only works under multi-user mode
+    "additional_ports" : {},
+    "additional_ports_only" : false,
     "timeout": 120,
     "udp_timeout": 60,
     "dns_ipv6": false,
@@ -187,4 +187,3 @@ git config --global https.proxy http://127.0.0.1:8118
 git config --global http.proxy socks5://127.0.0.1:1080
 git config --global https.proxy socks5://127.0.0.1:1080
 ```
-

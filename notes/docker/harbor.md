@@ -1,22 +1,10 @@
 # harbor 相关
 
-## 1、安装 docker
+## 1、安装 Docker 与 Compose
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-```
+先按 [Docker 安装说明](docker.md) 与 [Compose 配置](docker_compose.md) 验证容器运行环境。本页保留 Harbor 2.0 早期部署记录，具体要求以 [Harbor 文档](https://goharbor.io/docs/) 的对应版本为准。
 
-## 2、安装 docker-compose
-
-```
-curl -L "https://github.com/docker/compose/releases/download/1.25.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-```
-
-```
-chmod +x /usr/local/bin/docker-compose
-```
-
-## 3、下载 harbor
+## 2、下载 harbor
 
 [https://github.com/goharbor/harbor](https://github.com/goharbor/harbor)
 
@@ -24,7 +12,7 @@ chmod +x /usr/local/bin/docker-compose
 wget https://github.com/goharbor/harbor/releases/download/v2.0.0-rc2/harbor-offline-installer-v2.0.0-rc2.tgz
 ```
 
-## 4、生成证书
+## 3、生成证书
 
 ##### 1、生成私钥
 
@@ -41,7 +29,7 @@ openssl req -x509 -new -nodes -sha512 -days 3650 \
  -out ca.crt
 ```
 
-## 5、生成 server 端证书
+## 4、生成 server 端证书
 
 ##### 1、生私钥
 
@@ -116,7 +104,7 @@ cp ca.crt /etc/docker/certs.d/local.com/
 systemctl restart docker
 ```
 
-## 6、准备和配置 harbor配置文件
+## 5、准备和配置 harbor配置文件
 
 ```
 tar -zxvf harbor-offline-installer-v2.0.0-rc2.tgz
@@ -141,13 +129,13 @@ data_volume: /data
 ./prepare
 ```
 
-## 7、部署harbor
+## 6、部署harbor
 
 ```
 ./install.sh --with-chartmuseum
 ```
 
-## 8、重装（如需执行）
+## 7、重装（如需执行）
 
 ```
 docker-compose down -v
@@ -158,7 +146,7 @@ docker-compose up -d
 ./install.sh --with-chartmuseum
 ```
 
-## 9、使用
+## 8、使用
 
 ### 一、docker image
 
@@ -170,9 +158,9 @@ scp -r 127.0.0.1:/etc/docker/certs.d/local.com/ *.*.*.*:/etc/docker/certs.d/
 
 ##### 2、编辑 /etc/docker/daemon.json
 
-```
+```json
 {
-  "insecure-registries": ["local.com"],
+  "insecure-registries": ["local.com"]
 }
 ```
 
@@ -204,29 +192,29 @@ for i in `docker images|egrep -v '9001|none|REPOSITORY'|awk '{print $1":"$2}'`;d
 for i in `docker images|grep local.com|awk '{print $1":"$2}'`;do docker push $i;done
 ```
 
-### 二、chart
+### 二、Helm Chart
 
-##### 1、添加仓库
+**OCI 仓库**。下面以已存在的 `charts` 项目为例。先将公有 CA 或内部 CA 加入客户端信任，使用有项目写权限的账号。将登录密码从环境变量送给标准输入。
 
-```
-helm repo add --ca-file /etc/docker/certs.d/local.com/ca.crt --username=admin --password=qwe local https://local.com/chartrepo/k8s
-```
-
-##### 2、push
-
-```
-helm push --ca-file /etc/docker/certs.d/local.com/ca.crt nginx-6.0.1.tgz local
+```bash
+printf '%s' "$HARBOR_PASSWORD" | helm registry login harbor.example.com --username "$HARBOR_USER" --password-stdin
+helm package ./mychart
+helm push mychart-0.1.0.tgz oci://harbor.example.com/charts
+helm pull oci://harbor.example.com/charts/mychart --version 0.1.0
+helm registry logout harbor.example.com
 ```
 
-```
-helm push grafana-0.0.2.tgz test --username hl --password xxx
-```
+[Helm OCI 文档](https://helm.sh/docs/topics/registries/)。包名和版本来自 `Chart.yaml`。
 
-##### 3、pull
+**旧版 ChartMuseum**。只有启用了此组件时才使用下面的仓库接口。先准备对应的 CA 证书，私有仓库使用有权限的凭据。
 
-```
+```bash
+helm repo add local https://harbor.example.com/chartrepo/project --ca-file ca.crt
+helm repo update
 helm pull local/nginx
 ```
+
+推送到旧版仓库可参考 [ChartMuseum](chartmuseum.md) 和 [helm-push 插件](https://github.com/chartmuseum/helm-push)。
 
 ##### 4、安装
 

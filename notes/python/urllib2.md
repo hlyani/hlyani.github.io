@@ -1,4 +1,22 @@
-# urllib2 爬虫
+# Python 网页请求与 urllib2 旧例
+
+## Python 3 请求及解码
+
+```python
+from urllib.request import Request, urlopen
+
+req = Request("https://example.com/", headers={"User-Agent": "NotesExample/1.0"})
+with urlopen(req, timeout=10) as response:
+    charset = response.headers.get_content_charset() or "utf-8"
+    html = response.read().decode(charset)
+    print(response.status, len(html))
+```
+
+检查返回状态和编码，再对 HTML 字符串做[结构化提取](xpath.md)。参见 [Python 3 urllib 文档](https://docs.python.org/3/howto/urllib2.html)。
+
+## 历史示例（Python 2）
+
+下列程序依赖当时的网站结构和 `urllib2`。页面结构或返回数量变化时，固定位置索引可能失效。
 
 ```
 import urllib2
@@ -70,4 +88,3 @@ print("film sum: %d" % film_num)
 print("max rate: %f,film name is: %s" % (max_rate, names[index_max_rate]))
 print("avarage rate: %.2f" % avarage_rate)
 ```
-

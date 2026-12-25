@@ -1,6 +1,6 @@
 # keepalived 相关
 
-# 一、lvs+keepalived
+## 一、lvs+keepalived
 
 ```
 yum install -y ipvsadm keepalived
@@ -169,15 +169,15 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
 
 
 
-# 二、keepalived
+## 二、keepalived
 
-### 1、安装
+#### 1、安装
 
 ```
 yum install -y keepalived
 ```
 
-### 2、主节点配置
+#### 2、主节点配置
 
 ```
 vim /etc/keepalived/keepalived.conf
@@ -211,7 +211,7 @@ vrrp_instance VI_1 {
 }
 ```
 
-### 3、从节点配置
+#### 3、从节点配置
 
 ```
 vim /etc/keepalived/keepalived.conf
@@ -246,7 +246,7 @@ vrrp_instance VI_1 {
 }
 ```
 
-### 4、重启服务
+#### 4、重启服务
 
 ```
 systemctl start keepalived

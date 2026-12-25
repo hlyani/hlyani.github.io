@@ -1,12 +1,12 @@
 # nginx 相关
 
-# 一、介绍
+## 一、介绍
 
-##### 正向代理
+###### 正向代理
 
 ![forward_proxy](../../imgs/forward_proxy.jpg)
 
-##### 反向代理
+###### 反向代理
 
 ![reverse_proxy](../../imgs/reverse_proxy.jpg)
 
@@ -14,13 +14,13 @@
 
 当我们在外网访问百度的时候，其实会进行一个转发，代理到内网去，这就是所谓的反向代理，即反向代理“代理”的是服务器端，而且这一个过程对于客户端而言是透明的。
 
-##### 1、启动ngnx
+###### 1、启动ngnx
 
 ```
 docker run -d -p 192.168.21.32:80:80 --name nginx nginx
 ```
 
-##### 2、下面四种情况分别用http://192.168.1.4/proxy/test.html 进行访问。
+###### 2、下面四种情况分别用http://192.168.1.4/proxy/test.html 进行访问。
 
 - 第一种：
 
@@ -58,7 +58,7 @@ docker run -d -p 192.168.21.32:80:80 --name nginx nginx
   会被代理到http://127.0.0.1:81/ftlynxtest.html 这个url
   ```
 
-##### 3、配置实例nginx
+###### 3、配置实例nginx
 
 ```
 server {
@@ -123,9 +123,9 @@ server
 }
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、常用配置
+### 1、常用配置
 
 ```
 autoindex on;# 显示目录
@@ -133,7 +133,7 @@ autoindex_exact_size on;# 显示文件大小
 autoindex_localtime on;# 显示文件时间
 ```
 
-## 2、rewrite
+### 2、rewrite
 
 ```
 location /aa {
@@ -147,7 +147,7 @@ location /aa {
 }
 ```
 
-# 三、yaml
+## 三、yaml
 
 ```
 cat <<EOF | kubectl apply -f -
@@ -223,7 +223,7 @@ spec:
     app: nginx
 ```
 
-# 四、文件访问
+## 四、文件访问
 
 ```
 cat /etc/nginx/nginx.conf

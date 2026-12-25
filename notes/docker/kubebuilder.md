@@ -1,28 +1,28 @@
 # kubebuilder
 
-# 一、环境准备
+## 一、环境准备
 
-## 1、容器环境
+### 1、容器环境
 
 ```
 docker run -itd --name go_dev -w /go/src -v /go_src:/go/src/ golang:1.17.6 bash
 docker exec -it go_dev bash
 ```
 
-## 2、安装kubebuilder
+### 2、安装kubebuilder
 
 ```
 curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH)
 chmod +x kubebuilder && mv kubebuilder /usr/local/bin/
 ```
 
-## 3、设置 goproxy
+### 3、设置 goproxy
 
 ```
 go env -w GO111MODULE=on && go env -w GOPROXY=https://goproxy.cn,direct
 ```
 
-## 4、编译环境（可选）
+### 4、编译环境（可选）
 
 ```
 FROM golang:1.17.6
@@ -56,9 +56,9 @@ make run
 kubectl apply -f rt.yaml
 ```
 
-# 二、开发
+## 二、开发
 
-## 1、初始化项目
+### 1、初始化项目
 
 ```
 go mod init rtcontainer
@@ -66,7 +66,7 @@ kubebuilder init --domain rtcontainer.io
 kubebuilder create api --group rt --version v1 --kind RTContainer
 ```
 
-## 2、添加类型
+### 2、添加类型
 
 > api/v1/rtcontainer_types.go
 
@@ -86,7 +86,7 @@ type RTContainerSpec struct {
 }
 ```
 
-## 3、编写controller
+### 3、编写controller
 
 > delete ？
 
@@ -202,7 +202,7 @@ func newContainers(app *rtv1.RTContainer) []corev1.Container {
 }
 ```
 
-## 4、编译CRD，更新字段
+### 4、编译CRD，更新字段
 
 ```
 make manifests
@@ -210,7 +210,7 @@ make manifests
 
 > cat config/crd/bases/rt.rtcontainer.io_rtcontainers.yaml 
 
-## 5、安装kustomize
+### 5、安装kustomize
 
 ```
 curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
@@ -220,14 +220,14 @@ curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack
 mv kustomize bin/
 ```
 
-## 6、安装、运行
+### 6、安装、运行
 
 ```
 make install
 make run
 ```
 
-## 7、运行实例
+### 7、运行实例
 
 ```
 apiVersion: rt.rtcontainer.io/v1

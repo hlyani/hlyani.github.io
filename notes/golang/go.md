@@ -1,8 +1,8 @@
 # Go 语言相关
 
-# 一、并发
+## 并发
 
-## 1、GMP模型
+### 1、GMP模型
 
 ![go-gmp](../../imgs/go_gmp.jpg)
 
@@ -18,7 +18,7 @@ golang中有一个协程的概念，更轻量级的调度单元。
 * 上下文都在用户态切换，不会涉及到内核态
 * 协程切换速度大约1～2微秒，golang中协程切换速度为0.2微秒左右。
 
-### GMP的模型如何设计？
+#### GMP的模型如何设计？
 
 > 全局队列：当P中的本地队列中有协程G溢出时，会被放到全局队列中。
 >
@@ -28,7 +28,7 @@ golang中有一个协程的概念，更轻量级的调度单元。
 >
 > 二、如果P的本地队列为空，那么他会先到全局队列中获取G，如果全局队列中没有G，则会尝试从其他线程绑定的P中偷取一半的G。
 
-### g
+#### g
 
 1、g是goroutine，是对协程的抽象，是一种轻量级的线程实现，可以在单个线程中同时运行多个协程，从而实现并发执行。
 
@@ -48,7 +48,7 @@ goroutin有三个状态：
 * Runable：goroutine想要在M上执行指令。
 * Executing：goroutine正在M上执行指令当中。
 
-### p
+#### p
 
 1、p是调度器Processor，联系g与m
 
@@ -60,7 +60,7 @@ goroutin有三个状态：
 
 5、p的数量由启动时环境变量$GOMAXPROCS或者由runtime的方法GOMAXPROCS()决定，因为M需要和P绑定才能运行G，P的个数取决于设置的GOMAXPROCS，默认被设置为可用的CPU核数。
 
-### m
+#### m
 
 1、m是machine是go中线程的抽象
 
@@ -74,7 +74,7 @@ goroutin有三个状态：
 
 6、m的数量，go程序启动时，会设置m的最大数量，默认10000，但是内核很难创建出这么多线程，因此默认情况下m的最大数量取决于内核。也可以调用runtime/debug中的SetMaxThreads函数 ，手动设置m的最大数量。
 
-### P和M都是程序运行时就被创建好了的吗？
+#### P和M都是程序运行时就被创建好了的吗？
 
 P和M创建时间不同。
 
@@ -82,7 +82,7 @@ P：在确定P的最大数量n后，运行时系统会根据这个数量创建n�
 
 M：内核级线程的初始化是由内核管理的，当没有足够的M来关联P并运行其中的可运行的G时会请求创建新的M。比如M在运行G1时被阻塞了，此时需要新的M去绑定P，如果没有在休眠的M则需要新建M。
 
-### G在MP模型中流动过程？
+#### G在MP模型中流动过程？
 
 1、调用go func()创建一个goroutine。
 
@@ -98,15 +98,15 @@ M：内核级线程的初始化是由内核管理的，当没有足够的M来关
 
 7、当M系统调用结束后，这个M会尝试获取一个空闲的P执行，如果获取不到P，那么这个线程M变成休眠状态，加入到空闲线程。
 
-## 2、并发
+### 2、并发
 
 > 并发：相继发生，同一时间间隔发生
 >
 > 并行：同时进行，同一时刻
 
-## 3、sync
+### 3、sync
 
-### 1.sync.Mutex互斥锁
+#### 1.sync.Mutex互斥锁
 
 保证同一时间只有一个goroutine可以获取锁，从而实现对共享资源的互斥访问。
 
@@ -126,7 +126,7 @@ func increase() {
 }
 ```
 
-### 2.sync.RWMutex读写互斥锁
+#### 2.sync.RWMutex读写互斥锁
 
 提供更细粒度的读写访问控制。
 
@@ -154,7 +154,7 @@ func write() {
 }
 ```
 
-### 3.sync.WaitGroup等待组
+#### 3.sync.WaitGroup等待组
 
 用于等待一组goroutine结束后再继续执行
 
@@ -176,7 +176,7 @@ go worker()
 wg.Wait() // 等待worker完成
 ```
 
-### 4.sync.Once一次性初始化
+#### 4.sync.Once一次性初始化
 
 提供一次性初始化的功能，确保某个初始化逻辑只执行一次。单例模式。
 
@@ -194,7 +194,7 @@ func GetConfig() *Config {
 }
 ```
 
-### 5.sync.Map线程安全nao
+#### 5.sync.Map线程安全nao
 
 一个可以并发安全使用的map
 
@@ -210,7 +210,7 @@ if _, ok := configMap.Load("timeout"); ok {
 }
 ```
 
-### 6.sync.Pool对象池
+#### 6.sync.Pool对象池
 
 实现了一个可以重用的对象池
 
@@ -232,7 +232,7 @@ bufferPool.Put(b)
 bufferPool.Get()
 ```
 
-### 实现一个阻塞式的消息队列，支持多个接受者
+#### 实现一个阻塞式的消息队列，支持多个接受者
 
 ```
 type MessageQueue struct {
@@ -264,41 +264,41 @@ func (q *MessageQueue) Dequeue() interface{} {
 
 
 
-# 二、反射
+## 反射
 
 
 
-# 二、GC
-
-
-
-
-
-# 三、struct
+## GC
 
 
 
 
 
-# 四、Interface
-
-
-
-# 常用包
+## struct
 
 
 
 
 
-## 1、Sync
+## Interface
 
 
 
-## big
+## 常用包
 
 
 
-## os
+
+
+### 1、Sync
+
+
+
+### big
+
+
+
+### os
 
 1.os.Args 获取命令行参数
 
@@ -442,7 +442,7 @@ if err != nil {
 }
 ```
 
-## time
+### time
 
 创建和获取时间
 
@@ -603,33 +603,33 @@ func main() {
 }
 ```
 
-## Context
+### Context
 
 
 
-## flag
+### flag
 
 
 
-## log
-
-
-
-
-
-## IO
+### log
 
 
 
 
 
+### IO
 
 
 
 
-# 一、常用
 
-## 1、调试显示代码位置
+
+
+
+
+## 常用
+
+### 1、调试显示代码位置
 
 ```
 log.SetFlags(log.Llongfile)
@@ -644,7 +644,7 @@ log.Print("")
   where()
 ```
 
-## 2、go mod
+### 2、go mod
 
 ```
 go mod download  下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）
@@ -657,7 +657,7 @@ go mod verify    校验依赖
 go mod why       解释为什么需要依赖
 ```
 
-## 3、清理缓存
+### 3、清理缓存
 
 ```
 go clean -modcache
@@ -665,7 +665,7 @@ rm -rf mod.sum
 go mod tidy
 ```
 
-## 4、go.mod replace 本地源
+### 4、go.mod replace 本地源
 
 > go.mod
 
@@ -679,7 +679,7 @@ git clone --single-branch --branch=v1.0.0 --depth=1 http://192.168.0.10/aaa/cont
 replace github.com/containerd/containerd => build/aaa/containerd 
 ```
 
-## 5、编译
+### 5、编译
 
 ```
 go tool compile -d help
@@ -694,7 +694,7 @@ go build -ldflags="-s -w" -o main main.go
 >
 > -gcflags="-l -N"可以关闭代码优化，从而缩短编译时间
 
-## 6、静态编译
+### 6、静态编译
 
 ```
 go build -o output.exe -ldflags="-s -w -extldflags '-static'"
@@ -706,7 +706,7 @@ go build -o output.exe -ldflags="-s -w -extldflags '-static'"
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o output -ldflags="-s -w -extldflags '-static'"
 ```
 
-## 7、压缩
+### 7、压缩
 
 ```
 upx
@@ -714,7 +714,7 @@ upx
 go build -ldflags="-s -w" -o main main.go && upx -9 main
 ```
 
-## 8、go mod
+### 8、go mod
 
 ```
 go mod download
@@ -764,14 +764,14 @@ go mod why
 
 > 解释为什么需要依赖
 
-## 9、交叉编译
+### 9、交叉编译
 
 ```
 GOOS=linux GOARCH=arm64 go build ...
 GOOS=linux GOARCH=amd64 go build ...
 ```
 
-## 10、调试打印
+### 10、调试打印
 
 ```
 func pp(values ...interface{}) {
@@ -783,7 +783,7 @@ func pp(values ...interface{}) {
 }
 ```
 
-## 11、获取变量类型
+### 11、获取变量类型
 
 ```
 type := reflect.TypeOf(num)
@@ -793,7 +793,7 @@ switch val.(type)
 fmt.Printf("The type of num is: %T\n", num)
 ```
 
-# 二、Go 语言环境安装
+## Go 语言环境安装
 
 https://golang.org/dl/
 
@@ -804,9 +804,9 @@ echo "export PATH=$PATH:/usr/local/go/bin" |tee >> /etc/profile
 source /etc/profile
 ```
 
-# 三、基础语法
+## 基础语法
 
-##### 1、第一个程序
+###### 1、第一个程序
 
 ```
 vim hello.go
@@ -824,7 +824,7 @@ go run hello.go
 
 > func main() 是程序开始执行的函数。main 函数是每一个可执行程序所必须包含的，一般来说都是在启动后第一个执行的函数（如果有 init() 函数则会先执行该函数）。
 
-##### 2、声明
+###### 2、声明
 
 ```
 var a int = 10
@@ -854,7 +854,7 @@ var (
 const identifier [type] = value
 ```
 
-##### 3、字符串相关操作
+###### 3、字符串相关操作
 
 ```
 // 拼接
@@ -868,7 +868,7 @@ var target_url=fmt.Sprintf(url,stockcode,enddate)
 fmt.Println(target_url)
 ```
 
-##### 4、运算符
+###### 4、运算符
 
 | 运算符                | 描述               |
 | --------------------- | ------------------ |
@@ -894,7 +894,7 @@ B = 0000 1101
 | <<       | 左移运算符，左移n位就是乘以2的n次方。把<<左边的运算数的各二进位全部左移若干位。 | A<<2=240，1111 0000 |
 | >>       | 右移运算符，右移n位就是除以2的n次方。把>>左边的运算数的各二进位全部右移若干位。 | A>>2=15，0000 1111  |
 
-##### 5、条件语句、循环语句
+###### 5、条件语句、循环语句
 
 ```
 if a < 20 {
@@ -983,7 +983,7 @@ for {
 }
 ```
 
-##### 6、指针
+###### 6、指针
 
 > 一个指针变量指向一个值的内存地址
 
@@ -1009,7 +1009,7 @@ fmt.Printf("*ip 变量的值：%d\n", *ip)
 // 20
 ```
 
-##### 7、函数
+###### 7、函数
 
 ```
 func max(num1, num2 int) int {
@@ -1057,7 +1057,7 @@ func getSequence() func() int {
 }
 ```
 
-##### 8、结构体
+###### 8、结构体
 
 ```
 type Books struct {
@@ -1077,7 +1077,7 @@ func main(){
 }
 ```
 
-##### 9、切片 Slice
+###### 9、切片 Slice
 
 ```
 var slice1 []type = make([]type, length, capacity)
@@ -1113,7 +1113,7 @@ slice = append(slice[:index], slice[index+1:]...)
 slice = append(slice[:index1], slice[index2:]...)
 ```
 
-##### 10、范围 Range
+###### 10、范围 Range
 
 ```
 nums := []int{2, 3, 4}
@@ -1122,7 +1122,7 @@ for k, v := range nums {
 }
 ```
 
-##### 11、集合 Map
+###### 11、集合 Map
 
 ```
 var map_variable map[key_data_type]value_data_type
@@ -1137,7 +1137,7 @@ countryCapitalMap [ "Italy" ] = "罗马"
 delete(countryCapitalMap, "France")
 ```
 
-##### 12、类型转换
+###### 12、类型转换
 
 ```
 var sum int = 17
@@ -1150,7 +1150,7 @@ var b int32
 b = int32(a)
 ```
 
-##### 13、错误处理
+###### 13、错误处理
 
 ```
 type error interface {
@@ -1200,7 +1200,7 @@ func main() {
 }
 ```
 
-##### 14、并发
+###### 14、并发
 
 > goroutine 是轻量级线程，goroutine 的调度是由 Golang 运行时进行管理的。同一个程序中的所有 goroutine 共享同一个地址空间。
 
@@ -1225,7 +1225,7 @@ func main() {
 }
 ```
 
-##### 15、通道（channel）
+###### 15、通道（channel）
 
 > 通道是用来传递数据的一个数据结构，通道可用于两个goroutine之间通过传递一个指定类型的值来同步运行和通讯。操作符<-用于指定通道的方向，发送或接受。如果未指定方向，则为双向通道。
 
@@ -1255,7 +1255,7 @@ func fibonacci(n int, c chan int) {
 }
 ```
 
-# 四、实例
+## 实例
 
 ```
 type MinStack struct {
@@ -1287,27 +1287,27 @@ math.inf
 math.MaxInt64
 ```
 
-# 五、dlv 调试
+## dlv 调试
 
-## 1、安装dlv
+### 1、安装dlv
 
 ```
 go install github.com/go-delve/delve/cmd/dlv@latest
 ```
 
-## 2、编译程序
+### 2、编译程序
 
 ```
 GODEBUG=1 make
 ```
 
-## 3、通过dlv运行程序
+### 3、通过dlv运行程序
 
 ```
 /opt/go/bin/dlv exec ./bin/containerd --headless --listen 0.0.0.0:2345 --api-version 2
 ```
 
-## 4、配置vscode
+### 4、配置vscode
 
 ```
 lauch.json
@@ -1336,4 +1336,4 @@ lauch.json
 }
 ```
 
-## 5、vscode F5 启用调试
+### 5、vscode F5 启用调试

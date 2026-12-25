@@ -85,7 +85,7 @@ python -c "import tensorflow as tf; tf.Session(config=tf.ConfigProto(log_device_
 pip install keras
 ```
 ##### 2、相关博客
-[keras官网](https://keras.io/zh/)
+[Keras 官方文档](https://keras.io/)
 
 [face recognise](http://www.feiguyunai.com/index.php/2017/11/25/pythonai-dl-facerecong01/)
 

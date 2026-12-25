@@ -16,7 +16,9 @@ useradd -d /home/uftp -s /bin/bash uftp
 passwd uftp
 ```
 ##### 4、编辑配置文件（/etc/vsftpd.conf）
-```/etc/vsftpd.conf
+`/etc/vsftpd.conf`
+
+```text
 添加:
 userlist_deny=NO   //指定一个userlist，放允许ftp登陆的本地用户
 userlist_enable=YES

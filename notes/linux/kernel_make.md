@@ -1,6 +1,6 @@
 # kernel 内核编译
 
-# 一、构建交叉编译容器
+## 一、构建交叉编译容器
 
 > x86_64_aarch64
 
@@ -36,9 +36,9 @@ RUN sed -i s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list 
 docker build -t gcc-linaro-7.5.0:1.0.0 .
 ```
 
-# 二、容器内编译内核
+## 二、容器内编译内核
 
-## 1、直接编译
+### 1、直接编译
 
 ```
 docker run -it --rm --privileged -v $PWD/../:/kernel -w /kernel /gcc-linaro-7.5.0:1.0.0 /bin/sh -c "sh << EOF
@@ -48,7 +48,7 @@ make
 EOF"
 ```
 
-## 2、编译boot.img
+### 2、编译boot.img
 
 ```
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- rockchip_linux_defconfig
@@ -59,7 +59,7 @@ mkdir -p ../out/
 cp boot.img ../out/
 ```
 
-## 3、检查内核是否支持容器相关功能
+### 3、检查内核是否支持容器相关功能
 
 ```
 wget https://raw.githubusercontent.com/moby/moby/master/contrib/check-config.sh
@@ -67,13 +67,13 @@ chmod +x check-config.sh
 ./check-config.sh .config
 ```
 
-# 三、安装依赖
+## 三、安装依赖
 
 ```
 yum install -y make ncurses-devel elfutils-libelf-devel bison flex openssl-devel bc gcc-c++ gcc
 ```
 
-## 1、gcc 源码编译
+### 1、gcc 源码编译
 
 ```
 wget https://mirrors.ustc.edu.cn/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.gz
@@ -96,7 +96,7 @@ rpm -e gcc-4.8.5-28.el7_5.1.aarch64
 rpm -e gcc-c++-4.8.5-28.el7_5.1.aarch64
 ```
 
-## 2、下载源码
+### 2、下载源码
 
 ```
 yumdownloader --source kernel
@@ -107,7 +107,7 @@ apt install linux-source-4.18.0
 cd /usr/src/linux-source-4.18.0
 ```
 
-# 四、进入内核源码并编译
+## 四、进入内核源码并编译
 
 ```
 wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.17.11.tar.xz
@@ -183,7 +183,7 @@ make clean
 make distclean
 ```
 
-# 五、内核操作
+## 五、内核操作
 
 ```
 lsmod
@@ -195,7 +195,7 @@ insmod ./kernel/drivers/net/vxlan.ko
 modinfo ./kernel/drivers/net/vxlan.ko
 ```
 
-# 六、内核镜像操作
+## 六、内核镜像操作
 
 ```
 mv initramfs-4.19.37-rt19.img.arm64 initramfs-4.19.37-rt19.img.arm64.gz
@@ -210,7 +210,7 @@ mksquashfs /mnt /root/install.img –all-root -noF
 unsquashfs squashfs.img
 ```
 
-# 七、FAQ
+## 七、FAQ
 
 > chromium
 

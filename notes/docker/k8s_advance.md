@@ -1,6 +1,6 @@
-# K8S 进阶
+# Kubernetes 上下文、命名空间与节点调试
 
-# 一、kubectx
+## 一、kubectx
 
 https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linux_x86_64.tar.gz
 
@@ -40,7 +40,7 @@ users:
     client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSxxx
 ```
 
-```
+```bash
 export KUBECONFIG=/hl/config
 ```
 
@@ -48,11 +48,11 @@ export KUBECONFIG=/hl/config
 kubectx ctx-bb
 ```
 
-# 二、kubens
+## 二、kubens
 
 https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubens_v0.11.0_linux_x86_64.tar.gz
 
-```
+```bash
 kubectl config set-context --current --namespace=hl
 ```
 
@@ -60,11 +60,11 @@ kubectl config set-context --current --namespace=hl
 kubens hl
 ```
 
-# 三、kubectl-node
+## 三、kubectl-node
 
 1. 安装
 
-```
+```bash
 curl -LO https://github.com/kvaps/kubectl-node-shell/raw/master/kubectl-node_shell
 chmod +x ./kubectl-node_shell
 sudo mv ./kubectl-node_shell /usr/local/bin/kubectl-node_shell
@@ -72,12 +72,10 @@ sudo mv ./kubectl-node_shell /usr/local/bin/kubectl-node_shell
 
 2. 使用
 
-```
+```bash
 kubectl node-shell 10.0.0.127 --image nicolaka/netshoot
 ```
 
 > 10.0.0.127 为k8s的节点
 >
 > https://hub.docker.com/r/nicolaka/netshoot
-
-

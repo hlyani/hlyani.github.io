@@ -1,4 +1,6 @@
-# sqoop 相关
+# Sqoop 历史部署与数据导入
+
+> [Apache Sqoop 已于 2021 年退役](https://attic.apache.org/projects/sqoop.html)。以下示例用于维护旧系统。
 
 ### 一、介绍
 
@@ -375,4 +377,3 @@ sqoop export \
 1. 将 Hbase 数据，扁平化成 HDFS 文件，然后再由 sqoop 导入
 2. 将 Hbase 数据导入 Hive 表中，然后再导入 mysql
 3. 直接使用 Hbase 的 Java API 读取表数据，直接向 mysql 导入，不需要使用 sqoop
-

@@ -1,6 +1,8 @@
-# linux 源相关
+# Alpine 与 Ubuntu 切换软件源
 
-# 一、alpine
+要制作本地镜像，请看[搭建离线 APT 仓库](linux/linux_source.md)。
+
+## 一、alpine
 
 ```
 echo -e "http://192.168.0.90:81/alpine/alpine/v3.13/main/\nhttp://192.168.0.90:81/alpine/alpine/v3.13/community/" > /etc/apk/repositories
@@ -18,14 +20,14 @@ sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories
 ```
 
-# 二、ubuntu
+## 二、ubuntu
 
 ```
 sed -i "s@http://.*archive.ubuntu.com@https://mirrors.tuna.tsinghua.edu.cn@g" /etc/apt/sources.list
 sed -i "s@http://.*security.ubuntu.com@https://mirrors.tuna.tsinghua.edu.cn@g" /etc/apt/sources.list
 ```
 
-## 1、x86
+### 1、x86
 
 ```
 echo "deb DIB_RESOURCE DIB_RELEASE main restricted universe multiverse
@@ -69,7 +71,7 @@ deb http://mirrors.aliyun.com/ubuntu/ focal-backports main restricted universe m
 deb-src http://mirrors.aliyun.com/ubuntu/ focal-backports main restricted universe multiverse" > /etc/apt/sources.list
 ```
 
-## 2、arm64
+### 2、arm64
 
 ```
 echo "deb DIB_RESOURCE DIB_RELEASE main restricted universe multiverse
@@ -95,4 +97,3 @@ DIB_RESOURCE=https://mirrors.aliyun.com/ubuntu-ports/
 sed -i "s#DIB_RESOURCE#${DIB_RESOURCE}#g" /etc/apt/sources.list
 sed -i "s#DIB_RELEASE#${DIB_RELEASE}#g" /etc/apt/sources.list
 ```
-

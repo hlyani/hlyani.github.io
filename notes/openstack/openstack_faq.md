@@ -44,7 +44,7 @@ noout is set
 # docker exec ceph_mon ceph auth get client.nova
 
 [client.nova]
-        key = AQBu0BdbeUD1DBAAgBiKOqKCK71j2T+gC0xQRw==
+        key = <CEPH_CLIENT_KEY>
         caps mon = "allow r"
         caps osd = "allow class-read object_prefix rbd_children, allow rwx pool=volumes, allow rwx pool=volumes-cache, allow rwx pool=vms, allow rwx pool=vms-cache, allow rwx pool=images, allow rwx pool=images-cache"
 
@@ -59,7 +59,7 @@ updated caps for client.nova
 # docker exec ceph_mon ceph auth get client.cinder
 
 [client.cinder]
-        key = AQC0zxdbAxupKRAAaMi5VM/pkJXU99IIIQjhCA==
+        key = <CEPH_CLIENT_KEY>
         caps mon = "allow r"
         caps osd = "allow class-read object_prefix rbd_children, allow rwx pool=volumes, allow rwx pool=volumes-cache, allow rwx pool=vms, allow rwx pool=vms-cache, allow rx pool=images, allow rx pool=images-cache"
 
@@ -231,4 +231,3 @@ junior_member 实际权限参考
 禁止创建浮动ip
 禁止删除浮动ip
 ```
-

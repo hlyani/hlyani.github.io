@@ -1,6 +1,6 @@
 # ruff
 
-# 一、配置
+## 一、配置
 
 pyproject.yaml
 
@@ -193,9 +193,9 @@ repos:
         always_run: true
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、安装
+### 1、安装
 
 ```
 # 安装Ruff和pre-commit
@@ -209,7 +209,7 @@ pre-commit install
 pre-commit autoupdate
 ```
 
-## 2、使用
+### 2、使用
 
 ```
 # 直接运行钩子脚本（如当前脚本）

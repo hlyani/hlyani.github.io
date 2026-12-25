@@ -1,8 +1,10 @@
-# Go Authens
+# Go Athens 模块代理
 
-# 一、安装
+[Athens 项目](https://github.com/gomods/athens)
 
-```
+## 一、安装
+
+```bash
 docker run -d --restart=always \
     -p 3000:3000 \
     -v ${PWD}/config.toml:/config/config.toml \
@@ -14,7 +16,7 @@ docker run -d --restart=always \
     gomods/athens:latest
 ```
 
-## 1、config.toml
+### 1、config.toml
 
 ```
 GoBinaryEnvVars = ["GOPROXY=https://goproxy.cn", "GOSUMDB=off"]
@@ -35,7 +37,7 @@ DownloadMode = "file:/root/go/download.toml"
         RootPath = "/root/go"
 ```
 
-## 2、/root/go/download.toml
+### 2、/root/go/download.toml
 
 ```
 downloadURL = "https://mirrors.aliyun.com/goproxy/"
@@ -48,19 +50,18 @@ download "golang.zx2c4.com/go118/*" {
 }
 ```
 
-# 二、使用
+## 二、使用
 
-## 1、浏览器查看已同步包
+### 1、浏览器查看已同步包
 
 ```
 http://192.168.0.10:3000/catalog
 ```
 
-## 2、使用
+### 2、使用
 
 ```
 # export GOPROXY=http://192.168.0.10:3000
 go env -w GOPROXY=http://192.168.0.10:3000
 go env -w GOSUMDB=off
 ```
-

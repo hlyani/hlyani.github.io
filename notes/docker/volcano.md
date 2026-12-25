@@ -4,9 +4,9 @@
 
 [https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html](https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html)
 
-# 一、安装
+## 一、安装
 
-##### 1、helm
+###### 1、helm
 
 ```
 helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
@@ -15,7 +15,7 @@ helm pull volcano-sh/volcano
 helm install volcano volcano-sh/volcano -n volcano-system --create-namespace
 ```
 
-##### 2、镜像
+###### 2、镜像
 
 ```
 volcanosh/vc-controller-manager:v1.9.0
@@ -23,13 +23,13 @@ volcanosh/vc-webhook-manager:v1.9.0
 volcanosh/vc-scheduler:v1.9.0
 ```
 
-# 二、binpack
+## 二、binpack
 
 > priority，优先调度，逻辑是打分机制，默认打分机制是0-100，根据资源情况使用情况，使用越高，分数越低。
 >
 > binpack 刚好相反，资源使用越低，分数越低。这种调度算法能够尽可能减小节点内的碎片，在空闲的机器上为申请了更大资源请求的Pod预留足够的资源空间，使集群下空闲资源得到最大化的利用。LeastRequestedPriority
 
-## 1、queue
+### 1、queue
 
 ```
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -169,7 +169,7 @@ tiers:
 
 
 
-## volcano scheduler 
+### volcano scheduler
 
 ```
 colocation_enable: ''
@@ -210,7 +210,7 @@ tolerations:
     tolerationSeconds: 60
 ```
 
-### actions
+#### actions
 
 The following options are supported:
 
@@ -221,9 +221,9 @@ The following options are supported:
 
 
 
-### plugins
+#### plugins
 
-#### 1.binpack
+##### 1.binpack
 
 ```
 - plugins:
@@ -237,7 +237,7 @@ The following options are supported:
       binpack.resources.example.com/foo: 3
 ```
 
-#### 2.conformance
+##### 2.conformance
 
 ```
 - plugins:
@@ -247,7 +247,7 @@ The following options are supported:
   - name: 'conformance'
 ```
 
-#### 3.lifecycle
+##### 3.lifecycle
 
 ```
 - plugins:
@@ -263,7 +263,7 @@ The following options are supported:
       lifecycle.WindowSize: 10
 ```
 
-#### 4.Gang
+##### 4.Gang
 
 ```
 - plugins:
@@ -274,7 +274,7 @@ The following options are supported:
   - name: conformance
 ```
 
-#### 5.priority
+##### 5.priority
 
 ```
 - plugins:
@@ -284,7 +284,7 @@ The following options are supported:
   - name: conformance
 ```
 
-#### 6.overcommit
+##### 6.overcommit
 
 ```
 - plugins:
@@ -293,7 +293,7 @@ The following options are supported:
       overcommit-factor: 2.0
 ```
 
-#### 7.drf
+##### 7.drf
 
 ```
 - plugins:
@@ -302,7 +302,7 @@ The following options are supported:
   - name: 'nodeorder'
 ```
 
-#### 8.predicates
+##### 8.predicates
 
 ```
 - plugins:
@@ -311,7 +311,7 @@ The following options are supported:
   - name: 'nodeorder'
 ```
 
-#### 9.nodeorder
+##### 9.nodeorder
 
 ```
 - plugins:
@@ -327,7 +327,7 @@ The following options are supported:
       podtopologyspread.weight: 2
 ```
 
-# 三、架构
+## 三、架构
 
 Volcano 核心组件主要包含三个：Admission、ControllerManager、Scheduler
 
@@ -335,7 +335,7 @@ Volcano 核心组件主要包含三个：Admission、ControllerManager、Schedul
 * ControllerManager 负责对 Volcano CRD 进行资源管理
 * Scheduler 对任务提供丰富的调度能力
 
-## 1.PodGroup
+### 1.PodGroup
 
 定义一组强关联的 Pod
 
@@ -354,7 +354,7 @@ spec:
   queue: default             # queue表示该podgroup所属的queue。queue必须提前已创建且状态为open。
 ```
 
-## 2.Queue
+### 2.Queue
 
 划分集群中的计算资源，也是容纳PodGroup的队列
 
@@ -375,7 +375,7 @@ spec:
       memory: 1024Mi
 ```
 
-## 3.Volcano Job
+### 3.Volcano Job
 
 vcjob，是 volcano 自定义的 job 资源类型。区别于 k8s job，vcjob 提供了更多高级功能，如可指定调度器、支持最小运行 pod 数、支持 task、支持生命周期管理、支持指定队列、支持优先级调度等。
 
@@ -411,13 +411,13 @@ spec:
           restartPolicy: Never
 ```
 
-## 4.Queue、PodGroup、VolcanoJob 关系
+### 4.Queue、PodGroup、VolcanoJob 关系
 
 Queue 是一个 PodGroup 队列，PodGroup 是一组强关联的 Pod 集合。
 
 vcjob 对应的下一级资源是 PodGroup。
 
-## 5.插件
+### 5.插件
 
 ```
 actions: "enqueue, allocate, backfill"

@@ -1,6 +1,6 @@
 # Synology
 
-# 1、安装
+## 1、安装
 
 [教程](https://www.ainas.cc:88/?p=4331)
 
@@ -14,7 +14,7 @@
 
 [群晖搜索助手](https://ainas.cc:5001/fsdownload/hU0Oj1sKm/%E5%B7%A5%E5%85%B7%E9%9B%86%E5%90%88)
 
-## 1、安装镜像修改
+### 1、安装镜像修改
 
 通过Diskgenius修改安装镜像 grub.cfg
 
@@ -24,13 +24,13 @@ RPCB1(0)->boot->grub->grub.cfg
 
 通过ChipGenius获取U盘vid、pid
 
-## 2、制作U盘系统
+### 2、制作U盘系统
 
 Rufus
 
 imageUSB
 
-## 3、安装
+### 3、安装
 
 进入Bios设置U盘为第一启动
 
@@ -44,7 +44,7 @@ imageUSB
 
 根据步骤安装
 
-## 4、使用m.2硬盘
+### 4、使用m.2硬盘
 
 [winhex](https://ainas.cc:5001/fsdownload/hU0Oj1sKm/%E5%B7%A5%E5%85%B7%E9%9B%86%E5%90%88)
 
@@ -52,7 +52,7 @@ imageUSB
 
 > NVME硬盘群晖无法识别，因为群晖提亲设定了各个机型NVME所在的PCI位置，保存在/lib64/libsynonvme.so.1文件中。
 
-##### 1、查看nvme信息
+###### 1、查看nvme信息
 
 ```
 ls /dev/nvme*
@@ -65,7 +65,7 @@ P: /devices/pci0000:00/0000:00:1c.0/0000:01:00.0/nvme/nvme0/nvme0n1
 
 > 需要使用上述  0000:00:1c.0，第三个字段是硬盘ID
 
-##### 2、修改/lib64/libsynonvme.so.1
+###### 2、修改/lib64/libsynonvme.so.1
 
 ```
 备份
@@ -81,15 +81,15 @@ ctrl+F 搜索 DS918+
 在右侧找到原数据为0000:00:13.0和0000:00:13.1的字段，根据第一步查到的本机NVME所在的PCI位置，修改为0000:00:1d.0，顺便把另外一个nvme插槽也修改为0000:00:1d.1，修改后保存。
 ```
 
-##### 3、上传到群晖，替换 /lib64/libsynonvme.so.1
+###### 3、上传到群晖，替换 /lib64/libsynonvme.so.1
 
 ```
 chmod 755 /lib64/libsynonvme.so.1
 ```
 
-##### 4、重启群晖。
+###### 4、重启群晖。
 
-##### 5、其他
+###### 5、其他
 
 ```
 fdisk -l /dev/nvme0n1
@@ -103,7 +103,7 @@ mkfs.ext4 -F /dev/md7
 mkfs.btrfs -f /dev/md7
 ```
 
-# 参考
+## 参考
 
 [工具集合](https://ainas.cc:5001/fsdownload/hU0Oj1sKm/%E5%B7%A5%E5%85%B7%E9%9B%86%E5%90%88)
 

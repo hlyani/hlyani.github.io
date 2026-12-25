@@ -9,7 +9,9 @@ yum install -y samba samba-client samba-common
 mkdir /hl
 ```
 ##### 3、编辑配置文件（/etc/samba/smb.conf）
-``` /etc/samba/smb.conf
+`/etc/samba/smb.conf`
+
+```text
 [global]
    workgroup = WORKGROUP
    server string = %h server (Samba, Ubuntu)

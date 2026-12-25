@@ -2,7 +2,7 @@
 
 > demidecode是一个可以将DMI table中的内容以人类可读格式导出的工具。DMI（也被称为SMBIOS）Table中保存的是该表包含系统硬件组成的描述，以及其他有用的信息，例如序列号和BIOS版本等。
 
-# 一、物理机
+## 一、物理机
 
 ```
 dmidecode -s system-product-name
@@ -10,9 +10,9 @@ dmidecode -s system-product-name
 X10DRH
 ```
 
-# 二、虚拟机
+## 二、虚拟机
 
-## 1、kvm
+### 1、kvm
 
 ```
 dmidecode -s system-product-name
@@ -20,7 +20,7 @@ dmidecode -s system-product-name
 KVM
 ```
 
-## 2、OpenStack
+### 2、OpenStack
 
 ```
 dmidecode -s system-product-name
@@ -28,7 +28,7 @@ dmidecode -s system-product-name
 OpenStack Nova
 ```
 
-### 3、VMware
+#### 3、VMware
 
 ```
 dmidecode -s system-product-name
@@ -36,7 +36,7 @@ dmidecode -s system-product-name
 VMware Virtual Platform
 ```
 
-## 4、VirtualBox
+### 4、VirtualBox
 
 ```
 dmidecode -s system-product-name
@@ -44,9 +44,9 @@ dmidecode -s system-product-name
 VirtualBox
 ```
 
-# 三、容器
+## 三、容器
 
-## 1、docker
+### 1、docker
 
 > docker 容器通常会在"/"目录下有个一个dockerenv文件。老版本可能是dockerinit文件。
 
@@ -62,7 +62,7 @@ ls /*docker*
 cat /proc/1/cgroup
 ```
 
-## 2、K8S
+### 2、K8S
 
 > 查看环境变量
 

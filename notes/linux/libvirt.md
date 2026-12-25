@@ -1,4 +1,6 @@
-# [libvirt 相关](/etc/sysconfig/libvirtd )
+# libvirt
+
+服务配置文件示例路径为 `/etc/sysconfig/libvirtd`。
 
 ### 一、安装相关
 
@@ -26,11 +28,11 @@ virsh list
 
 ### 二、libvirt python api连接
 
-[libvirt connections](https://libvirt.org/docs/libvirt-appdev-guide-python/en-US/html/libvirt_application_development_guide_using_python-Connections.html#idp2797296)
+[libvirt Python 接口](https://libvirt.org/python.html)
 
 ##### 1、本地连接
 
-```
+```python
 import sys
 import libvirt
 
@@ -187,4 +189,4 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
 taskset -p 0x4 3497
 ```
 
->  注：`0x4`二进制是`0100`，可知是CPU2，`3497`是线程号`lwp` 如果是`0x3`，即`0011`，那么可能绑定到cpu0或cpu1 
+>  注：`0x4`二进制是`0100`，可知是CPU2，`3497`是线程号`lwp` 如果是`0x3`，即`0011`，那么可能绑定到cpu0或cpu1

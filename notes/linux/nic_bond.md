@@ -8,9 +8,9 @@
 > mode=5 (balance-tlb)
 > mode=6 (balance-alb)
 
-# 一、bind 配置
+## 一、bind 配置
 
-##### 1、netplan 网卡 bind 配置
+###### 1、netplan 网卡 bind 配置
 
 ```
 cat /etc/netplan/00-installer-config.yaml
@@ -36,7 +36,7 @@ network:
         transmit-hash-policy: layer3+4
 ```
 
-##### 2、交换机配置
+###### 2、交换机配置
 
 ```
 sys
@@ -68,15 +68,15 @@ display trunkmembership eth-trunk 1
 display eth-trunk 1
 ```
 
-##### 3、查看 bond 网卡
+###### 3、查看 bond 网卡
 
 ```
 cat /proc/net/bonding/eth0
 ```
 
-# 三、其他
+## 三、其他
 
-##### 1、centos网卡绑定
+###### 1、centos网卡绑定
 
 ```
 /etc/sysconfig/network-scripts/ifcfg-eth0
@@ -128,7 +128,7 @@ modprob bonding
 systemctl restart network
 ```
 
-##### 2、ubuntu网卡绑定
+###### 2、ubuntu网卡绑定
 
 ```
 network:

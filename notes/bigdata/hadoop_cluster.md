@@ -35,9 +35,11 @@ cd hadoop-2.7.3/etc/hadoop
 
 ##### 5、编辑hadoop-env.sh
 
-```
-vim hadoop-env.sh
-export JAVA_HOME=/opt/jdk1.8.0_111
+在各节点的 `hadoop-env.sh` 中设置 `export JAVA_HOME=/opt/jdk1.8.0_111`。这是本次 Hadoop 2.7.3 实验的安装路径，实际值以本机 JDK 为准。分发配置后在每个节点验证。
+
+```bash
+. ./hadoop-env.sh
+"$JAVA_HOME/bin/java" -version
 ```
 
 ##### 6、将 slave 的主机名写入到该文件
@@ -311,4 +313,3 @@ start-hbase.sh
 ```
 http://hadoop1:16010
 ```
-

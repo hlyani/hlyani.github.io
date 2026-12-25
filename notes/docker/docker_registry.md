@@ -65,7 +65,7 @@ docker run -d --name registry -p 4000:5000 --restart=always -v /opt/registry/:/v
 
 ## 二、docker harbor
 
-[doker harbor](https://github.com/vmware/harbor/blob/master/docs/installation_guide.md)
+这是 Harbor 1.5 的安装记录。其他版本请参考 [Harbor 文档](https://goharbor.io/docs/) 和[证书配置示例](harbor.md)。
 
 ##### 1、安装docker、docker-compose
 
@@ -102,7 +102,7 @@ harbor_admin_password = admin
 
 ##### 5、使用
 
-[use harbor](https://github.com/vmware/harbor/blob/master/docs/user_guide.md)
+[Harbor 镜像与 Chart 管理](harbor.md)
 
 ```
 浏览器登陆 192.168.21.232

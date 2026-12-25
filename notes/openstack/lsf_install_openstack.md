@@ -1,8 +1,8 @@
 # Lfs上安装OpenStack
 
-# 一、环境准备
+## 一、环境准备
 
-## 1、更新内核
+### 1、更新内核
 
 * 支持ip6tables
 
@@ -32,9 +32,9 @@ cp vmlinuz-4.19.37-rt19 /boot/vmlinuz-4.19.37-rt19
 reboot
 ```
 
-## 2、安装python3.8
+### 2、安装python3.8
 
-### a、安装
+#### a、安装
 
 ```
 #yum install gcc openssl-devel bzip2-devel libffi-devel
@@ -45,14 +45,14 @@ cd Python-3.8.2
 make altinstall  
 ```
 
-### b、安装虚拟环境
+#### b、安装虚拟环境
 
 ```
 /usr/local/bin/python3.8 -m venv /root/venv38
 source /root/venv38/bin/activate
 ```
 
-## 3、配置网络（两张网卡）
+### 3、配置网络（两张网卡）
 
 ```
 vim ifconfig.enp1s0f0
@@ -83,7 +83,7 @@ INTERFACE_COMPONENTS=enp1s0f1
 SERVICE="ipv4-static"
 ```
 
-## 4、pip源配置
+### 4、pip源配置
 
 ```
 mkdir -p /root/.pip/
@@ -95,7 +95,7 @@ index-url = https://mirrors.aliyun.com/pypi/simple/
 trusted-host=mirrors.aliyun.com
 ```
 
-## 5、准备cinder nfs卷
+### 5、准备cinder nfs卷
 
 ```
 mkdir /kolla_nfs
@@ -127,7 +127,7 @@ node2:/kolla_nfs
 #cinder_volume_group: "cinder-volumes"
 ```
 
-## 6、ansible 优化
+### 6、ansible 优化
 
 ```
 vim /etc/ansible/ansible.cfg
@@ -137,13 +137,13 @@ pipelining=True
 forks=100
 ```
 
-## 7、拷贝其他主机上的/etc/modules-load.d 文件夹
+### 7、拷贝其他主机上的/etc/modules-load.d 文件夹
 
 ```
 scp -r 192.168.0.30:/etc/modules-load.d/ /etc/
 ```
 
-## 8、启动docker
+### 8、启动docker
 
 ```
 mkdir -p /var/lib/nova/mnt /var/lib/nova/mnt1
@@ -154,7 +154,7 @@ mount --make-shared /run
 dockerd &
 ```
 
-## 9、docker load 相关镜像
+### 9、docker load 相关镜像
 
 ```
 (venv38) root [ ~ ]# docker images
@@ -189,9 +189,9 @@ kolla/centos-source-rabbitmq                    train               cd84314358ba
 kolla/centos-source-cron                        train               7624bb53fa55        8 days ago          409MB
 ```
 
-# 二、安装
+## 二、安装
 
-## 1、修改hosts、hostname
+### 1、修改hosts、hostname
 
 ```
 vim /etc/hosts
@@ -201,13 +201,13 @@ vim /etc/hostname
 node1
 ```
 
-## 2、安装ansible
+### 2、安装ansible
 
 ```
 pip install ansible
 ```
 
-## 3、获取kolla-ansible源码
+### 3、获取kolla-ansible源码
 
 > 可以从其他环境拉取下来，安装好，把venv环境打包到lfs环境中
 
@@ -218,9 +218,9 @@ git checkout stable/train
 pip install -r requirements.txt
 ```
 
-## 4、修改kolla-ansible
+### 4、修改kolla-ansible
 
-### a、修改内核模块路径
+#### a、修改内核模块路径
 
 ```
 vim /root/venv38/lib/python3.8/site-packages/ansible/modules/system/modprobe.py
@@ -228,7 +228,7 @@ vim /root/venv38/lib/python3.8/site-packages/ansible/modules/system/modprobe.py
             builtin_path = os.path.join('/lib/modules/', '/lib/modules/4.19.37-rt19',
 ```
 
-### b、修改ansible路径
+#### b、修改ansible路径
 
 > (venv38) root [ ~ ]# kolla-ansible --help
 > /root/venv38/bin/kolla-ansible: line 7: which: command not found
@@ -239,7 +239,7 @@ vim /root/venv38/bin/kolla-ansible
 ansible_path=/root/venv38/bin/ansible
 ```
 
-### c、prechecks报错
+#### c、prechecks报错
 
 ```
 vim kolla-ansible/ansible/roles/prechecks/vars/main.yml
@@ -247,7 +247,7 @@ vim kolla-ansible/ansible/roles/prechecks/vars/main.yml
     - "2"
 ```
 
-## 5、kvm权限问题
+### 5、kvm权限问题
 
 > 部署完后进入nova_libvirt容器
 
@@ -300,7 +300,7 @@ vim /lib/udev/rules.d/65-kvm.rules
 KERNEL=="kvm", GROUP="kvm", MODE="0666"
 ```
 
-## 6、修改/etc/kolla/globals.yml文件
+### 6、修改/etc/kolla/globals.yml文件
 
 ```
 cp -r /root/venv38/share/kolla-ansible/etc_examples/kolla/ /etc/
@@ -347,7 +347,7 @@ memcached_dimensions:
       hard: 98304
 ```
 
-## 7、修改all-in-one文件
+### 7、修改all-in-one文件
 
 ```
 cp /root/venv38/share/kolla-ansible/ansible/inventory/* /root/
@@ -374,13 +374,13 @@ node1       ansible_connection=local ansible_python_interpreter=/root/venv38/bin
 node1       ansible_connection=local ansible_python_interpreter=/root/venv38/bin/python3
 ```
 
-## 8、安装
+### 8、安装
 
 ```
 kolla-ansible -i /root/all-in-one deploy
 ```
 
-## 9、卸载
+### 9、卸载
 
 ```
 kolla-ansible -i /root/all-in-one destroy --yes-i-really-really-mean-it

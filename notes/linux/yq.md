@@ -2,14 +2,14 @@
 
 [https://github.com/mikefarah/yq/](https://github.com/mikefarah/yq/)
 
-# 1、下载
+## 1、下载
 
 ```
 wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
 chmod +x /usr/bin/yq
 ```
 
-# 2、测试
+## 2、测试
 
 ```
 cat a.yaml 

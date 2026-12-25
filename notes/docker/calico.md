@@ -2,11 +2,11 @@
 
 Calico是三层虚拟网络解决方案（BGP）。每一个节点都是一个vRouter，都需要通过BGP协议学习生成路由规则，从而实现各节点上Pod之间互联互通。
 
-# 一、BGP通信模型
+## 一、BGP通信模型
 
 BGP模型要求所有节点在同一个二层网络中。不一定所有的底层网络都支持BGP。
 
-## 1、BGP peer（小规模网络使用）
+### 1、BGP peer（小规模网络使用）
 
 点对点BGP，如果一个网络中有10个BGP，即是1:9的通信模型，形成n*(n-1)个通信网络。
 
@@ -14,71 +14,71 @@ BGP模型要求所有节点在同一个二层网络中。不一定所有的底�
 
 BGP peer不存在单点问题，BGP peer宕机会有其他的进行替代。
 
-## 2、BGP Reflector（大规模网络使用）
+### 2、BGP Reflector（大规模网络使用）
 
 反射器模型，所有节点都将自己所有拥有的路由信息汇总给Reflector，由Reflector用1:n-1的方式向外进行反射。
 
 BGP Reflector需要做冗余。
 
-# 二、Overlay Network
+## 二、Overlay Network
 
-## 1、IPIP
+### 1、IPIP
 
 用IP报文来封装IP报文，因此其开销更小。
 
-## 2、VXLAN
+### 2、VXLAN
 
 类似于Flannel的VXLAN启动DirectRouting的网络模型，Calico也支持混合使用路由和叠加网络模型。
 
 如果节点在同一子网内使用BGP，如果跨子网则使用VXLAN。
 
-# 三、架构
+## 三、架构
 
 Flannel中host-gw模型使用veth-pair
 
 Calico使用内核Iptables和Routes表来完成其中部分功能。
 
-## 主要组件：
+### 主要组件：
 
-##### 1.每个节点都需要运行组件：
+###### 1.每个节点都需要运行组件：
 
 * BGP客户端（默认启用）：需要运行于每个节点，负责将Felix生成的路由信息载入内核并通告到整个网络中。
 * BGP Reflector：专用反射各BGP客户端发来路由信息，将N->N-1转为N->1模型。
 * Felix：需要运行于各节点之上的守护进程，主要负责完成接口管理、路由规划、acl规划（即网络策略，借助iptables实现）、状态报告。
 * BIRD：是vRouter的关键实现，整个BGP的路由表是由BIRD生成的，而路由规划是Felix完成的。BIRD自身可以扮演两种角色。
 
-##### 2.在节点之外需要运行组件：
+###### 2.在节点之外需要运行组件：
 
 * etcd：Calico也会Flannel一样需要依靠etcd来保存一些自身的状态数据，也可以像Flannel一样将API Server当为自身的存储后端。大规模集群中建议额外部署etcd专用于Calico集群，以免和K8S性能上冲突。
 * Route Reflector：路由反射器。
 * Calico编排系统插件：Calico不仅支持给K8S提供虚拟网络，也支持OpenShift、OpenStack。所以Calico是一个通用的虚拟网络。要让Calico能适用于K8S，需要一个Calico的编排系统插件让etcd和Calico插件之间能双向转换通信。
 
-##### 3.K8S所需组件：
+###### 3.K8S所需组件：
 
 * calico-node：类似于Flanneld需要运行于每个节点之上。calico-node中封装了Felix和BIRD。
 * calico-kube-controller：运行于K8S集群上的中央控制系统。负责Calico和整个K8S的协同，也包括其他核心功能实现。
 
-# 四、部署
+## 四、部署
 
 [https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises](https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises)
 
-## 1、下载calico资源清单
+### 1、下载calico资源清单
 
 ```
 curl https://docs.projectcalico.org/manifests/calico.yaml -O
 ```
 
-## 2、配置
+### 2、配置
 
 确保Pod的CIDR为192.168.0.0/16，如果非此网点则需要修改calico.yaml。
 
-## 3、部署
+### 3、部署
 
 ```
 kubectl apply -f calico.yaml
 ```
 
-## 4、验证
+### 4、验证
 
 calico默认使用IPIP模型。
 
@@ -110,7 +110,7 @@ tcpdump -i eth0 -nn ip host k8s-node01 and host k8s-node03
 # ipip-proto-4 表示此报文为 ipip 报文。
 ```
 
-# 五、calicoctl
+## 五、calicoctl
 
 ```
  curl -o /usr/bin/kubectl-calico -O -L  "https://github.com/projectcalico/calicoctl/releases/download/v3.21.5/calicoctl-linux-amd64"
@@ -178,7 +178,7 @@ kubectl calico ipam show --show-configuration
 +--------------------+-------+
 ```
 
-# 六、配置
+## 六、配置
 
 ```
 kubectl calico get ippools -o yaml
@@ -226,9 +226,9 @@ ip route list
 
 ```
 
-# 其他
+## 其他
 
-## 1、在部署Calico时，发现网卡的过程通常涉及配置Calico以正确识别和使用宿主机的网络接口。
+### 1、在部署Calico时，发现网卡的过程通常涉及配置Calico以正确识别和使用宿主机的网络接口。
 
 * IP自动检测机制：默认情况下，它可能会选择第一个找到的有效网卡。
   * first-found：列出所有网卡IP并选择第一个（忽略特定网卡如docker0和lo）。

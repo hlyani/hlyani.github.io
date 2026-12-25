@@ -1,6 +1,6 @@
 # openclaw
 
-# 一、安装 
+## 一、安装
 
 nodejs > 22
 
@@ -18,7 +18,7 @@ docker pull node:25.5.0-alpine3.23
 npm install -g openclaw@latest
 ```
 
-# 二、初始化
+## 二、初始化
 
 ```
 moltbot onboard
@@ -112,7 +112,7 @@ moltbot onboard
 }
 ```
 
-# 三、启动
+## 三、启动
 
 ```
 openclaw gateway --token aaa
@@ -122,7 +122,7 @@ openclaw gateway --token aaa
 http://localhost:18789/?token=aaa
 ```
 
-# 四、其他
+## 四、其他
 
 ```
 export http_proxy=http://127.0.0.1:7890

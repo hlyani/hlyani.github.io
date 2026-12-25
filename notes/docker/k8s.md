@@ -1,6 +1,6 @@
 # k8s 相关
 
-# 一、相关概念 
+## 一、相关概念
 
 [k8s components](https://kubernetes.io/docs/concepts/overview/components/)
 
@@ -33,7 +33,7 @@
 
 ![architecture](../../imgs/k8s_arch.jpg)
 
-#### 控制平面组件：
+##### 控制平面组件：
 
 | 名称                    | 说明                                                         |
 | ----------------------- | ------------------------------------------------------------ |
@@ -43,7 +43,7 @@
 | kube-controllermanager  | 管理云平台无关的控制器                                       |
 | cloud-controllermanager | 管理所有与云平台相关的控制器，这是为了把云平台相关的代码与k8s自身进行分离 |
 
-#### 节点平面组件：
+##### 节点平面组件：
 
 | 名称              | 说明                         |
 | ----------------- | ---------------------------- |
@@ -51,32 +51,32 @@
 | kube-proxy        | 用来实现服务的网络代理       |
 | container runtime | 负责运行容器的软件，如Docker |
 
-#### 核心思想
+##### 核心思想
 
 - 资源注册
 - 发现框架
 
-#### Pod
+##### Pod
 
 k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里面的容器共享一些资源，包括存储、网络和每个容器的运行配置。每个 Pod 都有唯一的 IP 地址，其中的容器共享同一个 IP 地址和端口范围，相互之间可以通过 localhost 访问。Pod 还可以使它的容器访问其定义的共享的存储卷（volume），通过这种方式，可以实现 Pod 容器之间的数据共享。
 
-#### 副本集（ReplicaSet）
+##### 副本集（ReplicaSet）
 
 保证在任何时候都有给定数量的Pod副本。当创建副本集时需要指定一个创建Pod的模板，同时确定Pod的选择器，并给出期望的Pod副本数量。在运行时，副本集根据指定的Pod选择器来监控当前Pod副本的数量，如果副本数量小于期望值，则根据Pod模板来创建新的Pod。一般用标签作为Pod的选择器。目的是维护一组在任何时候都处于运行状态的 Pod 副本的稳定集合。 它通常用来保证给定数量的、完全相同的 Pod 的可用性。建议使用 Deployment 而不是直接使用 ReplicaSet，除非需要自定义更新业务流程或根本不需要更新。这实际上意味着，可能永远不需要操作 ReplicaSet 对象，而是使用 Deployment，并在 spec 部分定义应用。
 
-#### 部署（Deployment）
+##### 部署（Deployment）
 
 部署在副本集上提供对Pod的更新功能，每个部署都有对应的副本集。当部署中创建的Pod模板发生变化时，这些Pod都需要被更新。在更新时，k8s会创建一个新的副本集来管理新的Pod，当更新完后，旧的副本集会被删除。部署可以采用不同的策略来更新这些Pod，最常用的策略是滚动更新，它可以保证在更新过程中服务不间断。在进行滚动更新时，k8s首先会创建新的副本集中的Pod，再删除已有副本集中的Pod。这个过程是交替进行的 ，在没有足够数量的新Pod运行之前，不会删除已有的Pod。同样的，在没有足够数量的已有Pod被删除之前，不会创建新的Pod。控制器为 Pods 和 ReplicaSets 提供声明式的更新能力。负责描述 Deployment 中的目标状态，而 Deployment 控制器以受控速率更改实际状态， 使其变为期望状态。可以定义 Deployment 以创建新的 ReplicaSet，或删除现有 Deployment， 并通过新的 Deployment 收养其资源。
 
-#### 有状态集（StatefulSet）
+##### 有状态集（StatefulSet）
 
 副本集中的 Pod 没有标识符，不能进行区分，它唯一保证的是所包含的 Pod 总数。有些应用对运行的实例有启动顺序和唯一性的要求，典型的例子是通过多个实例组成集群的服务，如 Cassandra 和 RabbitMQ 等。这些应用要求实例有固定且唯一的网络标识，才能正确的建立集群，对于这样的应用，应该使用有状态集来管理。有状态集中的 Pod 都有唯一不变的标识符，这个标识符由有状态集的名称和 Pod 的序号组成。如果有状态集的名称是 cassandra，同时期望的 Pod 副本数量是 3，那么 Pod 的名称分别是 cassandra-0、cassandra-1 和 cassandra-2。有状态集需要一个对应的服务来提供 Pod 的 DNS 名称。有状态集在创建和扩展时有特殊的限制，如果一个有状态集期望的 Pod 副本数量是 N，那么有状态集会从 0 开始依次创建这些 Pod，在第 1 个 Pod 正常运行之前，不会创建第 2 个Pod；在删除 Pod 时，则是从第 N 个 Pod 开始反向依次删除。是用来管理有状态应用的工作负载 API 对象。StatefulSet 用来管理某 Pod 集合的部署和扩缩， 并为这些 Pod 提供持久存储和持久标识符。StatefulSet 为它们的每个 Pod 维护了一个有粘性的 ID。这些 Pod 是基于相同的规约来创建的， 但是不能相互替换：无论怎么调度，每个 Pod 都有一个永久不变的 ID。如果希望使用存储卷为工作负载提供持久存储，可以使用 StatefulSet 作为解决方案的一部分。 尽管 StatefulSet 中的单个 Pod 仍可能出现故障，但持久的 Pod 标识符使得将现有卷与替换已失败 Pod 的新 Pod 相匹配变得更加容易。弊端：当删除 StatefulSets 时，StatefulSet 不提供任何终止 Pod 的保证。 为了实现 StatefulSet 中的 Pod 可以有序地且体面地终止，可以在删除之前将 StatefulSet 缩放为0，在默认 Pod 管理策略(OrderedReady) 时使用滚动更新，可能进入需要人工干预才能修复的损坏状态。
 
-#### 守护程序集（DaemonSet）
+##### 守护程序集（DaemonSet）
 
 守护程序集确保在全部或部分的集群节点上运行 Pod，每个节点上最多运行一个 Pod 副本。如果应用需要执行的任务与节点相关，则应该使用守护程序集，比如收集日志和节点性能指标数据的应用，都应该使用守护程序集来部署。确保全部（或者某些）节点上运行一个 Pod 的副本。 当有节点加入集群时， 也会为他们新增一个 Pod 。 当有节点从集群移除时，这些 Pod 也会被回收。删除 DaemonSet 将会删除它创建的所有 Pod。DaemonSet 与 Deployments 非常类似， 它们都能创建 Pod，并且 Pod 中的进程都不希望被终止（例如，Web 服务器、存储服务器）。建议为无状态的服务使用 Deployments，比如前端服务。对这些服务而言，对副本的数量进行扩缩容、平滑升级，比精确控制 Pod 运行在某个主机上要重要得多。 当需要 Pod 副本总是运行在全部或特定主机上，并需要它们先于其他 Pod 启动时， 应该使用 DaemonSet。
 
-#### 服务（Service）
+##### 服务（Service）
 
 应用在运行时经常需要为其他应用提供服务。在使用控制器管理应用的 Pod 时，Pod 的 IP 地址会随着 Pod 的创建和删除而发生变化。因此，我们不能使用 Pod 的 IP 地址作为访问服务的方式。Kubernetes 中的服务（Service）作为一组 Pod 的抽象，定义了如何访问这些 Pod，它实现了服务发现和负载均衡两项重要的功能。在创建服务时需通过选择器来选择服务所对应的 Pod，应用服务的消费者使用服务的地址来访问 Pod，实际的访问请求会被分发到服务所对应的某个 Pod 上。当 Pod 发生变化时，服务会自动更新所对应的 Pod 列表。
 
@@ -87,25 +87,25 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 | 负载均衡服务 | LoadBalancer |      服务发布为可供外部访问的负载均衡服务      |
 |   外部名称   | ExternalName |               服务映射成外部名称               |
 
-#### 存储卷：
+##### 存储卷：
 
 容器运行时对内部文件所做的修改是瞬时的，当容器停止之后，相关的修改会丢失。Kubernetes 提供了两个对象，即持久卷和持久卷要求，持久卷可以由管理员手动创建，或者由存储服务动态创建，用户则以持久卷要求的形式来声明所需要使用的持久卷的大小和访问模式；持久卷要求可以与手动创建的持久卷进行绑定，如果需要动态创建，则由存储服务完成创建之后，再进行绑定。一旦完成绑定，持久卷可以用类似卷的方式来访问。
 
-#### 任务和定时任务：
+##### 任务和定时任务：
 
 当需要执行一次性任务时，我们可以使用任务对象在创建任务时指定需要运行的 Pod 模板。当需要定期执行任务时，则可以使用定时任务对象，在创建时，需要指定定时任务的 cron 表达式。
 
-#### 配置表（ConfigMap）：
+##### 配置表（ConfigMap）：
 
 当它运行在 Kubernetes 上时，应该使用配置表（ConfigMap）来管理配置。配置表可以看成是包含名值对的哈希表。
 
-#### 容器运行时（Container Runtime）：
+##### 容器运行时（Container Runtime）：
 
 支持多个容器运行环境: Docker、 containerd、cri-o、 rktlet 以及任何实现 Kubernetes CRI (容器运行环境接口)。
 
-#### Master节点
+##### Master节点
 
-##### ControllerManager
+###### ControllerManager
 
 * 集群内各种资源controller的核心管理者
 * 针对每一种具体的资源，都有相应的Controller
@@ -120,25 +120,25 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 - 端点控制器（Endpoint Controller）：填充端点对象（即加入Service与Pod）。
 - 服务账户和令牌控制器（Service Account & Token Controllers）：为新的命名空间创建默认账户和API访问令牌。
 
-##### API Server
+###### API Server
 
 * 集群控制的唯一入口，是提供 Kubernetes 集群控制 RESTful API 的核心组件
 * 集群内各个组件之间数据交互和通信的中枢
 * 提供集群控制的安全机制（身份认证、授权以及admission control）
 
-##### Scheduler
+###### Scheduler
 
 * 通过API Server的Watch接口监听新建Pod副本信息，并通过调度算法为该Pod选择一个最合适的Node
 * 支持自定义调度算法provider
 * 默认调度算法内置预选策略和优选策略，决策考量资源需求、服务质量、软硬件约束、亲缘性、数据局部性等指标参数
 
-##### Etcd
+###### Etcd
 
 * Kubernetes集群的主数据库，存储着所有资源对象以及状态
 * 默认与Master组件部署在一个Node上
 * Etcd的数据变更都是通过API Server进行
 
-#### Node节点
+##### Node节点
 
 > kubernets集群中真正的工作负载节点
 
@@ -156,7 +156,7 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
   
   * 容器运行时（Container Runtime）：支持多个容器运行环境: Docker、 containerd、cri-o、 rktlet 以及任何实现 Kubernetes CRI (容器运行环境接口)。
 
-#### k8s核心组件
+##### k8s核心组件
 
 | 组件名             | 说明                                                         |
 | ------------------ | ------------------------------------------------------------ |
@@ -168,7 +168,7 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 | container runtime  | 负责镜像管理以及pod和容器的真正运行（CRI）                   |
 | kube-proxy         | 负责为service提供cluster内部的服务发现和负载均衡，负责为pod对象提供代理 |
 
-#### 其他组件
+##### 其他组件
 
 | 组件名称              | 说明                         |
 | --------------------- | ---------------------------- |
@@ -179,7 +179,7 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 | federation            | 提供跨可用区的集群           |
 | fluentd-elasticsearch | 提供集群日志采集、存储与查询 |
 
-#### 重要概念
+##### 重要概念
 
 * ##### Pod
 
@@ -255,9 +255,9 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
   > - watch
   > - exec
 
-# 二、网络相关
+## 二、网络相关
 
-##### 1、k8s网络特征：
+###### 1、k8s网络特征：
 
 - 1.每个pod都有一个ip
 - 2.所有pod可以通过ip访问其他pod（不管是否在同一台物理机）
@@ -266,7 +266,7 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 - 5.所有节点都可以不用nat转换与所有容器通讯
 - 6.容器地址和别人看到的地址是同一个地址
 
-##### 2、不同node中pod相互通信需要满足的条件：
+###### 2、不同node中pod相互通信需要满足的条件：
 
 - 1.整个k8s集群中的pod ip不能冲突
 
@@ -290,7 +290,7 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 
 ​         k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。
 
-##### 3、Flannel（host-gw、vxlan）
+###### 3、Flannel（host-gw、vxlan）
 
 Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络包里面进行路由转发和通信，目前已经支持UDP、VXLAN、AWS  VPC和GCE路由等数据转发方式。Flannel通过给每台宿主机分配一个子网的方式为容器提供虚拟网络，它基于Linux TUN/TAP，使用UDP封装IP包来创建overlay网络，并借助etcd维护网络的分配情况。
 
@@ -302,7 +302,7 @@ Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络
 
 ![flannel](../../imgs/flannel.jpg)
 
-##### 4、Calico（IPIP、BGP）
+###### 4、Calico（IPIP、BGP）
 
 * 是一个纯3层的数据中心网络方案。
 * Calico在每一个计算节点利用Linux Kernel实现了一个高效的vRouter来负责数据转发，而每个vRouter通过BGP协议负责把自己上运行的workload的路由信息像整个Calico网络内传播——小规模部署可以直接互联，大规模下可通过指定的BGP route reflector来完成。
@@ -332,7 +332,7 @@ Calico的主要组件如下：
 
 ![calico_arch](../../imgs/calico_arch.jpg)
 
-# 三、PreStop
+## 三、PreStop
 
 ```
 PreStop钩子：
@@ -348,15 +348,15 @@ SIGTERM和SIGKILL信号：
 如果容器在一段时间内（默认为30秒）没有正常退出，Kubernetes会发送一个SIGKILL(137)信号来强制终止容器。
 ```
 
-# 四、探针
+## 四、探针
 
-## 1、探针（健康状态监测）
+### 1、探针（健康状态监测）
 
 [配置存活、就绪和启动探针](https://kubernetes.io/zh-cn/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
 [Pod的生命周期](https://kubernetes.io/zh-cn/docs/concepts/workloads/pods/pod-lifecycle/)
 
-### 1.探针执行方式
+#### 1.探针执行方式
 
 * livenessProbe:
 
@@ -372,13 +372,13 @@ SIGTERM和SIGKILL信号：
 
   容器中的应用是否已经启动。如果提供了启动探针，则所有其他探针都会被禁用，直到此探针成功为止。如果启动探测失败，kubelet将杀死容器，而容器根据重启策略进行重启。
 
-### 2.诊断的三种方式
+#### 2.诊断的三种方式
 
 * ExecAction: 在容器内执行指定命令。如果命令退出时返回码为0则认为诊断成功
 * TCPSocketAction：对指定端口上的容器的IP地址进行TCP检查，如果端口打开，则诊断认为是成功的
 * HTTPGetAction：对指定的端口和路径上的容器的IP地址执行HTTP Get请求，如果响应状态码大于等于200且小于400，则诊断被认为是成功的
 
-### 3.Probe详细配置
+#### 3.Probe详细配置
 
 * initialDelaySeconds: 容器启动后第一次执行探测需要等待多少秒
 * periodSeconds：执行探测的频率。默认10秒，最小1秒
@@ -387,7 +387,7 @@ SIGTERM和SIGKILL信号：
 * failureThreshold：探测成功后，最少连续探测失败多少次才被认定为失败，默认3，最小1
 * HTTP probe 中可以给httpGet设置其他配置项
 
-### 4.httpget其他配置项
+#### 4.httpget其他配置项
 
 * host：连接的主机名，默认连接到pod的IP。你可能想在http header中设置"Host"而不是使用IP。
 * scheme：连接使用的schema，默认HTTP。
@@ -395,7 +395,7 @@ SIGTERM和SIGKILL信号：
 * httpHeaders：自定义请求的header。HTTP运行重复的header。
 * port：访问的容器的端口名字或者端口号。端口号必须介于1和65535之间。
 
-### 5.示例
+#### 5.示例
 
 ```
 livenessProbe:
@@ -403,32 +403,15 @@ livenessProbe:
     command: ["cat","/app/index.html"]
 ```
 
-```
-livenessProbe:
-  exec:
-    command: ["cat", "/app/index.html"]
-  # tcpSocket:
-  #   port: http
-  initialDelaySeconds: 30
-  timeoutSeconds: 5
-  failureThreshold: 6
-readinessProbe:
-  exec:
-    command: ["cat", "/app/index.html"]
-  # tcpSocket:
-  #   port: http
-  initialDelaySeconds: 5
-  timeoutSeconds: 3
-  periodSeconds: 5
-```
+完整的存活与就绪探针配置见 [Kubernetes 日常操作](k8s_use.md)。
 
-# 其他
+## 其他
 
-## 1、参考链接
+### 1、参考链接
 
 [https://www.qikqiak.com/k8s-book/](https://www.qikqiak.com/k8s-book/)
 
-## 2、理解pod
+### 2、理解pod
 
 1. 在探讨pod和容器的区别之前，我们先谈谈为什么k8s会使用pod这个最小单元，而不是使用docker的容器，k8s既然使用了pod，当然有它的理由。
 
@@ -448,7 +431,7 @@ readinessProbe:
 - 总结，pod是k8s的最小单元，容器包含在pod中，一个pod中有一个pause容器和若干个业务容器，而容器就是单独的一个容器，简而言之，pod是一组容器，而容器单指一个容器。
 
 
-## 3、容器与虚拟机对比
+### 3、容器与虚拟机对比
 
 > 虚拟机就像房子，容器就像胶囊公寓。
 

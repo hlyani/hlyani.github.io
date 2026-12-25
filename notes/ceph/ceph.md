@@ -1,7 +1,7 @@
 # Ceph 相关
-# 一、常用命令
+## 一、常用命令
 
-## 1、查询集群状态
+### 1、查询集群状态
 
 ```
 # 健康状态
@@ -36,39 +36,39 @@ ceph osd df tree
  ceph osd pool get rbd crush_rule
 ```
 
-## 2、删除data，metadata池
+### 2、删除data，metadata池
 
 ```
 ceph osd pool delete metadata metadata --yes-i-really-really-mean-it
 ceph osd pool delete data data --yes-i-really-really-mean-it
 ```
 
-## 3、创建volumes存储池
+### 3、创建volumes存储池
 
 ```
 ceph osd pool create volumes 4000 4000
 ```
 
-## 4、查询 volumes 池当前复制副本数量
+### 4、查询 volumes 池当前复制副本数量
 
 ```
 ceph osd dump | grep 'replicated size' | grep volumes
 ```
 
-## 5、修改复制副本为 2 并验证
+### 5、修改复制副本为 2 并验证
 
 ```
 ceph osd pool set volumes size 2
 ceph osd dump | grep 'replicated size' | grep volumes
 ```
 
-## 6、查看存储使用情况
+### 6、查看存储使用情况
 
 ```
 ceph df
 ```
 
-## 7、查看集群得分
+### 7、查看集群得分
 
 > 分数越低越好
 
@@ -78,21 +78,21 @@ ceph balancer eval
 current cluster score 0.032004 (lower is better)
 ```
 
-## 8、修复
+### 8、修复
 
 ```
 ceph pg deep-scrub 4.b6
 ceph pg repair 4.b6
 ```
 
-## 9、暂停与恢复osd对外访问
+### 9、暂停与恢复osd对外访问
 
 ```
 ceph osd pause
 ceph osd unpause
 ```
 
-## 10、数据均衡调整
+### 10、数据均衡调整
 
 > 按利用率调整OSD的权重
 
@@ -106,7 +106,7 @@ ceph osd reweight-by-utilization
 ceph osd reweight-by-pg
 ```
 
-## 11、重新设置OSD权重
+### 11、重新设置OSD权重
 
 > crush 显示osd磁盘本身大小的标签
 
@@ -115,7 +115,7 @@ ceph osd crush reweight osd.8 1
 ceph osd reweight osd.8 0.2
 ```
 
-## 12、删除pool
+### 12、删除pool
 
 ```
 ceph tell mon.\* injectargs '--mon-allow-pool-delete=true'
@@ -123,7 +123,7 @@ ceph osd pool rm tmp tmp --yes-i-really-really-mean-it
 ceph tell mon.\* injectargs '--mon-allow-pool-delete=false'
 ```
 
-## 13、rbdmap
+### 13、rbdmap
 
 ```
 apt -y install ceph-common
@@ -137,7 +137,7 @@ systemctl enable rbdmap.service
 systemctl restart rbdmap.service
 ```
 
-## 14、rbd快照
+### 14、rbd快照
 
 ```
 rbd snap create --snap snapshot1 rbd/hl
@@ -147,7 +147,7 @@ rbd snap rollback rbd/hl@snapshot1
 rbd snap rm rbd/hl@snapshot1
 ```
 
-## 15、rbd调整大小
+### 15、rbd调整大小
 
 ```
 rbd showmapped
@@ -158,7 +158,7 @@ blockdev --getsize64 /dev/rbd0
 resize2fs /dev/rbd0
 ```
 
-## 16、PG PGP
+### 16、PG PGP
 
 ```
 PG = Placement Group
@@ -181,11 +181,11 @@ pgp_num的增加会使PG的分布方式发生变化，但是PG内的对象并不
 pgp决定pg分布时的组合方式的变化
 ```
 
-# 二、部署
+## 二、部署
 
-## 1、cephadm
+### 1、cephadm
 
-### 1.安装依赖
+#### 1.安装依赖
 
 ```
 apt install -y cephadm
@@ -197,7 +197,7 @@ cephadm add-repo --release pacific
 cephadm install ceph-common
 ```
 
-### 2.初始化
+#### 2.初始化
 
 ```
 cephadm bootstrap --mon-ip 192.168.0.31
@@ -222,7 +222,7 @@ cephadm shell -- ceph -s
 #cephadm shell --fsid XXX -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
 ```
 
-### 3.host 配置
+#### 3.host 配置
 
 ```
 ssh-copy-id -f -i /etc/ceph/ceph.pub node2
@@ -254,7 +254,7 @@ ceph orch daemon add mon newhost1:10.1.2.123
 ceph orch daemon add mon newhost2:10.1.2.0/24
 ```
 
-### 4.osd 配置
+#### 4.osd 配置
 
 ```
 ceph orch device ls
@@ -270,7 +270,7 @@ ceph osd stop {osd-num}
 ceph osd rm {osd-num}
 ```
 
-### 5.使用 cephfs
+#### 5.使用 cephfs
 
 ```
 ceph fs volume create fs
@@ -296,14 +296,14 @@ ceph fs authorize *file_system_name* client.*client_name* /*specified_directory*
 
 ceph fs authorize fs client.fs / rw
 [client.fs]
-        key = AQA8DK5g7FkeFhAA4B6gk6M5nc+17XVKzjv27Q==
+        key = <CEPH_CLIENT_KEY>
 
 #ceph auth rm client.fs
 
-mount -t ceph :/ /fs -o name=fs,secret=AQA8DK5g7FkeFhAA4B6gk6M5nc+17XVKzjv27Q==
+mount -t ceph :/ /fs -o name=fs,secret="${CEPH_CLIENT_KEY:?请提供客户端密钥}"
 
 ceph fs authorize fs client.fs /yani rw
-mount -t ceph :/yani /fs -o name=fs,secret=AQA8DK5g7FkeFhAA4B6gk6M5nc+17XVKzjv27Q==
+mount -t ceph :/yani /fs -o name=fs,secret="${CEPH_CLIENT_KEY:?请提供客户端密钥}"
 ```
 
 ```
@@ -319,7 +319,7 @@ vim /etc/fstab
 #:/ /fs ceph name=admin,secret=AQDXXXXX==,noatime,_netdev,defaults 0 0
 ```
 
-### 6.使用 rbd
+#### 6.使用 rbd
 
 ```
 1、创建 rbd
@@ -351,7 +351,7 @@ rbdmap unmap-all
 创建块存储 pool 用户
 ceph auth get-or-create client.libvirt mon 'profile rbd' osd 'profile rbd pool=rbd'
 [client.libvirt]
-        key = AQCUD65goRI3ARAAtMHtLBivJ39eikR4ZRjEgg==
+        key = <CEPH_CLIENT_KEY>
         
 rbd map rbd/test
 /dev/rbd1
@@ -422,7 +422,7 @@ rbd export rbd/test /tmp/test                     导出rbd镜像
 rbd import /tmp/test rbd/test --image-format 2    导入rbd镜像
 ```
 
-### 7.性能测试
+#### 7.性能测试
 
 ```
 rados bench -p $poolname 60 write  [ --no-cleanup ]  #测试写性能，不删除写入的数据用来测试读取性能
@@ -430,7 +430,7 @@ rados bench -p $poolname 60 [ seq | rand ]  #测试读取性能
 rados -p $poolname cleanup #清理测试写性能时写入的数据
 ```
 
-### 8.其他
+#### 8.其他
 
 ```
 创建 pool
@@ -470,29 +470,29 @@ ceph fs ls
 ceph mds stat
 ```
 
-## 2、ceph deploy
+### 2、ceph deploy
 
-### 1、添加release.key
+#### 1、添加release.key
 ```
 apt-get update && apt-get -y upgrade
 
 wget -q -O- 'https://download.ceph.com/keys/autobuild.asc' | apt-key add -
 ```
-### 2、查看当前系统的发行版本信息
+#### 2、查看当前系统的发行版本信息
 ```
 lsb_release -sc
 ```
-### 3、添加Ceph软件包源，用Ceph稳定版（如cuttlefish、dumpling、emperor、firefly、hammer、jewel等）替换掉jewel
+#### 3、添加Ceph软件包源，用Ceph稳定版（如cuttlefish、dumpling、emperor、firefly、hammer、jewel等）替换掉jewel
 ```
 echo deb http://mirrors.aliyun.com/ceph/debian-jewel/ $(lsb_release -sc) main | tee /etc/apt/sources.list.d/ceph.list
 
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E84AC2C0460F3994
 ```
-### 4、更新源仓库并安装Ceph
+#### 4、更新源仓库并安装Ceph
 ```
 apt-get update && apt-get -y install ceph-deploy
 ```
-### 5、将ceph deploy源换为国内源
+#### 5、将ceph deploy源换为国内源
 ```
 vim /usr/lib/python2.7/dist-packages/ceph_deploy/hosts/debian/install.py
 
@@ -500,22 +500,22 @@ sed -i 's/{protocol}:\/\/download.ceph.com/http:\/\/mirrors.aliyun.com\/ceph/g' 
 sed -i 's/{protocol}:\/\/download.ceph.com/http:\/\/mirrors.aliyun.com\/ceph/g' /usr/lib/python2.7/dist-packages/ceph_deploy/hosts/debian/install.py
 sed -i 's/download.ceph.com/mirrors.tuna.tsinghua.edu.cn\/ceph/g' /usr/lib/python2.7/dist-packages/ceph_deploy/util/constants.py
 ```
-### 6、安装NTP（以免因时钟漂移导致故障）
+#### 6、安装NTP（以免因时钟漂移导致故障）
 ```
 apt-get -y install ntp
 ```
-### 7、安装 SSH 服务器
+#### 7、安装 SSH 服务器
 ```
 apt-get -y install openssh-server
 ```
-### 8、配置hosts
+#### 8、配置hosts
 ```
 echo "
 172.18.20.181 ceph-node1
 172.18.20.182 ceph-node2
 172.18.20.183 ceph-node3" | tee >> /etc/hosts
 ```
-### 9、创建部署 CEPH 的用户（可不用）
+#### 9、创建部署 CEPH 的用户（可不用）
 ```
 1、在各 Ceph 节点创建新用户。
 useradd -d /home/myCeph -m myCeph
@@ -524,7 +524,7 @@ passwd myCeph
 echo "myCeph ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/myCeph
 chmod 0440 /etc/sudoers.d/myCeph
 ```
-### 10、允许无密码 SSH 登录
+#### 10、允许无密码 SSH 登录
 ```
 1、生成 SSH 密钥对，但不要用 sudo 或 root 用户。提示 “Enter passphrase” 时，直接回车，口令即为空：
 ssh-keygen
@@ -538,21 +538,21 @@ Host node1
    
 ssh-copy-id ceph-node1
 ```
-### 11、安装Ceph
+#### 11、安装Ceph
 ```
 ceph-deploy install controller compute{2,3,4,5,6,7,8}
 ```
-### 12、创建集群
+#### 12、创建集群
 ```
 ceph-deploy new controller compute{2,3,4,5}
 ```
-### 13、修改配置文件 ，把下面这行加入 [global] 段：
+#### 13、修改配置文件 ，把下面这行加入 [global] 段：
 ```
 echo "osd crush chooseleaf type = 0" >> ceph.conf
         echo "osd pool default size = 1" >> ceph.conf
         echo "osd journal size = 100" >> ceph.conf
 ```
-### 14、配置初始monitor(s)、并收集所有秘钥：
+#### 14、配置初始monitor(s)、并收集所有秘钥：
 ```
 #ceph-deploy mon create-initial
 
@@ -560,21 +560,21 @@ ceph-deploy mon create controller compute{2,3,4,5}
 
 ceph-deploy gatherkeys controller compute{2,3,4,5}
 ```
-### 15、擦净磁盘
+#### 15、擦净磁盘
 ```
 ceph-deploy disk zap controller:sd{b,c,d,e} compute2:sd{b,c,d} compute{3,4,5,6,7,8}:sd{b,c,d,e}
 ```
-### 16、准备磁盘
+#### 16、准备磁盘
 ```
 ceph-deploy osd prepare controller:sd{b,c,d,e} compute2:sd{b,c,d} compute{3,4,5,6,7,8}:sd{b,c,d,e}
 
 ceph-deploy osd prepare ceph-node1:xvdb ceph-node1:xvdc ceph-node1:xvde ceph-node2:xvdb ceph-node2:xvdc ceph-node2:xvde ceph-node3:xvdb ceph-node3:xvdc ceph-node3:xvde
 ```
-### 17、激活磁盘
+#### 17、激活磁盘
 ```
 ceph-deploy osd activate controller:sd{b1,c1,d1,e1} compute2:sd{b1,c1,d1} compute{3,4,5,6,7,8}:sd{b1,c1,d1,e1}
 ```
-### 18、复制
+#### 18、复制
 
 复制配置文件到所有节点，用ceph-deploy 把配置文件和 admin 密钥拷贝到管理节点和 Ceph 节点，这样每次执行 Ceph 命令行时就无需指定 monitor 地址和 ceph.client.admin.keyring 了。
 
@@ -583,17 +583,17 @@ ceph-deploy admin node1
 
 ceph-deploy --overwrite-conf admin ceph-node1 ceph-node2 ceph-node3
 ```
-### 19、确保你对 ceph.client.admin.keyring 有正确的操作权限。
+#### 19、确保你对 ceph.client.admin.keyring 有正确的操作权限。
 ```
 chmod +r /etc/ceph/ceph.client.admin.keyring
 ```
-### 20、检查集群的健康状况
+#### 20、检查集群的健康状况
 ```
 ceph health
 ceph -s
 ceph osd tree 
 ```
-### 21、清除部署
+#### 21、清除部署
 ```
 ceph-deploy purge ceph-node1 ceph-node2 ceph-node3
 ceph-deploy purgedata ceph-node1 ceph-node2 ceph-node3
@@ -601,7 +601,7 @@ ceph-deploy forgetkeys
 
 ceph osd pool delete rbd rbd --yes-i-really-really-mean-it
 ```
-### 22、修改crushmap
+#### 22、修改crushmap
 ```
 1、获得 crush map，获得默认 crushmap (加密)
 ceph osd getcrushmap -o crushmap.dump
@@ -612,15 +612,15 @@ crushtool -c crushmap.txt -o crushmap.done
 4、重新使用新 crushmap
 ceph osd setcrushmap -i crushmap.done
 ```
-### 23、修改osd权重
+#### 23、修改osd权重
 
 ```
 ceph osd crush reweight osd.1 1
 ```
 
-# 三、使用
+## 三、使用
 
-## 1、将ceph配置文openstack的后端配置
+### 1、将ceph配置文openstack的后端配置
 
 1、创建pool，初始化pool。
 
@@ -792,7 +792,7 @@ qemu-img convert -f {source-format} -O {output-format} {source-filename} {output
 qemu-img convert -f qcow2 -O raw precise-cloudimg.img precise-cloudimg.raw
 ```
 
-## 2、使用glance task-create上传镜像并将格式转为raw。
+### 2、使用glance task-create上传镜像并将格式转为raw。
 
 1、编辑glance-api.conf。
 
@@ -831,7 +831,7 @@ ceph auth del osd.0
 ceph osd rm osd.0
 ```
 
-## 3、添加mon，移除mon
+### 3、添加mon，移除mon
 
 ```
 ceph-deploy install ctrl
@@ -846,7 +846,7 @@ ceph quorum_status --format json-pretty
 ceph-deploy gatherkeys comp-1
 ```
 
-## 4、启动ceph自带监控界面
+### 4、启动ceph自带监控界面
 
 1、查看 ceph 状态
 
@@ -886,13 +886,13 @@ ceph dashboard set-login-credentials admin admin
 systemctl restart ceph-mgr@node1
 ```
 
-##### 7、访问
+###### 7、访问
 
 ```
 https://192.168.0.127:8443
 ```
 
-## 5、kolla 中ceph相关
+### 5、kolla 中ceph相关
 
 ```
 parted /dev/xvdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1
@@ -968,7 +968,7 @@ parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
 | forced_recovery    | 用户指定的PG高优先级恢复                                     |
 | *forced_backfill*  | 用户指定的高优先级backfill                                   |
 
-## 6、参数调优
+### 6、参数调优
 
 ```
 ceph -s
@@ -1070,7 +1070,7 @@ ceph osd pool set gnocchi-cache cache_min_flush_age 600
 ceph osd pool set gnocchi-cache cache_min_evict_age 1800
 ```
 
-# 四、FAQ
+## 四、FAQ
 
 1、日志盘bug
 

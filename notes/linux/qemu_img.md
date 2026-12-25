@@ -1,12 +1,12 @@
 # qemu-img
 
-# 一、常用命令
+## 一、常用命令
 
 > 支持磁盘格式：blkdebug、blklogwrites、blkverify、bochs、cloop、compress、copy-on-read、dmg、file、host_cdrom、host_device、luks、nbd、null-aio、null-co、nvme、qcow、qcow2、qed、quorum、raw、replication、throttle、vdi、vhdx、vmdk、vpc、vvfat
 
 > '-p' show progress of command
 
-##### 1、create
+###### 1、create
 
 > qmeu-img 创建的镜像是一个稀疏文件，也就是说刚创建出来的文件并没有10G，它会随着数据的增多慢慢增加，直到10G
 >
@@ -16,7 +16,7 @@
 qemu-img create -f raw -o /home/image/source.raw size=10G
 ```
 
-##### 2、convert
+###### 2、convert
 
 > qemu-img convert -f 源类型 -O 目标类型 源映像 输出映像
 >
@@ -27,7 +27,7 @@ qemu-img create -f raw -o /home/image/source.raw size=10G
 qemu-img convert -f raw -O vdi source.raw out.vdi
 ```
 
-##### 3、check
+###### 3、check
 
 > 对磁盘镜像文件进行一致性检查，查找镜像文件中的错误，目前仅支持：qcow2、qed、vdi格式文件的检查
 
@@ -36,13 +36,13 @@ qemu-img check -f qcow2 test.qcow2
 qemu-img check qcow2 test.qcow2
 ```
 
-##### 4、info
+###### 4、info
 
 ```
 qemu-img info test.qcow2
 ```
 
-##### 5、snapshot
+###### 5、snapshot
 
 > snapshot [-l | -a snapshot | -c snapshot | -d snapshot] filename
 >
@@ -63,7 +63,7 @@ qemu-img snapshot -l ubuntu20.10.qcow2
 qemu-img snapshot -d sanp1 ubuntu20.10.qcow2
 ```
 
-##### 6、resize
+###### 6、resize
 
 > “+”和“-”分别表示增加和减少镜像文件的大小
 >

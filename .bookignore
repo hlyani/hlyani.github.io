@@ -1,0 +1,9 @@
+# Only publish the book and its assets. Keep local data out of the preview too.
+/*
+!/.nojekyll
+!/README.md
+!/SUMMARY.md
+!/book.json
+!/notes/
+!/imgs/
+!/styles/

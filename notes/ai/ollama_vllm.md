@@ -8,19 +8,19 @@ Ollama适用于开发测试，vLLM适用于生产环境部署。
 2. 资源占用 ： Ollama在单机环境下资源占用更低，启动更快；vLLM需要更多初始配置但能更好地利用多卡资源。
 3. 延迟 ： Ollama在实时响应场景中延迟更低，而vLLM通过批处理优化可平衡延迟与吞吐。
 
-# Ollama
+## Ollama
 
-## 一、部署
+### 一、部署
 
 https://ollama.com
 
-### 1.部署
+#### 1.部署
 
 ```
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-### 2.基本命令
+#### 2.基本命令
 
 ```
 Usage:
@@ -46,7 +46,7 @@ Flags:
   -v, --version   Show version information
 ```
 
-### 3.拉取模型
+#### 3.拉取模型
 
 https://ollama.com/library/deepseek-r1:7b
 
@@ -54,7 +54,7 @@ https://ollama.com/library/deepseek-r1:7b
 ollama pull deepseek-r1:7b
 ```
 
-### 4.启动模型
+#### 4.启动模型
 
 ```
 ENV OLLAMA_HOST=0.0.0.0:11434 ollama serve
@@ -64,13 +64,13 @@ ENV OLLAMA_HOST=0.0.0.0:11434 ollama serve
 ollama run deepseek-r1:7b
 ```
 
-# vLLM
+## vLLM
 
-## 一、部署
+### 一、部署
 
 https://docs.vllm.ai
 
-### 1.安装uv
+#### 1.安装uv
 
 https://docs.astral.sh/uv/getting-started/installation/
 
@@ -78,7 +78,7 @@ https://docs.astral.sh/uv/getting-started/installation/
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2.安装vLLM
+#### 2.安装vLLM
 
 https://docs.vllm.ai/en/latest/getting_started/installation.html
 
@@ -88,7 +88,7 @@ source vllm/bin/activate
 uv pip install vllm
 ```
 
-### 3.启动
+#### 3.启动
 
 https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B?local-app=vllm
 
@@ -96,16 +96,16 @@ https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B?local-app=vllm
 env OPENAI_API_KEY=123456  vllm serve "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
 ```
 
-### 4.访问
+#### 4.访问
 
 http://0.0.0.0:8000/docs
 
-# 客户端工具
+## 客户端工具
 
 - **CherryStudio** (https://docs.cherry-ai.com/cherrystudio/download)
 - **open-webui** (https://github.com/open-webui/open-webui)
 
-## 一、open-webui
+### 一、open-webui
 
 ```
 version: '3'

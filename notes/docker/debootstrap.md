@@ -4,29 +4,29 @@
 
 [https://docs.docker.com/develop/develop-images/baseimages/](https://docs.docker.com/develop/develop-images/baseimages/)
 
-# 一、Ubuntu
+## 一、Ubuntu
 
-## 1、安装 debootstrap
+### 1、安装 debootstrap
 
 ```
 apt install -y debootstrap
 ```
 
-## 2、创建 rootfs 存放位置
+### 2、创建 rootfs 存放位置
 
 ```
 mkdir -p /opt/diros
 cd /opt/diros
 ```
 
-## 3、构建基础 Ubuntu 20.10 groovy 的 rootfs
+### 3、构建基础 Ubuntu 20.10 groovy 的 rootfs
 
 ```
 debootstrap --verbose --arch=amd64 groovy /opt/diros http://mirrors.aliyun.com/ubuntu
 #debootstrap --verbose --arch=amd64 bionic /opt/diros https://mirrors.tuna.tsinghua.edu.cn/ubuntu
 ```
 
-## 4、配置基础系统参数
+### 4、配置基础系统参数
 
 ```
 chroot /opt/diros/ /bin/bash
@@ -57,7 +57,7 @@ apt clean
 exit
 ```
 
-## 5、打包并创建 docker 镜像
+### 5、打包并创建 docker 镜像
 
 ```
 tar -C /opt/diros/ -cv . | docker import - diros
@@ -71,15 +71,15 @@ cat diros.tar | docker import - diros
 tar --numeric-owner --exclude=/proc --exclude=/sys -C / -cv . | docker import - diros
 ```
 
-## 6、测试
+### 6、测试
 
 ```
 docker run diros cat /etc/lsb-release
 ```
 
-# 二、Centos
+## 二、Centos
 
-## 1、下载 moby
+### 1、下载 moby
 
 ```
 git clone https://github.com/moby/moby
@@ -90,7 +90,7 @@ git clone https://github.com/moby/moby
 cd moby/contrib/
 ```
 
-## 2、构建
+### 2、构建
 
 ```
 ./mkimage-yum.sh centos
@@ -100,7 +100,7 @@ cd moby/contrib/
 docker images
 ```
 
-# 三、FROM scratch
+## 三、FROM scratch
 
 ```
 mkdir /opt/tmp
@@ -134,7 +134,7 @@ docker build --tag hello .
 docker run --rm hello
 ```
 
-# 四、多阶段编译
+## 四、多阶段编译
 
 ```
 vim Dockerfile
@@ -153,9 +153,9 @@ CMD ["/hello"]
 docker build --tag hello .
 ```
 
-# 五、buildah
+## 五、buildah
 
-[https://github.com/containers/buildah/blob/master/docs/buildah-push.md](https://github.com/containers/buildah/blob/master/docs/buildah-push.md)
+[Buildah push 命令参考](https://github.com/containers/buildah/blob/main/docs/buildah-push.1.md)
 
 ```
 apt install -y buildah

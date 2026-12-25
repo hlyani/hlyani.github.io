@@ -27,7 +27,9 @@ docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-
 
 ```
 ####### 2.docker swarm 启动
-``` docker-compose.yaml
+`docker-compose.yaml`
+
+```yaml
 version: '3.5'
 
 configs:
