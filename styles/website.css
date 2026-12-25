@@ -1,0 +1,58 @@
+/* Long technical titles and paths should not push the article off screen. */
+.markdown-section { overflow-wrap: anywhere; line-height: 1.75; }
+.markdown-section pre { overflow-wrap: normal; }
+.markdown-section h1 { line-height: 1.35; }
+.book .book-summary ul.summary li a,
+.book .book-summary ul.summary li span {
+  white-space: normal;
+  line-height: 1.5;
+}
+.book .page-toc-button:hover { max-width: min(90vw, 38rem); white-space: normal; }
+
+/* The home page uses an ordinary Markdown table so it also works in GitHub. */
+.markdown-section #从一个问题开始 + table {
+  display: table;
+  width: 100%;
+  font-size: .94em;
+}
+.markdown-section #从一个问题开始 + table :is(th, td) {
+  border: 0;
+  padding: .85em .75em;
+  text-align: left;
+}
+.markdown-section #从一个问题开始 + table tr {
+  border-color: color-mix(in srgb, currentColor 16%, transparent);
+}
+.markdown-section #从一个问题开始 + table thead tr {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-top: none;
+}
+.markdown-section #从一个问题开始 + table a { display: inline-block; }
+.book:not(.color-theme-1):not(.color-theme-2) .markdown-section a { color: #146493; }
+
+@media (max-width: 720px) {
+  .book .page-toc-button, .book .page-toc-button:hover { top: 4px; right: 10px; }
+  .book .page-toc-button { width: 40px; height: 40px; }
+  .book .page-toc-button i { top: 10px; left: 11px; font-size: 20px; }
+  .markdown-section h1 { font-size: 1.65em; }
+  .markdown-section h2 { font-size: 1.32em; }
+  .markdown-section #从一个问题开始 + table,
+  .markdown-section #从一个问题开始 + table tbody { display: block; }
+  .markdown-section #从一个问题开始 + table thead { display: none; }
+  .markdown-section #从一个问题开始 + table tbody tr {
+    display: block;
+    background: transparent;
+    padding: .75em 0;
+  }
+  .markdown-section #从一个问题开始 + table tbody td {
+    display: inline;
+    padding: 0;
+  }
+  .markdown-section #从一个问题开始 + table td:first-child {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .18em;
+  }
+  .markdown-section #从一个问题开始 + table td:nth-child(2)::after { content: " · "; }
+  .markdown-section #从一个问题开始 + table a { line-height: 2; }
+}
