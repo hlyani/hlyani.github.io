@@ -1,5 +1,7 @@
 # frp 相关
 
+先核对服务端和客户端的版本及配置格式。对外开放前列出实际需要的端口、允许来源和访问期限，避免把管理面板或内部服务直接暴露到公网。
+
 ## 1、容器镜像
 
 ```
@@ -61,4 +63,3 @@ EOF
 ```
 docker run --restart=always --network host -d -v $PWD/frpc.toml:/etc/frp/frpc.toml --name frpc snowdreamtech/frpc
 ```
-

@@ -19,18 +19,18 @@ usr/lib/anaconda/dispatch.py 来控制整个安装的流程，当一个Next或Ba
 usr/lib/anaconda/vnc.py 用于控制对VNC进行设置（当在安装过程中请求了VNC时）
 ```
 
-##### 1、下载并上传CentOS-7-x86_64-Minimal-1810.iso到虚拟机。
+## 1、下载并上传CentOS-7-x86_64-Minimal-1810.iso到虚拟机。
 
 [centos下载地址](https://www.centos.org/download/)
 
-##### 2、创建目录media，并挂载iso。
+## 2、创建目录media，并挂载iso。
 
 ```
 mkdir /media
 mount CentOS-7-x86_64-Minimal-1810.iso /media
 ```
 
-##### 3、创建镜像目录，并拷贝/media下的所有文件。
+## 3、创建镜像目录，并拷贝/media下的所有文件。
 
 ```
 mkdir /root/TMPOS
@@ -39,7 +39,7 @@ cp /media/.discinfo /root/TMPOS/
 cp /media/.treeinfo /root/TMPOS/
 ```
 
-##### 4、修改centos-release（可选）。
+## 4、修改centos-release（可选）。
 
 [iso 系统定制](https://www.cnblogs.com/appresearch/p/5484450.html)
 
@@ -49,7 +49,7 @@ cp /media/.treeinfo /root/TMPOS/
 http://rpm.pbone.net/index.php3/stat/3/srodzaj/2/search/centos-release-7-3.1611.el7.centos.src.rpm
 ```
 
-##### 5、修改centos-logos（可选）。
+## 5、修改centos-logos（可选）。
 
 ```
 tar -xf centos-logos-70.0.6.tar.xz
@@ -57,7 +57,7 @@ tar -cvf centos-logos-70.0.6.tar.xz centos-logos-70.0.6/
 cd centos-logos-70.0.6/pixmaps
 ```
 
-##### 6、修改isolinux（可选）。
+## 6、修改isolinux（可选）。
 
 ```
 mkdir tmp
@@ -73,7 +73,7 @@ cd usr/share/pixmaps
 find . |cpio -c -o |xz -9 --format=lzma > initrd.img
 ```
 
-##### 7、修改LiveOS（可选）。
+## 7、修改LiveOS（可选）。
 
 ```
 cd LiveOS/
@@ -97,7 +97,7 @@ mksquashfs squashfs-root/ squashfs.img -all-root -noF
 rm -rf squashfs-root
 ```
 
-##### 8、准备ks.cfg文件 isolinux/ks.cfg。
+## 8、准备ks.cfg文件 isolinux/ks.cfg。
 
 ```
 安装前运行自定义脚本
@@ -234,7 +234,7 @@ cp -r /usr/share/kystack /opt
 %end
 ```
 
-##### 9、修改isolinux.cfg文件,isolinux/isolinux.cfg。
+## 9、修改isolinux.cfg文件,isolinux/isolinux.cfg。
 
 ```
 找到lable linux，在append里面添加ks=cdrom:/isolinux/ks.cfg net.ifnames=0 biosdevname=0，修改LABLE=TMPOS（在之后构建TMPOS时-V参数会用到）。
@@ -331,13 +331,13 @@ menu separator # insert an empty line
 menu end
 ```
 
-##### 10、安装相关软件。
+## 10、安装相关软件。
 
 ```
 yum -y install xorriso syslinux isomd5sum squashfs-tools createrepo
 ```
 
-##### 11、准备efi启动。
+## 11、准备efi启动。
 
 ```
 mkdir -p /root/TMPOS/efi_image
@@ -370,7 +370,7 @@ mv -f /root/TMPOS/efiboot.img /root/TMPOS/images/
 rm -rf /root/TMPOS/efi_image/
 ```
 
-##### 12、准备安装源。
+## 12、准备安装源。
 
 ```
  1）将需要的源追加复制到/root/TMPOS/Packages中。
@@ -429,7 +429,7 @@ rm -rf /root/TMPOS/efi_image/
  %end
 ```
 
-##### 13、构建TMPOS。
+## 13、构建TMPOS。
 
 ```
 mkisofs参数简介
@@ -464,4 +464,6 @@ xorriso -as mkisofs \
 implantisomd5 /root/TMPOS/TMPOS.iso
 ```
 
-##### 14、make.sh
+## 14、整理 make.sh 并验收镜像
+
+将构建命令放进脚本时，把 ISO 输出位置移到源目录之外。先用 `bash -n make.sh` 检查语法，再核对输入目录、目标位置和可用空间。分别使用 BIOS 和 UEFI 的空白测试虚拟机启动，确认菜单、安装源与 Kickstart 路径都能访问。无人值守安装可能重新分区，测试机只挂载空盘。

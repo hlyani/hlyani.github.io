@@ -1,12 +1,14 @@
 # stratos-ui 相关
 
-##### 1、构建环境
+以下为旧版 Stratos UI 的构建记录。优先使用仓库锁文件和构建脚本所要求的工具版本。前端编译成功但无法连接服务时，分别核对后端地址、证书与 Cloud Foundry 目标环境。
+
+## 1、构建环境
 
 ```
-cd / git clone https://github.com/SUSE/stratos-ui.git
+git clone https://github.com/SUSE/stratos-ui.git
 ```
 
-##### 2、安装nodejs
+## 2、安装nodejs
 
 ```
 yum -y install gcc gcc-c++
@@ -24,7 +26,7 @@ source /etc/profile
 node –version npm –version
 ```
 
-##### 3、编译安装go
+## 3、编译安装go
 
 ```
 # glide v0.13.0 #go 1.8.4
@@ -38,7 +40,7 @@ vim /etc/profile export NODE_HOME=/usr/local/src/node-v6.11.4/ export GOPATH=/us
 source /etc/profile
 ```
 
-##### 4、编译stratos-ui(npm run build-backend需要翻墙)
+## 4、编译stratos-ui(npm run build-backend需要翻墙)
 
 ```
 cd /stratos-ui

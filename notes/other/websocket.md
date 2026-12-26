@@ -1,107 +1,67 @@
-# websocket 相关
+# WebSocket 本地收发测试
 
-##### 1、后端安装
+先验证握手，再验证消息往返。服务端只监听本机，示例使用明文回环连接，不包含生产环境的认证与 TLS 配置。
 
-```
-pip install websocket-server
-```
+## Python 服务端
 
-##### 2、后端代码
+用 `python -m pip install websocket-server` 安装[服务端依赖](https://pypi.org/project/websocket-server/)，将以下代码存为 `server.py`，运行 `python server.py`。
 
-```
-# coding: utf-8
-
+```python
 from websocket_server import WebsocketServer
 
-# Called for every client connecting (after handshake)                          
 
-def new_client(client, server):
-        print("New client connected and was given id %d" % client['id'])
-        server.send_message_to_all("Hey all, a new client has joined us")
+def connected(client, server):
+    print("connected", client["id"])
 
-# Called for every client disconnecting                                         
 
-def client_left(client, server):
-        print("Client(%d) disconnected" % client['id'])
+def received(client, server, message):
+    server.send_message(client, message[:200])
 
-# Called when a client sends a message                                          
 
-def message_received(client, server, message):
-        if len(message) > 200:
-                message = message[:200]+'..'
-        print("Client(%d) said: %s" % (client['id'], message))
+def disconnected(client, server):
+    print("disconnected", client["id"])
 
-PORT=9001
-server = WebsocketServer(PORT, "0.0.0.0")
-server.set_fn_new_client(new_client)
-server.set_fn_client_left(client_left)
-server.set_fn_message_received(message_received)
+
+server = WebsocketServer(host="127.0.0.1", port=9001)
+server.set_fn_new_client(connected)
+server.set_fn_message_received(received)
+server.set_fn_client_left(disconnected)
 server.run_forever()
 ```
 
-##### 3、前端使用
+## 浏览器客户端
 
-```
-<!DOCTYPE HTML>
-<html>
-   <head>
-   <meta charset="utf-8">
-   <title>websocket</title>
+将以下内容存为 `index.html`，在同一台电脑打开，点击按钮。收到 `hello world` 后连接会主动关闭。服务端只把前 200 个字符回给当前连接。
 
-  <script type="text/javascript">
-     function WebSocketTest()
-     {
-        if ("WebSocket" in window)
-        {
-           console.log("您的浏览器支持 WebSocket!");
-           
-           // 打开一个 web socket
-           var ws = new WebSocket("ws://192.168.110.82:9001/echo");
-           // console.log(ws);
-            
-           ws.onopen = function()
-           {
-              // Web Socket 已连接上，使用 send() 方法发送数据
-              ws.send("hello world");
-              console.log("数据发送中...");
-           };
-            
-           ws.onmessage = function (evt) 
-           { 
-              var received_msg = evt.data;
-              console.log("数据已接收...");
-              // console.log(evt);
-              console.log(received_msg);
-           };
-            
-           ws.onclose = function()
-           { 
-              // 关闭 websocket
-              console.log("连接已关闭..."); 
-           };
-
-           ws.onerror = function(e) {                                              
-              output("onerror");                                                  
-              console.log(e)                                                      
-           };  
-        }
-        
-        else
-        {
-           // 浏览器不支持 WebSocket
-           console.log("您的浏览器不支持 WebSocket!");
-        }
-     }
-  </script>
-
-   </head>
-   <body>
-
-  <div id="sse">
-     <a href="javascript:WebSocketTest()">运行 WebSocket</a>
-  </div>
-
-   </body>
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>WebSocket 回显</title>
+<button id="test">测试连接</button>
+<output id="result"></output>
+<script>
+const button = document.querySelector("#test");
+const result = document.querySelector("#result");
+button.onclick = () => {
+  button.disabled = true;
+  result.textContent = "连接中";
+  const ws = new WebSocket("ws://127.0.0.1:9001/");
+  ws.onopen = () => ws.send("hello world");
+  ws.onmessage = event => {
+    result.textContent = event.data;
+    ws.close();
+  };
+  ws.onerror = () => { result.textContent = "连接失败"; };
+  ws.onclose = () => {
+    button.disabled = false;
+    if (result.textContent === "连接中") result.textContent = "连接已关闭，未收到消息";
+  };
+};
+</script>
 </html>
 ```
 
+## 排查顺序
+
+浏览器开发者工具中查看网络面板的 WS 请求。HTTP/1.1 握手成功应看到 `101`，随后能在消息列表中分别看到发送和收到的内容。握手失败时检查端口与服务进程，握手成功却无回显时检查服务端的消息回调。

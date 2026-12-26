@@ -327,7 +327,7 @@ docker run -itd --net docker01 --ip 10.10.10.51  镜像名
 
 ### 30、多阶段构建
 
-```
+```dockerfile
 FROM gcc AS mybuildstage
 COPY hello.c .
 RUN gcc -o hello hello.c
@@ -450,7 +450,7 @@ tcp://192.168.0.127:2376
 
 ### 37、docker 目录迁移
 
-###### 方法一
+#### 方法一
 
 ```
 systemctl stop docker
@@ -460,7 +460,7 @@ ln -s /data/docker /var/lib/docker
 systemctl start docker
 ```
 
-###### 方法二
+#### 方法二
 
 ```
 vim /lib/systemd/system/docker.service
@@ -484,7 +484,7 @@ vim /etc/docker/daemon.json
 
 ### 38、设备空间不足
 
-###### 1、磁盘用完
+#### 1、磁盘用完
 
 ```
 docker info
@@ -493,7 +493,7 @@ du -d1 -h /var/lib/docker/containers | sort -h
 cat /dev/null > /var/lib/docker/containers/container_id/container_log_name
 ```
 
-###### 2、容器默认大小限制
+#### 2、容器默认大小限制
 
 > CentOS7 使用docker容器默认的创建大小为10GB
 
@@ -518,7 +518,7 @@ systemctl daemon-reload
 systemctl start docker
 ```
 
-###### 3、inode节点数满了
+#### 3、inode节点数满了
 
 > 文件存储在磁盘上，磁盘的最小存储单位叫做扇区（Sector）。每个扇区存储 512字节（0.5KB），操作系统读取硬盘的时候，不会一个扇区的读取，效率太低，而是一次性读取多个扇区，即一次性读取一个块（block）。这种由多个扇区组成的块，是文件系统存取的最小单位。块的大小，最常见的是4KB，即连续八个sector组成一个块。文件数据存储在块中，还必须找个一个地方存储文件的元数据，比如文件的创建者、文件的创建日期 、文件的大小等等。这种存储元数据的区域就叫做索引节点（inode）。每个文件都有对应的inode，里面包含了文件名以外的所有文件信息。
 
@@ -671,7 +671,7 @@ docker rmi $(docker images --filter "dangling=true" -q --no-trunc)
 
 [https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch](https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch)
 
-```
+```dockerfile
 FROM scratch
 ADD hello /
 CMD ["/hello"]
@@ -797,39 +797,13 @@ docker system prune -a：删除所有未使用的资源。
 docker rmi $(docker images -f "dangling=true" -q)
 ```
 
-### 56、debug
+### 56、容器调试
 
-```
-kubectl debug -it aaaa --image=busybox:1.28  -n kube-system -- bash
-```
+本地容器先查 `docker ps -a`、`docker logs --tail 50 容器名` 和 `docker inspect 容器名`。若工作负载由 Kubernetes 管理，先看 [Pod 状态与日志](k8s_use.md)。
 
-### 57、secret
+### 57、Pod 的访问身份
 
-```
-kubectl get secret kubeconfig-admin -n kubesphere-system -o jsonpath='{.data.token}'|base64 --decode > token
-kubectl get secret kubeconfig-admin -n kubesphere-system -o jsonpath='{.data.ca\.crt}'|base64 --decode > ca.crt
-kubectl --server=https://127.0.0.1:6443 --kubeconfig=./ca.crt  get po
-```
-
-```
-kubectl config view --raw > kubeconfig.yaml
-cat kubeconfig.yaml | base64
-
-kubectl config view --raw|base64
-```
-
-```
-kubectl apply -f - <<EOF
-apiVersion: v1
-kind: Secret
-metadata:
-  name: test-kubeconfig
-  namespace: test
-type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
-```
+使用 [ServiceAccount 与授权示例](k8s_yaml.md#serviceaccount) 区分应用身份和管理员身份。CA 证书只能用于验证服务端，不能作为完整的 kubeconfig。
 
 ### 58、docker build proxy
 
@@ -852,7 +826,7 @@ docker build -t a:latest -f Dockerfile --build-arg REGISTRY=image.bb.cn:5000 .
 
 ### 60、构建并导出
 
-```
+```dockerfile
 FROM golang:1.26-bookworm AS builder
 
 WORKDIR /src
@@ -905,7 +879,7 @@ Linux 提供的主要的 NameSpace
 
 ![理解Docker容器和镜像](../../imgs/docker_layer.jpg)
 
-###### Image Definition
+### Image Definition
 
 > 镜像（Image）就是一堆只读层（read-only layer）的统一视角，也许这个定义有些难以理解，下面的这张图能够帮助理解镜像的定义。
 
@@ -917,7 +891,7 @@ Linux 提供的主要的 NameSpace
 sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── containers├── graph├── init├── linkgraph.db├── repositories-aufs├── tmp├── trust└── volumes7 directories, 2 files
 ```
 
-###### Container Definition
+### Container Definition
 
 > 容器（container）的定义和镜像（image）几乎一模一样，也是一堆层的统一视角，唯一区别在于容器的最上面那一层是可读可写的。
 
@@ -925,7 +899,7 @@ sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── container
 
 > 可能会发现，容器的定义并没有提及容器是否在运行，没错，这是故意的。要点：容器 = 镜像 + 读写层。并且容器的定义并没有提及是否要运行容器。
 
-###### Running Container Definition
+### Running Container Definition
 
 > 一个运行态容器（running container）被定义为一个可读写的统一文件系统加上隔离的进程空间和包含其中的进程。下面这张图片展示了一个运行中的容器。
 
@@ -947,7 +921,7 @@ docker run ubuntu touch happiness.txt
 find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 ```
 
-###### Image Layer Definition
+### Image Layer Definition
 
 > 为了将零星的数据整合起来，提出了镜像层（image layer）这个概念。下面的这张图描述了一个镜像层，通过图片能够发现一个层并不仅仅包含文件系统的改变，它还能包含了其他重要信息。
 
@@ -961,7 +935,7 @@ find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 
 ![深入理解Docker容器和镜像](../../imgs/layer_point.jpg)
 
-###### Metadata Location
+### Metadata Location
 
 > 我发现在我自己的主机上，镜像层（image layer）的元数据被保存在名为”json”的文件中，比如说：
 
@@ -973,7 +947,7 @@ find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 
 > 一个容器的元数据好像是被分成了很多文件，但或多或少能够在/var/lib/docker/containers/<id>目录下找到，<id>就是一个可读层的id。这个目录下的文件大多是运行时的数据，比如说网络，日志等等。
 
-##### 全局理解（Tying It All Together)
+### 全局理解（Tying It All Together)
 
 > 现在，让结合上面提到的实现细节来理解Docker的命令。
 
@@ -1143,47 +1117,47 @@ docker history <image-id>
 
 ## 四、编写dockerfile的最佳实践
 
-###### 1、创建短暂的容器
+### 1、创建短暂的容器
 
 > 你定义的图像Dockerfile应该生成尽可能短暂的容器。通过“短暂”，我们的意思是容器可以被停止和销毁，然后重建并用绝对最小的设置和配置替换。
 
-###### 2、了解构建上下文
+### 2、了解构建上下文
 
 > 发出docker build命令时，当前工作目录称为*构建上下文*。默认情况下，假定Dockerfile位于此处，但您可以使用文件flag（-f）指定其他位置。无论Dockerfile实际存在的位置如何，当前目录中的所有文件和目录的递归内容都将作为构建上下文发送到Docker守护程序。
 
-###### 3、通过stdin管道Dockerfile
+### 3、通过stdin管道Dockerfile
 
 > Docker能够通过stdin与本地或远程构建上下文管道Dockerfile来构建映像。 通过stdin管道Dockerfile对于执行一次性构建非常有用，无需将Dockerfile写入磁盘，或者在生成Dockerfile的情况下，并且之后不应该持久化。
 
-###### 4、排除.dockerignore
+### 4、排除.dockerignore
 
 > 要排除与构建无关的文件（不重构源存储库），请使用.dockerignore文件。此文件支持与.gitignore文件类似的排除模式。
 
-###### 5、使用多阶段构建
+### 5、使用多阶段构建
 
 > 多阶段构建允许您大幅减小最终image的大小，而无需减少中间层和文件的数量。
 
 > 由于image是在构建过程的最后阶段构建的，因此可以通过利用构建缓存来最小化image层。
 
-###### 6、避免安装不必要的包
+### 6、避免安装不必要的包
 
 > 为了降低复杂性，依赖性，文件大小和构建时间，请避免安装额外的或不必要的软件包，只是因为它们可能“很好”。
 
-###### 7、解耦应用程序
+### 7、解耦应用程序
 
 > 每个容器应该只关注一个问题。将应用程序分离到多个容器中可以更容易地水平扩展和重用容器。
 
-###### 8、最小化层数
+### 8、最小化层数
 
 > 只有说明RUN，COPY，ADD创建图层。其他指令创建临时中间图像，并不增加构建的大小。
 
 > 在可能的情况下，使用多阶段构建，并仅将所需的工件复制到最终图像中。这允许您在中间构建阶段中包含工具和调试信息，而不会增加最终图像的大小。
 
-###### 9、对多行参数进行排序
+### 9、对多行参数进行排序
 
 > 只要有可能，通过按字母顺序排序多行参数来缓解以后的更改。这有助于避免重复包并使列表更容易更新。这也使PR更容易阅读和审查。
 
-###### 10、利用构建缓存
+### 10、利用构建缓存
 
 > 构建映像时，Docker会逐步Dockerfile执行您的指令， 按指定的顺序执行每个指令。在检查每条指令时，Docker会在其缓存中查找可以重用的现有image，而不是创建新的（重复）image。
 

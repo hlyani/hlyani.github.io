@@ -1,6 +1,8 @@
 # 迁移虚拟机到其他平台
 
-##### 1、查看虚拟机基本信息
+迁移前记录固件类型、磁盘格式与后端链、网卡型号及 IP 配置。先在隔离网络中对副本试启动，确认应用与数据完整后再切换，防止两台实例同时使用相同地址。
+
+## 1、查看虚拟机基本信息
 
 ```
 openstack server list --all-project|grep hl_cirros
@@ -8,7 +10,7 @@ openstack server list --all-project|grep hl_cirros
 bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G/1核/1GB |
 ```
 
-##### 2、查看虚拟机详情
+## 2、查看虚拟机详情
 
 ```
 openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
@@ -49,7 +51,7 @@ openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 +-------------------------------------+----------------------------------------------------------+
 ```
 
-##### 3、查看磁盘信息
+## 3、查看磁盘信息
 
 ```
 openstack volume list --all-project|grep hl_cirros
@@ -57,7 +59,7 @@ openstack volume list --all-project|grep hl_cirros
 |7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b|hl_cirros|in-use|1|Attached to bf8f03d1-5e96-4f63-8348-5e703d2c8c01 on /dev/vdb|
 ```
 
-##### 4、查看磁盘详情
+## 4、查看磁盘详情
 
 ```
 openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
@@ -133,7 +135,7 @@ u'checksum': u'ba3cd24377dde5dfdd58728894004abb',
 +--------------------------------+-------------------------------------------------+
 ```
 
-##### 5、查看ceph存储池
+## 5、查看ceph存储池
 
 ```
 (ceph-mon)[root@tmp1 opt]# rados lspools
@@ -152,13 +154,13 @@ default.rgw.buckets.non-ec
 c_bak
 ```
 
-##### 6、查看 vms pool
+## 6、查看 vms pool
 
 ```
 rbd -p vms ls
 ```
 
-##### 7、查看 volumes pool
+## 7、查看 volumes pool
 
 ```
 rbd -p volumes ls|grep b0db72fd-2440-4aba-bbf9-d768c966571a
@@ -168,7 +170,7 @@ rbd -p volumes ls|grep 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 ```
 
-##### 8、导出volumes rbd
+## 8、导出volumes rbd
 
 ```
 rbd export  volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a  /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a
@@ -176,7 +178,7 @@ rbd export  volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a  /opt/volume-b0d
 rbd export  volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b  /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 ```
 
-##### 9、重新导入volumes rbd
+## 9、重新导入volumes rbd
 
 ```
 rbd import /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a --image-format 2
@@ -184,7 +186,7 @@ rbd import /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a volumes/volume-b0db7
 rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b --image-format 2
 ```
 
-##### 10、查看虚拟机xml配置文件
+## 10、查看虚拟机xml配置文件
 
 ```
 virsh # dumpxml instance-000028ae 
@@ -368,21 +370,21 @@ virsh # dumpxml instance-000028ae
 </domain>
 ```
 
-##### 11、查看虚拟机网络信息
+## 11、查看虚拟机网络信息
 
 ```
 openstack network list|grep hl
 | 1221dbf4-fb34-4517-8f2e-738a14070271 | hl      | fd08b9a6-5429-4015-a8ad-02df4c4103b0 |
 ```
 
-##### 12、查看网络子网信息
+## 12、查看网络子网信息
 
 ```
 openstack subnet list |grep fd08b9a6-5429-4015-a8ad-02df4c4103b0
 | fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.168.10.0/24  |
 ```
 
-##### 13、查看子网详情
+## 13、查看子网详情
 
 ```
 openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
@@ -413,7 +415,7 @@ openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
 +-------------------+-----------------------------------------------------+
 ```
 
-##### 14、查看网络详情
+## 14、查看网络详情
 
 ```
 openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
@@ -451,20 +453,20 @@ openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
 +---------------------------+--------------------------------------+
 ```
 
-##### 15、创建flavor
+## 15、创建flavor
 
 ```
 openstack flavor create --id 0 --vcpus 1 --ram 1024 --disk 1 111
 ```
 
-##### 16、创建安全组
+## 16、创建安全组
 
 ```
 openstack security group rule create --proto icmp default
 openstack security group rule create --proto tcp --dst-port 22 default
 ```
 
-##### 17、创建网络
+## 17、创建网络
 
 ```
 openstack network create hl --provider-network-type vxlan
@@ -483,7 +485,7 @@ openstack router add subnet demo-router demo-subnet
 openstack router set --external-gateway public1 demo-router
 ```
 
-##### 18、创建虚拟机
+## 18、创建虚拟机
 
 ```
 nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
@@ -491,7 +493,7 @@ nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 
 原问答已不可访问。使用对应版本的 [Nova 管理文档](https://docs.openstack.org/nova/latest/admin/) 核对实例和 libvirt 配置。
 
-##### 19、查看数据库中虚拟机信息
+## 19、查看数据库中虚拟机信息
 
 ```
 MariaDB [nova]> select*from block_device_mapping where instance_uuid='a168e661-73d5-4c9b-ba00-7c16557f7fe8';
@@ -503,12 +505,10 @@ MariaDB [nova]> select*from block_device_mapping where instance_uuid='a168e661-7
 1 row in set (0.00 sec)
 ```
 
-##### 20、创建虚拟机
+## 20、创建虚拟机
 
 ```
 nova boot --flavor 03ee3258-8e54-4b4f-ba58-86250b98bbb4 --image 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 --nic auto hl
 
 nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 ```
-
-

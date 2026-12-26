@@ -1,5 +1,7 @@
 # Kafka 相关
 
+用同一个测试主题对照生产与消费。消费者组没有新消息时，比较各分区的当前位置和日志末尾偏移，再检查是否发生重平衡。原文保留了依赖 ZooKeeper 的旧版部署方式。
+
 ## 一、kafka介绍
 ```
    一个topic是对一组消息的归纳。对每个topic，Kafka 对它的日志进行了分区。
@@ -22,13 +24,13 @@ consumer
    Kafka只能保证一个分区之内消息的有序性，在不同的分区之间是不可以的，这已经可以满足大部分应用的需求。如果需要topic中所有消息的有序性，那就只能让这个topic只有一个分区，当然也就只有一个consumer组消费它。
 ```
 ## 二、安装
-###### 1、拉取zookeeper、kafka、kafka-manager镜像
+### 1、拉取zookeeper、kafka、kafka-manager镜像
 ```
 docker pull zookeeper
 docker pull ches/kafka
 docker pull sheepkiller/kafka-manager
 ```
-##### 2、使用docker启动相关容器
+### 2、使用docker启动相关容器
 ```
 docker network create kafka-net
 docker run -d --name zookeeper --network kafka-net -p 2181:2181 zookeeper
@@ -42,7 +44,7 @@ docker run -d \
     --env KAFKA_ADVERTISED_HOST_NAME=110.202.198.96 --env ZOOKEEPER_IP=110.202.198.96 --env KAFKA_ADVERTISED_PORT=50007 --env ZOOKEEPER_PORT=50008 \
     ches/kafka
 ```
-##### 3、使用docker swarm启动相关容器
+### 3、使用docker swarm启动相关容器
 `kafka.yaml`
 
 ```yaml
@@ -233,7 +235,7 @@ services:
 ```
 docker stack deploy -c kafka.yaml my_kafka
 ```
-##### 4、使用
+### 4、使用
 
 [下载kafka](https://kafka.apache.org/downloads)
 
@@ -260,7 +262,7 @@ docker run --rm --network kafka-net ches/kafka kafka-topics.sh --list --zookeepe
 docker run --rm --network kafka-net ches/kafka kafka-topics.sh --describe --zookeeper zookeeper:2181 --topic test
 ```
 
-##### 5、更新env允许外网能访问
+### 5、更新env允许外网能访问
 
 [https://docs.docker.com/engine/reference/commandline/service_update/](https://docs.docker.com/engine/reference/commandline/service_update/)
 
@@ -270,7 +272,7 @@ docker service ls|grep kafka
 docker service update --env-add KAFKA_ADVERTISED_HOST_NAME=61.136.145.19 --env-add ZOOKEEPER_IP=61.136.145.19 --env-add KAFKA_ADVERTISED_PORT=20029 --env-add ZOOKEEPER_PORT=20026  m4yxp38h3jrs
 ```
 
-##### 6、kafkacat
+### 6、kafkacat
 
 [github kafkacat](https://github.com/edenhill/kafkacat)
 
@@ -282,7 +284,7 @@ kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -P -t test
 kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -C -t test
 ```
 
-##### 7、helm kafka
+### 7、helm kafka
 
 ```
 # 外部可访问
@@ -303,4 +305,3 @@ persistence:
     - ReadWriteOnce
   size: 8Gi
 ```
-

@@ -1,5 +1,7 @@
 # Hive 相关
 
+元数据库保存表定义与位置，数据文件由存储系统管理。查询结果为空时，用 `DESCRIBE FORMATTED 表名` 核对 Location、表类型和文件格式。分区表再查看已登记分区。
+
 ## 一、hive相关资料
 
 [http://blog.csdn.net/u013310025/article/details/70306421](http://blog.csdn.net/u013310025/article/details/70306421)
@@ -9,7 +11,7 @@
 
 ## 二、安装
 
-##### 1、获取主机相关信息
+### 1、获取主机相关信息
 
 ```
 export password='qwe'
@@ -17,7 +19,7 @@ export your_ip=$(ip ad|grep inet|grep -v inet6|grep -v 127.0.0.1|awk '{print $2}
 export your_hosts=$(cat /etc/hosts |grep $(echo $your_ip)|awk '{print $2}')
 ```
 
-##### 2、安装mysql
+### 2、安装mysql
 
 ```
 echo "mysql-server-5.5 mysql-server/root_password password $password" | debconf-set-selections
@@ -38,7 +40,7 @@ sed -i "s/127.0.0.1/0.0.0.0/g" /etc/mysql/mariadb.conf.d/50-server.cnf
 service mysql restart
 ```
 
-##### 3、创建hive用户和赋予权限
+### 3、创建hive用户和赋予权限
 
 ```
 mysql -uroot -p$password <<EOF 
@@ -49,7 +51,7 @@ flush privileges;
 EOF
 ```
 
-##### 4、增加hive环境变量
+### 4、增加hive环境变量
 
 ```
 hive_flag=$(grep "hive" /etc/profile)
@@ -60,13 +62,13 @@ else
 fi
 ```
 
-##### 5、使脚本中环境变量生效
+### 5、使脚本中环境变量生效
 
 ```
 source /etc/profile
 ```
 
-##### 6、修改hive配置
+### 6、修改hive配置
 
 ```
 echo "$(grep "JAVA_HOME=" /etc/profile)
@@ -77,7 +79,7 @@ export HIVE_CONF_DIR=/opt/apache-hive-2.3.2-bin/conf" |tee >> /opt/apache-hive-2
 sed -i "s/hadoop3/$your_hosts/g" /opt/apache-hive-2.3.2-bin/conf/hive-site.xml
 ```
 
-##### 7、在hdfs 中创建下面的目录 ，并赋予所有权限
+### 7、在hdfs 中创建下面的目录 ，并赋予所有权限
 
 ```
 hdfs dfs -mkdir -p /user/hive/warehouse
@@ -90,7 +92,7 @@ hdfs dfs -chmod -R 777 /user/hive/log
 mkdir -p /user/hive/tmp
 ```
 
-##### 8、初始化hive 
+### 8、初始化hive
 
 ```
 schematool -dbType mysql -initSchema
@@ -102,20 +104,20 @@ schematool -dbType mysql -initSchema
 hive
 ```
 
-##### 1、查看数据库，使用数据库
+### 1、查看数据库，使用数据库
 
 ```
 show databases;
 use default;
 ```
 
-##### 2、查看表
+### 2、查看表
 
 ```
 show tables;
 ```
 
-##### 3、创建hive表
+### 3、创建hive表
 
 > ";" ASCI码为 "\073"
 >
@@ -141,7 +143,7 @@ FIELDS TERMINATED BY '\073'
 STORED AS TEXTFILE;
 ```
 
-##### 4、将本地文本导入 hive
+### 4、将本地文本导入 hive
 
 > 先在 shell 中生成文本文件
 >
@@ -164,7 +166,7 @@ echo "电影名称;上映时间;闭映时间;出品公司;导演;主角;影片�
 load data local inpath '/root/film.csv' overwrite into table film; 
 ```
 
-##### 5、将hdfs中数据导入hive
+### 5、将hdfs中数据导入hive
 
 ```
 hdfs dfs -put /root/film.csv /home
@@ -172,7 +174,7 @@ hdfs dfs -cat /home/film.csv
 load data inpath '/home/film.csv'into table film;
 ```
 
-##### 6、从 hive 导出到本地文件系统
+### 6、从 hive 导出到本地文件系统
 
 ```
 insert overwrite local directory '/root/hl' select * from film;
@@ -190,7 +192,7 @@ hive -e "select * from film" >> film1.csv
 hive -f sql.q >> film1.csv  
 ```
 
-##### 7、从 hive 导出到 hdfs 中
+### 7、从 hive 导出到 hdfs 中
 
 > 注意，和导出文件到本地文件系统的HQL少一个local，数据的存放路径就不一样了。
 
@@ -198,13 +200,13 @@ hive -f sql.q >> film1.csv
 insert overwrite directory '/root/hl' select * from film;
 ```
 
-##### 8、hive 中使用dfs命令
+### 8、hive 中使用dfs命令
 
 ```
 hive> dfs -ls /user;
 ```
 
-##### 9、查看表结构信息
+### 9、查看表结构信息
 
 - 格式化查看表结构
 
@@ -218,7 +220,7 @@ desc formatted film;
 desc film;
 ```
 
-##### 10、查看表信息
+### 10、查看表信息
 
 ```
 select * from film;
@@ -233,7 +235,7 @@ select sum(price) from film;
 select avg(price) from film;
 ```
 
-##### 11、将提取到的数据保存到临时表中
+### 11、将提取到的数据保存到临时表中
 
 ```
 insert overwrite table movies
@@ -254,7 +256,7 @@ CREATE TABLE movies(
 load data local inpath 'dat0204.log' into table movies;
 ```
 
-##### 12、删除表
+### 12、删除表
 
 ```
 DROP TABLE if exists film;

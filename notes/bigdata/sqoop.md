@@ -2,7 +2,7 @@
 
 > [Apache Sqoop 已于 2021 年退役](https://attic.apache.org/projects/sqoop.html)。以下示例用于维护旧系统。
 
-### 一、介绍
+## 一、介绍
 
 > sqoop是hadoop和关系数据库服务器之间传送数据的工具。
 
@@ -12,14 +12,14 @@
 
 [sqoop的常用命令]( https://blog.51cto.com/14048416/2343853?source=dra )
 
-##### 1、sqoop的主要功能
+### 1、sqoop的主要功能
 
 - 导入、迁入
   - 导入数据：mysql、oracle 导入数据到 hadoop 的 hdfs、hive、hbase 等数据存储系统
 - 导出、迁出
   - 导出数据：从 hadoop 的文件系统中导出数据到关系数据库 mysql 等
 
-##### 2、sqoop 与 hive
+### 2、sqoop 与 hive
 
 - sqoop:
   工具：本质就是迁移数据，迁移的方式：就是把sqoop的迁移命令转换成MR程序
@@ -30,21 +30,21 @@
 - 与以下组件可能打交道
   HDFS、MapReduce、YARN、ZooKeeper、Hive、HBase、MySQL
 
-### 二、安装部署
+## 二、安装部署
 
-##### 1、进入配置文件目录
+### 1、进入配置文件目录
 
 ```
 cd /usr/local/src/sqoop/conf
 ```
 
-##### 2、复制环境变量 sqoop-env.sh 文件
+### 2、复制环境变量 sqoop-env.sh 文件
 
 ```
 cp sqoop-env-template.sh sqoop-env.sh
 ```
 
-##### 3、修改配置文件 （vim sqoop-env.sh ）
+### 3、修改配置文件 （vim sqoop-env.sh ）
 
 > 没用到 Hive 和 HBase 可以不用配置相关项，使用时会弹出警告
 
@@ -57,39 +57,39 @@ export ZOOCFGDIR=/usr/local/src/zookeeper/conf
 export HBASE_HOME=/usr/local/src/hbase
 ```
 
-##### 4、 复制 mysql 数据库驱动包到指定文件路径
+### 4、 复制 mysql 数据库驱动包到指定文件路径
 
 ```
 cp mysql-connector-java-5.1.46-bin.jar /usr/local/src/sqoop/lib/
 ```
 
-##### 5、验证
+### 5、验证
 
 ```
 sqoop version
 ```
 
-##### 6、链接测试
+### 6、链接测试
 
 ```
 sqoop list-databases --connect jdbc:mysql://hp1:3306/ --username root --password qwe
 ```
 
-### 三、常见使用
+## 三、常见使用
 
-##### 1、列出MySQL数据有哪些数据库
+### 1、列出MySQL数据有哪些数据库
 
 ```
 sqoop list-databases --connect jdbc:mysql://hp1:3306/ --username root --password qwe
 ```
 
-##### 2、列出MySQL中的某个数据库有哪些数据表：
+### 2、列出MySQL中的某个数据库有哪些数据表：
 
 ```
 sqoop list-tables --connect jdbc:mysql://hp1:3306/mysql --username root --password qwe
 ```
 
-##### 3、在hive中创建一张跟mysql中的help_keyword表一样的hive表hk：
+### 3、在hive中创建一张跟mysql中的help_keyword表一样的hive表hk：
 
 ```
 sqoop create-hive-table \
@@ -100,17 +100,17 @@ sqoop create-hive-table \
 --hive-table hk
 ```
 
-### 四、Sqoop的数据导入，import
+## 四、Sqoop的数据导入，import
 
 > 从非关系性数据库（mysql、oracle）导入到关系性数据库（hdfs、hbase、hive），条记录可表示为文本、二进制文件或SequenceFile格式
 
-##### 1、语法格式
+### 1、语法格式
 
 ```
 sqoop import (generic-args) (import-args)
 ```
 
-##### 2、常用参数
+### 2、常用参数
 
 ```
 --connect<jdbc-uri>	JDBC连接符: jdbc:mysql://node1/movie jdbc:oracle:thin:@//ndoe/movie
@@ -137,7 +137,7 @@ sqoop import (generic-args) (import-args)
 --connection-param-file <filename> 可选参数
 ```
 
-##### 3、从mysql中导入到HDFS中
+### 3、从mysql中导入到HDFS中
 
 > 普通导入：导入mysql库中的help_keyword的数据到HDFS上
 > 导入的默认路径：/user/hadoop/help_keyword
@@ -212,7 +212,7 @@ sqoop import   \
 -m 4
 ```
 
-##### 4、把MySQL数据库中的表数据导入到Hive中
+### 4、把MySQL数据库中的表数据导入到Hive中
 
 > sqoop 导入关系型数据到 hive 的过程是先导入到 hdfs，然后再 load 进入 hive
 >
@@ -316,7 +316,7 @@ sqoop import   \
 -m 1
 ```
 
-##### 5、把MySQL数据库中的表数据导入到hbase
+### 5、把MySQL数据库中的表数据导入到hbase
 
 ```
 sqoop import \
@@ -329,7 +329,7 @@ sqoop import \
 --hbase-row-key help_keyword_id
 ```
 
-### 五、Sqoop的数据导出，export
+## 五、Sqoop的数据导出，export
 
 > 从Hadoop(HDFS、HBase、Hive)导出到关系型数据库(Mysql、Oracle)
 > export连接配置参数同import
@@ -345,7 +345,7 @@ sqoop export
 --update-mode allowinsert
 ```
 
-##### 1、从 hdfs 导出到 mysql
+### 1、从 hdfs 导出到 mysql
 
 ```
 sqoop export \
@@ -357,7 +357,7 @@ sqoop export \
 --fields-terminated-by ','
 ```
 
-##### 2、从 hive 导出到 mysql
+### 2、从 hive 导出到 mysql
 
 ```
 sqoop export \
@@ -369,7 +369,7 @@ sqoop export \
 --input-fileds-terminated-by '\t'
 ```
 
-##### 3、从 hbase 导出到 mysql
+### 3、从 hbase 导出到 mysql
 
 > 默认的没有命令直接将hbase中的数据导入到MySQL，因为在hbase中的表数据量通常比较大，如果一次性导入到MySQL，可能导致MySQL直接崩溃。
 > 但是可以用别的办法进行导入：

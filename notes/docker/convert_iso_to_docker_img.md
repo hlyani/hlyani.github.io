@@ -1,30 +1,32 @@
 # 将ISO镜像转换为docker镜像
 
-### 一、转换
+ISO 中可能同时含安装程序、内核和压缩根文件系统。导入前检查根目录层级与目标架构。容器共享宿主机内核，ISO 的引导菜单和内核参数不会随文件系统导入而生效。
 
-##### 1、准备 iso
+## 一、转换
+
+### 1、准备 iso
 
 > 例： ubuntu-16.04.6-desktop-amd64.iso
 
-##### 2、安装工具 squashfs-tools
+### 2、安装工具 squashfs-tools
 
 ```
 yum install -y squashfs-tools
 ```
 
-##### 3、创建两个目录
+### 3、创建两个目录
 
 ```
 mkdir rootfs unquashfs
 ```
 
-##### 4、挂载 iso
+### 4、挂载 iso
 
 ```
 mount -o loop ubuntu-16.04.6-desktop-amd64.iso rootfs
 ```
 
-##### 5、找到 filesystem.squashfs.file 文件路径
+### 5、找到 filesystem.squashfs.file 文件路径
 
 ```
 find . -type f | grep filesystem.squashfs
@@ -36,27 +38,27 @@ find . -type f | grep filesystem.squashfs
 ./rootfs/casper/filesystem.squashfs.gpg
 ```
 
-##### 6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹
+### 6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹
 
 ```
 unsquashfs -f -d unsquashfs/ rootfs/casper/filesystem.squashfs
 ```
 
-##### 7、压缩并导入到 docker
+### 7、压缩并导入到 docker
 
 ```
 tar -C unsquashfs -c . | docker import - ubuntu/myimg
 ```
 
-##### 8、查看
+### 8、查看
 
 ```
 docker images|grep "ubuntu/mying"
 ```
 
-### 二、安装桌面
+## 二、安装桌面
 
-##### 1、clone 以下项目
+### 1、clone 以下项目
 
 [https://github.com/hlyani/docker-ubuntu-desktop.git](https://github.com/hlyani/docker-ubuntu-desktop.git)
 
@@ -64,9 +66,9 @@ docker images|grep "ubuntu/mying"
 git clone https://github.com/hlyani/docker-ubuntu-desktop.git
 ```
 
-##### 2、修改 dockerfile 文件，将镜像改为刚才构建好的
+### 2、修改 dockerfile 文件，将镜像改为刚才构建好的
 
-```
+```dockerfile
 FROM ubuntu/myimg
 
 ENV DEBIAN_FRONTEND noninteractive
@@ -90,7 +92,7 @@ CMD /usr/bin/vncserver :1 -geometry 1280x800 -depth 24 && tail -f /root/.vnc/*:1
 EXPOSE 5901
 ```
 
-##### 3、测试、运行构建好的镜像
+### 3、测试、运行构建好的镜像
 
 > vnc://<host>:5901
 >
@@ -99,4 +101,3 @@ EXPOSE 5901
 ```
 docker run -dp 5901:5901 queeno/ubuntu-desktop
 ```
-

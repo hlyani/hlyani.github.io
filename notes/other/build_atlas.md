@@ -2,7 +2,7 @@
 
 ## 一、准备内核SDK
 
-略
+记录目标设备架构、内核版本、配置文件和编译器版本。为目标内核准备匹配的源码、构建产物和头文件。交叉编译时以目标设备的版本为准。驱动构建完用 `modinfo -F vermagic 模块路径` 核对版本标识。
 
 ## 二、安装编译环境
 
@@ -40,4 +40,3 @@ tar -zxvf A300-3000-npu-driver-repack-tools_20.2.0.tar.gz --strip-components 1
 ```
 bash build.sh ./makeself-release-2.4.0/makeself.sh tmp/ A300-3000-3010-npu-driver_20.2.0_linux_XXX-aarch64.run
 ```
-

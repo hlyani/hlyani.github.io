@@ -1,5 +1,7 @@
 # ssh 相关
 
+连接中断先区分空闲超时与认证失败。用 `ssh -G 主机别名` 检查最终生效的主机、端口和保活选项。主机指纹变化时先通过可信渠道核验。端口转发另见[SSH 转发](ssh_forwading.md)。
+
 ## 连接保活
 
 仅某个目标频繁掉线时，先在客户端试验。`ServerAliveInterval` 设置发送探测的间隔，`ServerAliveCountMax` 限制连续无响应次数。

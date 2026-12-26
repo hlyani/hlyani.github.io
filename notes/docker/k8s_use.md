@@ -1,5 +1,7 @@
 # K8S 使用
 
+先用 `kubectl config current-context` 确认目标集群。查不到资源时核对命名空间和当前身份的权限。[常用命令](#三常用命令)和[故障排查](#七faq)可直接跳转。创建对象前可用 `kubectl diff -f 文件名` 预览变更，注意输出可能包含敏感字段。
+
 ## 一、常用操作
 
 ### 1、探针
@@ -450,52 +452,11 @@ spec:
       storage: 10Gi
 ```
 
-### 9、获取 kubeconfig 并在 pod 中使用
+### 9、Pod 如何访问 Kubernetes API
 
-```
-kubectl apply -f - <<EOF
-apiVersion: v1
-kind: Secret
-metadata:
-  name: hpa-kubeconfig
-  namespace: hpa
-type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
-```
+先判断程序是否需要调用 API。只运行 NGINX 或输出时间的任务可以关闭自动挂载凭据。需要读节点列表的任务，单独建立一个 ServiceAccount，参照 [节点只读授权](k8s_yaml.md#clusterrole) 和 [周期任务](k8s_yaml.md#cronjob)。
 
-```
-kubectl apply -f - <<EOF
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: hpa-cronjob
-  namespace: hpa
-spec:
-  schedule: "* * * * *"
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-          - name: hpa-cronjob
-            image: kubectl:v1.26.8
-            command:
-            - "/bin/sh"
-            - "-c"
-            - "kubectl get no"
-            volumeMounts:
-            - name: kubeconfig
-              mountPath: /root/.kube/config
-              subPath: config
-          volumes:
-          - name: kubeconfig
-            secret:
-              secretName: hpa-kubeconfig
-          restartPolicy: OnFailure
-EOF
-```
+检查任务的 `serviceAccountName`、所在命名空间和绑定主体是否一致。`Forbidden` 时对照报错中的资源、动词和身份排查，避免把操作员的 kubeconfig 复制给 Pod。
 
 ### 10、日志轮转
 
@@ -560,46 +521,21 @@ spec:
       timeoutSeconds: 3600  # 粘性时间为 1 小时
 ```
 
-### 13、CronJob
+### 13、CronJob 没有按预期执行
 
-```
-并发控制
-通过 spec.concurrencyPolicy 字段，控制 CronJob 在新任务触发时是否允许并发运行：
-
-Allow（默认值）：允许并发运行多个任务。
-Forbid：禁止并发运行，若前一个任务未完成，新任务会被跳过。
-Replace：如果上一个任务未完成，会终止上一个任务，并启动新任务。
-任务重试策略
-通过 spec.jobTemplate.spec.backoffLimit 定义失败任务的重试次数（默认为 6 次）。超过重试次数后，任务标记为失败。
-
-超时控制
-通过 spec.jobTemplate.spec.activeDeadlineSeconds 设置任务的最长运行时间（以秒为单位）。如果超过这个时间，任务会被强制终止。
-
-历史保留策略
-spec.successfulJobsHistoryLimit：保留成功任务的数量（默认 3）。
-spec.failedJobsHistoryLimit：保留失败任务的数量（默认 1）。
-
-spec:
-  schedule: "*/5 * * * *"  # 每 5 分钟触发一次
-  successfulJobsHistoryLimit: 0  # 保留所有成功任务
-  failedJobsHistoryLimit: 0  # 保留所有失败任务
-```
-
-## 二、常用helm源
+在任务所在命名空间检查。`LAST SCHEDULE` 为空先看调度表达式、暂停标志和事件。已有 Job 时查 Job 和 Pod 的失败原因。
 
 ```bash
-helm repo add aliyuncs https://apphub.aliyuncs.com
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm repo add stable https://kubernetes-charts.storage.googleapis.com
-helm repo add local https://local.com/chartrepo/k8s
-helm repo add az https://mirror.azure.cn/kubernetes/charts/
-helm repo add goharbor https://helm.goharbor.io
-helm repo add emqx https://repos.emqx.io/charts
+kubectl get cronjob,jobs
+kubectl describe cronjob my-cronjob
+kubectl get pods -l job-name=实际的Job名称
 ```
 
-```bash
-helm repo add --ca-file /etc/docker/certs.d/local.com/ca.crt --username=admin --password=XXX local https://local.com/chartrepo/k8s
-```
+[清单与并发策略](k8s_yaml.md#cronjob) 中有可运行的时间输出示例。历史保留数为 `0` 时，相应的已结束 Job 不会保留。需要复盘时应先保存日志。
+
+## 二、常用 Helm 源
+
+仓库添加、索引更新、搜索以及私有 CA 的用法见 [Helm 仓库与安装](helm.md)。部署前核对集群上下文及命名空间。
 
 ## 三、常用命令
 

@@ -136,18 +136,7 @@ docker run --rm hello
 
 ## 四、多阶段编译
 
-```
-vim Dockerfile
-
-FROM ubuntu:16.04 AS buildstage
-RUN apt update && apt install -y build-essential wget && \
-    wget https://raw.githubusercontent.com/docker-library/hello-world/master/hello.c && \
-    gcc -o hello -static -nostartfiles hello.c
-
-FROM scratch
-COPY --from=buildstage hello /
-CMD ["/hello"]
-```
+沿用上一节的多阶段 `Dockerfile`，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。
 
 ```
 docker build --tag hello .
@@ -166,18 +155,7 @@ yum install -y buildah
 buildah images
 ```
 
-```
-vim Dockerfile
-
-FROM ubuntu:16.04 AS buildstage
-RUN apt update && apt install -y build-essential wget && \
-    wget https://raw.githubusercontent.com/docker-library/hello-world/master/hello.c && \
-    gcc -o hello -static -nostartfiles hello.c
-
-FROM scratch
-COPY --from=buildstage hello /
-CMD ["/hello"]
-```
+沿用上一节的多阶段 `Dockerfile`，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。
 
 ```
 buildah bud -t test:latest ./
@@ -190,4 +168,3 @@ buildah push cbd1566b3bbb dir:./b
 ```
 buildah push cbd1566b3bbb docker-archive:./b.tar
 ```
-

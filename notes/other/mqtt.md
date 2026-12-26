@@ -1,7 +1,9 @@
 # MQTT 相关
 
+在独立测试主题先启动订阅端，再发送带时间戳的消息。若刚订阅就收到旧值，先核对保留消息标志。多客户端同时连接时要为每个连接分配独立的 Client ID。
+
 ## 一、MQTT 安装
-##### 1、下载
+### 1、下载
 ```
 wget https://emqx.io/static/brokers/emqttd-docker-v2.3.11.zip --no-check-certificate
 
@@ -13,7 +15,7 @@ docker pull devicexx/emqttd
 
 http://emqtt.com/downloads
 ```
-##### 2、启动mqtt
+### 2、启动mqtt
 ####### 1.直接容器启动
 ```
 docker run -tid --name emqtt -p 1883:1883 -p 8083:8083 -p 8883:8883 -p 8084:8084 -p 18083:18083 emqttd-docker-v2.3.11
@@ -158,7 +160,7 @@ docker network create \
   
 docker run -tid --name emqtt_hl -p 31883:1883 -p 38083:18083 --network u8idzog4wrw6 emqttd-docker-v2.3.11
 ```
-##### 3、haproxy配置
+### 3、haproxy配置
 ```
 global
   daemon
@@ -197,7 +199,7 @@ listen api
   server mqtt2.emq.tt mqtt2.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
   server mqtt3.emq.tt mqtt3.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
 ```
-##### 4、mqtt端口相关
+### 4、mqtt端口相关
 ```
 18083 Dashboard 管理控制台端口
 1883 MQTT 协议端口
@@ -209,7 +211,7 @@ listen api
 8084	MQTT/WebSocket/SSL Port
 8080	HTTP Management API Port
 ```
-##### 5、常用命令
+### 5、常用命令
 ```
 #查看状态
 docker exec -itu0 emqtt1 ./bin/emqttd_ctl status
@@ -225,13 +227,13 @@ docker exec -itu0 emqtt1 ./bin/emqttd_ctl admins passwd admin 123456
 使用文档
 http://emqtt.com/docs/v2/getstarted.html
 ```
-###### 6、编译mqtt镜像
+#### 6、编译mqtt镜像
 ```
 git clone -b v2.3.11 https://github.com/emqtt/emq_docker.git
 cd emq_docker
 docker build -t emq:latest .
 ```
-##### 7、服务器优化
+### 7、服务器优化
 ```
 cat << EOF >> /etc/sysctl.conf
 fs.file-max=2097152 
@@ -290,7 +292,7 @@ sysctl -w net.ipv4.tcp_fin_timeout=15
 ulimit -n 200000
 ```
 ## 二、MQTT使用与测试
-##### 1、使用
+### 1、使用
 ```
 1.安装
 yum install -y mosquitto
@@ -303,7 +305,7 @@ mosquitto_sub -t x -q 1 -p 1883
 # emqttd2节点上向x发布消息
 mosquitto_pub -t x -q 1 -p 1883 -m hello
 ```
-##### 2、测试
+### 2、测试
 ```
 https://github.com/emqtt/emqtt_benchmark
 

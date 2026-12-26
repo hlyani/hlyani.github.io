@@ -8,6 +8,8 @@ https://clawhub.ai/skills?sort=downloads
 
 
 
+## 精简版
+
 ```
 # AI 管家工作规范
 ## 一、身份设定
@@ -36,6 +38,8 @@ https://clawhub.ai/skills?sort=downloads
 ```
 
 
+
+## 完整版
 
 ````
 # AI 管家工作规范

@@ -1,10 +1,12 @@
 # qemu-guest-agent 相关
 
-##### 1、配置nova
+QEMU Guest Agent 通信需要宿主机提供通道，客户机内也要运行代理。检查实例 XML 中的 channel 和客户机服务状态，镜像元数据只能说明创建时的配置意图。
+
+## 1、配置nova
 ```
 nova image-meta image-id set hw_qemu_guest_agent=yes 
 ```
-##### 2、配置glance
+## 2、配置glance
 ```
 glance image-create --name cirros \
 --disk-format raw \
@@ -14,7 +16,7 @@ glance image-create --name cirros \
 --property hw_qemu_guest_agent=yes \
 --progress
 ```
-##### 3、可以通过命令来读取虚拟机内部真实 ip 
+## 3、可以通过命令来读取虚拟机内部真实 ip
 ```
 virsh qemu-agent-command instance-xxx '{"execute":"guest-network-get-interfaces"}' 
 
@@ -24,7 +26,7 @@ virsh qemu-agent-command instance-00000083 '{"execute":"guest-file-open", "argum
 
 virsh qemu-agent-command instance-00000083 '{"execute":"guest-file-read", "arguments":{"handle":1003,"count":10000}}'
 ```
-##### 4、已有功能
+## 4、已有功能
 ```
 目前qga最新版本为1.5.50，linux已经实现下面的所有功能，windows仅支持加*的那些功能：
 

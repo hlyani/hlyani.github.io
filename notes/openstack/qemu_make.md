@@ -1,5 +1,7 @@
 # QEMU 源码编译
 
+先确定需要的目标架构和加速器，记录源代码版本与 configure 参数。编译后从构建目录调用目标二进制检查 `--version`，避免误测 PATH 中的系统版本。
+
 > QEMU 是一个支持跨平台虚拟化的虚拟机，有 user mode 和 system mode 两种配置方式。其中 qemu 在 system mode 配置下模拟出整个计算机，可以在 qemu 之上运行一个操作系统。VMware 和 Virtualbox 之类通常只能在 x86 计算机上虚拟出一个 x86 虚拟机，而 QEMU 支持在 x86 上虚拟出一个 ARM 虚拟机。qemu 在 user mode 配置下，可以运行跟当前平台指令集不同的平台的可执行程序。
 
 > QEMU 中有两个重要的名词 host 和 target （guest），其中 host 表示 qemu 程序本身运行的平台，target（guest）表示 qemu 虚拟出的计算平台（system mode）或支持的可执行程序的运行平台（user mode）。
@@ -340,4 +342,3 @@ disabled with --disable-FEATURE, default is enabled if available:
 
 NOTE: The object files are built at the place where configure is launched
 ```
-

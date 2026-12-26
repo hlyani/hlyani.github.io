@@ -1,6 +1,8 @@
 # Hadoop 集群搭建
 
-##### 1、解压相关软件包
+示例沿用 Hadoop 2.x。若只有一台机器，按[单机伪分布式部署](hadoop_single.md)操作。这里的副本数 `1` 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。
+
+## 1、解压相关软件包
 
 ```
 tar -zxvf jdk1.8.0_111.tar.gz
@@ -9,7 +11,7 @@ tar -zxvf zookeeper-3.4.9.tar.gz
 tar -zxvf hbase-1.2.3.tar.gz
 ```
 
-##### 2、增加环境变量
+## 2、增加环境变量
 
 ```
 vim /etc/profile
@@ -20,20 +22,20 @@ export HBASE_HOME=/opt/hbase-1.2.3
 export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_HOME/bin:$HBASE_HOME/bin
 ```
 
-##### 3、编辑hosts
+## 3、编辑hosts
 
 ```
 vim /etc/hosts
-192.169.1.1 hadoop1
+192.168.1.1 hadoop1
 ```
 
-##### 4、配置hadoop
+## 4、配置hadoop
 
 ```
 cd hadoop-2.7.3/etc/hadoop
 ```
 
-##### 5、编辑hadoop-env.sh
+## 5、编辑hadoop-env.sh
 
 在各节点的 `hadoop-env.sh` 中设置 `export JAVA_HOME=/opt/jdk1.8.0_111`。这是本次 Hadoop 2.7.3 实验的安装路径，实际值以本机 JDK 为准。分发配置后在每个节点验证。
 
@@ -42,7 +44,7 @@ cd hadoop-2.7.3/etc/hadoop
 "$JAVA_HOME/bin/java" -version
 ```
 
-##### 6、将 slave 的主机名写入到该文件
+## 6、将 slave 的主机名写入到该文件
 
 ```
 vim slaves
@@ -50,7 +52,7 @@ hadoop2
 hadoop3
 ```
 
-##### 7、编辑core-site.xml
+## 7、编辑core-site.xml
 
 ```
 vim core-site.xml
@@ -68,7 +70,7 @@ vim core-site.xml
 </configuration>
 ```
 
-##### 8、编辑hdfs-site.xml
+## 8、编辑hdfs-site.xml
 
 ```
 vim hdfs-site.xml
@@ -96,7 +98,7 @@ vim hdfs-site.xml
 </configuration>
 ```
 
-##### 9、编辑mapred-site.xml
+## 9、编辑mapred-site.xml
 
 ```
 vim mapred-site.xml
@@ -117,7 +119,7 @@ vim mapred-site.xml
 </configuration>
 ```
 
-##### 10、编辑yarn-site.xml
+## 10、编辑yarn-site.xml
 
 ```
 vim yarn-site.xml
@@ -134,9 +136,9 @@ vim yarn-site.xml
 </configuration>
 ```
 
-##### 11、拷贝hadoop所有配置到所有其他节点
+## 11、拷贝hadoop所有配置到所有其他节点
 
-##### 12、启动hadoop
+## 12、启动hadoop
 
 > 首次启动需要先在 master 节点上执行 namenode 的格式化操作
 
@@ -190,7 +192,7 @@ mr-jobhistory-daemon.sh start historyserver
 * NameNode结点                http://hadoop1:50070
 * SecondaryNameNode    http://hadoop1:50090
 
-##### 13、系统启动正常后，跑个程序试试
+## 13、系统启动正常后，跑个程序试试
 
 ```
 $mkdir input
@@ -203,13 +205,13 @@ $bin/hadoop jar build/hadoop-0.20.2-examples.jar wordcount in out
 $bin/hadoop dfs -cat out/*
 ```
 
-##### 14、Hadoop配置文件说明
+## 14、Hadoop配置文件说明
 
 > Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取配置文件），因此如果需要从伪分布式模式切换回非分布式模式，需要删除 core-site.xml 中的配置项。
 
 > 此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。
 
-##### 15、配置zookeeper
+## 15、配置zookeeper
 
 ```
 cd zookeeper-3.4.9/conf
@@ -251,7 +253,7 @@ zkServer.sh start
 zkServer.sh status 
 ```
 
-##### 16、配置hbase
+## 16、配置hbase
 
 ```
 cd hbase-1.2.3/conf

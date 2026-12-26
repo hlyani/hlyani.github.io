@@ -1,5 +1,7 @@
 # 容器交叉编译
 
+交叉编译关注产物能否在目标 CPU 上执行，多平台镜像还需要检查清单中是否包含目标平台。用 `file 可执行文件` 核对前者，用 `docker buildx imagetools inspect 镜像引用` 查看后者。
+
 ## 一、gcc-linaro
 
 [gcc-linaro-7.5.0](https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz)
@@ -98,7 +100,7 @@ CMD [ "bash", "/a.sh" ]
 docker build . -t test:1.0.0 -f Dockerfile
 ```
 
-### 三、其他
+## 三、其他
 
 ### 1、构建参数
 
@@ -114,7 +116,7 @@ docker build . -t test:1.0.0 -f Dockerfile
 
 #### 1)、去除没有用的层（实验性）
 
-```
+```dockerfile
 FROM multiarch/qemu-user-static as qemu
 
 FROM arm64v8/ubuntu:20.04
@@ -203,4 +205,3 @@ docker cp $(docker create --rm multiarch/qemu-user-static):/usr/bin/qemu-aarch64
 apt install qemu-user-static
 docker run -it --rm -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static arm64v8/ubuntu:20.04 uname -m
 ```
-

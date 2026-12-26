@@ -1,5 +1,7 @@
 # kubeflow
 
+提交训练任务前，用 `kubectl api-resources` 确认集群提供 TFJob，并检查样例中的 API 版本。对象已创建却没有训练 Pod 时，先看训练控制器事件和命名空间配额。
+
 ## 一、安装
 
 ```bash
@@ -65,7 +67,7 @@ kubectl delete -f tf-mnist.yaml
 
 tf-gpu.yaml
 
-```
+```yaml
 apiVersion: "kubeflow.org/v1"
 kind: "TFJob"
 metadata:

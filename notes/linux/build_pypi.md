@@ -1,35 +1,39 @@
-# 发布pypi软件包
+# 构建和发布 Python 软件包
 
-> 发布pypi python包，打包软件包时，主要依赖setuptools。
+## 一、确认发布目标
 
+先在本地完成构建和安装验证。仅在需要公开发布时才注册 [PyPI](https://pypi.org/account/register/) 账号。内部使用可以直接交付 wheel 或维护[离线索引](pypi_local_source.md)。
+
+## 二、准备源码
+
+一个最小项目包含项目根目录的 `pyproject.toml` 和包目录 `src/notes_demo/__init__.py`。下面的项目名仅供本地演示。将版本号写在一处，避免多个配置文件声明不同版本。
+
+```toml
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notes-demo"
+version = "0.1.0"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 ```
-pip install setuptools
-```
 
-## 一、注册pypi账号
-
-[pypi register](https://pypi.python.org/pypi)
-
-##### 1、点击register
-
-##### 2、填写名字，密码，邮件
-
-> 记住自己的用户名和密码，后面上传的时候需要输入
-
-## 二、准备自己的python源码
-
-##### 略
+新项目可以直接跳到第四节。第三节保留旧项目的 setuptools 写法。
 
 ## 三、准备setup文件（全部放在源码根目录）
 
-##### 1、准备setup.cfg
+### 1、准备setup.cfg
 
 ```
 [bdist_wheel]
 universal = 1
 ```
 
-##### 2、准备README.rst，具体语法可以参考http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html
+### 2、准备README.rst，具体语法可以参考http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html
 
 ```
 ========
@@ -66,7 +70,7 @@ autopep8 requires pycodestyle_.
 .. _pycodestyle: https://github.com/PyCQA/pycodestyle
 ```
 
-##### 3、准备setup.py
+### 3、准备setup.py
 
 * version：包版本，更新包时更新版本号
 * name：包名称
@@ -136,56 +140,29 @@ with io.open('README.rst') as readme:
     )
 ```
 
-## 四、开始打包（到源码根目录打包，成功执行打包命令会生成一个dist文件夹）
+## 四、构建和检查
 
-##### 1、将源码打包为wheels(whl)格式
+在项目根目录使用干净的虚拟环境，并确认 `dist/` 没有混入历史版本。
 
-```
-python setup.py bdist_wheel --universal
-```
-
-> 可以使用pip命令进行安装
-
-```
-pip install xx.whl
+```bash
+python -m pip install build twine
+python -m build
+python -m twine check dist/*
 ```
 
-##### 2、将源码打包为tar.gz格式
+正常会生成源码归档 `.tar.gz` 和 wheel `.whl`。检查归档内包含需要的源码、许可证和数据文件，排除本地配置和凭据。
 
-```
-python setup.py sdist build
-```
-##### 3、将源码打包为egg格式
+## 五、本地试装
 
-```
-python setup.py bdist_egg
-```
+在另一个空环境中，使用 `python -m pip install dist/实际文件名.whl` 安装。从项目目录外执行 `python -c "import notes_demo; print(notes_demo.__file__)"`，确认导入位置属于试装环境。
 
-## 五、上传生成的包
+## 六、发布前复核
 
-##### 1、使用twine上传，先安装twine
+先使用 TestPyPI 验证项目页的说明和下载文件。正式发布时只选择已核对的版本和文件，在受控发布环境中使用对应仓库的认证方式。上传后从独立环境按版本号安装并再次测试。
 
-```
-pip install twine
-```
+[Python Packaging 官方教程](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 
-##### 2、上传，会提示输入用户名和密码
-
-```
-twine upload dist/*
-```
-
-##### 3、上传成功可以到自己的pypi仓库查看
-
-## 六、使用
-
-```
-pip search xx
-
-pip install xx
-```
-
-## 七、其他
+## 七、命令行入口示例
 
 ```
 #!/usr/bin/env python
@@ -221,9 +198,9 @@ setup(
 
 
 def jujube():
-    print u'吃枣'
+    print('吃枣')
  
 
 def pill():
-    print u'药丸'
+    print('药丸')
 ```

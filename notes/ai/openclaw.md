@@ -1,5 +1,7 @@
 # openclaw
 
+本文记录一次特定版本的安装。先确定运行在宿主机还是容器里，再在实际运行环境中执行 `node -v`。首次测试只连接测试工作区，确认配置目录可持久化，再启用外部消息渠道。
+
 ## 一、安装
 
 nodejs > 22
@@ -28,7 +30,7 @@ moltbot onboard
 
 ~/.openclaw/openclaw.json
 
-```
+```json
 {
   "meta": {
     "lastTouchedVersion": "2026.1.24-3",
@@ -159,7 +161,7 @@ openclaw reset --scope full --yes
 ssh -R 9999:localhost:8888 user@你的本机IP
 ```
 
-```
+```dockerfile
 FROM node:25.5.0-alpine3.23
 
 ARG http_proxy=http://127.0.0.1:7890
@@ -184,4 +186,3 @@ openclaw_base:1.0.0 sh
 ```
 帮我安装插件，指令是：openclaw plugins install @m1heng-clawd/feishu
 ```
-

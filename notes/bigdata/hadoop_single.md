@@ -1,13 +1,13 @@
 # Hadoop 单机伪分布式部署
 
-##### 1、安装软件（如果没有）
+## 1、安装软件（如果没有）
 
 ```
 apt update
 apt -y install vim openssh-server
 ```
 
-##### 2、免密
+## 2、免密
 
 > 修改ssh配置文件
 
@@ -45,14 +45,14 @@ ssh-copy-id hadoop1
 ssh hadoop1
 ```
 
-##### 3、解压相关包
+## 3、解压相关包
 
 ```
 tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 ```
 
-##### 4、修改环境变量
+## 4、修改环境变量
 
 ```
 vim ~/.bashrc
@@ -67,7 +67,7 @@ export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 source /etc/profile
 ```
 
-##### 5、验证
+## 5、验证
 
 ```
 jps
@@ -76,7 +76,7 @@ java -version
 hadoop version
 ```
 
-##### 6、单机版hadoop测试
+## 6、单机版hadoop测试
 
 ```
 mkdir input
@@ -85,7 +85,7 @@ hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.
 cat output/*
 ```
 
-##### 7、编辑hosts、hostname
+## 7、编辑hosts、hostname
 
 ```
 vim /etc/hosts
@@ -99,7 +99,7 @@ hp
 hostnamectl set-hostname hp 或者 reboot
 ```
 
-##### 8、解压相关软件包
+## 8、解压相关软件包
 
 ```
 cd /opt
@@ -107,7 +107,7 @@ tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 ```
 
-##### 9、配置hadoop
+## 9、配置hadoop
 
 ```
 cd hadoop-2.7.3/etc/hadoop
@@ -127,58 +127,18 @@ vim slaves
 hadoop1
 ```
 
-> 编辑相关配置文件
+配置 `core-site.xml` 与 `hdfs-site.xml` 时，使用[集群搭建](hadoop_cluster.md#7编辑core-sitexml)第 7、8 节中的 XML。单机的 `hadoop1` 要能解析到本机，`dfs.replication` 设为 `1`。数据目录使用持久路径，避免临时目录被系统清理。
 
-```
-vim core-site.xml
+在同一套环境中读取实际生效的配置，期望分别为 `hdfs://hadoop1:9000` 和 `1`。
 
-...
-<configuration>
-  <property>
-    <name>fs.defaultFS</name>
-    <value>hdfs://hadoop1:9000</value>
-  </property>
-　<!-- 指定hadoop运行时产生文件的存储目录 -->
-  <property>		
-    <name>hadoop.tmp.dir</name>
-    <value>file:/usr/local/hadoop/tmp</value>
-    <description>Abase for other temporary directories.</description>
-  </property>
-</configuration>
+```bash
+hdfs getconf -confKey fs.defaultFS
+hdfs getconf -confKey dfs.replication
 ```
 
-```
-vim hdfs-site.xml
+## 10、启动hadoop
 
-...
-<configuration>
-  <property>
-    <name>dfs.namenode.http-address</name>
-      <value>hadoop1:50070</value>
-  </property>
-  <property>
-    <name>dfs.namenode.secondary.http-address</name>
-      <value>hadoop1:50090</value>
-  </property>
-  <!-- 指定HDFS副本的数量 -->
-  <property>
-    <name>dfs.replication</name>
-      <value>1</value>
-  </property>
-  <property>
-    <name>dfs.namenode.name.dir</name>
-      <value>file:/usr/local/hadoop/tmp/dfs/name</value>
-  </property>
-  <property>
-    <name>dfs.datanode.data.dir</name>
-      <value>file:/usr/local/hadoop/tmp/dfs/data</value>
-  </property>
-</configuration>
-```
-
-##### 10、启动hadoop
-
-> 首次启动需要先在master节点（这里的hadoop1）上执行namenode的格式化操作,成功的话，会看到"Exitting with status 0"的提示，若为"Exitting with status 1"则是出错。
+> 格式化只用于首次初始化空的 NameNode 数据目录。已有集群重启或出现启动错误时，跳过格式化，先检查元数据目录和日志。
 
 ```
 hdfs namenode -format
@@ -208,7 +168,7 @@ jps
 * NameNode结点                http://hp:50070
 * SecondaryNameNode    http://hp:50090
 
-##### 11、运行hadoop伪分布式实例
+## 11、运行hadoop伪分布式实例
 
 > 单机模式，以grep例子读取的是本地数据，伪分布式读取的则是HDFS上的数据，要使用HDFS，首先要在
 
@@ -254,7 +214,7 @@ hdfs dfs -rm -r output
 sbin/stop-dfs.sh
 ```
 
-##### 12、关于yarn，伪分布式不启动yarn也可以，一般不会影响程序执行
+## 12、关于yarn，伪分布式不启动yarn也可以，一般不会影响程序执行
 
 ```
 cp mapred-site.xml.template mapred-site.xml
@@ -298,9 +258,9 @@ vim yarn-site.xml
 </configuration>
 ```
 
-##### 13、如果是集群，拷贝配置到所有其他节点，伪分布式跳过此步
+## 13、如果是集群，拷贝配置到所有其他节点，伪分布式跳过此步
 
-##### 14、开启yarn
+## 14、开启yarn
 
 ```
 start-yarn.sh
@@ -336,7 +296,7 @@ stop-yarn.sh
 > NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 > 在 Slave 节点可以看到 DataNode 和 NodeManager 进程。
 
-##### 15、开启历史服务器，才能在web中查看任务运行情况
+## 15、开启历史服务器，才能在web中查看任务运行情况
 
 ```
 mr-jobhistory-daemon.sh start historyserver
@@ -354,7 +314,7 @@ jps
 60108 JobHistoryServer
 ```
 
-##### 16、验证hadoop
+## 16、验证hadoop
 
 > 另外还需要在Master节点(hadoop1)上通过命令
 
@@ -371,7 +331,7 @@ hdfs dfsadmin -report
 * SecondaryNameNode                            http://hp:50090
 * cluser                                                          http://192.168.0.10:8088/cluster
 
-##### 17、系统正常启动，跑个程序试试
+## 17、系统正常启动，跑个程序试试
 [hdfs 常用命令](http://hadoop.apache.org/docs/r1.0.4/cn/hdfs_shell.html)
 
 ```
@@ -390,44 +350,11 @@ bin/hadoop dfs -cat out/*
 
 > 此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。
 
-##### 18、python利用streaming编写mapreduce程序
+## 18、用 Python 验证 Streaming
 
-```
-#先编写一个map.py
+[电影筛选与词频统计](mapreduce.md) 包含两个完整脚本、输入和预期输出。先在本机核对词频，再使用下一节的 HDFS 目录提交任务。
 
-# coding: utf8
-import sys
-
-for line in sys.stdin:
-   line = line.strip()
-   film_d = line.split(";")
-   print(film_d[0])
-```
-
-```
-#再编写一个red.py：
-
-# coding: utf8
-import sys
-
-cur_film = "惊天魔盗团2"
-cur_count = 0
-for line in sys.stdin:
-    if cur_film  in line:
-        cur_count  += 1
-print('%s总共出现了，%s次。' % ( cur_film,cur_count))
-```
-
-```
-hdfs dfs -put film-csv.txt /
-
-chmod 777 mapper.py 
-chmod 777 reducer.py
-
-hadoop jar /opt/hadoop-2.7.3/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar -file /root/mapper.py -mapper "python mapper.py" -file /root/reducer.py -reducer "python reducer.py" -input /film-csv.txt -output /output
-```
-
-##### 19、实例
+## 19、实例
 
 ```
 #查看帮助命令
@@ -477,4 +404,3 @@ hdfs dfs -get output ./output
 #删除hdfs上的文件或文件夹
 hdfs dfs -rm -r output
 ```
-

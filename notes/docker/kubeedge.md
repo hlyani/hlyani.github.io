@@ -21,9 +21,7 @@ cgroupDriver: systemd
 
 ## 二、安装k8s
 
-```
-略
-```
+原实验依赖上表中的 Kubernetes 与 KubeEdge 版本组合。先按[历史集群搭建记录](k8s_deploy.md)核对环境，使用 `kubectl get nodes -o wide` 确认控制平面可用。边缘节点另行检查时间同步和到云端的网络连通性。
 
 ## 三、安装golang
 

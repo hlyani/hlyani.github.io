@@ -1,5 +1,7 @@
 # keepalived 相关
 
+两台节点都宣告 VIP 时，检查 VRRP 接口、虚拟路由器 ID、对端可达性以及防火墙策略。演练切换时同时观察 VIP 所在节点与客户端请求，确认后端业务也能响应。
+
 ## 一、lvs+keepalived
 
 ```
@@ -171,13 +173,13 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
 
 ## 二、keepalived
 
-#### 1、安装
+### 1、安装
 
 ```
 yum install -y keepalived
 ```
 
-#### 2、主节点配置
+### 2、主节点配置
 
 ```
 vim /etc/keepalived/keepalived.conf
@@ -211,7 +213,7 @@ vrrp_instance VI_1 {
 }
 ```
 
-#### 3、从节点配置
+### 3、从节点配置
 
 ```
 vim /etc/keepalived/keepalived.conf
@@ -246,10 +248,9 @@ vrrp_instance VI_1 {
 }
 ```
 
-#### 4、重启服务
+### 4、重启服务
 
 ```
 systemctl start keepalived
 systemctl enable keepalived
 ```
-

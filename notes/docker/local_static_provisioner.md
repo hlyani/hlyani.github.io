@@ -1,5 +1,7 @@
 # local static provisioner
 
+本地卷绑定到具体节点。PVC 等待绑定时，一并查看 StorageClass 的 `volumeBindingMode`、PV 的 `nodeAffinity` 和消费它的 Pod 事件。[本地卷说明](https://kubernetes.io/docs/concepts/storage/volumes/#local)中列出了调度限制。
+
 [https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner](https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner)
 
 ## 一、安装
@@ -51,7 +53,7 @@ mount --bind /opt/local-provisioner/pv0 /opt/local-provisioner/pv0
 
 根据本地文件夹创建 pv
 
-```
+```yaml
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -78,7 +80,7 @@ spec:
 
 创建pvc
 
-```
+```yaml
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
@@ -95,7 +97,7 @@ spec:
 
 test
 
-```
+```yaml
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -124,4 +126,3 @@ spec:
       persistentVolumeClaim:
         claimName: myclaim
 ```
-

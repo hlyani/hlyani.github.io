@@ -1,8 +1,10 @@
 # ptp 相关
 
+用 `ethtool -T 网卡名` 确认硬件时间戳能力及关联的 PTP 时钟。记录网卡时钟与主时钟的偏差，再单独检查系统时钟，避免多套校时服务同时调整同一时钟。
+
 ## 一、介绍
 
-##### 1、什么是PTP？
+### 1、什么是PTP？
 
 > PTP(Precision Time Protocol)是一个通过网络同步时钟的一个协议。当硬件支持时，PTP精度能达到亚微秒，比NTP（Network Time Protocol）精度更高。
 >
@@ -12,7 +14,7 @@
 
 2）ptp使用TripleO（一个openstack的安装软件）配置。
 
-##### 2、操作系统里的PTP
+### 2、操作系统里的PTP
 
 > 操作系统支持PTP被分开在kernel和user space，比如Redhat或者CentOS，内核支持PTP时钟，由网络驱动提供（硬件PTP依赖物理网卡提供硬件时钟），可以手动检查网卡是否支持PTP
 
@@ -28,7 +30,7 @@ ethtool -T eth0
 >
 > phc2sys程序需要硬件时间戳，在网卡上（NIC）同步系统时钟到PTP硬件的时钟。
 
-##### 3、KVM virtual PTP driver
+### 3、KVM virtual PTP driver
 
 > 在云环境中，我们想要所有运行在云上的客户虚拟机都有和主机拥有相同精度的时钟，这就是为什么需要KVM virtual PTP driver。为了使用这一特性，需要更新主机和虚拟机的内核，然后在虚拟机中执行以下的步骤
 
@@ -71,7 +73,7 @@ chronyc sources
 
 8）一个明显的注意事项是linuxptp利用网络（ptp）驱动程序将PHC同步到远程PTP主机，NIC3不能用于此目的，因为它使用的是dpdk（vfio + pmd驱动程序）而不是内核网络驱动程序。（虽然dpdk支持获取时间戳，但不确定它是否是ovs或linuxptp的有效请求，以利用dpdk驱动程序将PHC同步到远程PTP主机）。
 
-##### 4、Openstack/TripleO 支持 PTP
+### 4、Openstack/TripleO 支持 PTP
 
 > 在云中启用PTP的最后一步，是在openstack环境中部署和配置PTP，在本文中，我们使用TripleO来提供PTP的配置路径。  如果熟悉TripleO，我们首先需要一个规范来详细说明ptp功能。 在本规范中，我们将考虑基本的PTP使用场景 - 普通时钟（从机模式），但可以根据此初始工作轻松扩展以支持边界时钟或主时钟。
 
@@ -101,7 +103,7 @@ PtpMessageTransport: 'UDPv4'
 
 > 第三个参数是'PtpMessageTransport'，它指定了ptp消息的传输协议，它支持三种类型的传输协议，例如'L2'，'UDPv4'和'UDPv6'。
 
-##### 5、其他
+### 5、其他
 
 > 如果有一个复杂的云环境，例如，使用SR-IOV，部署在云中的DPDK技术，我们可能需要关于如何配置和使用ptp的更多考虑因素。
 
@@ -133,31 +135,31 @@ PtpMessageTransport: 'UDPv4'
 
 ### （1）在主机中执行
 
-##### 1、查看网卡是否支持ptp
+#### 1、查看网卡是否支持ptp
 
 ```
 ethtool -T eth0
 ```
 
-##### 2、安装ptp4l和phc2sys
+#### 2、安装ptp4l和phc2sys
 
 ```
 yum -y install linuxptp
 ```
 
-##### 3、启动ptp4l
+#### 3、启动ptp4l
 
 ```
 service ptp4l start
 ```
 
-##### 4、选择eth0作为ptp时钟，网卡上的时钟同步到主设备时从ptp4l输出的示例
+#### 4、选择eth0作为ptp时钟，网卡上的时钟同步到主设备时从ptp4l输出的示例
 
 ```
 ptp4l -i eth0 -m -S
 ```
 
-##### 5、phc2sys程序是用来同步网卡上的系统时钟和ptp硬件时钟（PHC）（可选）
+#### 5、phc2sys程序是用来同步网卡上的系统时钟和ptp硬件时钟（PHC）（可选）
 
 ```
 vim /etc/sysconfig/phc2sys
@@ -172,7 +174,7 @@ service phc2sys restart
 * -w选项等待运行ptp4l应用程序的同步PTP时钟，然后检索TAI到UTC偏离ptp4l。
 * -r系统时钟有资格成为时间源。
 
-##### 6、当不想启动phc2sys作为一个系统服务，可以在命令行启动
+#### 6、当不想启动phc2sys作为一个系统服务，可以在命令行启动
 
 ```
 phc2sys -a -r
@@ -194,13 +196,13 @@ phc2sys -s eth0 -O -36
 
 ### （2）在虚拟机中执行
 
-##### 1、deltaos6
+#### 1、deltaos6
 
 ```
 gettime
 ```
 
-##### 2、centos7
+#### 2、centos7
 
 ```
 1、查看是否支持ptp

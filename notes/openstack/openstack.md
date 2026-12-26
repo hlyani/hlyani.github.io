@@ -1,5 +1,7 @@
 # OpenStack 相关
 
+先用 `openstack server show 实例ID` 核实项目、当前状态与附加卷。显示状态与实际运行情况不一致时，先对照计算节点和事件记录。卷与实例的生命周期分别见 [Cinder 卷排查](delete_cinder_volume.md)。
+
 ## 一、查看虚拟机console地址
 
 ```
@@ -130,9 +132,9 @@ openstack quota set --cores 200 c2978d74024447b7bf0cacbd4b4e9af6
 
 > 可能是因为该虚拟机所属的宿主机down机了，但上面虚拟机一直处于硬重启状态，所以这台虚拟机肯定是无法迁移或疏散出去的，因此疏散主机就会报下面错误咯。
 
-###### 1、找出该VM的id。
+### 1、找出该VM的id。
 
-###### 2、查找数据库中该id状态
+### 2、查找数据库中该id状态
 
 ```
 use nova;
@@ -166,4 +168,4 @@ nova stop uuid
 nova start uuid
 ```
 
-###### 3、硬重启该VM即可。
+### 3、硬重启该VM即可。

@@ -1,5 +1,7 @@
 # K8S HPA
 
+本文分原生 HPA 与 KEDA 两种路径。先用 `kubectl describe hpa` 查看事件和当前指标。按 CPU 利用率伸缩时还要检查容器的 CPU requests，外部指标则要核对查询结果与阈值单位。参阅 [HPA 算法](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)。
+
 ## 一、概述
 
 K8S HPA（HorizontalPodAutoscaler），主要适用于 Deployment 或 StatefulSet 对象。
@@ -193,15 +195,15 @@ spec.triggers.type.threshold
 
 #### 2.CPU 利用率
 
-```
+```yaml
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
-  name: HPA_NAME
+  name: example-scaler
   namespace: default
 spec:
   scaleTargetRef:
-    name: DEPLOY_NAME
+    name: example-app
   pollingInterval: 30
   cooldownPeriod: 300
   minReplicaCount: 1
@@ -239,15 +241,15 @@ spec:
 
 #### 3.GPU 利用率
 
-```
+```yaml
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
-  name: HPA_NAME
+  name: example-scaler
   namespace: default
 spec:
   scaleTargetRef:
-    name: DEPLOY_NAME
+    name: example-app
   pollingInterval: 30
   cooldownPeriod: 300
   minReplicaCount: 1
@@ -289,15 +291,17 @@ spec:
 
 #### 4.QPM
 
-```
+`rate` 给出每秒速率，乘 60 得到每分钟请求数。先在 Prometheus 中单独执行查询，确认只返回一个值。`or vector(0)` 会把无数据变为零，指标采集故障也可能因此被掩盖。使用前替换示例部署名和域名筛选条件。
+
+```yaml
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
-  name: HPA_NAME
+  name: example-scaler
   namespace: default
 spec:
   scaleTargetRef:
-    name: DEPLOY_NAME
+    name: example-app
   pollingInterval: 30
   cooldownPeriod: 300
   minReplicaCount: 1
@@ -315,13 +319,9 @@ spec:
     metadata:
       serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
       query: |
-          ceil(
-              sum(rate(nginx_ingress_controller_requests{exported_namespace="default",host=~".*test.*"}[1m]))
-            *
-              60
-          )
-        or
-          vector(0)
+        ceil(
+          sum(rate(nginx_ingress_controller_requests{exported_namespace="default",host=~".*test.*"}[1m])) * 60
+        ) or vector(0)
       threshold: "77.27"
       activationThreshold: "66.666"
 ```

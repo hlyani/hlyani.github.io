@@ -1,5 +1,7 @@
 # kolla部署相关
 
+进入分区和网络配置前，先整理每台主机的管理地址、外部接口、存储盘和系统盘。对照 [网络规划](kolla_network.md) 做逐机检查，避免把示例设备名直接套到目标节点。
+
 > 文中的 CentOS Linux 7 已[结束支持](https://centos.org/centos-linux/)，相关镜像与部署参数仅供旧环境维护。
 
 ## 一、环境要求
@@ -12,7 +14,7 @@
 
 [kolla deploy](https://docs.openstack.org/project-deploy-guide/kolla-ansible/ocata/quickstart.html#deploy-kolla)
 
-##### 1、安装相关依赖
+### 1、安装相关依赖
 
 ```
 #CentOS
@@ -22,7 +24,7 @@ dnf install -y python3-devel libffi-devel gcc openssl-devel python3-libselinux p
 apt install -y python3-dev libffi-dev gcc libssl-dev python3-venv
 ```
 
-##### 2、安装docker
+### 2、安装docker
 
 [aliyun 安装docker-ce](https://yq.aliyun.com/articles/110806)
 
@@ -36,7 +38,7 @@ or
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
 ```
 
-##### 3、python 虚拟环境
+### 3、python 虚拟环境
 
 ```
 mkdir /kolla
@@ -44,7 +46,7 @@ python3 -m venv /kolla/venv3
 source /kolla/venv3/bin/activate
 ```
 
-##### 4、禁用防火墙
+### 4、禁用防火墙
 
 ```
 setenforce 0
@@ -54,7 +56,7 @@ systemctl disable firewalld
 iptables -L
 ```
 
-##### 5、安装 kolla 和 kolla-ansible
+### 5、安装 kolla 和 kolla-ansible
 
 ```
 cd /kolla
@@ -68,14 +70,14 @@ pip install ./kolla-ansible
 pip install docker python-openstackclient
 ```
 
-##### 6、复制配置文件globals.yml、password.yml到/etc中
+### 6、复制配置文件globals.yml、password.yml到/etc中
 
 ```
 cp -r kolla-ansible/etc/kolla /etc/
 cp -r kolla-ansible/ansible/inventory/multinode .
 ```
 
-##### 7、修改multinode
+### 7、修改multinode
 
 ```
 [control]
@@ -97,7 +99,7 @@ node1 ansible_python_interpreter=/kolla/venv3/bin/python3
 node1 ansible_connection=local ansible_python_interpreter=/kolla/venv3/bin/python3
 ```
 
-##### 8、ceph 准备
+### 8、ceph 准备
 
 > 部署步骤见 [Ceph 部署与运维](../ceph/ceph.md)。
 
@@ -121,7 +123,7 @@ ceph auth get-or-create client.cinder|tee ceph.client.cinder.keyring
 ceph auth get-or-create client.cinder-backup|tee ceph.client.cinder-backup.keyring
 ```
 
-##### 9、部署前配置
+### 9、部署前配置
 
 ```
 kolla-genpwd
@@ -185,13 +187,13 @@ cinder_backend_ceph: "yes"
 nova_backend_ceph: "yes"
 ```
 
-##### 10、部署前检查（可选）
+### 10、部署前检查（可选）
 
 ```
 kolla-ansible -i /kolla/multinode prechecks
 ```
 
-##### 11、拉取镜像（可选）
+### 11、拉取镜像（可选）
 
 ```
 kolla-ansible -i /kolla/multinode pull
@@ -199,7 +201,7 @@ kolla-ansible -i /kolla/multinode pull
 kolla-ansible pull -e 'ansible_python_interpreter=/kolla/venv3/bin/python3'
 ```
 
-##### 12、部署
+### 12、部署
 
 ```
 kolla-ansible -i /kolla/multinode deploy
@@ -211,13 +213,13 @@ kolla-ansible -i /kolla/multinode deploy --tags="haproxy"
 kolla-ansible -i /kolla/multinode deploy --skip-tags="haproxy"
 ```
 
-##### 13、生成 admin-openrc.sh
+### 13、生成 admin-openrc.sh
 
 ```
 kolla-ansible -i /kolla/multinode post-deploy
 ```
 
-##### 14、运行 init-runonce
+### 14、运行 init-runonce
 
 [init-runonce参考](https://github.com/hlyani/kolla/blob/master/init-runonce)
 
@@ -229,7 +231,7 @@ vim init-runonce
 
 ## 二、其他问题
 
-##### 1、ceph pg size问题
+### 1、ceph pg size问题
 
 ```
 pool_pg_num 默认是128，用户需要根据需要进行修改,对于此平台我们提供以下计算公式供用户设定pool_pg_num。
@@ -239,7 +241,7 @@ replic_size为每个pool的副本数，默认为3.
 pool_pg_num是我们需要计算的pg数，pool_pg_num必须为2的N次方。
 ```
 
-##### 2、kolla-ansible自带工具
+### 2、kolla-ansible自带工具
 
 ```
 # 可用于从系统中移除部署的容器
@@ -252,7 +254,7 @@ pool_pg_num是我们需要计算的pg数，pool_pg_num必须为2的N次方。
 /usr/local/share/kolla-ansible/tools/cleanup-images
 ```
 
-##### 3、mariadb集群出现故障
+### 3、mariadb集群出现故障
 
 ```
 #!/bin/bash
@@ -263,26 +265,26 @@ ansible -i multinode all -m shell -a "sed -i 's/safe_to_bootstrap: 0/safe_to_boo
 kolla-ansible mariadb_recovery -i multinode
 ```
 
-##### 4、Some qemu processes were detected.\nDocker will not be able to stop the nova_libvirt container with those running.
+### 4、Some qemu processes were detected.\nDocker will not be able to stop the nova_libvirt container with those running.
 
 ```
 pgrep qemu  ##查找qemu的进程ID
 kill -9 <QEMU_ID>
 ```
 
-##### 5、清除 iptables 规则
+### 5、清除 iptables 规则
 
 ```
 iptables -F; iptables -X; iptables -Z
 ```
 
-##### 6、清除上次部署
+### 6、清除上次部署
 
 ```
 kolla-ansible destroy -i multinode --yes-i-really-really-mean-it
 ```
 
-##### 7、rabbitmq异常
+### 7、rabbitmq异常
 
 ```
 先重启所有节点rabbitmq（多适用于关机导致的异常）
@@ -296,13 +298,13 @@ ansible -i multinode all -m shell -a 'rm -rf /etc/kolla/rabbitmq'
 kolla-ansible deploy -i multinode
 ```
 
-##### 8、nova_libvirt异常
+### 8、nova_libvirt异常
 
 ```
 ansible -i multinode all -m shell -a 'rm -rf /var/run/libvirtd.pid;docker restart nova_libvirt nova_compute'
 ```
 
-##### 9、扩展
+### 9、扩展
 
 ```
 修改globals.yaml
@@ -319,7 +321,7 @@ kolla-ansible post-deploy -i multinode
 kolla-ansible reconfigure --tags [server] -i multinode
 ```
 
-##### 10、缩减
+### 10、缩减
 
 ```
 ceph
@@ -346,7 +348,7 @@ openstack compute service delete ID
 vim multinode 去掉相关计算节点
 ```
 
-##### 11、修改openstack容器内的源码
+### 11、修改openstack容器内的源码
 
 ```
 例nova-api：
@@ -355,7 +357,7 @@ docker exec -itu0 nova_api bash
 cd /var/lib/kolla/venv/lib/python2.7/site-packages/nova/
 ```
 
-##### 12、指定python环境
+### 12、指定python环境
 
 ```
 kolla-ansible pull -e 'ansible_python_interpreter=/root/venv3/bin/python3'
@@ -372,7 +374,7 @@ kolla2 ansible_python_interpreter=/root/venv3/bin/python3
 kolla3 ansible_python_interpreter=/root/venv3/bin/python3
 ```
 
-##### 13、防止部署neutron-dhcp-agent时失败，配置kolla.conf
+### 13、防止部署neutron-dhcp-agent时失败，配置kolla.conf
 
 ```
 # Create the drop-in unit directory for docker.service
@@ -388,7 +390,7 @@ systemctl daemon-reload
 systemctl restart docker
 ```
 
-##### 14、禁用宿主机的libvirt
+### 14、禁用宿主机的libvirt
 
 ```
 # CentOS 7
@@ -403,7 +405,7 @@ libvirt-admin.so.0: cannot open shared object file: Permission denied
 sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
 ```
 
-##### 15、旧版本，配置磁盘（新版本默认使用 bluestore）
+### 15、旧版本，配置磁盘（新版本默认使用 bluestore）
 
 ```
 [storage]
@@ -431,19 +433,11 @@ parted /dev/vdb print
 parted /dev/vdc print
 ```
 
-##### 16、配置网络
+### 16、配置网络
 
-```
-bond0 宿主机网卡，管理网网卡（internel、存储。。。）
-bond1：管理网外部网卡（public,vip）
-bond2：外网网卡（浮动ip等，up网卡，不用配置ip）
-bond3:存储网络、tunnel网络
+本次使用四组 bond，按照[Kolla 网络规划](kolla_network.md)中的四组 bond 一列核对。检查 `ip -br link show bond2`，确认它是专用外部上联，并在宿主机网络配置中持久化链路状态。
 
-ip addr show
-ip link set bond2 up
-```
-
-##### 17、添加config文件（可选）
+### 17、添加config文件（可选）
 
 ```
 mkdir /etc/kolla/config
@@ -513,13 +507,13 @@ sources:
   name: some_pollsters
 ```
 
-##### 18、调整日志
+### 18、调整日志
 
 ```
 ln -sf /var/lib/docker/volumes/kolla_logs/_data/ /var/log/kolla
 ```
 
-##### 19、格式转换与上次镜像
+### 19、格式转换与上次镜像
 
 ```
 qemu-img convert -f qcow2 -O raw cirros-0.5.2-x86_64-disk.img cirros-0.5.2-x86_64-disk.raw
@@ -529,7 +523,7 @@ qemu-img convert -f qcow2 -O raw cirros-0.5.2-x86_64-disk.img cirros-0.5.2-x86_6
 openstack image create --disk-format qcow2 --container-format bare --public --property os_type=linux --file cirros-0.5.2-x86_64-disk.img cirros
 ```
 
-##### 20、镜像
+### 20、镜像
 
 ```
 kolla/ubuntu-source-nova-compute:wallaby

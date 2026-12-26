@@ -2,11 +2,11 @@
 
 ## 一、介绍
 
-###### 正向代理
+### 正向代理
 
 ![forward_proxy](../../imgs/forward_proxy.jpg)
 
-###### 反向代理
+### 反向代理
 
 ![reverse_proxy](../../imgs/reverse_proxy.jpg)
 
@@ -14,13 +14,13 @@
 
 当我们在外网访问百度的时候，其实会进行一个转发，代理到内网去，这就是所谓的反向代理，即反向代理“代理”的是服务器端，而且这一个过程对于客户端而言是透明的。
 
-###### 1、启动ngnx
+### 1、启动ngnx
 
 ```
 docker run -d -p 192.168.21.32:80:80 --name nginx nginx
 ```
 
-###### 2、下面四种情况分别用http://192.168.1.4/proxy/test.html 进行访问。
+### 2、下面四种情况分别用http://192.168.1.4/proxy/test.html 进行访问。
 
 - 第一种：
 
@@ -58,7 +58,7 @@ docker run -d -p 192.168.21.32:80:80 --name nginx nginx
   会被代理到http://127.0.0.1:81/ftlynxtest.html 这个url
   ```
 
-###### 3、配置实例nginx
+### 3、配置实例nginx
 
 ```
 server {
@@ -147,81 +147,17 @@ location /aa {
 }
 ```
 
-## 三、yaml
+## 三、在 Kubernetes 中验证 NGINX
 
-```
-cat <<EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-spec:
-  selector:
-    matchLabels:
-      app: nginx
-  replicas: 2 
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
---- 
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-spec:
-  selector: 
-    app: nginx
-  type: NodePort  
-  ports:
-    - port: 80
-      targetPort: 80
-      nodePort: 30080
-EOF
-```
+Deployment、Service 和本地端口转发共用 [NGINX 最小清单](../docker/k8s_yaml.md)。只看欢迎页时保留默认的 ClusterIP。若要复现原来的双副本 NodePort 实验，在该清单中作以下调整。
 
-```
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      nodeName: master
-      containers:
-      - name: nginx
-        image: nginx:1.21.3
-        ports:
-        - containerPort: 80
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-spec:
-  ports:
-    - name: nginx-service
-      port: 80
-      targetPort: 80
-      nodePort: 30080
-  type: NodePort
-  selector:
-    app: nginx
-```
+| 位置 | 调整 | 验证 |
+| --- | --- | --- |
+| Deployment 的 `spec.replicas` | 改为 `2` | 两个 Pod 均已就绪，Service 的 EndpointSlice 中可看到后端 |
+| Service 的 `spec.type` | 改为 `NodePort` | 在 `kubectl get svc test-service` 中查看分配的端口 |
+| 第一个端口的 `nodePort` | 原例为 `30080`，仅在范围允许且未占用时指定 | 从允许访问的测试机检查节点地址和端口 |
+
+原单副本试验把 `nodeName` 写死为 `master`。复现时先核对节点存在且符合调度要求。若要比较两个路径的返回值，用 [网关测试应用](../docker/gateway_demo.md)。
 
 ## 四、文件访问
 
@@ -279,4 +215,3 @@ http {
     }
 }
 ```
-

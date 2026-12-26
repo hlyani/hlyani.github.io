@@ -1,8 +1,10 @@
 # OVS 相关
 
+`ovs-vsctl show` 展示配置里的桥和端口，流表则描述报文处理规则。实例网络不通时，先把 Neutron 端口 ID 与接口上的 `external_ids` 对应起来，再沿网桥逐段检查。
+
 ## 一、OVS调试
 
-##### 1、ovs-vsctl show
+### 1、ovs-vsctl show
 
 ```
 96a55a7e-f49c-4dbe-b359-bafdff2ccad7
@@ -55,7 +57,7 @@
                 type: internal
 ```
 
-##### 2、网桥查询
+### 2、网桥查询
 
 ```
 ovs-vsctl list-br
@@ -65,7 +67,7 @@ br-int
 br-tun
 ```
 
-##### 3、端口查询
+### 3、端口查询
 
 ```
 ovs-vsctl list-ports br-tun
@@ -74,7 +76,7 @@ patch-int
 vxlan-5c00000b
 ```
 
-##### 4、接口查询
+### 4、接口查询
 
 ```
 ovs-vsctl list-ifaces br-tun
@@ -83,7 +85,7 @@ patch-int
 vxlan-5c00000b
 ```
 
-##### 5、端口、接口归属查询
+### 5、端口、接口归属查询
 
 ```
 ovs-vsctl port-to-br vxlan-5c00000b
@@ -96,9 +98,9 @@ br-tun
 ovs-ofctl
 ```
 
-##### 6、查询网桥流表
+### 6、查询网桥流表
 
-###### 样例
+#### 样例
 ```
 # ovs-ofctl dump-flows br-tun
 
@@ -149,7 +151,7 @@ NXST_FLOW reply (xid=0x4):
   cookie=0x0, duration=10968.912s, table=21, n_packets=2, n_bytes=148, idle_age=689, priority=0 actions=drop
 ```
 
-##### 7、查询网桥信息
+### 7、查询网桥信息
 
 ```
 # ovs-ofctl show br-tun
@@ -283,4 +285,3 @@ ovs-appctl
 
 # ovs-appctl ofproto/trace br-tun dl_vlan=1
 ```
-

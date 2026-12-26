@@ -1,5 +1,7 @@
 # linux 网络配置
 
+修改地址前用 `ip -br addr`、`ip route` 和 `ip route get 目标地址` 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。
+
 ## 一、netplan
 
 ```
@@ -229,7 +231,7 @@ DNS=192.168.0.1
 systemctl restart systemd-networkd
 ```
 
-###### mac地址冲突
+### mac地址冲突
 
 > persistent
 > random
@@ -284,4 +286,3 @@ ip rule add dev eth1 table 2
 
 ip addr del 192.168.0.1/24 dev eth0
 ```
-

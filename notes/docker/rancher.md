@@ -1,8 +1,10 @@
 # rancher 相关
 
+这里记录源码构建过程。先锁定 Rancher 分支及其依赖的 Go、Node.js 和 Kubernetes 版本。编译通过后分别检查管理服务日志和下游集群注册状态，区分构建失败与连接失败。
+
 ## 一、编译rancher dashborad
 
-###### 1、依赖安装
+### 1、依赖安装
 
 ```
 wget https://nodejs.org/dist/v16.14.2/node-v16.14.2-linux-x64.tar.xz
@@ -29,7 +31,7 @@ npm uninstall @babel/preset-env
 npm install @babel/preset-env@7.12.13
 ```
 
-###### 2、下载运行
+### 2、下载运行
 
 > 依赖rancher server的运行，需提前部署
 
@@ -41,13 +43,13 @@ yarn install
 API=https://192.168.0.31:30000 yarn dev
 ```
 
-###### 3、容器开发
+### 3、容器开发
 
 ```
 docker run -it --net=host --name dev -v /git/dashboard:/src rancher/dashboard:dev bash
 ```
 
-###### 4、代码修改
+### 4、代码修改
 
 ```
 vim pkg/settings/setting.go
@@ -55,7 +57,7 @@ UIIndex                           = NewSetting("ui-index", "/usr/share/rancher/u
 UIDashboardIndex                  = NewSetting("ui-dashboard-index", "https://releases.rancher.com/dashboard/latest/index.html")
 ```
 
-###### 5、静态编译
+### 5、静态编译
 
 > 编译完成将生成文件，拷贝到http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz中
 
@@ -64,7 +66,7 @@ UIDashboardIndex                  = NewSetting("ui-dashboard-index", "https://re
 ls dist
 ```
 
-###### 6、编译rancher
+### 6、编译rancher
 
 > clone rancher 源码进行相应容器镜像编译
 
@@ -73,7 +75,7 @@ vim package/Dockerfile
 curl -sL http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz | tar xvzf - --strip-components=2 && \
 ```
 
-###### 7、重置dashboard密码
+### 7、重置dashboard密码
 
 > https://github.com/rancher/rancher/issues/34920
 
@@ -83,7 +85,7 @@ kubectl -n cattle-system exec $(kubectl -n cattle-system get pods -l app=rancher
 
 ## 二、部署运行rancher
 
-###### 1、通过k8s部署
+### 1、通过k8s部署
 
 ```
 kubectl create namespace cattle-system
@@ -134,7 +136,7 @@ spec:
     app: {{ template "rancher.fullname" . }}
 ```
 
-###### 2、通过容器部署
+### 2、通过容器部署
 
 ```
 docker run -d --restart=unless-stopped \

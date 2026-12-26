@@ -1,5 +1,7 @@
 # k3s 安装与使用
 
+已有可用二进制时从安装步骤开始，自行修改源码才需要 [编译 K3s](k3s_make.md)。服务启动后用 `sudo k3s kubectl get nodes -o wide` 检查节点地址和 Ready 状态。
+
 ## 一、安装
 
 ### 1、安装
@@ -93,9 +95,7 @@ curl -sfL https://get.k3s.io -o install.sh
 
 ### 2、准备 k3s、离线镜像
 
-```
-略
-```
+按同一个 K3s 发行版本、CPU 架构准备二进制、离线镜像归档、安装脚本及校验文件。逐台核对校验值，确认后续步骤所用的路径和文件名与下载结果一致。
 
 ### 3、server 安装
 
@@ -255,7 +255,7 @@ curl --insecure https://192.168.163.121:6443/api --header "Authorization: bearer
 
 ### 6、设置私有仓库
 
-###### 1）k3s
+#### 1）k3s
 
 ```
 cat >> /etc/rancher/k3s/registries.yaml <<EOF
@@ -278,7 +278,7 @@ cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
 ...
 ```
 
-###### 2)、docker
+#### 2)、docker
 
 ```
 cat /etc/docker/daemon.json
@@ -287,7 +287,7 @@ cat /etc/docker/daemon.json
 }
 ```
 
-###### 3)、containerd
+#### 3)、containerd
 
 ```
 containerd config default > /etc/containerd/config.toml 
@@ -305,7 +305,7 @@ systemctl restart containerd.service
 
 [https://kingsd.top/2022/04/07/k3s-custom-ca/](https://kingsd.top/2022/04/07/k3s-custom-ca/)
 
-###### 1、创建100年有效期CA证书
+### 1、创建100年有效期CA证书
 
 ```
 mkdir -p /var/lib/rancher/k3s/server/tls
@@ -318,7 +318,7 @@ openssl req -x509 -new -nodes -key server-ca.key -sha256 -days 36500 -out server
 openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -out request-header-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-request-header-ca'
 ```
 
-###### 2、使用自签名CA证书启动k3s
+### 2、使用自签名CA证书启动k3s
 
 > 因为已经在 /var/lib/rancher/k3s/server/tls 创建了CA证书，所以当启动k3s时，将使用已创建的CA颁发证书。
 >
@@ -328,7 +328,7 @@ openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -ou
 curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL=v1.21  sh -
 ```
 
-###### 3、查看证书有效期
+### 3、查看证书有效期
 
 ```
 cd /var/lib/rancher/k3s/server/tls
@@ -368,7 +368,7 @@ kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | b
 
 > 从结果可以看到，CA证书的有效期已经变成100年，其他客户端证书的有效期依然是1年
 
-###### 4、模拟证书过期，轮换证书
+### 4、模拟证书过期，轮换证书
 
 > 将服务器时间调整为50年后
 
@@ -431,7 +431,7 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 
 > k3s 服务重启后，会自动轮换k3s证书。从以上结果可以看到k3s的证书已经更新到2073年，已经突破了k3s默认生成CA的10年有限期，证明自签名的CA已经生效，客户端证书是由自签名CA颁发
 
-###### 5、后记
+### 5、后记
 
 > 通过使用自签名CA的形式来延长CA证书的有效期，其他客户端证书有效期依然为1年，因此还需要在证书已经过期或剩余的时间不足90天时重启k3s来触发客户端证书轮换。
 

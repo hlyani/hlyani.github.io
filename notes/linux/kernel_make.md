@@ -1,5 +1,7 @@
 # kernel 内核编译
 
+原生编译读取本机配置，交叉编译需要额外记录目标架构和工具链前缀。比较两次构建时保留 `.config` 与 `make -s kernelrelease` 的结果，驱动模块须与目标内核配套。
+
 ## 一、构建交叉编译容器
 
 > x86_64_aarch64
@@ -242,4 +244,3 @@ vim arch/arm64/Kconfig
   │   Depends on: <choice>                      
 
 ```
-

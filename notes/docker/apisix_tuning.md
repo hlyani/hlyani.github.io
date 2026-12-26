@@ -322,7 +322,7 @@ http {
 }
 ```
 
-```
+```json
 {
     "client-max-body-size": "500m",
     "default-server-return": "https://192.168.0.127/error",

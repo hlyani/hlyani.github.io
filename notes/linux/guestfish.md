@@ -1,6 +1,8 @@
 # guestfish 相关
 
-##### 1、安装相关软件
+检查镜像内容优先使用 `guestfish --ro` 打开离线副本。先识别分区和逻辑卷，再挂载需要查看的文件系统。不要对运行中虚拟机使用可写方式打开同一磁盘。
+
+## 1、安装相关软件
 ```
 yum install  -y libguestfs-tools
 ```
@@ -11,47 +13,47 @@ yum install  -y libguestfs-tools
 yum install libguestfs-winsupport
 ```
 
-##### 2、查看镜像中的文件
+## 2、查看镜像中的文件
 ```
 virt-cat tmp-CentOS7.4_x86_64-20171128.img /etc/hosts
 ```
-##### 3、镜像磁盘空间使用查看
+## 3、镜像磁盘空间使用查看
 ```
 virt-df
 ```
-##### 4、列出指定目录内文件
+## 4、列出指定目录内文件
 ```
 virt-ls
 ```
-##### 5、显示指定文件内容
+## 5、显示指定文件内容
 ```
 virt-cat
 ```
-##### 6、编辑指定文件
+## 6、编辑指定文件
 ```
 virt-edit
 ```
-##### 7、将文件拷贝到虚拟机内部
+## 7、将文件拷贝到虚拟机内部
 ```
 virt-copy-in
 ```
-##### 8、将虚拟机内部文件拷贝出来
+## 8、将虚拟机内部文件拷贝出来
 ```
 virt-copy-out
 ```
-##### 9、tar压缩文件拷贝进虚拟机并解压
+## 9、tar压缩文件拷贝进虚拟机并解压
 ```
 virt-tar-in
 ```
-##### 10、镜像内指定目录文件拷贝并压缩
+## 10、镜像内指定目录文件拷贝并压缩
 ```
 virt-tar-out
 ```
-##### 11、解压或者上传文件到虚拟机
+## 11、解压或者上传文件到虚拟机
 ```
 virt-tar
 ```
-##### 12、交互的shell
+## 12、交互的shell
 ```
 guestfish --rw -a CentOS-6-x86_64-GenericCloud.qcow2 
 
@@ -63,15 +65,15 @@ guestfish --rw -a CentOS-6-x86_64-GenericCloud.qcow2
 ><fs> umount /
 ><fs> exit
 ```
-##### 13、guestfish修改镜像格式和大小，修改镜像格式和大小主要使用以下命令
+## 13、guestfish修改镜像格式和大小，修改镜像格式和大小主要使用以下命令
 ```
 virt-convert - convert virtual machines between formats
 ```
-##### 14、转化虚拟机镜像格式
+## 14、转化虚拟机镜像格式
 ```
 virt-resize - Resize a virtual machine disk
 ```
-##### 15、修改虚拟机镜像磁盘
+## 15、修改虚拟机镜像磁盘
 ```
 raw转qcow2格式
 需要先用qemu-img命令创建一个一样大小的空qcow2格式镜像文件，然后使用virt-convert命令，原始镜像可以是 vmware镜像vmx，kvm进行，ovf的镜像。

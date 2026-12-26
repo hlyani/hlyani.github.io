@@ -1,10 +1,12 @@
 # libvirt
 
+用 `virsh uri` 确认当前连接。`qemu:///session` 与 `qemu:///system` 管理的实例范围不同，同一台宿主机上使用不同账号可能看到不同的虚拟机列表。
+
 服务配置文件示例路径为 `/etc/sysconfig/libvirtd`。
 
-### 一、安装相关
+## 一、安装相关
 
-##### 1、安装libvrit-python
+### 1、安装libvrit-python
 
 ```
 yum install -y libvirt-devel gcc-c++ qemu-kvm
@@ -17,7 +19,7 @@ python -c 'import libvirt'
 
 
 
-##### 2、安装libvirt客户端
+### 2、安装libvirt客户端
 
 ```
 yum install -y libvirt-client
@@ -26,11 +28,11 @@ yum install -y libvirt-client
 virsh list
 ```
 
-### 二、libvirt python api连接
+## 二、libvirt python api连接
 
 [libvirt Python 接口](https://libvirt.org/python.html)
 
-##### 1、本地连接
+### 1、本地连接
 
 ```python
 import sys
@@ -44,7 +46,7 @@ conn.close()
 exit(0)
 ```
 
-##### 2、远程tcp免密连接
+### 2、远程tcp免密连接
 
 > 1、修改 /etc/libvirt/libvirtd.conf
 
@@ -92,11 +94,11 @@ conn.listDefinedDomains()
 conn.listDomainsID()
 ```
 
-### 三、隔离 CPU（isolcpus）
+## 三、隔离 CPU（isolcpus）
 
 >  `isolcpus=2,3`，禁止普通进程运行在编号为2,3的cpu上 
 
-##### 1、修改配置 /etc/default/grub
+### 1、修改配置 /etc/default/grub
 
 ```
 GRUB_CMDLINE_LINUX="... isolcpus=2,3"
@@ -126,7 +128,7 @@ linuxefi /vmlinuz-4.19.31-rt18 root=/dev/mapper/deltaos-root ro crashkernel=auto
 ...
 ```
 
-##### 2、查看
+### 2、查看
 
 ```
 cat /boot/grub2/grub.cfg |grep isolcpus
@@ -134,7 +136,7 @@ cat /boot/grub2/grub.cfg |grep isolcpus
 cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
 ```
 
-##### 3、重启服务器，并查看
+### 3、重启服务器，并查看
 
 ```
 [root@dao8 ~]# ps -eLo psr|grep 0|wc -l
@@ -183,7 +185,7 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
 
 >  其中：`migration`用于进程在不通cpu间迁移,两个`kworker`用户处理`workqueues`，`ksoftirqd`用户调度CPU软中断的进程，也就说没有普通进程，说明CPU隔离生效了 
 
-##### 4、把某线程固定到某CPU上
+### 4、把某线程固定到某CPU上
 
 ```
 taskset -p 0x4 3497

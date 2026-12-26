@@ -1,5 +1,7 @@
 # openshift 相关
 
+下文针对 OpenShift 3.11 单节点实验环境。先核对 `oc version` 和 `oc whoami --show-server`。维护其他版本时不要沿用这里的安装器、镜像或集群初始化参数。
+
 ![openshift](../../imgs/openshift.png)
 
 * Master Node提供的组件：API Server (负责处理客户端请求, 包括node、user、administrator和其他的infrastructure系统)；Controller Manager Server (包括scheduler和replication controller)；OpenShift客户端工具 (oc)
@@ -13,13 +15,13 @@
 
 ## 一、单节点部署 v3.11
 
-##### 1、安装相关软件
+### 1、安装相关软件
 
 ```
 yum -y install epel-release git python-pip gcc python-devel centos-release-openshift-origin311
 ```
 
-##### 2、下载源码
+### 2、下载源码
 
 [https://github.com/openshift/openshift-ansible/tree/v3.11](https://github.com/openshift/openshift-ansible/tree/v3.11)
 
@@ -31,20 +33,20 @@ git checkout v3.11
 git describe
 ```
 
-##### 3、修改依赖ansible的版本为2.7.x
+### 3、修改依赖ansible的版本为2.7.x
 
 ```
 vim requirements.txt
 ansible==2.7.12
 ```
 
-##### 4、安装依赖
+### 4、安装依赖
 
 ```
 pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-##### 5、编写hosts.localhost
+### 5、编写hosts.localhost
 
 ```
 cat inventory/hosts.localhost
@@ -77,7 +79,7 @@ localhost ansible_connection=local
 localhost ansible_connection=local openshift_node_group_name="node-config-all-in-one"
 ```
 
-##### 6、做好本地对自己的免密，修改hosts文件
+### 6、做好本地对自己的免密，修改hosts文件
 
 ```
 cat /etc/hosts
@@ -88,13 +90,13 @@ ssh-keygen
 ssh-copy-id hl
 ```
 
-##### 7、准备
+### 7、准备
 
 ```
 ansible-playbook -i inventory/hosts.localhost playbooks/prerequisites.yml
 ```
 
-##### 8、检查 openshift 源
+### 8、检查 openshift 源
 
 ```
 vim /etc/yum.repos.d/CentOS-OpenShift-Origin311.repo
@@ -134,7 +136,7 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-PaaS
 yum makecache fast
 ```
 
-##### 9、提前拉取镜像（deploy_cluster.yml会拉取）
+### 9、提前拉取镜像（deploy_cluster.yml会拉取）
 
 ```
 imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-plane:v3.11 docker.io/openshift/origin-deployer:v3.11 docker.io/openshift/origin-docker-registry:v3.11 docker.io/openshift/origin-pod:v3.11 quay.io/coreos/etcd:v3.2.22 docker.io/openshift/origin-haproxy-router:v3.11 docker.io/openshift/origin-control-plane:v3.11.0 docker.io/openshift/origin-deployer:v3.11.0 docker.io/openshift/origin-haproxy-router:v3.11.0 docker.io/openshift/origin-pod:v3.11.0  docker.io/openshift/origin-docker-registry:v3.11.0)
@@ -142,13 +144,13 @@ imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-pla
 for img in ${imgs[@]};do docker pull $img;done
 ```
 
-##### 10、提前安装相关软件（deploy_cluster.yml会安装）
+### 10、提前安装相关软件（deploy_cluster.yml会安装）
 
 ```
 yum -y install origin-node-3.11* origin-clients-3.11* origin-3.11* conntrack-tools
 ```
 
-##### 11、因版本原因可能会出错，prerequisites 导致
+### 11、因版本原因可能会出错，prerequisites 导致
 
 ```
 pip uninstall pyOpenSSL cryptography
@@ -159,25 +161,25 @@ pip install pyOpenSSL cryptography
 pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-##### 12、部署
+### 12、部署
 
 ```
 ansible-playbook -i inventory/hosts.localhost playbooks/deploy_cluster.yml
 ```
 
-##### 13、卸载（部署失败是可用，从第7步重新开始）
+### 13、卸载（部署失败是可用，从第7步重新开始）
 
 ```
 ansible-playbook -i inventory/hosts.localhost playbooks/adhoc/uninstall_openshift.yml
 ```
 
-##### 14、创建管理用户和密码
+### 14、创建管理用户和密码
 
 ```
 htpasswd -c /etc/origin/master/htpasswd admin
 ```
 
-##### 15、登录
+### 15、登录
 
 ```
 https://yani.srv.world:8443/console
@@ -187,7 +189,7 @@ https://yani.srv.world:8443/console
 
 [配置calico](https://docs.projectcalico.org/v3.7/getting-started/openshift/installation)
 
-##### 1、hosts文件
+### 1、hosts文件
 
 ```
 [OSEv3:children]
@@ -240,7 +242,7 @@ master.srv.world openshift_node_group_name='node-config-master-infra'
 node1.srv.world openshift_node_group_name='node-config-compute'
 ```
 
-##### 2、安装calicoctl客户端
+### 2、安装calicoctl客户端
 
 ```
 curl -O -L https://github.com/projectcalico/calicoctl/releases/download/v3.1.3/calicoctl
@@ -250,7 +252,7 @@ calicoctl node status
 ```
 
 
-##### 3、nfs
+### 3、nfs
 ```
 [root@ctrl ~]# cat /etc/exports
 /var/nfsshare *(rw,sync,no_subtree_check,no_root_squash)
@@ -264,7 +266,7 @@ cd external-storage/nfs-client
 kubectl patch storageclass managed-nfs-storage -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 ```
 
-##### 4、若要更改网络相关，还需要删除cni相关的配置文件
+### 4、若要更改网络相关，还需要删除cni相关的配置文件
 
 ```
 rm -rf /etc/cni/net.d/*
@@ -272,14 +274,14 @@ rm -rf /etc/cni/net.d/*
 
 ## 三、使用
 
-##### 1、查看节点信息
+### 1、查看节点信息
 
 ```
 oc get nodes
 oc get nodes --show-labels=true
 ```
 
-##### 2、oc client tool
+### 2、oc client tool
 
 ```
 oc whoami
@@ -292,21 +294,20 @@ oc login https://yani.srv.world:8443 -u developer
 os logout
 ```
 
-##### 3、查看openshift资源类型
+### 3、查看openshift资源类型
 
 ```
 oc api-resources
 ```
 
-##### 4、查看pod
+### 4、查看pod
 
 ```
 oc get pods
 ```
 
-##### 5、查看pod详细信息
+### 5、查看pod详细信息
 
 ```
 oc describe pods
 ```
-

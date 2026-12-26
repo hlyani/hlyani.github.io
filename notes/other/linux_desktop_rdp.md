@@ -1,5 +1,7 @@
 # Linux Desktop rdp 相关
 
+如果需要查看开机与引导画面，先找虚拟化平台提供的控制台。如果系统已经启动但 RDP 登录后黑屏，检查桌面会话、用户权限及 xrdp 会话日志。
+
 ## 一、SPICE、VNC、RDP三种协议对比
 
 |              | SPICE                                                        | VNC                                                          | RDP                                                          |
@@ -19,7 +21,7 @@
 
 ## 二、安装 xrdp
 
-###### 1、安装 xrdp
+### 1、安装 xrdp
 
 > CentOS
 
@@ -37,20 +39,20 @@ yum install -y xrdp
 apt install -y xrdp
 ```
 
-###### 2、启动 xrdp
+### 2、启动 xrdp
 
 ```
 systemctl start xrdp
 systemctl enable xrdp
 ```
 
-###### 3、查看 rdp 协议端口 3389
+### 3、查看 rdp 协议端口 3389
 
 ```
 netstat -antup | grep xrdp
 ```
 
-###### 4、其他，关闭防火墙或允许 3389
+### 4、其他，关闭防火墙或允许 3389
 
 ```
 firewall-cmd --permanent --zone=public --add-port=3389/tcp
@@ -63,11 +65,11 @@ chcon --type=bin_t /usr/sbin/xrdp-sesman
 
 ## 三、安装桌面
 
-#### 1、安装 xfce Desktop
+### 1、安装 xfce Desktop
 
 > XFCE是最轻量级的桌面环境之一。它速度快，系统资源少，但在视觉上仍然很吸引人。此外，它有一个非常活跃的社区，因此有许多定制选项可用。
 
-###### 1) 安装
+#### 1) 安装
 
 ```
 yum install -y epel-release
@@ -80,16 +82,16 @@ echo "xfce4-session" > ~/.Xclients
 chmod a+x ~/.Xclients
 ```
 
-###### 2）卸载
+#### 2）卸载
 
 ```
 yum groupremove -y "Xfce"
 yum remove -y libxfce4*
 ```
 
-#### 2、安装MATE Desktop
+### 2、安装MATE Desktop
 
-###### 1) 安装
+#### 1) 安装
 
 ```
 yum install -y epel-release
@@ -102,22 +104,22 @@ echo "mate-session" > ~/.Xclients
 chmod a+x ~/.Xclients
 ```
 
-###### 2）卸载
+#### 2）卸载
 
 ```
 yum groupremove -y "MATE Desktop"
 yum autoremove -y
 ```
 
-#### 3、安装 GNOME Desktop
+### 3、安装 GNOME Desktop
 
-###### 1) 安装
+#### 1) 安装
 
 ```
 yum groupinstall "GNOME DESKTOP" -y
 ```
 
-###### 2）启动
+#### 2）启动
 
 ```
 systemctl get-default
@@ -139,7 +141,7 @@ systemctl set-default graphical.target
 systemctl isolate graphical.target
 ```
 
-#### 4、卸载
+### 4、卸载
 
 ```
 yum groupremove -y "GNOME Desktop"
@@ -148,15 +150,15 @@ yum autoremove -y
 
 ## 四、RDP 连接工具
 
-###### 1、mRemoteNG
+### 1、mRemoteNG
 
 [mRemoteNG](https://github.com/mRemoteNG/mRemoteNG)
 
-###### 2、multidesk
+### 2、multidesk
 
 [multidesk](https://www.syvik.com/multidesk/index_chs.htm)
 
-###### 3、remmia
+### 3、remmia
 
 > Debian/Ubuntu
 

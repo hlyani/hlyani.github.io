@@ -1,19 +1,21 @@
 # ssr privoxy 相关
 
+以下是旧环境的组件搭配记录。历史安装脚本和配置格式可能已失效，避免在新主机直接执行。现有客户端配置入口见[常用代理笔记](../proxy.md)。
+
 ## 一、ssr代理服务
-##### 1、下载
+### 1、下载
 ```
 git clone https://github.com/SAMZONG/gfwlist2privoxy.git
 cd gfwlist2privoxy/
 cp ssr /usr/local/bin
 chmod +x /usr/local/bin/ssr
 ```
-##### 2、安装
+### 2、安装
 ```
 ssr install
 ssr config
 ```
-##### 3、 配置文件路径 /usr/local/share/shadowsocksr/config.json
+### 3、 配置文件路径 /usr/local/share/shadowsocksr/config.json
 ```json
 {
     "server": "192.0.2.1",
@@ -39,20 +41,20 @@ ssr config
     "fast_open": false
 }
 ```
-##### 4、启动/关闭
+### 4、启动/关闭
 ```
 ssr start
 ssr stop
 ```
-##### 5、卸载
+### 5、卸载
 ```
 ssr uninstall
 ```
-##### 6、这里操作会删除/usr/local/share/shadowsocksr
+### 6、这里操作会删除/usr/local/share/shadowsocksr
 以上，本地监听服务已经配置完成了，在填写的过程中，要注意你的本地监听地址和监听端口，默认是127.0.0.1:1080，如果你修改了设置，那么在后续配置中也要配合修改。
 
 ## 二、Privoxy 配置
-##### 1、安装
+### 1、安装
 ```
 CentOS
 yum install -y epel-release privoxy
@@ -60,7 +62,7 @@ yum install -y epel-release privoxy
 Ubuntu
 apt install -y privoxy
 ```
-##### 2、全局模式
+### 2、全局模式
 ```
 代理模式同其他平台上方式，将所有http/https请求走代理服务，如果需要全局代理的话按照如下操作即可，如果要使用PAC模式，请跳过此部分。
 
@@ -76,7 +78,7 @@ export no_proxy=localhost
 启动服务
 systemctl start privoxy.service
 ```
-##### 3、PAC模式
+### 3、PAC模式
 ```
 使用GFWList是由AutoProxy官方维护，由众多网民收集整理的一个中国大陆防火长城的屏蔽列表。
 cd gfwlist2privoxy/
@@ -92,11 +94,11 @@ export http_proxy=http://127.0.0.1:8118
 export https_proxy=http://127.0.0.1:8118
 export no_proxy=localhost
 ```
-##### 4、启动服务
+### 4、启动服务
 ```
 systemctl start privoxy.service
 ```
-##### 5、proxy 环境变量
+### 5、proxy 环境变量
 ```
 # privoxy默认监听端口为8118
 export http_proxy=http://127.0.0.1:8118
@@ -107,7 +109,7 @@ export no_proxy=localhost
 # 比如: export no_proxy="localhost, 192.168.1.1, ip.cn, chinaz.com"
 # 访问 localhost、192.168.1.1、ip.cn、*.ip.cn、chinaz.com、*.chinaz.com 将不使用代理
 ```
-##### 6、代理测试
+### 6、代理测试
 ```
 curl -sL www.google.com
 
@@ -115,7 +117,7 @@ curl -sL www.google.com
 # 如果使用 privoxy 全局模式，则应该显示 ss 服务器的 IP
 # 如果使用 privoxy gfwlist模式，则应该显示本地公网 IP
 ```
-##### 7、管理脚本
+### 7、管理脚本
 ```
 在以上部署操作完成后，应该已经可以正常科学上网了，但是如果需要进行管理时，需要分别管理ssr和privoxy，为了方便管理，这里写了一个shell脚本方便管理: ssr_manager
 
@@ -148,27 +150,27 @@ case $1 in
 		;;
 esac
 ```
-##### 8、使用
+### 8、使用
 ```
 mv ssr_manager /usr/local/bin
 chmod +x ssr_manager
 ```
-##### 9、启动服务
+### 9、启动服务
 ```
 ssr_manager start
 ```
-##### 10、关闭服务
+### 10、关闭服务
 ```
 ssr_manager stop 
 ```
-##### 11、 添加开机自启动
+### 11、 添加开机自启动
 ```
 ssr_manager autostart
 ```
-##### 12、参考链接
+### 12、参考链接
 https://www.zfl9.com/ss-local.html
 
-##### 13、sockes5 代理
+### 13、sockes5 代理
 
 ```
 export http_proxy=socks5://127.0.0.1:1080
@@ -178,7 +180,7 @@ export https_proxy=socks5://127.0.0.1:1080
 export ALL_PROXY=socks5://127.0.0.1:1080
 ```
 
-##### 14、git 代理
+### 14、git 代理
 
 ```
 git config --global http.proxy http://127.0.0.1:8118

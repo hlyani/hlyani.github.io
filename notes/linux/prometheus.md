@@ -1,5 +1,7 @@
 # Prometheus
 
+查不到业务指标时，先查询 `up`。目标存在但值为 0 表示最近一次抓取失败，完全没有该序列时再检查服务发现和标签筛选。关联应用日志见 [Loki](loki.md)。
+
 [https://prometheus.io/docs/prometheus/latest/querying/basics/](https://prometheus.io/docs/prometheus/latest/querying/basics/)
 
 [https://prometheus.io/docs/prometheus/latest/querying/api/](https://prometheus.io/docs/prometheus/latest/querying/api/)
@@ -408,4 +410,3 @@ curl -G 'http://127.0.0.1:30127/api/v1/query_range' \
 ```
 --metric-denylist=kube_deployment_spec_.* 
 ```
-

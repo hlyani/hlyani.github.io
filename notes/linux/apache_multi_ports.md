@@ -1,10 +1,12 @@
 # apache 多端口
 
-##### 1、新建配置文件
+`Listen` 决定 Apache 监听哪些端口，`VirtualHost` 决定命中哪个站点。先用 `apachectl -t` 检查语法，再用 `apachectl -S` 比较各地址和端口对应的虚拟主机。
+
+## 1、新建配置文件
 ```
 touch /etc/apache2/sites-available/packages.conf
 ```
-##### 2、编辑配置文件(/etc/apache2/sites-available/packages.conf)
+## 2、编辑配置文件(/etc/apache2/sites-available/packages.conf)
 `/etc/apache2/sites-available/packages.conf`
 
 ```text
@@ -29,11 +31,11 @@ Listen 81
 
 </VirtualHost>
 ```
-##### 3、链接
+## 3、链接
 ```
 ln -s /etc/apache2/sites-available/packages.conf /etc/apache2/sites-enabled
 ```
-##### 4、在apache配置文件中（/etc/apache2/apache2.conf），添加如下内容：
+## 4、在apache配置文件中（/etc/apache2/apache2.conf），添加如下内容：
 `/etc/apache2/apache2.conf`
 
 ```text
@@ -43,7 +45,7 @@ ln -s /etc/apache2/sites-available/packages.conf /etc/apache2/sites-enabled
         Require all granted
 </Directory>
 ```
-##### 4、重启apache服务
+## 4、重启apache服务
 ```
 service apache2 restart
 ```

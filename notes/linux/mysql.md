@@ -1,5 +1,7 @@
 # mysql 相关
 
+连接异常先核对客户端来源、数据库监听地址和账号授权范围。登录后用 `SELECT USER(), CURRENT_USER(), DATABASE();` 比较连接身份、匹配的授权账号与当前数据库。远程应用使用独立的最小权限账号。
+
 ## 1、允许远程访问
 ```
 use mysql;
@@ -85,4 +87,3 @@ SELECT
 FROM tasks
 WHERE id = 187;
 ```
-

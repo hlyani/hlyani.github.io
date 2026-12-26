@@ -1,14 +1,16 @@
 # Samba 相关
 
-##### 1、安装
+先用 `testparm -s` 检查生效的共享名和访问规则，再确认 Samba 用户映射到的系统账号能访问实际目录。能看到共享但无法写入时，分别核对共享配置和文件系统权限。
+
+## 1、安装
 ```
 yum install -y samba samba-client samba-common
 ```
-##### 2、创建文件作为共享文件夹
+## 2、创建文件作为共享文件夹
 ```
 mkdir /hl
 ```
-##### 3、编辑配置文件（/etc/samba/smb.conf）
+## 3、编辑配置文件（/etc/samba/smb.conf）
 `/etc/samba/smb.conf`
 
 ```text
@@ -40,7 +42,7 @@ directory mode = 0777
 guest ok = yes
 locking = no
 ```
-##### 4、重启服务
+## 4、重启服务
 ```
 systemctl restart smb
 ```

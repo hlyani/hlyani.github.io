@@ -4,7 +4,7 @@
 
 ## 一、制作windows镜像
 
-##### 1、准备软件
+### 1、准备软件
 
 * virt-manager
 
@@ -20,50 +20,59 @@
 
 [Cloudbase-Init 文档](https://cloudbase-init.readthedocs.io/en/latest/)
 
-##### 2、封装系统sysprep
+### 2、封装系统sysprep
 
 ```
 C:\Windows\System32\Sysprep
 ```
 
-##### 3、# 压缩镜像的稀疏文件。
+### 3、# 压缩镜像的稀疏文件。
 
 ```
 bsdtar -zcvf win10.qcow2.tar.gz win10.qcow2
 ```
 
-##### 4、# 解压镜像。
+### 4、# 解压镜像。
 
 ```
 tar -xvSf win10.qcow2.tar.gz
 ```
 
-##### 5、压缩镜像
+### 5、压缩镜像
 
 ```
 qemu-img convert -c -O qcow2 source.qcow2 shrunk.qcow2
 virt-sparsify /path/to/source.qcow2 --compress /path/to/output.qcow2
 ```
 
-##### 6、转换镜像格式为raw。
+### 6、转换镜像格式为raw。
 
 ```
 qemu-img convert  -O raw win10.qcow2 win10.raw
 ```
 
-##### 7、上传镜像到glance。
+### 7、上传 Windows 镜像并核对属性
 
-```
-glance image-create --progress --disk-format raw --container-format bare --name win10 --property hw_video_model=vga --property  os_type=windows --file win10.raw
+先用 `qemu-img info win10.raw` 确认真实格式。以下命令只适用于 RAW 文件，上传为项目私有镜像。`vga` 是旧环境的兼容性选择，先确认计算节点支持并准备好客户机驱动。
+
+```bash
+openstack image create --container-format bare --disk-format raw --private --property os_type=windows --property hw_video_model=vga --file win10.raw win10
 ```
 
-```
-openstack image create --container-format bare --disk-format raw --public --protected --file win10.raw win10
-```
+用返回的镜像 ID 查询 `openstack image show`，避免同名镜像混淆。以下是原 Libvirt 笔记中常见的属性分组，具体支持范围取决于 Nova 版本和驱动。
+
+| 核对目标 | 属性 |
+| --- | --- |
+| 显卡和显存 | `hw_video_model`、`hw_video_ram` |
+| 磁盘及启动介质 | `hw_disk_bus`、`hw_scsi_model`、`hw_cdrom_bus`、`hw_floppy_bus` |
+| 客户机与宿主机交互 | `hw_qemu_guest_agent`、`hw_rng`、`hw_watchdog_action` |
+| 网卡和引导参数 | `hw_vif_model`、`architecture`、`os_command_line` |
+
+遇到分辨率受限时，按[Windows 显示排查](openstack_win_vm_diaplay.md)区分镜像问题和远程客户端问题。
 
 ## 二、制作linux镜像
 
-##### 1、安装 python 虚拟环境并进入。
+### 1、安装 python 虚拟环境并进入。
 
 ```
 apt install python3-virtualenv squashfs-tools libguestfs-tools
@@ -72,7 +81,7 @@ python3 -m venv venv3
 source venv3/bin/activate
 ```
 
-##### 2、linux 镜像通过 diskimage-builder 制作。
+### 2、linux 镜像通过 diskimage-builder 制作。
 
 [diskimage-builder](https://docs.openstack.org/diskimage-builder/latest/)
 
@@ -80,7 +89,7 @@ source venv3/bin/activate
 pip install diskimage-builder
 ```
 
-##### 3、制作 ubuntu 镜像
+### 3、制作 ubuntu 镜像
 
 > build-ubuntu.sh
 
@@ -137,7 +146,7 @@ virt-sysprep --root-password password:qwe -a ubuntu-server-${DIB_RELEASE}-x86_64
 bash build-ubuntu.sh
 ```
 
-##### 4、制作centos镜像。
+### 4、制作centos镜像。
 
 > 提前下载好官方镜像到当前目录
 >
@@ -183,7 +192,7 @@ bash build-centos.sh
 
 ### 1）、制作centos
 
-##### 1、创建磁盘等
+#### 1、创建磁盘等
 
 ```
 # qemu-img create -f qcow2 /tmp/centos.qcow2 10G
@@ -195,14 +204,14 @@ bash build-centos.sh
   --location=/data/isos/CentOS-7-x86_64-NetInstall-1611.iso
 ```
 
-##### 2、安装ACPI、让hypervisor可以重启和关闭虚拟机
+#### 2、安装ACPI、让hypervisor可以重启和关闭虚拟机
 
 ```
 # yum install -y acpid
 # systemctl enable acpid
 ```
 
-##### 3、安装cloud-init
+#### 3、安装cloud-init
 
 ```
 yum install -y cloud-init
@@ -302,19 +311,19 @@ system_info:
    ssh_svcname: ssh
 ```
 
-##### 3、安装cloud-utils-growpart来允许分区来调整大小
+#### 3、安装cloud-utils-growpart来允许分区来调整大小
 
 ```
 yum install -y cloud-utils-growpart
 ```
 
-##### 4、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route
+#### 4、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route
 
 ```
 # echo "NOZEROCONF=yes" >> /etc/sysconfig/network
 ```
 
-##### 5、配置控制台，编辑/etc/default/grub中的GRUB_CMDLIME_LINUX选择。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8
+#### 5、配置控制台，编辑/etc/default/grub中的GRUB_CMDLIME_LINUX选择。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8
 
 ```
 ...
@@ -325,13 +334,13 @@ GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=cl/root rd.lvm.lv=cl/swap console
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
-##### 6、关机
+#### 6、关机
 
 ```
 poweroff
 ```
 
-##### 7、清除MAC地址等详细信息
+#### 7、清除MAC地址等详细信息
 
 ```
 yum -y install libguestfs-tools
@@ -341,7 +350,7 @@ yum -y install libguestfs-tools
 virt-sysprep -d centos
 ```
 
-##### 8、取消libvirt domain 的定义
+#### 8、取消libvirt domain 的定义
 
 ```
 virsh undefine centos
@@ -411,14 +420,14 @@ virt-install --connect qemu:///system \
 
 ## 三、FAQ
 
-##### 1、禁用cloud-init网络
+### 1、禁用cloud-init网络
 
 ```
 cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
 network: {config: disabled}
 ```
 
-##### 2、disable cloud init networking
+### 2、disable cloud init networking
 
 ```
 echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 

@@ -1,12 +1,14 @@
 # Volcano
 
+任务长期 Pending 时，依次核对 Pod 的调度器名称、队列注解、PodGroup 最小资源要求和队列剩余容量。权重与资源上限是不同约束，字段含义见 [Volcano Queue](https://volcano.sh/en/docs/queue/)。
+
 [https://github.com/volcano-sh/volcano](https://github.com/volcano-sh/volcano)
 
 [https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html](https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html)
 
 ## 一、安装
 
-###### 1、helm
+### 1、helm
 
 ```
 helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
@@ -15,7 +17,7 @@ helm pull volcano-sh/volcano
 helm install volcano volcano-sh/volcano -n volcano-system --create-namespace
 ```
 
-###### 2、镜像
+### 2、镜像
 
 ```
 volcanosh/vc-controller-manager:v1.9.0
@@ -31,7 +33,7 @@ volcanosh/vc-scheduler:v1.9.0
 
 ### 1、queue
 
-```
+```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: Queue
 metadata:
@@ -42,7 +44,7 @@ spec:
   capability:                # 硬限制  表示该queue内所有podgroup使用资源量之和的上限。
     cpu: 4
     memory: 4096Mi
-  quarantee：                # 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。
+  guarantee:                # 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。
     resource:
       cpu: 500m
       memory: 1024Mi
@@ -50,8 +52,9 @@ spec:
 
 
 
-```
-cat queue.yaml 
+`queue.yaml`
+
+```yaml
 # create test queue and then run deployment.
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: Queue
@@ -64,8 +67,9 @@ spec:
     cpu: 1
 ```
 
-```
-cat deployment.yaml 
+`deployment.yaml`
+
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -339,7 +343,7 @@ Volcano 核心组件主要包含三个：Admission、ControllerManager、Schedul
 
 定义一组强关联的 Pod
 
-```
+```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: PodGroup
 metadata:
@@ -358,28 +362,13 @@ spec:
 
 划分集群中的计算资源，也是容纳PodGroup的队列
 
-```
-apiVersion: scheduling.volcano.sh/v1beta1
-kind: Queue
-metadata:
-  name: default
-spec:
-  reclaimable: true          # 表示该queue在资源使用量超过该queue所应得的资源份额时，是否允许其他queue回收该queue使用超额的资源，默认值为true。（需要开启reclaim action）
-  weight: 1                  # 软限制  表示该queue在集群资源划分中所占的相对比重，该queue应得资源总量为 (weight/total-weight) * total-resource。当queue中任务较多时可以超过weight限制，去借用其他空闲queue的部分资源。
-  capability:                # 硬限制  表示该queue内所有podgroup使用资源量之和的上限。
-    cpu: 4
-    memory: 4096Mi
-  quarantee：                # 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。
-    resource:
-      cpu: 500m
-      memory: 1024Mi
-```
+队列字段及资源上限见前文的 Queue 示例。
 
 ### 3.Volcano Job
 
 vcjob，是 volcano 自定义的 job 资源类型。区别于 k8s job，vcjob 提供了更多高级功能，如可指定调度器、支持最小运行 pod 数、支持 task、支持生命周期管理、支持指定队列、支持优先级调度等。
 
-```
+```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
 metadata:
@@ -446,4 +435,3 @@ tiers:
         binpack.cpu: 2                  ## binpack计算时，cpu所占权重较高
         binpack.memory: 1               ## binpack计算时，mem所占权重较低
 ```
-

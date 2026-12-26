@@ -1,5 +1,7 @@
 # Kubeasz
 
+离线部署先记录 kubeasz 版本、Kubernetes 版本、CPU 架构和镜像清单。逐台核对主机名、时钟、节点地址，确认 Pod 和 Service 网段与宿主机路由不重叠。
+
 [https://github.com/easzlab/kubeasz](https://github.com/easzlab/kubeasz)
 
 ## 一、准备
@@ -121,7 +123,7 @@ $ kubectl describe -n kube-system secrets dashboard-read-user
 
 > Admin kubeconfig文件默认位置：`/root/.kube/config`，该文件中默认没有token字段，使用Kubeconfig方式登录，还需要将token追加到该文件中，完整的文件格式如下：
 
-```
+```yaml
 apiVersion: v1
 clusters:
 - cluster:

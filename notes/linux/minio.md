@@ -1,5 +1,7 @@
 # Minio
 
+验证对象存储时，使用专用测试桶上传一个小文件，再下载到另一个路径并用 `cmp` 对比。控制台登录成功只验证管理入口，还需单独检查 S3 API 地址和桶权限。
+
 [https://github.com/minio/minio.git](https://github.com/minio/minio.git)
 
 ## 一、安装
@@ -94,4 +96,3 @@ mc policy list minio/dnps/                              //查看存储桶当前�
 
 mc cp minio/test/small.jpg   minio/dnps/        //拷贝文件和对象
 ```
-

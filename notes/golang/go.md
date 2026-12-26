@@ -1,5 +1,7 @@
 # Go 语言相关
 
+初学从[基础语法](#基础语法)开始。排查运行问题可直接看[并发](#并发)、[内存回收](#gc)与[断点调试](#dlv-调试)。
+
 ## 并发
 
 ### 1、GMP模型
@@ -194,7 +196,7 @@ func GetConfig() *Config {
 }
 ```
 
-#### 5.sync.Map线程安全nao
+#### 5.sync.Map并发安全的映射
 
 一个可以并发安全使用的map
 
@@ -266,44 +268,84 @@ func (q *MessageQueue) Dequeue() interface{} {
 
 ## 反射
 
+`reflect.TypeOf(x)` 查看动态类型，`reflect.ValueOf(x)` 读取值。修改变量时要传入指针并取 `Elem()`。下面的程序可以直接运行，结果为 `int false` 和 `true 42`。
 
+```go
+package main
+
+import (
+    "fmt"
+    "reflect"
+)
+
+func main() {
+    n := 7
+    fmt.Println(reflect.TypeOf(n), reflect.ValueOf(n).CanSet())
+    v := reflect.ValueOf(&n).Elem()
+    if v.CanSet() {
+        v.SetInt(42)
+    }
+    fmt.Println(v.CanSet(), n)
+}
+```
 
 ## GC
 
+从全局变量和活跃 goroutine 的栈等根开始，仍能通过引用找到的对象会保留。队列里未处理的任务、没有上限的缓存、一直等待读取的 goroutine 都可能持有大对象。
 
-
-
+排查内存增长时，在相近负载下取两份堆剖析。用 `inuse_space` 看采样时仍占用的空间，用 `alloc_space` 找累计分配量大的代码。后者增长并不代表泄漏。参阅 [Go GC 指南](https://go.dev/doc/gc-guide)。
 
 ## struct
 
+结构体赋值会复制字段。下面 `Name` 独立变化，两个 `Tags` 仍指向同一个底层数组。在函数内运行，输出 `a go`。
 
+```go
+type Note struct {
+    Name string
+    Tags []string
+}
+a := Note{Name: "a", Tags: []string{"draft"}}
+b := a
+b.Name = "b"
+b.Tags[0] = "go"
+fmt.Println(a.Name, a.Tags[0])
+```
 
-
+要单独修改标签，可以在赋值后先执行 `b.Tags = append([]string(nil), a.Tags...)`。
 
 ## Interface
 
+类型只要具备接口要求的方法就满足接口。下面的 `var _` 在编译期检查方法集。`Save` 使用指针接收者，因此赋给 `Saver` 的是 `*File`。
 
+```go
+type Saver interface {
+    Save() error
+}
+
+type File struct{}
+
+func (*File) Save() error { return nil }
+
+var _ Saver = (*File)(nil)
+```
+
+接口值包含动态类型和值。将一个空的 `*File` 赋给接口后，接口仍带有类型信息，与 `nil` 比较的结果为假。
 
 ## 常用包
 
+### sync
 
+互斥访问共享状态用 `Mutex`，等待一批任务完成用 `WaitGroup`，只执行一次初始化用 `Once`。并发章节给出了各自的示例。
 
+### math/big
 
-
-### 1、Sync
-
-
-
-### big
-
-
-
+需要超出 `int64` 范围的整数时，可以用 `n, ok := new(big.Int).SetString("18446744073709551616", 10)` 解析。先检查 `ok`。`new(big.Int).Add(n, n)` 把和写进新对象，`n.Add(n, n)` 会改动原值。
 ### os
 
 1.os.Args 获取命令行参数
 
 ```
-args[0]永远都是程序本身的路径,args[1:]包含所有参数。
+// os.Args[0] 是启动程序时使用的名称，os.Args[1:] 是传入的参数。
 
 
 for _, arg := range os.Args[1:] {
@@ -603,30 +645,32 @@ func main() {
 }
 ```
 
-### Context
+### context
 
+在调用边界传入 `ctx context.Context`。对可能阻塞的操作设置超时，并用 `defer cancel()` 释放关联资源。被调用方需要监听 `ctx.Done()`，或把上下文传给支持取消的 API。
 
+```go
+func wait(ctx context.Context, ready <-chan struct{}) error {
+    select {
+    case <-ready:
+        return nil
+    case <-ctx.Done():
+        return ctx.Err()
+    }
+}
+```
 
 ### flag
 
-
+用 `port := flag.Int("port", 8080, "监听端口")` 定义参数，调用 `flag.Parse()` 后读取 `*port`。命令行传入 `-port 9000` 时应读到 `9000`。
 
 ### log
 
+`log.Printf` 适合记录一次失败并继续处理。`log.Fatal` 会调用 `os.Exit(1)`，跳过尚未执行的 `defer`。需要关闭文件或回滚时，让内部函数返回错误，在入口统一处理。
 
+### io
 
-
-
-### IO
-
-
-
-
-
-
-
-
-
+用 `n, err := io.Copy(dst, src)` 流式复制，检查 `err` 和实际字节数 `n`。它不会替调用方关闭文件。若 `dst` 是 `bufio.Writer`，返回前还要检查 `Flush()` 的错误。
 ## 常用
 
 ### 1、调试显示代码位置
@@ -714,55 +758,9 @@ upx
 go build -ldflags="-s -w" -o main main.go && upx -9 main
 ```
 
-### 8、go mod
+### 8、定位模块依赖来源
 
-```
-go mod download
-```
-
-> 下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）
-
-```
-go mod edit
-```
-
-> 编辑go.mod文件
-
-```
-go mod graph
-```
-
-> 打印模块依赖图
-
-```
-go mod init
-```
-
-> 初始化当前文件夹, 创建go.mod文件
-
-```
-go mod tidy 
-```
-
-> 增加缺少的module，删除无用的module
-
-```
-go mod vendor
-```
-
-> 将依赖复制到vendor下
-
-```
-go mod verify
-```
-
-> 校验依赖
-
-```
-go mod why 
-```
-
-> 解释为什么需要依赖
+先用 `go list -m all` 查询选中的模块版本，再用 `go mod why -m 模块路径` 找最短引用链。要查看是哪个依赖声明了某个版本，可以在 `go mod graph` 中按模块路径过滤。调整后复查 `git diff -- go.mod go.sum`。
 
 ### 9、交叉编译
 
@@ -806,7 +804,7 @@ source /etc/profile
 
 ## 基础语法
 
-###### 1、第一个程序
+### 1、第一个程序
 
 ```
 vim hello.go
@@ -824,7 +822,7 @@ go run hello.go
 
 > func main() 是程序开始执行的函数。main 函数是每一个可执行程序所必须包含的，一般来说都是在启动后第一个执行的函数（如果有 init() 函数则会先执行该函数）。
 
-###### 2、声明
+### 2、声明
 
 ```
 var a int = 10
@@ -854,7 +852,7 @@ var (
 const identifier [type] = value
 ```
 
-###### 3、字符串相关操作
+### 3、字符串相关操作
 
 ```
 // 拼接
@@ -868,7 +866,7 @@ var target_url=fmt.Sprintf(url,stockcode,enddate)
 fmt.Println(target_url)
 ```
 
-###### 4、运算符
+### 4、运算符
 
 | 运算符                | 描述               |
 | --------------------- | ------------------ |
@@ -894,7 +892,7 @@ B = 0000 1101
 | <<       | 左移运算符，左移n位就是乘以2的n次方。把<<左边的运算数的各二进位全部左移若干位。 | A<<2=240，1111 0000 |
 | >>       | 右移运算符，右移n位就是除以2的n次方。把>>左边的运算数的各二进位全部右移若干位。 | A>>2=15，0000 1111  |
 
-###### 5、条件语句、循环语句
+### 5、条件语句、循环语句
 
 ```
 if a < 20 {
@@ -983,7 +981,7 @@ for {
 }
 ```
 
-###### 6、指针
+### 6、指针
 
 > 一个指针变量指向一个值的内存地址
 
@@ -1009,7 +1007,7 @@ fmt.Printf("*ip 变量的值：%d\n", *ip)
 // 20
 ```
 
-###### 7、函数
+### 7、函数
 
 ```
 func max(num1, num2 int) int {
@@ -1057,7 +1055,7 @@ func getSequence() func() int {
 }
 ```
 
-###### 8、结构体
+### 8、结构体
 
 ```
 type Books struct {
@@ -1077,7 +1075,7 @@ func main(){
 }
 ```
 
-###### 9、切片 Slice
+### 9、切片 Slice
 
 ```
 var slice1 []type = make([]type, length, capacity)
@@ -1113,7 +1111,7 @@ slice = append(slice[:index], slice[index+1:]...)
 slice = append(slice[:index1], slice[index2:]...)
 ```
 
-###### 10、范围 Range
+### 10、范围 Range
 
 ```
 nums := []int{2, 3, 4}
@@ -1122,7 +1120,7 @@ for k, v := range nums {
 }
 ```
 
-###### 11、集合 Map
+### 11、集合 Map
 
 ```
 var map_variable map[key_data_type]value_data_type
@@ -1137,7 +1135,7 @@ countryCapitalMap [ "Italy" ] = "罗马"
 delete(countryCapitalMap, "France")
 ```
 
-###### 12、类型转换
+### 12、类型转换
 
 ```
 var sum int = 17
@@ -1150,7 +1148,7 @@ var b int32
 b = int32(a)
 ```
 
-###### 13、错误处理
+### 13、错误处理
 
 ```
 type error interface {
@@ -1200,7 +1198,7 @@ func main() {
 }
 ```
 
-###### 14、并发
+### 14、并发
 
 > goroutine 是轻量级线程，goroutine 的调度是由 Golang 运行时进行管理的。同一个程序中的所有 goroutine 共享同一个地址空间。
 
@@ -1225,7 +1223,7 @@ func main() {
 }
 ```
 
-###### 15、通道（channel）
+### 15、通道（channel）
 
 > 通道是用来传递数据的一个数据结构，通道可用于两个goroutine之间通过传递一个指定类型的值来同步运行和通讯。操作符<-用于指定通道的方向，发送或接受。如果未指定方向，则为双向通道。
 
@@ -1304,14 +1302,14 @@ GODEBUG=1 make
 ### 3、通过dlv运行程序
 
 ```
-/opt/go/bin/dlv exec ./bin/containerd --headless --listen 0.0.0.0:2345 --api-version 2
+/opt/go/bin/dlv exec ./bin/containerd --headless --listen 127.0.0.1:2345 --api-version 2
 ```
 
 ### 4、配置vscode
 
-```
-lauch.json
+`.vscode/launch.json` 示例，使用本机调试端口。
 
+```json
 {
     "version": "0.2.0",
     "configurations": [
@@ -1330,10 +1328,12 @@ lauch.json
                 "maxArrayValues": 64,
                 "maxStructFields": -1
             },
-            "host": "192.168.0.127"
+            "host": "127.0.0.1"
         }
     ]
 }
 ```
 
-### 5、vscode F5 启用调试
+### 5、在 VS Code 中按 F5 调试
+
+在会执行到的位置设置断点。若断点显示灰色，先确认编译时源码路径和编辑器中的文件对应，再检查运行的二进制是否来自同一次构建。结束后关闭调试服务。

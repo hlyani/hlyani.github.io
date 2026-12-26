@@ -1,111 +1,36 @@
-# 将 home 目录空间扩容到根目录
+# 从 /home 调整空间给根目录
 
-##### 1、查看
+先区分文件系统的可用空间和卷组的空闲空间。`df` 中 `/home` 有剩余空间，不代表可以直接分配给根逻辑卷。
 
-```
-df -h
-```
+## 确认实际布局
 
-##### 2、取消挂载
-
-```
-[root@localhost ~]# umount /home/
-```
-
-##### 3、删除逻辑卷
-
-```
-[root@localhost ~]# lvremove /dev/mapper/centos-home
-Do you really want to remove active logical volume centos/home? [y/n]: y
-  Logical volume "home" successfully removed
+```bash
+findmnt -T /
+findmnt -T /home
+df -hT / /home
+lsblk -f
+sudo vgs
+sudo lvs -o vg_name,lv_name,lv_size,lv_path
 ```
 
-##### 4、扩容 root 的逻辑卷
+如果两次 `findmnt` 返回同一个挂载点，`/home` 只是根文件系统中的目录。先排查空间占用，不要尝试移除逻辑卷。如果是两个卷，核对它们是否属于同一个卷组。
 
-```
-# lvextend -l 100%FREE /dev/mapper/centos-root
+## 根据 VFree 选择方案
 
-[root@localhost ~]# lvextend -L +120G  /dev/mapper/centos-root
-  Size of logical volume centos/root changed from 50.00 GiB (12800 extents) to 170.00 GiB (43520 extents).
-  Logical volume centos/root successfully resized.
-```
+| 场景 | 处理 |
+| --- | --- |
+| 根卷所在 VG 空间充足 | 从 VG 分配空间，不需要动 `/home`。逻辑卷与文件系统都要扩大 |
+| VG 空间不足，可以增加存储 | 优先扩展卷组，再按需增加根卷容量 |
+| 只能从独立的 XFS 家目录取空间 | XFS 不支持直接缩小。需要停机窗口、独立备份、恢复演练以及重建计划 |
 
-##### 5、对挂载目录在线扩容
+## 复盘原来的容量分配
 
-```
-[root@localhost ~]# xfs_growfs /dev/mapper/centos-root
-meta-data=/dev/mapper/centos-root isize=512    agcount=4, agsize=3276800 blks
-         =                       sectsz=512   attr=2, projid32bit=1
-         =                       crc=1        finobt=0 spinodes=0
-data     =                       bsize=4096   blocks=13107200, imaxpct=25
-         =                       sunit=0      swidth=0 blks
-naming   =version 2              bsize=4096   ascii-ci=0 ftype=1
-log      =internal               bsize=4096   blocks=6400, version=2
-         =                       sectsz=512   sunit=0 blks, lazy-count=1
-realtime =none                   extsz=4096   blocks=0, rtextents=0
-data blocks changed from 13107200 to 44564480
-```
+旧例中 `centos-root` 从 50 GiB 增加到 170 GiB，增量为 120 GiB。另有 4 GiB swap，重建后的 `centos-home` 约 47 GiB。若把所有空闲空间分配给根卷，就没有空间重建家目录。
 
-##### 6、重新创建 home 的逻辑卷
+1. 变更前记录 `/etc/fstab`、卷路径、UUID 和挂载参数。需要重建时，先在独立介质验证备份可以恢复用户文件、属主、ACL 和扩展属性。停止写入并确认家目录无人使用。
+2. 根据现有卷类型制定变更步骤。删除逻辑卷或重新格式化都会丢失原数据。仅卸载不会释放 VG 空间。
+3. 根卷扩大后，对已挂载的 XFS 根文件系统使用 `xfs_growfs /` 扩展文件系统。其他文件系统需使用各自的工具。
+4. 若重建了家目录，核对新 UUID 与持久挂载配置。确认 `/home` 已挂载到正确的新卷再恢复数据，避免把备份写进根卷。
+5. 用 `findmnt --verify` 检查挂载配置，重跑开头的查询并验证普通用户能登录、读写原文件。
 
-```
-[root@localhost ~]# lvcreate -L 47G -n home centos
-  Logical volume "home" created.
-[root@localhost ~]# mkfs.xfs  /dev/mapper/centos-home
-meta-data=/dev/mapper/centos-home isize=512    agcount=4, agsize=3080192 blks
-         =                       sectsz=512   attr=2, projid32bit=1
-         =                       crc=1        finobt=0, sparse=0
-data     =                       bsize=4096   blocks=12320768, imaxpct=25
-         =                       sunit=0      swidth=0 blks
-naming   =version 2              bsize=4096   ascii-ci=0 ftype=1
-log      =internal log           bsize=4096   blocks=6016, version=2
-         =                       sectsz=512   sunit=0 blks, lazy-count=1
-realtime =none                   extsz=4096   blocks=0, rtextents=0
-[root@localhost ~]# mount  /dev/mapper/centos-home  /home
-[root@localhost ~]# df -h
-文件系统                 容量  已用  可用 已用% 挂载点
-/dev/mapper/centos-root  170G  899M  170G    1% /
-devtmpfs                  63G     0   63G    0% /dev
-tmpfs                     63G     0   63G    0% /dev/shm
-tmpfs                     63G  9.5M   63G    1% /run
-tmpfs                     63G     0   63G    0% /sys/fs/cgroup
-/dev/sda2               1014M  135M  880M   14% /boot
-/dev/sda1                200M  9.8M  191M    5% /boot/efi
-tmpfs                     13G     0   13G    0% /run/user/0
-/dev/mapper/centos-home   47G   33M   47G    1% /home
-```
-
-##### 7、查看
-
-```
-[root@localhost ~]# lsblk 
-NAME            MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
-sda               8:0    0   223G  0 disk 
-├─sda1            8:1    0   200M  0 part /boot/efi
-├─sda2            8:2    0     1G  0 part /boot
-└─sda3            8:3    0 221.8G  0 part 
-  ├─centos-root 253:0    0   170G  0 lvm  /
-  ├─centos-swap 253:1    0     4G  0 lvm  [SWAP]
-  └─centos-home 253:2    0    47G  0 lvm  /home
-sdb               8:16   0   8.9T  0 disk 
-sdc               8:32   0   8.9T  0 disk
-```
-
-##### 8、检查 /etc/fstab 挂载信息
-
-```
-cat /etc/fstab 
-
-#
-# /etc/fstab
-# Created by anaconda on Thu Dec 12 10:05:59 2019
-#
-# Accessible filesystems, by reference, are maintained under '/dev/disk'
-# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info
-#
-/dev/mapper/centos-root /                       xfs     defaults        0 0
-UUID=90a54835-7cf0-4519-8b13-ff7b4a6076a7 /boot                   xfs     defaults        0 0
-/dev/mapper/centos-home /home                   xfs     defaults        0 0
-#/dev/mapper/centos-swap swap                    swap    defaults        0 0
-```
-
+参阅[LVM 术语与卷管理](lvm.md)和 [Red Hat 的 XFS 扩容说明](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_file_systems/increasing-the-size-of-an-xfs-file-system_managing-file-systems)。

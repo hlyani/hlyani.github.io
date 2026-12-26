@@ -1,6 +1,8 @@
 # Flask 相关
 
-[flask 官网文档]( https://dormousehole.readthedocs.io/en/latest/ )
+在项目目录执行 `flask --app app routes` 可以核对路径和 HTTP 方法，其中 `app` 替换为实际模块名。出现 404 时检查路由前缀，405 时核对请求方法。调试服务器只用于本地开发。
+
+[Flask 官方文档](https://flask.palletsprojects.com/) · [中文资料](https://dormousehole.readthedocs.io/en/latest/)
 
 [Flask 教程]( https://www.w3cschool.cn/flask/ ) 
 
@@ -166,21 +168,9 @@ def  index():
 
 ### 6、request 对象
 
-###### layout.html
+沿用第 4 节的 `layout.html`，把下面的登录表单放在同一个 `templates` 目录中。
 
-{% raw %}
-```
-<!doctype html>
-<title>Hello Sample</title>
-<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
-<div class="page">
-{% block body %}
-{% endblock %}
-</div>
-```
-{% endraw %}
-
-###### login.html
+#### login.html
 
 {% raw %}
 ```

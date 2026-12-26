@@ -1,213 +1,69 @@
-# Python logging模块
+# Python logging 日志配置
 
-## 一、介绍
+日志没有输出时，先看记录器是否接收这个级别，再看各处理器的过滤条件。日志重复时，检查同一个处理器是否被多次添加，以及消息是否继续传播给根记录器。
 
-##### 1、日志级别
+## 日志级别与默认输出
 
-> 日志一共分成5个等级，从低到高分别是：NOTSET < DEBUG < INFO < WARNING < ERROR < CRITICAL。
-
-* DEBUG：详细的信息，通常只出现在诊断问题上
-* INFO：确认一切按预期运行
-* WARNING：一个迹象表明，一些意想不到的事情发生了，或表明一些问题在不久的将来(例如：磁盘空间低)。这个软件还能按预期工作。
-* ERROR：更严重的问题，软件没能执行一些功能
-* CRITICAL：一个严重的错误,这表明程序本身可能无法继续运行
-
-> 这5个等级，也分别对应5种打日志的方法： debug 、info 、warning 、error 、critical。默认的是WARNING，当在WARNING或之上时才被跟踪。
-
-> 既要把日志输出到控制台， 还要写入日志文件
-> 这就需要一个叫作Logger 的对象来帮忙，下面将对他进行详细介绍，现在这里先学习怎么实现把日志既要输出到控制台又要输出到文件的功能。
-
-## 二、使用
-
-##### 1、第一步，创建一个logger  
-```python
-import logging  
-
-logger = logging.getLogger()  
-logger.setLevel(logging.INFO)    # Log等级总开关  
-```
-
-##### 2、第二步，创建一个handler，用于写入日志文件  
-```
-logfile = './log/logger.txt'  
-fh = logging.FileHandler(logfile, mode='w')  
-fh.setLevel(logging.DEBUG)   # 输出到file的log等级的开关  
-```
-
-##### 3、第三步，再创建一个handler，用于输出到控制台  
-```
-ch = logging.StreamHandler()  
-ch.setLevel(logging.WARNING)   # 输出到console的log等级的开关  
-```
-
-##### 4、第四步，定义handler的输出格式  
-```
-formatter = logging.Formatter("%(asctime)s - %(filename)s[line:%(lineno)d] - %(levelname)s: %(message)s")  
-fh.setFormatter(formatter)  
-ch.setFormatter(formatter)  
-```
-
-##### 5、第五步，将logger添加到handler里面  
-```
-logger.addHandler(fh)  
-logger.addHandler(ch)
-```
-
-## 三、日志
-```
-logger.debug('this is a logger debug message')  
-logger.info('this is a logger info message')  
-logger.warning('this is a logger warning message')  
-logger.error('this is a logger error message')  
-logger.critical('this is a logger critical message')  
-
-日志格式说明
-logging.basicConfig函数中，可以指定日志的输出格式format，这个参数可以输出很多有用的信息，如下所示：
-
-%(levelno)s: 打印日志级别的数值
-%(levelname)s: 打印日志级别名称
-%(pathname)s: 打印当前执行程序的路径，其实就是sys.argv[0]
-%(filename)s: 打印当前执行程序名
-%(funcName)s: 打印日志的当前函数
-%(lineno)d: 打印日志的当前行号
-%(asctime)s: 打印日志的时间
-%(thread)d: 打印线程ID
-%(threadName)s: 打印线程名称
-%(process)d: 打印进程ID
-%(message)s: 打印日志信息
-
-我在工作中给的常用格式在前面已经看到了。就是：
-format='%(asctime)s - %(filename)s[line:%(lineno)d] - %(levelname)s: %(message)s'
-```
-
-##### 1、简单的将日志打印到屏幕
+常用级别从低到高是 `DEBUG`、`INFO`、`WARNING`、`ERROR`、`CRITICAL`。非根记录器设为 `NOTSET` 时，沿父级查找有效级别。以下示例分别在新的 Python 进程中运行，避免上一段的配置干扰结果。
 
 ```python
 import logging
 
-logging.debug('This is debug message')
-logging.info('This is info message')
-logging.warning('This is warning message')
-
-屏幕上打印:
-WARNING:root:This is warning message
+logging.debug("调试")
+logging.info("启动")
+logging.warning("空间不足")
 ```
 
-##### 2、通过logging.basicConfig函数对日志的输出格式及方式做相关配置
+在未配置过日志的普通脚本中，只会在标准错误流看到 `WARNING:root:空间不足`。
 
-```python
-import logging
+## 同时写文件和控制台
 
-logging.basicConfig(level=logging.DEBUG,
-                format='%(asctime)s %(filename)s[line:%(lineno)d] %(levelname)s %(message)s',
-                datefmt='%a, %d %b %Y %H:%M:%S',
-                filename='myapp.log',
-                filemode='w')
-    
-logging.debug('This is debug message')
-logging.info('This is info message')
-logging.warning('This is warning message')
-
-./myapp.log文件中内容为:
-Sun, 24 May 2009 21:48:54 demo2.py[line:11] DEBUG This is debug message
-Sun, 24 May 2009 21:48:54 demo2.py[line:12] INFO This is info message
-Sun, 24 May 2009 21:48:54 demo2.py[line:13] WARNING This is warning message
-
-logging.basicConfig函数各参数:
-filename: 指定日志文件名
-filemode: 和file函数意义相同，指定日志文件的打开模式，'w'或'a'
-format: 指定输出的格式和内容，format可以输出很多有用信息，如上例所示:
- %(levelno)s: 打印日志级别的数值
- %(levelname)s: 打印日志级别名称
- %(pathname)s: 打印当前执行程序的路径，其实就是sys.argv[0]
- %(filename)s: 打印当前执行程序名
- %(funcName)s: 打印日志的当前函数
- %(lineno)d: 打印日志的当前行号
- %(asctime)s: 打印日志的时间
- %(thread)d: 打印线程ID
- %(threadName)s: 打印线程名称
- %(process)d: 打印进程ID
- %(message)s: 打印日志信息
-datefmt: 指定时间格式，同time.strftime()
-level: 设置日志级别，默认为logging.WARNING
-stream: 指定将日志的输出流，可以指定输出到sys.stderr,sys.stdout或者文件，默认输出到sys.stderr，当stream和filename同时指定时，stream被忽略
-```
-
-##### 3、将日志同时输出到文件和屏幕
-
-```python
-import logging
-
-logging.basicConfig(level=logging.DEBUG,
-                format='%(asctime)s %(filename)s[line:%(lineno)d] %(levelname)s %(message)s',
-                datefmt='%a, %d %b %Y %H:%M:%S',
-                filename='myapp.log',
-                filemode='w')
-```
-
-```
-定义一个StreamHandler，将INFO级别或更高的日志信息打印到标准错误，并将其添加到当前的日志处理对象
-
-console = logging.StreamHandler()
-console.setLevel(logging.INFO)
-formatter = logging.Formatter('%(name)-12s: %(levelname)-8s %(message)s')
-console.setFormatter(formatter)
-logging.getLogger('').addHandler(console)
-
-logging.debug('This is debug message')
-logging.info('This is info message')
-logging.warning('This is warning message')
-
-屏幕上打印:
-root        : INFO     This is info message
-root        : WARNING  This is warning message
-
-./myapp.log文件中内容为:
-Sun, 24 May 2009 21:48:54 demo2.py[line:11] DEBUG This is debug message
-Sun, 24 May 2009 21:48:54 demo2.py[line:12] INFO This is info message
-Sun, 24 May 2009 21:48:54 demo2.py[line:13] WARNING This is warning message
-```
-
-##### 4、logging之日志回滚
+只写文件时可使用 `logging.basicConfig(filename="myapp.log", level=logging.INFO)`。需要两个输出目标或按大小轮转时，使用处理器。以下示例将调试信息写入文件，控制台仅显示警告及以上级别。
 
 ```python
 import logging
 from logging.handlers import RotatingFileHandler
 
-定义一个RotatingFileHandler，最多备份5个日志文件，每个日志文件最大10M
+logger = logging.getLogger("notes")
+logger.setLevel(logging.DEBUG)
+logger.propagate = False
 
-Rthandler = RotatingFileHandler('myapp.log', maxBytes=10*1024*1024,backupCount=5)
-Rthandler.setLevel(logging.INFO)
-formatter = logging.Formatter('%(name)-12s: %(levelname)-8s %(message)s')
-Rthandler.setFormatter(formatter)
-logging.getLogger('').addHandler(Rthandler)
+file_log = RotatingFileHandler(
+    "notes.log", maxBytes=10 * 1024 * 1024, backupCount=5, encoding="utf-8"
+)
+file_log.setLevel(logging.DEBUG)
+console = logging.StreamHandler()
+console.setLevel(logging.WARNING)
+formatter = logging.Formatter(
+    "%(asctime)s %(filename)s:%(lineno)d %(levelname)s %(message)s"
+)
+for handler in (file_log, console):
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
 
-从上例和本例可以看出，logging有一个日志处理的主对象，其它处理方式都是通过addHandler添加进去的。
-logging的几种handle方式如下：
-
-logging.StreamHandler: 日志输出到流，可以是sys.stderr、sys.stdout或者文件
-logging.FileHandler: 日志输出到文件
-
-日志回滚方式，实际使用时用RotatingFileHandler和TimedRotatingFileHandler
-logging.handlers.BaseRotatingHandler
-logging.handlers.RotatingFileHandler
-logging.handlers.TimedRotatingFileHandler
-
-logging.handlers.SocketHandler: 远程输出日志到TCP/IP sockets
-logging.handlers.DatagramHandler:  远程输出日志到UDP sockets
-logging.handlers.SMTPHandler:  远程输出日志到邮件地址
-logging.handlers.SysLogHandler: 日志输出到syslog
-logging.handlers.NTEventLogHandler: 远程输出日志到Windows NT/2000/XP的事件日志
-logging.handlers.MemoryHandler: 日志输出到内存中的制定buffer
-logging.handlers.HTTPHandler: 通过"GET"或"POST"远程输出到HTTP服务器
-
-由于StreamHandler和FileHandler是常用的日志处理方式，所以直接包含在logging模块中，而其他方式则包含在logging.handlers模块中，
+logger.debug("准备数据")
+logger.info("服务就绪")
+logger.warning("空间不足")
 ```
 
-##### 5、通过logging.config模块配置日志
-```
-vim logger.conf
+在空目录中首次运行，`notes.log` 应有三行，终端只有一行。文件按 10 MiB 轮转，最多保留 5 个备份。把 `logger` 的级别调到 `INFO` 后，文件处理器即使仍是 `DEBUG` 也看不到调试记录。
 
+## 字段与处理器速查
+
+| 需求 | 格式字段或处理器 |
+| --- | --- |
+| 时间、日志级别、消息 | `%(asctime)s`、`%(levelname)s`、`%(message)s` |
+| 记录器、文件、函数、行号 | `%(name)s`、`%(pathname)s`、`%(funcName)s`、`%(lineno)d` |
+| 线程与进程 | `%(threadName)s`、`%(thread)d`、`%(process)d` |
+| 标准错误流或单个文件 | `StreamHandler`、`FileHandler` |
+| 按大小或按时间轮转 | `RotatingFileHandler`、`TimedRotatingFileHandler` |
+| 系统日志、缓冲或队列 | `SysLogHandler`、`MemoryHandler`、`QueueHandler` |
+
+## 用配置文件切换输出方式
+
+将下面的配置另存为 `logger.conf`。`example01` 写普通文件，`example02` 写轮转文件。分开路径可以避免两个处理器同时管理同一个文件。
+
+```ini
 [loggers]
 keys=root,example01,example02
 
@@ -244,7 +100,7 @@ args=('myapp.log', 'a')
 class=handlers.RotatingFileHandler
 level=INFO
 formatter=form02
-args=('myapp.log', 'a', 10*1024*1024, 5)
+args=('rotating.log', 'a', 10*1024*1024, 5)
 
 [formatters]
 keys=form01,form02
@@ -256,32 +112,20 @@ datefmt=%a, %d %b %Y %H:%M:%S
 [formatter_form02]
 format=%(name)-12s: %(levelname)-8s %(message)s
 datefmt=
-
-上例3：
-
-import logging
-import logging.config
-
-logging.config.fileConfig("logger.conf")
-logger = logging.getLogger("example01")
-
-logger.debug('This is debug message')
-logger.info('This is info message')
-logger.warning('This is warning message')
-
-上例4：
-
-import logging
-import logging.config
-
-logging.config.fileConfig("logger.conf")
-logger = logging.getLogger("example02")
-
-logger.debug('This is debug message')
-logger.info('This is info message')
-logger.warning('This is warning message')
 ```
 
-##### 6、logging是线程安全的
+```python
+import logging
+import logging.config
 
-http://blog.csdn.net/yatere/article/details/6655445
+logging.config.fileConfig("logger.conf", disable_existing_loggers=False)
+for name in ("example01", "example02"):
+    logger = logging.getLogger(name)
+    logger.debug("debug")
+    logger.info("info")
+    logger.warning("warning")
+```
+
+在空目录中运行，`myapp.log` 应有三行，`rotating.log` 有两行。不要加载不可信的日志配置。多个进程写同一个轮转文件时，可改成通过队列交给单个进程写入。
+
+[Python 日志实践](https://docs.python.org/zh-cn/3/howto/logging-cookbook.html) · [原始笔记参考](http://blog.csdn.net/yatere/article/details/6655445)

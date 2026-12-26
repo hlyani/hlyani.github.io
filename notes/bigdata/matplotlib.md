@@ -1,5 +1,7 @@
 # matplotlib 相关
 
+无图形界面的服务器上可直接用 `fig.savefig("plot.png", dpi=150, bbox_inches="tight")` 保存图形。批量绘图后调用 `plt.close(fig)`。若也需要弹窗显示，先保存再调用 `show()`。
+
 ## 一、matplotlib简介
 
 > matplotlib 是python最著名的绘图库，它提供了一整套和matlab相似的命令API，十分适合交互式地行制图。而且也可以方便地将它作为绘图控件，嵌入GUI应用程序中。
@@ -21,7 +23,7 @@ plt.bar(X, +Y1, facecolor='#9999ff', edgecolor='white')
 
 [绘制折线图教程](http://www.jb51.net/article/104916.htm)
 
-##### 1、line chart
+### 1、line chart
 
 ```
 import numpy as np
@@ -40,7 +42,7 @@ plt.ylabel('y')
 plt.show()
 ```
 
-##### 2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：
+### 2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：
 
 ```
 import numpy as np
@@ -70,7 +72,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
      10: ‘center'
 ```
 
-##### 3、线的样式
+### 3、线的样式
 
 * 颜色
   plot方法的关键字参数color(或c)用来设置线的颜色。可取值为：
@@ -180,7 +182,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
   ```
 
 
-##### 4、创建图表
+### 4、创建图表
 ```
 plt.figure(1)
 ```
@@ -204,7 +206,7 @@ rects1 =plt.bar(left = x1,height = y1,color=('g'),label=(('no1')),width = 0.5,al
 #rects2 =plt.bar(left = (1),height = (1),color=('r'),label=(('no2')),width = 0.2,align="center",yerr=0.000001)
 ```
 
-##### 5、直方图上显示具体数字（自动编号）
+### 5、直方图上显示具体数字（自动编号）
 
 ```
 def autolabel(rects):
@@ -215,7 +217,7 @@ autolabel(rects1)
 #autolabel(rects2)
 ```
 
-##### 6、直方图脚注
+### 6、直方图脚注
 
 ```
 plt.xticks(x1,('a','b','c'))
@@ -230,7 +232,7 @@ plt.legend()
 plt.show()
 ```
 
-##### 7、实例
+### 7、实例
 
 ```
 # -*- coding: UTF-8 -*-
@@ -255,4 +257,3 @@ plt.title('my Graph')
 plt.legend()
 plt.show()
 ```
-

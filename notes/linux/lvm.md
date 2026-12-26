@@ -1,5 +1,7 @@
 # LVM 逻辑卷相关
 
+`pvs` 看底层设备，`vgs` 看卷组剩余空间，`lvs` 看逻辑卷分配。再用 `df -hT` 对照文件系统容量。需要把家目录空间让给根卷时参看[根卷扩容案例](root_extend.md)。
+
 ## 一、常用命令
 
 ```
@@ -96,7 +98,7 @@ mount /dev/mapper/centos-home /home
 
 >  首先确定系统中是否安装了lvm工具：rpm –qa|grep lvm
 
-###### 1、 创建分区
+### 1、 创建分区
 
 使用分区工具（如：fdisk等）创建LVM分区，方法和创建其他一般分区的方式是一样的，区别仅仅是LVM的分区类型为8e。
 
@@ -146,7 +148,7 @@ echo 'UUID=a5d3a67a-aad4-4eea-91ce-1b1fc56ffe9f  /home/hl ext4 defaults 0 0' >/e
 mount -a
 ```
 
-###### 2、开机挂载及 /etc/fstab 格式
+### 2、开机挂载及 /etc/fstab 格式
 
 > 当我们在挂载磁盘的时候，除了利用磁盘的代号之外 (/dev/hdxx) 也可以直接利用磁盘的 label 来作为挂载的磁盘挂载点喔！基本上， 就是那个 /etc/fstab 档案的设定,Label 来做为磁盘挂载的依据， 这样有好有坏：
 > 优点：不论硬盘代号怎么变，不论您将硬盘插在那个 IDE 接口 (IDE1 或 IDE2 或 master 或 slave 等)，由于系统是透过 Label ，所以，磁盘插在那个接口将不会有影响。
@@ -184,7 +186,7 @@ LABEL=/       /          ext3     defaults   1     1  （以标头名称挂载�
 > 是否以 fsck 检验扇区：
 >      开机的过程中，系统预设会以 fsck 检验我们的 partition 内的 filesystem 是否完整 (clean)。 不过，某些 filesystem 是不需要检验的，例如虚拟内存 swap ，或者是特殊档案系统， 例如 /proc 与 /sys 等等。所以，在这个字段中，我们可以设定是否要以 fsck 检验该 filesystem 喔。 0 是不要检验， 1 是要检验， 2 也是要检验，不过 1 会比较早被检验啦！ 一般来说，根目录设定为 1 ，其它的要检验的 filesystem 都设定为 2 就好了。
 
-###### 3、其他操作
+### 3、其他操作
 
 ```
 1、增加逻辑卷的大小
@@ -208,7 +210,7 @@ ln -s /dev/myVG/myLV /home/hl
 umount /home/hl
 ```
 
-###### 4、扩展根目录逻辑卷
+### 4、扩展根目录逻辑卷
 
 ```
 pvcreate /dev/sdb
@@ -216,4 +218,3 @@ vgextend cenots /dev/sdb
 lvextend -l +100%FREE /dev/centos/root
 xfs_growfs /dev/centos/root
 ```
-

@@ -1,10 +1,12 @@
 # cobbler 相关
 
+使用独立的 PXE 测试网段，确认只有预期的 DHCP 服务应答。先用一台空白虚拟机检查分配的地址、启动文件与安装源。自动安装可能清空磁盘，旧环境的防护设置不适合照搬。
+
 ![cobbler](../../imgs/cobbler.png)
 
 ## 一、关闭selinux
 
-##### 1、修改配置
+### 1、修改配置
 ```
 vim /etc/selinux/config
 
@@ -12,7 +14,7 @@ vim /etc/selinux/config
 #SELINUXTYPE=targeted
 SELINUX=disabled
 ```
-##### 2、配置生效
+### 2、配置生效
 ```
 setenforce 0
 ```
@@ -22,18 +24,18 @@ systemctl stop firewalld
 systemctl disable firewalld
 ```
 ## 三、安装Cobbler
-##### 1.安装最新的epel库
+### 1.安装最新的epel库
 ```
 #rpm -Uvh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm
 rpm -ivh http://mirrors.aliyun.com/epel/epel-release-latest-7.noarch.rpm
 ```
-##### 2.安装Cobbler以及相关的包
+### 2.安装Cobbler以及相关的包
 ```
 #yum install cobbler cobbler-web pykickstart xinetd dhcp dnsmasq syslinux -y
 
 yum install cobbler cobbler-web pykickstart xinetd dhcp httpd tftp -y
 ```
-##### 3.启动Cobbler及其他服务
+### 3.启动Cobbler及其他服务
 ```
 systemctl enable cobblerd
 systemctl start cobblerd
@@ -46,14 +48,14 @@ systemctl start xinetd
 
 ##四、配置Cobbler
 
-##### 1、设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令
+### 1、设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令
 ```
 openssl passwd -1
 
 生成系统的root用户密码
 $1$Ve0a/FjX$GmL.ZpJYdvFPoYdpT1Zqb1
 ```
-##### 2、修改/etc/cobbler/settings配置
+### 2、修改/etc/cobbler/settings配置
 ```
 vim /etc/cobbler/settings
 
@@ -64,12 +66,12 @@ next_server: 172.168.50.30（主机名）
 pxe_just_once: 1
 server: 172.168.50.30（主机名）
 ```
-##### 3、修改/etc/xinetd.d/tftp配置
+### 3、修改/etc/xinetd.d/tftp配置
 ```
 vim /etc/xinetd.d/tftp
 disable = no
 ```
-##### 4、修改/etc/cobbler/dhcp.template配置
+### 4、修改/etc/cobbler/dhcp.template配置
 ```
 subnet 172.18.50.0 netmask 255.255.255.0 {
      option routers             172.18.50.254;  #网关
@@ -94,7 +96,7 @@ subnet 172.18.50.0 netmask 255.255.255.0 {
 
 }
 ```
-##### 5、修改/etc/cobbler/dnsmasq.template配置一个简单的DHCP server
+### 5、修改/etc/cobbler/dnsmasq.template配置一个简单的DHCP server
 ```
 vim /etc/cobbler/dnsmasq.template
 
@@ -112,11 +114,11 @@ dhcp-boot=net:ia64,$elilo
 ```
 $insert_cobbler_system_definitions
 
-##### 6、检查及同步Cobbler
+### 6、检查及同步Cobbler
 ```
 systemctl restart cobblerd
 ```
-##### 7、其他问题
+### 7、其他问题
 ```
 cobbler check (这个命令帮助检测Cobbler配置目前仍然存在的问题，根据提示修改这些问题，然后重启cobbler即可)
 

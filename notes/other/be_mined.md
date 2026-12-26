@@ -1,5 +1,9 @@
 # 记一次被挖矿
 
+这篇是一次异常负载的现场记录。发现类似情况时，先隔离受影响的主机，保存进程、连接、定时任务和登录日志，记录时间线。仅结束高占用进程无法确认主机已恢复可信状态。
+
+## 从 top 查看 CPU 占用
+
 ```
 [root@hl tmp]# top
 top - 09:56:29 up 29 days, 20:47,  4 users,  load average: 96.61, 96.79, 96.79
@@ -17,6 +21,8 @@ KiB Swap:        0 total,        0 free,        0 used. 81065032 avail Mem
 17785 HwHiAiU+  20   0 4943540   4.7g   2056 S 188.5  3.7 259641:55 cnrig      
 ```
 
+## 核对高占用进程
+
 ```
 [root@hl tmp]# ps -ef|grep cnrig
 HwHiAiU+   770     1 99 Nov08 ?        131-17:08:04 ./cnrig -o 94.130.12.27:80 -u 84kGKA9ehor2p2EeEogxnTeBm2kJi9DUP6uMHnohQmhqDZN3LNQxSVv2cZ5fLaFVaJK1c9rEnBuEbCWhN2kQVnFJ9KSk2wk -p voltage -B
@@ -28,8 +34,9 @@ root     20375  3809  0 09:56 pts/0    00:00:00 grep --color=auto cnrig
 HwHiAiU+ 26479     1 99 Nov19 ?        47-11:45:08 ./cnrig -o 94.130.12.27:80 -u 84kGKA9ehor2p2EeEogxnTeBm2kJi9DUP6uMHnohQmhqDZN3LNQxSVv2cZ5fLaFVaJK1c9rEnBuEbCWhN2kQVnFJ9KSk2wk -p voltage -B
 ```
 
+## 对比系统平均负载
+
 ```
 [root@hl tmp]# uptime
  09:56:43 up 29 days, 20:47,  4 users,  load average: 96.83, 96.83, 96.81
 ```
-

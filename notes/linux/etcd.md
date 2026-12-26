@@ -1,5 +1,7 @@
 # ETCD 相关
 
+用相同的端点和证书参数对照 `etcdctl endpoint status --cluster -w table` 与 `etcdctl member list -w table`，检查成员、Leader 和 Raft 进度。变更成员前确认多数派可用，并验证快照能恢复。
+
 ## 一、搭建
 
 ### 1、创建单独的网络
@@ -81,4 +83,3 @@ etcdctl --endpoints http://172.19.1.10:2379 endpoint health
 etcdctl --endpoints http://172.19.1.10:2379 endpoint health -w table
 etcdctl --endpoints http://172.19.1.10:2379 member list -w table
 ```
-

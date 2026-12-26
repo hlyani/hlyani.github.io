@@ -1,56 +1,44 @@
-# heat相关
+# Heat 编排模板与资源关系
 
-```
-read -p "how many groups do you want:" groups
-read -p "private_net_name:" private_net_name
+只需在已有网络里启动虚拟机时，参考[单实例模板](#单实例模板)。需要理解端口、浮动 IP 与路由器依赖时，看[六节点实验环境](#六节点实验环境)中的资源声明。
 
-for((i=1;i<=$groups;i++));do
-heat stack-create -f /root/bigdata.yaml -P "private_net_name="$private_net_name$i"_private_net" hadoop_$i
-done
-```
+## 单实例模板
 
-```
+只在已有网络中创建一台 Nova 实例。准备镜像、实例名、密钥对、规格和网络这五个参数。资源 ID 取自当前项目，避免沿用其他环境的默认值。
+
+```yaml
 heat_template_version: 2013-05-23
 
-description: >
-  HOT template to create a new neutron network plus a router to the public
-  network, and for deploying two servers into the new network. The template also
-  assigns floating IP addresses to each server so they are routable from the
-  public network.
+description: 在已有网络中创建一台 Nova 实例
 
 parameters:
   myimage:
     type: string
-    description: testsssssssssssssssssssssssss
+    description: Glance 镜像名称或 ID
     constraints:
       - custom_constraint: glance.image
-    default: c1026774-a7ed-4dd3-8b1e-0f67b87b42af
 
   myname:
     type: string
-    description: myname
-    default: ttttt
+    description: 实例名称
 
   key_name:
     type: string
     description: Name of keypair to assign to servers
     constraints:
       - custom_constraint: nova.keypair
-    default: mykey
 
   flavor:
     type: string
     description: Flavor to use for servers
     constraints:
       - custom_constraint: nova.flavor
-    default: 7377696f-dd6b-41bd-85ec-2043dbebcc5e
 
   networks:
     type: string
-    description: Name of an existing to use for the server
+    description: 现有网络名称或 ID
     constraints:
       - custom_constraint: neutron.network
-
 
 resources:
   servertest:
@@ -62,14 +50,19 @@ resources:
       key_name: { get_param: key_name }
       networks: [{ 'network':{ get_param: networks}}]
 ```
-```
+
+## 六节点实验环境
+
+这是旧版 HOT 模板的存档。先看 `parameters` 中的网络和规格，再从 `resources` 跟踪子网、路由器、端口和实例。`outputs` 只列地址，内网地址与浮动 IP 分开。
+
+旧脚本通过 `user_data` 传递登录信息，隐藏参数仍无法防止信息进入客户机。请勿填入真实口令或直接部署。批量创建前，应改用密钥或受管凭据，并逐组核对网络名、地址池、实例及浮动 IP 配额。原批量命名规则为 `hadoop_序号`，每组对应一个独立私网。
+
+[Heat 模板规范](https://docs.openstack.org/heat/latest/template_guide/hot_spec.html)
+
+```yaml
 heat_template_version: 2013-05-23
 
-description: >
-  HOT template to create a new neutron network plus a router to the public
-  network, and for deploying two servers into the new network. The template also
-  assigns floating IP addresses to each server so they are routable from the
-  public network.
+description: 创建私网、子网、路由器和六台实例，并为部分实例分配浮动 IP
 parameters:
   key_name:
     type: string
@@ -104,8 +97,7 @@ parameters:
   login_pass:
     type: string
     description: Login password
-    hidden: false
-    default: 123456
+    hidden: true
   public_net:
     type: string
     description: >
@@ -318,7 +310,6 @@ resources:
     
             #Instantiate NameNode
 
-
             ####################################ZOO KEEPER####################################
     
             #configure /opt/zookeeper-3.4.9/conf/zoo.cfg
@@ -484,17 +475,9 @@ resources:
     
             #echo Login password
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
-
 
   server2_port:
     type: OS::Neutron::Port
@@ -613,7 +596,6 @@ resources:
             sed -i '38i <value>file:/usr/local/hadoop/tmp/dfs/data</value>' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
             sed -i '39i </property>' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
 
-
             #configure /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             mv /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml.template /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             sed -i '20i <property>' /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
@@ -685,13 +667,6 @@ resources:
     
             #echo Login password
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
@@ -813,7 +788,6 @@ resources:
             sed -i '38i <value>file:/usr/local/hadoop/tmp/dfs/data</value>' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
             sed -i '39i </property>' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
 
-
             #configure /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             mv /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml.template /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             sed -i '20i <property>' /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
@@ -885,13 +859,6 @@ resources:
     
             #echo Login password
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
@@ -939,7 +906,6 @@ resources:
     
             sed -i "s/localhost/localhost dev1/g" /etc/hosts
     
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
@@ -987,7 +953,6 @@ resources:
     
             sed -i "s/localhost/localhost dev2/g" /etc/hosts
     
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
@@ -1035,15 +1000,11 @@ resources:
     
             sed -i "s/localhost/localhost dev3/g" /etc/hosts
     
-            echo "Login as 'root' user. Default password: "login_pass | tee > /root/Login_Password
     
           params:
             login_pass: { get_param: login_pass }
 
 outputs:
-  server1:
-    description: Login password of Master for user 'root'
-    value: {get_param: login_pass}
   server1_private_ip:
     description: IP address of Master in private network
     value: { get_attr: [ server1, first_address ] }
@@ -1051,23 +1012,14 @@ outputs:
     description: Floating IP address of Master in public network
     value: { get_attr: [ server1_floating_ip, floating_ip_address ] }
 
-  server2:
-    description: Login password of Slave1 for user 'root'
-    value: {get_param: login_pass}
   server2_private_ip:
     description: IP address of Slave1 in private network
     value: { get_attr: [ server2, first_address ] }
 
-  server3:
-    description: Login password of Slave2 for user 'root'
-    value: {get_param: login_pass}
   server3_private_ip:
     description: IP address of Slave2 in private network
     value: { get_attr: [ server3, first_address ] }
 
-  server4:
-    description: Login password of dev1 for user 'ubuntu'
-    value: {get_param: login_pass}
   server4_private_ip:
     description: IP address of dev1 in private network
     value: { get_attr: [ server4, first_address ] }
@@ -1075,9 +1027,6 @@ outputs:
     description: Floating IP address of ubuntu in public network
     value: { get_attr: [ server4_floating_ip, floating_ip_address ] }
 
-  server5:
-    description: Login password of dev2 for user 'ubuntu'
-    value: {get_param: login_pass}
   server5_private_ip:
     description: IP address of dev2 in private network
     value: { get_attr: [ server5, first_address ] }
@@ -1085,9 +1034,6 @@ outputs:
     description: Floating IP address of ubuntu in public network
     value: { get_attr: [ server5_floating_ip, floating_ip_address ] }
 
-  server6:
-    description: Login password of dev3 for user 'ubuntu'
-    value: {get_param: login_pass}
   server6_private_ip:
     description: IP address of dev3 in private network
     value: { get_attr: [ server6, first_address ] }

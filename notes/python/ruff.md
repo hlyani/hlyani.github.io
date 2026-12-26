@@ -2,9 +2,9 @@
 
 ## 一、配置
 
-pyproject.yaml
+`pyproject.toml` 中的 `[tool.ruff]` 设置目标 Python 和行宽，`[tool.ruff.lint]` 选择检查规则。下面是一个项目的完整配置。只使用 Ruff 时无需一并引入其他工具。先用 `ruff check .` 查看诊断，用 `ruff format --check .` 预览格式差异。参阅 [Ruff 配置文档](https://docs.astral.sh/ruff/configuration/)。
 
-```
+```toml
 [build-system]
 requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
@@ -62,7 +62,7 @@ default = true
 
 [tool.ruff]
 target-version = "py312"
-line-length = 120
+line-length = 88
 
 [tool.ruff.lint]
 select = [
@@ -79,7 +79,7 @@ select = [
     # "PTH",  # flake8-use-pathlib (pathlib使用建议)
 ]
 ignore = [
-    "E501",  # 行长度由Black处理
+    "E501",  # 行宽由格式化工具控制
     "B008",  # 函数默认参数中不允许函数调用
     "C901",  # 函数复杂度过高
     "RET504", # 不必要的赋值后再返回
@@ -113,124 +113,30 @@ keep-runtime-typing = true
 
 ```
 
-setup-precommit.py
+## 二、接入 pre-commit
 
-```
-#!/usr/bin/env python3
-"""
-Pre-commit钩子安装脚本
-基于现代pre-commit框架
-"""
+在仓库根目录创建 `.pre-commit-config.yaml`。这个配置只报告问题。导入排序由前面的 `I` 规则检查，`ruff-format` 用于检查整体格式。
 
-import subprocess
-import sys
-from pathlib import Path
-
-
-def install_precommit():
-    """安装pre-commit钩子"""
-    print("🚀 安装pre-commit钩子...")
-
-    try:
-        # 安装pre-commit
-        subprocess.run([sys.executable, "-m", "pip", "install", "pre-commit"], check=True)
-
-        # 安装钩子
-        subprocess.run(["pre-commit", "install"], check=True)
-
-        # 运行一次检查配置
-        subprocess.run(["pre-commit", "run", "--all-files"], check=True)
-
-        print("✅ pre-commit钩子安装完成！")
-        print("💡 钩子将在每次git commit时自动运行")
-        print("💡 手动运行: pre-commit run --all-files")
-
-    except subprocess.CalledProcessError as e:
-        print(f"❌ 安装失败: {e}")
-        sys.exit(1)
-
-
-def main():
-    """主函数"""
-    if not Path(".pre-commit-config.yaml").exists():
-        print("❌ 未找到.pre-commit-config.yaml文件")
-        sys.exit(1)
-
-    install_precommit()
-
-
-if __name__ == "__main__":
-    main()
-
-```
-
-.pre-commit-config.yaml
-
-```
-# 现代pre-commit配置
-# 基于Ruff的单一工具链
+```yaml
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.14.10
     hooks:
-      # Ruff代码规范检查和自动修复
-      - id: ruff
-        args: [--fix, --unsafe-fixes, --exit-non-zero-on-fix]
-      
-      # 导入排序
+      - id: ruff-check
       - id: ruff-format
         args: [--check]
-
-  # Ruff-format 替代 Black，避免冲突
-  - repo: local
-    hooks:
-      # 自定义检查：确保没有函数级导入
-      - id: no-function-imports
-        name: Check for function-level imports
-        entry: bash -c 'ruff check --select=E402 src/ || (echo "❌ 发现函数级导入问题" && exit 1)'
-        language: system
-        pass_filenames: false
-        always_run: true
 ```
 
-## 二、使用
+## 三、安装与验证
 
-### 1、安装
+以下步骤使用已有虚拟环境。若项目已经通过 uv 锁定开发依赖，优先沿用锁文件，并通过 `uv run` 调用命令。
 
-```
-# 安装Ruff和pre-commit
-uv add ruff pre-commit
-
-# 安装git hooks（首次使用）
-mkdir -p .git/hooks
-pre-commit install
-
-# 更新
-pre-commit autoupdate
-```
-
-### 2、使用
-
-```
-# 直接运行钩子脚本（如当前脚本）
-./.git/hooks/pre-commit
-```
-
-```
-# 对所有文件运行 pre-commit 检查
+```bash
+python -m pip install ruff==0.14.10 pre-commit
+pre-commit validate-config
 pre-commit run --all-files
-
-# 对暂存区的文件运行 pre-commit 检查
-pre-commit run
 ```
 
-```
-ruff format .
-```
+确认规则和结果符合预期后执行 `pre-commit install` 安装本地 Git 钩子。日常用 `pre-commit run` 检查暂存文件。更新钩子版本时同步核对本地 Ruff 版本。
 
-```
-# 跳过检查（紧急情况）
-git commit --no-verify -m "紧急提交"
-git commit -n -m "紧急提交"
-```
-
+需要改写文件时分开执行 `ruff check --fix .` 和 `ruff format .`，用 `git diff` 审阅改动后再跑测试。若项目继续用 Black 负责格式化，移除 `ruff-format` 钩子，仅启用 Ruff 规则检查。

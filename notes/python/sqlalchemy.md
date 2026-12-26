@@ -1,12 +1,14 @@
 # Python Sqlalchemy
 
+先用 `SELECT 1` 验证数据库连接，再确认连接的库和表。将一次业务写入放在明确的事务边界内。下面保留早期驱动与 ORM 写法，升级前先确认 SQLAlchemy 主版本。
+
 ## 一、安装
 
 ```
 pip install sqlalchemy
 ```
 
-##### 1、安装mysql
+### 1、安装mysql
 
 ```
 apt-get install mysql-server
@@ -14,32 +16,32 @@ apt-get install mysql-client
 apt-get install libmysqlclient15-dev
 ```
 
-##### 2、安装python-mysqldb
+### 2、安装python-mysqldb
 
 ```
 apt-get install python-mysqldb
 ```
 
-##### 3、easy_install
+### 3、easy_install
 
 ```
 wget http://peak.telecommunity.com/dist/ez_setup.py
 python ez_setup.py
 ```
 
-##### 4、MySQL-python
+### 4、MySQL-python
 
 ```
 easy_install MySQL-Python
 ```
 
-##### 5、SQLAlchemy
+### 5、SQLAlchemy
 
 ```
 easy_install SQLAlchemy
 ```
 
-##### 6、导包测试
+### 6、导包测试
 
 ```
 vim test.py
@@ -79,7 +81,7 @@ print session.execute('select * from user where id = 1').first()
 print session.execute('select * from user where id = :id', {'id': 1}).first()
 ```
 
-##### 定义一个表：
+### 定义一个表：
 
 ```
 from sqlalchemy import Column
@@ -136,23 +138,23 @@ session.commit()
 query = session.query(User)
 ```
 
-##### 显示SQL 语句
+### 显示SQL 语句
 ```
 print(query)
 ```
 
-##### 显示SQL 语句
+### 显示SQL 语句
 ```
 print(query.statement)
 ```
 
-##### 遍历时查询
+### 遍历时查询
 ```
 for user in query:
   print(user.name)
 ```
 
- ##### 返回的是一个类似列表的对象
+### 返回的是一个类似列表的对象
 ```
 print(query.all())
 
@@ -240,4 +242,3 @@ from sqlalchemy import or_
 query.filter(or_(User.name =='ed', User.name =='wendy')) #or
 query.filter(User.name.match('wendy')) #match
 ```
-

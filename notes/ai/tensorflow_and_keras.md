@@ -1,5 +1,7 @@
 # tensorflow 和 keras 相关
 
+先在独立环境里用 `python -c "import tensorflow as tf; print(tf.__version__)"` 核对导入版本。训练前取一个小批次，比较输入形状、类别数和损失函数要求的标签格式。数据见 [CIFAR-10](cifar_10.md)。
+
 ## 一、tensorflow 相关
 > TensorFlow 是一个编程系统, 使用图 (graph) 来表示计算任务。
 > 在被称之为 会话 (Session) 的上下文 (context) 中执行图。
@@ -46,7 +48,7 @@ with tf.Session() as sess:
     print(sess.run(state))
 ```
 
-##### 1、安装 tensorflow
+### 1、安装 tensorflow
 ```
 pip install tensorflow
 
@@ -57,15 +59,15 @@ pip install tensorflow-gpu # Python 2.7; GPU support
 https://www.jianshu.com/p/1fad663dabc3
 https://zhuanlan.zhihu.com/p/35717544
 ```
-##### 2、测试是否安装成功
+### 2、测试是否安装成功
 ```
 python -c "import tensorflow as tf; tf.enable_eager_execution(); print(tf.reduce_sum(tf.random_normal([1000, 1000])))"
 ```
-##### 3、测试是否支持GPU
+### 3、测试是否支持GPU
 ```
 python -c "import tensorflow as tf; tf.Session(config=tf.ConfigProto(log_device_placement=True))"
 ```
-##### 4、相关博客
+### 4、相关博客
 > tensorflow图片识别
 
 [https://blog.csdn.net/gaohuazhao/article/details/72886450](https://blog.csdn.net/gaohuazhao/article/details/72886450)
@@ -80,18 +82,18 @@ python -c "import tensorflow as tf; tf.Session(config=tf.ConfigProto(log_device_
 [https://blog.csdn.net/justin_kang/article/details/79627951](https://blog.csdn.net/justin_kang/article/details/79627951)
 
 ## 二、keras 相关
-##### 1、安装keras
+### 1、安装keras
 ```
 pip install keras
 ```
-##### 2、相关博客
+### 2、相关博客
 [Keras 官方文档](https://keras.io/)
 
 [face recognise](http://www.feiguyunai.com/index.php/2017/11/25/pythonai-dl-facerecong01/)
 
 [初学者怎样使用Keras进行迁移学习](https://www.toutiao.com/a6648764315258061315/?tt_from=weixin&utm_campaign=client_share&wxshare_count=1&timestamp=1552000777&app=news_article&utm_source=weixin&iid=65083704169&utm_medium=toutiao_ios&group_id=6648764315258061315)
 ## 三、tensorboard 相关 
-##### 1、tensorboard相关
+### 1、tensorboard相关
 [tensorboard](https://www.cnblogs.com/tengge/p/6376073.html)
 
 ```
@@ -103,12 +105,12 @@ tensorboard --logdir=K:\AI\content\test\hl
 python /home/bids/.local/lib/python2.7/site-packages/tensorboard/tensorboard.py --logdir='/tmp/keras_log'
 ```
 ## 四、其他
-##### 1、其他常用库安装
+### 1、其他常用库安装
 ```
 pip install matplotlib numpy
 ```
 ## 五、TensorFlow GPU训练环境搭建
-##### 1.安装NVIDIA显卡驱动
+### 1.安装NVIDIA显卡驱动
 
 1. 禁用nouveau，在终端（Ctrl-Alt+T）输入：
 
@@ -141,7 +143,7 @@ sudo ./xxx.run -no-nouveau-check -no-opengl-files
 
 完成后重启。
 
-##### 2.安装NVIDIA CUDA Toolkit 9.0
+### 2.安装NVIDIA CUDA Toolkit 9.0
 
 1. Ctrl-Alt+F1进入命令行界面之后输入用户名和密码登录 ，找到CUDA9.0文件cuda_xxx.run所在目录（默认为当前用户目录的Downloads目录下）并赋予该文件可执行权限，然后进行安装：
 
@@ -189,7 +191,7 @@ nvcc -V
 
 出现相应版本号信息则说明安装成功。
 
-##### 3.安装NVIDIA cuDNN 7.4
+### 3.安装NVIDIA cuDNN 7.4
 
 1.打开终端（Ctrl-Alt+T），找到cuDNN文件libcudnn7_xxx.deb、libcudnn7-dev_xxx.deb、libcudnn7-doc_xxx.deb所在目录（默认为当前用户目录的Downloads目录下），进行安装：
 
@@ -230,4 +232,3 @@ make clean && make
 ```
 Test passed!
 ```
-

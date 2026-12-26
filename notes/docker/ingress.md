@@ -283,7 +283,7 @@ if __name__ == "__main__":
     asyncio.get_event_loop().run_forever()
 ```
 
-```
+```dockerfile
 FROM python:3.8.14
 
 COPY server.py /opt/server.py

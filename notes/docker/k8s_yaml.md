@@ -1,43 +1,53 @@
 # K8S Yaml
 
-## test
+本页同时包含独立清单、Helm 模板和命令行片段。独立 YAML 可先用 `kubectl apply --dry-run=client -f 文件名` 检查，含模板表达式的片段要先在对应的 [Chart](helm.md) 中渲染。客户端检查无法验证实际集群的准入策略。
 
-```
-cat <<EOF | kubectl apply -f -
+## NGINX 与 Service 最小示例
+
+先在隔离的测试命名空间验证标签和端口，再使用下一节带亲和性和配置挂载的 Deployment。保存为 `nginx-test.yaml`，默认只创建集群内的 Service。
+
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: test-deployment
 spec:
+  replicas: 1
   selector:
     matchLabels:
-      app: nginx
-  replicas: 1
+      app: nginx-test
   template:
     metadata:
       labels:
-        app: nginx
+        app: nginx-test
     spec:
       containers:
-      - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
---- 
+        - name: nginx
+          image: nginx:stable-alpine
+          ports:
+            - containerPort: 80
+---
 apiVersion: v1
 kind: Service
 metadata:
   name: test-service
 spec:
-  selector: 
-    app: nginx
-  type: NodePort  
+  selector:
+    app: nginx-test
   ports:
     - port: 80
       targetPort: 80
-      nodePort: 32000
-EOF
 ```
+
+```bash
+kubectl apply --dry-run=server -f nginx-test.yaml
+kubectl apply -f nginx-test.yaml
+kubectl rollout status deployment/test-deployment --timeout=90s
+kubectl get endpointslices -l kubernetes.io/service-name=test-service
+kubectl port-forward svc/test-service 18080:80
+```
+
+另开终端执行 `curl -I http://127.0.0.1:18080/`，预期返回 200。端口转发只检查目标 Pod 的响应，Service 转发还应从集群内部请求 `http://test-service/`。结束后停止转发，仅在确认这些资源由本次新建时使用 `kubectl delete -f nginx-test.yaml` 清理。
 
 ## Deployment
 
@@ -290,40 +300,16 @@ spec:
 
 下面是旧环境下挂载 kubeconfig 的例子，需要自备镜像和 Secret。实际应用优先使用最小权限的 ServiceAccount。
 
-```
-kubectl apply -f - <<EOF
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: hpa-cronjob
-  namespace: hpa
-spec:
-  schedule: "* * * * *"
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-          - name: hpa-cronjob
-            image: image.ac.com:5000/k8s/kubectl:v1.26.8
-            command:
-            - "/bin/sh"
-            - "-c"
-            - "kubectl get no"
-            volumeMounts:
-            - name: kubeconfig
-              mountPath: /root/.kube/config
-              subPath: config
-          volumes:
-          - name: kubeconfig
-            secret:
-              secretName: hpa-kubeconfig
-          restartPolicy: OnFailure
-EOF
-```
+### 调度和保留策略
 
-> schedule: "0 8-9 * * *"  # 每天的 8:00 AM 和 9:00 AM 执行
-> schedule: "0,59 8-10 * * *"  # 每小时的第 0 分钟和第 59 分钟，执行一次
+- `0 8-9 * * *` 在调度时区的每天 8 点、9 点执行。`0,59 8-10 * * *` 在 8、9、10 点的第 0 和 59 分钟触发。
+- `spec.concurrencyPolicy` 只控制同一 CronJob 的任务。`Allow` 允许重叠，`Forbid` 在上次仍运行时跳过，`Replace` 用新任务替代旧任务。
+- 在 `spec.jobTemplate.spec` 中用 `backoffLimit` 限制失败重试，用 `activeDeadlineSeconds` 限制 Job 的运行时间。
+- `successfulJobsHistoryLimit` 和 `failedJobsHistoryLimit` 分别保留成功及失败的 Job。设成 0 会清掉对应历史。参见 [CronJob 文档](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)。
+
+### 让任务查询节点
+
+如果确实要周期性列出节点，先准备下文的 `node-reader` 身份和绑定。将上述 CronJob 放到 `hpa` 命名空间，给 Pod 模板的 `spec` 设置 `serviceAccountName: node-reader`，将容器换成包含 kubectl 的受信镜像，命令换成 `["kubectl", "get", "nodes"]`。用 [任务排查步骤](k8s_use.md) 验证。
 
 ## ConfigMap
 
@@ -368,129 +354,67 @@ script: |
   echo "hl" > /tmp/yani
 ```
 
-## ClusterRoleBinding
-
-```yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: cluster-role-crb
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: cluster-role-cr
-subjects:
-  - kind: ServiceAccount
-    name: service-account-sa
-    namespace: kube-system
-```
-
-## ClusterRole
-
-```yaml
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: cluster-role-cr
-rules:
-  - apiGroups: [""]
-    resources:
-      - pods
-      - pods/logs
-      - pods/status
-      - pods/binding
-      - bindings
-      - nodes
-      - events
-      - services
-      - namespaces
-      - configmaps
-      - secrets
-      - serviceaccounts
-      - resourcequotas
-      - replicationcontrollers
-      - persistentvolumes
-      - persistentvolumeclaims
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["apps"]
-    resources:
-      - replicasets
-      - statefulsets
-      - deployments
-      - daemonsets
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["storage.k8s.io"]
-    resources:
-      - storageclasses
-      - volumeattachments
-      - csinodes
-      - csidrivers
-      - csistoragecapacities
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["policy"]
-    resources:
-      - poddisruptionbudgets
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["k8s.io", "events.k8s.io"]
-    resources:
-      - priorityclasses
-      - events
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["node"]
-    resources:
-      - runtimeclasses
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["coordination.k8s.io"]
-    resources:
-      - leases
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-```
-
 ## ServiceAccount
+
+两个示例各自独立。上文 Deployment 使用 `test-deployment` 命名空间中的 `service-account-sa`，不调用 API。查询节点的 CronJob 使用 `hpa` 命名空间中的 `node-reader`。先确认对应命名空间存在，仅创建实际需要的对象。
 
 ```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: service-account-sa
-  namespace: kube-system
+  namespace: test-deployment
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: node-reader
+  namespace: hpa
 ```
+
+## ClusterRole
+
+只给 `kubectl get nodes` 所需的列表权限。需要调度 Pod、更新绑定或维护租约的完整示例单独放在 [自定义调度器](kube-scheduler.md)。普通任务不需要继承调度器的写权限。
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: demo-node-reader
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["list"]
+```
+
+## ClusterRoleBinding
+
+节点是集群级资源。只有确认业务确实需要查看节点列表时才创建以下绑定。普通的命名空间内访问优先考虑 Role 和 RoleBinding。
+
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: demo-node-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: demo-node-reader
+subjects:
+  - kind: ServiceAccount
+    name: node-reader
+    namespace: hpa
+```
+
+有身份模拟权限的管理员可以运行下面两条只读检查。若该身份没有其他授权，应分别得到 `yes`、`no`。测试结束后先删除本次创建的任务与绑定，再清理本次新建的角色和服务账号。
+
+```bash
+kubectl auth can-i list nodes --as=system:serviceaccount:hpa:node-reader
+kubectl auth can-i delete nodes --as=system:serviceaccount:hpa:node-reader
+```
+
+[RBAC 说明](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [为 Pod 配置服务账号](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/)
 
 ## DaemonSet
 
@@ -711,23 +635,19 @@ spec:
 
 ## Secret
 
-```
-kubectl config view --raw > kubeconfig.yaml
-cat kubeconfig.yaml | base64
+应用凭据使用独立的 Secret。不要把 `kubectl config view --raw` 的输出放进共享清单或日志，Base64 编码也无法隐藏内容。下面用虚构数据说明字段位置。
 
-kubectl config view --raw|base64
-
-kubectl apply -f - <<EOF
+```yaml
 apiVersion: v1
 kind: Secret
 metadata:
-  name: hpa-kubeconfig
-  namespace: hpa
+  name: example-settings
 type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
+stringData:
+  endpoint: "https://example.invalid"
 ```
+
+如需查询集群 API，优先使用 [ServiceAccount](#serviceaccount)。
 
 ## ServiceMonitor
 

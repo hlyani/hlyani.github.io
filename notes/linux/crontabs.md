@@ -1,84 +1,46 @@
-# crontabs 计划任务相关
+# Cron 计划任务
 
-```
-* * * * *
-- - - - -
-| | | | |
-| | | | +---- 星期几 (0 - 7, 其中 0 和 7 都表示周日)
-| | | +------ 月份 (1 - 12)
-| | +-------- 日期 (1 - 31)
-| +---------- 小时 (0 - 23)
-+------------ 分钟 (0 - 59)
-```
+## 先选配置位置
 
-##### 1、安装
-```
-yum install crontabs
-systemctl enable crond
-systemctl start crond
-```
-##### 2、配置
-```
-vim /etc/crontab
-分钟(0-59) 小时(0-23) 日(1-31) 月(11-12) 星期(0-6,0表示周日) 用户名 要执行的命令
-例如:
-每天早上5点定时重启系统
-0 5 * * * root reboot
+| 位置 | 每行格式 | 如何查看 |
+| --- | --- | --- |
+| `crontab -e` | 分、时、日、月、星期、命令 | `crontab -l` |
+| `/etc/crontab` 或 `/etc/cron.d/` | 分、时、日、月、星期、用户名、命令 | 查看对应系统文件 |
 
-每一小时重启smb 
-* */1 * * * /etc/init.d/smb restart
+不要用 `crontab /etc/crontab` 加载系统配置。这会替换当前用户的任务表，并把用户名误当成命令的一部分。修改已有任务前先保存原表。
 
-每天早上6点 
-0 6 * * * echo "Good morning." >> /tmp/test.txt //注意单纯echo，从屏幕上看不到任何输出，因为cron把任何输出都email到root的信箱了。
+## 确认服务正常
 
-每两个小时 
-0 */2 * * * echo "Have a break now." >> /tmp/test.txt  
+在使用 Cronie 的 RHEL 系发行版上，未安装时使用 `yum install crontabs`，再用 `systemctl enable --now crond` 启用服务。Debian 系常见服务名为 `cron`。
 
-晚上11点到早上8点之间每两个小时和早上八点 
-0 23-7/2，8 * * * echo "Have a good dream" >> /tmp/test.txt
+先用 `crontab -e` 添加下面一行，跨过一个整分钟后查看 `$HOME/cron-check.log`。验证完成后从任务表移除这条测试任务。
 
-每个月的4号和每个礼拜的礼拜一到礼拜三的早上11点 
-0 11 4 * 1-3 command line
-
-1月1日早上4点 
-0 4 1 1 * command line SHELL=/bin/bash PATH=/sbin:/bin:/usr/sbin:/usr/bin MAILTO=root //如果出现错误，或者有数据输出，数据作为邮件发给这个帐号 HOME=/ 
-
-每小时执行/etc/cron.hourly内的脚本
-01 * * * * root run-parts /etc/cron.hourly
-每天执行/etc/cron.daily内的脚本
-02 4 * * * root run-parts /etc/cron.daily 
-
-每星期执行/etc/cron.weekly内的脚本
-22 4 * * 0 root run-parts /etc/cron.weekly 
-
-每月去执行/etc/cron.monthly内的脚本 
-42 4 1 * * root run-parts /etc/cron.monthly 
-注意: "run-parts"这个参数了，如果去掉这个参数的话，后面就可以写要运行的某个脚本名，而不是文件夹名。 　 
-
-每天的下午4点、5点、6点的5 min、15 min、25 min、35 min、45 min、55 min时执行命令。 
-5，15，25，35，45，55 16，17，18 * * * command
-
-每周一，三，五的下午3：00系统进入维护状态，重新启动系统。
-00 15 * * 1，3，5 shutdown -r +5
-
-每小时的10分，40分执行用户目录下的innd/bbslin这个指令： 
-10，40 * * * * innd/bbslink 
-
-每小时的1分执行用户目录下的bin/account这个指令： 
-1 * * * * bin/account
-
-每天早晨三点二十分执行用户目录下如下所示的两个指令（每个指令以;分隔）： 
-20 3 * * * （/bin/rm -f expire.ls logins.bad;bin/expire$#@62;expire.1st）　　
-
-每年的一月和四月，4号到9号的3点12分和3点55分执行/bin/rm -f expire.1st这个指令，并把结果添加在mm.txt这个文件之后（mm.txt文件位于用户自己的目录位置）。 
-12,55 3 4-9 1,4 * /bin/rm -f expire.1st$#@62;$#@62;mm.txt 
-```
-##### 3、加载任务,使之生效
-```
-crontab /etc/crontab
-```
-##### 4、查看任务
-```
-crontab -l
+```text
+* * * * * /bin/date >> "$HOME/cron-check.log" 2>&1
 ```
 
+## 时间表达式速查
+
+字段范围依次是分钟 0–59、小时 0–23、日 1–31、月 1–12、星期 0–7，Cronie 中 0 和 7 都表示周日。多个值用英文逗号分隔。
+
+| 触发时间 | 前五个字段 |
+| --- | --- |
+| 每小时整点 | `0 * * * *` |
+| 每两小时整点，从 0 点开始 | `0 */2 * * *` |
+| 每天早上 6 点 | `0 6 * * *` |
+| 23 点起隔两小时到次日 7 点，另加 8 点 | `0 1,3,5,7,8,23 * * *` |
+| 每小时第 10、40 分钟 | `10,40 * * * *` |
+| 每天 16 至 18 点的第 5、15、25、35、45、55 分钟 | `5-55/10 16-18 * * *` |
+| 每周一、三、五下午 3 点 | `0 15 * * 1,3,5` |
+| 元旦凌晨 4 点 | `0 4 1 1 *` |
+| 1 月和 4 月的 4 至 9 日，凌晨 3 点 12 分与 55 分 | `12,55 3 4-9 1,4 *` |
+
+`* */1 * * *` 每分钟执行一次。日和星期同时受限时，Cronie 按“或”匹配，例如 `0 11 4 * 1-3` 会在每月 4 日及每周一到三的 11 点运行。
+
+## 没有执行时从哪里查
+
+1. 核对系统时区、任务所属用户及其目录权限，用绝对路径指定脚本和解释器。
+2. `SHELL`、`PATH`、`MAILTO` 等环境变量分别单独占一行。复杂命令放进脚本，避免字段被错误解析。
+3. 检查 `journalctl -u crond --since today` 及脚本日志。使用 `run-parts` 时核对目标目录和脚本文件名，避免与系统已有的定时任务重复执行。
+
+[crontab 文件格式](https://man7.org/linux/man-pages/man5/crontab.5.html) · [systemd 服务排查](systemd.md) · [Kubernetes CronJob](../docker/k8s_yaml.md)

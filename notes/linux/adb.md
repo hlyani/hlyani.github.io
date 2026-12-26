@@ -1,5 +1,7 @@
 # Android 调试桥（ADB）
 
+同时连接真机与模拟器时，先通过 `adb devices -l` 确认目标。将序列号传给 `adb -s 序列号 shell`，避免把安装或调试指令发到另一台设备。
+
 [Android 官方 ADB 文档](https://developer.android.com/tools/adb)
 
 ## 1、连接、安装

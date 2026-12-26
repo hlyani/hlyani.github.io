@@ -1,8 +1,10 @@
 # 常用软件安装
 
+这些软件的启动示例可独立使用。部署前逐个列出镜像版本、宿主端口、持久目录与初始化变量。多个服务需要一起启停时可整理为 [Compose 配置](docker_compose.md)。
+
 ## 一、docker 构建
 
-```
+```dockerfile
 FROM ubuntu:22.04
 
 ARG http_proxy=http://127.0.0.1:1080 https_proxy=$http_proxy
@@ -379,7 +381,7 @@ wget -O config.yaml "http://XXX/api/v1/client/subscribe?token=XXX&flag=clash"
 wget https://cdn.jsdelivr.net/gh/Dreamacro/maxmind-geoip@release/Country.mmdb
 ```
 
-```
+```dockerfile
 FROM alpine
 COPY clash cache.db config.yaml Country.mmdb /opt/
 CMD ["/opt/clash", "-d", "/opt"]

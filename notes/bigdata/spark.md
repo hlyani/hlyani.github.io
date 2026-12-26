@@ -1,45 +1,33 @@
-# spark 相关
+# Spark 部署与 PySpark 示例
 
-### 一、安装 jdk
+本文保留 Spark 2.4.4 和旧版 Python 的实验输出。只学习数据处理时可以从[第七节的 Pi 与词频示例](#七示例代码)开始，结构化查询见[Spark SQL](spark_sql.md)。
 
-```
-curl -O https://download.oracle.com/otn/java/jdk/8u221-b11/230deb18db3e4014bb8e3e8324f81b43/jdk-8u221-linux-x64.tar.gz?AuthParam=1571023421_c1f05abfd1ce9b457c29b0565494cc83
+## 一、检查 JDK
 
-tar -zxvf jdk-8u221-linux-x64.tar.gz
+原环境使用 JDK 8。旧下载地址带临时授权，已改为检查本机已安装的 JDK。确认各节点的 `JAVA_HOME` 指向实际安装目录，下面两行的主版本应一致。
 
-vim /etc/profile
-export JAVA_HOME=/root/jdk1.8.0_221
-export PATH=$PATH:$JAVA_HOME/bin
-
-source /etc/profile
+```bash
+java -version
+"$JAVA_HOME/bin/java" -version
 ```
 
-### 二、hadoop安装
+## 二、准备 Hadoop
 
-##### 1、下载
+### 1、确认发行包
 
-```
-curl -O https://www-us.apache.org/dist/hadoop/common/hadoop-3.2.1/hadoop-3.2.1-src.tar.gz
-tar -zxvf hadoop-3.2.1-src.tar.gz
-```
+配置示例使用 Hadoop 3.2.1 的二进制发行包。源码归档 `-src.tar.gz` 不能直接当作可运行的安装目录。已部署 HDFS 和 YARN 时，先核对 `hadoop version` 和 `hdfs getconf -confKey fs.defaultFS`，跳过集群初始化。
 
-##### 2、配置
+### 2、配置
 
 ```
 cd /root/hadoop-3.2.1/etc/hadoop
 ```
 
-###### mapred-site.xml
+#### hadoop-env.sh
 
-`mapred-site.xml`
+在这里设置 `JAVA_HOME`。MapReduce 的 YARN 和历史服务属性统一写入后面的 `mapred-site.xml`。
 
-```xml
-exprot JAVA_HOME=${JAVA_HOME}
-```
-
-###### hdfs-site.xml
-
-`hdfs-site.xml`
+#### hdfs-site.xml
 
 ```xml
 <configuration>
@@ -52,7 +40,7 @@ exprot JAVA_HOME=${JAVA_HOME}
       <value>2</value>
   </property>
   <property>
-      <name>dfs.permissions</name>
+      <name>dfs.permissions.enabled</name>
       <value>true</value>
   </property>
   <property>
@@ -66,7 +54,7 @@ exprot JAVA_HOME=${JAVA_HOME}
 </configuration>
 ```
 
-###### yarn-env.sh
+#### yarn-env.sh
 
 `yarn-env.sh`
 
@@ -74,7 +62,7 @@ exprot JAVA_HOME=${JAVA_HOME}
 export JAVA_HOME=/root/jdk1.8.0_221
 ```
 
-###### yarn-site.xml
+#### yarn-site.xml
 
 `yarn-site.xml`
 
@@ -119,16 +107,16 @@ export JAVA_HOME=/root/jdk1.8.0_221
 </configuration>
 ```
 
-###### works
+#### workers
 
-`works`
+每行一个工作节点名，主节点应能解析这些名称。
 
 ```text
 node1
 node2
 ```
 
-###### core-site.xml
+#### core-site.xml
 
 `core-site.xml`
 
@@ -146,7 +134,7 @@ node2
 </configuration>
 ```
 
-###### mapred-site.xml
+#### mapred-site.xml
 
 `mapred-site.xml`
 
@@ -167,7 +155,7 @@ node2
 </configuration>
 ```
 
-##### 3、启动
+### 3、启动
 
 ```
 /root/hadoop-3.2.1/sbin/start-all.sh
@@ -175,17 +163,11 @@ node2
 
 ## 三、安装spark
 
-##### 1、下载
+### 1、下载
 
-[spark下载地址]: http://spark.apache.org/downloads.html
+从 [Spark 下载页](https://spark.apache.org/downloads.html) 选择与目标 Hadoop 环境匹配的发行包，校验归档后解压。原实验目录使用 `spark-2.4.4-bin-hadoop2.7`，与前文 Hadoop 3.2.1 的配置来自不同版本，迁移时不要直接复用二进制路径。
 
-```
-curl -O https://www.apache.org/dyn/closer.lua/spark/spark-2.4.4/spark-2.4.4-bin-hadoop2.7.tgz
-
-tar -zxvf spark-2.4.4-bin-hadoop2.7.tgz
-```
-
-##### 2、配置
+### 2、配置
 
 ```
 cd spark-2.4.4-bin-hadoop2.7/conf
@@ -194,7 +176,7 @@ cp spark-defaults.conf.template spark-defaults.conf
 cp slaves.template slaves
 ```
 
-###### spark-env.sh
+#### spark-env.sh
 
 `spark-env.conf`
 
@@ -202,7 +184,7 @@ cp slaves.template slaves
 export JAVA_HOME=/root/jdk1.8.0_221
 export SPARK_MASTER_IP=192.168.0.128
 ```
-###### slaves
+#### slaves
 
 `slaves`
 
@@ -211,7 +193,7 @@ node1
 node2
 ```
 
-###### spark-defaults.conf
+#### spark-defaults.conf
 
 `spark-defaults.conf`
 
@@ -224,7 +206,7 @@ spark.executor.memory            7g
 spark.rpc.message.maxSize        1024
 ```
 
-##### 3、启动
+### 3、启动
 
 ```
 /root/spark-2.4.4-bin-hadoop2.7/sbin/start-all.sh
@@ -234,7 +216,7 @@ jps
 
 ## 四、使用
 
-##### 1、使用示例代码
+### 1、使用示例代码
 
 ```
 spark-submit  --class org.apache.spark.examples.JavaWordCount /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
@@ -272,46 +254,20 @@ Using Python version 2.7.5 (default, Oct 30 2018 23:45:53)
 SparkSession available as 'spark'.
 ```
 
-[Running Spark on YARN]: https://spark.apache.org/docs/latest/running-on-yarn.html#spark-properties
+[Running Spark on YARN](https://spark.apache.org/docs/latest/running-on-yarn.html#spark-properties)
 
 ![pi](../../imgs/pi.png)
 
-###### vim /root/spark-2.4.4-bin-hadoop2.7/examples/src/main/python/pi.py
+#### 用 PySpark 估算圆周率
 
+第七节保留完整的 `pi.py`。采样点落在单位圆内的比例乘以 4 即为估计值，每次运行会略有差异。需要把结果写入存储时，可在 `spark.stop()` 之前加上以下代码，缩进与 `print` 保持一致。路径属于 Spark 的默认文件系统，输出目录不能已存在。
+
+```python
+result = [4.0 * count / n]
+spark.sparkContext.parallelize(result, 1).saveAsTextFile("/opt/hl")
 ```
-from __future__ import print_function
 
-import sys
-from random import random
-from operator import add
-
-from pyspark.sql import SparkSession
-
-
-if __name__ == "__main__":
-    """
-        Usage: pi [partitions]
-    """
-    spark = SparkSession\
-        .builder\
-        .appName("PythonPi")\
-        .getOrCreate()
-
-    partitions = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-    n = 100000 * partitions
-
-    def f(_):
-        x = random() * 2 - 1
-        y = random() * 2 - 1
-        return 1 if x ** 2 + y ** 2 <= 1 else 0
-
-    count = spark.sparkContext.parallelize(range(1, n + 1), partitions).map(f).reduce(add)
-    print("Pi is roughly %f" % (4.0 * count / n))
-    result = [4.0*count/n]
-    spark.sparkContext.parallelize(result, 1).saveAsTextFile("/opt/hl")
-
-    spark.stop()
-```
+下面的交互示例使用已创建的 `spark` 会话，先确认 `README.md` 对执行节点可见。
 
 ```
 textFile = spark.read.text("README.md")
@@ -332,11 +288,11 @@ yarn logs -applicationId application_1571131648061_0016
 50070 handoop
 ```
 
-### 五、资源配置
+## 五、资源配置
 
  [Spark任务的core，executor，memory资源配置方法]( https://blog.51cto.com/10120275/2364992 ) 
 
-##### 1、Spark应用当中术语的基本定义：
+### 1、Spark应用当中术语的基本定义：
 
 - **Partitions** : 分区是大型分布式数据集的一小部分。 Spark使用分区来管理数据，这些分区有助于并行化数据处理，并且使executor之间的数据交换最小化
 - **Task**：任务是一个工作单元，可以在分布式数据集的分区上运行，并在单个Excutor上执行。并行执行的单位是任务级别。单个Stage中的Tasks可以并行执行
@@ -344,7 +300,7 @@ yarn logs -applicationId application_1571131648061_0016
 - **Cores**：CPU最基本的计算单元，一个CPU可以有一个或者多个core执行task任务，更多的core带来更高的计算效率，Spark中，cores决定了一个executor中并行task的个数
 - **Cluster Manager**：cluster manager负责从集群中请求资源
 
-##### 2、cluster模式执行的Spark任务包含了如下步骤：
+### 2、cluster模式执行的Spark任务包含了如下步骤：
 
 1. driver端，SparkContext连接cluster manager（Standalone/Mesos/Yarn）
 2. Cluster Manager在其他应用之间定位资源，只要executor执行并且能够相互通信，可以使用任何Cluster Manager
@@ -354,7 +310,7 @@ yarn logs -applicationId application_1571131648061_0016
 
 以上步骤可以清晰看到executors个数和内存设置在spark中的重要作用。
 
-##### 3、例子1
+### 3、例子1
 
 `硬件资源： 6 节点，每个节点16 cores, 64 GB 内存`
 每个节点在计算资源时候，给操作系统和Hadoop的进程预留1core，1GB，所以每个节点剩下15个core和63GB
@@ -374,11 +330,11 @@ MemoryOverhead的计算公式： max(384M, 0.07 × spark.executor.memory)
 
 至此， Cores = 5, Executors= 17, Executor Memory = 19 GB
 
-### 六、RDD
+## 六、RDD
 
 [RDD](https://blog.csdn.net/dsdaasaaa/article/details/94181269)
 
-##### 1、转换操作
+### 1、转换操作
 
 >  RDD 的转换操作是返回新的 RDD 的操作。转换出来的 RDD 是惰性求值的，只有在行动操作中用到这些 RDD 时才会被计算。 
 
@@ -414,7 +370,7 @@ rdd1.flatMap(x=>x.to(4)).collect()
 | groupBy()      | 分组                                                         |                          |                      |
 | sortBy()       | 排序                                                         |                          |                      |
 
-##### 2、行动操作
+### 2、行动操作
 
 >  行动操作用于执行计算并按指定的方式输出结果。行动操作接受 RDD，但是返回非 RDD，即输出一个值或者结果。在 RDD 执行过程中，真正的计算发生在行动操作 
 
@@ -439,7 +395,7 @@ rdd={1,2,3,3}
 | first                    | 返回第一个元素                                               | rdd1.first()                          | 1                    |
 | cogroup()                | 表示将多个rdd的同一个key对应的value组合到一起                |                                       |                      |
 
-### 七、示例代码
+## 七、示例代码
 
 > pi
 
@@ -508,7 +464,7 @@ if __name__ == "__main__":
     spark.stop()
 ```
 
-##### 八、pom.xml
+### 八、pom.xml
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -541,4 +497,3 @@ if __name__ == "__main__":
 ```
 -Dspark.master=local
 ```
-

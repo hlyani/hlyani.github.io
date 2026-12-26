@@ -8,7 +8,7 @@
 
 
 
-##### 1、安装部署hosted-engine
+### 1、安装部署hosted-engine
 
 ```
 yum -y install http://resources.ovirt.org/pub/yum-repo/ovirt-release41.rpm
@@ -31,7 +31,7 @@ yum install ovirt-hosted-engine-setup
 hosted-engine --deploy
 ```
 
-##### 2、在页面添加额外的host（主机）
+### 2、在页面添加额外的host（主机）
 
 ```
 先添加一个存储域
@@ -44,7 +44,7 @@ hosted-engine --deploy
 > ovirt存在两种用户域：本地域和外部域。平台安装过程中会创建一个“internal domain”默认本地域和默认用户admin。在本地域创建的用户为本地用户，在外部域创建的为目录用户
 > 可以通过ovirt-aaa-jdbc-tool来创建和管理本地用户（aaa是Authentication, Authorization and Accounting的缩写）
 
-##### 1、外部域
+### 1、外部域
 
 1、搭建Active Directory和DNS
 
@@ -91,7 +91,7 @@ ovirt-engine-extension-aaa-ldap-setup
     - @USER@ with user you want to test.
 ```
 
-##### 2、本地域
+### 2、本地域
 
 > ovirt使用插件ovirt-engine-extension-aaa-jdbc来添加和配置本地域。当自己添加aaa-jdbc文件时需要配置postgresql作为aaa-jdbc插件的数据库。
 > 参考 <https://github.com/oVirt/ovirt-engine-extension-aaa-jdbc>
@@ -176,7 +176,7 @@ ovirt 通过ovirt-aaa-jdbc-tool创建和管理本地用户/组
 
 ## 九、配置cinder
 
-##### 1.配置cinder provider
+### 1.配置cinder provider
 
 登录ovirt管理界面，点击Administration→providers，点击右上角的添加按钮，选择添加新的provider。 在名称栏填入ovirt-cinder(可修改),
 类型选择：Openstack Block Storage，
@@ -255,11 +255,11 @@ ovirt 中的 qos 包括存储、VM网络、主机网络、CPU，通过配置 qos
 Compute --> 数据中心 --> 选择一个数据中心 --> qos
 ```
 
-##### 存储
+### 存储
 
 存储服务质量定义了在一个存储域中的虚拟磁盘的最大吞吐级别和输入、输出操作的最大级别。为虚拟磁盘分配存储服务质量允许您对存储域的性能进行细化配置，并可以防止发生因为对一个虚拟磁盘的操作而影响到同一个存储域中的其它虚拟磁盘容量的问题。
 
-##### 创建 qos
+### 创建 qos
 
 - 吞吐量：每秒数据读写量
 - iops：每秒读写次数
@@ -274,11 +274,11 @@ Storage --> Domains --> 选择一个数据存储域 --> 磁盘配置集
 
 创建一个配置集
 
-##### VM网络
+### VM网络
 
 通过设置虚拟机网络服务质量，用户可以使用一个配置集来控制独立虚拟网络控制器的网络流量。它可以控制不同网络层上的带宽，并控制网络资源使用的情况。
 
-##### 创建 qos
+### 创建 qos
 
 - 转入的：这个设置对流入网络的流量进行控制。选择/取消转入的选项来启用/禁用这个设置。
   - 平均值：流入网络流量的平均速度。
@@ -289,7 +289,7 @@ Storage --> Domains --> 选择一个数据存储域 --> 磁盘配置集
   - 高峰：流入网络流量的峰值速度。
   - Burst：burst 发生时的流入网络流量的速度。
 
-##### 使用 qos
+### 使用 qos
 
 创建虚拟机的时候需要选择一个 vnic 配置集，而 vnic 配置集可以设置 qos 属性，创建 vnic 配置集的位置是:
 
@@ -297,7 +297,7 @@ Storage --> Domains --> 选择一个数据存储域 --> 磁盘配置集
 Network --> vNIC Profiles
 ```
 
-##### 主机网络
+### 主机网络
 
 主机网络服务器质量配置主机上的网络来控制通过物理接口的网络流量。使用主机网络服务质量可以通过控制在相同的物理网络接口控制器中的网络资源使用情况来对网络性能进行微调。这可以防止，因为物理网络上的一个网络有太多的网络数据造成同一个物理网络上的其它网络无法正常工作的情况出现。通过配置主机网络服务质量，可以使在同一个物理网络上的不同网络都正常工作。
 
@@ -308,7 +308,7 @@ Network --> vNIC Profiles
   - 速率限制 [Mbps]：一个网络可以使用的最大带宽。
   - 实现的速率 [Mbps]：一个网络所需的最小带宽。实现的速率并不一定可以被保证，它取决于网络的架构以及同一个逻辑连接上的其它网络的“实现的速率”设置。
 
-##### 使用 qos
+### 使用 qos
 
 主机网络的 qos 的使用是在创建网络的属性中进行设置的，具体的位置是:
 
@@ -320,11 +320,11 @@ CPU
 
 CPU 服务质量定义了一个集群中的虚拟机可以从运行它的主机上获得的最大计算处理能力（以所占主机的所有计算处理能力的百分比表示）。通过为一个虚拟机关联一个 CPU 服务质量，可以防止因为集群中的一个虚拟机的负载占用太多计算处理资源而影响到同一集群中其它虚拟机可以使用的资源。
 
-##### 创建 qos
+### 创建 qos
 
 - 限制：指所允许的最大处理能力（以百分比的形式，但不要包括 % 符号）
 
-##### 使用 qos
+### 使用 qos
 
 在创建虚拟机或者编辑虚拟机的资源分配一项中可以设置 cpu 配置集，而 cpu 配置集可以设置 cpu qos 属性，创建 cpu 配置集的位置是:
 
@@ -338,7 +338,7 @@ Compute --> Cluster --> 选择一个 cluster --> CPU 配置集
 
 /etc/libvirt/qemu/networks/
 
-##### 1、创建NAT网络配置文件/etc/libvirt/qemu/networks/nat.xml,内容如下
+### 1、创建NAT网络配置文件/etc/libvirt/qemu/networks/nat.xml,内容如下
 
 ```
 <network>
@@ -355,7 +355,7 @@ Compute --> Cluster --> 选择一个 cluster --> CPU 配置集
     </network>
 ```
 
-##### 2、通过libvirt/virsh创建NAT网络
+### 2、通过libvirt/virsh创建NAT网络
 
 ```
 [root@ovirthost01 ~]# cat /etc/pki/vdsm/keys/libvirt_password
@@ -401,7 +401,7 @@ Compute --> Cluster --> 选择一个 cluster --> CPU 配置集
     ;vdsmdummy;             8000.000000000000       no
     natbr0          8000.5254009d82de       yes             natbr0-nic
     ovirtmgmt               8000.b083fea27fed       no              p4p1
-##### 3、安装vdsm-hook-extnet
+### 3、安装vdsm-hook-extnet
 
 ```
 [root@ovirthost01 ~]# yum install -y vdsm-hook-extnet
@@ -415,7 +415,7 @@ Compute --> Cluster --> 选择一个 cluster --> CPU 配置集
     [root@ovirthost01 ~]# ll /usr/libexec/vdsm/hooks/before_nic_hotplug
     total 4
     -rwxr-xr-x. 1 root root 1925 Jun  5 01:47 50_extnet
-##### 4、添加自定义设备属性extnet
+### 4、添加自定义设备属性extnet
 
 ```
 [root@ovirthost01 ~]# engine-config -s CustomDeviceProperties='{type=interface;prop={extnet=^[a-zA-Z0-9_ ---]+$}}'
@@ -681,7 +681,7 @@ POST /ovirt-engine/api/vms/123/migrate
 
 ## 十四、其他问题
 
-##### 1、The client is not authorized to request an authorization. It's required to access the system using FQDN.
+### 1、The client is not authorized to request an authorization. It's required to access the system using FQDN.
 
 ```
 /etc/ovirt-engine/engine.conf.d/11-setup-sso.conf
@@ -691,7 +691,7 @@ SSO_ALTERNATE_ENGINE_FQDNS
 systemctl restart ovirt-engine.service
 ```
 
-##### 2、跨域
+### 2、跨域
 
 ```
 $ ssh root@[ENGINE_FQDN] # log as `root` user in the oVirt engine machine
@@ -704,11 +704,11 @@ engine-config -l |grep CORS
 engine-config -g CORSAllowedOrigins
 ```
 
-##### 3、迁移bug
+### 3、迁移bug
 
 >  迁移时，未完全开始就迁移，虚拟机状态可能会一直是migrate to，正常应该为Powering Up到Up
 
-##### 4、v2v
+### 4、v2v
 
 ```
 yum -y install virt-v2v
@@ -730,13 +730,13 @@ https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/v2
 http://blog.csdn.net/lbwlh/article/details/51003595
 ```
 
-##### 5、node 注册
+### 5、node 注册
 
 ```
 vdsm-tool register --engine-fqdn IP_ADDRESS --check-fqdn false
 ```
 
-##### 6、创建用户
+### 6、创建用户
 
 ```
 ovirt-aaa-jdbc-tool user add hl

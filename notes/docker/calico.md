@@ -1,10 +1,10 @@
 # Calico
 
-Calico是三层虚拟网络解决方案（BGP）。每一个节点都是一个vRouter，都需要通过BGP协议学习生成路由规则，从而实现各节点上Pod之间互联互通。
+本文讨论使用 BGP 交换路由的 Calico 部署。先确认集群实际使用的封装模式和路由来源。不同模式下的排查顺序见 [Calico BGP 配置](https://docs.tigera.io/calico/latest/networking/configuring/bgp)。
 
-## 一、BGP通信模型
+## 一、BGP 通信模型
 
-BGP模型要求所有节点在同一个二层网络中。不一定所有的底层网络都支持BGP。
+BGP 对等节点必须能互相到达，不要求所有节点都处在同一二层网络。先检查底层 IP 路由，再检查会话状态和对端学习到的 Pod 网段。
 
 ### 1、BGP peer（小规模网络使用）
 
@@ -40,20 +40,20 @@ Calico使用内核Iptables和Routes表来完成其中部分功能。
 
 ### 主要组件：
 
-###### 1.每个节点都需要运行组件：
+#### 1.每个节点都需要运行组件：
 
 * BGP客户端（默认启用）：需要运行于每个节点，负责将Felix生成的路由信息载入内核并通告到整个网络中。
 * BGP Reflector：专用反射各BGP客户端发来路由信息，将N->N-1转为N->1模型。
 * Felix：需要运行于各节点之上的守护进程，主要负责完成接口管理、路由规划、acl规划（即网络策略，借助iptables实现）、状态报告。
 * BIRD：是vRouter的关键实现，整个BGP的路由表是由BIRD生成的，而路由规划是Felix完成的。BIRD自身可以扮演两种角色。
 
-###### 2.在节点之外需要运行组件：
+#### 2.在节点之外需要运行组件：
 
 * etcd：Calico也会Flannel一样需要依靠etcd来保存一些自身的状态数据，也可以像Flannel一样将API Server当为自身的存储后端。大规模集群中建议额外部署etcd专用于Calico集群，以免和K8S性能上冲突。
 * Route Reflector：路由反射器。
 * Calico编排系统插件：Calico不仅支持给K8S提供虚拟网络，也支持OpenShift、OpenStack。所以Calico是一个通用的虚拟网络。要让Calico能适用于K8S，需要一个Calico的编排系统插件让etcd和Calico插件之间能双向转换通信。
 
-###### 3.K8S所需组件：
+#### 3.K8S所需组件：
 
 * calico-node：类似于Flanneld需要运行于每个节点之上。calico-node中封装了Felix和BIRD。
 * calico-kube-controller：运行于K8S集群上的中央控制系统。负责Calico和整个K8S的协同，也包括其他核心功能实现。
@@ -184,7 +184,7 @@ kubectl calico ipam show --show-configuration
 kubectl calico get ippools -o yaml
 ```
 
-```
+```yaml
 apiVersion: projectcalico.org/v3
 items:
 - apiVersion: projectcalico.org/v3
@@ -249,4 +249,3 @@ env:
 - name: IP_AUTODETECTION_METHOD  
   value: "first-found"  # 显式指定first-found方法，尽管这通常是默认行为 
 ```
-

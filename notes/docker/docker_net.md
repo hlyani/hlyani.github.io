@@ -1,26 +1,28 @@
 # docker 网络相关
 
+先区分容器内部端口和宿主机发布端口。用 `docker port 容器名` 看映射，用 `docker network inspect 网络名` 核对成员。同一自定义网络内的服务可优先按服务名访问。
+
 ## 一、docker 五种网络模式
 
 在docker run --net选项指定容器网络模式，docker有以下4种网络模式：
 
 > docker使用linux的namespace技术来进行资源隔离，如pid namespace隔离进程，mount namespace隔离文件系统，network namespace提供一份独立的网络环境，包括网卡、路由、iptable规则等都与其他的network namespace隔离。一个docker容器一般会分配一个独立的network namespace。
 
-##### 1、host模式，--net=host
+### 1、host模式，--net=host
 
 > 但如果启动容器的时候使用host模式，那么这个容器将不会获得一个独立的network namespace，而是贺宿主机共用一个network namespace。容器将不会虚拟出自己的网卡、配置自己的ip等，而是使用宿主机的ip和端口。容器进程可以跟主机其它 root 进程一样可以打开低范围的端口，可以访问本地网络服务比如 D-bus，还可以让容器做一些影响整个主机系统的事情，比如重启主机。因此使用这个选项的时候要非常小心。如果进一步的使用 `--privileged=true`，容器会被允许直接配置主机的网络堆栈。
 
 > 例如，我们在10.10.101.105/24的机器上用host模式启动一个含有web应用的docker容器，监听tcp 80端口。在容器中执行任何类似ifconfig命令查看网络环境时，看到的都是宿主机上的信息。而外界访问容器中的应用，则直接使用10.10.101.105:80即可，不用任何nat转换，就如直接跑在宿主机中一样。但是，容器的其他方面，如文件系统、进程列表等还是和宿主机隔离的。
 
-##### 2、container模式，--net=container:NAME_or_ID
+### 2、container模式，--net=container:NAME_or_ID
 
 > 这个模式指定新创建的容器和已经存在的一个容器共享一个network namespace，而不是和宿主机共享。新创建的容器不会创建自己的网卡、配置自己的ip，而是和一个指定的容器共享ip、端口范围等。同样，两个容器除了网络方面，其他的如文件系统、进程列表等还是隔离的。两个容器的进程可以通过lo回环网卡设备通信。
 
-##### 3、none模式，--net=none
+### 3、none模式，--net=none
 
 > 这个模式和前两个不同。在这种模式下，docker容器拥有自己的network namespace，但是，并不为docker容器进行任何网络配置。也就是说，这个docker容器，只用lo回环网络，没有网卡、ip、路由等信息。需要我们自己为docker容器添加网卡、配置ip等。这个封闭的网络很好的保证了容器的安全性。
 
-##### 4、bridge模式，--net=bridge
+### 4、bridge模式，--net=bridge
 
 > bridge模式是docker默认的网络设置，此模式会为每一个容器分配network namespace、设置ip等，并将一个主机上的docker容器连接到一个虚拟网桥上。
 >
@@ -30,7 +32,7 @@
 >
 > 3.从docker0子网中分配一个IP给容器使用，并设置docker0的IP地址为容器的默认网关。
 
-##### 5、user-defined模式
+### 5、user-defined模式
 
 > 用户自定义模式，主要可选的有三种网络驱动：bridge、overlay、macvlan。bridge驱动用于创建类似于前面提到的bridge网络。overlay和macvlan驱动主要用于跨主机的网络。
 
@@ -46,13 +48,13 @@
 
 docker在垮主机通信方面一直比较弱。目前主要有容器网络模型（CNM）和容器网络接口（CNI）。k8s和docker之间通信采纳的是CNI。
 
-##### 1、CNM模式（container network model）
+### 1、CNM模式（container network model）
 
 > CNM是一个被 Docker 提出的规范。现在已经被Cisco Contiv, Kuryr, Open Virtual Networking (OVN), Project Calico, VMware 和 Weave 这些公司和项目所采纳。
 >
 > libnetwork是CNM的原生实现。它为docker daemon和网络驱动程序之间提供了接口。网络控制器负责将驱动和一个网络进行对接。每个驱动程序负责管理它所拥有的网络以及为该网络提供的各种服务。网络驱动可以按提供方式被划分为原生驱动（libnetwork内置的或docker支持的）或者远程驱动（第三方插件）。原生驱动包括none、bridge、overlay以及macvlan。驱动也可以按照使用范围被划分为本地（单主机）和全局（多主机）。
 
-##### 2、CNI模式（container network interface）
+### 2、CNI模式（container network interface）
 
 > CNI是google和coreos主导制定的容器网络标准，可以理解成一个协议。这个标准是在rkt网络提议基础上发展去来的，综合考虑了灵活性、扩展性、ip分配、多网卡等因素。
 
@@ -131,14 +133,14 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 ### （二）网卡eth2@if85，172.18.0.9/16
 
-##### 1、查看宿主机网络，启动有一个网桥docker_gwbridge
+#### 1、查看宿主机网络，启动有一个网桥docker_gwbridge
 
 ```
 # docker network ls
 NETWORK ID          NAME                                              DRIVER              SCOPE
 b7d628709937        docker_gwbridge                                   bridge              local
 ```
-##### 2、查看docker_gwbridge详情，能看到容器4b805190a5的网络挂载在该网桥上
+#### 2、查看docker_gwbridge详情，能看到容器4b805190a5的网络挂载在该网桥上
 
 ```
 # docker inspect docker_gwbridge
@@ -192,7 +194,7 @@ b7d628709937        docker_gwbridge                                   bridge    
     }
 ]
 ```
-##### 3、查看宿主机iptables规则，发往172.18.0.0/16的包都转到docker_gwbridge网桥上
+#### 3、查看宿主机iptables规则，发往172.18.0.0/16的包都转到docker_gwbridge网桥上
 
 ```
 # iptables -t nat -S
@@ -201,7 +203,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 -A POSTROUTING -s 172.18.0.0/16 ! -o docker_gwbridge -j MASQUERADE
 -A DOCKER -i docker_gwbridge -j RETURN
 ```
-##### 4、分别查看宿主机和容器内地址情况，可以看到宿主机的 vethc0a30fb@if84 对应容器内的 eth2@if85，设备号相连
+#### 4、分别查看宿主机和容器内地址情况，可以看到宿主机的 vethc0a30fb@if84 对应容器内的 eth2@if85，设备号相连
 
 ```
 # ip ad
@@ -232,7 +234,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 
 ### （三）网卡eth0@if81，10.255.0.33/16
 
-##### 1、查看网络信息，overlay的网络 ingress
+#### 1、查看网络信息，overlay的网络 ingress
 
 ```
 # docker network ls
@@ -241,7 +243,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 mp3mrjuxu0et        ingress                                           overlay             swarm
 ```
 
-##### 2、查看ingress详情，子网10.255.0.0/16，同一个命名空间的容器有10.255.0.33/16
+#### 2、查看ingress详情，子网10.255.0.0/16，同一个命名空间的容器有10.255.0.33/16
 
 ```
 ]# docker inspect ingress
@@ -304,7 +306,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 ]
 ```
 
-##### 3、查看命名空间ingress-sbox的iptables规则
+#### 3、查看命名空间ingress-sbox的iptables规则
 
 ```
 # nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t nat -S
@@ -317,7 +319,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 -A POSTROUTING -d 10.255.0.0/16 -m ipvs --ipvs -j SNAT --to-source 10.255.0.3
 ```
 
-##### 4、查看命名空间ingress-sbox的地址情况
+#### 4、查看命名空间ingress-sbox的地址情况
 
 ```
 # nsenter --net=/var/run/docker/netns/ingress_sbox ip ad
@@ -328,7 +330,7 @@ mp3mrjuxu0et        ingress                                           overlay   
        valid_lft forever preferred_lft forever
 ```
 
-##### 5、查看命名空间ingress，mp3mrjuxu0et
+#### 5、查看命名空间ingress，mp3mrjuxu0et
 
 ```
 # nsenter --net=/var/run/docker/netns/1-mp3mrjuxu0 ip a
@@ -339,7 +341,7 @@ mp3mrjuxu0et        ingress                                           overlay   
     link/ether b2:d9:de:6a:63:b5 brd ff:ff:ff:ff:ff:ff link-netnsid 1
 ```
 
-##### 6、查看容器端口，有一个20229
+#### 6、查看容器端口，有一个20229
 
 ```
 # docker inspect 4b805190a52b
@@ -356,7 +358,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 ]
 ```
 
-##### 7、查看ingress mangle表，找到目的端口到20229的规则
+#### 7、查看ingress mangle表，找到目的端口到20229的规则
 
 ```
 # nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t mangle -S
@@ -364,7 +366,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 -A PREROUTING -p tcp -m tcp --dport 20229 -j MARK --set-xmark 0x11e/0xffffffff
 ```
 
-##### 8、查看对应规则的 0x11e 对应10进制值
+#### 8、查看对应规则的 0x11e 对应10进制值
 
 ```
 (venv36) [root@hl ~]# python
@@ -376,7 +378,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
 
-##### 9、查看ipvsadm信息，找到端口转发到10.255.0.33
+#### 9、查看ipvsadm信息，找到端口转发到10.255.0.33
 
 ```
 # yum -y install ipvsadm
@@ -393,13 +395,13 @@ FWM  286 rr
 
 ## 四、其他
 
-##### 1、查看容器网络
+### 1、查看容器网络
 
 ```
 docker network ls
 ```
 
-##### 2、使用命名空间进入虚拟机
+### 2、使用命名空间进入虚拟机
 
 ```
 ip netns ls
@@ -408,4 +410,3 @@ ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ip a
 
 ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ssh root@20.1.1.11
 ```
-

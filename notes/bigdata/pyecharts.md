@@ -1,6 +1,23 @@
 # pyecharts 相关
 
-##### 1、爬取链家使用pyecharts显示
+## 从本地数据生成折线图
+
+用虚构的同单位数据验证图表。安装 `pyecharts` 后运行以下示例，在浏览器中打开 `prices.html`。横轴应有三个样本，最高点为 B。页面需要能够加载 ECharts 脚本。
+
+```python
+from pyecharts.charts import Line
+
+chart = Line()
+chart.add_xaxis(["A", "B", "C"])
+chart.add_yaxis("单价（元/平方米）", [12000, 14500, 13800])
+chart.render("prices.html")
+```
+
+若要同时展示面积和单价，优先分成两张图，避免把不同单位画在同一数轴上。清洗缺失值和统一类型见 [pandas](pandas.md)。
+
+## 历史案例
+
+下面保留 Python 2、urllib2 和旧版图表 API 的实验记录，旧网站结构和接口不能保证可用。处理本地网页样本参见[数据提取](reptile.md)。
 
 ```
 # coding: utf-8
@@ -62,4 +79,3 @@ bar.add("area",list(house["name"]), area_array)
 
 bar.render()    # 生成本地 HTML 文件
 ```
-

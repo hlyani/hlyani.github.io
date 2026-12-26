@@ -1,4 +1,7 @@
 # Ceph 相关
+
+先看 `ceph -s`、`ceph health detail` 和 `ceph osd tree`，区分容量不足、OSD 离线与 PG 异常。清理前用 `ceph df` 确认池的用途和占用量。删除池、重建 OSD 会影响数据，不能作为健康告警的通用处理。参阅 [Ceph 集群监控](https://docs.ceph.com/en/latest/rados/operations/monitoring/)。
+
 ## 一、常用命令
 
 ### 1、查询集群状态
@@ -886,7 +889,7 @@ ceph dashboard set-login-credentials admin admin
 systemctl restart ceph-mgr@node1
 ```
 
-###### 7、访问
+#### 7、访问
 
 ```
 https://192.168.0.127:8443

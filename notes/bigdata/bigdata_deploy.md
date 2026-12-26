@@ -6,7 +6,7 @@
 
 ### 1、关闭防火墙等（所有虚拟机都执行）
 
-##### 1）、关闭 firewalld
+#### 1）、关闭 firewalld
 
 ```
 systemctl stop firewalld
@@ -14,7 +14,7 @@ systemctl disable firewalld
 systemctl status firewalld
 ```
 
-##### 2)、关闭 selinux
+#### 2)、关闭 selinux
 
 ```
 getenforce
@@ -29,13 +29,13 @@ reboot
 
 ### 2、修改 hostname 和 hosts（所有虚拟机都执行）
 
-##### 	1）、vim /etc/hostname
+#### 1）、vim /etc/hostname
 
 ```
 hp1
 ```
 
-##### 	2）、使 hostname 生效
+#### 2）、使 hostname 生效
 
 - 重启虚拟机
 
@@ -49,7 +49,7 @@ hp1
   hostnamectl set-hostname hp1
   ```
 
-##### 	3）、vim /etc/hosts
+#### 3）、vim /etc/hosts
 
 ```
 192.168.1.11 hp1
@@ -60,13 +60,13 @@ hp1
 
 ### 3、设置免密
 
-##### 	1）、生成秘钥对
+#### 1）、生成秘钥对
 
 ```
 ssh-keygen
 ```
 
-##### 	2）、将公钥拷贝到其他节点实现免密
+#### 2）、将公钥拷贝到其他节点实现免密
 
 ```
 ssh-copy-id hp1
@@ -74,15 +74,15 @@ ssh-copy-id hp2
 ssh-copy-id hp3
 ```
 
-##### 4、安装 mysql 数据库
+### 4、安装 mysql 数据库
 
-##### 	1）、安装 mariadb-server
+#### 1）、安装 mariadb-server
 
 ```
 yum install -y mariadb-server
 ```
 
-##### 	2）、开机启用、启动 mariadb、查看状态
+#### 2）、开机启用、启动 mariadb、查看状态
 
 ```
 systemctl enable mariadb
@@ -90,7 +90,7 @@ systemctl start mariadb
 systemctl status mariadb
 ```
 
-##### 	3）、初始化 mysql 数据库
+#### 3）、初始化 mysql 数据库
 
 ```
 mysql_secure_installation
@@ -105,7 +105,7 @@ Remove test database and access to it? [Y/n] (y)
 Reload privilege tables now? [Y/n] (y)
 ```
 
-##### 	4）、连接测试
+#### 4）、连接测试
 
 ```
 mysql -uroot -pqwe
@@ -138,7 +138,7 @@ mv /usr/local/src/zookeeper-3.4.5 /usr/local/src/zookeeper
 
 ### 2、修改环境变量
 
-##### 1)、vim /etc/profile （在文件后面追加）
+#### 1)、vim /etc/profile （在文件后面追加）
 
 ```
 export JAVA_HOME=/usr/local/src/jdk
@@ -169,19 +169,19 @@ source /etc/profile
 
 ### 3、配置 zookeeper
 
-##### 1）、进入配置文件目录
+#### 1）、进入配置文件目录
 
 ```
 cd /usr/local/src/zookeeper/conf
 ```
 
-##### 2）、复制配置文件
+#### 2）、复制配置文件
 
 ```
 cp zoo_sample.cfg zoo.cfg
 ```
 
-##### 3）、修改配置文件，（vim zoo.cfg）
+#### 3）、修改配置文件，（vim zoo.cfg）
 
 > dataDir 数据存放路径
 
@@ -208,7 +208,7 @@ mkdir /usr/local/src/zookeeper/data
 echo 0 >> /usr/local/src/zookeeper/data/myid
 ```
 
-##### 4)、拷贝jdk、 zookeeper 配置到所有其他节点
+#### 4)、拷贝jdk、 zookeeper 配置到所有其他节点
 
 ```
 scp -r /usr/local/src/jdk hp2:/usr/local/src/
@@ -218,7 +218,7 @@ scp -r /usr/local/src/zookeeper hp2:/usr/local/src/
 scp -r /usr/local/src/zookeeper hp3:/usr/local/src/
 ```
 
-##### 5）、每个节点启动zkserver
+#### 5）、每个节点启动zkserver
 
 ```
 zkServer.sh start
@@ -259,28 +259,28 @@ Mode: follower
 
 ### 4、安装 hadoop
 
-##### 1）、进入配置文件目录
+#### 1）、进入配置文件目录
 
 ```
 cd /usr/local/src/hadoop/etc/hadoop
 ```
 
-##### 2）、编辑  hadoop-env.sh，添加以下内容。（vim hadoop-env.sh）
+#### 2）、编辑  hadoop-env.sh，添加以下内容。（vim hadoop-env.sh）
 
 ```
 export JAVA_HOME=/usr/local/src/jdk
 export HADOOP_HOME=/usr/local/src/hadoop
 ```
 
-##### 3）、编辑 slaves，将 slave 的主机名写入到该文件中。（vim slaves）
+#### 3）、编辑 slaves，将 slave 的主机名写入到该文件中。（vim slaves）
 
 ```
 hp3
 ```
 
-##### 4）、编辑 core-site.xml，（vim core-site.xml）
+#### 4）、编辑 core-site.xml，（vim core-site.xml）
 
-```
+```xml
 <configuration>
     <property>
         <name>fs.defaultFS</name>
@@ -297,9 +297,9 @@ hp3
 </configuration>
 ```
 
-##### 5）、编辑 hdfs-site.xml，（vim hdfs-site.xml）
+#### 5）、编辑 hdfs-site.xml，（vim hdfs-site.xml）
 
-```
+```xml
 <configuration>
     <!--指定hdfs的nameservice为ns，需要和core-site.xml中的保持一致 -->
     <property>
@@ -379,15 +379,15 @@ hp3
 </configuration>
 ```
 
-##### 6）、复制一份 mapred-site.xml 配置文件.
+#### 6）、复制一份 mapred-site.xml 配置文件.
 
 ```
 cp mapred-site.xml.template mapred-site.xml
 ```
 
-##### 编辑配置文件 mapred-site.xml，（vim mapred-site.xml）
+#### 编辑配置文件 mapred-site.xml，（vim mapred-site.xml）
 
-```
+```xml
 <configuration>
     <property>
         <name>mapreduce.framework.name</name>
@@ -396,9 +396,9 @@ cp mapred-site.xml.template mapred-site.xml
 </configuration>
 ```
 
-##### 7、）编辑 yarn-site 配置文件，（vim yarn-site.xml）
+#### 7、）编辑 yarn-site 配置文件，（vim yarn-site.xml）
 
-```
+```xml
 <configuration>
     <!-- 开启RM高可用 -->
     <property>
@@ -436,7 +436,7 @@ cp mapred-site.xml.template mapred-site.xml
 </configuration>
 ```
 
-##### 8、）拷贝配置到所有其他节点
+#### 8、）拷贝配置到所有其他节点
 
 ```
 scp -r /usr/local/src/hadoop hp2:/usr/local/src/
@@ -445,7 +445,7 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 > 注意：hp2、hp3 的 /usr/local/src/ 目录不存在时，需先创建
 
-##### 9)、HA 模式启动服务
+#### 9)、HA 模式启动服务
 
 - 1、首先启动各个节点的 Zookeeper，在各个节点执行以下命令
 
@@ -624,7 +624,7 @@ hdfs dfs -cat /out/*
 
 按 [Sqoop 安装部署](sqoop.md) 设置 Hadoop 和 Hive 路径、复制 MySQL 驱动并验证连接。能列出测试数据库后，再做下面的导入。
 
-##### 将 mysql 中数据导入到 hdfs 中
+#### 将 mysql 中数据导入到 hdfs 中
 
 ```
 mysql -uroot -pqwe
@@ -663,21 +663,21 @@ sqoop import   \
 
 ### 7、配置hbase
 
-##### 1）、进入配置文件目录
+#### 1）、进入配置文件目录
 
 ```
 cd /usr/local/src/hbase/conf
 ```
 
-##### 2）、编辑（vim hbase-env.sh）
+#### 2）、编辑（vim hbase-env.sh）
 
 ```
 export JAVA_HOME=/usr/local/src/jdk
 ```
 
-##### 3）、编辑 （vim hbase-site.xml）
+#### 3）、编辑 （vim hbase-site.xml）
 
-```
+```xml
 <configuration>
   <property>
     <name>hbase.rootdir</name>
@@ -698,7 +698,7 @@ export JAVA_HOME=/usr/local/src/jdk
 </configuration>
 ```
 
-##### 4）、编辑 （vim regionservers）
+#### 4）、编辑 （vim regionservers）
 
 ```
 hp1
@@ -706,14 +706,14 @@ hp2
 hp3
 ```
 
-##### 5）、将hbase所有配置拷贝到其他所有节点
+#### 5）、将hbase所有配置拷贝到其他所有节点
 
 ```
 scp -r /usr/local/src/hbase/ hp2:/usr/local/src/
 scp -r /usr/local/src/hbase/ hp3:/usr/local/src/
 ```
 
-##### 6）、启动 hbase
+#### 6）、启动 hbase
 
 > 启动 HBase 时需要确保 hdfs 已经启动，使用命令 hdfs dfsadmin -report 查看以下 HDFS
 > 集群是否正常
@@ -727,13 +727,13 @@ start-hbase.sh
 4038 HRegionServer
 ```
 
-##### 7）、测试
+#### 7）、测试
 
 ```
 hbase shell
 ```
 
-##### 8）、web 访问 hbase
+#### 8）、web 访问 hbase
 
 ```
 http://hp1:16010
@@ -741,13 +741,13 @@ http://hp1:16010
 
 ### 8、配置 hive
 
-##### 1）、进入配置文件目录
+#### 1）、进入配置文件目录
 
 ```
 cd /usr/local/src/hive/conf
 ```
 
-##### 2）、复制配置文件
+#### 2）、复制配置文件
 
 ```
 cp hive-env.sh.template hive-env.sh
@@ -757,7 +757,7 @@ cp hive-default.xml.template hive-site.xml
 mkdir -p /usr/local/src/hive/tmp
 ```
 
-##### 3）、编辑 （vim hive-env.sh）
+#### 3）、编辑 （vim hive-env.sh）
 
 ```
 export JAVA_HOME=/usr/local/src/jdk
@@ -766,13 +766,13 @@ export HIVE_HOME=/usr/local/src/hive
 export HIVE_CONF_DIR=/usr/local/src/hive/conf
 ```
 
-##### 4)、编辑 （vim hive-site.xml）
+#### 4)、编辑 （vim hive-site.xml）
 
 > 注意修改数据库连接密码 qwe
 >
 > 没有的 property 则添加，有的则根据需求修改
 
-```
+```xml
 <configuration>
 	<property>
 		<name>system:java.io.tmpdir</name>
@@ -801,13 +801,13 @@ export HIVE_CONF_DIR=/usr/local/src/hive/conf
 sed -i "s#\${system:java.io.tmpdir}/\${system:user.name}#/usr/local/src/hive/iotmp#g" /usr/local/src/hive/conf/hive-site.xml
 ```
 
-##### 5）、 复制 mysql 数据库驱动包到指定文件路径
+#### 5）、 复制 mysql 数据库驱动包到指定文件路径
 
 ```
 cp mysql-connector-java-5.1.46-bin.jar /usr/local/src/hive/lib/
 ```
 
-##### 6）、在 hdfs 中创建下面的目录 ，并赋予所有权限
+#### 6）、在 hdfs 中创建下面的目录 ，并赋予所有权限
 
 ```
 hdfs dfs -mkdir -p /usr/local/src/hive/warehouse
@@ -818,7 +818,7 @@ hdfs dfs -chmod -R 777 /usr/local/src/hive/tmp
 hdfs dfs -chmod -R 777 /usr/local/src/hive/log
 ```
 
-##### 7）、初始化 hive 
+#### 7）、初始化 hive
 
 ```
 schematool -dbType mysql -initSchema
@@ -834,13 +834,13 @@ schemaTool completed
 
 > 如果没有以上返回，则初始化失败，见常见问题
 
-##### 8）、安装hive到此结束，进入hive命令行
+#### 8）、安装hive到此结束，进入hive命令行
 
 ```
 hive
 ```
 
-##### 9）、常见问题
+#### 9）、常见问题
 
 [常见问题](http://www.itkeyword.com/doc/985187200597055x509)
 
@@ -871,7 +871,7 @@ cp /usr/local/src/hive/lib/hive-exec-1.1.0.jar /usr/local/src/sqoop/lib/
 
 ### 9、重启 hadoop 相关环境
 
-##### 1、启动各个节点（hp1、hp2、hp3）的zookeper服务
+#### 1、启动各个节点（hp1、hp2、hp3）的zookeper服务
 
 ```
 zkServer.sh start
@@ -881,19 +881,19 @@ zkServer.sh start
 zkServer.sh status
 ```
 
-##### 2、启动各个节点（hp1、hp2、hp3）的 journalnode 服务
+#### 2、启动各个节点（hp1、hp2、hp3）的 journalnode 服务
 
 ```
 hadoop-daemon.sh start journalnode
 ```
 
-##### 3、启动主节点（hp1）的 namenode 服务
+#### 3、启动主节点（hp1）的 namenode 服务
 
 ```
 hadoop-daemon.sh start namenode
 ```
 
-##### 4、启动备用节点（hp2）的 namenode 服务
+#### 4、启动备用节点（hp2）的 namenode 服务
 
 ```
 hdfs namenode -bootstrapStandby
@@ -903,19 +903,19 @@ hdfs namenode -bootstrapStandby
 hadoop-daemon.sh start namenode
 ```
 
-##### 5、启动各个节点（hp1、hp2、hp3）的 datanode 服务
+#### 5、启动各个节点（hp1、hp2、hp3）的 datanode 服务
 
 ```
 hadoop-daemon.sh start datanode
 ```
 
-##### 6、在两个 namenode 节点（hp1、hp2）分别启动zkfc服务
+#### 6、在两个 namenode 节点（hp1、hp2）分别启动zkfc服务
 
 ```
 hadoop-daemon.sh start zkfc
 ```
 
-##### 7、启动 yarn 服务
+#### 7、启动 yarn 服务
 
 ```
 start-yarn.sh

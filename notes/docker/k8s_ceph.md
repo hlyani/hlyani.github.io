@@ -14,7 +14,7 @@ rbd pool init k8s
 
 ## 2、配置 ceph-csi
 
-##### 1、生成 ceph client 认证
+### 1、生成 ceph client 认证
 
 ```
 ceph auth get-or-create client.k8s mon 'profile rbd' osd 'profile rbd pool=k8s' mgr 'profile rbd pool=k8s'
@@ -22,7 +22,7 @@ ceph auth get-or-create client.k8s mon 'profile rbd' osd 'profile rbd pool=k8s' 
     key = <CEPH_CLIENT_KEY>
 ```
 
-##### 2、生成 ceph-csi configmap
+### 2、生成 ceph-csi configmap
 
 ```
 ceph mon dump
@@ -99,7 +99,7 @@ EOF
 kubectl apply -f ceph-config-map.yaml
 ```
 
-##### 3、生成 ceph-csi cephx secret
+### 3、生成 ceph-csi cephx secret
 
 ```
 cat <<EOF > csi-rbd-secret.yaml
@@ -119,7 +119,7 @@ EOF
 kubectl apply -f csi-rbd-secret.yaml
 ```
 
-##### 4、配置 ceph-csi 插件
+### 4、配置 ceph-csi 插件
 
 ```
 cat <<EOF > csi-provisioner-rbac.yaml
@@ -754,7 +754,7 @@ kubectl apply -f csi-rbdplugin.yaml
 
 ## 3、使用 ceph 块设备
 
-##### 1、创建 storageclass
+### 1、创建 storageclass
 
 ```
 cat <<EOF > csi-rbd-sc.yaml
@@ -785,7 +785,7 @@ EOF
 kubectl apply -f csi-rbd-sc.yaml
 ```
 
-##### 2、创建 PesistentVolumeClaim
+### 2、创建 PesistentVolumeClaim
 
 ```
 cat <<EOF > raw-block-pvc.yaml

@@ -1,5 +1,7 @@
 # 网络命名空间 netns
 
+同一个接口名在不同网络命名空间中可能指向不同设备。分别比较 `ip -br addr` 和 `ip netns exec 名称 ip -br addr`，再检查两端路由。需要二层互联时参看[网桥](net_bridge.md)。
+
 ## 1、基本命令
 
 ```
@@ -49,4 +51,3 @@ ip netns exec test2 ip link set dev veth-test2 up
 ip netns exec test1 ping 192.168.1.2
 ip netns exec test2 ping 192.168.1.1
 ```
-

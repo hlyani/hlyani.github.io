@@ -1,24 +1,26 @@
 # Jinja2 相关
 
+模板渲染缺字段时，在开发环境用 `StrictUndefined` 让错误指向缺失变量。对 HTML 输出显式配置自动转义，普通用户输入作为变量传入，避免将输入直接当作模板解析。
+
 >  jinja2 是 Flask 作者开发的一个模板系统 
 
 [jinja2 官网](https://jinja.palletsprojects.com/en/2.10.x/)
 
-### 一、安装
+## 一、安装
 
-##### 1、安装jinja2
+### 1、安装jinja2
 
 ```
 pip install jinja2
 ```
 
-##### 2、测试是否安装成功
+### 2、测试是否安装成功
 
 ```
 python -c "import jinja2"
 ```
 
-### 二、基本语法
+## 二、基本语法
 
 * 控制结构
 
@@ -56,7 +58,7 @@ python -c "import jinja2"
 
 >  可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor最为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。 
 
-##### 1、变量
+### 1、变量
 
 ```
 <p>this is a dicectory:{{ mydict['key'] }} </p>
@@ -64,7 +66,7 @@ python -c "import jinja2"
 <p>this is a object:{{ myobject.something() }} </p>
 ```
 
-##### 2、过滤器
+### 2、过滤器
 
 >  变量可以通过“过滤器”进行修改，过滤器可以理解为是jinja2里面的内置函数和字符串处理函数。 
 
@@ -99,7 +101,7 @@ python -c "import jinja2"
 # 18
 ```
 
-##### 3、控制结构
+### 3、控制结构
 
 ```
 {% if daxin.safe %}
@@ -111,7 +113,7 @@ daxin is okay
 {% endif %}
 ```
 
-##### 4、for 循环
+### 4、for 循环
 
 ```
 <title>{% block title %}{% endblock %}</title>
@@ -155,7 +157,7 @@ daxin is okay
 | loop.revindex  | 到循环结束的次数（从1开始）  |
 | loop.revindex0 | 到循环结束的次数(从0开始）   |
 
-##### 5、继承和super函数
+### 5、继承和super函数
 
 >  base.html 
 
@@ -196,7 +198,7 @@ daxin is okay
 # 其他不修改的原封不动的继承
 ```
 
-### 三、基本使用方法
+## 三、基本使用方法
 
 ```
 >>> from jinja2 import Template

@@ -105,7 +105,9 @@ nodeSelector
 
 ## 示例
 
-```
+此清单包含调度器的服务账号、集群角色、绑定和调度配置。检查绑定的 `roleRef.name`、主体命名空间与 Pod 的服务账号是否匹配。仅需读取节点的任务见 [节点只读示例](k8s_yaml.md#clusterrole)。
+
+```yaml
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -332,7 +334,7 @@ spec:
 >         - --leader-elect=true
 >         - --leader-elect-resource-name=multipoint-scheduler
 
-```
+```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -353,4 +355,3 @@ spec:
         image: docker.io/library/nginx:1.21.3
         imagePullPolicy: IfNotPresent
 ```
-

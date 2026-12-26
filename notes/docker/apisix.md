@@ -798,7 +798,7 @@ asyncio.get_event_loop().run_until_complete(start_server)
 asyncio.get_event_loop().run_forever()
 ```
 
-```
+```dockerfile
 FROM python:3.12.4-alpine3.20
 
 COPY socket_server.py /opt/

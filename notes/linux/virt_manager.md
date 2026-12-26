@@ -1,8 +1,10 @@
 # virt-manager 相关
 
+连接成功却看不到实例时，在 virt-manager 和命令行分别核对连接 URI、远端主机与用户。若 `virsh list --all` 也为空，先检查 [libvirt 连接](libvirt.md)。
+
 ## 一、CentOS
 
-###### 1、安装相关软件
+### 1、安装相关软件
 
 ```
 yum install -y virt-manager xorg-x11-xauth
@@ -13,30 +15,30 @@ yum install -y qemu-kvm qemu-img virt-manager libvirt libvirt-python libvirt-cli
 
 ## 二、Ubuntu
 
-###### 1、安装软件
+### 1、安装软件
 
 ```
 apt install -y qemu qemu-kvm qemu-system-arm qemu-efi-aarch64 qemu-utils libvirt-daemon libvirt-clients bridge-utils virt-manager
 ```
 
-###### 2、重启 libvirt
+### 2、重启 libvirt
 
 ```
 systemctl restart libvirtd
 ```
 
-###### 3、配置网桥
+### 3、配置网桥
 
 按 [Netplan 网桥配置](net_bridge.md) 创建网桥。远程主机修改网络时先保留控制台访问方式，确认接口名称与网关。
 
-###### 4、重启网络、查看网桥状态
+### 4、重启网络、查看网桥状态
 
 ```
 netplan apply
 networkctl status br0
 ```
 
-###### 5、使用
+### 5、使用
 
 ```
 virt-manager
@@ -44,7 +46,7 @@ virt-manager
 
 ## 三、常见问题
 
-###### 1.virt-manager方格乱码的问题
+### 1.virt-manager方格乱码的问题
 
 ```
 解决CentOS和Ubuntu下virt-manager方格乱码的问题，virt-manager显示乱码的解决方法，安装相应字体： 
@@ -60,13 +62,13 @@ CentOS下安装：
 yum install -y dejavu-lgc-sans-fonts
 ```
 
-###### 2.打印运行日志
+### 2.打印运行日志
 
 ```
 virt-manager --no-fork
 ```
 
-###### 3.virt-installERROR internal error process exited while connecting to monitor
+### 3.virt-installERROR internal error process exited while connecting to monitor
 
 ```
 ERROR internal error process exited while connecting to monitor: char device redirected to /dev/pts/2
@@ -86,7 +88,7 @@ dynamic_ownership = 0
 service libvirt-bin restart
 ```
 
-###### 4、virt-manager 输入字符响应两次的问题
+### 4、virt-manager 输入字符响应两次的问题
 
 ```
 1、打开Xbrowser.exe之后，点击最上面的工具。
@@ -95,7 +97,7 @@ service libvirt-bin restart
 4、在打开的界面选择高级。取消XKEYBOARD的勾选。
 ```
 
-###### 5、删除默认网桥 virbr0
+### 5、删除默认网桥 virbr0
 
 ```
 virbr0
@@ -106,7 +108,7 @@ net-destroy default
 systemctl restart libvirtd
 ```
 
-###### 6、docker0与libvirt br0网桥冲突问题
+### 6、docker0与libvirt br0网桥冲突问题
 
 ```
 touch /etc/docker/daemon.json

@@ -1,5 +1,7 @@
 
 
+构建前用 `docker buildx ls` 确认选中的构建器和目标平台。构建成功后看输出方式，`--load` 用于将单平台产物装入本地镜像库，`--push` 会写入远程仓库。跨架构示例见[多平台构建](multiarch.md)。
+
 # buildkit & nerdctl & here-document
 
 ## 一、部署
@@ -28,7 +30,7 @@ cp bin/* /usr/bin/
 
 ### 3、启动
 
-###### a、用参数启动
+#### a、用参数启动
 
 ```
 buildkitd &
@@ -38,7 +40,7 @@ buildkitd --oci-worker=false --containerd-worker=true &
 
 > 使用 --oci-worker=false --containerd-worker=true 参数,可以让buildkitd服务使用containerd后端
 
-###### b、使用配置文件启动
+#### b、使用配置文件启动
 
 [buildkitd.toml](https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md)
 
@@ -78,7 +80,7 @@ EOF
 buildkitd --config /etc/buildkit/buildkitd.toml & 
 ```
 
-###### c、用 systemd 启动
+#### c、用 systemd 启动
 
 ```
 cat > /usr/lib/systemd/system/buildkitd.service <<EOF
@@ -281,7 +283,7 @@ nerdctl inspect --format '{{.RepoTags}}' ubuntu
 
 [here-documents](https://docs.docker.com/engine/reference/builder/#here-documents)
 
-```
+```dockerfile
 # syntax=docker/dockerfile:1
   
 FROM debian
@@ -293,7 +295,7 @@ echo hl > /hl/yani
 EOT
 ```
 
-```
+```dockerfile
 # syntax=docker/dockerfile:1
 FROM debian
 RUN <<EOT bash
@@ -317,7 +319,7 @@ cat > demo.txt <<EOF
 > EOF
 ```
 
-```
+```dockerfile
 # syntax=docker/dockerfile:1
 FROM alpine
 COPY <<-EOT /app/script.sh
@@ -434,4 +436,3 @@ target "binaries-cross" {
   ]
 }
 ```
-

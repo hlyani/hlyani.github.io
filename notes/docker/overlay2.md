@@ -1,5 +1,7 @@
 # overlay2
 
+先用 `docker info` 确认存储驱动是 overlay2。通过 `docker inspect 容器名` 对照只读层、可写层和挂载点。不要手动删除数据目录中的层，多个镜像可能共享底层文件。
+
 ## 一、查看镜像 id
 
 ```
@@ -146,4 +148,3 @@ tmpfs on /proc/sched_debug type tmpfs (rw,nosuid,size=65536k,mode=755)
 tmpfs on /proc/scsi type tmpfs (ro,relatime)
 tmpfs on /sys/firmware type tmpfs (ro,relatime)
 ```
-

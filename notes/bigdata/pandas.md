@@ -1,5 +1,7 @@
 # pandas 相关
 
+做关联前先用 `df.dtypes` 核对键类型，再检查空值和重复键。预期多对一时可以在 `merge` 中设置 `validate="many_to_one"`，防止右表重复记录放大行数。完整例子见 [ETL](etl.md)。
+
 ## 一、安装
 
 ```
@@ -29,7 +31,7 @@ Out[4]:
 axis=1（按列方向操作）、inplace=True（修改完数据，在原数据上保存）
 ```
 
-##### 1、按标签来删除列
+### 1、按标签来删除列
 
 ```
 df.drop(['B','C'],axis=1,inplace=True)
@@ -40,7 +42,7 @@ df.drop(['B','C'],axis=1,inplace=True)
 2  8  11
 ```
 
-##### 2、按序号来删除列
+### 2、按序号来删除列
 
 ```
 x = [1,2]    #删除多列需给定列表，否则参数过多
@@ -53,7 +55,7 @@ df.drop(df.columns[x],axis=1,inplace=True)
 2  8  11
 ```
 
-##### 3、按序号来删除行
+### 3、按序号来删除行
 
 ```
 df.drop([0,1],inplace=True)        #默认axis=0
@@ -77,7 +79,7 @@ df = pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006],
   columns =['id','date','city','category','age','price'])
 ```
 
-##### 4、数据表信息查看 #####
+### 4、数据表信息查看 #####
 
 > 查看维度
 
@@ -134,7 +136,7 @@ df.head() #默认前10行数据
 df.tail()    #默认后10 行数据
 ```
 
-##### 5、数据表清洗 #####
+### 5、数据表清洗 #####
 
 > 用数字0填充空值
 
@@ -248,7 +250,7 @@ print frame.drop(['a'])
 print frame.drop(['Ohio'], axis = 1)
 ```
 
-##### 6、数据预处理 #####
+### 6、数据预处理 #####
 
 ```
 df1=pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006,1007,1008], 
@@ -308,7 +310,7 @@ pd.DataFrame((x.split('-') for x in df_inner['category']),index=df_inner.index,c
 df_inner=pd.merge(df_inner,split,right_index=True, left_index=True)
 ```
 
-##### 7、数据提取 #####
+### 7、数据提取 #####
 
 > 主要用到的三个函数：loc,iloc和ix，loc函数按标签值进行提取，iloc按位置进行提取，ix可以同时按标签和位置进行提取。 
 
@@ -378,7 +380,7 @@ df_inner.loc[df_inner['city'].isin(['beijing','shanghai'])]
 pd.DataFrame(category.str[:3])
 ```
 
-##### 8、数据筛选 #####
+### 8、数据筛选 #####
 
 > 使用与、或、非三个条件配合大于、小于、等于对数据进行筛选，并进行计数和求和。 
 
@@ -418,7 +420,7 @@ df_inner.query('city == ["beijing", "shanghai"]')
 df_inner.query('city == ["beijing", "shanghai"]').price.sum()
 ```
 
-##### 9、数据汇总 ##### 
+### 9、数据汇总 #####
 > 主要函数是groupby和pivote_table 
 
 > 对所有的列进行计数汇总
@@ -445,7 +447,7 @@ df_inner.groupby(['city','size'])['id'].count()
 df_inner.groupby('city')['price'].agg([len,np.sum, np.mean]) 
 ```
 
-##### 10、数据统计 ##### 
+### 10、数据统计 #####
 > 数据采样，计算标准差，协方差和相关系数 
 
 > 简单的数据采样
@@ -509,7 +511,7 @@ df_inner['price'].corr(df_inner['m-point']) #相关系数在-1到1之间，接�
 df_inner.corr()
 ```
 
-##### 11、数据输出 ##### 
+### 11、数据输出 #####
 > 分析后的数据可以输出为xlsx格式和csv格式 
 
 > 写入Excel
@@ -557,4 +559,3 @@ movie = movie_split.ix[:,[0,7]]
 
 print movie
 ```
-

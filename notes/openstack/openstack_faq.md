@@ -1,10 +1,12 @@
 # openstack中遇到的问题
 
+定位故障时保存时间、项目、资源 UUID 与请求 ID，按同一次请求对照 API、调度和后端服务日志。下文的补丁和缺陷链接对应历史版本，应用前要核实当前发行版是否已包含修复。
+
 [TOC]
 
 ## 一、配置ceilometer采集间隔
 
-#####  ceilometer相关配置
+### ceilometer相关配置
 ```
 1、修改ceilometer采集数据时间间隔。
 sed -i '/^-\ interval: /c -\ interval:\ 60' /etc/kolla/ceilometer-compute/polling.yaml
@@ -14,7 +16,7 @@ docker restart ceilometer_compute
 2、使用配置在重新部署kolla时依然生效。
 cp /etc/kolla/ceilometer-compute/polling.yaml /etc/kolla/config/
 ```
-##### gnocchi相关配置
+### gnocchi相关配置
 ```
 将基于low策略的metric更改基于medium：
 1，删除原有 policy-rule 。
@@ -25,7 +27,7 @@ gnocchi archive-policy-rule create -a medium -m "*" default
 3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。
 for i in `gnocchi metric list -c id -f value`; do gnocchi metric delete $i; done
 ```
-##### gnocchi相关配置
+### gnocchi相关配置
 ```
 gnocchi archive-policy create -d granularity:0:03:00,points:3360 <POLICY-NAME>
 granularity为时间频率
@@ -33,7 +35,8 @@ points为 保存周期/时间频率
 ```
 
 ## 二、ceph bug，虚拟机异常关机之后启动失败
-######  由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：https://bugs.launchpad.net/kolla-ansible/+bug/1760065 。
+
+> 由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：https://bugs.launchpad.net/kolla-ansible/+bug/1760065 。
 ```
 1、配置完成需要重启 osd, 首先将 osd 标记为 unout。
 # docker exec ceph_mon ceph osd set noout
@@ -78,9 +81,12 @@ noout is set
 6、如要重新部署或者更新组件需参照上面步骤，将“osd blacklist”权限移除。
 ```
 ## 三、neutron ovs 导致CPU占用过高的问题
-###### 查看进程,openvswith agent CPU利用率,一直100%
-###### bug:https://bugs.launchpad.net/neutron/+bug/1750777
-###### commit：
+
+> 查看进程,Open vSwitch agent CPU利用率,一直100%
+
+> bug:https://bugs.launchpad.net/neutron/+bug/1750777
+
+> commit：
 * "Do not start conntrack worker thread from __init__"
 	* https://opendev.org/openstack/neutron/commit/4c8b97eca32c9c2beadf95fef14ed5b7d8981c5a
 * "Remove race and simplify conntrack state management"
@@ -93,10 +99,14 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 ```
 
 ## 五、虚拟机在线迁移失败
-###### error : "Live Migration failure: 'ascii' codec can't encode characters in position 251-252“
-###### bug：https://bugs.launchpad.net/nova/+bug/1768807
-###### commit:Handle unicode characters in migration params
-###### 原因如下：
+
+> error : "Live Migration failure: 'ascii' codec can't encode characters in position 251-252“
+
+> bug：https://bugs.launchpad.net/nova/+bug/1768807
+
+> commit:Handle unicode characters in migration params
+
+> 原因如下：
 
 ```
                 if six.PY2:
@@ -109,29 +119,30 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
                 self._domain.migrateToURI3(
 ```
 
-## 六、ceph间隙失败导致"ImageNotFound"
-###### error:'ceph job fails intermittently with "ImageNotFound: [errno 2] error opening image volume-ac0586ce-26c6-4e04-a4d6-78a941a93ad7 at snapshot None"'
-###### bug: https://bugs.launchpad.net/cinder/+bug/1765845
-###### commit:Handle ImageNotFound exception in _get_usage_info correctly
+## 六、Ceph 间歇性失败导致"ImageNotFound"
+
+> error:'ceph job fails intermittently with "ImageNotFound: [errno 2] error opening image volume-ac0586ce-26c6-4e04-a4d6-78a941a93ad7 at snapshot None"'
+
+> bug: https://bugs.launchpad.net/cinder/+bug/1765845
+
+> commit:Handle ImageNotFound exception in _get_usage_info correctly
 * https://opendev.org/openstack/cinder/commit/3cc8cbdee7c98e1fcf41bb27d81e34fef3a2d032
 
 ## 七、ceilometer内存监控不准确
-###### commit：inspector: memory: use usable of memoryStats if available
+
+> commit：inspector: memory: use usable of memoryStats if available
 * https://github.com/openstack/ceilometer/commit/2dee485da7a6f2cdf96525fabc18a8c27c8be570
 
 ## 八、镜像验证问题
 
-###### 问题描述：通过volume创建镜像，镜像的元数据中会多一个signature_verified=False, 并且使用该镜像创建虚拟机会失败。
+
+> 问题描述：通过volume创建镜像，镜像的元数据中会多一个signature_verified=False, 并且使用该镜像创建虚拟机会失败。
 
 [Support Image Signature Verification](https://specs.openstack.org/openstack/cinder-specs/specs/rocky/support-image-signature-verification.html)
 
 [cinder.conf](https://docs.openstack.org/cinder/train/configuration/block-storage/samples/cinder.conf.html)
 
-###### 解决方式，1、删除镜像元数据中的signature_verified。2、修改cinder的配置文件 verify_glance_signatures 默认是enabled。
-
-```
-verify_glance_signatures=disabled
-```
+核对卷来源、镜像签名与验证日志，检查当前版本的 Cinder 配置及其信任链。原案例涉及验证失败，直接删除元数据或关闭全局签名校验会掩盖原因，不应作为常规修复。
 
 ## 九、cinder 配置
 

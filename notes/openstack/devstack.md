@@ -1,32 +1,30 @@
 # devstack相关
 
-##### 1、添加stack user，devstack需要运行在非root用户。
+## 1、添加stack user，devstack需要运行在非root用户。
 
 ```
  sudo useradd -s /bin/bash -d /opt/stack -m stack
 ```
 
-##### 2、给用户提供sudo权限。
+## 2、给用户提供sudo权限。
 
 ```
 echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack
 sudo su - stack
 ```
 
-##### 3、下载 devstack
+## 3、下载 devstack
 
 ```
 git clone https://git.openstack.org/openstack-dev/devstack
 cd devstack
 ```
 
-##### 4、修改pip源、软件源
+## 4、修改pip源、软件源
 
-```
-略
-```
+分别核对 [pip 源](../pip.md)和[系统软件源](../linux_source.md)。下文使用历史 Mitaka 分支，软件源、约束文件和 Python 版本要匹配。只在隔离测试机上复现，不要覆盖宿主机全局配置。
 
-##### 5、创建local.conf文件，以下是mitaka版本的配置文件。
+## 5、创建local.conf文件，以下是mitaka版本的配置文件。
 
 ```
 [[local|localrc]]
@@ -137,12 +135,12 @@ LOG_COLOR=True
 SCREEN_LOGDIR=/home/stack.mitaka/logs
 ```
 
-##### 6、运行安装
+## 6、运行安装
 
 ```
 ./stack.sh
 ```
 
-##### 7、官网地址
+## 7、官网地址
 
 [devstack](https://docs.openstack.org/devstack/latest/)

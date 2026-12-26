@@ -1,6 +1,8 @@
 # Python rpm编译
 
-##### 1、编写程序，首先将实现python源代码,包括如下目录和文件：
+构建前用 `rpm --eval '%{_topdir}'` 确认工作目录。产物可用 `rpm -qpl 文件.rpm` 检查文件清单，用 `rpm -qpR 文件.rpm` 核对依赖，再在干净环境中试装。
+
+## 1、编写程序，首先将实现python源代码,包括如下目录和文件：
 ```
 Filebackup-1.0.0
 ├── Filebackup
@@ -14,7 +16,7 @@ Filebackup-1.0.0
 ├── requirements.txt
 └── setup.py
 ```
-#####  2、查看setup.py文件内容
+## 2、查看setup.py文件内容
 ```
 cat setup.py
 
@@ -33,12 +35,12 @@ setup(name='Filebackup',
         ],
        },) 
 ```
-##### 3、将文件打包：
+## 3、将文件打包：
 ```
 tar -zcvf Filebackup-1.0.0.tar.gz Filebackup-1.0.0
 ```
 
-##### 4、创建systemd service文件
+## 4、创建systemd service文件
 ```
 cat Filebackup.service 
 
@@ -58,7 +60,7 @@ RestartSec=42s
 [Install]
 WantedBy=multi-user.target
 ```
-##### 5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：
+## 5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：
 ```
 yum install -y rpm-build
 yum install -y rpmdevtools pcre-devel gcc make
@@ -66,7 +68,7 @@ rpmdev-setuptree
 
 此时会生成rpmbuild目录
 ```
-##### 6、编写*.spec文件：
+## 6、编写*.spec文件：
 ```
 %define _unpackaged_files_terminate_build 0
 %if 0%{?_version:1}
@@ -168,7 +170,7 @@ rm -rf %{buildroot}
 * Thu Jun 30 2016 Paul Lussier <pllsaph@gmail.com>
 - Created new spec file to build Filebackup for rhel7
 ```
-##### 7、将文件放入rpmbuild打包目录：
+## 7、将文件放入rpmbuild打包目录：
 ```
 [root@leon ~]# tree rpmbuild/
 rpmbuild/
@@ -193,13 +195,13 @@ rpmbuild/
 │   └── Filebackup.spec
 └── SRPMS
 ```
-##### 8、进入SPECS目录，并执行打包命令：
+## 8、进入SPECS目录，并执行打包命令：
 ```
 cd /root/rpmbuild/SPECS
 rpmbuild -bb Filebackup.spec
 执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。
 ```
-##### 9、其他specs文件
+## 9、其他specs文件
 ```
 [root@delta SPECS]# cat grafana.spec
 %global debug_package   %{nil}
@@ -331,7 +333,7 @@ Release:    0.1%{?milestone}%{?dist}
 Summary:    Build OpenStack container images
 
 License:    ASL 2.0
-URL:        http://pypi.python.org/pypi/kolla
+URL:        https://pypi.org/project/kolla/
 Source0:    https://tarballs.openstack.org/kolla/kolla-%{upstream_version}.tar.gz
 
 #

@@ -1,6 +1,8 @@
 # xenserver 相关
 
-##### 1、xenserver xva 转 raw
+操作前记录资源池、宿主机、VM 和存储库的 UUID。同名虚拟机或快照容易混淆。迁移前核对目标网络与存储库能否被目标主机访问。
+
+## 1、xenserver xva 转 raw
 ```
 wget https://github.com/eriklax/xva-img/archive/master.zip
 unzip master.zip
@@ -14,7 +16,7 @@ chmod -R 755 my-virtual-machine
 xva-img -p disk-export my-virtual-machine/Ref\:1/ disk.raw
 #dd if=win8.1.img of=/dev/desktop-xen/Win8.1 bs=64M
 ```
-##### 2、xenserver虚拟机开机自动启动
+## 2、xenserver虚拟机开机自动启动
 ```
 查看所有的pool并设置pool自动启动： 
 1、xe pool-list 查看所有的pool：
@@ -45,7 +47,7 @@ uuid ( RO)           : d7432a76-0486-492c-84f6-eab02c52af54
 3、如果只需要设置单台虚拟机自动启动，则根据虚拟机的UUID来指定auto_poweron=true，例如我要指定上面MYSQL-MASTER这台虚拟机自动启动，则操作如下：
 [root@xenserver ~]# xe vm-param-set uuid=adad6140-1cc8-30e9-dc4d-05fb426eaf4e other-config:auto_poweron=true
 ```
-##### 3、xenserver Bongding LACP
+## 3、xenserver Bongding LACP
 ```
 bond45_uuid=`xe network-create name-label=bond45`
 host_uuids=`xe host-list|grep uuid|awk '{print $5}'`
@@ -57,7 +59,7 @@ do
     xe bond-create network-uuid=$bond45_uuid pif-uuids=$host_eth4_pif,$host_eth5_pif mode=lacp
 done
 ```
-##### 4、为xenserver挂载磁盘
+## 4、为xenserver挂载磁盘
 ```
 fdisk /dev/nvme0n1
 

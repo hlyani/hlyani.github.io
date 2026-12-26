@@ -2,26 +2,17 @@
 
 ## 一、快速安装
 
-[helm  release](https://github.com/helm/helm/releases)
+先通过 [Helm 官方安装说明](https://helm.sh/docs/intro/install/) 选定版本、系统和 CPU 架构，核验下载包后再解压。以下重现 Linux amd64 的 v3.8.0 文件布局，其他版本替换压缩包文件名。
 
-```
-wget https://get.helm.sh/helm-v3.8.0-linux-amd64.tar.gz
-tar -zxvf helm-*-linux-amd64.tar.gz
-cp helm /usr/local/bin/helm
-chmod 777 /usr/local/bin/helm
+```bash
+tar -xzf helm-v3.8.0-linux-amd64.tar.gz
+install -d "$HOME/.local/bin"
+install -m 0755 linux-amd64/helm "$HOME/.local/bin/helm"
+export PATH="$HOME/.local/bin:$PATH"
+helm version --short
 ```
 
-[https://github.com/chartmuseum/helm-push releases](https://github.com/chartmuseum/helm-push/releases)
-
-```
-wget https://github.com/chartmuseum/helm-push/releases/download/v0.10.2/helm-push_0.10.2_linux_amd64.tar.gz
-HELM_PUSH=${HOME}/.local/share/helm/plugins
-mkdir -p ${HELM_PUSH}
-tar -zxvf helm-push-*.tar.gz -C ${HELM_PUSH}
-
-cp registries.yaml /etc/cloud/k8s/
-systemctl restart k8s
-```
+若需要向 ChartMuseum 上传，先核对 [helm-push 插件版本](https://github.com/chartmuseum/helm-push/releases) 和 [仓库类型](chartmuseum.md)。安装客户端无需重启 Kubernetes。
 
 ## 二、Helm v3
 
@@ -29,44 +20,35 @@ systemctl restart k8s
 
 ![helm-v2-v3](../../imgs/helm-v2-v3.jpeg)
 
-## 三、Helm 客户端安装（v3.0.0）
+## 三、Helm 3 仓库与安装
 
-##### 1、使用官方脚本安装
+### 1、确认上下文
 
-```
-curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
-```
+`helm version` 检查本地客户端，`kubectl config current-context` 确认目标集群。只查仓库时不需要创建集群资源。
 
-或
+### 2、添加和查询 Chart 源
 
-```
-curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 > get_helm.sh
-chmod 700 get_helm.sh
-./get_helm.sh
-```
-
-##### 2、添加常用 Chart 源
-
-```
-#应该都不需要墙，stable是官方的，aliyuncs最快
-helm repo add stable https://kubernetes-charts.storage.googleapis.com
-helm repo add aliyuncs https://apphub.aliyuncs.com
-helm repo add bitnami https://charts.bitnami.com/bitnami
-```
-
-##### 3、查看 Chart 源
-
-```
+```bash
+helm repo add goharbor https://helm.goharbor.io
+helm repo update goharbor
 helm repo list
+helm search repo goharbor/harbor --versions
 ```
 
-##### 4、查找应用
+使用内部仓库时，把名称、地址和 CA 文件替换成实际值。私有仓库的认证信息由本机或 CI 的凭据管理工具提供。
 
-```
-helm search repo tomcat
+```bash
+helm repo add local https://registry.example.org/chartrepo/k8s --ca-file /path/to/ca.crt
 ```
 
-##### 5、直接从 Chart 在线安装，需要实现创建动态存储卷等。
+### 3、迁移旧配置
+
+老记录中出现过 `stable`、`aliyuncs`、`az`、`bitnami` 和 `emqx`。这些是本机别名，在其他机器上未必指向同一仓库。先对照 `helm repo list` 和项目文档核对来源。
+
+### 4、核对安装条件
+
+例如旧命令 `helm search repo tomcat` 只会查已加入的索引。查到结果后用 `helm show values 仓库名/Chart名` 核对镜像、存储和服务类型，再选择版本。以下旧版安装片段沿用当时的仓库名称。
+### 5、直接从 Chart 在线安装，需要实现创建动态存储卷等。
 
 ```
 helm install my-tomcat aliyuncs/tomcat
@@ -97,7 +79,7 @@ NOTES:
   echo Password: $(kubectl get secret --namespace default my-tomcat -o jsonpath="{.data.tomcat-password}" | base64 --decode)
 ```
 
-##### 6、离线安装
+### 6、离线安装
 
 ```
 helm pull aliyuncs/tomcat
@@ -175,65 +157,49 @@ NOTES:
 
 ## 四、常用功能
 
-##### 1、创建一个 Chart 模板
+### 1、创建一个 Chart 模板
 
 ```
 helm create test
 ```
 
-##### 2、打包 Chart 模板
+### 2、打包 Chart 模板
 
 ```
 helm package test
 ```
 
-##### 3、查看 Chart 信息
+### 3、查看 Chart 信息
 
 ```
 helm show chart test-0.1.0.tgz
 ```
 
-##### 4、先移除原先的仓库
+### 4、更新仓库时保留回退信息
 
-```
-helm repo remove stable
-```
-
-##### 5、添加新的仓库地址
-
-```
-helm repo add stable https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts
-```
-
-##### 6、更新仓库
-
-```
-helm repo update
-```
+先记录 `helm repo list` 中的原始地址，使用另一别名验证新源。按上文步骤更新索引，并确认所用的 Chart 和版本仍存在。等项目引用都迁移完再移除旧别名。
 
 ## 五、使用 harbor 作为仓库存储 Charts
 
 [https://github.com/goharbor/harbor-helm](https://github.com/goharbor/harbor-helm)
 
-##### 1、添加 harbor repo
+### 1、确认 Harbor 仓库
 
-```
-helm repo add goharbor https://helm.goharbor.io
-```
+按前文添加仓库后，用 `helm show chart goharbor/harbor` 查看 Chart 版本和应用版本。
 
-##### 2、创建命名空间 test（可以跳过）
+### 2、创建命名空间 test（可以跳过）
 
 ```
 kubectl create namespace test
 ```
 
-##### 3、查看当前context（可以跳过）
+### 3、查看当前context（可以跳过）
 
 ```
 kubectl config current-context
 ```
 
-##### 4、设置 context 指定对应的 namespace，不指定使用的是 default（可以跳过）
+### 4、设置 context 指定对应的 namespace，不指定使用的是 default（可以跳过）
 
 ```
 kubectl config set-context <current-context> --namespace test
@@ -241,7 +207,7 @@ kubectl config set-context <current-context> --namespace test
 
 > 这里是因为，helm 3 开始helm 3 的执行权限和kubectl config 的权限是一致的，通过kubectl config的方式来控制helm 3 的执行权限。
 
-##### 5、可以提前拉取以下镜像（harbor-1.2.3）
+### 5、可以提前拉取以下镜像（harbor-1.2.3）
 
 ```
 docker pull goharbor/chartmuseum-photon:v0.9.0-v1.9.3
@@ -257,7 +223,7 @@ docker pull goharbor/harbor-core:v1.9.3
 docker pull goharbor/harbor-portal:v1.9.3
 ```
 
-##### 6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。
+### 6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。
 
 ```
 helm -n test install harbor goharbor/harbor \
@@ -274,9 +240,9 @@ helm -n test install harbor goharbor/harbor \
 - expose.tls.enabled=false 关闭tls
 - externalURL=http://192.168.0.11:30002 设置登录 harbor 的外部链接
 
-##### 6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）
+### 6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）
 
-###### 查看已有的 storageclasses
+#### 查看已有的 storageclasses
 
 ```
 kubectl get sc
@@ -284,19 +250,19 @@ NAME       PROVISIONER    AGE
 ceph-rbd   ceph.com/rbd   8h
 ```
 
-###### 下载 harbor
+#### 下载 harbor
 
 ```
 helm pull goharbor/harbor
 ```
 
-###### 解压
+#### 解压
 
 ```
 tar -zxvf harbor-1.2.3.tgz
 ```
 
-###### vim harbor/values.yaml
+#### vim harbor/values.yaml
 
 ```
 expose:
@@ -311,47 +277,43 @@ persistence:
 			storageClass: "ceph-rbd"
 ```
 
-###### 部署
+#### 部署
 
 ```
 helm install harbor harbor/
 ```
 
-##### 7、访问界面登录 http://192.168.0.11:30002 
+### 7、准备 Harbor 项目及访问权限
 
->  默认账号密码 admin/Harbor12345
+在 Harbor 控制台创建私有项目 `chart_repo`。推送账号只授予该项目需要的权限，部署账号只读。以下 `chartrepo` 地址对应旧版 ChartMuseum，使用 OCI 的仓库请看后面的 registry 示例。
 
-##### 8、添加仓库 chart_repo
-
-##### 9、创建用户 hl/XXX
-
-##### 10.1、添加 repo 到 helm
+### 8.1、添加 repo 到 helm
 
 ```
 helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
 ```
 
-##### 10.2、访问私有仓库
+### 8.2、访问私有仓库
 
 [Harbor 仓库配置](harbor.md) 集中记录了证书、登录和推送步骤。旧版 ChartMuseum 插件的命令与 OCI 推送方式不同，先确认服务端的仓库类型。
 
 ## 六、其他
 
-## 1、helm hub
+### 1、helm hub
 
 [Artifact Hub](https://artifacthub.io/)
 
-## 2、helm 官网
+### 2、helm 官网
 
 [https://v3.helm.sh/docs/](https://v3.helm.sh/docs/)
 
-## 3、通过 curl 创建仓库
+### 3、通过 curl 创建仓库
 
 ```
 curl -u "user:password" -H "Content-Type: application/json" -X POST -d '{"project_name": "test", "public": true}' https://192.168.0.127:5000/api/v2.0/projects -k
 ```
 
-## 4、registry相关操作
+### 4、registry相关操作
 
 1.登录
 
@@ -375,7 +337,7 @@ helm push template-1.0.0.tgz oci://my.harbor.com:5000/test --insecure-skip-tls-v
 helm pull oci://my.harbor.com:5000/test/template --version 1.0.0
 ```
 
-## 5、部署
+### 5、部署
 
 ```
 helm upgrade --install --create-namespace \

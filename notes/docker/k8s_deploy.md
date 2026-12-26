@@ -4,13 +4,13 @@
 
 ## 一、v2.13.2
 
-##### 1、v2.13.2
+### 1、v2.13.2
 
 ```
 git checkout v2.13.2
 ```
 
-##### 2、main.yml
+### 2、main.yml
 
 ```
 vim /root/kubespray/roles/download/defaults/main.yml
@@ -40,7 +40,7 @@ calicoctl_download_url: "http://192.168.0.242:88/calicoctl-linux-amd64"
 crictl_download_url: "http://192.168.0.242:88/crictl-v1.18.0-linux-amd64.tar.gz"
 ```
 
-##### 3、k8s-cluster.yml
+### 3、k8s-cluster.yml
 
 ```
 vim /root/kubespray/inventory/mycluster/group_vars/k8s-cluster/k8s-cluster.yml
@@ -49,14 +49,14 @@ kube_version: v1.18.4
 kube_image_repo: "local.com/k8s/k8s.gcr.io"
 ```
 
-##### 4、hosts
+### 4、hosts
 
 ```
 vim /etc/hosts
 192.168.0.242 local.com
 ```
 
-##### 5、certs.d
+### 5、certs.d
 
 ```
 mkdir /etc/docker/certs.d/local.com
@@ -64,48 +64,37 @@ mkdir /etc/docker/certs.d/local.com
 
 ## 二、使用kubespray安装(kubespray: v2.11.0, k8s:v1.15.3)
 
-##### 1、查看系统是否支持虚拟化
+### 1、查看系统是否支持虚拟化
 
 ```
 egrep --color 'vmx|svm' /proc/cpuinfo
 ```
 
-##### 2、关闭和禁用防火墙
+### 2、核对防火墙与 SELinux
 
-```
-systemctl stop firewalld
-systemctl disable firewalld
+旧实验曾整体关闭防火墙和 SELinux。复现时先核对节点通信端口和拒绝日志，仅调整必要的访问规则，保持主机防护开启。
 
-setenforce 0
-sed -i "s/^SELINUX=enforcing/SELINUX=disabled/g" /etc/selinux/config
-```
-
-##### 3、禁用交换分区
+### 3、禁用交换分区
 
 ```
 swapoff -a
 sed -i 's/.*swap.*/#&/' /etc/fstab
 ```
 
-##### 4、每个节点分别安装docker
+### 4、每个节点分别安装docker
 
 [docker安装](docker.md)
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+安装步骤统一见 [Docker Engine](docker.md)。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。
 
-systemctl start docker
-systemctl enable docker
-```
-
-##### 5、免密
+### 5、免密
 
 ```
 ssh-keygen
 ssh-copy-id HOSTNAME
 ```
 
-##### 6、安装python3
+### 6、安装python3
 
 ```
 yum install -y epel-release
@@ -127,7 +116,7 @@ setenforce 0
 yum install -y kubelet kubeadm kubectl
 ```
 
-##### 7、每个节点分别下载kubespray源码
+### 7、每个节点分别下载kubespray源码
 
 ```
 git clone https://github.com/kubernetes-sigs/kubespray.git
@@ -136,19 +125,19 @@ git tag
 git checkout v2.11.0
 ```
 
-##### 8、每个节点分别安装相关依赖
+### 8、每个节点分别安装相关依赖
 
 ```
 pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-##### 9、复制配置文件
+### 9、复制配置文件
 
 ```
 cp -rfp inventory/sample inventory/mycluster
 ```
 
-##### 10、更新配置文件信息
+### 10、更新配置文件信息
 
 >  申明数组，输入节点ip
 
@@ -162,7 +151,7 @@ declare -a IPS=(10.10.1.2 10.10.1.3 10.10.1.4)
 CONFIG_FILE=inventory/mycluster/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
 ```
 
-##### 11、检查配置文件是否有问题
+### 11、检查配置文件是否有问题
 
 ```
 cat inventory/mycluster/group_vars/all/all.yml
@@ -171,7 +160,7 @@ cat inventory/mycluster/group_vars/k8s-cluster/k8s-cluster.yml
 kube_version: v1.15.3
 ```
 
-##### 12、修改镜像源为国内源
+### 12、修改镜像源为国内源
 
 旧镜像映射表见 [Docker 镜像配置](docker.md)。复现时先确认内部仓库已同步对应版本，以下脚本只适用于这一版 Kubespray 的目录结构。
 
@@ -204,7 +193,7 @@ https://storage.googleapis.com/kubernetes-release/release/v1.14.3/bin/linux/amd6
 https://github.com/projectcalico/calicoctl/releases/download/v3.4.4/calicoctl-linux-amd64
 ```
 
-##### 13、如果需要可以配置 docker 代理（可使用 privoxy），需要下载的容器镜像
+### 13、如果需要可以配置 docker 代理（可使用 privoxy），需要下载的容器镜像
 
 > 配置docker代理
 
@@ -241,7 +230,7 @@ gcr.io/google-containers/pause
 gcr.io/google_containers/pause-amd64
 ```
 
-##### 14、开始部署
+### 14、开始部署
 
 [Kubespray v2.11.0 的 Ansible 配置](https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/ansible.md)
 
@@ -249,7 +238,7 @@ gcr.io/google_containers/pause-amd64
 ansible-playbook -i inventory/mycluster/hosts.yml --become --become-user=root cluster.yml
 ```
 
-##### 15、获取集群信息
+### 15、获取集群信息
 
 ```
 kubectl cluster-info
@@ -261,11 +250,11 @@ kubernetes-dashboard is running at https://192.168.21.88:6443/api/v1/namespaces/
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 ```
 
-##### 16、创建 dashboard 用户
+### 16、创建 dashboard 用户
 
 [https://github.com/kubernetes/dashboard/wiki/Creating-sample-user](https://github.com/kubernetes/dashboard/wiki/Creating-sample-user)
 
-```
+```yaml
 # cat dashboard-admin-user.yaml
 
 apiVersion: v1
@@ -296,7 +285,7 @@ kubectl apply -f dashboard-admin-user.yaml
 kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
 ```
 
-##### 17、安装nginx测试
+### 17、安装nginx测试
 
 ```yaml
 apiVersion: apps/v1
@@ -344,7 +333,7 @@ kubectl apply -f nginx.yaml
 kubectl get service | grep nginx
 ```
 
-##### 18、清理环境
+### 18、清理环境
 
 ```
 ansible-playbook -i inventory/mycluster/hosts.yml reset.yml
@@ -361,7 +350,7 @@ docker rm $(docker ps -qa)
 systemctl restart docker
 ```
 
-##### 19、升级
+### 19、升级
 
 [Kubespray v2.11.0 升级说明](https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/upgrades.md)
 
@@ -415,7 +404,7 @@ systemctl restart docker
   ansible-playbook -b -i inventory/sample/hosts.ini cluster.yml --tags=master
   ```
 
-##### 20、添加、减少节点
+### 20、添加、减少节点
 
 ```
 ansible-playbook -i inventory/mycluster/hosts.yml scale.yml -b -v \
@@ -428,7 +417,7 @@ ansible-playbook -i inventory/mycluster/hosts.yml remove-node.yml -b -v \
   --extra-vars "node=nodename,nodename2"
 ```
 
-##### 21、其他
+### 21、其他
 
 ```
 journalctl -u -f
@@ -468,30 +457,24 @@ kubectl explain XXX
 
 > 安装kubenets版本v1.15
 
-##### 1、查看系统是否支持虚拟化
+### 1、查看系统是否支持虚拟化
 
 ```
 egrep --color 'vmx|svm' /proc/cpuinfo
 ```
 
-##### 2、关闭和禁用防火墙
+### 2、核对防火墙与 SELinux
 
-```
-systemctl stop firewalld
-systemctl disable firewalld
+旧实验曾整体关闭防火墙和 SELinux。复现时先核对节点通信端口和拒绝日志，仅调整必要的访问规则，保持主机防护开启。
 
-setenforce 0
-sed -i "s/^SELINUX=enforcing/SELINUX=disabled/g" /etc/selinux/config
-```
-
-##### 3、禁用交换分区
+### 3、禁用交换分区
 
 ```
 swapoff -a
 sed -i 's/.*swap.*/#&/' /etc/fstab
 ```
 
-##### 4、安装minikube
+### 4、安装minikube
 
 ```
 curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 && chmod +x minikube && mv minikube /usr/local/bin/
@@ -503,18 +486,13 @@ curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/miniku
 install minikube /usr/local/bin
 ```
 
-##### 5、安装docker
+### 5、安装docker
 
 [docker安装](docker.md)
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+安装步骤统一见 [Docker Engine](docker.md)。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。
 
-systemctl start docker
-systemctl enable docker
-```
-
-##### 6、安装kubelet
+### 6、安装kubelet
 
 ```
 cat <<EOF > /etc/yum.repos.d/kubernetes.repo
@@ -535,7 +513,7 @@ systemctl start kubelet
 systemctl enable kubelet
 ```
 
-##### 7、不依赖虚拟机模拟启动
+### 7、不依赖虚拟机模拟启动
 
 > 执行下面命令会自动安装kubeadm、kubelet两个软件
 >
@@ -578,7 +556,7 @@ minikube start --vm-driver=none --kubernetes-version v1.15.0 -v 0 --image-reposi
 * For best results, install kubectl: https://kubernetes.io/docs/tasks/tools/install-kubectl/
 ```
 
-##### 8、执行下面命令先拉去镜像（可选）
+### 8、执行下面命令先拉去镜像（可选）
 
 ```
 kubeadm config images list
@@ -597,13 +575,13 @@ registry.cn-hangzhou.aliyuncs.com/hlyani/etcd                      3.3.10       
 registry.cn-hangzhou.aliyuncs.com/hlyani/pause                     3.1                 da86e6ba6ca1        18 months ago       742kB
 ```
 
-##### 9、查看init-defaults
+### 9、查看init-defaults
 
 ```
 kubeadm config print init-defaults 
 ```
 
-##### 10、清除部署（可选）
+### 10、清除部署（可选）
 
 ```
 minikube delete
@@ -630,19 +608,19 @@ The reset process does not clean your kubeconfig files and you must remove them 
 Please, check the contents of the $HOME/.kube/config file.
 ```
 
-##### 11、让kubectl使用minikube的配置文件
+### 11、让kubectl使用minikube的配置文件
 
 ```
 kubectl config use-context minikube 
 ```
 
-##### 12、dashboard
+### 12、dashboard
 
 ```
 minikube dashboard --url
 ```
 
-##### 13、测试，部署nginx
+### 13、测试，部署nginx
 
 ```
  kubectl run hello --image=nginx --port=80
@@ -653,7 +631,7 @@ minikube dashboard --url
  curl $(minikube service hello --url)
 ```
 
-##### 14、其他
+### 14、其他
 
 ```
 minikube有一个强大的子命令叫做addons，它可以在kubernetes中安装插件（addon）。这里所说的插件，就是部署在Kubernetes中的Deploymen或者Daemonset。
@@ -669,7 +647,7 @@ minikube addons enable  XXX
 
 ## 四、使用kubeadm安装
 
-##### 1、安装kubeadm, kubelet 和 kubect
+### 1、安装kubeadm, kubelet 和 kubect
 
 - `kubeadm`: the command to bootstrap the cluster.
 - `kubelet`: the component that runs on all of the machines in your cluster and does things like starting pods and containers.
@@ -694,7 +672,7 @@ systemctl start kubelet
 systemctl enable kubelet
 ```
 
-##### 2、由于绕过了iptables而导致路由错误的问题。
+### 2、由于绕过了iptables而导致路由错误的问题。
 
 ```
 cat <<EOF >  /etc/sysctl.d/k8s.conf
@@ -703,7 +681,7 @@ net.bridge.bridge-nf-call-iptables = 1
 EOF
 sysctl --system
 ```
-##### 3、禁用交换分区和禁用防火墙
+### 3、禁用交换分区和禁用防火墙
 
 ```
 swapoff -a
@@ -715,18 +693,13 @@ sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
 systemctl stop firewalld
 systemctl disable firewalld
 ```
-##### 4、安装docker
+### 4、安装docker
 
 [docker安装](docker.md)
 
-```
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+安装步骤统一见 [Docker Engine](docker.md)。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。
 
-systemctl start docker
-systemctl enable docker
-```
-
-##### 5、使用kubeadm开始安装
+### 5、使用kubeadm开始安装
 
 `kubeadm.yaml`
 
@@ -769,7 +742,7 @@ kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}"
 
 ```
 
-##### 6、安装网络插件
+### 6、安装网络插件
 
 ```
 kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/v0.10.0/Documentation/kube-flannel.yml
@@ -789,7 +762,7 @@ kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/62e44c867a2846
 kubectl apply -f https://docs.projectcalico.org/v3.7/manifests/calico.yaml
 ```
 
-##### 7、添加node节点
+### 7、添加node节点
 
 ```
 kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" \
@@ -805,7 +778,7 @@ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outfor
 kubeadm join --token <token> <master-ip>:<master-port> --discovery-token-ca-cert-hash sha256:<hash>
 ```
 
-##### 8、安装dashboard
+### 8、安装dashboard
 
 [https://github.com/kubernetes/dashboard](https://github.com/kubernetes/dashboard)
 
@@ -833,7 +806,7 @@ spec:
   type: NodePort
 ```
 
-###### 修改
+#### 修改
 
 ```
 kubectl edit service -n kube-system kubernetes-dashboard
@@ -867,7 +840,7 @@ kubectl apply -f dashboard-admin-user.yaml
 kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
 ```
 
-##### 9、失败清理环境
+### 9、失败清理环境
 
 ```
 rm -rf /var/lib/etcd/*
@@ -882,7 +855,7 @@ iptables -F && iptables -t nat -F && iptables -t mangle -F && iptables -X
 
 ## 五、FAQ
 
-#### 1、Warning  VolumeResizeFailed  13m                 volume_expand  error expanding volume "default/data-mariadb-master-0" of plugin "kubernetes.io/rbd": rbd info failed, error: exit status 127
+### 1、Warning  VolumeResizeFailed  13m                 volume_expand  error expanding volume "default/data-mariadb-master-0" of plugin "kubernetes.io/rbd": rbd info failed, error: exit status 127
 
 > 扩容pvc时失败问题
 

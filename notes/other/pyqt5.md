@@ -1,8 +1,8 @@
 # PyQt5 相关
 
+Qt Designer 生成的是界面描述文件。将信号绑定与业务逻辑放在独立模块，重新生成界面代码时就不会丢失改动。打包后在没有开发环境的机器上核对图标、字体和平台插件。
 
-
-##### 1、Qt Creater
+## 1、Qt Creator
 qt-creator-opensource-windows-x86_64-4.5.0
 http://blog.csdn.net/Angelasan/article/details/44917283
 designer.exe
@@ -13,12 +13,12 @@ designer.exe
 pyuic5 form.ui -o form.py
 ```
 
-##### 2、安装pyqt5
+## 2、安装pyqt5
 ```
 pip install PyQt5
 ```
 
-##### 3、打包工具
+## 3、打包工具
 http://blog.csdn.net/lqzdreamer/article/details/77917493
 
 ```
@@ -60,7 +60,7 @@ setup(  name = "test",
 python setup.py build
 ```
 
-##### 4、pyqt相关问题
+## 4、pyqt相关问题
 ```
 #禁止最大化按钮  
 MainWindow.setWindowFlags(QtCore.Qt.WindowMinimizeButtonHint) 
@@ -83,5 +83,3 @@ return s.decode('utf_8') 改为return s.decode('cp936')
 pyqt5学习地址
 http://code.py40.com/face
 ```
-
-

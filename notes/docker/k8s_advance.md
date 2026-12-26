@@ -1,12 +1,14 @@
 # Kubernetes 上下文、命名空间与节点调试
 
+`kubectx` 切换集群上下文，`kubens` 修改当前上下文的默认命名空间。切换后用 `kubectl config view --minify` 复查，再执行后面的插件命令。
+
 ## 一、kubectx
 
 https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linux_x86_64.tar.gz
 
 > /hl/config
 
-```
+```yaml
 apiVersion: v1
 clusters:
 - cluster:

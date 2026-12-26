@@ -1,37 +1,24 @@
 # 软 raid
 
-> 由于EFI并不能安装在RAID中，以上的操作只能确保系统从第一块硬盘启动，而不能从第二块硬盘启动。如果第一块硬盘出现问题，则系统将不能启动。以下过程，将使能从第二块硬盘启动。当第一块硬盘异常的时候，系统可以从第二块硬盘正常启动。
+## 先分清数据阵列和引导分区
 
-```
-将/sda1的内容，克隆到/sdb1中，如下所示：
+RAID 1 镜像可以为数据提供冗余，但两块盘是否都能独立引导还取决于 EFI 系统分区、引导文件和固件启动项。不要将已有系统盘作为新建阵列的空盘。
 
-dd if=/dev/sda1 of=/dev/sdb1
-
-最后，将/sdb1加入到启动目录中，如下：
-
-efibootmgr -c -g -d /dev/sdb -p 1 -L "Ubuntu #2" -l '\EFI\Ubuntu\grubx64.efi'
-至此，安装的系统将可以分别从/sda和/sdb硬盘上启动。
-
-mkfs.ext4 /dev/sda
-mkfs.ext4 /dev/sdb
-mdadm -C /dev/md0 -a yes -n 2 -l 1 /dev/sda /dev/sdc
-mdadm -Ds >/etc/mdadm.conf
-mdadm -Ds >/etc/mdadm/mdadm.conf
-update-initramfs -u
-mkfs.ext4 -F /dev/md0
+```bash
+cat /proc/mdstat
+lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT,UUID
+sudo mdadm --detail --scan
 ```
 
-```
-mdadm --detail --scan
+- 从 `/proc/mdstat` 确认实际阵列名，再用 `mdadm --detail /dev/md0` 检查示例阵列的活动设备数量和同步进度。
+- 在 UEFI 系统中，用 `findmnt /boot/efi` 和 `efibootmgr -v` 对照启动项对应的磁盘。先验证恢复介质和独立备份，再安排维护窗口测试冗余启动。
+- 生成持久配置时，把扫描结果和现有配置比较。避免将重复的 `ARRAY` 行追加到配置文件，发行版之间的配置路径也不同。
 
-mdadm -Ds
-
-mdadm -Ds >> /etc/mdadm/mdadm.conf
-```
+下文的创建、移除和故障标记操作针对可丢弃的实验设备。已挂载或持有数据的磁盘不要用作练习。
 
 ## 软RAID管理命令mdadm详解
 
-##### 一、创建模式
+### 一、创建模式
 
 选项：-C
 专用选项：
@@ -97,12 +84,12 @@ mdadm /dev/md1 -a /dev/sdb7
 mdadm -S /dev/md1
 ```
 
-##### 三、监控模式
+### 三、监控模式
 
 选项：-F
 不常用，不做详细说明。
 
-##### 四、增长模式，用于增加磁盘，为阵列扩容：
+### 四、增长模式，用于增加磁盘，为阵列扩容：
 
 ```
 选项：-G
@@ -114,7 +101,7 @@ mdadm -S /dev/md1
 mdadm -D /dev/md2
 ```
 
-##### 五、装配模式，软RAID是基于系统的，当原系统损坏了，需要重新装配RAID
+### 五、装配模式，软RAID是基于系统的，当原系统损坏了，需要重新装配RAID
 
 ```
 选项：-A
@@ -165,4 +152,3 @@ mdadm 常用参数解释
 
 使用mdadm 创建RAID (级别只是修改个数字,其他参数基本一样..)
 ```
-

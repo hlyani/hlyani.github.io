@@ -1,19 +1,33 @@
 # Python 文件操作
 
-> open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)
+## 安全地创建和读取文本
 
-##### 1、参数说明
+`x` 模式只创建新文件，目标已存在时抛出 `FileExistsError`。`w` 会截断原文件。下面在临时目录里练习，退出上下文后自动清理。
 
-- file: 必需，文件路径（相对或者绝对路径）。
-- mode: 可选，文件打开模式
-- buffering: 设置缓冲
-- encoding: 一般使用utf8
-- errors: 报错级别
-- newline: 区分换行符
-- closefd: 传入的file参数类型
-- opener:
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-##### 2、mode参数
+with TemporaryDirectory() as folder:
+    path = Path(folder) / "note.txt"
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write("技术笔记\n")
+    with path.open(encoding="utf-8") as stream:
+        assert stream.readline() == "技术笔记\n"
+        assert stream.readline() == ""
+```
+
+## 1、open 参数
+
+- `file` 接受路径或已打开的文件描述符。相对路径从进程的当前目录开始解析。
+- `mode` 选择读、写或追加。二进制模式处理 `bytes`，不传 `encoding`。
+- `buffering` 控制缓冲策略。`encoding`、`errors`、`newline` 分别控制文本编码、编解码错误处理和换行转换。
+- 传入文件描述符时，`closefd=False` 表示关闭文件对象后保留底层描述符。传路径时保留默认值。
+- `opener` 是接收路径与标志位、返回文件描述符的自定义函数。通常保留默认值即可。
+
+[Python 的 open 文档](https://docs.python.org/zh-cn/3/library/functions.html#open)
+
+### 2、mode参数
 
 | 模式 | 描述                                                         |
 | :--- | :----------------------------------------------------------- |
@@ -21,7 +35,7 @@
 | x    | 写模式，新建一个文件，如果该文件已存在则会报错。             |
 | b    | 二进制模式。                                                 |
 | +    | 打开一个文件进行更新(可读可写)。                             |
-| U    | 通用换行模式（**Python 3 不支持**）。                        |
+| U | 历史通用换行模式。Python 3.11 起已移除，读取文本时使用 `newline=None`。 |
 | r    | 以只读方式打开文件。文件的指针将会放在文件的开头。这是默认模式。 |
 | rb   | 以二进制格式打开一个文件用于只读。文件指针将会放在文件的开头。这是默认模式。一般用于非文本文件如图片等。 |
 | r+   | 打开一个文件用于读写。文件指针将会放在文件的开头。           |
@@ -35,7 +49,7 @@
 | a+   | 打开一个文件用于读写。如果该文件已存在，文件指针将会放在文件的结尾。文件打开时会是追加模式。如果该文件不存在，创建新文件用于读写。 |
 | ab+  | 以二进制格式打开一个文件用于追加。如果该文件已存在，文件指针将会放在文件的结尾。如果该文件不存在，创建新文件用于读写。 |
 
-##### 3、常用方法
+### 3、常用方法
 
 | 序号 | 方法                                                         | 描述                                                         |
 | :--- | :----------------------------------------------------------- | ------------------------------------------------------------ |
@@ -62,7 +76,7 @@ f.seek(5)      # 移动到文件的第六个字节
 with open(r'./README.md', "a+") as f:
     print(f.readlines())
 ```
-##### 4、其他
+### 4、其他
 
 | 模式 | 可做操作 | 若文件不存在 | 是否覆盖   |
 | ---- | -------- | ------------ | ---------- |

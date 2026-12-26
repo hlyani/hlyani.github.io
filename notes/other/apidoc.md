@@ -2,23 +2,23 @@
 
 [https://apidocjs.com/](https://apidocjs.com/)
 
-##### 1、安装 nodejs 
+## 1、确认 Node.js 环境
 
-略
+参照[Node.js 与 npm 安装](../nodejs.md)配置运行环境。在生成文档的同一终端执行 `node -v` 和 `npm -v`，记录所用版本。
 
-##### 2、安装 apidoc
+## 2、安装 apidoc
 
 ```
 npm install apidoc -g
 ```
 
-##### 3、将 npm bin 目录，写入环境变量
+## 3、将 npm bin 目录，写入环境变量
 
 ```
 echo -e "export PATH=$(npm prefix -g)/bin:$PATH" >> ~/.bashrc && source ~/.bashrc
 ```
 
-##### 4、在项目目录创建 apidoc.api
+## 4、在项目目录创建 apidoc.api
 
 ```
 cat apidoc.json 
@@ -31,7 +31,7 @@ cat apidoc.json
 }
 ```
 
-##### 5、请求方法后面写上注释
+## 5、请求方法后面写上注释
 
 ```
 def get(self, scene=None, cluster=None, path=None):
@@ -73,9 +73,8 @@ def get(self, scene=None, cluster=None, path=None):
     """
 ```
 
-##### 6、在项目目录执行以下命令，生成文档
+## 6、在项目目录执行以下命令，生成文档
 
 ```
 apidoc -i ./ -o apidoc
 ```
-

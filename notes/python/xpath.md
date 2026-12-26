@@ -1,12 +1,14 @@
 # xpath 相关
 
+`//li[1]` 选择各自父节点下第一个 li，`(//li)[1]` 选择整个结果中的第一个。遍历局部节点时使用 `.//a/@href`，避免每轮都从文档根节点重复提取。
+
 > XPath，全称 XML Path Language，既 XML  路径语言，它是一门在 XML 文档中查找信息的语言。同样适用于 HTML 文档内容的搜索。
 
 [官方文档](https://www.w3.org/TR/xpath/)
 
-### 一、xpath 语法
+## 一、xpath 语法
 
-##### 1、常用规则
+### 1、常用规则
 
 | 路径表达式   | 描述                                                     |
 | -------- | -------------------------------------------------------- |
@@ -17,7 +19,7 @@
 | ..       | 选取当前节点的父节点                                     |
 | @        | 选取属性                                                 |
 
-##### 2、xpath 运算符
+### 2、xpath 运算符
 
 | 运算符 | 描述           | 实例              | 返回值                               |
 | :----- | :------------- | :---------------- | :----------------------------------- |
@@ -36,7 +38,7 @@
 | >      | 大于           | age>19            | 判断简单，不再赘述                   |
 | >=     | 大于等于       | age>=19           | 判断简单，不再赘述                   |
 
-##### 3、实例
+### 3、实例
 
 | 路径表达式      | 结果                                                         |
 | :-------------- | :----------------------------------------------------------- |
@@ -64,17 +66,17 @@
 | //title \| //price               | 选取文档中的所有 title 和 price 元素。                       |
 | /bookstore/book/title \| //price | 选取属于 bookstore 元素的 book 元素的所有 title 元素，以及文档中所有的 price 元素。 |
 
-### 二、实例
+## 二、实例
 
-##### 1、安装
+### 1、安装
 
 ```
 pip install lxml
 ```
 
-##### 2、编写代码实例
+### 2、编写代码实例
 
-```xml
+```python
 from lxml import etree
 
 text = '''
@@ -102,7 +104,7 @@ print(result)
 # 获取 href 属性值为 link1.html 的直接子节点
 result = html.xpath('//li[1]/child::a[@href="link1.html"]')
 print(result)
-# 获取所有的的子孙节点中包含 span 节点但不包含 a 节点
+# 获取所有匹配的 span 后代节点，允许中间经过 a 节点
 result = html.xpath('//li[1]/descendant::span')
 print(result)
 # 获取当前所有节点之后的第二个节点
@@ -112,13 +114,9 @@ print(result)
 result = html.xpath('//li[1]/following-sibling::*')
 print(result)
 
-"""
-[<Element html at 0x231a8965388>, <Element body at 0x231a8965308>, <Element div at 0x231a89652c8>, <Element ul at 0x231a89653c8>]
-[<Element div at 0x231a89652c8>]
-['item-0']
-[<Element a at 0x231a89653c8>]
-[<Element span at 0x231a89652c8>]
-[<Element a at 0x231a89653c8>]
-[<Element li at 0x231a8965308>, <Element li at 0x231a8965408>, <Element li at 0x231a8965448>, <Element li at 0x231a8965488>]
-"""
+assert html.xpath("//li[1]/attribute::class") == ["item-0"]
+assert html.xpath("//li[1]/descendant::span/text()") == ["first item"]
+assert len(html.xpath("//li[1]/following-sibling::*")) == 4
 ```
+
+输出中元素对象的地址每次运行可能不同。最后三个断言依次核对首项属性、嵌套文字和后续同级元素数量。

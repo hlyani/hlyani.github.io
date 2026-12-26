@@ -1,6 +1,6 @@
 # Python 相关
 
-
+先用 `python -c "import sys; print(sys.executable)"` 和 `python -m pip --version` 核对环境。终端和 Notebook 导入结果不一致时，检查 [Jupyter 内核](../other/jupyter.md)。隔离环境见 [Conda](../linux/conda.md)。
 
 ## 一、安装
 
@@ -108,4 +108,3 @@ lst = [x * 2 for x in range(5)]  # [0, 2, 4, 6, 8]
 # 生成器表达式
 gen = (x * 2 for x in range(5))  # 生成器对象
 ```
-

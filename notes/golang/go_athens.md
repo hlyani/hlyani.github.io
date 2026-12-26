@@ -1,5 +1,7 @@
 # Go Athens 模块代理
 
+Go 下载依赖失败时，先在实际构建环境查看 `go env GOPROXY GOPRIVATE GONOPROXY`。私有模块路径若未匹配预期规则，可能被发给公共代理。下文的 Athens 配置仅适用于自建代理。
+
 [Athens 项目](https://github.com/gomods/athens)
 
 ## 一、安装

@@ -2,7 +2,7 @@
 
 [官网地址](https://docs.openstack.org/kolla/latest/admin/image-building.html)
 
-##### 1、环境准备
+## 1、环境准备
 
 ```
 git clone https://github.com/openstack/kolla.git
@@ -12,7 +12,7 @@ pip install tox
 tox -e genconfig
 ```
 
-##### 2、配置
+## 2、配置
 
 > build配置文件 kolla/etc/kolla/kolla-build.conf
 
@@ -81,20 +81,18 @@ git archive --format=tar.gz --prefix=cinder-12.0.1/ master >cinder-12.0.1.tar.gz
 nova neutron keystone glance cinder ceph magnum horizon toolbox fluentd openvswitch mariadb memcached rabbitmq keepalived haproxy cron iscsi
 ```
 
-##### 3、修改kolla/docker/base中的源为国内源
+## 3、修改kolla/docker/base中的源为国内源
 
-```
-略
-```
+先从基础镜像的 `/etc/os-release` 确认发行版，再按[软件源配置](../linux_source.md)选择匹配的版本。只修改对应基础镜像的仓库配置，保留签名校验。先单独构建基础镜像，确认仓库元数据与依赖能够下载，再批量构建。
 
-##### 4、编译
+## 4、编译
 
 ```
 cd kolla
 cat ~/kp.list | xargs ./tools/build.py --config-file ./etc/kolla/kolla-build.conf
 ```
 
-##### 5、kolla image
+## 5、kolla image
 
 ```
 kolla/centos-source-elasticsearch
@@ -147,4 +145,3 @@ kolla/centos-source-keepalived
 kolla/centos-source-haproxy
 kolla/centos-source-memcached
 ```
-

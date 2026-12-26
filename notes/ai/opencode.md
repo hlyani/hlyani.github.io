@@ -1,5 +1,7 @@
 # OpenCode、Claude Code 与 Codex 配置
 
+把通用行为放在用户级配置，仓库约定随项目保存。初始化后用 `git status --short` 检查新文件，排除令牌和仅本机可用的路径。指令示例见[助手模板](assistant_templates.md)。
+
 ## 一、安装
 
 ```

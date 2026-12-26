@@ -1,5 +1,7 @@
 # harbor 相关
 
+上传失败先按域名解析、证书信任、项目权限的顺序排查。用完整引用 `仓库域名/项目/镜像:标签` 做一次小镜像往返测试，核对推送和拉取的摘要。Chart 见 [Helm](helm.md)。
+
 ## 1、安装 Docker 与 Compose
 
 先按 [Docker 安装说明](docker.md) 与 [Compose 配置](docker_compose.md) 验证容器运行环境。本页保留 Harbor 2.0 早期部署记录，具体要求以 [Harbor 文档](https://goharbor.io/docs/) 的对应版本为准。
@@ -14,13 +16,13 @@ wget https://github.com/goharbor/harbor/releases/download/v2.0.0-rc2/harbor-offl
 
 ## 3、生成证书
 
-##### 1、生成私钥
+### 1、生成私钥
 
 ```
 openssl genrsa -out ca.key 4096
 ```
 
-##### 2、生成证书
+### 2、生成证书
 
 ```
 openssl req -x509 -new -nodes -sha512 -days 3650 \
@@ -31,13 +33,13 @@ openssl req -x509 -new -nodes -sha512 -days 3650 \
 
 ## 4、生成 server 端证书
 
-##### 1、生私钥
+### 1、生私钥
 
 ```
 openssl genrsa -out local.com.key 4096
 ```
 
-##### 2、生成证书请求文件
+### 2、生成证书请求文件
 
 ```
 openssl req -sha512 -new \
@@ -46,7 +48,7 @@ openssl req -sha512 -new \
     -out local.com.csr
 ```
 
-##### 3、生成 x509 v3
+### 3、生成 x509 v3
 
 ```
 cat > v3.ext <<-EOF
@@ -63,7 +65,7 @@ DNS.3=hostname
 EOF
 ```
 
-##### 4、使用 v3.ext 文件生成 harbor 主机证书
+### 4、使用 v3.ext 文件生成 harbor 主机证书
 
 ```
 openssl x509 -req -sha512 -days 3650 \
@@ -73,20 +75,20 @@ openssl x509 -req -sha512 -days 3650 \
     -out local.com.crt
 ```
 
-##### 5、提供证书给harbor或docker
+### 5、提供证书给harbor或docker
 
 ```
 cp local.com.crt /data/cert/
 cp local.com.key /data/cert/
 ```
 
-##### 6、转换 *.crt 为 *.cert， 以给 docker 使用
+### 6、转换 *.crt 为 *.cert， 以给 docker 使用
 
 ```
 openssl x509 -inform PEM -in local.com.crt -out local.com.cert
 ```
 
-##### 7、创建文件和复制 server 端证书、key 、Ca文件到 harbor 主机上的 docker 的认证文件夹
+### 7、创建文件和复制 server 端证书、key 、Ca文件到 harbor 主机上的 docker 的认证文件夹
 
 ```
 mkdir -p /etc/docker/certs.d/local.com/
@@ -98,7 +100,7 @@ cp local.com.key /etc/docker/certs.d/local.com/
 cp ca.crt /etc/docker/certs.d/local.com/
 ```
 
-##### 8、重启 docker
+### 8、重启 docker
 
 ```
 systemctl restart docker
@@ -150,13 +152,13 @@ docker-compose up -d
 
 ### 一、docker image
 
-##### 1、将证书拷贝到需要使用harbor的主机
+#### 1、将证书拷贝到需要使用harbor的主机
 
 ```
 scp -r 127.0.0.1:/etc/docker/certs.d/local.com/ *.*.*.*:/etc/docker/certs.d/
 ```
 
-##### 2、编辑 /etc/docker/daemon.json
+#### 2、编辑 /etc/docker/daemon.json
 
 ```json
 {
@@ -164,25 +166,25 @@ scp -r 127.0.0.1:/etc/docker/certs.d/local.com/ *.*.*.*:/etc/docker/certs.d/
 }
 ```
 
-##### 3、重启 docker
+#### 3、重启 docker
 
 ```
 systemctl restart docker
 ```
 
-##### 4、配置 hosts 文件
+#### 4、配置 hosts 文件
 
 ```
 127.0.0.1 local.com
 ```
 
-##### 5、登录
+#### 5、登录
 
 ```
 docker login local.com
 ```
 
-##### 6、使用
+#### 6、使用
 
 ```
 for i in `docker images|egrep -v '9001|none|REPOSITORY'|awk '{print $1":"$2}'`;do docker tag $i "local.com/stx/"$i;done
@@ -216,7 +218,7 @@ helm pull local/nginx
 
 推送到旧版仓库可参考 [ChartMuseum](chartmuseum.md) 和 [helm-push 插件](https://github.com/chartmuseum/helm-push)。
 
-##### 4、安装
+#### 4、安装
 
 ```
 helm install --ca-file=ca.crt --username=admin --password=Passw0rd --version 6.0.1 local/nginx
@@ -224,19 +226,19 @@ helm install --ca-file=ca.crt --username=admin --password=Passw0rd --version 6.0
 
 ## 10、忘记密码
 
-##### 1、运行harbor-db容器
+### 1、运行harbor-db容器
 
 ```
 docker exec -it harbor-db bash
 ```
 
-##### 2、进入数据库并选择表
+### 2、进入数据库并选择表
 
 ```
 psql -U postgres -d registry
 ```
 
-##### 3、查看用户信息
+### 3、查看用户信息
 
 ```
 select * from harbor_user;
@@ -246,7 +248,7 @@ select * from harbor_user;
 admin     |       | ce058f765a36af71a7c43d95710d6074 | system admin   | admin user     | f       |            | rdk5buqqqi975je9hcv6hv0040agvf3b | t             | 2020-07-01 09:48:17.048602 | 2020-07-01 09:48:20.272419 | sha256
 ```
 
-##### 4、更新密码（当前harbor版本v2.0.0）
+### 4、更新密码（当前harbor版本v2.0.0）
 
 > 密码修改后为admin/qwe
 

@@ -1,5 +1,7 @@
 # chartmuseum 相关
 
+ChartMuseum 的 HTTP 仓库依赖 `index.yaml`。推送后先刷新本地索引，再核对 Chart 名称和版本。仓库地址若以 `oci://` 开头，应使用 [Helm 的 OCI 操作](helm.md)。
+
 [chartmuseum github](https://github.com/helm/chartmuseum)
 
 ## 一、安装 chartmuseum
@@ -106,4 +108,3 @@ curl -X PUT -u admin:123 -H 'accept: application/json' -H 'Content-Type: applica
 ```
 curl -X GET -u admin:123  http://192.168.0.127:3000/api/v2.0/projects/ai/repositories/detection |jq
 ```
-

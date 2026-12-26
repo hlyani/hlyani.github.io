@@ -55,7 +55,7 @@ gitbook init
 
 ```
 
-##### 再次执行 gitbook init
+#### 再次执行 gitbook init
 
 ### 5、运行服务浏览mybook
 
@@ -70,7 +70,7 @@ gitbook serve --port 8888
 ```
 gitbook build
 ```
-##### 将构建书籍，默认生成html输出到_book目录中。
+#### 将构建书籍，默认生成html输出到_book目录中。
 
 ### 7、生成pdf、epub、mobi格式电子书
 ```

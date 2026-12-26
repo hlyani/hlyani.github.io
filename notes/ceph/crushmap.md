@@ -1,5 +1,7 @@
 # crushmap
 
+修改 CRUSH 规则前单独保存原始二进制和反编译文本。先检查目标池使用哪条规则，再在离线副本上模拟数据分布。故障域设为 host 时，要有足够多的可选主机放置副本。
+
 ## 一、获取与使用 crushmap
 
 ### 1、获得 crush map，获得默认 crushmap (加密)
@@ -160,4 +162,3 @@ rule ssd {
 
 # end crush map
 ```
-

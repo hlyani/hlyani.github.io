@@ -5,33 +5,25 @@
 
 ## 一、安装
 
-```
-pip install numpy
-import numpy as np
-```
+在目标 Python 环境执行 `python -m pip install numpy`。以下 Python 示例统一使用 `import numpy as np`。
 
 ## 二、使用
 
-##### 1、创建0-23, 共2个三行四列的数组
-```
-a = np.arange(24).reshape((2,3,4))
+### 1、创建一个包含 0 至 23 的三维数组
 
-array([[[ 0,  1,  2,  3],
-        [ 4,  5,  6,  7],
-        [ 8,  9, 10, 11]],
-   [[12, 13, 14, 15],
-    [16, 17, 18, 19],
-    [20, 21, 22, 23]]])
-    
-data = np.arange(28).reshape(7,4)	
-
+```python
 import numpy as np
-a=np.array([1,2,3])
-print(a)
-[1 2 3]
+
+a = np.arange(24).reshape(2, 3, 4)
+assert a.shape == (2, 3, 4)
+assert a[1, 2, 3] == 23
+assert a.sum(axis=0).shape == (3, 4)
+data = np.arange(28).reshape(7, 4)
 ```
 
-##### 2、多于一个维度  
+第一维选择两组中的一组，第二维选行，第三维选列。`reshape` 前后元素总数必须相同。按第 0 轴求和后，只剩行与列。
+
+#### 2、多于一个维度
 ```
 import numpy as np 
 a = np.array([[1,  2],  [3,  4]])  
@@ -45,7 +37,7 @@ a = np.arange(24)
 print (a.ndim)             # a 现只有一个维度
 ```
 
-##### 3、现在调整其大小
+#### 3、现在调整其大小
 
 ```
 #个数，行，列
@@ -73,7 +65,7 @@ print (a)
  [5 6]]
 ```
 
-##### 4、NumPy 也提供了 reshape 函数来调整数组大小
+#### 4、NumPy 也提供了 reshape 函数来调整数组大小
 
 ```
 a = np.array([[1,2,3],[4,5,6]]) 
@@ -86,14 +78,14 @@ print (b)
  [5, 6]]
 ```
 
-##### 5、numpy.empty 方法用来创建一个指定形状（shape）、数据类型（dtype）且未初始化的数组：
+#### 5、numpy.empty 方法用来创建一个指定形状（shape）、数据类型（dtype）且未初始化的数组：
 
 ```
  x = np.empty([3,2], dtype = int) 
 print (x)
 ```
 
-##### 6、numpy.zeros，创建指定大小的数组，数组元素以 0 来填充：
+#### 6、numpy.zeros，创建指定大小的数组，数组元素以 0 来填充：
 
 ```
 numpy.zeros(shape, dtype = float, order = 'C')
@@ -103,13 +95,13 @@ print(y)
 [0 0 0 0 0]
 ```
 
-##### 7、numpy.ones，创建指定形状的数组，数组元素以 1 来填充：
+#### 7、numpy.ones，创建指定形状的数组，数组元素以 1 来填充：
 
 ```
 numpy.ones(shape, dtype = None, order = 'C')
 ```
 
-##### 8、将列表转换为 ndarray:
+#### 8、将列表转换为 ndarray:
 
 ```
 x =  [1,2,3] 
@@ -118,7 +110,7 @@ print (a)
 [1 2 3] 
 ```
 
-##### 9、将元组转换为 ndarray:
+#### 9、将元组转换为 ndarray:
 
 ```
 x =  (1,2,3) 
@@ -126,7 +118,7 @@ a = np.asarray(x)
 print (a)
 ```
 
-##### 10、将元组列表转换为 ndarray:
+#### 10、将元组列表转换为 ndarray:
 
 ```
 x =  [(1,2,3),(4,5)] 
@@ -135,7 +127,7 @@ print (a)
 [(1, 2, 3) (4, 5)]
 ```
 
-##### 11、设置了 dtype 参数：
+#### 11、设置了 dtype 参数：
 
 ```
 x =  [1,2,3] 
@@ -144,7 +136,7 @@ print (a)
 [1. 2. 3.]
 ```
 
-##### 12、NumPy 从数值范围创建数组，numpy 包中的使用 arange 函数创建数值范围并返回 ndarray 对象，函数格式如下：
+#### 12、NumPy 从数值范围创建数组，numpy 包中的使用 arange 函数创建数值范围并返回 ndarray 对象，函数格式如下：
 
 ```
 numpy.arange(start, stop, step, dtype)
@@ -153,7 +145,7 @@ print (x)
 [10 12 14 16 18]
 ```
 
-##### 13、分片，索引
+#### 13、分片，索引
 
 ```
 a = np.arange(10)

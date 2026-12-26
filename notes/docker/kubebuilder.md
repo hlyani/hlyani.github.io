@@ -1,5 +1,7 @@
 # kubebuilder
 
+修改 API 字段后，先看生成的 CRD 与深拷贝代码是否同步。对同一资源重复执行协调逻辑，第二次应不再产生无意义的更新。调试时同时记录对象的 generation 和状态条件。
+
 ## 一、环境准备
 
 ### 1、容器环境
@@ -24,7 +26,7 @@ go env -w GO111MODULE=on && go env -w GOPROXY=https://goproxy.cn,direct
 
 ### 4、编译环境（可选）
 
-```
+```dockerfile
 FROM golang:1.17.6
 
 ARG http_proxy=http://192.168.0.1:1080
@@ -229,7 +231,7 @@ make run
 
 ### 7、运行实例
 
-```
+```yaml
 apiVersion: rt.rtcontainer.io/v1
 kind: RTContainer
 metadata:
@@ -243,4 +245,3 @@ spec:
   image: vm1:1.0
   replicas: 1
 ```
-

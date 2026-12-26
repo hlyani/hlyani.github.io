@@ -1,154 +1,67 @@
-# mapreduce 相关
+# Hadoop Streaming 与 Python MapReduce
 
-## 一、例1
+把词频统计和电影筛选放在同一条流水线中。Mapper 负责把每条记录变成键和值，排序把相同的键排到一起，Reducer 再按键求和。先在本地验证，两个脚本都从标准输入读取数据。
 
-[https://www.cnblogs.com/kaituorensheng/p/3826114.html](https://www.cnblogs.com/kaituorensheng/p/3826114.html)
+## mapper.py
 
-> python利用streaming编写mapreducer程序
+默认按空白分词，区分大小写，标点保留。指定 `film` 时仅比较分号前的片名，这个例子假定字段里没有带引号的分号。
 
-##### 1、先编写一个map.py
-
-```
-# coding: utf8
-
+```python
 import sys
 
+film_mode = sys.argv[1:] == ["film"]
 for line in sys.stdin:
-   line = line.strip()
-   film_d = line.split(";")
-   print(film_d[0])
+    if film_mode:
+        title = line.partition(";")[0].strip()
+        if title == "惊天魔盗团2":
+            print(title, 1, sep="\t")
+    else:
+        for word in line.split():
+            print(word, 1, sep="\t")
 ```
 
-##### 2、再编写一个red.py：
+## reducer.py
 
-```
-# coding: utf8
+`itertools.groupby` 只会合并连续的同名键。直接把 Mapper 的输出传过来可能得到多行相同的单词。这里用制表符分隔键和值，便于保留片名中的空格。
 
+```python
 import sys
-
-cur_film = "惊天魔盗团2"
-cur_count = 0
-for line in sys.stdin:
-    if cur_film  in line:
-        cur_count  += 1
-print('%s总共出现了，%s次。' % ( cur_film,cur_count))
-```
-
-##### 3、运行程序：
-
-```
-1）数据上传
-• Hdfs dfs –put ~/dat0203_1.log input/
-
-2）修改文件属性
-• chmod 777 map.py
-• chmod 777 red.py
-
-3）开始运行
-Hadoop jar /usr/local/hadoop/share/hadoop/tools/lib/hadoopstreaming-2.7.1.jar
-–file ~/map.py –mapper ~/map.py
-–file ~/red.py –reducer ~/red.py –input input –output
-output
-```
-
-## 二、例2
-
-##### 1、mapper.py
-
-```
-#!/usr/bin/python
-# -*- coding: utf-8 -*-
- 
-import sys
-
-# input comes from STDIN (standard input)
-for line in sys.stdin:
-   # remove leading and trailing whitespace
-   line = line.strip()
-   # split the line into words
-   words = line.split()
-   # increase counters
-   for word in words:
-       # write the results to STDOUT (standard output);
-       # what we output here will be the input for the
-       # Reduce step, i.e. the input for reducer.py
-       #
-       # tab-delimited; the trivial word count is 1
-       print '%s\t%s' % (word, 1)
-
-```
-
-##### 2、recuder.py
-
-```
-#!/usr/bin/python
-# -*- coding: utf-8 -*-
-
+from itertools import groupby
 from operator import itemgetter
-import sys
 
-current_word = None
-current_count = 0
-word = None
-
-# input comes from STDIN
-for line in sys.stdin:
-   # remove leading and trailing whitespace
-   line = line.strip()
-
-   # parse the input we got from mapper.py
-   word, count = line.split('\t', 1)
-
-   # convert count (currently a string) to int
-   try:
-       count = int(count)
-   except ValueError:
-       # count was not a number, so silently
-       # ignore/discard this line
-       continue
-
-   # this IF-switch only works because Hadoop sorts map output
-   # by key (here: word) before it is passed to the reducer
-   if current_word == word:
-       current_count += count
-   else:
-       if current_word:
-           # write result to STDOUT
-           print '%s\t%s' % (current_word, current_count)
-       current_count = count
-       current_word = word
-
-# do not forget to output the last word if needed!
-if current_word == word:
-   print '%s\t%s' % (current_word, current_count)
+rows = (line.rstrip("\n").split("\t", 1) for line in sys.stdin)
+for key, group in groupby(rows, key=itemgetter(0)):
+    print(key, sum(int(value) for _, value in group), sep="\t")
 ```
 
-##### 3、test.txt
+## 本地核对结果
 
-```
-hello
-hello world
-world hi
-hi world
-```
+把上面的代码分别存为同名脚本。在 Bash 中执行下面两条管道，`sort` 用于模拟集群的排序阶段。
 
-##### 4、运行程序
+```bash
+printf 'hello\nhello world\nworld hi\nhi world\n' |
+  python3 mapper.py | LC_ALL=C sort | python3 reducer.py
 
-```
-chmod 777 mapper.py
-chmod 777 reducer.py
-
-ls /
-
-root@hadoop1:~# ls
-mapper.py  reducer.py  test.txt
-
-hdfs dfs -put test.txt /
-
-hadoop jar /opt/hadoop-2.7.3/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar ©¦
- -file mapper.py -mapper mapper.py  -file reducer.py -reducer reducer.py -input /test.txt -outp©¦
-ut /output
-
-hdfs dfs -cat /output/*
+printf '惊天魔盗团2;2016\n其他;2015\n惊天魔盗团2;2016\n' |
+  python3 mapper.py film | LC_ALL=C sort | python3 reducer.py
 ```
 
+第一组应得到 `hello = 2`、`hi = 2`、`world = 3`。第二组只输出 `惊天魔盗团2`，计数为 `2`。空输入应没有输出。
+
+## 提交到 Hadoop
+
+下面沿用 Hadoop 2.7.3 的目录。先确认实际 JAR 文件名、各节点的 Python 3 环境和 HDFS 输入路径。输出目录必须尚不存在，重复试验时换一个目录名。
+
+```bash
+hadoop jar "$HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar" \
+  -files mapper.py,reducer.py \
+  -mapper "python3 mapper.py" \
+  -reducer "python3 reducer.py" \
+  -input /data/input \
+  -output /data/wordcount-01
+hdfs dfs -cat '/data/wordcount-01/part-*'
+```
+
+统计电影时将 Mapper 命令改为 `python3 mapper.py film`，同时换成对应的数据目录。排查时把日志写到 `sys.stderr`，标准输出中的日志也会被当作数据处理。
+
+参阅 [Hadoop Streaming 手册](https://hadoop.apache.org/docs/stable/hadoop-streaming/HadoopStreaming.html) 和 [原始示例](https://www.cnblogs.com/kaituorensheng/p/3826114.html)。

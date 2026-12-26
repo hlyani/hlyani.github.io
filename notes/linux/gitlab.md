@@ -1,5 +1,7 @@
 # GitLab
 
+仓库推送成功但流水线没有启动时，先在 GitLab 的 CI Lint 中校验配置，再检查当前分支是否匹配规则。已创建但一直等待的作业，重点对照 Runner 的状态、标签和受保护分支设置。日常仓库操作见 [Git 命令](../git.md)。
+
 [https://docs.gitlab.com/ee/](https://docs.gitlab.com/ee/)
 
 ## 一、安装
@@ -24,7 +26,7 @@ docker run --detach \
   gitlab/gitlab-ce:16.6.2-ce.0
 ```
 
-## 2、获取root密码
+### 2、获取root密码
 
 ```bash
 docker exec -it gitlab grep 'Password:' /etc/gitlab/initial_root_password

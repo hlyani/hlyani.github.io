@@ -2,11 +2,11 @@
 
 
 ## 一、ubuntu安装和配置svn
-##### 1. 安装svn
+### 1. 安装svn
 ```
 apt-get install subversion
 ```
-##### 2. 建立svn仓库
+### 2. 建立svn仓库
 ```
 1). 建立svn目录：mkdir /home/.svn(使用隐藏目录）
 2). cd /home/.svn
@@ -15,7 +15,7 @@ apt-get install subversion
 5). mkdir test
 6). 创建仓库test：svnadmin create /home/.svn/test，执行完毕后test目录有svnadmin创建的目录和文件
 ```
-##### 3. 配置和管理svn
+### 3. 配置和管理svn
 ```
 1). 每个仓库的配置文件在$repos/conf/下，vi svnserve.conf，配置项在[general]下：
 anon-access：匿名用户的权限，可以为read，write和none，默认值read。不允许匿名用户访问：anon-access = none
@@ -43,19 +43,19 @@ ellen=r　　  #ellen对根目录的权限为r
 简言之，每个仓库的根目录(/)就是自己的起始目录；[repos:/]这种方式只适用于多仓库的情况；[/]适合于单仓库和单仓库的方式。
 3. 不能跨越仓库设置权限。
 ```
-##### 4. 启动和停止svn
+### 4. 启动和停止svn
 ```
 1). 启动（如：svnserve --listen-port 9999 -d -r /home/.svn）：
 1. 从astar目录启动，svnserve -d -r /home/.svn/astar，根目录(/)是astar，authz中规则的配置使用section[/]。访问方式为：
 svn://192.168.0.87/
 2. 从.svn目录启动，svnserve -d -r /home/.svn，根目录(/)是.svn，authz中对astar的配置使用section[astar:/] ,对test的配置使用section[test:/]。访问方式为：
-svn://192.18.0.87/astar
-svn://192.18.0.87/test
+svn://192.168.0.87/astar
+svn://192.168.0.87/test
 如果需要svn自启动，把命令加入/etc/rc.local中
 2). 检查svn服务器是否已经启动（svn默认使用3690端口）：netstat -an | grep 3690
 3). 停止：killall svnserve
 ```
-##### 5、创建项目
+### 5、创建项目
 
 ```
 svnadmin create /var/opt/svn/TEST
@@ -79,11 +79,21 @@ vim conf/password
 hl = hl
 
 vim conf/svnserve.conf
-anon-access = read:wq
+anon-access = read
 auth-access = write
 password-db = passwd
 authz-db = authz
 realm = /var/opt/svn/TEST
 ```
 
-##### 6. svn client 连接
+### 6. svn client 连接
+
+先读取仓库根目录，再检出到一个不存在的本地目录。以下 URL 假设 `svnserve` 将 `/var/opt/svn` 作为服务根目录。
+
+```bash
+svn list svn://192.168.0.127:3690/TEST
+svn checkout svn://192.168.0.127:3690/TEST TEST-working
+svn info TEST-working
+```
+
+空仓库的 `svn list` 可以没有输出。以命令退出状态和 `svn info` 中的仓库地址、版本号为准。

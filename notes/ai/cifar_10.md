@@ -1,18 +1,18 @@
 # cifar-10 相关
 
-> 该数据集共有60000张彩色图像，这些图像是32*32，分为10个类，每类60000张图。这里面有50000张用于训练，构成了5个训练批，每一批10000张图；另外10000用于测试，单独构成一批。测试批的数据里，取自10类中的每一类，每一类随机取1000张。抽剩下的就随机排列组成了训练批。注意一个训练批中的各类图像并不一定数量相同，总的来看训练批，每一类都有5000张图。
+CIFAR-10 共 60,000 张 32 × 32 的 RGB 图像，分为 10 类，每类 6,000 张。训练集有 50,000 张，分成 5 批。测试集有 10,000 张，每类 1,000 张。加载后先看训练集和测试集的第一维，再核对图像通道顺序。
 
-[cifa-10简介](https://www.cnblogs.com/Jerry-Dong/p/8109938.html)
+[CIFAR-10简介](https://www.cnblogs.com/Jerry-Dong/p/8109938.html)
 
 
 
-[cifa-10官网](http://www.cs.toronto.edu/~kriz/cifar.html)
+[CIFAR-10官网](https://www.cs.toronto.edu/~kriz/cifar.html)
 
 
 
 [keras离线下载cifar数据集](https://blog.csdn.net/nima1994/article/details/79910597)
 
-##### 1、下载cifar-10
+## 1、下载cifar-10
 ```
 wget https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
@@ -21,7 +21,7 @@ wget https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 可以借助第三方工具下载数据集，然后（对于Windows）移动到C:\Users\你的用户名\.keras\datasets目录下，并改名（包括后缀名）为cifar-10-batches-py.tar.gz。
 
 ```
-##### 2、相关代码
+## 2、相关代码
 ```
 from keras.datasets import cifar10
 

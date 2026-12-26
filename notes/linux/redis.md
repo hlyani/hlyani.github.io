@@ -1,5 +1,7 @@
 # Redis
 
+先用 `INFO replication` 区分主从角色并查看复制链路，再用 `INFO memory` 观察内存占用。出现超时或读到旧数据时，分别核对连接目标与复制偏移量。
+
 ## 一、高可用部署
 
 [redis-stack-sentinel](https://github.com/hlyani/redis-stack-sentinel)
@@ -648,4 +650,3 @@ def __open__(self):
         self.REDIS = None
     return self.REDIS
 ```
-

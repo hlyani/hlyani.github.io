@@ -6,13 +6,18 @@
 apt -y install apache2-utils
 ```
 
-```
-ab -n 1000 -c 100 http://你的网站地址/
+## 先检查响应，再比较并发
 
-    -n 1000：表示总共要发送1000个请求。
-    -c 100：表示模拟100个并发用户，也就是同时有100个用户在访问网站。
-命令执行后，ab会输出一些测试结果，包括每秒处理的请求数（RPS）、平均响应时间等。
+仅在自己的隔离测试服务上操作。确认测试路径返回预期内容，先以小并发验证。`-n` 是总请求数，`-c` 是并发量。
+
+```bash
+curl -I http://127.0.0.1:8080/index1.html
+ab -n 20 -c 2 http://127.0.0.1:8080/index1.html
 ```
+
+## 如何读历史结果
+
+原练习的参数是 `-n 1000 -c 100`，下方实际日志是另一轮 5000 次请求、1000 并发的测试。688 次失败占 13.76%，不能直接把 2148.98 请求/秒当成成功吞吐。核对响应码、长度、失败原因和 P95，再比较相同条件下的结果。
 
 ```
 Server Software:        nginx/1.10.2 (服务器软件名称及版本信息)
@@ -29,12 +34,12 @@ Total transferred:      17402975 bytes (传输的总数据量)
 HTML transferred:       16275725 bytes (HTML文档的总数据量)
 Requests per second:    2148.98 [#/sec] (mean) (平均每秒的请求数) 这个是非常重要的参数数值，服务器的吞吐量 
 Time per request:       465.338 [ms] (mean) (所有并发用户(这里是1000)都请求一次的平均时间)
-Time  request:       0.247 [ms] (mean, across all concurrent requests) (单个用户请求一次的平均时间)
+Time per request:    0.247 [ms] (mean, across all concurrent requests)（原始摘录，与本轮总时长不符）
 Transfer rate:          7304.41 [Kbytes/sec] received 每秒获取的数据长度 (传输速率，单位：KB/s)
 ...
 Percentage of the requests served within a certain time (ms)
   50%    347  ## 50%的请求在347ms内返回 
-  66%    401  ## 60%的请求在401ms内返回 
+  66%    401  ## 66%的请求在401ms内返回
   75%    431
   80%    516
   90%    600
@@ -46,3 +51,4 @@ Percentage of the requests served within a certain time (ms)
 其他Linux系统的性能指标，如CPU负载、内存使用、网络带宽等。
 ```
 
+按总时长除以完成请求数重算，`2.327 × 1000 / 5000 ≈ 0.465 ms`。这个值表示并发下平均每完成一个请求所花的时间，不能代替单次请求延迟。网关侧的长时间测试见 [APISIX 压测](../docker/apisix_tuning.md)。
