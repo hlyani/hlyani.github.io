@@ -1,4 +1,4 @@
-# chartmuseum 相关
+# ChartMuseum 仓库管理
 
 ChartMuseum 的 HTTP 仓库依赖 `index.yaml`。推送后先刷新本地索引，再核对 Chart 名称和版本。仓库地址若以 `oci://` 开头，应使用 [Helm 的 OCI 操作](helm.md)。
 

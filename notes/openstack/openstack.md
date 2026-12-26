@@ -1,4 +1,4 @@
-# OpenStack 相关
+# OpenStack 实例管理
 
 先用 `openstack server show 实例ID` 核实项目、当前状态与附加卷。显示状态与实际运行情况不一致时，先对照计算节点和事件记录。卷与实例的生命周期分别见 [Cinder 卷排查](delete_cinder_volume.md)。
 

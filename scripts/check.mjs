@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative, dirname, sep } from 'node:path';
 import { load } from 'cheerio';
 import { marked } from 'marked';
+import rank from '../styles/search.js';
 import { loadAll } from 'js-yaml';
 
 const site = process.argv.includes('--site');
@@ -95,20 +96,32 @@ function checkSite() {
   const order = Array.from(nav, href => href === './' ? 'index.html' : href);
   for (const file of files) {
     if (file.startsWith('gitbook/') || html.has(file) ||
-        ['.nojekyll', 'search_plus_index.json', 'styles/reader.css', 'styles/navigation.js'].includes(file)) continue;
+        ['.nojekyll', 'search_plus_index.json', 'styles/reader.css', 'styles/navigation.js', 'styles/search.js'].includes(file)) continue;
     if (/^imgs\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(file) && sources.has(file)) continue;
     fail(file, '意外的发布文件');
   }
   if (!files.has('.nojekyll')) fail('_book', '缺少 .nojekyll');
+  const ids = new Map();
+  const anchors = [];
   for (const file of html) {
     const key = file === 'index.html' ? './' : file;
     if (!nav.has(key)) fail(file, '首页没有对应的目录链接');
-    if (!index[key]?.body) fail(file, '缺少搜索索引');
+    if (!index[key]?.sections?.length) fail(file, '缺少搜索索引');
     if (!files.has(file)) {
       fail(file, '页面未生成');
       continue;
     }
     const $ = load(read(join('_book', file)));
+    const headings = new Set($('.markdown-section [id]').map((_, el) => $(el).attr('id')).get());
+    ids.set(file, headings);
+    for (const section of index[key]?.sections || []) {
+      if (section.id && !headings.has(section.id)) fail(file, '索引指向不存在的标题');
+    }
+    $('.markdown-section a[href*="#"]').each((_, el) => {
+      const url = new URL($(el).attr('href'), 'https://notes.invalid/' + file);
+      if (url.origin === 'https://notes.invalid' && url.hash)
+        anchors.push([file, decodeURIComponent(url.pathname.slice(1)) || 'index.html', decodeURIComponent(url.hash.slice(1))]);
+    });
     const version = Date.parse(JSON.parse($('#honkit-page-context').text()).gitbook.time);
     for (const [tag, attr, path] of [
       ['script[defer]', 'src', 'styles/navigation.js'],
@@ -128,6 +141,22 @@ function checkSite() {
     if ($('section.markdown-section h1').length !== 1) fail(file, '生成页面标题数量错误');
     $('section.markdown-section a[href], img[src], script[src], link[href]').each((_, el) =>
       checkLink(file, $(el).attr('href') ?? $(el).attr('src'), files));
+  }
+  for (const [file, target, id] of anchors) {
+    if (ids.has(target) && !ids.get(target).has(id)) fail(file, '找不到站内章节 ' + target + '#' + id);
+  }
+  for (const [query, expected] of Object.entries({
+    docker: 'docker/docker.html', 'docker compose': 'docker/docker_compose.html',
+    git: 'git.html', k8s: 'docker/k8s.html', kubectl: 'docker/k8s_use.html',
+    'git reset': 'git.html#9reset', 'k8s yaml': 'docker/k8s_yaml.html',
+    'k8s OOMKilled': 'docker/k8s_troubleshooting.html#oomkilled',
+    CrashLoopBackOff: 'docker/k8s_troubleshooting.html#crashloopbackoff',
+    ImagePullBackOff: 'docker/k8s_troubleshooting.html#imagepullbackoff',
+    '磁盘空间不足': 'docker/docker.html#磁盘空间不足'
+  })) {
+    const first = rank(index, query)[0];
+    if (!first || decodeURIComponent(first.url) !== 'notes/' + expected)
+      fail('搜索', query + ' 首项错误 ' + decodeURIComponent(first?.url || '无结果'));
   }
   if (Object.keys(index).length !== pages.length) fail('_book', '搜索索引条目数量与页面数量不符');
   checkSecrets('search_plus_index.json', JSON.stringify(index));

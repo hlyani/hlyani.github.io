@@ -1,4 +1,4 @@
-# docker 网络相关
+# Docker 网络与端口映射
 
 先区分容器内部端口和宿主机发布端口。用 `docker port 容器名` 看映射，用 `docker network inspect 网络名` 核对成员。同一自定义网络内的服务可优先按服务名访问。
 

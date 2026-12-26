@@ -1,4 +1,4 @@
-# Lfs上安装OpenStack
+# LFS 上安装 OpenStack
 
 本文针对定制 Linux 系统。内核功能缺失和 Python 依赖缺失是两类故障。先记录 `uname -r` 与内核配置，再检查运行 OpenStack 服务的实际 Python 解释器。
 

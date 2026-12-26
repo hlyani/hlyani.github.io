@@ -1,4 +1,4 @@
-# ML
+# 机器学习与分布式训练
 
 ## 一、ddp、dp、tp
 
@@ -176,4 +176,3 @@ NCCL
 ```
 python -c "import torch.distributed as dist; print(dist.is_nccl_available())"
 ```
-

@@ -1,8 +1,6 @@
-
+# Ansible 主机清单与常用命令
 
 先用 `ansible-inventory --graph` 确认分组，再用 `ansible-playbook play.yml --list-hosts` 查看实际匹配的主机。`--check` 只对支持检查模式的模块有效，首次变更可用 `--limit` 缩小范围。
-
-# ansible 相关
 
 ## 一、基础使用
 

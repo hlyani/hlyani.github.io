@@ -1,4 +1,4 @@
-# K8S Yaml
+# Kubernetes 工作负载与 YAML 清单
 
 本页同时包含独立清单、Helm 模板和命令行片段。独立 YAML 可先用 `kubectl apply --dry-run=client -f 文件名` 检查，含模板表达式的片段要先在对应的 [Chart](helm.md) 中渲染。客户端检查无法验证实际集群的准入策略。
 

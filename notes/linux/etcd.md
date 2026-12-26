@@ -1,4 +1,4 @@
-# ETCD 相关
+# etcd 集群搭建与管理
 
 用相同的端点和证书参数对照 `etcdctl endpoint status --cluster -w table` 与 `etcdctl member list -w table`，检查成员、Leader 和 Raft 进度。变更成员前确认多数派可用，并验证快照能恢复。
 

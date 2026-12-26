@@ -1,4 +1,4 @@
-# docker swarm 相关
+# Docker Swarm 集群管理
 
 在管理节点用 `docker node ls` 确认可调度节点，再用 `docker service ps 服务名 --no-trunc` 查看任务失败原因。暂时离线的节点和准备永久移除的节点要分开处理。
 

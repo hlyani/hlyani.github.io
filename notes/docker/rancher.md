@@ -1,4 +1,4 @@
-# rancher 相关
+# Rancher 构建与运行
 
 这里记录源码构建过程。先锁定 Rancher 分支及其依赖的 Go、Node.js 和 Kubernetes 版本。编译通过后分别检查管理服务日志和下游集群注册状态，区分构建失败与连接失败。
 

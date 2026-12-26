@@ -1,4 +1,4 @@
-# Ovirt 相关
+# oVirt 安装与编译
 
 先确认问题发生在 Engine 管理服务还是 VDSM 主机代理。这里保留旧开发环境的构建与启动记录，生产环境的身份集成、备份和恢复见 [oVirt 运维](ovirt_admin.md)。
 

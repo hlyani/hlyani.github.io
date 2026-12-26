@@ -1,4 +1,4 @@
-# Python 相关
+# Python 环境与常用代码
 
 先用 `python -c "import sys; print(sys.executable)"` 和 `python -m pip --version` 核对环境。终端和 Notebook 导入结果不一致时，检查 [Jupyter 内核](../other/jupyter.md)。隔离环境见 [Conda](../linux/conda.md)。
 

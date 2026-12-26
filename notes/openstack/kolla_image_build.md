@@ -1,4 +1,4 @@
-# kolla镜像构建
+# Kolla 镜像构建
 
 [官网地址](https://docs.openstack.org/kolla/latest/admin/image-building.html)
 

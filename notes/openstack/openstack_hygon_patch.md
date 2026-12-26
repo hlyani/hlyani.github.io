@@ -1,4 +1,4 @@
-# OpenStack对hygon的兼容
+# OpenStack 与海光 CPU 兼容记录
 
 以下兼容补丁针对原环境的 Nova、libvirt 和 QEMU 组合。先核对现有版本对 CPU 型号的支持。测试时同时验证冷启动和跨宿主机迁移，避免引入目标节点不支持的 CPU 特性。
 

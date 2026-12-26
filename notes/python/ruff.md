@@ -1,4 +1,4 @@
-# ruff
+# Ruff 检查与 pre-commit 配置
 
 ## 一、配置
 

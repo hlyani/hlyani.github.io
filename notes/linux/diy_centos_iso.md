@@ -1,4 +1,4 @@
-# CentOS iso 镜像定制
+# CentOS ISO 镜像定制
 
 > 内核 kernel=images/pxeboot/vmlinuz
 >

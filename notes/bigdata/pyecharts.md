@@ -1,4 +1,4 @@
-# pyecharts 相关
+# pyecharts 交互图表
 
 ## 从本地数据生成折线图
 

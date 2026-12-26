@@ -1,4 +1,4 @@
-# matplotlib 相关
+# Matplotlib 绘图示例
 
 无图形界面的服务器上可直接用 `fig.savefig("plot.png", dpi=150, bbox_inches="tight")` 保存图形。批量绘图后调用 `plt.close(fig)`。若也需要弹窗显示，先保存再调用 `show()`。
 

@@ -1,4 +1,4 @@
-# kube-scheduler
+# kube-scheduler 调度器配置
 
 [https://kubernetes.io/docs/reference/scheduling/config/](https://kubernetes.io/docs/reference/scheduling/config/)
 

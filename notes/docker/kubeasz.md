@@ -1,4 +1,4 @@
-# Kubeasz
+# kubeasz 集群部署
 
 离线部署先记录 kubeasz 版本、Kubernetes 版本、CPU 架构和镜像清单。逐台核对主机名、时钟、节点地址，确认 Pod 和 Service 网段与宿主机路由不重叠。
 

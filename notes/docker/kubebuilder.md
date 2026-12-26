@@ -1,4 +1,4 @@
-# kubebuilder
+# Kubebuilder 开发环境
 
 修改 API 字段后，先看生成的 CRD 与深拷贝代码是否同步。对同一资源重复执行协调逻辑，第二次应不再产生无意义的更新。调试时同时记录对象的 generation 和状态条件。
 

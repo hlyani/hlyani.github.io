@@ -6,10 +6,11 @@
     "gitbook-plugin-back-to-top-button": "0.1.4",
     "gitbook-plugin-github": "3.0.0",
     "gitbook-plugin-hide-element": "0.0.4",
-    "gitbook-plugin-search-pro": "2.0.2",
     "honkit": "8.1.0",
     "js-yaml": "4.3.3",
-    "marked": "18.3.0"
+    "marked": "18.3.0",
+    "gitbook-plugin-notes-reader": "file:scripts/reader-plugin",
+    "highlight.js": "11.13.0"
   },
   "scripts": {
     "check": "node scripts/check.mjs",

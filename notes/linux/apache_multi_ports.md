@@ -1,4 +1,4 @@
-# apache 多端口
+# Apache 多端口与虚拟主机
 
 `Listen` 决定 Apache 监听哪些端口，`VirtualHost` 决定命中哪个站点。先用 `apachectl -t` 检查语法，再用 `apachectl -S` 比较各地址和端口对应的虚拟主机。
 

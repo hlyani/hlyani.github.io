@@ -1,4 +1,4 @@
-# docker registry 相关
+# Docker Registry 私有仓库
 
 只需托管镜像时可用 Registry。需要项目、用户和权限管理时参看 [Harbor](harbor.md)。检查 `/v2/` 时，收到 401 及认证挑战说明已到达认证入口，需与 DNS 或 TLS 连接错误分开排查。
 

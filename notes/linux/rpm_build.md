@@ -1,4 +1,4 @@
-# Python rpm编译
+# Python 应用的 RPM 打包
 
 构建前用 `rpm --eval '%{_topdir}'` 确认工作目录。产物可用 `rpm -qpl 文件.rpm` 检查文件清单，用 `rpm -qpR 文件.rpm` 核对依赖，再在干净环境中试装。
 

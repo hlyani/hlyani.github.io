@@ -1,4 +1,4 @@
-# 制作openstack镜像
+# OpenStack 镜像制作与属性配置
 
 > 文中的 CentOS Linux 7 已[结束支持](https://centos.org/centos-linux/)，相关镜像与部署参数仅供旧环境维护。
 

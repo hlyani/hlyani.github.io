@@ -1,4 +1,4 @@
-# K8S HPA
+# HPA 与 KEDA 自动扩缩容
 
 本文分原生 HPA 与 KEDA 两种路径。先用 `kubectl describe hpa` 查看事件和当前指标。按 CPU 利用率伸缩时还要检查容器的 CPU requests，外部指标则要核对查询结果与阈值单位。参阅 [HPA 算法](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)。
 

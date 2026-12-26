@@ -1,4 +1,4 @@
-# virt-manager 相关
+# virt-manager 安装与连接
 
 连接成功却看不到实例时，在 virt-manager 和命令行分别核对连接 URI、远端主机与用户。若 `virsh list --all` 也为空，先检查 [libvirt 连接](libvirt.md)。
 

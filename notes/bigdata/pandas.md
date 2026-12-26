@@ -1,4 +1,4 @@
-# pandas 相关
+# pandas 数据处理
 
 做关联前先用 `df.dtypes` 核对键类型，再检查空值和重复键。预期多对一时可以在 `merge` 中设置 `validate="many_to_one"`，防止右表重复记录放大行数。完整例子见 [ETL](etl.md)。
 

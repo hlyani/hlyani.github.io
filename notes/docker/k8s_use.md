@@ -1,6 +1,6 @@
-# K8S 使用
+# kubectl 常用命令与集群排障
 
-先用 `kubectl config current-context` 确认目标集群。查不到资源时核对命名空间和当前身份的权限。[常用命令](#三常用命令)和[故障排查](#七faq)可直接跳转。创建对象前可用 `kubectl diff -f 文件名` 预览变更，注意输出可能包含敏感字段。
+先用 `kubectl config current-context` 确认目标集群。查不到资源时核对命名空间和当前身份的权限。[常用命令](#三常用命令)和[Pod 故障排查](k8s_troubleshooting.md)可直接跳转。创建对象前可用 `kubectl diff -f 文件名` 预览变更，注意输出可能包含敏感字段。
 
 ## 一、常用操作
 

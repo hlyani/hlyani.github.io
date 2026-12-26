@@ -1,4 +1,4 @@
-# apidoc 相关
+# apiDoc 接口文档生成
 
 [https://apidocjs.com/](https://apidocjs.com/)
 

@@ -1,4 +1,4 @@
-# numpy 相关
+# NumPy 数组与维度变换
 
 [http://www.runoob.com/numpy/numpy-tutorial.html](http://www.runoob.com/numpy/numpy-tutorial.html)
 [https://blog.csdn.net/qq351469076/article/details/78817378](https://blog.csdn.net/qq351469076/article/details/78817378)

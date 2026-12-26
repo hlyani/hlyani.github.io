@@ -1,4 +1,4 @@
-# k3s 源码编译
+# K3s 源码编译
 
 原记录固定旧版本源码。复现时保存 `git describe --tags --always`、`go version` 与构建架构，构建后核对 `k3s --version`。二进制和离线镜像需配套，部署见 [K3s 安装](k3s_deploy.md)。
 

@@ -1,4 +1,4 @@
-# Python Sqlalchemy
+# SQLAlchemy 数据库连接与 ORM
 
 先用 `SELECT 1` 验证数据库连接，再确认连接的库和表。将一次业务写入放在明确的事务边界内。下面保留早期驱动与 ORM 写法，升级前先确认 SQLAlchemy 主版本。
 

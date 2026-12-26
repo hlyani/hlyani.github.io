@@ -1,4 +1,4 @@
-# k3s 安装与使用
+# K3s 安装与使用
 
 已有可用二进制时从安装步骤开始，自行修改源码才需要 [编译 K3s](k3s_make.md)。服务启动后用 `sudo k3s kubectl get nodes -o wide` 检查节点地址和 Ready 状态。
 

@@ -1,4 +1,4 @@
-# Calico
+# Calico 网络与 BGP 路由
 
 本文讨论使用 BGP 交换路由的 Calico 部署。先确认集群实际使用的封装模式和路由来源。不同模式下的排查顺序见 [Calico BGP 配置](https://docs.tigera.io/calico/latest/networking/configuring/bgp)。
 

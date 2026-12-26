@@ -7,10 +7,15 @@
 
 {% block search_input %}
     <a class="brand" href="{{ '/'|resolveFile }}"><b aria-hidden="true">&gt;_</b>{{ config.title }}</a>
-    {{ super() }}
+    <button type="button" id="book-search-input" aria-haspopup="dialog">搜索笔记</button>
+{% endblock %}
+
+{% block search_results %}
+    <div id="book-search-results">{{ super() }}</div>
 {% endblock %}
 
 {% block javascript %}
     {{ super() }}
+    <script src="{{ 'styles/search.js'|resolveFile }}?v={{ gitbook.time.getTime() }}" defer></script>
     <script src="{{ 'styles/navigation.js'|resolveFile }}?v={{ gitbook.time.getTime() }}" defer></script>
 {% endblock %}

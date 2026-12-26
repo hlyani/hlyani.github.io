@@ -1,4 +1,4 @@
-# OVS 相关
+# Open vSwitch 网桥与端口调试
 
 `ovs-vsctl show` 展示配置里的桥和端口，流表则描述报文处理规则。实例网络不通时，先把 Neutron 端口 ID 与接口上的 `external_ids` 对应起来，再沿网桥逐段检查。
 

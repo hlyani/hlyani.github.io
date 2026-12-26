@@ -1,4 +1,4 @@
-# Volcano
+# Volcano 任务调度与队列
 
 任务长期 Pending 时，依次核对 Pod 的调度器名称、队列注解、PodGroup 最小资源要求和队列剩余容量。权重与资源上限是不同约束，字段含义见 [Volcano Queue](https://volcano.sh/en/docs/queue/)。
 

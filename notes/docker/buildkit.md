@@ -1,8 +1,6 @@
-
+# BuildKit 与 nerdctl 构建镜像
 
 构建前用 `docker buildx ls` 确认选中的构建器和目标平台。构建成功后看输出方式，`--load` 用于将单平台产物装入本地镜像库，`--push` 会写入远程仓库。跨架构示例见[多平台构建](multiarch.md)。
-
-# buildkit & nerdctl & here-document
 
 ## 一、部署
 

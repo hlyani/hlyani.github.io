@@ -1,4 +1,6 @@
-# docker 相关
+# Docker 安装与操作
+
+常见问题可直接查看[磁盘空间不足](#磁盘空间不足)和[容器反复退出](#39容器反复退出与存储错误)。多服务部署见 [Docker Compose](docker_compose.md)。
 
 ## 一、常用
 
@@ -251,18 +253,9 @@ yum remove -y docker-common.x86_64
 docker run --rm --volumes-from gitlab -v /backup1:/backup2 ubuntu tar cvf /backup2/gitlab-etc.tar /etc/gitlab
 ```
 
-### 23、清理
+### 23、清理前确认资源归属
 
-```
-$ cat /usr/bin/prune_docker.sh
-#!/bin/bash
-docker container prune -f # 删除所有退出状态的容器
-docker volume prune -f # 删除未被使用的数据卷
-docker image prune -f # 删除 dangling 或所有未被使用的镜像
-
-$ crontab -l
-0 0 * * * /usr/bin/prune_docker.sh >> /var/log/prune_docker.log 2>&1
-```
+先按[磁盘空间不足](#磁盘空间不足)定位占用来源。已停止的容器可能承载未导出的数据，未被挂载的卷也可能是备份。确认保留策略和恢复路径后再决定清理范围。
 
 ### 24、docker 代理
 
@@ -482,78 +475,46 @@ vim /etc/docker/daemon.json
 }
 ```
 
-### 38、设备空间不足
+### 磁盘空间不足
 
-#### 1、磁盘用完
+报错 `No space left on device` 时，先在运行 Docker 守护进程的 Linux 主机检查真实数据目录。使用远程 Docker 上下文时，客户端本机的磁盘数据无法反映远端容量。
 
-```
-docker info
-
-du -d1 -h /var/lib/docker/containers | sort -h
-cat /dev/null > /var/lib/docker/containers/container_id/container_log_name
+```bash
+docker info --format '数据目录 {{.DockerRootDir}}，存储驱动 {{.Driver}}'
+docker system df -v
 ```
 
-#### 2、容器默认大小限制
+将下面的示例目录换成第一条命令返回的路径。若出错路径来自绑定挂载，还要对对应的宿主机目录做相同检查。
 
-> CentOS7 使用docker容器默认的创建大小为10GB
-
-```
-vim  /etc/docker/daemon.json
-{
-    "live-restore": true,
-    "storage-opt": [ "dm.basesize=20G" ]
-}
+```bash
+root=/var/lib/docker
+df -h "$root"
+df -i "$root"
 ```
 
-```
-systemctl stop docker
-rm -rf /var/lib/docker
+| 观察结果 | 下一步 |
+| --- | --- |
+| `Use%` 接近 100% | 检查容器日志、可写层、卷和构建缓存。用 `docker ps -a --size` 找出可写层异常增长的容器 |
+| `IUse%` 接近 100% | 排查大量小文件或临时文件。仅释放一个大文件可能无法恢复足够的 inode |
+| 两者都正常 | 核对错误路径的实际挂载点、用户配额和存储驱动限制。旧版 devicemapper 的限制只适用于对应环境 |
 
-vim /usr/lib/systemd/system/docker.service
-ExecStart=/usr/bin/dockerd
-and change it to:
-ExecStart=/usr/bin/dockerd --storage-opt dm.basesize=20G
+避免直接删除 Docker 数据目录或手工截断运行时管理的文件。针对已确认的来源设置日志轮转、调整存储容量或清理可再生的测试产物。处理后复查两个使用率，再重试原来失败的写入。参见 [Docker 磁盘用量说明](https://docs.docker.com/reference/cli/docker/system/df/)。
 
-systemctl daemon-reload
-systemctl start docker
-```
+### 39、容器反复退出与存储错误
 
-#### 3、inode节点数满了
+先用 `docker ps -a` 确认容器名和退出时间。将 `example-app` 替换为实际名称。
 
-> 文件存储在磁盘上，磁盘的最小存储单位叫做扇区（Sector）。每个扇区存储 512字节（0.5KB），操作系统读取硬盘的时候，不会一个扇区的读取，效率太低，而是一次性读取多个扇区，即一次性读取一个块（block）。这种由多个扇区组成的块，是文件系统存取的最小单位。块的大小，最常见的是4KB，即连续八个sector组成一个块。文件数据存储在块中，还必须找个一个地方存储文件的元数据，比如文件的创建者、文件的创建日期 、文件的大小等等。这种存储元数据的区域就叫做索引节点（inode）。每个文件都有对应的inode，里面包含了文件名以外的所有文件信息。
-
-> inode也会消耗磁盘空间，所以磁盘格式化的时候，操作系统自动将磁盘分为两个区域。一个是数据区，存放文件数据；另一个是inode区（inode table）存放inode所包含的信息。每个inode节点的大小，一般是128字节或256字节。inode节点的总数在格式化时就给定，一般是每1KB或每2KB就设置一个inode节点。
-
-```
-# 报错信息
-No space left on device
-
-# 查看系统的inode节点使用情况
-df -i
-
-# 尝试重新挂载
-mount -o remount -o noatime,nodiratime,inode64,nobarrier /dev/vda1
+```bash
+name=example-app
+docker inspect --format '退出码 {{.State.ExitCode}}，内存终止 {{.State.OOMKilled}}，错误 {{.State.Error}}' "$name"
+docker logs --tail 100 --timestamps "$name"
 ```
 
-### 39、docker 容器文件损坏
+- 正常退出但被反复拉起时，检查入口命令和重启策略，确认该程序是否只需运行一次。
+- 内存终止标记为真时，对照宿主机内存压力和容器上限。只看退出码 137 无法确定原因。
+- 旧环境出现 `devicemapper: Error running deviceCreate` 时，先保存守护进程日志并核对存储后端健康状况。不要直接删除容器元数据或强行清除检查标记。
 
-> 容器文件损坏，经常导致容器无法操作。正常的docker命令已经无法操控这台容器，无法关闭、重启、删除。
-
-> \# 操作容器遇到类似的错误
-> b'devicemapper: Error running deviceCreate (CreateSnapDeviceRaw) dm_task_run failed'
-
-```
-systemctl stop docker
-
-删除容器文件
-rm -rf /var/lib/docker/containers
-
-重新整理容器元数据
-thin_check /var/lib/docker/devicemapper/devicemapper/metadata
-thin_check --clear-needs-check-flag /var/lib/docker/devicemapper/devicemapper/metadata
-
-systemctl start docker
-```
+复查容器运行时长和应用响应。Kubernetes 管理的容器参见 [CrashLoopBackOff](k8s_troubleshooting.md#crashloopbackoff)。
 
 ### 40、docker 容器优雅的重启
 
@@ -784,18 +745,9 @@ docker pull arm64v8/alpine:3.18
 docker run --name dozzle -d --volume=/var/run/docker.sock:/var/run/docker.sock:ro -p 8888:8080 amir20/dozzle:latest
 ```
 
-### 55、清理镜像
+### 55、区分镜像清理范围
 
-```
-nerdctl image prune -f：删除悬挂的镜像，也就是没有tag的none镜像。
-nerdctl image prune -a -f：删除所有未使用的镜像。
-nerdctl rmi $(nerdctl images -f "dangling=true" -q)：删除悬挂的镜像。
-
-docker system prune：删除悬挂的镜像、停止的容器、未使用的网络、以及构建缓存。
-docker system prune -a：删除所有未使用的资源。
-
-docker rmi $(docker images -f "dangling=true" -q)
-```
+先用 `docker image ls --filter dangling=true` 列出悬空镜像。`docker image prune` 默认针对悬空镜像，加 `-a` 会扩大到所有未被容器引用的镜像，包括可能需要的回退版本。`docker system prune` 还涉及停止的容器、未使用的网络与构建缓存。使用 nerdctl 时另行核对 containerd 的命名空间。
 
 ### 56、容器调试
 
@@ -864,7 +816,7 @@ COPY --from=builder /out/ /
 docker build -f Dockerfile --target artifact -o . .
 ```
 
-## 二、linux实现docker资源隔离
+## 二、Linux 容器资源隔离
 
 Linux 提供的主要的 NameSpace
 
@@ -875,7 +827,7 @@ Linux 提供的主要的 NameSpace
 - Network NameSpace- 用于隔离网络
 - User NameSpace- 用于隔离用户和用户组 UID/GID
 
-## 三、理解Docker容器和镜像
+## 三、Docker 容器与镜像
 
 ![理解Docker容器和镜像](../../imgs/docker_layer.jpg)
 
@@ -1115,7 +1067,7 @@ docker history <image-id>
 
 > docker history命令递归地输出指定镜像的历史镜像。
 
-## 四、编写dockerfile的最佳实践
+## 四、Dockerfile 编写实践
 
 ### 1、创建短暂的容器
 
@@ -1161,7 +1113,7 @@ docker history <image-id>
 
 > 构建映像时，Docker会逐步Dockerfile执行您的指令， 按指定的顺序执行每个指令。在检查每条指令时，Docker会在其缓存中查找可以重用的现有image，而不是创建新的（重复）image。
 
-## 五、在docker中运行windows
+## 五、在 Docker 中运行 Windows
 
 [dockur/windows](https://github.com/dockur/windows)
 
@@ -1200,7 +1152,7 @@ docker run -itd \
 http://{IP}:8006
 ```
 
-## 六、在docker中运行macos
+## 六、在 Docker 中运行 macOS
 
 > macOS Containers 是一个可以在 macOS 中运行 macOS 的 Docker 容器
 

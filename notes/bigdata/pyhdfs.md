@@ -1,4 +1,4 @@
-# 用 PyHDFS 访问 HDFS
+# PyHDFS 文件操作
 
 在项目环境安装 `python -m pip install PyHDFS`。客户端通过 WebHDFS 访问 NameNode，先查集群配置里的 HTTP 地址。下面沿用旧集群的 `hadoop3:50070`，不要填入 `fs.defaultFS` 的 RPC 端口。
 

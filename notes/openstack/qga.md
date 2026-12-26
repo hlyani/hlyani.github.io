@@ -1,4 +1,4 @@
-# qemu-guest-agent 相关
+# QEMU Guest Agent 配置
 
 QEMU Guest Agent 通信需要宿主机提供通道，客户机内也要运行代理。检查实例 XML 中的 channel 和客户机服务状态，镜像元数据只能说明创建时的配置意图。
 

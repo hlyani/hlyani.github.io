@@ -1,4 +1,4 @@
-# tensorflow 和 keras 相关
+# TensorFlow 与 Keras 环境配置
 
 先在独立环境里用 `python -c "import tensorflow as tf; print(tf.__version__)"` 核对导入版本。训练前取一个小批次，比较输入形状、类别数和损失函数要求的标签格式。数据见 [CIFAR-10](cifar_10.md)。
 

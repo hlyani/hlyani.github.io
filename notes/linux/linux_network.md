@@ -1,4 +1,4 @@
-# linux 网络配置
+# Linux 网卡与路由配置
 
 修改地址前用 `ip -br addr`、`ip route` 和 `ip route get 目标地址` 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。
 

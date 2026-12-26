@@ -1,4 +1,4 @@
-# scrapy 爬虫
+# Scrapy 项目与数据提取
 
 在含 `scrapy.cfg` 的目录执行 `scrapy list`，确认爬虫名称能被发现。先用本地 HTML 样本验证 [XPath 表达式](xpath.md)，再分别检查字段清洗和导出结果。
 

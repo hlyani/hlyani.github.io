@@ -1,4 +1,4 @@
-# docker compose 相关
+# Docker Compose 服务编排
 
 在 Compose 文件所在目录运行 `docker compose config --quiet` 检查变量替换与合并结果，再用 `docker compose ps` 对照服务状态。共享配置前隐藏环境变量中的敏感值。
 

@@ -1,4 +1,4 @@
-# overlay2
+# overlay2 镜像分层与存储
 
 先用 `docker info` 确认存储驱动是 overlay2。通过 `docker inspect 容器名` 对照只读层、可写层和挂载点。不要手动删除数据目录中的层，多个镜像可能共享底层文件。
 

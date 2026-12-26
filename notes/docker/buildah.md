@@ -1,4 +1,4 @@
-# Buildah
+# Buildah 编译与镜像构建
 
 先在同一账号下比较 `buildah info` 和 `buildah images`。普通用户与 root 可能使用不同的存储目录，切换用户后看不到镜像时先检查这里。构建基础文件系统见 [debootstrap](debootstrap.md)。
 

@@ -1,4 +1,4 @@
-# openshift 相关
+# OpenShift 3.11 单节点部署
 
 下文针对 OpenShift 3.11 单节点实验环境。先核对 `oc version` 和 `oc whoami --show-server`。维护其他版本时不要沿用这里的安装器、镜像或集群初始化参数。
 

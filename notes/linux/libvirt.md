@@ -1,4 +1,4 @@
-# libvirt
+# libvirt 虚拟机管理
 
 用 `virsh uri` 确认当前连接。`qemu:///session` 与 `qemu:///system` 管理的实例范围不同，同一台宿主机上使用不同账号可能看到不同的虚拟机列表。
 

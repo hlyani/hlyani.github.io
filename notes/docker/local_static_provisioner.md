@@ -1,4 +1,4 @@
-# local static provisioner
+# Kubernetes 本地卷与静态供给
 
 本地卷绑定到具体节点。PVC 等待绑定时，一并查看 StorageClass 的 `volumeBindingMode`、PV 的 `nodeAffinity` 和消费它的 Pod 事件。[本地卷说明](https://kubernetes.io/docs/concepts/storage/volumes/#local)中列出了调度限制。
 

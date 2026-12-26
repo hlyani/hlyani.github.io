@@ -1,4 +1,4 @@
-# Redis
+# Redis 高可用与常用命令
 
 先用 `INFO replication` 区分主从角色并查看复制链路，再用 `INFO memory` 观察内存占用。出现超时或读到旧数据时，分别核对连接目标与复制偏移量。
 

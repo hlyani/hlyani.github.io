@@ -5,7 +5,7 @@
   "plugins": [
     "-lunr",
     "-search",
-    "search-pro",
+    "notes-reader",
     "-sharing",
     "back-to-top-button",
     "github",
