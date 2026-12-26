@@ -7,21 +7,14 @@
     "-search",
     "search-pro",
     "-sharing",
-    "expandable-chapters",
     "back-to-top-button",
     "code",
-    "splitter",
-    "page-toc-button",
     "github",
     "hide-element"
   ],
   "pluginsConfig": {
     "code": {
       "copyButtons": true
-    },
-    "page-toc-button": {
-      "maxTocDepth": "2",
-      "minTocSize": "2"
     },
     "github": {
       "url": "https://github.com/hlyani/hlyani.github.io/tree/source"

@@ -92,9 +92,10 @@ function checkSite() {
   const index = JSON.parse(read('_book/search_plus_index.json'));
   const home = load(read('_book/index.html'));
   const nav = new Set(home('li.chapter[data-path] > a').map((_, el) => home(el).attr('href')).get());
+  const order = Array.from(nav, href => href === './' ? 'index.html' : href);
   for (const file of files) {
     if (file.startsWith('gitbook/') || html.has(file) ||
-        ['.nojekyll', 'search_plus_index.json', 'styles/website.css'].includes(file)) continue;
+        ['.nojekyll', 'search_plus_index.json', 'styles/website.css', 'styles/navigation.js'].includes(file)) continue;
     if (/^imgs\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(file) && sources.has(file)) continue;
     fail(file, '意外的发布文件');
   }
@@ -108,6 +109,15 @@ function checkSite() {
       continue;
     }
     const $ = load(read(join('_book', file)));
+    if ($('script[defer][src$="styles/navigation.js"]').length !== 1)
+      fail(file, '导航脚本缺失或重复');
+    const position = order.indexOf(file);
+    for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
+      const href = $('.navigation-' + direction).attr('href');
+      const target = href && join(dirname(file), href).split(sep).join('/');
+      if ((target === './' ? 'index.html' : target) !== order[position + offset])
+        fail(file, '翻页链接与目录顺序不符 ' + direction);
+    }
     if ($('section.markdown-section h1').length !== 1) fail(file, '生成页面标题数量错误');
     $('section.markdown-section a[href], img[src], script[src], link[href]').each((_, el) =>
       checkLink(file, $(el).attr('href') ?? $(el).attr('src'), files));

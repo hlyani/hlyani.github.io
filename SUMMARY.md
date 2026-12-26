@@ -1,8 +1,12 @@
 # 目录
 
 * [首页](README.md)
+* [proxy 相关](notes/proxy.md)
+* [pip 源相关](notes/pip.md)
+* [linux 源相关](notes/linux_source.md)
+* [git 相关](notes/git.md)
+* [skills](notes/skills.md)
 * 常用工具与协作
-  * [Git 常用操作与故障恢复](notes/git.md)
   * [GitLab、Runner 与 CI](notes/linux/gitlab.md)
   * [svn](notes/other/svn.md)
   * [ansible](notes/linux/ansible.md)
@@ -37,16 +41,13 @@
   * [dd](notes/linux/dd.md)
   * [记一次被挖矿](notes/other/be_mined.md)
 * 镜像源与软件分发
-  * [Alpine 与 Ubuntu 换源](notes/linux_source.md)
   * [搭建离线 APT 仓库](notes/linux/linux_source.md)
   * [YUM 安装文件冲突](notes/linux/yum_install_conf.md)
-  * [pip 与 uv 镜像源](notes/pip.md)
   * [pip 本地源](notes/linux/pypi_local_source.md)
   * [发布pypi软件包](notes/linux/build_pypi.md)
   * [Python rpm编译](notes/linux/rpm_build.md)
   * [Go Athens 模块代理](notes/golang/go_athens.md)
 * 网络、SSH 与代理
-  * [Linux 与开发工具代理](notes/proxy.md)
   * [SSH 登录、保活与排障](notes/linux/ssh.md)
   * [SSH 端口转发](notes/linux/ssh_forwading.md)
   * [frp](notes/linux/frp.md)
@@ -212,7 +213,6 @@
   * [stratos-ui](notes/other/stratos_ui.md)
   * [Ionic 与 Cordova 构建 Android](notes/other/ionic_cordova.md)
 * 桌面与设备
-  * [桌面系统与办公技巧](notes/skills.md)
   * [Android 调试桥（ADB）](notes/linux/adb.md)
   * [Linux Desktop rdp](notes/other/linux_desktop_rdp.md)
 * 站点维护

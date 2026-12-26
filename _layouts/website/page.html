@@ -1,0 +1,6 @@
+{% extends template.self %}
+
+{% block javascript %}
+    {{ super() }}
+    <script src="{{ 'styles/navigation.js'|resolveFile }}" defer></script>
+{% endblock %}
