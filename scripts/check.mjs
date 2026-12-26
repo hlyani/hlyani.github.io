@@ -95,7 +95,7 @@ function checkSite() {
   const order = Array.from(nav, href => href === './' ? 'index.html' : href);
   for (const file of files) {
     if (file.startsWith('gitbook/') || html.has(file) ||
-        ['.nojekyll', 'search_plus_index.json', 'styles/website.css', 'styles/navigation.js'].includes(file)) continue;
+        ['.nojekyll', 'search_plus_index.json', 'styles/reader.css', 'styles/navigation.js'].includes(file)) continue;
     if (/^imgs\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(file) && sources.has(file)) continue;
     fail(file, '意外的发布文件');
   }
@@ -109,8 +109,15 @@ function checkSite() {
       continue;
     }
     const $ = load(read(join('_book', file)));
-    if ($('script[defer][src$="styles/navigation.js"]').length !== 1)
-      fail(file, '导航脚本缺失或重复');
+    const version = Date.parse(JSON.parse($('#honkit-page-context').text()).gitbook.time);
+    for (const [tag, attr, path] of [
+      ['script[defer]', 'src', 'styles/navigation.js'],
+      ['link[rel="stylesheet"]', 'href', 'styles/reader.css'],
+    ]) {
+      const assets = $(tag).toArray().map(el => $(el).attr(attr)).filter(url => url?.includes(path));
+      if (!version || assets.length !== 1 || !assets[0].endsWith(path + '?v=' + version))
+        fail(file, '阅读界面资源缺失、重复或版本不一致 ' + path);
+    }
     const position = order.indexOf(file);
     for (const [direction, offset] of [['prev', -1], ['next', 1]]) {
       const href = $('.navigation-' + direction).attr('href');

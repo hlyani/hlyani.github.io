@@ -8,14 +8,10 @@
     "search-pro",
     "-sharing",
     "back-to-top-button",
-    "code",
     "github",
     "hide-element"
   ],
   "pluginsConfig": {
-    "code": {
-      "copyButtons": true
-    },
     "github": {
       "url": "https://github.com/hlyani/hlyani.github.io/tree/source"
     },
@@ -25,8 +21,5 @@
       ]
     }
   },
-  "language": "zh-hans",
-  "styles": {
-    "website": "styles/website.css"
-  }
+  "language": "zh-hans"
 }

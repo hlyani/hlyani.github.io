@@ -1,0 +1,299 @@
+/* Reader palette. Keep HonKit's font, size and theme preferences. */
+.book {
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --rail: 274px;
+  --bar: 60px;
+  --paper: #fff;
+  --panel: #f5f7fb;
+  --code: #f6f8fc;
+  --ink: #151923;
+  --secondary: #505b70;
+  --muted: #677187;
+  --line: #dfe3ec;
+  --edge: #cdd4df;
+  --accent: #293ed2;
+  --tint: #e3e9ff;
+  --violet: #8132a7;
+  --green: #126b57;
+  --hover: #8191ad1a;
+}
+.book.color-theme-1 {
+  --paper: #fbf7ee; --panel: #f5efe3; --code: #f8f2e7; --ink: #402e20;
+  --secondary: #644d37; --muted: #76634d; --line: #e7dcce; --edge: #d4c5b1;
+  --accent: #895220; --tint: #f3e2c7;
+}
+.book.color-theme-2 {
+  color-scheme: dark;
+  --paper: #171a22; --panel: #1d212c; --code: #1e232e; --ink: #edf0f8;
+  --secondary: #c2c9dc; --muted: #a2aec4; --line: #31394b; --edge: #404a5f;
+  --accent: #a7b6ff; --tint: #2c355a; --violet: #daaaff; --green: #78d8b9;
+}
+.book.font-family-1, .book .book-header, .book .book-summary, .book .code-bar {
+  font-family: var(--ui);
+  letter-spacing: normal;
+}
+.book:is(.color-theme-1, .color-theme-2) .book-body, .book .book-body,
+.book .book-body #book-search-results section.normal {
+  background: var(--paper);
+  color: var(--ink);
+}
+.book .note-icon {
+  width: 19px; height: 19px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.book :is(a, button, summary, input):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.book button { cursor: pointer; }
+
+/* Sidebar */
+@media (min-width: 601px) {
+  .book .book-summary { width: var(--rail); left: calc(-1 * var(--rail)); }
+  .book.with-summary .book-summary { left: 0; }
+  .book.with-summary .book-body { left: var(--rail); }
+}
+.book:is(.color-theme-1, .color-theme-2) .book-summary, .book .book-summary {
+  background: var(--panel); color: var(--ink); border-right: 1px solid var(--line);
+  font-size: 15px; scrollbar-width: thin; overscroll-behavior: contain;
+}
+.book .brand {
+  display: flex; align-items: center; gap: 12px; padding: 0 21px;
+  height: 66px; font-size: 22px; letter-spacing: -.4px; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
+.brand b {
+  display: grid; place-items: center; width: 34px; height: 33px;
+  background: #2835c1; color: white; font: 600 18px var(--mono);
+  border-radius: 7px; letter-spacing: -1px;
+}
+.book .book-summary #book-search-input {
+  display: flex; align-items: center; gap: 9px; height: 40px;
+  margin: 9px 15px 11px; padding: 0 8px 0 13px; border: 1px solid var(--edge);
+  border-radius: 9px; background: var(--paper); color: var(--secondary);
+}
+.book .book-summary #book-search-input:focus-within {
+  border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint);
+}
+.book .book-summary #book-search-input input {
+  flex: 1; min-width: 0; font: inherit; padding: 0; outline: none; color: var(--ink);
+}
+#book-search-input input::placeholder { color: var(--muted); }
+#book-search-input kbd {
+  border: 1px solid var(--line); background: var(--panel); font: 13px/21px var(--mono);
+  text-align: center; width: 22px; border-radius: 5px;
+}
+.book .book-summary nav ul.summary { padding: 0 10px 28px; }
+.book .book-summary nav ul.summary li.chapter a, .book .chapter-toggle {
+  display: flex; align-items: center; gap: 13px; min-height: 42px; width: 100%;
+  padding: 8px 15px; text-align: left; white-space: normal; overflow-wrap: anywhere;
+  font: inherit; line-height: 1.4; border: none; background: none; color: var(--ink);
+  border-radius: 8px; text-decoration: none;
+}
+.book .book-summary nav ul.summary li.chapter a:hover, .book .chapter-toggle:hover { background: var(--hover); }
+.book .book-summary nav ul.summary li.chapter.active > a {
+  color: var(--accent); background: var(--tint); font-weight: 600;
+}
+.book-summary .nav-label {
+  padding: 20px 15px 10px; color: var(--muted); font-size: 13px; font-weight: 550;
+}
+.chapter-toggle { justify-content: space-between; }
+.chapter-toggle::after, .article-toc summary::after {
+  content: ""; width: 7px; height: 7px; border: solid var(--secondary);
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); margin-right: 3px;
+}
+.chapter-toggle[aria-expanded=true]::after, .article-toc summary::after { transform: rotate(45deg); }
+.book .book-summary nav ul.summary li ul { margin-left: 16px; border-left: 1px solid var(--line); padding-left: 8px; }
+.book .book-summary nav ul.summary .articles li a { font-size: 14px; min-height: 36px; padding-left: 12px; }
+.book-summary .articles[hidden], .book-summary li.divider { display: none; }
+
+/* Sticky reading controls */
+.book .book-body .body-inner { overflow-x: clip; }
+.book .book-body .book-header {
+  display: flex; align-items: center; gap: 8px; height: var(--bar);
+  position: sticky; top: 0; z-index: 5; background: var(--paper);
+  color: var(--ink); padding: 0 18px; border-bottom: 1px solid var(--line); font-size: 15px;
+}
+.book-header h1, .book-header .fa-align-justify::before, .icon-sun, .color-theme-2 .icon-moon { display: none; }
+.color-theme-2 .icon-sun { display: block; }
+.book .book-body .book-header :is(.btn, .theme-toggle, summary) {
+  display: flex; align-items: center; justify-content: center;
+  height: 40px; min-width: 40px; gap: 10px; padding: 0 8px; color: inherit; background: none;
+  border: none; border-radius: 7px; font: inherit; cursor: pointer; text-transform: none;
+}
+.book-header .fa-align-justify { display: flex; }
+.book .book-body .book-header :is(.btn, .theme-toggle, summary):hover,
+.book .book-body .book-header details[open] summary { background: var(--hover); }
+.book-header .note-icon { width: 21px; height: 21px; }
+.breadcrumb {
+  flex: 1; display: flex; align-items: center; min-width: 0;
+  border-left: 1px solid var(--edge); padding-left: 20px; line-height: 22px; white-space: nowrap;
+}
+.breadcrumb a { color: var(--secondary); }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb span { text-overflow: ellipsis; overflow: hidden; }
+.breadcrumb span::before { content: "/"; margin: 0 12px; color: var(--muted); }
+.book .book-header .font-settings { order: 1; position: relative; }
+.book .book-body .book-header .toggle-dropdown { font-size: 18px; font-weight: 500; }
+.theme-toggle { order: 2; }
+.article-toc { order: 3; margin-left: 6px; padding-left: 14px; position: relative; }
+.article-toc::before { content: ""; position: absolute; top: 9px; left: 0; bottom: 9px; border-left: 1px solid var(--edge); }
+.article-toc summary { list-style: none; }
+.article-toc summary::-webkit-details-marker { display: none; }
+.article-toc[open] summary::after { transform: rotate(225deg); }
+.article-toc nav, .book .book-header .font-settings .dropdown-menu {
+  position: absolute; right: 0; left: auto; top: 46px;
+  max-height: 70vh; overflow: auto; overscroll-behavior: contain; padding: 6px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 28px #18395820;
+}
+.article-toc nav { width: min(340px, 88vw); }
+.book .book-header .font-settings .dropdown-menu { width: 222px; right: -74px; }
+.book .book-header .font-settings .dropdown-caret { display: none; }
+.book .book-header .font-settings .dropdown-menu .button {
+  font: 14px/40px var(--ui); color: inherit; background: none; border-radius: 6px;
+}
+.article-toc a {
+  display: block; color: inherit; padding: 10px; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.article-toc a:hover, .article-toc a:focus-visible,
+.book .book-header .font-settings .dropdown-menu .button:hover { background: var(--hover); }
+.article-toc .toc-h1 { font-weight: bold; }
+.article-toc .toc-h3 { padding-left: 27px; color: var(--secondary); }
+body.with-search .article-toc { display: none; }
+
+@media (max-width: 1240px) {
+  .book .book-body .body-inner { overflow: visible; }
+}
+.book .book-header .font-settings .dropdown-menu .buttons { border-color: var(--line); }
+.book .book-header .font-settings .dropdown-menu .button { white-space: nowrap; }
+.book.color-theme-2 .book-body #book-search-results .code-wrapper :is(pre, code),
+.book.color-theme-1 .book-body #book-search-results .code-wrapper :is(pre, code) {
+  background: transparent; color: var(--ink);
+}
+
+/* Document */
+.book .page-inner { max-width: 910px; padding: 34px 20px 70px; }
+.book .markdown-section { overflow-wrap: anywhere; line-height: 1.8; }
+.book .markdown-section :is(h1,h2,h3,h4,h5,h6) { line-height: 1.32; scroll-margin-top: 75px; color: inherit; }
+.book .markdown-section h1 {
+  font-size: 2.4em; letter-spacing: -.025em; padding-bottom: 16px; border-bottom: 1px solid var(--edge);
+  margin: 0 0 30px;
+}
+.book .markdown-section h2 { font-size: 1.75em; margin: 1.25em 0 .75em; }
+.book .markdown-section h3 { font-size: 1.4em; margin: 1.3em 0 .9em; }
+.book .book-body .page-inner .markdown-section a { color: var(--accent); }
+.book .book-body .page-inner .markdown-section a:hover { text-decoration: underline; }
+.book .markdown-section blockquote { border-color: var(--edge); color: var(--secondary); }
+.book .markdown-section :not(pre) > code { color: var(--violet); background: var(--panel); }
+.book .book-body a.navigation:is(.navigation-prev, .navigation-next) { color: var(--muted); font-size: 32px; }
+.book .book-body a.navigation:is(.navigation-prev, .navigation-next):hover { color: var(--accent); }
+@media (min-width: 1241px) {
+  .book .book-body .navigation { top: var(--bar); width: calc((100% - 910px)/2); }
+}
+
+/* Code */
+.code-wrapper {
+  border-radius: 10px; background: var(--code); border: 1px solid var(--edge);
+  overflow: hidden; margin: 0 0 1.45em;
+}
+.code-bar {
+  display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 14px 0 18px;
+  color: var(--ink); font-size: 14px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.code-bar .t-copy {
+  display: flex; align-items: center; gap: 9px; margin-left: auto; padding: 8px; border: 0;
+  background: transparent; color: inherit; font: inherit; border-radius: 6px;
+}
+.code-bar .t-copy:hover { background: var(--hover); color: var(--accent); }
+.book .markdown-section .code-wrapper pre {
+  display: flex; overflow: auto; background: transparent; color: var(--ink); margin: 0; padding: 0;
+  font: .875em/1.68 var(--mono); white-space: pre; overflow-wrap: normal; word-break: normal;
+}
+.book .markdown-section .code-wrapper pre::before {
+  content: attr(data-lines); text-align: right; padding: 11px 12px 11px 13px; color: var(--muted);
+  min-width: calc(var(--digits) * 1ch + 32px); font: inherit; box-sizing: border-box;
+  border-right: 1px solid var(--line); user-select: none; flex: none;
+}
+.book .markdown-section .code-wrapper pre code {
+  display: block; flex: none; padding: 11px 16px; color: inherit;
+  font: inherit; overflow: visible; white-space: inherit; background: none;
+}
+#book-search-results .code-wrapper code :is(.command, .hljs-built_in, .hljs-keyword) { color: var(--accent); }
+#book-search-results .code-wrapper code :is(.hljs-attr, .hljs-attribute, .hljs-number, .hljs-literal) { color: var(--violet); }
+#book-search-results .code-wrapper code .hljs-comment { color: var(--muted); }
+#book-search-results .code-wrapper code .hljs-string { color: var(--green); }
+.book .back-to-top { width: 40px; height: 40px; bottom: 16px; right: 16px; background: var(--secondary); }
+.book .back-to-top i { top: 10px; left: 12px; font-size: 17px; }
+
+@media (max-width: 900px) {
+  .breadcrumb .parent, .breadcrumb:has(.current) a { display: none; }
+  .breadcrumb .current::before { content: none; }
+  .book .book-body .book-header { gap: 3px; padding: 0 9px; }
+  .book .page-inner { padding: 24px 17px 60px; }
+  .article-toc { padding-left: 6px; margin-left: 0; }
+  .book .book-body .book-header .article-toc summary { font-size: 0; gap: 0; }
+  .article-toc summary::after { display: none; }
+  .book .book-header .font-settings .dropdown-menu { right: -84px; max-width: 92vw; }
+}
+@media (max-width: 600px) {
+  .book { --bar: 54px; }
+  .book.with-summary .book-body { left: 0; }
+  .book .book-summary nav ul.summary li.chapter a, .book .book-summary nav ul.summary .articles li a, .book .chapter-toggle { min-height: 44px; }
+  #book-search-input kbd { display: none; }
+  .book.with-summary .back-to-top { visibility: hidden; }
+  .book .markdown-section h1 { font-size: 1.85em; }
+  .book .markdown-section h2 { font-size: 1.45em; }
+}
+@media (max-width: 1024px) {
+  .book .code-wrapper pre::before { display: none; }
+  .book .markdown-section .code-wrapper pre { font-size: .81em; }
+  .book .markdown-section .code-wrapper pre code {
+    padding: 13px; flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+}
+@media print {
+  .book .book-header, .book .book-summary, .book .t-copy, .book .back-to-top { display: none; }
+  .book.with-summary .book-body { left: 0; }
+}
+
+/* The home page uses an ordinary Markdown table so it also works in GitHub. */
+.markdown-section #从一个问题开始 + table {
+  display: table;
+  width: 100%;
+  font-size: .94em;
+}
+.markdown-section #从一个问题开始 + table :is(th, td) {
+  border: 0;
+  padding: .85em .75em;
+  text-align: left;
+}
+.markdown-section #从一个问题开始 + table tr {
+  background: var(--paper); border-color: var(--line);
+}
+.markdown-section #从一个问题开始 + table thead tr {
+  background: var(--panel);
+  border-top: none;
+}
+.markdown-section #从一个问题开始 + table a { display: inline-block; }
+
+@media (max-width: 900px) {
+  .markdown-section #从一个问题开始 + table,
+  .markdown-section #从一个问题开始 + table tbody { display: block; }
+  .markdown-section #从一个问题开始 + table thead { display: none; }
+  .markdown-section #从一个问题开始 + table tbody tr {
+    display: block;
+    background: transparent;
+    padding: .75em 0;
+  }
+  .markdown-section #从一个问题开始 + table tbody td {
+    display: inline;
+    padding: 0;
+  }
+  .markdown-section #从一个问题开始 + table td:first-child {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .18em;
+  }
+  .markdown-section #从一个问题开始 + table td:nth-child(2)::after { content: " · "; }
+  .markdown-section #从一个问题开始 + table a { line-height: 2; }
+}

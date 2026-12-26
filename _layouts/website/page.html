@@ -1,6 +1,16 @@
 {% extends template.self %}
 
+{% block style %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ 'styles/reader.css'|resolveFile }}?v={{ gitbook.time.getTime() }}">
+{% endblock %}
+
+{% block search_input %}
+    <a class="brand" href="{{ '/'|resolveFile }}"><b aria-hidden="true">&gt;_</b>{{ config.title }}</a>
+    {{ super() }}
+{% endblock %}
+
 {% block javascript %}
     {{ super() }}
-    <script src="{{ 'styles/navigation.js'|resolveFile }}" defer></script>
+    <script src="{{ 'styles/navigation.js'|resolveFile }}?v={{ gitbook.time.getTime() }}" defer></script>
 {% endblock %}
