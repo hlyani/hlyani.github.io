@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,8 +3198,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="rancher-相关">rancher 相关</h1>
+<p>这里记录源码构建过程。先锁定 Rancher 分支及其依赖的 Go、Node.js 和 Kubernetes 版本。编译通过后分别检查管理服务日志和下游集群注册状态，区分构建失败与连接失败。</p>
 <h2 id="一编译rancher-dashborad">一、编译rancher dashborad</h2>
-<h6 id="1依赖安装">1、依赖安装</h6>
+<h3 id="1依赖安装">1、依赖安装</h3>
 <pre><code>wget https://nodejs.org/dist/v16.14.2/node-v16.14.2-linux-x64.tar.xz
 tar -vxf node-v16.14.2-linux-x64.tar.xz
 cp -r node-v16.14.2-linux-x64 /usr/local/
@@ -3222,7 +3223,7 @@ yarn config set registry https://registry.npmmirror.com
 <pre><code>npm uninstall @babel/preset-env
 npm install @babel/preset-env@7.12.13
 </code></pre>
-<h6 id="2下载运行">2、下载运行</h6>
+<h3 id="2下载运行">2、下载运行</h3>
 <blockquote>
 <p>依赖rancher server的运行，需提前部署</p>
 </blockquote>
@@ -3232,36 +3233,36 @@ cd dashboard/
 yarn install
 API=https://192.168.0.31:30000 yarn dev
 </code></pre>
-<h6 id="3容器开发">3、容器开发</h6>
+<h3 id="3容器开发">3、容器开发</h3>
 <pre><code>docker run -it --net=host --name dev -v /git/dashboard:/src rancher/dashboard:dev bash
 </code></pre>
-<h6 id="4代码修改">4、代码修改</h6>
+<h3 id="4代码修改">4、代码修改</h3>
 <pre><code>vim pkg/settings/setting.go
 UIIndex                           = NewSetting("ui-index", "/usr/share/rancher/ui/index.html")
 UIDashboardIndex                  = NewSetting("ui-dashboard-index", "https://releases.rancher.com/dashboard/latest/index.html")
 </code></pre>
-<h6 id="5静态编译">5、静态编译</h6>
+<h3 id="5静态编译">5、静态编译</h3>
 <blockquote>
 <p>编译完成将生成文件，拷贝到<a href="http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz%E4%B8%AD" target="_blank">http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz中</a></p>
 </blockquote>
 <pre><code>./scripts/build-embedded
 ls dist
 </code></pre>
-<h6 id="6编译rancher">6、编译rancher</h6>
+<h3 id="6编译rancher">6、编译rancher</h3>
 <blockquote>
 <p>clone rancher 源码进行相应容器镜像编译</p>
 </blockquote>
 <pre><code>vim package/Dockerfile
 curl -sL http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz | tar xvzf - --strip-components=2 &amp;&amp; \
 </code></pre>
-<h6 id="7重置dashboard密码">7、重置dashboard密码</h6>
+<h3 id="7重置dashboard密码">7、重置dashboard密码</h3>
 <blockquote>
 <p><a href="https://github.com/rancher/rancher/issues/34920" target="_blank">https://github.com/rancher/rancher/issues/34920</a></p>
 </blockquote>
 <pre><code>kubectl -n cattle-system exec $(kubectl -n cattle-system get pods -l app=rancher | grep '1/1' | head -1 | awk '{ print $1 }') -- reset-password
 </code></pre>
 <h2 id="二部署运行rancher">二、部署运行rancher</h2>
-<h6 id="1通过k8s部署">1、通过k8s部署</h6>
+<h3 id="1通过k8s部署">1、通过k8s部署</h3>
 <pre><code>kubectl create namespace cattle-system
 
 kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.7.1/cert-manager.crds.yaml
@@ -3308,7 +3309,7 @@ spec:
   selector:
     app: {{ template "rancher.fullname" . }}
 </code></pre>
-<h6 id="2通过容器部署">2、通过容器部署</h6>
+<h3 id="2通过容器部署">2、通过容器部署</h3>
 <pre><code>docker run -d --restart=unless-stopped \
   --net="host" \
   --restart always \
@@ -3421,7 +3422,7 @@ rm -rf /var/lib/rancher/management-state/catalog-cache
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"rancher","level":"1.13.8","depth":2,"next":{"title":"kubebuilder","level":"1.13.9","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"previous":{"title":"k3s 源码编译","level":"1.13.7","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/rancher.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"rancher","level":"1.13.8","depth":2,"next":{"title":"kubebuilder","level":"1.13.9","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"previous":{"title":"k3s 源码编译","level":"1.13.7","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/rancher.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3452,7 +3453,7 @@ rm -rf /var/lib/rancher/management-state/catalog-cache
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

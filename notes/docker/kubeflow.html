@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kubeflow">kubeflow</h1>
+<p>提交训练任务前，用 <code>kubectl api-resources</code> 确认集群提供 TFJob，并检查样例中的 API 版本。对象已创建却没有训练 Pod 时，先看训练控制器事件和命名空间配额。</p>
 <h2 id="一安装">一、安装</h2>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/kubeflow/training-operator.git
 <span class="hljs-built_in">cd</span> training-operator
@@ -3245,68 +3246,68 @@ kubectl delete <span class="hljs-attr">-f</span> tf-mnist.yaml
 </code></pre>
 <p>使用 gpu</p>
 <p>tf-gpu.yaml</p>
-<pre><code>apiVersion: "kubeflow.org/v1"
-kind: "TFJob"
-metadata:
-  name: "tf-smoke-gpu"
-spec:
-  tfReplicaSpecs:
-    PS:
-      replicas: 1
-      template:
-        metadata:
-          creationTimestamp: null
-        spec:
-          containers:
-            - args:
-                - python
-                - tf_cnn_benchmarks.py
-                - --batch_size=32
-                - --model=resnet50
-                - --variable_update=parameter_server
-                - --flush_stdout=true
-                - --num_gpus=1
-                - --local_parameter_device=cpu
-                - --device=cpu
-                - --data_format=NHWC
-              image: docker.io/kubeflow/tf-benchmarks-cpu:v20171202-bdab599-dirty-284af3
-              name: tensorflow
-              ports:
-                - containerPort: 2222
-                  name: tfjob-port
-              resources:
-                limits:
-                  cpu: "1"
-              workingDir: /opt/tf-benchmarks/scripts/tf_cnn_benchmarks
-          restartPolicy: OnFailure
-    Worker:
-      replicas: 1
-      template:
-        metadata:
-          creationTimestamp: null
-        spec:
-          containers:
-            - args:
-                - python
-                - tf_cnn_benchmarks.py
-                - --batch_size=32
-                - --model=resnet50
-                - --variable_update=parameter_server
-                - --flush_stdout=true
-                - --num_gpus=1
-                - --local_parameter_device=cpu
-                - --device=gpu
-                - --data_format=NHWC
-              image: docker.io/kubeflow/tf-benchmarks-gpu:v20171202-bdab599-dirty-284af3
-              name: tensorflow
-              ports:
-                - containerPort: 2222
-                  name: tfjob-port
-              resources:
-                limits:
-                  nvidia.com/gpu: 1       # GPU数量
-              workingDir: /opt/tf-benchmarks/scripts/tf_cnn_benchmarks
-          restartPolicy: OnFailure
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">"kubeflow.org/v1"</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">"TFJob"</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">"tf-smoke-gpu"</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">tfReplicaSpecs:</span>
+    <span class="hljs-attr">PS:</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">template:</span>
+        <span class="hljs-attr">metadata:</span>
+          <span class="hljs-attr">creationTimestamp:</span> <span class="hljs-literal">null</span>
+        <span class="hljs-attr">spec:</span>
+          <span class="hljs-attr">containers:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">args:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">python</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">tf_cnn_benchmarks.py</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--batch_size=32</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--model=resnet50</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--variable_update=parameter_server</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--flush_stdout=true</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--num_gpus=1</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--local_parameter_device=cpu</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--device=cpu</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--data_format=NHWC</span>
+              <span class="hljs-attr">image:</span> <span class="hljs-string">docker.io/kubeflow/tf-benchmarks-cpu:v20171202-bdab599-dirty-284af3</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">tensorflow</span>
+              <span class="hljs-attr">ports:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">2222</span>
+                  <span class="hljs-attr">name:</span> <span class="hljs-string">tfjob-port</span>
+              <span class="hljs-attr">resources:</span>
+                <span class="hljs-attr">limits:</span>
+                  <span class="hljs-attr">cpu:</span> <span class="hljs-string">"1"</span>
+              <span class="hljs-attr">workingDir:</span> <span class="hljs-string">/opt/tf-benchmarks/scripts/tf_cnn_benchmarks</span>
+          <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">OnFailure</span>
+    <span class="hljs-attr">Worker:</span>
+      <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">template:</span>
+        <span class="hljs-attr">metadata:</span>
+          <span class="hljs-attr">creationTimestamp:</span> <span class="hljs-literal">null</span>
+        <span class="hljs-attr">spec:</span>
+          <span class="hljs-attr">containers:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">args:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">python</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">tf_cnn_benchmarks.py</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--batch_size=32</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--model=resnet50</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--variable_update=parameter_server</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--flush_stdout=true</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--num_gpus=1</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--local_parameter_device=cpu</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--device=gpu</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-string">--data_format=NHWC</span>
+              <span class="hljs-attr">image:</span> <span class="hljs-string">docker.io/kubeflow/tf-benchmarks-gpu:v20171202-bdab599-dirty-284af3</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">tensorflow</span>
+              <span class="hljs-attr">ports:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">2222</span>
+                  <span class="hljs-attr">name:</span> <span class="hljs-string">tfjob-port</span>
+              <span class="hljs-attr">resources:</span>
+                <span class="hljs-attr">limits:</span>
+                  <span class="hljs-attr">nvidia.com/gpu:</span> <span class="hljs-number">1</span>       <span class="hljs-comment"># GPU数量</span>
+              <span class="hljs-attr">workingDir:</span> <span class="hljs-string">/opt/tf-benchmarks/scripts/tf_cnn_benchmarks</span>
+          <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">OnFailure</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> tf-gpu.yaml
 kubectl logs tf-smoke-gpu-worker-0
@@ -3352,7 +3353,7 @@ kubectl logs tf-smoke-gpu-worker-0
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubeflow","level":"1.14.4","depth":2,"next":{"title":"Helm","level":"1.14.5","depth":2,"path":"notes/docker/helm.md","ref":"notes/docker/helm.md","articles":[]},"previous":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeflow.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubeflow","level":"1.14.4","depth":2,"next":{"title":"Helm","level":"1.14.5","depth":2,"path":"notes/docker/helm.md","ref":"notes/docker/helm.md","articles":[]},"previous":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeflow.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3383,7 +3384,7 @@ kubectl logs tf-smoke-gpu-worker-0
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

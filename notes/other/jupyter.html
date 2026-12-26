@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,32 +3197,27 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="jupyter-相关">jupyter 相关</h1>
-<h5 id="1安装jupyter">1、安装jupyter</h5>
-<pre><code>pip install jupyter
+                                <h1 id="jupyter-notebook-本地使用">Jupyter Notebook 本地使用</h1>
+<h2 id="在项目环境中启动">在项目环境中启动</h2>
+<p>先激活项目的虚拟环境，再进入笔记目录。例如在 Windows PowerShell 中执行 <code>Set-Location 'K:\AI\content\test'</code>。工作目录决定文件浏览器的起点。</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-m</span> pip install jupyter
+python <span class="hljs-attr">-c</span> <span class="hljs-string">"import sys; print(sys.executable)"</span>
+jupyter kernelspec list
+jupyter notebook <span class="hljs-attr">--ip</span>=127.0.0.1 <span class="hljs-attr">--no-browser</span> <span class="hljs-attr">--port</span>=8888
 </code></pre>
-<h5 id="2启动jupyter路径允许访问ip允许root访问">2、启动jupyter，路径、允许访问ip、允许root访问</h5>
-<pre><code>jupyter notebook K:\AI\content\test --ip=* --allow-root
+<p>用本机浏览器打开终端打印的地址，以实际端口为准。带令牌的链接可直接登录，请勿贴到日志或群聊。结束后回到终端按 Ctrl+C 并确认关闭服务。</p>
+<h2 id="安装成功却无法导入包">安装成功却无法导入包</h2>
+<p>在 Notebook 单元格中检查下面两个值。第一个要与终端中的 Python 路径比较，第二个用于判断相对路径从何处开始。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">from</span> pathlib <span class="hljs-keyword">import</span> Path
+
+<span class="hljs-built_in">print</span>(sys.<span class="hljs-property">executable</span>)
+<span class="hljs-built_in">print</span>(Path.<span class="hljs-title function_ invoke__">cwd</span>())
 </code></pre>
-<h5 id="3启动时指定配置文件">3、启动时指定配置文件</h5>
-<pre><code>jupyter notebook --config jupyter_notebook_config.py
-</code></pre>
-<h5 id="4生成配置文件">4、生成配置文件</h5>
-<pre><code>jupyter notebook --generate-config
-</code></pre>
-<h5 id="5生成密码修改配置文件时使用">5、生成密码,修改配置文件时使用</h5>
-<pre><code>python
-from notebook.auth import passwd
-passwd()
-</code></pre>
-<h5 id="6常见配置文件修改">6、常见配置文件修改</h5>
-<pre><code>c.NotebookApp.ip = "*"
-c.NotebookAPp.open_browser = False
-c.NotebookApp.password = 'sha1:b39d2445079f:9b9ab99f65150e113265cb99a841a6403aa52647'
-c.NotebookApp.port= 8888
-c.NotebookApp.notebook_dir = "K:\\AI\\content\\test"
-```
-</code></pre>
+<p>如果解释器不同，在项目环境中运行 <code>python -m ipykernel install --user --name notes-env --display-name "Python (notes-env)"</code>，然后在笔记本的内核菜单中切换到该环境。</p>
+<h2 id="配置文件与登录">配置文件与登录</h2>
+<p>新版 Jupyter Server 可用 <code>jupyter server --generate-config</code> 生成配置，用 <code>jupyter server password</code> 交互设置密码。已有配置先用 <code>jupyter --paths</code> 定位并备份。旧版 Notebook 的 <code>jupyter notebook --config jupyter_notebook_config.py</code> 使用另一套配置项，迁移时要核对版本。</p>
+<p>Notebook 可执行本机代码。日常使用普通账号并保持本机监听，远程部署先阅读 <a href="https://jupyter-server.readthedocs.io/en/latest/operators/public-server.html" target="_blank">Jupyter Server 访问控制说明</a>。</p>
 
                                 
                                 </section>
@@ -3264,7 +3259,7 @@ c.NotebookApp.notebook_dir = "K:\\AI\\content\\test"
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"jupyter","level":"1.21.1","depth":2,"next":{"title":"numpy","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"previous":{"title":"PyQt5","level":"1.20.15","depth":2,"path":"notes/other/pyqt5.md","ref":"notes/other/pyqt5.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/jupyter.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"jupyter","level":"1.21.1","depth":2,"next":{"title":"numpy","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"previous":{"title":"PyQt5","level":"1.20.15","depth":2,"path":"notes/other/pyqt5.md","ref":"notes/other/pyqt5.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/jupyter.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3295,7 +3290,7 @@ c.NotebookApp.notebook_dir = "K:\\AI\\content\\test"
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

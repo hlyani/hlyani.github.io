@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,13 +3198,14 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="hadoop-集群搭建">Hadoop 集群搭建</h1>
-<h5 id="1解压相关软件包">1、解压相关软件包</h5>
+<p>示例沿用 Hadoop 2.x。若只有一台机器，按<a href="hadoop_single.html">单机伪分布式部署</a>操作。这里的副本数 <code>1</code> 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。</p>
+<h2 id="1解压相关软件包">1、解压相关软件包</h2>
 <pre><code>tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 tar -zxvf zookeeper-3.4.9.tar.gz
 tar -zxvf hbase-1.2.3.tar.gz
 </code></pre>
-<h5 id="2增加环境变量">2、增加环境变量</h5>
+<h2 id="2增加环境变量">2、增加环境变量</h2>
 <pre><code>vim /etc/profile
 export JAVA_HOME=/opt/jdk1.8.0_111
 export HADOOP_HOME=/opt/hadoop-2.7.3
@@ -3212,24 +3213,24 @@ export ZOOKEEPER_HOME=/opt/zookeeper-3.4.9
 export HBASE_HOME=/opt/hbase-1.2.3
 export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_HOME/bin:$HBASE_HOME/bin
 </code></pre>
-<h5 id="3编辑hosts">3、编辑hosts</h5>
+<h2 id="3编辑hosts">3、编辑hosts</h2>
 <pre><code>vim /etc/hosts
-192.169.1.1 hadoop1
+192.168.1.1 hadoop1
 </code></pre>
-<h5 id="4配置hadoop">4、配置hadoop</h5>
+<h2 id="4配置hadoop">4、配置hadoop</h2>
 <pre><code>cd hadoop-2.7.3/etc/hadoop
 </code></pre>
-<h5 id="5编辑hadoop-envsh">5、编辑hadoop-env.sh</h5>
+<h2 id="5编辑hadoop-envsh">5、编辑hadoop-env.sh</h2>
 <p>在各节点的 <code>hadoop-env.sh</code> 中设置 <code>export JAVA_HOME=/opt/jdk1.8.0_111</code>。这是本次 Hadoop 2.7.3 实验的安装路径，实际值以本机 JDK 为准。分发配置后在每个节点验证。</p>
 <pre><code class="lang-bash">. ./hadoop-env.sh
 <span class="hljs-string">"<span class="hljs-variable">$JAVA_HOME</span>/bin/java"</span> <span class="hljs-attr">-version</span>
 </code></pre>
-<h5 id="6将-slave-的主机名写入到该文件">6、将 slave 的主机名写入到该文件</h5>
+<h2 id="6将-slave-的主机名写入到该文件">6、将 slave 的主机名写入到该文件</h2>
 <pre><code>vim slaves
 hadoop2
 hadoop3
 </code></pre>
-<h5 id="7编辑core-sitexml">7、编辑core-site.xml</h5>
+<h2 id="7编辑core-sitexml">7、编辑core-site.xml</h2>
 <pre><code>vim core-site.xml
 
 &lt;configuration&gt;
@@ -3244,7 +3245,7 @@ hadoop3
   &lt;/property&gt;
 &lt;/configuration&gt;
 </code></pre>
-<h5 id="8编辑hdfs-sitexml">8、编辑hdfs-site.xml</h5>
+<h2 id="8编辑hdfs-sitexml">8、编辑hdfs-site.xml</h2>
 <pre><code>vim hdfs-site.xml
 &lt;configuration&gt;
   &lt;property&gt;
@@ -3269,7 +3270,7 @@ hadoop3
   &lt;/property&gt;
 &lt;/configuration&gt;
 </code></pre>
-<h5 id="9编辑mapred-sitexml">9、编辑mapred-site.xml</h5>
+<h2 id="9编辑mapred-sitexml">9、编辑mapred-site.xml</h2>
 <pre><code>vim mapred-site.xml
 
 &lt;configuration&gt;
@@ -3287,7 +3288,7 @@ hadoop3
   &lt;/property&gt;
 &lt;/configuration&gt;
 </code></pre>
-<h5 id="10编辑yarn-sitexml">10、编辑yarn-site.xml</h5>
+<h2 id="10编辑yarn-sitexml">10、编辑yarn-site.xml</h2>
 <pre><code>vim yarn-site.xml
 
 &lt;configuration&gt;
@@ -3301,8 +3302,8 @@ hadoop3
   &lt;/property&gt;
 &lt;/configuration&gt;
 </code></pre>
-<h5 id="11拷贝hadoop所有配置到所有其他节点">11、拷贝hadoop所有配置到所有其他节点</h5>
-<h5 id="12启动hadoop">12、启动hadoop</h5>
+<h2 id="11拷贝hadoop所有配置到所有其他节点">11、拷贝hadoop所有配置到所有其他节点</h2>
+<h2 id="12启动hadoop">12、启动hadoop</h2>
 <blockquote>
 <p>首次启动需要先在 master 节点上执行 namenode 的格式化操作</p>
 </blockquote>
@@ -3353,7 +3354,7 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 <li>NameNode结点                <a href="http://hadoop1:50070" target="_blank">http://hadoop1:50070</a></li>
 <li>SecondaryNameNode    <a href="http://hadoop1:50090" target="_blank">http://hadoop1:50090</a></li>
 </ul>
-<h5 id="13系统启动正常后跑个程序试试">13、系统启动正常后，跑个程序试试</h5>
+<h2 id="13系统启动正常后跑个程序试试">13、系统启动正常后，跑个程序试试</h2>
 <pre><code>$mkdir input
 $cd input
 $echo "hello world"&gt;test1.txt
@@ -3363,14 +3364,14 @@ $bin/hadoop dfs -put input in
 $bin/hadoop jar build/hadoop-0.20.2-examples.jar wordcount in out
 $bin/hadoop dfs -cat out/*
 </code></pre>
-<h5 id="14hadoop配置文件说明">14、Hadoop配置文件说明</h5>
+<h2 id="14hadoop配置文件说明">14、Hadoop配置文件说明</h2>
 <blockquote>
 <p>Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取配置文件），因此如果需要从伪分布式模式切换回非分布式模式，需要删除 core-site.xml 中的配置项。</p>
 </blockquote>
 <blockquote>
 <p>此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。</p>
 </blockquote>
-<h5 id="15配置zookeeper">15、配置zookeeper</h5>
+<h2 id="15配置zookeeper">15、配置zookeeper</h2>
 <pre><code>cd zookeeper-3.4.9/conf
 mv zoo_sample.cfg zoo.cfg
 dataDir=/opt/zookeeper-3.4.9/data
@@ -3407,7 +3408,7 @@ echo 0 &gt;&gt; /opt/zookeeper-3.4.9/data/myid
 </blockquote>
 <pre><code>zkServer.sh status 
 </code></pre>
-<h5 id="16配置hbase">16、配置hbase</h5>
+<h2 id="16配置hbase">16、配置hbase</h2>
 <pre><code>cd hbase-1.2.3/conf
 </code></pre>
 <pre><code>vim hbase-env.sh
@@ -3500,7 +3501,7 @@ hadoop3
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"next":{"title":"mapreduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"previous":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"path":"notes/bigdata/hadoop_single.md","ref":"notes/bigdata/hadoop_single.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_cluster.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"next":{"title":"mapreduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"previous":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"path":"notes/bigdata/hadoop_single.md","ref":"notes/bigdata/hadoop_single.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_cluster.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3531,7 +3532,7 @@ hadoop3
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

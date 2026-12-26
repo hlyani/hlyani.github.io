@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="prometheus">Prometheus</h1>
+<p>查不到业务指标时，先查询 <code>up</code>。目标存在但值为 0 表示最近一次抓取失败，完全没有该序列时再检查服务发现和标签筛选。关联应用日志见 <a href="loki.html">Loki</a>。</p>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/basics/" target="_blank">https://prometheus.io/docs/prometheus/latest/querying/basics/</a></p>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/api/" target="_blank">https://prometheus.io/docs/prometheus/latest/querying/api/</a></p>
 <h2 id="一promql">一、PromQL</h2>
@@ -3563,7 +3564,7 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"prometheus","level":"1.16.1","depth":2,"next":{"title":"Loki 日志与超时排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"previous":{"title":"apache 多端口","level":"1.15.7","depth":2,"path":"notes/linux/apache_multi_ports.md","ref":"notes/linux/apache_multi_ports.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/prometheus.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"prometheus","level":"1.16.1","depth":2,"next":{"title":"Loki 日志与超时排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"previous":{"title":"apache 多端口","level":"1.15.7","depth":2,"path":"notes/linux/apache_multi_ports.md","ref":"notes/linux/apache_multi_ports.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/prometheus.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3594,7 +3595,7 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

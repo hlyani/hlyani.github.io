@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,27 +3197,30 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="发布pypi软件包">发布pypi软件包</h1>
-<blockquote>
-<p>发布pypi python包，打包软件包时，主要依赖setuptools。</p>
-</blockquote>
-<pre><code>pip install setuptools
+                                <h1 id="构建和发布-python-软件包">构建和发布 Python 软件包</h1>
+<h2 id="一确认发布目标">一、确认发布目标</h2>
+<p>先在本地完成构建和安装验证。仅在需要公开发布时才注册 <a href="https://pypi.org/account/register/" target="_blank">PyPI</a> 账号。内部使用可以直接交付 wheel 或维护<a href="pypi_local_source.html">离线索引</a>。</p>
+<h2 id="二准备源码">二、准备源码</h2>
+<p>一个最小项目包含项目根目录的 <code>pyproject.toml</code> 和包目录 <code>src/notes_demo/__init__.py</code>。下面的项目名仅供本地演示。将版本号写在一处，避免多个配置文件声明不同版本。</p>
+<pre><code class="lang-toml"><span class="hljs-section">[build-system]</span>
+<span class="hljs-attr">requires</span> = [<span class="hljs-string">"setuptools&gt;=68"</span>]
+<span class="hljs-attr">build-backend</span> = <span class="hljs-string">"setuptools.build_meta"</span>
+
+<span class="hljs-section">[project]</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">"notes-demo"</span>
+<span class="hljs-attr">version</span> = <span class="hljs-string">"0.1.0"</span>
+<span class="hljs-attr">requires-python</span> = <span class="hljs-string">"&gt;=3.9"</span>
+
+<span class="hljs-section">[tool.setuptools.packages.find]</span>
+<span class="hljs-attr">where</span> = [<span class="hljs-string">"src"</span>]
 </code></pre>
-<h2 id="一注册pypi账号">一、注册pypi账号</h2>
-<p><a href="https://pypi.python.org/pypi" target="_blank">pypi register</a></p>
-<h5 id="1点击register">1、点击register</h5>
-<h5 id="2填写名字密码邮件">2、填写名字，密码，邮件</h5>
-<blockquote>
-<p>记住自己的用户名和密码，后面上传的时候需要输入</p>
-</blockquote>
-<h2 id="二准备自己的python源码">二、准备自己的python源码</h2>
-<h5 id="略">略</h5>
+<p>新项目可以直接跳到第四节。第三节保留旧项目的 setuptools 写法。</p>
 <h2 id="三准备setup文件全部放在源码根目录">三、准备setup文件（全部放在源码根目录）</h2>
-<h5 id="1准备setupcfg">1、准备setup.cfg</h5>
+<h3 id="1准备setupcfg">1、准备setup.cfg</h3>
 <pre><code>[bdist_wheel]
 universal = 1
 </code></pre>
-<h5 id="2准备readmerst具体语法可以参考httprest-sphinx-memoreadthedocsioenlatestresthtml">2、准备README.rst，具体语法可以参考<a href="http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html" target="_blank">http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html</a></h5>
+<h3 id="2准备readmerst具体语法可以参考httprest-sphinx-memoreadthedocsioenlatestresthtml">2、准备README.rst，具体语法可以参考<a href="http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html" target="_blank">http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html</a></h3>
 <pre><code>========
 autopep8
 ========
@@ -3251,7 +3254,7 @@ autopep8 requires pycodestyle_.
 
 .. _pycodestyle: https://github.com/PyCQA/pycodestyle
 </code></pre>
-<h5 id="3准备setuppy">3、准备setup.py</h5>
+<h3 id="3准备setuppy">3、准备setup.py</h3>
 <ul>
 <li>version：包版本，更新包时更新版本号</li>
 <li>name：包名称</li>
@@ -3319,35 +3322,19 @@ with io.open('README.rst') as readme:
         entry_points={'console_scripts': ['autopep8 = autopep8:main']},
     )
 </code></pre>
-<h2 id="四开始打包到源码根目录打包成功执行打包命令会生成一个dist文件夹">四、开始打包（到源码根目录打包，成功执行打包命令会生成一个dist文件夹）</h2>
-<h5 id="1将源码打包为wheelswhl格式">1、将源码打包为wheels(whl)格式</h5>
-<pre><code>python setup.py bdist_wheel --universal
+<h2 id="四构建和检查">四、构建和检查</h2>
+<p>在项目根目录使用干净的虚拟环境，并确认 <code>dist/</code> 没有混入历史版本。</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-m</span> pip install build twine
+python <span class="hljs-attr">-m</span> build
+python <span class="hljs-attr">-m</span> twine check dist/*
 </code></pre>
-<blockquote>
-<p>可以使用pip命令进行安装</p>
-</blockquote>
-<pre><code>pip install xx.whl
-</code></pre>
-<h5 id="2将源码打包为targz格式">2、将源码打包为tar.gz格式</h5>
-<pre><code>python setup.py sdist build
-</code></pre>
-<h5 id="3将源码打包为egg格式">3、将源码打包为egg格式</h5>
-<pre><code>python setup.py bdist_egg
-</code></pre>
-<h2 id="五上传生成的包">五、上传生成的包</h2>
-<h5 id="1使用twine上传先安装twine">1、使用twine上传，先安装twine</h5>
-<pre><code>pip install twine
-</code></pre>
-<h5 id="2上传会提示输入用户名和密码">2、上传，会提示输入用户名和密码</h5>
-<pre><code>twine upload dist/*
-</code></pre>
-<h5 id="3上传成功可以到自己的pypi仓库查看">3、上传成功可以到自己的pypi仓库查看</h5>
-<h2 id="六使用">六、使用</h2>
-<pre><code>pip search xx
-
-pip install xx
-</code></pre>
-<h2 id="七其他">七、其他</h2>
+<p>正常会生成源码归档 <code>.tar.gz</code> 和 wheel <code>.whl</code>。检查归档内包含需要的源码、许可证和数据文件，排除本地配置和凭据。</p>
+<h2 id="五本地试装">五、本地试装</h2>
+<p>在另一个空环境中，使用 <code>python -m pip install dist/实际文件名.whl</code> 安装。从项目目录外执行 <code>python -c "import notes_demo; print(notes_demo.__file__)"</code>，确认导入位置属于试装环境。</p>
+<h2 id="六发布前复核">六、发布前复核</h2>
+<p>先使用 TestPyPI 验证项目页的说明和下载文件。正式发布时只选择已核对的版本和文件，在受控发布环境中使用对应仓库的认证方式。上传后从独立环境按版本号安装并再次测试。</p>
+<p><a href="https://packaging.python.org/en/latest/tutorials/packaging-projects/" target="_blank">Python Packaging 官方教程</a></p>
+<h2 id="七命令行入口示例">七、命令行入口示例</h2>
 <pre><code>#!/usr/bin/env python
 # coding: utf-8
 
@@ -3379,11 +3366,11 @@ setup(
 
 
 def jujube():
-    print u'吃枣'
+    print('吃枣')
  
 
 def pill():
-    print u'药丸'
+    print('药丸')
 </code></pre>
 
                                 
@@ -3426,7 +3413,7 @@ def pill():
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"next":{"title":"Python rpm编译","level":"1.10.5","depth":2,"path":"notes/linux/rpm_build.md","ref":"notes/linux/rpm_build.md","articles":[]},"previous":{"title":"pip 本地源","level":"1.10.3","depth":2,"path":"notes/linux/pypi_local_source.md","ref":"notes/linux/pypi_local_source.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/build_pypi.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"next":{"title":"Python rpm编译","level":"1.10.5","depth":2,"path":"notes/linux/rpm_build.md","ref":"notes/linux/rpm_build.md","articles":[]},"previous":{"title":"pip 本地源","level":"1.10.3","depth":2,"path":"notes/linux/pypi_local_source.md","ref":"notes/linux/pypi_local_source.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/build_pypi.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3457,7 +3444,7 @@ def pill():
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

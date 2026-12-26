@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,9 +3198,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="calico">Calico</h1>
-<p>Calico是三层虚拟网络解决方案（BGP）。每一个节点都是一个vRouter，都需要通过BGP协议学习生成路由规则，从而实现各节点上Pod之间互联互通。</p>
-<h2 id="一bgp通信模型">一、BGP通信模型</h2>
-<p>BGP模型要求所有节点在同一个二层网络中。不一定所有的底层网络都支持BGP。</p>
+<p>本文讨论使用 BGP 交换路由的 Calico 部署。先确认集群实际使用的封装模式和路由来源。不同模式下的排查顺序见 <a href="https://docs.tigera.io/calico/latest/networking/configuring/bgp" target="_blank">Calico BGP 配置</a>。</p>
+<h2 id="一bgp-通信模型">一、BGP 通信模型</h2>
+<p>BGP 对等节点必须能互相到达，不要求所有节点都处在同一二层网络。先检查底层 IP 路由，再检查会话状态和对端学习到的 Pod 网段。</p>
 <h3 id="1bgp-peer小规模网络使用">1、BGP peer（小规模网络使用）</h3>
 <p>点对点BGP，如果一个网络中有10个BGP，即是1:9的通信模型，形成n*(n-1)个通信网络。</p>
 <p>所以在此模型下如果网络规模较大BGP路由学习报文会占据很大的网络带宽。</p>
@@ -3218,20 +3218,20 @@
 <p>Flannel中host-gw模型使用veth-pair</p>
 <p>Calico使用内核Iptables和Routes表来完成其中部分功能。</p>
 <h3 id="主要组件">主要组件：</h3>
-<h6 id="1每个节点都需要运行组件">1.每个节点都需要运行组件：</h6>
+<h4 id="1每个节点都需要运行组件">1.每个节点都需要运行组件：</h4>
 <ul>
 <li>BGP客户端（默认启用）：需要运行于每个节点，负责将Felix生成的路由信息载入内核并通告到整个网络中。</li>
 <li>BGP Reflector：专用反射各BGP客户端发来路由信息，将N-&gt;N-1转为N-&gt;1模型。</li>
 <li>Felix：需要运行于各节点之上的守护进程，主要负责完成接口管理、路由规划、acl规划（即网络策略，借助iptables实现）、状态报告。</li>
 <li>BIRD：是vRouter的关键实现，整个BGP的路由表是由BIRD生成的，而路由规划是Felix完成的。BIRD自身可以扮演两种角色。</li>
 </ul>
-<h6 id="2在节点之外需要运行组件">2.在节点之外需要运行组件：</h6>
+<h4 id="2在节点之外需要运行组件">2.在节点之外需要运行组件：</h4>
 <ul>
 <li>etcd：Calico也会Flannel一样需要依靠etcd来保存一些自身的状态数据，也可以像Flannel一样将API Server当为自身的存储后端。大规模集群中建议额外部署etcd专用于Calico集群，以免和K8S性能上冲突。</li>
 <li>Route Reflector：路由反射器。</li>
 <li>Calico编排系统插件：Calico不仅支持给K8S提供虚拟网络，也支持OpenShift、OpenStack。所以Calico是一个通用的虚拟网络。要让Calico能适用于K8S，需要一个Calico的编排系统插件让etcd和Calico插件之间能双向转换通信。</li>
 </ul>
-<h6 id="3k8s所需组件">3.K8S所需组件：</h6>
+<h4 id="3k8s所需组件">3.K8S所需组件：</h4>
 <ul>
 <li>calico-node：类似于Flanneld需要运行于每个节点之上。calico-node中封装了Felix和BIRD。</li>
 <li>calico-kube-controller：运行于K8S集群上的中央控制系统。负责Calico和整个K8S的协同，也包括其他核心功能实现。</li>
@@ -3314,31 +3314,31 @@ kubectl calico get ippool -o yaml
 <h2 id="六配置">六、配置</h2>
 <pre><code>kubectl calico get ippools -o yaml
 </code></pre>
-<pre><code>apiVersion: projectcalico.org/v3
-items:
-- apiVersion: projectcalico.org/v3
-  kind: IPPool
-  metadata:
-    creationTimestamp: "2024-05-06T06:00:24Z"
-    name: default-ipv4-ippool
-    resourceVersion: "6789"
-    uid: 943b85b2-9759-49ce-8f73-78f1f3f8a111
-  spec:
-    blockSize: 24
-    cidr: 192.168.0.0/16
-    ipipMode: CrossSubnet      # 将ipipMode改为CrossSubnet或Never
-    natOutgoing: true
-    nodeSelector: all()
-    vxlanMode: Never
-kind: IPPoolList
-metadata:
-  resourceVersion: "9418"
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">projectcalico.org/v3</span>
+<span class="hljs-attr">items:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">projectcalico.org/v3</span>
+  <span class="hljs-attr">kind:</span> <span class="hljs-string">IPPool</span>
+  <span class="hljs-attr">metadata:</span>
+    <span class="hljs-attr">creationTimestamp:</span> <span class="hljs-string">"2024-05-06T06:00:24Z"</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">default-ipv4-ippool</span>
+    <span class="hljs-attr">resourceVersion:</span> <span class="hljs-string">"6789"</span>
+    <span class="hljs-attr">uid:</span> <span class="hljs-string">943b85b2-9759-49ce-8f73-78f1f3f8a111</span>
+  <span class="hljs-attr">spec:</span>
+    <span class="hljs-attr">blockSize:</span> <span class="hljs-number">24</span>
+    <span class="hljs-attr">cidr:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.0</span><span class="hljs-string">/16</span>
+    <span class="hljs-attr">ipipMode:</span> <span class="hljs-string">CrossSubnet</span>      <span class="hljs-comment"># 将ipipMode改为CrossSubnet或Never</span>
+    <span class="hljs-attr">natOutgoing:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">nodeSelector:</span> <span class="hljs-string">all()</span>
+    <span class="hljs-attr">vxlanMode:</span> <span class="hljs-string">Never</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">IPPoolList</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">resourceVersion:</span> <span class="hljs-string">"9418"</span>
 
-# 改BGP模式需要修改ipipMode
-# CrossSubnet表示混杂模式也就是混合模式，表示跨节点子网时才使用IPIP
-# Never表示纯BGP模式
+<span class="hljs-comment"># 改BGP模式需要修改ipipMode</span>
+<span class="hljs-comment"># CrossSubnet表示混杂模式也就是混合模式，表示跨节点子网时才使用IPIP</span>
+<span class="hljs-comment"># Never表示纯BGP模式</span>
 
-# vxlanMode: CrossSubnet ipipMode: Never 表示VxLan的混合模型
+<span class="hljs-comment"># vxlanMode: CrossSubnet ipipMode: Never 表示VxLan的混合模型</span>
 </code></pre>
 <ol>
 <li>将其重新应用到网络中</li>
@@ -3412,7 +3412,7 @@ metadata:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Calico","level":"1.13.12","depth":2,"next":{"title":"kube-scheduler","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"previous":{"title":"openshift","level":"1.13.11","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/calico.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Calico","level":"1.13.12","depth":2,"next":{"title":"kube-scheduler","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"previous":{"title":"openshift","level":"1.13.11","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/calico.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3443,7 +3443,7 @@ metadata:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

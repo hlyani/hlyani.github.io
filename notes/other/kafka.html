@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kafka-相关">Kafka 相关</h1>
+<p>用同一个测试主题对照生产与消费。消费者组没有新消息时，比较各分区的当前位置和日志末尾偏移，再检查是否发生重平衡。原文保留了依赖 ZooKeeper 的旧版部署方式。</p>
 <h2 id="一kafka介绍">一、kafka介绍</h2>
 <pre><code>   一个topic是对一组消息的归纳。对每个topic，Kafka 对它的日志进行了分区。
 </code></pre>
@@ -3216,12 +3217,12 @@
    Kafka只能保证一个分区之内消息的有序性，在不同的分区之间是不可以的，这已经可以满足大部分应用的需求。如果需要topic中所有消息的有序性，那就只能让这个topic只有一个分区，当然也就只有一个consumer组消费它。
 </code></pre>
 <h2 id="二安装">二、安装</h2>
-<h6 id="1拉取zookeeperkafkakafka-manager镜像">1、拉取zookeeper、kafka、kafka-manager镜像</h6>
+<h3 id="1拉取zookeeperkafkakafka-manager镜像">1、拉取zookeeper、kafka、kafka-manager镜像</h3>
 <pre><code>docker pull zookeeper
 docker pull ches/kafka
 docker pull sheepkiller/kafka-manager
 </code></pre>
-<h5 id="2使用docker启动相关容器">2、使用docker启动相关容器</h5>
+<h3 id="2使用docker启动相关容器">2、使用docker启动相关容器</h3>
 <pre><code>docker network create kafka-net
 docker run -d --name zookeeper --network kafka-net -p 2181:2181 zookeeper
 docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper -p 7203:7203 -p 9092:9092 ches/kafka
@@ -3234,7 +3235,7 @@ docker run -d \
     --env KAFKA_ADVERTISED_HOST_NAME=110.202.198.96 --env ZOOKEEPER_IP=110.202.198.96 --env KAFKA_ADVERTISED_PORT=50007 --env ZOOKEEPER_PORT=50008 \
     ches/kafka
 </code></pre>
-<h5 id="3使用docker-swarm启动相关容器">3、使用docker swarm启动相关容器</h5>
+<h3 id="3使用docker-swarm启动相关容器">3、使用docker swarm启动相关容器</h3>
 <p><code>kafka.yaml</code></p>
 <pre><code class="lang-yaml"><span class="hljs-attr">version:</span> <span class="hljs-string">'3.5'</span>
 
@@ -3422,7 +3423,7 @@ docker run -d \
 </code></pre>
 <pre><code>docker stack deploy -c kafka.yaml my_kafka
 </code></pre>
-<h5 id="4使用">4、使用</h5>
+<h3 id="4使用">4、使用</h3>
 <p><a href="https://kafka.apache.org/downloads" target="_blank">下载kafka</a></p>
 <pre><code>yum -y install java-1.8.0-openjdk
 
@@ -3445,13 +3446,13 @@ docker run --rm --network kafka-net ches/kafka kafka-topics.sh --list --zookeepe
 #查看topic详情
 docker run --rm --network kafka-net ches/kafka kafka-topics.sh --describe --zookeeper zookeeper:2181 --topic test
 </code></pre>
-<h5 id="5更新env允许外网能访问">5、更新env允许外网能访问</h5>
+<h3 id="5更新env允许外网能访问">5、更新env允许外网能访问</h3>
 <p><a href="https://docs.docker.com/engine/reference/commandline/service_update/" target="_blank">https://docs.docker.com/engine/reference/commandline/service_update/</a></p>
 <pre><code>docker service ls|grep kafka
 
 docker service update --env-add KAFKA_ADVERTISED_HOST_NAME=61.136.145.19 --env-add ZOOKEEPER_IP=61.136.145.19 --env-add KAFKA_ADVERTISED_PORT=20029 --env-add ZOOKEEPER_PORT=20026  m4yxp38h3jrs
 </code></pre>
-<h5 id="6kafkacat">6、kafkacat</h5>
+<h3 id="6kafkacat">6、kafkacat</h3>
 <p><a href="https://github.com/edenhill/kafkacat" target="_blank">github kafkacat</a></p>
 <pre><code># Publish
 kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -P -t test
@@ -3459,7 +3460,7 @@ kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -P -t test
 # Consume
 kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -C -t test
 </code></pre>
-<h5 id="7helm-kafka">7、helm kafka</h5>
+<h3 id="7helm-kafka">7、helm kafka</h3>
 <pre><code># 外部可访问
 externalAccess:
   enabled: true
@@ -3519,7 +3520,7 @@ persistence:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kafka","level":"1.16.7","depth":2,"next":{"title":"MQTT","level":"1.16.8","depth":2,"path":"notes/other/mqtt.md","ref":"notes/other/mqtt.md","articles":[]},"previous":{"title":"Elasticsearch 集群健康","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/kafka.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kafka","level":"1.16.7","depth":2,"next":{"title":"MQTT","level":"1.16.8","depth":2,"path":"notes/other/mqtt.md","ref":"notes/other/mqtt.md","articles":[]},"previous":{"title":"Elasticsearch 集群健康","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/kafka.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3550,7 +3551,7 @@ persistence:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

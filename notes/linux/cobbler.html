@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,16 +3198,17 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="cobbler-相关">cobbler 相关</h1>
+<p>使用独立的 PXE 测试网段，确认只有预期的 DHCP 服务应答。先用一台空白虚拟机检查分配的地址、启动文件与安装源。自动安装可能清空磁盘，旧环境的防护设置不适合照搬。</p>
 <p><img src="../../imgs/cobbler.png" alt="cobbler"></p>
 <h2 id="一关闭selinux">一、关闭selinux</h2>
-<h5 id="1修改配置">1、修改配置</h5>
+<h3 id="1修改配置">1、修改配置</h3>
 <pre><code>vim /etc/selinux/config
 
 #SELINUX=enforcing
 #SELINUXTYPE=targeted
 SELINUX=disabled
 </code></pre>
-<h5 id="2配置生效">2、配置生效</h5>
+<h3 id="2配置生效">2、配置生效</h3>
 <pre><code>setenforce 0
 </code></pre>
 <h2 id="二关闭防火墙">二、关闭防火墙</h2>
@@ -3215,16 +3216,16 @@ SELINUX=disabled
 systemctl disable firewalld
 </code></pre>
 <h2 id="三安装cobbler">三、安装Cobbler</h2>
-<h5 id="1安装最新的epel库">1.安装最新的epel库</h5>
+<h3 id="1安装最新的epel库">1.安装最新的epel库</h3>
 <pre><code>#rpm -Uvh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm
 rpm -ivh http://mirrors.aliyun.com/epel/epel-release-latest-7.noarch.rpm
 </code></pre>
-<h5 id="2安装cobbler以及相关的包">2.安装Cobbler以及相关的包</h5>
+<h3 id="2安装cobbler以及相关的包">2.安装Cobbler以及相关的包</h3>
 <pre><code>#yum install cobbler cobbler-web pykickstart xinetd dhcp dnsmasq syslinux -y
 
 yum install cobbler cobbler-web pykickstart xinetd dhcp httpd tftp -y
 </code></pre>
-<h5 id="3启动cobbler及其他服务">3.启动Cobbler及其他服务</h5>
+<h3 id="3启动cobbler及其他服务">3.启动Cobbler及其他服务</h3>
 <pre><code>systemctl enable cobblerd
 systemctl start cobblerd
 systemctl enable httpd
@@ -3236,13 +3237,13 @@ systemctl start xinetd
 <p>Cobbler-Web提供了一个网站管理服务，默认用户名和密码都是"cobbler",Web浏览地址可以通过以下链接： <a href="https://172.18.50.30/cobbler_web" target="_blank">https://172.18.50.30/cobbler_web</a>  //注意是https</p>
 </blockquote>
 <p>##四、配置Cobbler</p>
-<h5 id="1设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令">1、设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令</h5>
+<h3 id="1设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令">1、设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令</h3>
 <pre><code>openssl passwd -1
 
 生成系统的root用户密码
 $1$Ve0a/FjX$GmL.ZpJYdvFPoYdpT1Zqb1
 </code></pre>
-<h5 id="2修改etccobblersettings配置">2、修改/etc/cobbler/settings配置</h5>
+<h3 id="2修改etccobblersettings配置">2、修改/etc/cobbler/settings配置</h3>
 <pre><code>vim /etc/cobbler/settings
 
 default_password_crypted: "$1$Ve0a/FjX$GmL.ZpJYdvFPoYdpT1Zqb1"
@@ -3252,11 +3253,11 @@ next_server: 172.168.50.30（主机名）
 pxe_just_once: 1
 server: 172.168.50.30（主机名）
 </code></pre>
-<h5 id="3修改etcxinetddtftp配置">3、修改/etc/xinetd.d/tftp配置</h5>
+<h3 id="3修改etcxinetddtftp配置">3、修改/etc/xinetd.d/tftp配置</h3>
 <pre><code>vim /etc/xinetd.d/tftp
 disable = no
 </code></pre>
-<h5 id="4修改etccobblerdhcptemplate配置">4、修改/etc/cobbler/dhcp.template配置</h5>
+<h3 id="4修改etccobblerdhcptemplate配置">4、修改/etc/cobbler/dhcp.template配置</h3>
 <pre><code>subnet 172.18.50.0 netmask 255.255.255.0 {
      option routers             172.18.50.254;  #网关
      option domain-name-servers 61.139.2.69;   #DNS
@@ -3280,7 +3281,7 @@ disable = no
 
 }
 </code></pre>
-<h5 id="5修改etccobblerdnsmasqtemplate配置一个简单的dhcp-server">5、修改/etc/cobbler/dnsmasq.template配置一个简单的DHCP server</h5>
+<h3 id="5修改etccobblerdnsmasqtemplate配置一个简单的dhcp-server">5、修改/etc/cobbler/dnsmasq.template配置一个简单的DHCP server</h3>
 <pre><code>vim /etc/cobbler/dnsmasq.template
 
 ...
@@ -3296,10 +3297,10 @@ dhcp-boot=net:normalarch,pxelinux.0
 dhcp-boot=net:ia64,$elilo
 </code></pre>
 <p>$insert_cobbler_system_definitions</p>
-<h5 id="6检查及同步cobbler">6、检查及同步Cobbler</h5>
+<h3 id="6检查及同步cobbler">6、检查及同步Cobbler</h3>
 <pre><code>systemctl restart cobblerd
 </code></pre>
-<h5 id="7其他问题">7、其他问题</h5>
+<h3 id="7其他问题">7、其他问题</h3>
 <pre><code>cobbler check (这个命令帮助检测Cobbler配置目前仍然存在的问题，根据提示修改这些问题，然后重启cobbler即可)
 
 注：这里cobbler check 遇到的有:
@@ -3391,7 +3392,7 @@ cobbler profile find --distro=CentOS-7-x86_64 #再查看配置已无
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"cobbler","level":"1.9.9","depth":2,"next":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"previous":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/cobbler.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"cobbler","level":"1.9.9","depth":2,"next":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"previous":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/cobbler.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3422,7 +3423,7 @@ cobbler profile find --distro=CentOS-7-x86_64 #再查看配置已无
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

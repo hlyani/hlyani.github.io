@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="tcpdump-相关">tcpdump 相关</h1>
+<p>抓取前先用 <code>ip route get 目标地址</code> 选接口，限制报文数量和采集范围。对外分享前检查报文是否包含业务数据、Cookie 或认证头。只排查连接建立时通常无需保留完整载荷。</p>
 <h2 id="一基础概念">一、基础概念</h2>
 <pre><code>tcpdump [option] [proto] [direction] [type]
 </code></pre>
@@ -3444,7 +3445,7 @@ tcpdump -c 2 -q -XX -vvv -nn -i ens33 tcp dst port 22
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"tcpdump","level":"1.11.11","depth":2,"next":{"title":"搭建本地 dns 服务器","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"previous":{"title":"网络端口聚合绑定","level":"1.11.10","depth":2,"path":"notes/linux/nic_bond.md","ref":"notes/linux/nic_bond.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/tcpdump.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"tcpdump","level":"1.11.11","depth":2,"next":{"title":"搭建本地 dns 服务器","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"previous":{"title":"网络端口聚合绑定","level":"1.11.10","depth":2,"path":"notes/linux/nic_bond.md","ref":"notes/linux/nic_bond.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/tcpdump.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3475,7 +3476,7 @@ tcpdump -c 2 -q -XX -vvv -nn -i ens33 tcp dst port 22
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

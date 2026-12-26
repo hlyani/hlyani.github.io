@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="openshift-相关">openshift 相关</h1>
+<p>下文针对 OpenShift 3.11 单节点实验环境。先核对 <code>oc version</code> 和 <code>oc whoami --show-server</code>。维护其他版本时不要沿用这里的安装器、镜像或集群初始化参数。</p>
 <p><img src="../../imgs/openshift.png" alt="openshift"></p>
 <ul>
 <li><p>Master Node提供的组件：API Server (负责处理客户端请求, 包括node、user、administrator和其他的infrastructure系统)；Controller Manager Server (包括scheduler和replication controller)；OpenShift客户端工具 (oc)</p>
@@ -3213,10 +3214,10 @@
 </ul>
 <p><a href="https://blog.51cto.com/7308310/2171091" target="_blank">https://blog.51cto.com/7308310/2171091</a></p>
 <h2 id="一单节点部署-v311">一、单节点部署 v3.11</h2>
-<h5 id="1安装相关软件">1、安装相关软件</h5>
+<h3 id="1安装相关软件">1、安装相关软件</h3>
 <pre><code>yum -y install epel-release git python-pip gcc python-devel centos-release-openshift-origin311
 </code></pre>
-<h5 id="2下载源码">2、下载源码</h5>
+<h3 id="2下载源码">2、下载源码</h3>
 <p><a href="https://github.com/openshift/openshift-ansible/tree/v3.11" target="_blank">https://github.com/openshift/openshift-ansible/tree/v3.11</a></p>
 <pre><code>git clone https://github.com/openshift/openshift-ansible.git
 cd openshift-ansible
@@ -3224,14 +3225,14 @@ git tag
 git checkout v3.11
 git describe
 </code></pre>
-<h5 id="3修改依赖ansible的版本为27x">3、修改依赖ansible的版本为2.7.x</h5>
+<h3 id="3修改依赖ansible的版本为27x">3、修改依赖ansible的版本为2.7.x</h3>
 <pre><code>vim requirements.txt
 ansible==2.7.12
 </code></pre>
-<h5 id="4安装依赖">4、安装依赖</h5>
+<h3 id="4安装依赖">4、安装依赖</h3>
 <pre><code>pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
-<h5 id="5编写hostslocalhost">5、编写hosts.localhost</h5>
+<h3 id="5编写hostslocalhost">5、编写hosts.localhost</h3>
 <pre><code>cat inventory/hosts.localhost
 
 #bare minimum hostfile
@@ -3261,7 +3262,7 @@ localhost ansible_connection=local
 # openshift_node_group_name should refer to a dictionary with matching key of name in list openshift_node_groups.
 localhost ansible_connection=local openshift_node_group_name="node-config-all-in-one"
 </code></pre>
-<h5 id="6做好本地对自己的免密修改hosts文件">6、做好本地对自己的免密，修改hosts文件</h5>
+<h3 id="6做好本地对自己的免密修改hosts文件">6、做好本地对自己的免密，修改hosts文件</h3>
 <pre><code>cat /etc/hosts
 
 192.168.21.90 hl
@@ -3269,10 +3270,10 @@ localhost ansible_connection=local openshift_node_group_name="node-config-all-in
 ssh-keygen
 ssh-copy-id hl
 </code></pre>
-<h5 id="7准备">7、准备</h5>
+<h3 id="7准备">7、准备</h3>
 <pre><code>ansible-playbook -i inventory/hosts.localhost playbooks/prerequisites.yml
 </code></pre>
-<h5 id="8检查-openshift-源">8、检查 openshift 源</h5>
+<h3 id="8检查-openshift-源">8、检查 openshift 源</h3>
 <pre><code>vim /etc/yum.repos.d/CentOS-OpenShift-Origin311.repo
 </code></pre>
 <pre><code>[centos-openshift-origin311]
@@ -3305,35 +3306,35 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-PaaS
 </code></pre>
 <pre><code>yum makecache fast
 </code></pre>
-<h5 id="9提前拉取镜像deploy_clusteryml会拉取">9、提前拉取镜像（deploy_cluster.yml会拉取）</h5>
+<h3 id="9提前拉取镜像deploy_clusteryml会拉取">9、提前拉取镜像（deploy_cluster.yml会拉取）</h3>
 <pre><code>imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-plane:v3.11 docker.io/openshift/origin-deployer:v3.11 docker.io/openshift/origin-docker-registry:v3.11 docker.io/openshift/origin-pod:v3.11 quay.io/coreos/etcd:v3.2.22 docker.io/openshift/origin-haproxy-router:v3.11 docker.io/openshift/origin-control-plane:v3.11.0 docker.io/openshift/origin-deployer:v3.11.0 docker.io/openshift/origin-haproxy-router:v3.11.0 docker.io/openshift/origin-pod:v3.11.0  docker.io/openshift/origin-docker-registry:v3.11.0)
 
 for img in ${imgs[@]};do docker pull $img;done
 </code></pre>
-<h5 id="10提前安装相关软件deploy_clusteryml会安装">10、提前安装相关软件（deploy_cluster.yml会安装）</h5>
+<h3 id="10提前安装相关软件deploy_clusteryml会安装">10、提前安装相关软件（deploy_cluster.yml会安装）</h3>
 <pre><code>yum -y install origin-node-3.11* origin-clients-3.11* origin-3.11* conntrack-tools
 </code></pre>
-<h5 id="11因版本原因可能会出错prerequisites-导致">11、因版本原因可能会出错，prerequisites 导致</h5>
+<h3 id="11因版本原因可能会出错prerequisites-导致">11、因版本原因可能会出错，prerequisites 导致</h3>
 <pre><code>pip uninstall pyOpenSSL cryptography
 pip install pyOpenSSL cryptography
 </code></pre>
 <pre><code>pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
-<h5 id="12部署">12、部署</h5>
+<h3 id="12部署">12、部署</h3>
 <pre><code>ansible-playbook -i inventory/hosts.localhost playbooks/deploy_cluster.yml
 </code></pre>
-<h5 id="13卸载部署失败是可用从第7步重新开始">13、卸载（部署失败是可用，从第7步重新开始）</h5>
+<h3 id="13卸载部署失败是可用从第7步重新开始">13、卸载（部署失败是可用，从第7步重新开始）</h3>
 <pre><code>ansible-playbook -i inventory/hosts.localhost playbooks/adhoc/uninstall_openshift.yml
 </code></pre>
-<h5 id="14创建管理用户和密码">14、创建管理用户和密码</h5>
+<h3 id="14创建管理用户和密码">14、创建管理用户和密码</h3>
 <pre><code>htpasswd -c /etc/origin/master/htpasswd admin
 </code></pre>
-<h5 id="15登录">15、登录</h5>
+<h3 id="15登录">15、登录</h3>
 <pre><code>https://yani.srv.world:8443/console
 </code></pre>
 <h2 id="二多节点部署">二、多节点部署</h2>
 <p><a href="https://docs.projectcalico.org/v3.7/getting-started/openshift/installation" target="_blank">配置calico</a></p>
-<h5 id="1hosts文件">1、hosts文件</h5>
+<h3 id="1hosts文件">1、hosts文件</h3>
 <pre><code>[OSEv3:children]
 masters
 nodes
@@ -3383,13 +3384,13 @@ master.srv.world
 master.srv.world openshift_node_group_name='node-config-master-infra'
 node1.srv.world openshift_node_group_name='node-config-compute'
 </code></pre>
-<h5 id="2安装calicoctl客户端">2、安装calicoctl客户端</h5>
+<h3 id="2安装calicoctl客户端">2、安装calicoctl客户端</h3>
 <pre><code>curl -O -L https://github.com/projectcalico/calicoctl/releases/download/v3.1.3/calicoctl
 chmod a+x calicoctl
 mv calicoctl /bin
 calicoctl node status
 </code></pre>
-<h5 id="3nfs">3、nfs</h5>
+<h3 id="3nfs">3、nfs</h3>
 <pre><code>[root@ctrl ~]# cat /etc/exports
 /var/nfsshare *(rw,sync,no_subtree_check,no_root_squash)
 </code></pre>
@@ -3399,15 +3400,15 @@ cd external-storage/nfs-client
 # https://github.com/kubernetes-incubator/external-storage/blob/master/nfs-client/README.md
 kubectl patch storageclass managed-nfs-storage -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 </code></pre>
-<h5 id="4若要更改网络相关还需要删除cni相关的配置文件">4、若要更改网络相关，还需要删除cni相关的配置文件</h5>
+<h3 id="4若要更改网络相关还需要删除cni相关的配置文件">4、若要更改网络相关，还需要删除cni相关的配置文件</h3>
 <pre><code>rm -rf /etc/cni/net.d/*
 </code></pre>
 <h2 id="三使用">三、使用</h2>
-<h5 id="1查看节点信息">1、查看节点信息</h5>
+<h3 id="1查看节点信息">1、查看节点信息</h3>
 <pre><code>oc get nodes
 oc get nodes --show-labels=true
 </code></pre>
-<h5 id="2oc-client-tool">2、oc client tool</h5>
+<h3 id="2oc-client-tool">2、oc client tool</h3>
 <pre><code>oc whoami
 system:admin
 
@@ -3417,13 +3418,13 @@ oc login https://yani.srv.world:8443 -u developer
 退出
 os logout
 </code></pre>
-<h5 id="3查看openshift资源类型">3、查看openshift资源类型</h5>
+<h3 id="3查看openshift资源类型">3、查看openshift资源类型</h3>
 <pre><code>oc api-resources
 </code></pre>
-<h5 id="4查看pod">4、查看pod</h5>
+<h3 id="4查看pod">4、查看pod</h3>
 <pre><code>oc get pods
 </code></pre>
-<h5 id="5查看pod详细信息">5、查看pod详细信息</h5>
+<h3 id="5查看pod详细信息">5、查看pod详细信息</h3>
 <pre><code>oc describe pods
 </code></pre>
 
@@ -3467,7 +3468,7 @@ os logout
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"openshift","level":"1.13.11","depth":2,"next":{"title":"Calico","level":"1.13.12","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"previous":{"title":"kubeedge","level":"1.13.10","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/openshift.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"openshift","level":"1.13.11","depth":2,"next":{"title":"Calico","level":"1.13.12","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"previous":{"title":"kubeedge","level":"1.13.10","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/openshift.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3498,7 +3499,7 @@ os logout
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3202,10 +3202,10 @@
 <p>本文记录 Kubernetes 1.15、1.17 等早期环境。旧版 kubeadm 配置、镜像源、Dashboard 权限与网络设置不适合直接用于新集群，尤其不要照搬关闭防火墙或授予全局管理员权限的示例。请先核对<a href="https://kubernetes.io/docs/reference/using-api/deprecation-guide/" target="_blank">已删除的 API</a>。</p>
 </blockquote>
 <h2 id="一v2132">一、v2.13.2</h2>
-<h5 id="1v2132">1、v2.13.2</h5>
+<h3 id="1v2132">1、v2.13.2</h3>
 <pre><code>git checkout v2.13.2
 </code></pre>
-<h5 id="2mainyml">2、main.yml</h5>
+<h3 id="2mainyml">2、main.yml</h3>
 <pre><code>vim /root/kubespray/roles/download/defaults/main.yml
 kube_version: v1.17.7
 etcd_version: v3.3.12
@@ -3232,46 +3232,37 @@ cni_download_url: "http://192.168.0.242:88/cni-plugins-linux-amd64-v0.8.6.tgz"
 calicoctl_download_url: "http://192.168.0.242:88/calicoctl-linux-amd64"
 crictl_download_url: "http://192.168.0.242:88/crictl-v1.18.0-linux-amd64.tar.gz"
 </code></pre>
-<h5 id="3k8s-clusteryml">3、k8s-cluster.yml</h5>
+<h3 id="3k8s-clusteryml">3、k8s-cluster.yml</h3>
 <pre><code>vim /root/kubespray/inventory/mycluster/group_vars/k8s-cluster/k8s-cluster.yml
 
 kube_version: v1.18.4
 kube_image_repo: "local.com/k8s/k8s.gcr.io"
 </code></pre>
-<h5 id="4hosts">4、hosts</h5>
+<h3 id="4hosts">4、hosts</h3>
 <pre><code>vim /etc/hosts
 192.168.0.242 local.com
 </code></pre>
-<h5 id="5certsd">5、certs.d</h5>
+<h3 id="5certsd">5、certs.d</h3>
 <pre><code>mkdir /etc/docker/certs.d/local.com
 </code></pre>
 <h2 id="二使用kubespray安装kubespray-v2110-k8sv1153">二、使用kubespray安装(kubespray: v2.11.0, k8s:v1.15.3)</h2>
-<h5 id="1查看系统是否支持虚拟化">1、查看系统是否支持虚拟化</h5>
+<h3 id="1查看系统是否支持虚拟化">1、查看系统是否支持虚拟化</h3>
 <pre><code>egrep --color 'vmx|svm' /proc/cpuinfo
 </code></pre>
-<h5 id="2关闭和禁用防火墙">2、关闭和禁用防火墙</h5>
-<pre><code>systemctl stop firewalld
-systemctl disable firewalld
-
-setenforce 0
-sed -i "s/^SELINUX=enforcing/SELINUX=disabled/g" /etc/selinux/config
-</code></pre>
-<h5 id="3禁用交换分区">3、禁用交换分区</h5>
+<h3 id="2核对防火墙与-selinux">2、核对防火墙与 SELinux</h3>
+<p>旧实验曾整体关闭防火墙和 SELinux。复现时先核对节点通信端口和拒绝日志，仅调整必要的访问规则，保持主机防护开启。</p>
+<h3 id="3禁用交换分区">3、禁用交换分区</h3>
 <pre><code>swapoff -a
 sed -i 's/.*swap.*/#&amp;/' /etc/fstab
 </code></pre>
-<h5 id="4每个节点分别安装docker">4、每个节点分别安装docker</h5>
+<h3 id="4每个节点分别安装docker">4、每个节点分别安装docker</h3>
 <p><a href="docker.html">docker安装</a></p>
-<pre><code>curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-
-systemctl start docker
-systemctl enable docker
-</code></pre>
-<h5 id="5免密">5、免密</h5>
+<p>安装步骤统一见 <a href="docker.html">Docker Engine</a>。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。</p>
+<h3 id="5免密">5、免密</h3>
 <pre><code>ssh-keygen
 ssh-copy-id HOSTNAME
 </code></pre>
-<h5 id="6安装python3">6、安装python3</h5>
+<h3 id="6安装python3">6、安装python3</h3>
 <pre><code>yum install -y epel-release
 yum makecache fast
 yum install -y python36
@@ -3288,19 +3279,19 @@ EOF
 setenforce 0
 yum install -y kubelet kubeadm kubectl
 </code></pre>
-<h5 id="7每个节点分别下载kubespray源码">7、每个节点分别下载kubespray源码</h5>
+<h3 id="7每个节点分别下载kubespray源码">7、每个节点分别下载kubespray源码</h3>
 <pre><code>git clone https://github.com/kubernetes-sigs/kubespray.git
 cd kubespray
 git tag
 git checkout v2.11.0
 </code></pre>
-<h5 id="8每个节点分别安装相关依赖">8、每个节点分别安装相关依赖</h5>
+<h3 id="8每个节点分别安装相关依赖">8、每个节点分别安装相关依赖</h3>
 <pre><code>pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
-<h5 id="9复制配置文件">9、复制配置文件</h5>
+<h3 id="9复制配置文件">9、复制配置文件</h3>
 <pre><code>cp -rfp inventory/sample inventory/mycluster
 </code></pre>
-<h5 id="10更新配置文件信息">10、更新配置文件信息</h5>
+<h3 id="10更新配置文件信息">10、更新配置文件信息</h3>
 <blockquote>
 <p> 申明数组，输入节点ip</p>
 </blockquote>
@@ -3311,13 +3302,13 @@ git checkout v2.11.0
 </blockquote>
 <pre><code>CONFIG_FILE=inventory/mycluster/hosts.yml python3 contrib/inventory_builder/inventory.py ${IPS[@]}
 </code></pre>
-<h5 id="11检查配置文件是否有问题">11、检查配置文件是否有问题</h5>
+<h3 id="11检查配置文件是否有问题">11、检查配置文件是否有问题</h3>
 <pre><code>cat inventory/mycluster/group_vars/all/all.yml
 cat inventory/mycluster/group_vars/k8s-cluster/k8s-cluster.yml
 
 kube_version: v1.15.3
 </code></pre>
-<h5 id="12修改镜像源为国内源">12、修改镜像源为国内源</h5>
+<h3 id="12修改镜像源为国内源">12、修改镜像源为国内源</h3>
 <p>旧镜像映射表见 <a href="docker.html">Docker 镜像配置</a>。复现时先确认内部仓库已同步对应版本，以下脚本只适用于这一版 Kubespray 的目录结构。</p>
 <pre><code>grc_image_files=(
 ./roles/download/defaults/main.yml
@@ -3344,7 +3335,7 @@ https://storage.googleapis.com/kubernetes-release/release/v1.14.3/bin/linux/amd6
 
 https://github.com/projectcalico/calicoctl/releases/download/v3.4.4/calicoctl-linux-amd64
 </code></pre>
-<h5 id="13如果需要可以配置-docker-代理可使用-privoxy需要下载的容器镜像">13、如果需要可以配置 docker 代理（可使用 privoxy），需要下载的容器镜像</h5>
+<h3 id="13如果需要可以配置-docker-代理可使用-privoxy需要下载的容器镜像">13、如果需要可以配置 docker 代理（可使用 privoxy），需要下载的容器镜像</h3>
 <blockquote>
 <p>配置docker代理</p>
 </blockquote>
@@ -3375,11 +3366,11 @@ quay.io/coreos/etcd
 gcr.io/google-containers/pause
 gcr.io/google_containers/pause-amd64
 </code></pre>
-<h5 id="14开始部署">14、开始部署</h5>
+<h3 id="14开始部署">14、开始部署</h3>
 <p><a href="https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/ansible.md" target="_blank">Kubespray v2.11.0 的 Ansible 配置</a></p>
 <pre><code>ansible-playbook -i inventory/mycluster/hosts.yml --become --become-user=root cluster.yml
 </code></pre>
-<h5 id="15获取集群信息">15、获取集群信息</h5>
+<h3 id="15获取集群信息">15、获取集群信息</h3>
 <pre><code>kubectl cluster-info
 
 Kubernetes master is running at https://192.168.21.88:6443
@@ -3388,34 +3379,34 @@ kubernetes-dashboard is running at https://192.168.21.88:6443/api/v1/namespaces/
 
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 </code></pre>
-<h5 id="16创建-dashboard-用户">16、创建 dashboard 用户</h5>
+<h3 id="16创建-dashboard-用户">16、创建 dashboard 用户</h3>
 <p><a href="https://github.com/kubernetes/dashboard/wiki/Creating-sample-user" target="_blank">https://github.com/kubernetes/dashboard/wiki/Creating-sample-user</a></p>
-<pre><code># cat dashboard-admin-user.yaml
+<pre><code class="lang-yaml"><span class="hljs-comment"># cat dashboard-admin-user.yaml</span>
 
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: admin-user
-  namespace: kube-system
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: admin-user
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: cluster-admin
-subjects:
-- kind: ServiceAccount
-  name: admin-user
-  namespace: kube-system
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">admin-user</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRoleBinding</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">admin-user</span>
+<span class="hljs-attr">roleRef:</span>
+  <span class="hljs-attr">apiGroup:</span> <span class="hljs-string">rbac.authorization.k8s.io</span>
+  <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">cluster-admin</span>
+<span class="hljs-attr">subjects:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">admin-user</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
 </code></pre>
 <pre><code>kubectl apply -f dashboard-admin-user.yaml
 </code></pre>
 <pre><code>kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
 </code></pre>
-<h5 id="17安装nginx测试">17、安装nginx测试</h5>
+<h3 id="17安装nginx测试">17、安装nginx测试</h3>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
 <span class="hljs-attr">metadata:</span>
@@ -3456,7 +3447,7 @@ subjects:
 </code></pre>
 <pre><code>kubectl get service | grep nginx
 </code></pre>
-<h5 id="18清理环境">18、清理环境</h5>
+<h3 id="18清理环境">18、清理环境</h3>
 <pre><code>ansible-playbook -i inventory/mycluster/hosts.yml reset.yml
 
 rm -rf /etc/kubernetes/
@@ -3470,7 +3461,7 @@ docker stop $(docker ps -q)
 docker rm $(docker ps -qa)
 systemctl restart docker
 </code></pre>
-<h5 id="19升级">19、升级</h5>
+<h3 id="19升级">19、升级</h3>
 <p><a href="https://github.com/kubernetes-sigs/kubespray/blob/v2.11.0/docs/upgrades.md" target="_blank">Kubespray v2.11.0 升级说明</a></p>
 <ul>
 <li><p>升级kube</p>
@@ -3508,7 +3499,7 @@ ansible-playbook upgrade-cluster.yml -b -i inventory/sample/hosts.ini -e kube_ve
 </code></pre>
 </li>
 </ul>
-<h5 id="20添加减少节点">20、添加、减少节点</h5>
+<h3 id="20添加减少节点">20、添加、减少节点</h3>
 <pre><code>ansible-playbook -i inventory/mycluster/hosts.yml scale.yml -b -v \
   --private-key=~/.ssh/private_key  
 </code></pre>
@@ -3516,7 +3507,7 @@ ansible-playbook upgrade-cluster.yml -b -i inventory/sample/hosts.ini -e kube_ve
   --private-key=~/.ssh/private_key \
   --extra-vars "node=nodename,nodename2"
 </code></pre>
-<h5 id="21其他">21、其他</h5>
+<h3 id="21其他">21、其他</h3>
 <pre><code>journalctl -u -f
 </code></pre>
 <pre><code>kubectl edit service -n kube-system kubernetes-dashboard
@@ -3542,35 +3533,26 @@ kubectl explain XXX
 <blockquote>
 <p>安装kubenets版本v1.15</p>
 </blockquote>
-<h5 id="1查看系统是否支持虚拟化-1">1、查看系统是否支持虚拟化</h5>
+<h3 id="1查看系统是否支持虚拟化-1">1、查看系统是否支持虚拟化</h3>
 <pre><code>egrep --color 'vmx|svm' /proc/cpuinfo
 </code></pre>
-<h5 id="2关闭和禁用防火墙-1">2、关闭和禁用防火墙</h5>
-<pre><code>systemctl stop firewalld
-systemctl disable firewalld
-
-setenforce 0
-sed -i "s/^SELINUX=enforcing/SELINUX=disabled/g" /etc/selinux/config
-</code></pre>
-<h5 id="3禁用交换分区-1">3、禁用交换分区</h5>
+<h3 id="2核对防火墙与-selinux-1">2、核对防火墙与 SELinux</h3>
+<p>旧实验曾整体关闭防火墙和 SELinux。复现时先核对节点通信端口和拒绝日志，仅调整必要的访问规则，保持主机防护开启。</p>
+<h3 id="3禁用交换分区-1">3、禁用交换分区</h3>
 <pre><code>swapoff -a
 sed -i 's/.*swap.*/#&amp;/' /etc/fstab
 </code></pre>
-<h5 id="4安装minikube">4、安装minikube</h5>
+<h3 id="4安装minikube">4、安装minikube</h3>
 <pre><code>curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 &amp;&amp; chmod +x minikube &amp;&amp; mv minikube /usr/local/bin/
 </code></pre>
 <pre><code>curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 &amp;&amp; chmod +x minikube
 
 install minikube /usr/local/bin
 </code></pre>
-<h5 id="5安装docker">5、安装docker</h5>
+<h3 id="5安装docker">5、安装docker</h3>
 <p><a href="docker.html">docker安装</a></p>
-<pre><code>curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-
-systemctl start docker
-systemctl enable docker
-</code></pre>
-<h5 id="6安装kubelet">6、安装kubelet</h5>
+<p>安装步骤统一见 <a href="docker.html">Docker Engine</a>。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。</p>
+<h3 id="6安装kubelet">6、安装kubelet</h3>
 <pre><code>cat &lt;&lt;EOF &gt; /etc/yum.repos.d/kubernetes.repo
 [kubernetes]
 name=Kubernetes
@@ -3588,7 +3570,7 @@ yum install -y kubectl
 systemctl start kubelet
 systemctl enable kubelet
 </code></pre>
-<h5 id="7不依赖虚拟机模拟启动">7、不依赖虚拟机模拟启动</h5>
+<h3 id="7不依赖虚拟机模拟启动">7、不依赖虚拟机模拟启动</h3>
 <blockquote>
 <p>执行下面命令会自动安装kubeadm、kubelet两个软件</p>
 <p>在拉取镜像时会访问<a href="https://k8s.gcr.io/v2/%E5%A4%B1%E8%B4%A5%EF%BC%8C%E9%9C%80%E8%A6%81%E7%BF%BB%E5%A2%99" target="_blank">https://k8s.gcr.io/v2/失败，需要翻墙</a></p>
@@ -3623,7 +3605,7 @@ systemctl enable kubelet
 * Done! kubectl is now configured to use "minikube"
 * For best results, install kubectl: https://kubernetes.io/docs/tasks/tools/install-kubectl/
 </code></pre>
-<h5 id="8执行下面命令先拉去镜像可选">8、执行下面命令先拉去镜像（可选）</h5>
+<h3 id="8执行下面命令先拉去镜像可选">8、执行下面命令先拉去镜像（可选）</h3>
 <pre><code>kubeadm config images list
 kubeadm config images pull --kubernetes-version v1.15.0 --image-repository registry.cn-hangzhou.aliyuncs.com/hlyani
 </code></pre>
@@ -3637,10 +3619,10 @@ registry.cn-hangzhou.aliyuncs.com/hlyani/coredns                   1.3.1        
 registry.cn-hangzhou.aliyuncs.com/hlyani/etcd                      3.3.10              2c4adeb21b4f        6 months ago        258MB
 registry.cn-hangzhou.aliyuncs.com/hlyani/pause                     3.1                 da86e6ba6ca1        18 months ago       742kB
 </code></pre>
-<h5 id="9查看init-defaults">9、查看init-defaults</h5>
+<h3 id="9查看init-defaults">9、查看init-defaults</h3>
 <pre><code>kubeadm config print init-defaults 
 </code></pre>
-<h5 id="10清除部署可选">10、清除部署（可选）</h5>
+<h3 id="10清除部署可选">10、清除部署（可选）</h3>
 <pre><code>minikube delete
 </code></pre>
 <pre><code>[preflight] Running pre-flight checks
@@ -3662,13 +3644,13 @@ to reset your system's IPVS tables.
 The reset process does not clean your kubeconfig files and you must remove them manually.
 Please, check the contents of the $HOME/.kube/config file.
 </code></pre>
-<h5 id="11让kubectl使用minikube的配置文件">11、让kubectl使用minikube的配置文件</h5>
+<h3 id="11让kubectl使用minikube的配置文件">11、让kubectl使用minikube的配置文件</h3>
 <pre><code>kubectl config use-context minikube 
 </code></pre>
-<h5 id="12dashboard">12、dashboard</h5>
+<h3 id="12dashboard">12、dashboard</h3>
 <pre><code>minikube dashboard --url
 </code></pre>
-<h5 id="13测试部署nginx">13、测试，部署nginx</h5>
+<h3 id="13测试部署nginx">13、测试，部署nginx</h3>
 <pre><code> kubectl run hello --image=nginx --port=80
  kubectl expose deployment hello --type=NodePort
  #kubectl expose deployment hello --port=80 --type=LoadBalancer
@@ -3676,7 +3658,7 @@ Please, check the contents of the $HOME/.kube/config file.
  kubectl get pod
  curl $(minikube service hello --url)
 </code></pre>
-<h5 id="14其他">14、其他</h5>
+<h3 id="14其他">14、其他</h3>
 <pre><code>minikube有一个强大的子命令叫做addons，它可以在kubernetes中安装插件（addon）。这里所说的插件，就是部署在Kubernetes中的Deploymen或者Daemonset。
 
 Kubernetes在设计上有一个特别有意思的地方，就是它的很多扩展功能，甚至于基础功能也可以部署在Kubernetes中，比如网络插件、DNS插件等。安装这些插件的时候， 就是用kubectl命令，直接在kubernetes中部署。
@@ -3686,7 +3668,7 @@ minikube addons disable XXX
 minikube addons enable  XXX
 </code></pre>
 <h2 id="四使用kubeadm安装">四、使用kubeadm安装</h2>
-<h5 id="1安装kubeadm-kubelet-和-kubect">1、安装kubeadm, kubelet 和 kubect</h5>
+<h3 id="1安装kubeadm-kubelet-和-kubect">1、安装kubeadm, kubelet 和 kubect</h3>
 <ul>
 <li><code>kubeadm</code>: the command to bootstrap the cluster.</li>
 <li><code>kubelet</code>: the component that runs on all of the machines in your cluster and does things like starting pods and containers.</li>
@@ -3709,14 +3691,14 @@ yum install -y kubectl kubeadm kubelet
 systemctl start kubelet
 systemctl enable kubelet
 </code></pre>
-<h5 id="2由于绕过了iptables而导致路由错误的问题">2、由于绕过了iptables而导致路由错误的问题。</h5>
+<h3 id="2由于绕过了iptables而导致路由错误的问题">2、由于绕过了iptables而导致路由错误的问题。</h3>
 <pre><code>cat &lt;&lt;EOF &gt;  /etc/sysctl.d/k8s.conf
 net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 EOF
 sysctl --system
 </code></pre>
-<h5 id="3禁用交换分区和禁用防火墙">3、禁用交换分区和禁用防火墙</h5>
+<h3 id="3禁用交换分区和禁用防火墙">3、禁用交换分区和禁用防火墙</h3>
 <pre><code>swapoff -a
 sed -i 's/.*swap.*/#&amp;/' /etc/fstab
 
@@ -3726,14 +3708,10 @@ sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
 systemctl stop firewalld
 systemctl disable firewalld
 </code></pre>
-<h5 id="4安装docker">4、安装docker</h5>
+<h3 id="4安装docker">4、安装docker</h3>
 <p><a href="docker.html">docker安装</a></p>
-<pre><code>curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
-
-systemctl start docker
-systemctl enable docker
-</code></pre>
-<h5 id="5使用kubeadm开始安装">5、使用kubeadm开始安装</h5>
+<p>安装步骤统一见 <a href="docker.html">Docker Engine</a>。本节面向依赖 Docker 的旧 Kubernetes，其他版本先确认所需容器运行时。</p>
+<h3 id="5使用kubeadm开始安装">5、使用kubeadm开始安装</h3>
 <p><code>kubeadm.yaml</code></p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">kubeadm.k8s.io/v1alpha1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">MasterConfiguration</span>
@@ -3766,7 +3744,7 @@ Then you can join any number of worker nodes by running the following on each as
 kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" \
     --discovery-token-ca-cert-hash sha256:16bf000d7f9ce90f932f13747727e9795eac8babe901f7fae5842347a661d67a 
 </code></pre>
-<h5 id="6安装网络插件">6、安装网络插件</h5>
+<h3 id="6安装网络插件">6、安装网络插件</h3>
 <pre><code>kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/v0.10.0/Documentation/kube-flannel.yml
 </code></pre>
 <pre><code>kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/62e44c867a2846fefb68bd5f178daf4da3095ccb/Documentation/kube-flannel.yml
@@ -3779,7 +3757,7 @@ kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}"
 </code></pre>
 <pre><code>kubectl apply -f https://docs.projectcalico.org/v3.7/manifests/calico.yaml
 </code></pre>
-<h5 id="7添加node节点">7、添加node节点</h5>
+<h3 id="7添加node节点">7、添加node节点</h3>
 <pre><code>kubeadm join 192.168.1.10:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" \
     --discovery-token-ca-cert-hash sha256:16bf000d7f9ce90f932f13747727e9795eac8babe901f7fae5842347a661d67a 
 </code></pre>
@@ -3790,7 +3768,7 @@ openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outfor
 
 kubeadm join --token &lt;token&gt; &lt;master-ip&gt;:&lt;master-port&gt; --discovery-token-ca-cert-hash sha256:&lt;hash&gt;
 </code></pre>
-<h5 id="8安装dashboard">8、安装dashboard</h5>
+<h3 id="8安装dashboard">8、安装dashboard</h3>
 <p><a href="https://github.com/kubernetes/dashboard" target="_blank">https://github.com/kubernetes/dashboard</a></p>
 <p><a href="https://github.com/kubernetes-retired/heapster" target="_blank">https://github.com/kubernetes-retired/heapster</a></p>
 <pre><code>git clone https://github.com/kubernetes-retired/heapster.git
@@ -3811,7 +3789,7 @@ spec:
       targetPort: 8443
   type: NodePort
 </code></pre>
-<h6 id="修改">修改</h6>
+<h4 id="修改">修改</h4>
 <pre><code>kubectl edit service -n kube-system kubernetes-dashboard
 </code></pre>
 <p><a href="https://github.com/kubernetes/dashboard/wiki/Creating-sample-user" target="_blank">https://github.com/kubernetes/dashboard/wiki/Creating-sample-user</a></p>
@@ -3839,7 +3817,7 @@ subjects:
 kubectl apply -f dashboard-admin-user.yaml
 kubectl -n kube-system describe secret $(kubectl -n kube-system get secret | grep admin-user | awk '{print $1}')
 </code></pre>
-<h5 id="9失败清理环境">9、失败清理环境</h5>
+<h3 id="9失败清理环境">9、失败清理环境</h3>
 <pre><code>rm -rf /var/lib/etcd/*
 rm -rf /var/lib/kubelet/*
 rm -rf /etc/kubernetes/*
@@ -3850,7 +3828,7 @@ kubeadm reset -f
 iptables -F &amp;&amp; iptables -t nat -F &amp;&amp; iptables -t mangle -F &amp;&amp; iptables -X
 </code></pre>
 <h2 id="五faq">五、FAQ</h2>
-<h4 id="1warning--volumeresizefailed--13m-----------------volume_expand--error-expanding-volume-defaultdata-mariadb-master-0-of-plugin-kubernetesiorbd-rbd-info-failed-error-exit-status-127">1、Warning  VolumeResizeFailed  13m                 volume_expand  error expanding volume "default/data-mariadb-master-0" of plugin "kubernetes.io/rbd": rbd info failed, error: exit status 127</h4>
+<h3 id="1warning--volumeresizefailed--13m-----------------volume_expand--error-expanding-volume-defaultdata-mariadb-master-0-of-plugin-kubernetesiorbd-rbd-info-failed-error-exit-status-127">1、Warning  VolumeResizeFailed  13m                 volume_expand  error expanding volume "default/data-mariadb-master-0" of plugin "kubernetes.io/rbd": rbd info failed, error: exit status 127</h3>
 <blockquote>
 <p>扩容pvc时失败问题</p>
 </blockquote>
@@ -3921,7 +3899,7 @@ kubectl cp /etc/ceph/ceph.conf --namespace kube-system kube-controller-manager-n
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 1.15 / 1.17 部署","level":"1.26.1","depth":2,"next":{"title":"Ceph RBD / CephFS 旧版驱动","level":"1.26.2","depth":2,"path":"notes/docker/k8s_ceph_legacy.md","ref":"notes/docker/k8s_ceph_legacy.md","articles":[]},"previous":{"title":"GitHub Pages 发布","level":"1.25.2","depth":2,"path":"notes/other/github_pages.md","ref":"notes/other/github_pages.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_deploy.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 1.15 / 1.17 部署","level":"1.26.1","depth":2,"next":{"title":"Ceph RBD / CephFS 旧版驱动","level":"1.26.2","depth":2,"path":"notes/docker/k8s_ceph_legacy.md","ref":"notes/docker/k8s_ceph_legacy.md","articles":[]},"previous":{"title":"GitHub Pages 发布","level":"1.25.2","depth":2,"path":"notes/other/github_pages.md","ref":"notes/other/github_pages.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_deploy.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3952,7 +3930,7 @@ kubectl cp /etc/ceph/ceph.conf --namespace kube-system kube-controller-manager-n
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

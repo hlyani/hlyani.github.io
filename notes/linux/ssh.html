@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="ssh-相关">ssh 相关</h1>
+<p>连接中断先区分空闲超时与认证失败。用 <code>ssh -G 主机别名</code> 检查最终生效的主机、端口和保活选项。主机指纹变化时先通过可信渠道核验。端口转发另见<a href="ssh_forwading.html">SSH 转发</a>。</p>
 <h2 id="连接保活">连接保活</h2>
 <p>仅某个目标频繁掉线时，先在客户端试验。<code>ServerAliveInterval</code> 设置发送探测的间隔，<code>ServerAliveCountMax</code> 限制连续无响应次数。</p>
 <pre><code class="lang-bash">ssh <span class="hljs-attr">-o</span> ServerAliveInterval=30 <span class="hljs-attr">-o</span> ServerAliveCountMax=3 user@example.com
@@ -3354,7 +3355,7 @@ session    required     pam_mkhomedir.so
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"next":{"title":"SSH 端口转发","level":"1.11.2","depth":2,"path":"notes/linux/ssh_forwading.md","ref":"notes/linux/ssh_forwading.md","articles":[]},"previous":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssh.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"next":{"title":"SSH 端口转发","level":"1.11.2","depth":2,"path":"notes/linux/ssh_forwading.md","ref":"notes/linux/ssh_forwading.md","articles":[]},"previous":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssh.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3385,7 +3386,7 @@ session    required     pam_mkhomedir.so
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

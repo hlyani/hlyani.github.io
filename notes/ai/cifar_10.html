@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,20 +3198,18 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="cifar-10-相关">cifar-10 相关</h1>
-<blockquote>
-<p>该数据集共有60000张彩色图像，这些图像是32*32，分为10个类，每类60000张图。这里面有50000张用于训练，构成了5个训练批，每一批10000张图；另外10000用于测试，单独构成一批。测试批的数据里，取自10类中的每一类，每一类随机取1000张。抽剩下的就随机排列组成了训练批。注意一个训练批中的各类图像并不一定数量相同，总的来看训练批，每一类都有5000张图。</p>
-</blockquote>
-<p><a href="https://www.cnblogs.com/Jerry-Dong/p/8109938.html" target="_blank">cifa-10简介</a></p>
-<p><a href="http://www.cs.toronto.edu/~kriz/cifar.html" target="_blank">cifa-10官网</a></p>
+<p>CIFAR-10 共 60,000 张 32 × 32 的 RGB 图像，分为 10 类，每类 6,000 张。训练集有 50,000 张，分成 5 批。测试集有 10,000 张，每类 1,000 张。加载后先看训练集和测试集的第一维，再核对图像通道顺序。</p>
+<p><a href="https://www.cnblogs.com/Jerry-Dong/p/8109938.html" target="_blank">CIFAR-10简介</a></p>
+<p><a href="https://www.cs.toronto.edu/~kriz/cifar.html" target="_blank">CIFAR-10官网</a></p>
 <p><a href="https://blog.csdn.net/nima1994/article/details/79910597" target="_blank">keras离线下载cifar数据集</a></p>
-<h5 id="1下载cifar-10">1、下载cifar-10</h5>
+<h2 id="1下载cifar-10">1、下载cifar-10</h2>
 <pre><code>wget https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
 
 通过源码keras\utils\data_utils.py可以看到下载后的文件保存至~/.keras/datasets/"fname".tar.gz。
 
 可以借助第三方工具下载数据集，然后（对于Windows）移动到C:\Users\你的用户名\.keras\datasets目录下，并改名（包括后缀名）为cifar-10-batches-py.tar.gz。
 </code></pre>
-<h5 id="2相关代码">2、相关代码</h5>
+<h2 id="2相关代码">2、相关代码</h2>
 <pre><code>from keras.datasets import cifar10
 
 (x_train, y_train), (x_test, y_test) = cifar10.load_data()
@@ -3299,7 +3297,7 @@ plt.show()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"cifar-10","level":"1.8.9","depth":2,"next":{"title":"Darknet to Caffe","level":"1.8.10","depth":2,"path":"notes/ai/darknet_to_caffe.md","ref":"notes/ai/darknet_to_caffe.md","articles":[]},"previous":{"title":"tensorflow 和 keras","level":"1.8.8","depth":2,"path":"notes/ai/tensorflow_and_keras.md","ref":"notes/ai/tensorflow_and_keras.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/cifar_10.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"cifar-10","level":"1.8.9","depth":2,"next":{"title":"Darknet to Caffe","level":"1.8.10","depth":2,"path":"notes/ai/darknet_to_caffe.md","ref":"notes/ai/darknet_to_caffe.md","articles":[]},"previous":{"title":"tensorflow 和 keras","level":"1.8.8","depth":2,"path":"notes/ai/tensorflow_and_keras.md","ref":"notes/ai/tensorflow_and_keras.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/cifar_10.md","mtime":"2026-12-26T03:45:10.882Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3330,7 +3328,7 @@ plt.show()
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

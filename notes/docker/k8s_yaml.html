@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,42 +3198,47 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="k8s-yaml">K8S Yaml</h1>
-<h2 id="test">test</h2>
-<pre><code>cat &lt;&lt;EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: test-deployment
-spec:
-  selector:
-    matchLabels:
-      app: nginx
-  replicas: 1
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
---- 
-apiVersion: v1
-kind: Service
-metadata:
-  name: test-service
-spec:
-  selector: 
-    app: nginx
-  type: NodePort  
-  ports:
-    - port: 80
-      targetPort: 80
-      nodePort: 32000
-EOF
+<p>本页同时包含独立清单、Helm 模板和命令行片段。独立 YAML 可先用 <code>kubectl apply --dry-run=client -f 文件名</code> 检查，含模板表达式的片段要先在对应的 <a href="helm.html">Chart</a> 中渲染。客户端检查无法验证实际集群的准入策略。</p>
+<h2 id="nginx-与-service-最小示例">NGINX 与 Service 最小示例</h2>
+<p>先在隔离的测试命名空间验证标签和端口，再使用下一节带亲和性和配置挂载的 Deployment。保存为 <code>nginx-test.yaml</code>，默认只创建集群内的 Service。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">test-deployment</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-test</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-test</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+          <span class="hljs-attr">image:</span> <span class="hljs-string">nginx:stable-alpine</span>
+          <span class="hljs-attr">ports:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">80</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">test-service</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">nginx-test</span>
+  <span class="hljs-attr">ports:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
+      <span class="hljs-attr">targetPort:</span> <span class="hljs-number">80</span>
 </code></pre>
+<pre><code class="lang-bash">kubectl apply <span class="hljs-attr">--dry-run</span>=server <span class="hljs-attr">-f</span> nginx-test.yaml
+kubectl apply <span class="hljs-attr">-f</span> nginx-test.yaml
+kubectl rollout status deployment/test-deployment <span class="hljs-attr">--timeout</span>=90s
+kubectl get endpointslices <span class="hljs-attr">-l</span> kubernetes.io/service-name=test-service
+kubectl port-forward svc/test-service 18080:80
+</code></pre>
+<p>另开终端执行 <code>curl -I http://127.0.0.1:18080/</code>，预期返回 200。端口转发只检查目标 Pod 的响应，Service 转发还应从集群内部请求 <code>http://test-service/</code>。结束后停止转发，仅在确认这些资源由本次新建时使用 <code>kubectl delete -f nginx-test.yaml</code> 清理。</p>
 <h2 id="deployment">Deployment</h2>
 <p>这是包含节点选择、亲和性和配置挂载的示例。先在 <code>test-deployment</code> 命名空间准备 <code>service-account-sa</code>、<code>config-demo</code> 和 <code>dnsmasq-config</code>，并核对节点标签。HTTP 就绪检查和 TCP 存活检查都使用 Nginx 的 80 端口。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
@@ -3468,40 +3473,15 @@ EOF
 </code></pre>
 <p>保存为 <code>cronjob.yaml</code>，在测试命名空间先运行 <code>kubectl apply --dry-run=server -f cronjob.yaml</code>。实际创建后用 <code>kubectl get cronjob,jobs</code> 检查调度结果，测试完删除本例 CronJob。参见 <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/" target="_blank">CronJob 调度语法</a>。</p>
 <p>下面是旧环境下挂载 kubeconfig 的例子，需要自备镜像和 Secret。实际应用优先使用最小权限的 ServiceAccount。</p>
-<pre><code>kubectl apply -f - &lt;&lt;EOF
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: hpa-cronjob
-  namespace: hpa
-spec:
-  schedule: "* * * * *"
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-          - name: hpa-cronjob
-            image: image.ac.com:5000/k8s/kubectl:v1.26.8
-            command:
-            - "/bin/sh"
-            - "-c"
-            - "kubectl get no"
-            volumeMounts:
-            - name: kubeconfig
-              mountPath: /root/.kube/config
-              subPath: config
-          volumes:
-          - name: kubeconfig
-            secret:
-              secretName: hpa-kubeconfig
-          restartPolicy: OnFailure
-EOF
-</code></pre>
-<blockquote>
-<p>schedule: "0 8-9 * * *"  # 每天的 8:00 AM 和 9:00 AM 执行
-schedule: "0,59 8-10 * * *"  # 每小时的第 0 分钟和第 59 分钟，执行一次</p>
-</blockquote>
+<h3 id="调度和保留策略">调度和保留策略</h3>
+<ul>
+<li><code>0 8-9 * * *</code> 在调度时区的每天 8 点、9 点执行。<code>0,59 8-10 * * *</code> 在 8、9、10 点的第 0 和 59 分钟触发。</li>
+<li><code>spec.concurrencyPolicy</code> 只控制同一 CronJob 的任务。<code>Allow</code> 允许重叠，<code>Forbid</code> 在上次仍运行时跳过，<code>Replace</code> 用新任务替代旧任务。</li>
+<li>在 <code>spec.jobTemplate.spec</code> 中用 <code>backoffLimit</code> 限制失败重试，用 <code>activeDeadlineSeconds</code> 限制 Job 的运行时间。</li>
+<li><code>successfulJobsHistoryLimit</code> 和 <code>failedJobsHistoryLimit</code> 分别保留成功及失败的 Job。设成 0 会清掉对应历史。参见 <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/" target="_blank">CronJob 文档</a>。</li>
+</ul>
+<h3 id="让任务查询节点">让任务查询节点</h3>
+<p>如果确实要周期性列出节点，先准备下文的 <code>node-reader</code> 身份和绑定。将上述 CronJob 放到 <code>hpa</code> 命名空间，给 Pod 模板的 <code>spec</code> 设置 <code>serviceAccountName: node-reader</code>，将容器换成包含 kubectl 的受信镜像，命令换成 <code>["kubectl", "get", "nodes"]</code>。用 <a href="k8s_use.html">任务排查步骤</a> 验证。</p>
 <h2 id="configmap">ConfigMap</h2>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
@@ -3537,121 +3517,52 @@ data:
   #!/bin/sh
   echo "hl" &gt; /tmp/yani
 </code></pre>
-<h2 id="clusterrolebinding">ClusterRoleBinding</h2>
-<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
-<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRoleBinding</span>
-<span class="hljs-attr">metadata:</span>
-  <span class="hljs-attr">name:</span> <span class="hljs-string">cluster-role-crb</span>
-<span class="hljs-attr">roleRef:</span>
-  <span class="hljs-attr">apiGroup:</span> <span class="hljs-string">rbac.authorization.k8s.io</span>
-  <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
-  <span class="hljs-attr">name:</span> <span class="hljs-string">cluster-role-cr</span>
-<span class="hljs-attr">subjects:</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
-    <span class="hljs-attr">name:</span> <span class="hljs-string">service-account-sa</span>
-    <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
-</code></pre>
-<h2 id="clusterrole">ClusterRole</h2>
-<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
-<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
-<span class="hljs-attr">metadata:</span>
-  <span class="hljs-attr">name:</span> <span class="hljs-string">cluster-role-cr</span>
-<span class="hljs-attr">rules:</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">""</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">pods</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/logs</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/status</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/binding</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">bindings</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">nodes</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">events</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">services</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">namespaces</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">configmaps</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">secrets</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">serviceaccounts</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">resourcequotas</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">replicationcontrollers</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">persistentvolumes</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">persistentvolumeclaims</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"apps"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">replicasets</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">statefulsets</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">deployments</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">daemonsets</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"storage.k8s.io"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">storageclasses</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">volumeattachments</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">csinodes</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">csidrivers</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">csistoragecapacities</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"policy"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">poddisruptionbudgets</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"k8s.io"</span>, <span class="hljs-string">"events.k8s.io"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">priorityclasses</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">events</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"node"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">runtimeclasses</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"coordination.k8s.io"</span>]
-    <span class="hljs-attr">resources:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">leases</span>
-    <span class="hljs-attr">verbs:</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
-      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
-</code></pre>
 <h2 id="serviceaccount">ServiceAccount</h2>
+<p>两个示例各自独立。上文 Deployment 使用 <code>test-deployment</code> 命名空间中的 <code>service-account-sa</code>，不调用 API。查询节点的 CronJob 使用 <code>hpa</code> 命名空间中的 <code>node-reader</code>。先确认对应命名空间存在，仅创建实际需要的对象。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
 <span class="hljs-attr">metadata:</span>
   <span class="hljs-attr">name:</span> <span class="hljs-string">service-account-sa</span>
-  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">test-deployment</span>
+<span class="hljs-attr">automountServiceAccountToken:</span> <span class="hljs-literal">false</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">node-reader</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">hpa</span>
 </code></pre>
+<h2 id="clusterrole">ClusterRole</h2>
+<p>只给 <code>kubectl get nodes</code> 所需的列表权限。需要调度 Pod、更新绑定或维护租约的完整示例单独放在 <a href="kube-scheduler.html">自定义调度器</a>。普通任务不需要继承调度器的写权限。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">demo-node-reader</span>
+<span class="hljs-attr">rules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">""</span>]
+    <span class="hljs-attr">resources:</span> [<span class="hljs-string">"nodes"</span>]
+    <span class="hljs-attr">verbs:</span> [<span class="hljs-string">"list"</span>]
+</code></pre>
+<h2 id="clusterrolebinding">ClusterRoleBinding</h2>
+<p>节点是集群级资源。只有确认业务确实需要查看节点列表时才创建以下绑定。普通的命名空间内访问优先考虑 Role 和 RoleBinding。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRoleBinding</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">demo-node-reader</span>
+<span class="hljs-attr">roleRef:</span>
+  <span class="hljs-attr">apiGroup:</span> <span class="hljs-string">rbac.authorization.k8s.io</span>
+  <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">demo-node-reader</span>
+<span class="hljs-attr">subjects:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">node-reader</span>
+    <span class="hljs-attr">namespace:</span> <span class="hljs-string">hpa</span>
+</code></pre>
+<p>有身份模拟权限的管理员可以运行下面两条只读检查。若该身份没有其他授权，应分别得到 <code>yes</code>、<code>no</code>。测试结束后先删除本次创建的任务与绑定，再清理本次新建的角色和服务账号。</p>
+<pre><code class="lang-bash">kubectl auth can-i list nodes <span class="hljs-attr">--as</span>=system:serviceaccount:hpa:node-reader
+kubectl auth can-i delete nodes <span class="hljs-attr">--as</span>=system:serviceaccount:hpa:node-reader
+</code></pre>
+<p><a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/" target="_blank">RBAC 说明</a> · <a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/" target="_blank">为 Pod 配置服务账号</a></p>
 <h2 id="daemonset">DaemonSet</h2>
 <p>用每个节点一个 Pod 的方式查看容器内的 DNS 配置。只读取容器内的 <code>/etc/resolv.conf</code>，避免覆盖宿主机文件。在隔离的测试集群执行，完成后移除本例 DaemonSet。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
@@ -3848,22 +3759,16 @@ spec:
     <span class="hljs-attr">image:</span> <span class="hljs-string">docker.io/library/nginx:1.21.3</span>
 </code></pre>
 <h2 id="secret">Secret</h2>
-<pre><code>kubectl config view --raw &gt; kubeconfig.yaml
-cat kubeconfig.yaml | base64
-
-kubectl config view --raw|base64
-
-kubectl apply -f - &lt;&lt;EOF
-apiVersion: v1
-kind: Secret
-metadata:
-  name: hpa-kubeconfig
-  namespace: hpa
-type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
+<p>应用凭据使用独立的 Secret。不要把 <code>kubectl config view --raw</code> 的输出放进共享清单或日志，Base64 编码也无法隐藏内容。下面用虚构数据说明字段位置。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">example-settings</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">endpoint:</span> <span class="hljs-string">"https://example.invalid"</span>
 </code></pre>
+<p>如需查询集群 API，优先使用 <a href="#serviceaccount">ServiceAccount</a>。</p>
 <h2 id="servicemonitor">ServiceMonitor</h2>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">monitoring.coreos.com/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceMonitor</span>
@@ -4334,7 +4239,7 @@ data:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"next":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"previous":{"title":"日常操作、证书与排障","level":"1.13.2","depth":2,"path":"notes/docker/k8s_use.md","ref":"notes/docker/k8s_use.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_yaml.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"next":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"previous":{"title":"日常操作、证书与排障","level":"1.13.2","depth":2,"path":"notes/docker/k8s_use.md","ref":"notes/docker/k8s_use.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_yaml.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4365,7 +4270,7 @@ data:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

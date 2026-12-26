@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,16 +3197,39 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="alpine">alpine</h1>
-<p><a href="https://hub.docker.com/_/alpine" target="_blank">https://hub.docker.com/_/alpine</a></p>
-<pre><code>docker pull alpine:3.20.2
-docker pull python:alpine3.20
-docker pull golang:alpine3.20
+                                <h1 id="alpine-容器镜像">Alpine 容器镜像</h1>
+<h2 id="选择基础镜像">选择基础镜像</h2>
+<table>
+<thead>
+<tr>
+<th>镜像</th>
+<th>用途</th>
+<th>检查命令</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>alpine</code></td>
+<td>验证最小系统环境</td>
+<td><code>cat /etc/alpine-release</code></td>
+</tr>
+<tr>
+<td><code>python:alpine</code></td>
+<td>运行 Python</td>
+<td><code>python --version</code></td>
+</tr>
+<tr>
+<td><code>golang:alpine</code></td>
+<td>编译 Go 项目</td>
+<td><code>go version</code></td>
+</tr>
+</tbody></table>
+<p>原实验使用 <code>alpine:3.20.2</code>、<code>python:alpine3.20</code> 和 <code>golang:alpine3.20</code>。复现前核对标签是否仍可用。构建新镜像时记录具体版本和架构。</p>
+<h2 id="验证数据库客户端">验证数据库客户端</h2>
+<p>在一次性容器里先确认当前仓库提供的包和命令，避免把旧版 <code>mysql-client</code> 包名直接写死在 Dockerfile 里。</p>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">--rm</span> alpine sh <span class="hljs-attr">-ec</span> <span class="hljs-string">'cat /etc/alpine-release; apk add --no-cache mariadb-client; mariadb --version'</span>
 </code></pre>
-<pre><code>FROM alpine:3.14
-RUN apk add --no-cache mysql-client
-ENTRYPOINT ["mysql"]
-</code></pre>
+<p>成功时会显示系统版本和客户端版本，无需连接数据库。确认后将相同的镜像版本和安装命令写入构建文件，以 <code>ENTRYPOINT ["mariadb"]</code> 启动客户端。</p>
+<p><a href="https://hub.docker.com/_/alpine" target="_blank">Alpine 镜像标签</a> · <a href="../docker/docker.html">Docker 构建与运行</a></p>
 
                                 
                                 </section>
@@ -3248,7 +3271,7 @@ ENTRYPOINT ["mysql"]
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"alpine","level":"1.9.4","depth":2,"next":{"title":"kernel 内核编译","level":"1.9.5","depth":2,"path":"notes/linux/kernel_make.md","ref":"notes/linux/kernel_make.md","articles":[]},"previous":{"title":"crontabs 计划任务","level":"1.9.3","depth":2,"path":"notes/linux/crontabs.md","ref":"notes/linux/crontabs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/alpine.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"alpine","level":"1.9.4","depth":2,"next":{"title":"kernel 内核编译","level":"1.9.5","depth":2,"path":"notes/linux/kernel_make.md","ref":"notes/linux/kernel_make.md","articles":[]},"previous":{"title":"crontabs 计划任务","level":"1.9.3","depth":2,"path":"notes/linux/crontabs.md","ref":"notes/linux/crontabs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/alpine.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3279,7 +3302,7 @@ ENTRYPOINT ["mysql"]
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

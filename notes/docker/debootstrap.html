@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3282,17 +3282,7 @@ container# gcc -o hello -static -nostartfiles hello.c
 <pre><code>docker run --rm hello
 </code></pre>
 <h2 id="四多阶段编译">四、多阶段编译</h2>
-<pre><code>vim Dockerfile
-
-FROM ubuntu:16.04 AS buildstage
-RUN apt update &amp;&amp; apt install -y build-essential wget &amp;&amp; \
-    wget https://raw.githubusercontent.com/docker-library/hello-world/master/hello.c &amp;&amp; \
-    gcc -o hello -static -nostartfiles hello.c
-
-FROM scratch
-COPY --from=buildstage hello /
-CMD ["/hello"]
-</code></pre>
+<p>沿用上一节的多阶段 <code>Dockerfile</code>，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。</p>
 <pre><code>docker build --tag hello .
 </code></pre>
 <h2 id="五buildah">五、buildah</h2>
@@ -3302,17 +3292,7 @@ yum install -y buildah
 </code></pre>
 <pre><code>buildah images
 </code></pre>
-<pre><code>vim Dockerfile
-
-FROM ubuntu:16.04 AS buildstage
-RUN apt update &amp;&amp; apt install -y build-essential wget &amp;&amp; \
-    wget https://raw.githubusercontent.com/docker-library/hello-world/master/hello.c &amp;&amp; \
-    gcc -o hello -static -nostartfiles hello.c
-
-FROM scratch
-COPY --from=buildstage hello /
-CMD ["/hello"]
-</code></pre>
+<p>沿用上一节的多阶段 <code>Dockerfile</code>，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。</p>
 <pre><code>buildah bud -t test:latest ./
 </code></pre>
 <pre><code>buildah push cbd1566b3bbb dir:./b
@@ -3360,7 +3340,7 @@ CMD ["/hello"]
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"容器基础镜像构建","level":"1.12.10","depth":2,"next":{"title":"overlay2","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"previous":{"title":"容器交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/debootstrap.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"容器基础镜像构建","level":"1.12.10","depth":2,"next":{"title":"overlay2","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"previous":{"title":"容器交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/debootstrap.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3391,7 +3371,7 @@ CMD ["/hello"]
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

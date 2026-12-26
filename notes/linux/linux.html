@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="linux-相关">Linux 相关</h1>
-<h2 id="usual">usual</h2>
+<h2 id="网络地址主机记录与证书">网络地址、主机记录与证书</h2>
 <pre><code>ip addr add 192.168.1.100/24 dev eth0
 ip addr del 192.168.1.100/24 dev eth0
 </code></pre>
@@ -3208,9 +3208,7 @@ ip addr del 192.168.1.100/24 dev eth0
 </code></pre>
 <pre><code>kubectl completion bash
 </code></pre>
-<pre><code># 使用 openssl 命令来验证 ca.crt 是否有效
-openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
-</code></pre>
+<p>证书有效期和远端证书的查询命令见<a href="#%E6%9F%A5%E7%9C%8B%E8%AF%81%E4%B9%A6%E6%98%AF%E5%90%A6%E8%BF%87%E6%9C%9F">查看证书是否过期</a>。</p>
 <pre><code>pgrep -a python
 ps -efww|grep python
 </code></pre>
@@ -3220,7 +3218,7 @@ netstat -ntlp
 <pre><code>base64 -d /hl/ca.base64 &gt; /hl/ca.crt
 cat /hl/token|tr -d '\n'  &gt; token1
 </code></pre>
-<h2 id="skills">Skills</h2>
+<h2 id="操作技巧">操作技巧</h2>
 <pre><code># 清空文件
 &gt; access.log
 
@@ -3284,212 +3282,85 @@ ExecStart=/root/script/restart.sh
 WantedBy=default.target
 </code></pre>
 <h2 id="命令">命令</h2>
-<h3 id="一pigz">一、pigz</h3>
-<h6 id="1安装">1、安装</h6>
+<h3 id="pigz">pigz</h3>
+<h4 id="1安装">1、安装</h4>
 <pre><code>apt-get -y install pigz
 </code></pre>
-<h6 id="2压缩">2、压缩</h6>
+<h4 id="2压缩">2、压缩</h4>
 <pre><code>tar cvf - 目录名 | pigz -9 -p 24 &gt; file.tgz
 #pigz：用法-9是压缩比率比较大，-p是指定cpu的核数。
 tar cvf - /opt/hadoop-2.7.3.tar.gz | pigz -9 -p 4 &gt;hadoop-2.7.3.tgz
 </code></pre>
-<h6 id="3解压">3、解压</h6>
+<h4 id="3解压">3、解压</h4>
 <pre><code>pigz -d file.tgz
 tar -xf file
 #tar -xf --format=posix file
 </code></pre>
-<h3 id="二-sed">二 、sed</h3>
-<h6 id="1ip地址匹配替换">1、ip地址匹配替换</h6>
+<h3 id="sed">sed</h3>
+<h4 id="1ip地址匹配替换">1、ip地址匹配替换</h4>
 <pre><code>sed -i "s/presenter_server_ip=[0-9.]*/presenter_server_ip=${presenter_connect_ip}/g" ${cur_path}/presenterserver/${app_name}/config/config.conf
 </code></pre>
-<h6 id="2多段替换">2、多段替换</h6>
+<h4 id="2多段替换">2、多段替换</h4>
 <pre><code>sed -i -e "s#apk -U#sed -i 's+https://dl-cdn.alpinelinux.org+${NGINX}/alpine+g' /etc/apk/repositories \&amp;\&amp; apk -U#g" \
     -e "s#https://github.com/aquasecurity/trivy/releases/download#${NGINX}/kymoc_build/trivy#g" Dockerfile.dapper
 </code></pre>
-<h6 id="3匹配行前插入">3、匹配行前插入</h6>
+<h4 id="3匹配行前插入">3、匹配行前插入</h4>
 <pre><code>sed -i '/# Usage:/i\\\cp -rf kymoc /usr/local/bin/kymoc' test
 </code></pre>
-<h6 id="4匹配行后追加">4、匹配行后追加</h6>
+<h4 id="4匹配行后追加">4、匹配行后追加</h4>
 <pre><code>sed -i '/# Usage:/a\INSTALL_KYMOC_SKIP_DOWNLOAD=true' test
 </code></pre>
-<h6 id="5最后一行后添加">5、最后一行后添加</h6>
+<h4 id="5最后一行后添加">5、最后一行后添加</h4>
 <pre><code>sed  '$ahello'  1.txt
 </code></pre>
-<h6 id="6最后一行前插入">6、最后一行前插入</h6>
+<h4 id="6最后一行前插入">6、最后一行前插入</h4>
 <pre><code>sed '$ihello'  1.txt
 </code></pre>
-<h6 id="7删除文中行">7、删除文中行</h6>
+<h4 id="7删除文中行">7、删除文中行</h4>
 <pre><code>sed  '4d'  1.txt    #删除第四行
 </code></pre>
-<h6 id="8删除匹配行">8、删除匹配行</h6>
+<h4 id="8删除匹配行">8、删除匹配行</h4>
 <pre><code>sed  '/123/d'   1.txt   #删除匹配123的行
 </code></pre>
-<h6 id="9删除空行">9、删除空行</h6>
+<h4 id="9删除空行">9、删除空行</h4>
 <pre><code>sed  '/^$/d'    1.txt    #删除空行
 </code></pre>
-<h6 id="10获取磁盘大小">10、获取磁盘大小</h6>
+<h4 id="10获取磁盘大小">10、获取磁盘大小</h4>
 <pre><code>lsblk -ndb -o SIZE /dev/sda
 blockdev --getsize64 /dev/sda
 </code></pre>
-<h6 id="11shell-编译成二进制">11、shell 编译成二进制</h6>
+<h4 id="11shell-编译成二进制">11、shell 编译成二进制</h4>
 <pre><code> apt install -y shc gcc
  shc -f a.sh
  gcc -static a.sh.x.c
 </code></pre>
-<h6 id="12sshpass">12、sshpass</h6>
+<h4 id="12sshpass">12、sshpass</h4>
 <pre><code>apk add openssh sshpass
 sshpass -p qwe ssh -l root 192.168.0.33 "cat /etc/hosts"
 </code></pre>
-<h6 id="13gcc-打包静态库去除静态库中符号调试和debug信息">13、gcc 打包静态库，去除静态库中符号、调试和debug信息</h6>
+<h4 id="13gcc-打包静态库去除静态库中符号调试和debug信息">13、gcc 打包静态库，去除静态库中符号、调试和debug信息</h4>
 <pre><code>gcc hello.c -o hello -static
 strip hello
 </code></pre>
-<h6 id="14每三小时执行一次定时任务">14、每三小时执行一次定时任务</h6>
+<h4 id="14每三小时执行一次定时任务">14、每三小时执行一次定时任务</h4>
 <pre><code>crontab -l
 crontab -e
 0 */3 * * * docker restart samba
 </code></pre>
-<h3 id="三dd命令">三、dd命令</h3>
-<h6 id="1参数">1、参数</h6>
-<ul>
-<li>if=文件名：输入文件名，缺省为标准输入。即指定源文件。</li>
-<li>of=文件名：输出文件名，缺省为标准输出。即指定目的文件。</li>
-<li>ibs=bytes：一次读入bytes个字节，即指定一个块大小为bytes个字节。
-obs=bytes：一次输出bytes个字节，即指定一个块大小为bytes个字节。
-bs=bytes：同时设置读入/输出的块大小为bytes个字节。</li>
-<li>cbs=bytes：一次转换bytes个字节，即指定转换缓冲区大小。</li>
-<li>skip=blocks：从输入文件开头跳过blocks个块后再开始复制。</li>
-<li>seek=blocks：从输出文件开头跳过blocks个块后再开始复制。</li>
-<li>count=blocks：仅拷贝blocks个块，块大小等于ibs指定的字节数。</li>
-<li>conv=&lt;关键字&gt;，关键字可以有以下11种：<ul>
-<li>conversion：用指定的参数转换文件。</li>
-<li>ascii：转换ebcdic为ascii</li>
-<li>ebcdic：转换ascii为ebcdic</li>
-<li>ibm：转换ascii为alternate ebcdic</li>
-<li>block：把每一行转换为长度为cbs，不足部分用空格填充</li>
-<li>unblock：使每一行的长度都为cbs，不足部分用空格填充</li>
-<li>lcase：把大写字符转换为小写字符</li>
-<li>ucase：把小写字符转换为大写字符</li>
-<li>swab：交换输入的每对字节</li>
-<li>noerror：出错时不停止</li>
-<li>notrunc：不截短输出文件</li>
-<li>sync：将每个输入块填充到ibs个字节，不足部分用空（NUL）字符补齐。</li>
-</ul>
-</li>
-<li>--help：显示帮助信息</li>
-<li>--version：显示版本信息</li>
-</ul>
-<h6 id="1将本地的devhdb整盘备份到devhdd">1、将本地的/dev/hdb整盘备份到/dev/hdd</h6>
-<pre><code>dd if=/dev/hdb of=/dev/hdd
-</code></pre>
-<h6 id="2将devhdb全盘数据备份到指定路径image文件">2、将/dev/hdb全盘数据备份到指定路径image文件</h6>
-<pre><code>dd if=/dev/hdb of=/root/image
-</code></pre>
-<h6 id="3见备份文件恢复到指定盘">3、见备份文件恢复到指定盘</h6>
-<pre><code>dd if=/root/image of=/dev/hdb
-</code></pre>
-<h6 id="4备份devhdb全盘数据并利用gzip工具进行压缩保存到指定路径">4、备份/dev/hdb全盘数据，并利用gzip工具进行压缩。保存到指定路径</h6>
-<pre><code>dd if=/dev/hdb | gzip &gt; /root/image.gz
-</code></pre>
-<h6 id="5将压缩的备份文件恢复到指定盘">5、将压缩的备份文件恢复到指定盘</h6>
-<pre><code>gzip -dc /root/image.gz | dd of=/dev/hdb
-</code></pre>
-<h6 id="6备份与恢复mbr">6、备份与恢复MBR</h6>
-<blockquote>
-<p>备份磁盘开始的512个字节大小的MBR信息到指定文件</p>
-</blockquote>
-<pre><code>dd if=/dev/hda of=/root/image count=1 bs=512
-</code></pre>
-<blockquote>
-<p>count=1指仅拷贝一个块，bs=512指块大小为512字节。</p>
-</blockquote>
-<p>恢复，将备份的MBR信息写到磁盘的开始部分</p>
-<pre><code>dd if=/root/image of=/dev/hda
-</code></pre>
-<h6 id="7备份软盘">7、备份软盘</h6>
-<pre><code>dd if=/dev/fd0 of=disk.img count=1 bs=1440k
-</code></pre>
-<h6 id="8拷贝内存内容到硬盘">8、拷贝内存内容到硬盘</h6>
-<pre><code>dd if=/dev/mem of=/root/mem.bin bs=1024(块大小1k)
-</code></pre>
-<h6 id="9拷贝光盘内容到指定文件夹并保存为cdiso文件">9、拷贝光盘内容到指定文件夹，并保存为cd.iso文件</h6>
-<pre><code>dd if=/dev/cdrom of=/root/cs.iso
-</code></pre>
-<h6 id="10增加swap分区文件大小">10、增加swap分区文件大小</h6>
-<pre><code>1、创建一个大小为256M的文件
-dd if=/dev/zero of=/swapfile bs=1024 count=262144
-
-2、把这个文件变成swap文件
-mkswap /swapfile
-
-3、启用这个swap文件
-swapon /swapfile
-
-4、编辑/etc/fstab文件，使在每次开机时自动加载swap文件
-/swapfile swap swap default 0 0
-</code></pre>
-<h6 id="11销毁磁盘数据利用随机数据填充硬盘">11、销毁磁盘数据(利用随机数据填充硬盘)</h6>
-<pre><code>dd if=/dev/urandom of=/dev/hda1
-</code></pre>
-<h6 id="12测试硬盘读写速度">12、测试硬盘读写速度</h6>
-<blockquote>
-<p>通过以下两个命令输出的命令执行时间，可以计算出硬盘的读写速度。</p>
-</blockquote>
-<pre><code>dd if=/dev/zero bs=1024 count=1000000 of=/root/1Gb.file
-dd if=/root/1Gb.file bs=64k | dd of=/dev/null
-</code></pre>
-<h6 id="13devnull和devzero的区别">13、/dev/null和/dev/zero的区别</h6>
-<ul>
-<li>/dev/null：无底洞，是空设备，可以向它输入任何数据，通吃。</li>
-<li>/dev/zero：是一个输入设备，可以用它来初始化文件。该设备无穷尽的提供0，可以使用任何需要的数目。可以用于向设备或文件写入字符串0。</li>
-</ul>
-<pre><code>dd if=/dev/zero of=./test.txt bs=1k count=1
-
-#禁止标准输出
-rm -rf /proc/cpuinfo &gt;/dev/null
-
-#禁止标准错误
-rm -rf /proc/cpuinfo 2&gt;/dev/null
-
-#禁止标准输出和标准错误的输出
-rm -rf /proc/cpuinfo 2&gt;/dev/null &gt;/dev/null
-rm -rf /proc/cpuinfo &gt;/dev/null 2&gt;&amp;1
-</code></pre>
-<h6 id="14dd测试磁盘io">14、dd测试磁盘io</h6>
-<p><a href="https://www.xiaomastack.com/2015/01/09/dd%E5%91%BD%E4%BB%A4%E6%B5%8B%E8%AF%95%E7%A3%81%E7%9B%98io/" target="_blank">https://www.xiaomastack.com/2015/01/09/dd%E5%91%BD%E4%BB%A4%E6%B5%8B%E8%AF%95%E7%A3%81%E7%9B%98io/</a></p>
-<pre><code>dd if=/dev/zero of=out.file bs=512K count=2048 
-dd if=/dev/zero of=out.file bs=512K count=2048 oflag=direct 
-dd if=/dev/zero of=out.file bs=512K count=2048 oflag=dsync 
-dd if=/dev/zero of=out.file bs=512K count=2048 oflag=sync 
-dd if=/dev/zero of=out.file bs=512K count=2048 conv=fdatasync 
-dd if=/dev/zero of=out.file bs=512K count=2048 conv=fsync
-</code></pre>
-<p>​    1、大多数文件系统的默认I/O操作都是缓存I/O，数据会先被拷贝到操作系统内核的缓冲区中，然后才会从操作系统内核的缓冲区拷贝到应用程序的地址空间。dd命令不指定oflag或conv参数时默认使用缓存I/O</p>
-<p>​    2、用oflag=direct指定采用直接I/O操作。直接I/O的优点是通过减少操作系统内核缓冲区和应用程序地址空间的数据拷贝次数，降低了对文件读取和写入时所带来的CPU的使用以及内存带宽的占用。很明显，直接I/O会增加磁盘读写的次数</p>
-<p>​    3、用oflag=dsyns参数，dd在执行时每次都会进行同步写入操作，可能是最慢的一种方式了，因为基本上没有用到写缓存(write cache)</p>
-<p>​    4、用oflag=syns参数，与上者dsyns类似，但同时也对元数据（描述一个文件特征的系统数据，如访问权限、文件拥有者及文件数据块的分布信息等。）生效，dd在执行时每次都会进行数据和元数据的同步写入操作</p>
-<p>​    5、使用conv=fdatasync参数，dd命令执行到最后会真正执行一次“同步(sync)”操作，将所有还没有写入到磁盘的缓存内容写入磁盘，这样算出来的数度才是比较符合实际的</p>
-<p>​    6、使用conv=fsync参数，与上者fdatasync类似，但同时元数据也一同写入。 以上可以看出，因为测试数据还和当前的系统环境、系统负载、磁盘测试时磁盘已有的读写任务等有关，用dd命令测试磁盘时不一定是磁盘真实的读写速度。但是可以大致判断机器目前的磁盘读写速度</p>
-<h6 id="15磁盘修复">15、磁盘修复</h6>
-<pre><code>fsck.ext4 -y /dev/sda1
-xfs_repair /dev/sda1
-</code></pre>
-<h6 id="16扩容">16、扩容</h6>
-<pre><code>xfs_growfs /dev/mapper/centos-root
-resize2fs /dev/myVG/myLV
-</code></pre>
-<h3 id="四别名">四、别名</h3>
+<h3 id="dd-命令">dd 命令</h3>
+<p>整盘备份、镜像校验、块大小和同步写入的区别见 <a href="dd.html">dd 文件复制与磁盘镜像</a>。要给根分区扩容，先用 <code>findmnt /</code> 确认文件系统和逻辑卷，再看 <a href="lvm.html">LVM 扩容</a>。文件系统损坏时先保留副本，勿向故障盘写入。</p>
+<h3 id="别名">别名</h3>
 <pre><code>alias aming='pwd'
 unalias aming
 </code></pre>
-<h3 id="五">五、";","&amp;&amp;","||"</h3>
+<h3>";","&amp;&amp;","||"</h3>
 <pre><code>使用 ”;” 时，不管command1是否执行成功都会执行command2；
 
 使用 “&amp;&amp;” 时，只有command1执行成功后，command2才会执行，否则command2不执行；
 
 使用 “||” 时，command1执行成功后command2 不执行，否则去执行command2，总之command1和command2总有一条命令会执行。
 </code></pre>
-<h3 id="六proc">六、/proc</h3>
+<h3 id="proc">/proc</h3>
 <blockquote>
 <p>/proc 文件系统是一个伪的文件系统，就是说它是一个实际上不存在的目录，因而这是一
 个非常特殊的目录。它并不存在于某个磁盘上，而是由核心在内存中产生。这个目录用于提
@@ -3497,63 +3368,63 @@ unalias aming
 细的说明)。</p>
 </blockquote>
 <ol>
-<li><h5 id="procx">/proc/x</h5>
+<li><p><strong>/proc/x</strong></p>
 <p>关于进程x的信息目录，这一x是这一进程的标识号。每个进程在/proc 下有一个名为自
 己进程号的目录。</p>
 </li>
-<li><h5 id="proccpuinfo">/proc/cpuinfo</h5>
+<li><p><strong>/proc/cpuinfo</strong></p>
 <p>存放处理器( c p u )的信息，如c p u的类型、制造商、型号和性能等。</p>
 </li>
-<li><h5 id="procdevices">/proc/devices</h5>
+<li><p><strong>/proc/devices</strong></p>
 <p>当前运行的核心配置的设备驱动的列表。</p>
 </li>
-<li><h5 id="procdma">/proc/dma</h5>
+<li><p><strong>/proc/dma</strong></p>
 <p>显示当前使用的d m a通道。</p>
 </li>
-<li><h5 id="procfilesystems">/proc/filesystems</h5>
+<li><p><strong>/proc/filesystems</strong></p>
 <p>核心配置的文件系统信息。</p>
 </li>
-<li><h5 id="procinterrupts">/proc/interrupts</h5>
+<li><p><strong>/proc/interrupts</strong></p>
 <p>显示被占用的中断信息和占用者的信息，以及被占用的数量。</p>
 </li>
-<li><h5 id="procioports">/proc/ioports</h5>
+<li><p><strong>/proc/ioports</strong></p>
 <p>当前使用的i / o端口。</p>
 </li>
-<li><h5 id="prockcore">/proc/kcore</h5>
+<li><p><strong>/proc/kcore</strong></p>
 <p>系统物理内存映像。与物理内存大小完全一样，然而实际上没有占用这么多内存；它仅仅是在程序访问它时才被创建。(注意：除非你把它拷贝到什么地方，否则/proc 下没有任何东西占用任何磁盘空间。)</p>
 </li>
-<li><h5 id="prockmsg">/proc/kmsg</h5>
+<li><p><strong>/proc/kmsg</strong></p>
 <p>核心输出的消息。也会被送到s y s l o g。</p>
 </li>
-<li><h5 id="procksyms">/proc/ksyms</h5>
+<li><p><strong>/proc/ksyms</strong></p>
 <p>核心符号表。</p>
 </li>
-<li><h5 id="procloadavg">/proc/loadavg</h5>
+<li><p><strong>/proc/loadavg</strong></p>
 <p>系统“平均负载”； 3个没有意义的指示器指出系统当前的工作量。</p>
 </li>
-<li><h5 id="procmeminfo">/proc/meminfo</h5>
+<li><p><strong>/proc/meminfo</strong></p>
 <p>各种存储器使用信息，包括物理内存和交换分区( s w a p )。</p>
 </li>
-<li><h5 id="procmodules">/proc/modules</h5>
+<li><p><strong>/proc/modules</strong></p>
 <p>存放当前加载了哪些核心模块信息。</p>
 </li>
-<li><h5 id="procnet">/proc/net</h5>
+<li><p><strong>/proc/net</strong></p>
 <p>网络协议状态信息。</p>
 </li>
-<li><h5 id="procself">/proc/self</h5>
+<li><p><strong>/proc/self</strong></p>
 <p>存放到查看/proc 的程序的进程目录的符号连接。当2个进程查看/proc 时，这将会是不同的连接。这主要便于程序得到它自己的进程目录。</p>
 </li>
-<li><h5 id="procstat">/proc/stat</h5>
+<li><p><strong>/proc/stat</strong></p>
 <p>系统的不同状态，例如，系统启动后页面发生错误的次数。</p>
 </li>
-<li><h5 id="procuptime">/proc/uptime</h5>
+<li><p><strong>/proc/uptime</strong></p>
 <p>系统启动的时间长度。</p>
 </li>
-<li><h5 id="procversion">/proc/version</h5>
+<li><p><strong>/proc/version</strong></p>
 <p>核心版本</p>
 </li>
 </ol>
-<h3 id="七grep">七、grep</h3>
+<h3 id="grep">grep</h3>
 <ul>
 <li><p>-E ：开启扩展（Extend）的正则表达式。</p>
 </li>
@@ -3578,37 +3449,31 @@ unalias aming
 <li><p>-C  n：显示匹配到的字符串所在的行及其前后各n行，context</p>
 </li>
 </ul>
-<h6 id="1-a-显示匹配到的字符串所在的行及其后n行after">1、-A 显示匹配到的字符串所在的行及其后n行，after</h6>
+<h4 id="1-a-显示匹配到的字符串所在的行及其后n行after">1、-A 显示匹配到的字符串所在的行及其后n行，after</h4>
 <pre><code>grep -A 2 "core id" /proc/cpuinfo
 </code></pre>
-<h6 id="2-b-显示匹配到的字符串所在的行及其前n行before">2、-B 显示匹配到的字符串所在的行及其前n行，before</h6>
+<h4 id="2-b-显示匹配到的字符串所在的行及其前n行before">2、-B 显示匹配到的字符串所在的行及其前n行，before</h4>
 <pre><code>grep -B 2 "core id" /proc/cpuinfo
 </code></pre>
-<h6 id="3-c-显示匹配到的字符串所在的行及其前后n行context">3、-C 显示匹配到的字符串所在的行及其前后n行，context</h6>
+<h4 id="3-c-显示匹配到的字符串所在的行及其前后n行context">3、-C 显示匹配到的字符串所在的行及其前后n行，context</h4>
 <pre><code>grep -C 2 "core id" /proc/cpuinfo
 </code></pre>
-<h6 id="4grep--e-word1word2word3-filetxt">4、grep -E "word1|word2|word3" file.txt</h6>
-<h6 id="5egrep-rootbash-passwd">5、egrep '^root|bash$' passwd</h6>
-<h3 id="八tar-分卷压缩">八、tar 分卷压缩</h3>
-<pre><code>举例说明：
-要将目录logs打包压缩并分割成多个1M的文件，可以用下面的命令：
-tar cjf - logs/ |split -b 1m - logs.tar.bz2.
-完成后会产生下列文件：
-logs.tar.bz2.aa, logs.tar.bz2.ab, logs.tar.bz2.ac
-要解压的时候只要执行下面的命令就可以了：
-cat logs.tar.bz2.a* | tar xj
-
-再举例：
-要将文件test.pdf分包压缩成500 bytes的文件：
-tar czf - test.pdf | split -b 500 - test.tar.gz
-最后要提醒但是那两个"-"不要漏了，那是tar的ouput和split的input的参数。
-tar cjf - logs/ |split -b 1m - logs.tar.bz2.
-完成后会产生下列文件：
-logs.tar.bz2.aa, logs.tar.bz2.ab, logs.tar.bz2.ac
-要解压的时候只要执行下面的命令就可以了：
-cat logs.tar.bz2.a* | tar xj
+<h4 id="4匹配多个模式">4、匹配多个模式</h4>
+<pre><code class="lang-bash">grep <span class="hljs-attr">-E</span> <span class="hljs-string">'word1|word2|word3'</span> file.txt
+grep <span class="hljs-attr">-E</span> <span class="hljs-string">'^root|bash$'</span> /etc/passwd
 </code></pre>
-<h3 id="九修改用户名密码">九、修改用户名、密码</h3>
+<h3 id="tar-分卷压缩">tar 分卷压缩</h3>
+<p>在空的输出目录中操作，避免把上次遗留的分卷拼进新包。下例把 <code>logs/</code> 压缩后拆成 1 MiB 的分卷。先列出归档内容，确认分卷齐全、路径符合预期，再解到新目录。</p>
+<pre><code class="lang-bash">tar <span class="hljs-attr">-cjf</span> - logs/ | <span class="hljs-built_in">split</span> <span class="hljs-attr">-b</span> 1M - logs.tar.bz2.
+<span class="hljs-built_in">cat</span> logs.tar.bz2.* | tar <span class="hljs-attr">-tjf</span> -
+<span class="hljs-built_in">mkdir</span> restored-logs
+<span class="hljs-built_in">cat</span> logs.tar.bz2.* | tar <span class="hljs-attr">-xjf</span> - <span class="hljs-attr">-C</span> restored-logs
+</code></pre>
+<p>文件也能这样处理。以下两种分卷分别使用 500 字节和 100 MiB。还原 gzip 归档用 <code>tar -tzf -</code> 检查、<code>tar -xzf -</code> 解包。</p>
+<pre><code class="lang-bash">tar <span class="hljs-attr">-czf</span> - test.pdf | <span class="hljs-built_in">split</span> <span class="hljs-attr">-b</span> 500 - test.tar.gz.
+tar <span class="hljs-attr">-czf</span> - yolov3.om | <span class="hljs-built_in">split</span> <span class="hljs-attr">-b</span> 100M - yolov3.om_
+</code></pre>
+<h3 id="修改用户名密码">修改用户名、密码</h3>
 <pre><code>vim /etc/hostname
 vim /etc/hosts
 
@@ -3617,7 +3482,7 @@ vim /etc/shadow
 
 passwd {your_name}
 </code></pre>
-<h3 id="十linux快捷键">十、linux快捷键</h3>
+<h3 id="linux快捷键">linux快捷键</h3>
 <pre><code>ctrl + a  光标跳到行首
 ctrl + e  光标跳到行尾
 ctrl + b  光标左移一个字母
@@ -3632,11 +3497,11 @@ ctrl + d  删除光标所在字母
 esc + f   往右跳一个单词
 esc + b   往左跳一个单词
 </code></pre>
-<h3 id="十一网络吞吐量测试">十一、网络吞吐量测试</h3>
-<h6 id="1安装-1">1、安装</h6>
+<h3 id="网络吞吐量测试">网络吞吐量测试</h3>
+<h4 id="1安装-1">1、安装</h4>
 <pre><code>yum -y install iperf3
 </code></pre>
-<h6 id="2server执行192168212">2、Server执行(192.168.21.2)</h6>
+<h4 id="2server执行192168212">2、Server执行(192.168.21.2)</h4>
 <blockquote>
 <p>持续测试1个小时，每10秒打印一次输出结果   </p>
 <p>-J 以Json格式输出测试结果</p>
@@ -3647,61 +3512,49 @@ esc + b   往左跳一个单词
 </blockquote>
 <pre><code>iperf3 -s -p 5201 -i 10 -t 3600
 </code></pre>
-<h6 id="3client执行">3、Client执行</h6>
+<h4 id="3client执行">3、Client执行</h4>
 <pre><code>iperf3 -c 192.168.21.2 -p 5201
 </code></pre>
-<h3 id="十二python-环境切换">十二、Python 环境切换</h3>
-<pre><code>update-alternatives --install /usr/bin/python python /usr/bin/python2 100
-update-alternatives --install /usr/bin/python python /usr/bin/python3 150
-update-alternatives --config python
-</code></pre>
-<h3 id="十三永久修改-dns">十三、永久修改 DNS</h3>
+<h3 id="python-环境切换">Python 环境切换</h3>
+<p>在项目目录中运行 <code>python3 -m venv .venv</code>，通过 <code>.venv/bin/python -V</code> 核对版本。需要切换不同解释器时也可使用<a href="conda.html">Conda 环境</a>。保留系统工具依赖的 Python 路径。</p>
+<h3 id="永久修改-dns">永久修改 DNS</h3>
 <pre><code>vim /etc/systemd/resolved.conf
 [Resolve]
 DNS=119.29.29.29
 
 systemctl restart systemd-resolved
 </code></pre>
-<h3 id="十四内核模块自动加载">十四、内核模块自动加载</h3>
+<h3 id="内核模块自动加载">内核模块自动加载</h3>
 <pre><code>echo "test" &gt; /etc/modules-load.d/test.conf
 cp test.ko /lib/modules/4.19.37-rt19/kernel/
 </code></pre>
-<h3 id="十五缺少stdioh头文件">十五、缺少stdio.h头文件</h3>
+<h3 id="缺少stdioh头文件">缺少stdio.h头文件</h3>
 <pre><code>apt install -y build-essential
 </code></pre>
-<h3 id="十六c-多线性">十六、C 多线性</h3>
+<h3 id="c-多线程调试">C 多线程调试</h3>
 <blockquote>
 <p>-g gdb 调试</p>
 </blockquote>
 <pre><code>gcc server.c -g -o server -lpthread
 gdb ./server
 </code></pre>
-<h3 id="十七tar-拆分">十七、tar 拆分</h3>
-<blockquote>
-<p>-b     b、k、m 单位</p>
-<p>yolov3.om 可以是文件，也可以是目录</p>
-</blockquote>
-<pre><code>tar -zcvf - yolov3.om | split -b 100M - yolov3.om_
-
-cat yolov3.om_a* | tar -zxvf -
+<h3 id="获取当前时间">获取当前时间</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">date</span> <span class="hljs-string">'+%Y%m%d%H%M%S'</span>
 </code></pre>
-<h3 id="十八获取当前时间">十八、获取当前时间</h3>
-<pre><code>`date '+%Y%m%d%H%M%S'`
-</code></pre>
-<h3 id="十九tmux">十九、tmux</h3>
+<h3 id="tmux">tmux</h3>
 <pre><code>tmux ls
 tmux attach -t 0
 
 # 后台
 Ctrl+b d
-# 选则窗口
+# 选择会话
 Ctrl+b s
 # 水平拆分
 tmux split-window
-Ctrl+b %
-# 垂直拆分
-tmux split-window -h
 Ctrl+b "
+# 垂直拆分
+"tmux split-window -h
+Ctrl+b %
 #切换窗口 
 Ctrl+b 上下左右
 # 关闭窗口
@@ -3709,7 +3562,7 @@ Ctrl+b x
 # 全屏
 Ctrl+b z
 </code></pre>
-<h3 id="二十-shell-set">二十、 shell set</h3>
+<h3 id="shell-set">shell set</h3>
 <pre><code>set -o errexit/set -e
 </code></pre>
 <blockquote>
@@ -3730,50 +3583,40 @@ Ctrl+b z
 <blockquote>
 <p>禁用通配符的展开。</p>
 </blockquote>
-<h3 id="二十一卸载硬盘">二十一、卸载硬盘</h3>
-<blockquote>
-<p>umount: /hl: target is busy.</p>
-</blockquote>
-<h4 id="1强制卸载">1、强制卸载</h4>
-<pre><code>mount  -lf /hl/
-</code></pre>
-<h4 id="2使用fuser">2、使用fuser</h4>
-<pre><code>fuser -mv /hl/
-fuser -kv /hl/
-
-kill -9 PID
-</code></pre>
-<h3 id="二十二-指定目录压缩并删除源文件">二十二 、指定目录压缩，并删除源文件</h3>
+<h3 id="卸载硬盘">卸载硬盘</h3>
+<p>遇到 <code>target is busy</code>，先检查 <a href="linux_u.html">U 盘与挂载点占用</a>。例子中的 <code>/hl</code> 需要替换为实际挂载点。退出占用目录并正常停止写入后执行 <code>umount /hl</code>，用 <code>findmnt --mountpoint /hl</code> 复查。</p>
+<h3 id="指定目录压缩并删除源文件">指定目录压缩，并删除源文件</h3>
 <pre><code>tar --remove-files -zcf dist/aaa-${arch}.tar.gz -C bbb/ .
 </code></pre>
-<h3 id="二十三-curl">二十三 、curl</h3>
+<h3 id="curl">curl</h3>
 <pre><code>curl -LO http://xx.tar --progress-bar
 </code></pre>
-<h3 id="二十四bzip2">二十四、bzip2</h3>
+<h3 id="bzip2">bzip2</h3>
 <pre><code>docker save aaa:v1.0.0 aaa_v1.0.0_image_arm64.tar  
 bzip2 -z aaa_v1.0.0_image_arm64.tar.bz2
 
 ls aaa_v1.0.0_image_arm64.tar.bz2|xargs bzip2 -cd|docker load
 </code></pre>
-<h3 id="二十五获取窗口大小">二十五、获取窗口大小</h3>
+<h3 id="获取窗口大小">获取窗口大小</h3>
 <pre><code>stty size
 </code></pre>
-<h3 id="二十六jq">二十六、jq</h3>
+<h3 id="jq">jq</h3>
 <pre><code>wget https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
 </code></pre>
 <pre><code>chmod +x jq-linux-amd64
 mv jq-linux-amd64 /usr/bin/jq
 </code></pre>
-<pre><code>jq =  python -m json.tool
+<pre><code># 仅格式化 JSON 时，也可以用 Python
+python3 -m json.tool data.json
 </code></pre>
-<h3 id="二十七查看端口">二十七、查看端口</h3>
+<h3 id="查看端口">查看端口</h3>
 <pre><code>ss -tuln
 </code></pre>
 <pre><code>iptables -t nat -L -n -v
 </code></pre>
 <pre><code>netstat -tuln
 </code></pre>
-<h3 id="二十八查看证书是否过期">二十八、查看证书是否过期</h3>
+<h3 id="查看证书是否过期">查看证书是否过期</h3>
 <pre><code>openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
 </code></pre>
 <blockquote>
@@ -3782,7 +3625,7 @@ mv jq-linux-amd64 /usr/bin/jq
 </blockquote>
 <pre><code>openssl s_client -connect your-domain.com:443 -servername your-domain.com &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -dates
 </code></pre>
-<h3 id="二十九进程-id-及其启动命令">二十九、进程 ID 及其启动命令</h3>
+<h3 id="进程-id-及其启动命令">进程 ID 及其启动命令</h3>
 <pre><code>pgrep -a python
 </code></pre>
 <blockquote>
@@ -3821,14 +3664,14 @@ user      67890  12345  1 08:02 ?        00:00:10 python3 another_script.py
 <blockquote>
 <p>输入 <code>o</code> 然后输入 <code>COMMAND=python</code>，可以筛选与 Python 相关的进程。</p>
 </blockquote>
-<h3 id="三十-sublime-替换重复行">三十、 sublime 替换重复行</h3>
+<h3 id="sublime-替换重复行">sublime 替换重复行</h3>
 <pre><code>Ctrl+H
 
 ^(.+)$[\r\n](^\1$[\r\n]{0, 1})+
 
 \1\n
 </code></pre>
-<h3 id="三十一-清理内存缓存">三十一、 清理内存缓存</h3>
+<h3 id="清理内存缓存">清理内存缓存</h3>
 <pre><code>sync
 echo 3 &gt; /proc/sys/vm/drop_caches
 </code></pre>
@@ -3842,7 +3685,7 @@ echo 3 &gt; /proc/sys/vm/drop_caches
 </ul>
 </li>
 </ul>
-<h3 id="三十二nohup">三十二、nohup</h3>
+<h3 id="nohup">nohup</h3>
 <pre><code>local cmd="docker exec -t kubeasz ezctl add-node ${CLUSTER} ${ip}"
 local log="/tmp/add-node.log"
 
@@ -3850,38 +3693,38 @@ nohup $cmd &gt; $log 2&gt;&amp;1 &amp;
 
 tail -n +1 -f $log
 </code></pre>
-<h3 id="三十三dos2unix">三十三、dos2unix</h3>
+<h3 id="dos2unix">dos2unix</h3>
 <blockquote>
 <p>LF 或 CRLF</p>
 </blockquote>
 <pre><code>dos2unix filename
 </code></pre>
-<h3 id="三十四kill">三十四、kill</h3>
+<h3 id="kill">kill</h3>
 <pre><code>kill -HUP $(pgrep -f gunicorn)
 kill -USR2 1
 pkill -f gunicorn
 kill -9 $(pgrep python)
 </code></pre>
-<h3 id="三十五base64">三十五、base64</h3>
+<h3 id="base64">base64</h3>
 <pre><code>echo -n 'qwe'|base64 -w0|openssl rsautl -encrypt -pubin -inkey public.pem|base64 -w0
 </code></pre>
 <h3 id="linux系统启动过程">Linux系统启动过程</h3>
 <blockquote>
 <p>Linux系统的启动过程：内核引导、运行init、系统初始化、建立终端、用户登录系统</p>
 </blockquote>
-<h6 id="1内核引导">1、内核引导</h6>
+<h4 id="1内核引导">1、内核引导</h4>
 <blockquote>
 <p>当计算机打开电源后，首先是BIOS开机自检，按照BIOS中设置的设备的启动设备（通常是硬盘）来启动。操作系统接管软件后，首先读入/boot目录下的内核文件。</p>
 </blockquote>
 <pre><code>操作系统 -&gt; /boot
 </code></pre>
-<h6 id="2运行-init">2、运行 init</h6>
+<h4 id="2运行-init">2、运行 init</h4>
 <blockquote>
 <p>init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inintab。</p>
 </blockquote>
 <pre><code>操作系统 -&gt; /boot -&gt; init进程
 </code></pre>
-<h6 id="运行级别">运行级别</h6>
+<h4 id="运行级别">运行级别</h4>
 <blockquote>
 <p>许多程序需要开机启动。windows叫做“服务”（service）在linux叫做“守护进程”（daemon）。</p>
 <p>init进程的一大任务，就是去运行这些开机启动程序。</p>
@@ -3900,7 +3743,7 @@ kill -9 $(pgrep python)
 <li>运行级别5：x11控制台，登录后进入图形GUI模式</li>
 <li>运行级别6：系统正常关闭并重启，默认运行级别不能设为6，否则不能正常启动</li>
 </ul>
-<h6 id="3系统初始化">3、系统初始化</h6>
+<h4 id="3系统初始化">3、系统初始化</h4>
 <blockquote>
 <p>在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的终于脚本。</p>
 <p>它主要完成的工作有：激活交换分区，检查磁盘，加载硬件模块以及其它一些需要优先执行的任务。</p>
@@ -3912,11 +3755,11 @@ kill -9 $(pgrep python)
 </blockquote>
 <pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt;/etc/init.d
 </code></pre>
-<h6 id="4建立终端">4、建立终端</h6>
+<h4 id="4建立终端">4、建立终端</h4>
 <blockquote>
 <p>rc执行完毕后，返回init。这时基本系统环境已经设置好了，各种守护进程也已经启动了。init接下来会打开6个终端，以便用户登录系统。</p>
 </blockquote>
-<h6 id="5用户登录系统">5、用户登录系统</h6>
+<h4 id="5用户登录系统">5、用户登录系统</h4>
 <blockquote>
 <p>一般来说，用户的登录方式有三种：</p>
 </blockquote>
@@ -3925,10 +3768,10 @@ kill -9 $(pgrep python)
 <p>（3）图形界面登录</p>
 <pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录
 </code></pre>
-<h6 id="6图形模式与文字模式的切换方式">6、图形模式与文字模式的切换方式</h6>
+<h4 id="6图形模式与文字模式的切换方式">6、图形模式与文字模式的切换方式</h4>
 <pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录 -&gt; Login shell
 </code></pre>
-<h6 id="7linux-关机">7、Linux 关机</h6>
+<h4 id="7linux-关机">7、Linux 关机</h4>
 <pre><code>正确的关机流程为：sync &gt; shutdown &gt; reboot &gt; halt
 </code></pre>
 
@@ -3972,7 +3815,7 @@ kill -9 $(pgrep python)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 常用命令","level":"1.9.1","depth":2,"next":{"title":"systemd","level":"1.9.2","depth":2,"path":"notes/linux/systemd.md","ref":"notes/linux/systemd.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 常用命令","level":"1.9.1","depth":2,"next":{"title":"systemd","level":"1.9.2","depth":2,"path":"notes/linux/systemd.md","ref":"notes/linux/systemd.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4003,7 +3846,7 @@ kill -9 $(pgrep python)
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

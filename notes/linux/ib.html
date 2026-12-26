@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="ib">IB</h1>
+<p>先用 <code>ibstat</code> 查看端口状态和链路层类型。端口没有进入 Active 时，先排查线缆、交换机和子网管理服务。测试吞吐量时记录设备、端口号和消息大小，避免混用不同链路的结果。</p>
 <h2 id="一介绍">一、介绍</h2>
 <p>InfiniBand ，一种高性能计算和数据中心网络技术。它提供了一种低延迟、高带宽和可靠性。</p>
 <p>RDMA(Remote Direct Memory Access)</p>
@@ -3205,14 +3206,14 @@
 <p><a href="https://docs.redhat.com/zh-cn/documentation/red_hat_enterprise_linux/8/html-single/configuring_infiniband_and_rdma_networks/index#renaming-ipoib-devices_configuring-ipoib" target="_blank">https://docs.redhat.com/zh-cn/documentation/red_hat_enterprise_linux/8/html-single/configuring_infiniband_and_rdma_networks/index#renaming-ipoib-devices_configuring-ipoib</a></p>
 <h2 id="三测试">三、测试</h2>
 <h3 id="1查看状态">1、查看状态</h3>
-<h6 id="确认-ib--网卡硬件设备是否正常识别">确认 IB  网卡硬件设备是否正常识别</h6>
+<h4 id="确认-ib--网卡硬件设备是否正常识别">确认 IB  网卡硬件设备是否正常识别</h4>
 <pre><code>ip a|grep ib
 
 6: ib0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 2044 qdisc mq state UP group default qlen 256
     link/infiniband 00:00:10:29:fe:80:00:00:00:00:00:00:04:3f:72:03:00:da:21:30 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
     inet 192.168.1.11/8 brd 11.255.255.255 scope global ib0
 </code></pre>
-<h6 id="查看-ib-网卡状态">查看 IB 网卡状态</h6>
+<h4 id="查看-ib-网卡状态">查看 IB 网卡状态</h4>
 <pre><code>ibstat
 
 CA 'mlx5_0'
@@ -3254,14 +3255,14 @@ CA 'mlx5_0'
 <li>链接层：端口1使用的链接层协议是InfiniBand。</li>
 </ul>
 </blockquote>
-<h6 id="查看所有-infiniband-设备">查看所有 InfiniBand 设备</h6>
+<h4 id="查看所有-infiniband-设备">查看所有 InfiniBand 设备</h4>
 <pre><code>ibv_devices
 
     device                 node GUID
     ------              ----------------
     mlx5_0              043f720300da2130
 </code></pre>
-<h6 id="详细检查设备信息">详细检查设备信息</h6>
+<h4 id="详细检查设备信息">详细检查设备信息</h4>
 <pre><code>ibv_devinfo
 
 hca_id:    mlx5_0
@@ -3283,12 +3284,12 @@ hca_id:    mlx5_0
             port_lmc:        0x00
             link_layer:        InfiniBand
 </code></pre>
-<h6 id="查看-pci-设备">查看 PCI 设备</h6>
+<h4 id="查看-pci-设备">查看 PCI 设备</h4>
 <pre><code>lspci | grep -i mellanox
 
 61:00.0 Infiniband controller: Mellanox Technologies MT27800 Family [ConnectX-5]
 </code></pre>
-<h6 id="检测内核驱动">检测内核驱动</h6>
+<h4 id="检测内核驱动">检测内核驱动</h4>
 <pre><code>lsmod | grep mlx
 
 mlx5_ib               375821  0 
@@ -3305,7 +3306,7 @@ ptp                    19231  3 igb,i40e,mlx5_core
 <blockquote>
 <p>iperf3 可以用于测试 InfiniBand 组网的性能和带宽。为此，需要在 InfiniBand 网络中确认 InfiniBand 适配器已启用 <code>IPoIB</code> 功能。<code>IPoIB</code>是一种在<code>InfiniBand</code>网络上传输<code>IP数据</code>的方法，它允许使用标准的<code>TCP/IP</code>协议栈和网络应用程序。</p>
 </blockquote>
-<h6 id="1-在启用ipoib之前确保已正确配置infiniband适配器和子网管理器sm">1 在启用<code>IPoIB</code>之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。</h6>
+<h4 id="1-在启用ipoib之前确保已正确配置infiniband适配器和子网管理器sm">1 在启用<code>IPoIB</code>之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。</h4>
 <pre><code>lsmod | grep ib_ipoib
 modprobe  ib_ipoib
 </code></pre>
@@ -3352,9 +3353,9 @@ TCP window size:  408 KByte (default)
 </ul>
 </blockquote>
 <h3 id="3带宽测试">3、带宽测试</h3>
-<pre><code>FROM ubuntu:22.04
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> ubuntu:<span class="hljs-number">22.04</span>
 
-RUN apt update &amp;&amp; apt install -y perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 &amp;&amp; apt clean
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt update &amp;&amp; apt install <span class="hljs-attr">-y</span> perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 &amp;&amp; apt clean</span>
 </code></pre>
 <pre><code>docker build -t test.com:5000/k8s/perftest .
 </code></pre>
@@ -3452,7 +3453,7 @@ spec:
         - IPC_LOCK
 EOF
 </code></pre>
-<h6 id="带宽测试-ib_send_bw--在server端执行">带宽测试 <code>ib_send_bw</code>  ,在server端执行</h6>
+<h4 id="带宽测试-ib_send_bw--在server端执行">带宽测试 <code>ib_send_bw</code>  ,在server端执行</h4>
 <pre><code>ib_send_bw -a -c UD -d mlx5_0 -i 1
 
 ************************************
@@ -3501,7 +3502,7 @@ EOF
 <li><code>-i </code>1：这个选项指定了迭代次数，即测试会运行 1 次。</li>
 </ul>
 </blockquote>
-<h6 id="在client端执行">在client端执行</h6>
+<h4 id="在client端执行">在client端执行</h4>
 <pre><code>ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
@@ -3540,7 +3541,7 @@ EOF
 ---------------------------------------------------------------------------------------
 </code></pre>
 <h3 id="4延时测试">4、延时测试</h3>
-<h6 id="延时测试-ib_send_lat-在server端执行">延时测试 <code>ib_send_lat</code>, 在server端执行</h6>
+<h4 id="延时测试-ib_send_lat-在server端执行">延时测试 <code>ib_send_lat</code>, 在server端执行</h4>
 <pre><code>ib_send_lat -a -c UD -d mlx5_0 -i 1
 
 ************************************
@@ -3580,7 +3581,7 @@ EOF
  4096    1000          3.71           7.94         3.73                3.76            0.16           5.04            7.94   
 ---------------------------------------------------------------------------------------
 </code></pre>
-<h6 id="在client端执行-1">在client端执行</h6>
+<h4 id="在client端执行-1">在client端执行</h4>
 <pre><code>ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
@@ -3696,13 +3697,13 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 </ul>
 </blockquote>
 <h3 id="7pod中使用">7、pod中使用</h3>
-<h5 id="步骤一安装和配置infiniband硬件和驱动">步骤一：安装和配置InfiniBand硬件和驱动</h5>
+<h4 id="步骤一安装和配置infiniband硬件和驱动">步骤一：安装和配置InfiniBand硬件和驱动</h4>
 <p>在物理机上安装InfiniBand网卡，并安装相应的驱动程序。</p>
-<h5 id="步骤二部署infiniband-cni插件">步骤二：部署InfiniBand CNI插件</h5>
+<h4 id="步骤二部署infiniband-cni插件">步骤二：部署InfiniBand CNI插件</h4>
 <p>首先，在Kubernetes集群中安装InfiniBand CNI插件，例如<code>rdma-cni</code>插件。</p>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> https://raw.githubusercontent.com/Mellanox/rdma-cni/master/k8s-rdma-cni.yaml
 </code></pre>
-<h5 id="步骤三创建ib网络资源">步骤三：创建IB网络资源</h5>
+<h4 id="步骤三创建ib网络资源">步骤三：创建IB网络资源</h4>
 <p>创建一个IB网络资源，例如名为<code>ib-network</code>的网络。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">"rdma.cni.k8s.io/v1"</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">RDMAConfiguration</span>
@@ -3714,7 +3715,7 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 <p>保存为<code>ib-network.yaml</code>文件，并执行以下命令：</p>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> ib-network.yaml
 </code></pre>
-<h5 id="步骤四部署pod并指定使用ib网络">步骤四：部署Pod并指定使用IB网络</h5>
+<h4 id="步骤四部署pod并指定使用ib网络">步骤四：部署Pod并指定使用IB网络</h4>
 <p>创建一个Pod，并在Pod的配置中指定使用<code>ib-network</code>网络资源。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
@@ -3861,7 +3862,7 @@ reboot
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"ib","level":"1.11.13","depth":2,"next":{"title":"ptp","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"previous":{"title":"搭建本地 dns 服务器","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ib.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"ib","level":"1.11.13","depth":2,"next":{"title":"ptp","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"previous":{"title":"搭建本地 dns 服务器","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ib.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3892,7 +3893,7 @@ reboot
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

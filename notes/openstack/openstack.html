@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="openstack-相关">OpenStack 相关</h1>
+<p>先用 <code>openstack server show 实例ID</code> 核实项目、当前状态与附加卷。显示状态与实际运行情况不一致时，先对照计算节点和事件记录。卷与实例的生命周期分别见 <a href="delete_cinder_volume.html">Cinder 卷排查</a>。</p>
 <h2 id="一查看虚拟机console地址">一、查看虚拟机console地址</h2>
 <pre><code>openstack console url show novatest
 </code></pre>
@@ -3301,8 +3302,8 @@ openstack quota set --cores 200 c2978d74024447b7bf0cacbd4b4e9af6
 <blockquote>
 <p>可能是因为该虚拟机所属的宿主机down机了，但上面虚拟机一直处于硬重启状态，所以这台虚拟机肯定是无法迁移或疏散出去的，因此疏散主机就会报下面错误咯。</p>
 </blockquote>
-<h6 id="1找出该vm的id">1、找出该VM的id。</h6>
-<h6 id="2查找数据库中该id状态">2、查找数据库中该id状态</h6>
+<h3 id="1找出该vm的id">1、找出该VM的id。</h3>
+<h3 id="2查找数据库中该id状态">2、查找数据库中该id状态</h3>
 <pre><code>use nova;
 
 select * from instances where uuid='xxxxx'\G;
@@ -3331,7 +3332,7 @@ nova stop uuid
 # 开机
 nova start uuid
 </code></pre>
-<h6 id="3硬重启该vm即可">3、硬重启该VM即可。</h6>
+<h3 id="3硬重启该vm即可">3、硬重启该VM即可。</h3>
 
                                 
                                 </section>
@@ -3373,7 +3374,7 @@ nova start uuid
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack","level":"1.19.1","depth":2,"next":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"previous":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack","level":"1.19.1","depth":2,"next":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"previous":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3404,7 +3405,7 @@ nova start uuid
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

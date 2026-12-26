@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,42 +3198,43 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kubernetes-上下文命名空间与节点调试">Kubernetes 上下文、命名空间与节点调试</h1>
+<p><code>kubectx</code> 切换集群上下文，<code>kubens</code> 修改当前上下文的默认命名空间。切换后用 <code>kubectl config view --minify</code> 复查，再执行后面的插件命令。</p>
 <h2 id="一kubectx">一、kubectx</h2>
 <p><a href="https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linux_x86_64.tar.gz" target="_blank">https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linux_x86_64.tar.gz</a></p>
 <blockquote>
 <p>/hl/config</p>
 </blockquote>
-<pre><code>apiVersion: v1
-clusters:
-- cluster:
-    certificate-authority-data: LS0tLS1CRUdxxxx
-    server: https://10.0.0.1:6443
-  name: aa
-- cluster:
-    certificate-authority-data: LS0tLS1CRUdJTiBDxxx
-    server: https://10.0.1.1:6443
-  name: bb
-contexts:
-- context:
-    cluster: aa
-    namespace: hl
-    user: aa-admin
-  name: ctx-aa
-- context:
-    cluster: bb
-    user: bb-admin
-  name: ctx-bb
-current-context: ctx-aa
-kind: Config
-users:
-- name: aa-admin
-  user:
-    client-certificate-data: LS0tLS1CRUdJTiBDRVJUxxxx
-    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJxx
-- name: bb-admin
-  user:
-    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0Fxxx
-    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSxxx
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">clusters:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">cluster:</span>
+    <span class="hljs-attr">certificate-authority-data:</span> <span class="hljs-string">LS0tLS1CRUdxxxx</span>
+    <span class="hljs-attr">server:</span> <span class="hljs-string">https://10.0.0.1:6443</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">aa</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">cluster:</span>
+    <span class="hljs-attr">certificate-authority-data:</span> <span class="hljs-string">LS0tLS1CRUdJTiBDxxx</span>
+    <span class="hljs-attr">server:</span> <span class="hljs-string">https://10.0.1.1:6443</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">bb</span>
+<span class="hljs-attr">contexts:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">context:</span>
+    <span class="hljs-attr">cluster:</span> <span class="hljs-string">aa</span>
+    <span class="hljs-attr">namespace:</span> <span class="hljs-string">hl</span>
+    <span class="hljs-attr">user:</span> <span class="hljs-string">aa-admin</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">ctx-aa</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">context:</span>
+    <span class="hljs-attr">cluster:</span> <span class="hljs-string">bb</span>
+    <span class="hljs-attr">user:</span> <span class="hljs-string">bb-admin</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">ctx-bb</span>
+<span class="hljs-attr">current-context:</span> <span class="hljs-string">ctx-aa</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Config</span>
+<span class="hljs-attr">users:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">aa-admin</span>
+  <span class="hljs-attr">user:</span>
+    <span class="hljs-attr">client-certificate-data:</span> <span class="hljs-string">LS0tLS1CRUdJTiBDRVJUxxxx</span>
+    <span class="hljs-attr">client-key-data:</span> <span class="hljs-string">LS0tLS1CRUdJTiBSU0EgUFJJxx</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">bb-admin</span>
+  <span class="hljs-attr">user:</span>
+    <span class="hljs-attr">client-certificate-data:</span> <span class="hljs-string">LS0tLS1CRUdJTiBDRVJUSUZJQ0Fxxx</span>
+    <span class="hljs-attr">client-key-data:</span> <span class="hljs-string">LS0tLS1CRUdJTiBSU0EgUFJJVkFURSxxx</span>
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> KUBECONFIG=/hl/config
 </code></pre>
@@ -3303,7 +3304,7 @@ users:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"next":{"title":"kubeasz","level":"1.13.5","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"previous":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_advance.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"next":{"title":"kubeasz","level":"1.13.5","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"previous":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_advance.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3334,7 +3335,7 @@ users:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

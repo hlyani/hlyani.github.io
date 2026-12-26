@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,8 +3198,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="挂载usb到docker容器">挂载USB到docker容器</h1>
-<h3 id="一基础准备">一、基础准备</h3>
-<h5 id="1部署-docker-环境拉取或构建带vnc的docker镜像">1、部署 docker 环境，拉取或构建带vnc的docker镜像</h5>
+<p>先通过 <code>lsusb</code> 对照厂商和产品 ID，拔插后重新确认设备节点。容器只映射目标设备和实际需要的权限，避免为访问单个 USB 设备开放整台宿主机。</p>
+<h2 id="一基础准备">一、基础准备</h2>
+<h3 id="1部署-docker-环境拉取或构建带vnc的docker镜像">1、部署 docker 环境，拉取或构建带vnc的docker镜像</h3>
 <p><a href="https://hub.docker.com/r/x11vnc/desktop" target="_blank">https://hub.docker.com/r/x11vnc/desktop</a></p>
 <pre><code>git clone https://github.com/hlyani/docker-ubuntu-vnc-desktop.git
 </code></pre>
@@ -3209,40 +3210,35 @@
 </code></pre>
 <pre><code>docker pull centminmod/docker-ubuntu-vnc-desktop
 </code></pre>
-<h5 id="3查看主机-usb-设备">3、查看主机 usb 设备</h5>
+<h3 id="3查看主机-usb-设备">3、查看主机 usb 设备</h3>
 <pre><code>apt -y install usbutils
 </code></pre>
 <pre><code>lsusb  -D /dev/bus/usb/001/001
 lsusb -s 001:001
 </code></pre>
-<h5 id="4查看视频设备">4、查看视频设备</h5>
+<h3 id="4查看视频设备">4、查看视频设备</h3>
 <pre><code>ls /dev/video*
 </code></pre>
-<h5 id="5运行-docker">5、运行 docker</h5>
-<blockquote>
-<p>在运行docker时添加--privileged，这样可以放开 docker 的所有系统操作权限，但是这种操作带来的安全风险比较大。</p>
-</blockquote>
-<pre><code>docker run -itu0 --rm -p 6080:6080 --privileged=true --name test --device=/dev/video0 --device=/dev/video1 -v /dev/bus/usb:/dev/bus/usb x11vnc/desktop
+<h3 id="5按设备映射">5、按设备映射</h3>
+<p>摄像头一般映射 <code>/dev/video0</code>，串口设备映射实际的 <code>/dev/ttyUSB0</code>。先用一次性容器确认节点可见，再配置图形环境。无需为单个设备开启特权模式或共享宿主机网络。</p>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">--device</span>=/dev/video0 ubuntu <span class="hljs-built_in">ls</span> <span class="hljs-attr">-l</span> /dev/video0
 </code></pre>
-<pre><code>docker run -itu0 --name test --privileged=true --net=host -v /dev/bus/usb:/dev/bus/usb ubuntu bash
-</code></pre>
-<pre><code>docker run -itu0 --name test --privileged=true --net=host -v /dev/bus/usb:/dev/bus/usb ubuntu bash
-</code></pre>
+<p>以下图形环境示例还涉及 X11 和 GPU 访问。只在可信的本机测试环境中按需使用。</p>
 <pre><code>docker run -it --rm --device=/dev/video0 -e DISPLAY=unix$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix whynot0/opencamrea:v1
 </code></pre>
 <pre><code>docker run -it --rm --runtime=nvidia -v /dev/bus/usb:/dev/bus/usb -e NVIDIA_VISIBLE_DEVICES=0 -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$DISPLAY cwaffles/openpose-python
 </code></pre>
 <pre><code>docker run -t -i --device=/dev/ttyUSB0 ubuntu bash
 </code></pre>
-<h3 id="二挂载摄像头并显示视频">二、挂载摄像头并显示视频</h3>
+<h2 id="二挂载摄像头并显示视频">二、挂载摄像头并显示视频</h2>
 <p><a href="https://blog.csdn.net/weixin_40922744/article/details/103245166" target="_blank">https://blog.csdn.net/weixin_40922744/article/details/103245166</a></p>
 <p><a href="https://yq.aliyun.com/articles/606756" target="_blank">https://yq.aliyun.com/articles/606756 </a></p>
-<h5 id="1安装摄像头第三方软件">1、安装摄像头第三方软件</h5>
+<h3 id="1安装摄像头第三方软件">1、安装摄像头第三方软件</h3>
 <pre><code>apt install -y camorama
 </code></pre>
 <pre><code>apt install -y cheese
 </code></pre>
-<h5 id="2运行">2、运行</h5>
+<h3 id="2运行">2、运行</h3>
 <pre><code>camorama
 </code></pre>
 <pre><code>cheese
@@ -3291,7 +3287,7 @@ guvcview -d /dev/video
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"挂载USB到docker容器","level":"1.12.15","depth":2,"next":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"path":"notes/docker/k8s.md","ref":"notes/docker/k8s.md","articles":[]},"previous":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"path":"notes/docker/convert_iso_to_docker_img.md","ref":"notes/docker/convert_iso_to_docker_img.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/mount_usb_to_docker.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"挂载USB到docker容器","level":"1.12.15","depth":2,"next":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"path":"notes/docker/k8s.md","ref":"notes/docker/k8s.md","articles":[]},"previous":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"path":"notes/docker/convert_iso_to_docker_img.md","ref":"notes/docker/convert_iso_to_docker_img.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/mount_usb_to_docker.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3322,7 +3318,7 @@ guvcview -d /dev/video
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

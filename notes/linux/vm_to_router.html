@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,20 +3198,21 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="将虚拟机作为router">将虚拟机作为router</h1>
-<h5 id="1开启-ipv4-转发">1、开启 ipv4 转发</h5>
+<p>建议用两张虚拟网卡分别接入测试内网和上游网。在客户机里检查 <code>ip route</code>，确认默认网关是路由虚拟机的内网地址。能访问 IP 却不能访问域名时，单独核对 <a href="dns.html">DNS</a>。</p>
+<h2 id="1开启-ipv4-转发">1、开启 ipv4 转发</h2>
 <pre><code>echo 1 &gt; /proc/sys/net/ipv4/ip_forward
 </code></pre>
-<h5 id="2配置-iptables">2、配置 iptables</h5>
+<h2 id="2配置-iptables">2、配置 iptables</h2>
 <pre><code>iptables -A FORWARD -o tun0 -i eth0 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT
 
 iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
 iptables -A POSTROUTING -t nat -j MASQUERADE
 </code></pre>
-<h5 id="3将-iptables-保存">3、将 iptables 保存</h5>
+<h2 id="3将-iptables-保存">3、将 iptables 保存</h2>
 <pre><code>iptables-save |tee /etc/iptables.sav
 </code></pre>
-<h5 id="4配置该虚拟机的网关就可以使用">4、配置该虚拟机的网关就可以使用</h5>
+<h2 id="4配置该虚拟机的网关就可以使用">4、配置该虚拟机的网关就可以使用</h2>
 
                                 
                                 </section>
@@ -3253,7 +3254,7 @@ iptables -A POSTROUTING -t nat -j MASQUERADE
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"将虚拟机作为router","level":"1.11.15","depth":2,"next":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"path":"notes/docker/docker.md","ref":"notes/docker/docker.md","articles":[]},"previous":{"title":"ptp","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/vm_to_router.md","mtime":"2026-12-26T03:44:43.308Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"将虚拟机作为router","level":"1.11.15","depth":2,"next":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"path":"notes/docker/docker.md","ref":"notes/docker/docker.md","articles":[]},"previous":{"title":"ptp","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/vm_to_router.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3284,7 +3285,7 @@ iptables -A POSTROUTING -t nat -j MASQUERADE
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

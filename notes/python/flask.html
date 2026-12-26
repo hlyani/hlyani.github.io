@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,8 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="flask-相关">Flask 相关</h1>
-<p><a href="https://dormousehole.readthedocs.io/en/latest/" target="_blank">flask 官网文档</a></p>
+<p>在项目目录执行 <code>flask --app app routes</code> 可以核对路径和 HTTP 方法，其中 <code>app</code> 替换为实际模块名。出现 404 时检查路由前缀，405 时核对请求方法。调试服务器只用于本地开发。</p>
+<p><a href="https://flask.palletsprojects.com/" target="_blank">Flask 官方文档</a> · <a href="https://dormousehole.readthedocs.io/en/latest/" target="_blank">中文资料</a></p>
 <p><a href="https://www.w3cschool.cn/flask/" target="_blank">Flask 教程</a> </p>
 <h2 id="一准备">一、准备</h2>
 <h3 id="1安装">1、安装</h3>
@@ -3329,16 +3330,8 @@ def  index():
     return  Markup('&lt;div&gt;Hello %s&lt;/div&gt;')  %  '&lt;em&gt;Flask&lt;/em&gt;'
 </code></pre>
 <h3 id="6request-对象">6、request 对象</h3>
-<h6 id="layouthtml">layout.html</h6>
-<pre><code>&lt;!doctype html&gt;
-&lt;title&gt;Hello Sample&lt;/title&gt;
-&lt;link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"&gt;
-&lt;div class="page"&gt;
-{% block body %}
-{% endblock %}
-&lt;/div&gt;
-</code></pre>
-<h6 id="loginhtml">login.html</h6>
+<p>沿用第 4 节的 <code>layout.html</code>，把下面的登录表单放在同一个 <code>templates</code> 目录中。</p>
+<h4 id="loginhtml">login.html</h4>
 <pre><code>{% extends "layout.html" %}
 {% block body %}
 &lt;form name="login" action="/login" method="post"&gt;
@@ -4144,7 +4137,7 @@ logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Flask","level":"1.20.10","depth":2,"next":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"previous":{"title":"正则表达式","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/flask.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Flask","level":"1.20.10","depth":2,"next":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"previous":{"title":"正则表达式","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/flask.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4175,7 +4168,7 @@ logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

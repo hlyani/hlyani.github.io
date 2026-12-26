@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,12 +3198,13 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="xpath-相关">xpath 相关</h1>
+<p><code>//li[1]</code> 选择各自父节点下第一个 li，<code>(//li)[1]</code> 选择整个结果中的第一个。遍历局部节点时使用 <code>.//a/@href</code>，避免每轮都从文档根节点重复提取。</p>
 <blockquote>
 <p>XPath，全称 XML Path Language，既 XML  路径语言，它是一门在 XML 文档中查找信息的语言。同样适用于 HTML 文档内容的搜索。</p>
 </blockquote>
 <p><a href="https://www.w3.org/TR/xpath/" target="_blank">官方文档</a></p>
-<h3 id="一xpath-语法">一、xpath 语法</h3>
-<h5 id="1常用规则">1、常用规则</h5>
+<h2 id="一xpath-语法">一、xpath 语法</h2>
+<h3 id="1常用规则">1、常用规则</h3>
 <table>
 <thead>
 <tr>
@@ -3236,7 +3237,7 @@
 <td>选取属性</td>
 </tr>
 </tbody></table>
-<h5 id="2xpath-运算符">2、xpath 运算符</h5>
+<h3 id="2xpath-运算符">2、xpath 运算符</h3>
 <table>
 <thead>
 <tr>
@@ -3331,7 +3332,7 @@
 <td style="text-align:left">判断简单，不再赘述</td>
 </tr>
 </tbody></table>
-<h5 id="3实例">3、实例</h5>
+<h3 id="3实例">3、实例</h3>
 <table>
 <thead>
 <tr>
@@ -3432,58 +3433,53 @@
 <td style="text-align:left">选取属于 bookstore 元素的 book 元素的所有 title 元素，以及文档中所有的 price 元素。</td>
 </tr>
 </tbody></table>
-<h3 id="二实例">二、实例</h3>
-<h5 id="1安装">1、安装</h5>
+<h2 id="二实例">二、实例</h2>
+<h3 id="1安装">1、安装</h3>
 <pre><code>pip install lxml
 </code></pre>
-<h5 id="2编写代码实例">2、编写代码实例</h5>
-<pre><code class="lang-xml">from lxml import etree
+<h3 id="2编写代码实例">2、编写代码实例</h3>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> lxml <span class="hljs-keyword">import</span> etree
 
-text = '''
-<span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item-0"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"link1.html"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span>first item<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item-1"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"link2.html"</span>&gt;</span>second item<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item-inactive"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"link3.html"</span>&gt;</span>third item<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item-1"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"link4.html"</span>&gt;</span>fourth item<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"item-0"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"link5.html"</span>&gt;</span>fifth item<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
-'''
+text = <span class="hljs-string">'''
+&lt;div&gt;
+&lt;ul&gt;
+&lt;li class="item-0"&gt;&lt;a href="link1.html"&gt;&lt;span&gt;first item&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;li class="item-1"&gt;&lt;a href="link2.html"&gt;second item&lt;/a&gt;&lt;/li&gt;
+&lt;li class="item-inactive"&gt;&lt;a href="link3.html"&gt;third item&lt;/a&gt;&lt;/li&gt;
+&lt;li class="item-1"&gt;&lt;a href="link4.html"&gt;fourth item&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="item-0"&gt;&lt;a href="link5.html"&gt;fifth item&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+'''</span>
 
-html = etree.HTML(text)
-# 获取所有祖先节点
-result = html.xpath('//li[1]/ancestor::*')
-print(result)
-# 获取 div 祖先节点
-result = html.xpath('//li[1]/ancestor::div')
-print(result)
-# 获取当前节点所有属性值
-result = html.xpath('//li[1]/attribute::*')
-print(result)
-# 获取 href 属性值为 link1.html 的直接子节点
-result = html.xpath('//li[1]/child::a[@href="link1.html"]')
-print(result)
-# 获取所有的的子孙节点中包含 span 节点但不包含 a 节点
-result = html.xpath('//li[1]/descendant::span')
-print(result)
-# 获取当前所有节点之后的第二个节点
-result = html.xpath('//li[1]/following::*[2]')
-print(result)
-# 获取当前节点之后的所有同级节点
-result = html.xpath('//li[1]/following-sibling::*')
-print(result)
+html = etree.<span class="hljs-title function_ invoke__">HTML</span>(text)
+<span class="hljs-comment"># 获取所有祖先节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/ancestor::*'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取 div 祖先节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/ancestor::div'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取当前节点所有属性值</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/attribute::*'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取 href 属性值为 link1.html 的直接子节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/child::a[@href="link1.html"]'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取所有匹配的 span 后代节点，允许中间经过 a 节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/descendant::span'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取当前所有节点之后的第二个节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/following::*[2]'</span>)
+<span class="hljs-built_in">print</span>(result)
+<span class="hljs-comment"># 获取当前节点之后的所有同级节点</span>
+result = html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">'//li[1]/following-sibling::*'</span>)
+<span class="hljs-built_in">print</span>(result)
 
-"""
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">html</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965388</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">body</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965308</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">div</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89652c8</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">ul</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89653c8</span>&gt;</span>]
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">div</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89652c8</span>&gt;</span>]
-['item-0']
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">a</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89653c8</span>&gt;</span>]
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">span</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89652c8</span>&gt;</span>]
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">a</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a89653c8</span>&gt;</span>]
-[<span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">li</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965308</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">li</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965408</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">li</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965448</span>&gt;</span>, <span class="hljs-tag">&lt;<span class="hljs-name">Element</span> <span class="hljs-attr">li</span> <span class="hljs-attr">at</span> <span class="hljs-attr">0x231a8965488</span>&gt;</span>]
-"""
+<span class="hljs-keyword">assert</span> html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">"//li[1]/attribute::class"</span>) == [<span class="hljs-string">"item-0"</span>]
+<span class="hljs-keyword">assert</span> html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">"//li[1]/descendant::span/text()"</span>) == [<span class="hljs-string">"first item"</span>]
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(html.<span class="hljs-title function_ invoke__">xpath</span>(<span class="hljs-string">"//li[1]/following-sibling::*"</span>)) == <span class="hljs-number">4</span>
 </code></pre>
+<p>输出中元素对象的地址每次运行可能不同。最后三个断言依次核对首项属性、嵌套文字和后续同级元素数量。</p>
 
                                 
                                 </section>
@@ -3525,7 +3521,7 @@ print(result)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"xpath","level":"1.21.9","depth":2,"next":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"previous":{"title":"Python 3 请求与 urllib2 旧例","level":"1.21.8","depth":2,"path":"notes/python/urllib2.md","ref":"notes/python/urllib2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/xpath.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"xpath","level":"1.21.9","depth":2,"next":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"previous":{"title":"Python 3 请求与 urllib2 旧例","level":"1.21.8","depth":2,"path":"notes/python/urllib2.md","ref":"notes/python/urllib2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/xpath.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3556,7 +3552,7 @@ print(result)
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

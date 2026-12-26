@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,21 +3197,19 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="虚拟内存盘">虚拟内存盘</h1>
-<h5 id="1创建文件夹并将文件夹作为内存盘">1、创建文件夹，并将文件夹作为内存盘</h5>
-<pre><code>mkdir /mnt/ramdisk
-mount -t tmpfs tmpfs /mnt/ramdisk  -o size=2G,defaults,noatime,mode=777
+                                <h1 id="用-tmpfs-建立临时工作目录">用 tmpfs 建立临时工作目录</h1>
+<p>适合可重新生成的中间文件。卸载或重启后内容会消失，内存压力较大时还可能使用交换空间。<code>size=2G</code> 设置容量上限。</p>
+<h2 id="挂载与验证">挂载与验证</h2>
+<p>在 Linux 上选一个新的空目录。以下示例将目录限定给当前用户。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-m</span> 700 /mnt/ramdisk
+<span class="hljs-built_in">sudo</span> mount <span class="hljs-attr">-t</span> tmpfs <span class="hljs-attr">-o</span> <span class="hljs-string">"size=2G,mode=0700,uid=<span class="hljs-subst">$(id -u)</span>,gid=<span class="hljs-subst">$(id -g)</span>,nosuid,nodev"</span> tmpfs /mnt/ramdisk
+findmnt <span class="hljs-attr">--mountpoint</span> /mnt/ramdisk
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-h</span> /mnt/ramdisk
 </code></pre>
-<h5 id="2设置开机挂载">2、设置开机挂载</h5>
-<pre><code>vim /etc/rc.local
-mount -t tmpfs tmpfs /mnt/ramdisk  -o size=2G,defaults,noatime,mode=777
-</code></pre>
-<h5 id="3查看">3、查看</h5>
-<pre><code>df -h
-</code></pre>
-<blockquote>
-<p>凡是标注着tmpfs的都是虚拟硬盘，例如建立的 /mnt/ramdisk</p>
-</blockquote>
+<p>确认类型为 <code>tmpfs</code>，容量上限约 2 GiB。</p>
+<h2 id="卸载和开机挂载">卸载和开机挂载</h2>
+<p>先把需要保存的文件移出目录，退出该路径，再运行 <code>sudo umount /mnt/ramdisk</code>。若提示忙，见 <a href="linux_u.html">挂载点占用排查</a>。</p>
+<p>确需开机挂载时，在 <code>/etc/fstab</code> 使用固定的实际 UID、GID，先以 <code>findmnt --verify</code> 检查，再单独挂载测试。开机自动创建的是空文件系统。</p>
 
                                 
                                 </section>
@@ -3253,7 +3251,7 @@ mount -t tmpfs tmpfs /mnt/ramdisk  -o size=2G,defaults,noatime,mode=777
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"虚拟内存盘","level":"1.17.10","depth":2,"next":{"title":"Samba","level":"1.17.11","depth":2,"path":"notes/linux/samba.md","ref":"notes/linux/samba.md","articles":[]},"previous":{"title":"软 raid","level":"1.17.9","depth":2,"path":"notes/linux/mdadm.md","ref":"notes/linux/mdadm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ramdisk.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"虚拟内存盘","level":"1.17.10","depth":2,"next":{"title":"Samba","level":"1.17.11","depth":2,"path":"notes/linux/samba.md","ref":"notes/linux/samba.md","articles":[]},"previous":{"title":"软 raid","level":"1.17.9","depth":2,"path":"notes/linux/mdadm.md","ref":"notes/linux/mdadm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ramdisk.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3284,7 +3282,7 @@ mount -t tmpfs tmpfs /mnt/ramdisk  -o size=2G,defaults,noatime,mode=777
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

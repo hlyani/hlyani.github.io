@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="容器交叉编译">容器交叉编译</h1>
+<p>交叉编译关注产物能否在目标 CPU 上执行，多平台镜像还需要检查清单中是否包含目标平台。用 <code>file 可执行文件</code> 核对前者，用 <code>docker buildx imagetools inspect 镜像引用</code> 查看后者。</p>
 <h2 id="一gcc-linaro">一、gcc-linaro</h2>
 <p><a href="https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz" target="_blank">gcc-linaro-7.5.0</a></p>
 <h3 id="1dockerfile">1、dockerfile</h3>
@@ -3274,7 +3275,7 @@ CMD [ "bash", "/a.sh" ]
 </code></pre>
 <pre><code>docker build . -t test:1.0.0 -f Dockerfile
 </code></pre>
-<h3 id="三其他">三、其他</h3>
+<h2 id="三其他">三、其他</h2>
 <h3 id="1构建参数">1、构建参数</h3>
 <blockquote>
 <p>--squash，默认false。设置该选项，将新构建出的多个层压缩为一个新层，但是将无法在多个镜像之间共享新层；设置该选项，实际上是创建了新image，同时保留原有image。</p>
@@ -3292,15 +3293,15 @@ CMD [ "bash", "/a.sh" ]
 <p>--no-cache，默认false。设置该选项，将不使用Build Cache构建镜像</p>
 </blockquote>
 <h4 id="1去除没有用的层实验性">1)、去除没有用的层（实验性）</h4>
-<pre><code>FROM multiarch/qemu-user-static as qemu
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> multiarch/qemu-<span class="hljs-keyword">user</span>-static as qemu
 
-FROM arm64v8/ubuntu:20.04
+<span class="hljs-keyword">FROM</span> arm64v8/ubuntu:<span class="hljs-number">20.04</span>
 
-COPY --from=qemu /usr/bin/qemu-aarch64-static /usr/bin
+<span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=qemu /usr/bin/qemu-aarch64-static /usr/bin</span>
 
-RUN echo "while true;do echo 'hello';done" &gt; /a.sh &amp;&amp; rm -rf /usr/bin/qemu-aarch64-static
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">echo</span> <span class="hljs-string">"while true;do echo 'hello';done"</span> &gt; /a.sh &amp;&amp; <span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /usr/bin/qemu-aarch64-static</span>
 
-CMD [ "bash", "/a.sh" ]
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [ <span class="hljs-string">"bash"</span>, <span class="hljs-string">"/a.sh"</span> ]</span>
 </code></pre>
 <h4 id="2运行-docker-实验功能">2)、运行 docker 实验功能</h4>
 <pre><code>vim /etc/docker/daemon.json
@@ -3405,7 +3406,7 @@ docker run -it --rm -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"容器交叉编译","level":"1.12.9","depth":2,"next":{"title":"容器基础镜像构建","level":"1.12.10","depth":2,"path":"notes/docker/debootstrap.md","ref":"notes/docker/debootstrap.md","articles":[]},"previous":{"title":"Buildah","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/multiarch.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"容器交叉编译","level":"1.12.9","depth":2,"next":{"title":"容器基础镜像构建","level":"1.12.10","depth":2,"path":"notes/docker/debootstrap.md","ref":"notes/docker/debootstrap.md","articles":[]},"previous":{"title":"Buildah","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/multiarch.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3436,7 +3437,7 @@ docker run -it --rm -v /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

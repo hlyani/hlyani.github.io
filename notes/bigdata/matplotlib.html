@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="matplotlib-相关">matplotlib 相关</h1>
+<p>无图形界面的服务器上可直接用 <code>fig.savefig("plot.png", dpi=150, bbox_inches="tight")</code> 保存图形。批量绘图后调用 <code>plt.close(fig)</code>。若也需要弹窗显示，先保存再调用 <code>show()</code>。</p>
 <h2 id="一matplotlib简介">一、matplotlib简介</h2>
 <blockquote>
 <p>matplotlib 是python最著名的绘图库，它提供了一整套和matlab相似的命令API，十分适合交互式地行制图。而且也可以方便地将它作为绘图控件，嵌入GUI应用程序中。
@@ -3212,7 +3213,7 @@
 </code></pre>
 <h2 id="三折线图">三、折线图</h2>
 <p><a href="http://www.jb51.net/article/104916.htm" target="_blank">绘制折线图教程</a></p>
-<h5 id="1line-chart">1、line chart</h5>
+<h3 id="1line-chart">1、line chart</h3>
 <pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
@@ -3228,7 +3229,7 @@ plt.ylabel('y')
 
 plt.show()
 </code></pre>
-<h5 id="2图例在plot的时候指定label然后调用legend方法可以绘制图例例如">2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：</h5>
+<h3 id="2图例在plot的时候指定label然后调用legend方法可以绘制图例例如">2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：</h3>
 <pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
@@ -3253,7 +3254,7 @@ plt.show()
      9: ‘upper center'
      10: ‘center'
 </code></pre>
-<h5 id="3线的样式">3、线的样式</h5>
+<h3 id="3线的样式">3、线的样式</h3>
 <ul>
 <li><p>颜色
 plot方法的关键字参数color(或c)用来设置线的颜色。可取值为：</p>
@@ -3349,7 +3350,7 @@ plt.show()
 </code></pre>
 </li>
 </ul>
-<h5 id="4创建图表">4、创建图表</h5>
+<h3 id="4创建图表">4、创建图表</h3>
 <pre><code>plt.figure(1)
 </code></pre>
 <ul>
@@ -3370,7 +3371,7 @@ rects1 =plt.bar(left = x1,height = y1,color=('g'),label=(('no1')),width = 0.5,al
 #rects1 =plt.bar(left = (0.2),height = (0.5),color=('g'),label=(('no1')),width = 0.2,align="center",yerr=0.000001)
 #rects2 =plt.bar(left = (1),height = (1),color=('r'),label=(('no2')),width = 0.2,align="center",yerr=0.000001)
 </code></pre>
-<h5 id="5直方图上显示具体数字自动编号">5、直方图上显示具体数字（自动编号）</h5>
+<h3 id="5直方图上显示具体数字自动编号">5、直方图上显示具体数字（自动编号）</h3>
 <pre><code>def autolabel(rects):
     for rect in rects:
         height = rect.get_height()
@@ -3378,7 +3379,7 @@ rects1 =plt.bar(left = x1,height = y1,color=('g'),label=(('no1')),width = 0.5,al
 autolabel(rects1)
 #autolabel(rects2)
 </code></pre>
-<h5 id="6直方图脚注">6、直方图脚注</h5>
+<h3 id="6直方图脚注">6、直方图脚注</h3>
 <pre><code>plt.xticks(x1,('a','b','c'))
 
 plt.title('周平均票房'.decode('utf-8'))
@@ -3390,7 +3391,7 @@ plt.legend()
 
 plt.show()
 </code></pre>
-<h5 id="7实例">7、实例</h5>
+<h3 id="7实例">7、实例</h3>
 <pre><code># -*- coding: UTF-8 -*-
 import matplotlib.pyplot as plt
 
@@ -3454,7 +3455,7 @@ plt.show()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"matplotlib","level":"1.21.4","depth":2,"next":{"title":"pyecharts","level":"1.21.5","depth":2,"path":"notes/bigdata/pyecharts.md","ref":"notes/bigdata/pyecharts.md","articles":[]},"previous":{"title":"pandas","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/matplotlib.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"matplotlib","level":"1.21.4","depth":2,"next":{"title":"pyecharts","level":"1.21.5","depth":2,"path":"notes/bigdata/pyecharts.md","ref":"notes/bigdata/pyecharts.md","articles":[]},"previous":{"title":"pandas","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/matplotlib.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3485,7 +3486,7 @@ plt.show()
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

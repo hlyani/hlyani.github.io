@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,18 +3198,19 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="hive-相关">Hive 相关</h1>
+<p>元数据库保存表定义与位置，数据文件由存储系统管理。查询结果为空时，用 <code>DESCRIBE FORMATTED 表名</code> 核对 Location、表类型和文件格式。分区表再查看已登记分区。</p>
 <h2 id="一hive相关资料">一、hive相关资料</h2>
 <p><a href="http://blog.csdn.net/u013310025/article/details/70306421" target="_blank">http://blog.csdn.net/u013310025/article/details/70306421</a>
 <a href="https://www.cnblogs.com/guanhao/p/5641675.html" target="_blank">https://www.cnblogs.com/guanhao/p/5641675.html</a>
 <a href="http://blog.csdn.net/wisgood/article/details/40560799" target="_blank">http://blog.csdn.net/wisgood/article/details/40560799</a>
 <a href="http://blog.csdn.net/seven_zhao/article/details/46520229" target="_blank">http://blog.csdn.net/seven_zhao/article/details/46520229</a></p>
 <h2 id="二安装">二、安装</h2>
-<h5 id="1获取主机相关信息">1、获取主机相关信息</h5>
+<h3 id="1获取主机相关信息">1、获取主机相关信息</h3>
 <pre><code>export password='qwe'
 export your_ip=$(ip ad|grep inet|grep -v inet6|grep -v 127.0.0.1|awk '{print $2}'|cut -d/ -f1)
 export your_hosts=$(cat /etc/hosts |grep $(echo $your_ip)|awk '{print $2}')
 </code></pre>
-<h5 id="2安装mysql">2、安装mysql</h5>
+<h3 id="2安装mysql">2、安装mysql</h3>
 <pre><code>echo "mysql-server-5.5 mysql-server/root_password password $password" | debconf-set-selections
 echo "mysql-server-5.5 mysql-server/root_password_again password $password" | debconf-set-selections
 
@@ -3227,7 +3228,7 @@ sed -i "s/127.0.0.1/0.0.0.0/g" /etc/mysql/mariadb.conf.d/50-server.cnf
 
 service mysql restart
 </code></pre>
-<h5 id="3创建hive用户和赋予权限">3、创建hive用户和赋予权限</h5>
+<h3 id="3创建hive用户和赋予权限">3、创建hive用户和赋予权限</h3>
 <pre><code>mysql -uroot -p$password &lt;&lt;EOF 
 CREATE DATABASE hive;
 CREATE USER 'hive' IDENTIFIED BY "$password";
@@ -3235,7 +3236,7 @@ GRANT ALL PRIVILEGES ON  *.* TO 'hive'@'%' WITH GRANT OPTION;
 flush privileges;
 EOF
 </code></pre>
-<h5 id="4增加hive环境变量">4、增加hive环境变量</h5>
+<h3 id="4增加hive环境变量">4、增加hive环境变量</h3>
 <pre><code>hive_flag=$(grep "hive" /etc/profile)
 if [ ! -n "$hive_flag" ]; then
     sed -i "s/\$PATH:/\$PATH:\/opt\/apache-hive-2.3.2-bin\/bin:/g" /etc/profile
@@ -3243,10 +3244,10 @@ else
     echo "Already exist!"
 fi
 </code></pre>
-<h5 id="5使脚本中环境变量生效">5、使脚本中环境变量生效</h5>
+<h3 id="5使脚本中环境变量生效">5、使脚本中环境变量生效</h3>
 <pre><code>source /etc/profile
 </code></pre>
-<h5 id="6修改hive配置">6、修改hive配置</h5>
+<h3 id="6修改hive配置">6、修改hive配置</h3>
 <pre><code>echo "$(grep "JAVA_HOME=" /etc/profile)
 $(grep "HADOOP_HOME=" /etc/profile)
 export HIVE_HOME=/opt/apache-hive-2.3.2-bin
@@ -3254,7 +3255,7 @@ export HIVE_CONF_DIR=/opt/apache-hive-2.3.2-bin/conf" |tee &gt;&gt; /opt/apache-
 
 sed -i "s/hadoop3/$your_hosts/g" /opt/apache-hive-2.3.2-bin/conf/hive-site.xml
 </code></pre>
-<h5 id="7在hdfs-中创建下面的目录-并赋予所有权限">7、在hdfs 中创建下面的目录 ，并赋予所有权限</h5>
+<h3 id="7在hdfs-中创建下面的目录-并赋予所有权限">7、在hdfs 中创建下面的目录 ，并赋予所有权限</h3>
 <pre><code>hdfs dfs -mkdir -p /user/hive/warehouse
 hdfs dfs -mkdir -p /user/hive/tmp
 hdfs dfs -mkdir -p /user/hive/log
@@ -3264,20 +3265,20 @@ hdfs dfs -chmod -R 777 /user/hive/log
 
 mkdir -p /user/hive/tmp
 </code></pre>
-<h5 id="8初始化hive">8、初始化hive</h5>
+<h3 id="8初始化hive">8、初始化hive</h3>
 <pre><code>schematool -dbType mysql -initSchema
 </code></pre>
 <h2 id="三使用">三、使用</h2>
 <pre><code>hive
 </code></pre>
-<h5 id="1查看数据库使用数据库">1、查看数据库，使用数据库</h5>
+<h3 id="1查看数据库使用数据库">1、查看数据库，使用数据库</h3>
 <pre><code>show databases;
 use default;
 </code></pre>
-<h5 id="2查看表">2、查看表</h5>
+<h3 id="2查看表">2、查看表</h3>
 <pre><code>show tables;
 </code></pre>
-<h5 id="3创建hive表">3、创建hive表</h5>
+<h3 id="3创建hive表">3、创建hive表</h3>
 <blockquote>
 <p>";" ASCI码为 "\073"</p>
 <p>ROW FORMAT DELIMITED 每条数据按行拆分</p>
@@ -3298,7 +3299,7 @@ ROW FORMAT DELIMITED
 FIELDS TERMINATED BY '\073'
 STORED AS TEXTFILE;
 </code></pre>
-<h5 id="4将本地文本导入-hive">4、将本地文本导入 hive</h5>
+<h3 id="4将本地文本导入-hive">4、将本地文本导入 hive</h3>
 <blockquote>
 <p>先在 shell 中生成文本文件</p>
 <p>以下是完整一点儿的电影信息</p>
@@ -3316,12 +3317,12 @@ STORED AS TEXTFILE;
 </blockquote>
 <pre><code>load data local inpath '/root/film.csv' overwrite into table film; 
 </code></pre>
-<h5 id="5将hdfs中数据导入hive">5、将hdfs中数据导入hive</h5>
+<h3 id="5将hdfs中数据导入hive">5、将hdfs中数据导入hive</h3>
 <pre><code>hdfs dfs -put /root/film.csv /home
 hdfs dfs -cat /home/film.csv
 load data inpath '/home/film.csv'into table film;
 </code></pre>
-<h5 id="6从-hive-导出到本地文件系统">6、从 hive 导出到本地文件系统</h5>
+<h3 id="6从-hive-导出到本地文件系统">6、从 hive 导出到本地文件系统</h3>
 <pre><code>insert overwrite local directory '/root/hl' select * from film;
 </code></pre>
 <blockquote>
@@ -3334,16 +3335,16 @@ load data inpath '/home/film.csv'into table film;
 </blockquote>
 <pre><code>hive -f sql.q &gt;&gt; film1.csv  
 </code></pre>
-<h5 id="7从-hive-导出到-hdfs-中">7、从 hive 导出到 hdfs 中</h5>
+<h3 id="7从-hive-导出到-hdfs-中">7、从 hive 导出到 hdfs 中</h3>
 <blockquote>
 <p>注意，和导出文件到本地文件系统的HQL少一个local，数据的存放路径就不一样了。</p>
 </blockquote>
 <pre><code>insert overwrite directory '/root/hl' select * from film;
 </code></pre>
-<h5 id="8hive-中使用dfs命令">8、hive 中使用dfs命令</h5>
+<h3 id="8hive-中使用dfs命令">8、hive 中使用dfs命令</h3>
 <pre><code>hive&gt; dfs -ls /user;
 </code></pre>
-<h5 id="9查看表结构信息">9、查看表结构信息</h5>
+<h3 id="9查看表结构信息">9、查看表结构信息</h3>
 <ul>
 <li>格式化查看表结构</li>
 </ul>
@@ -3354,7 +3355,7 @@ load data inpath '/home/film.csv'into table film;
 </ul>
 <pre><code>desc film;
 </code></pre>
-<h5 id="10查看表信息">10、查看表信息</h5>
+<h3 id="10查看表信息">10、查看表信息</h3>
 <pre><code>select * from film;
 
 # 查看前十项
@@ -3366,7 +3367,7 @@ select count(distinct  price) from film;
 select sum(price) from film;
 select avg(price) from film;
 </code></pre>
-<h5 id="11将提取到的数据保存到临时表中">11、将提取到的数据保存到临时表中</h5>
+<h3 id="11将提取到的数据保存到临时表中">11、将提取到的数据保存到临时表中</h3>
 <pre><code>insert overwrite table movies
 
 本地加载  load data local inpath '/Users/tifa/Desktop/1.txt' into table test;
@@ -3382,7 +3383,7 @@ select avg(price) from film;
 
 load data local inpath 'dat0204.log' into table movies;
 </code></pre>
-<h5 id="12删除表">12、删除表</h5>
+<h3 id="12删除表">12、删除表</h3>
 <pre><code>DROP TABLE if exists film;
 </code></pre>
 
@@ -3426,7 +3427,7 @@ load data local inpath 'dat0204.log' into table movies;
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hive","level":"1.22.7","depth":2,"next":{"title":"Hbase","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"previous":{"title":"pyhdfs","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hive.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hive","level":"1.22.7","depth":2,"next":{"title":"Hbase","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"previous":{"title":"pyhdfs","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hive.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3457,7 +3458,7 @@ load data local inpath 'dat0204.log' into table movies;
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

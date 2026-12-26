@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3217,30 +3217,30 @@ usr/share/anaconda/ui/ 安装过程中显示的文字
 usr/lib/anaconda/dispatch.py 来控制整个安装的流程，当一个Next或Back按钮被单击时的跳转
 usr/lib/anaconda/vnc.py 用于控制对VNC进行设置（当在安装过程中请求了VNC时）
 </code></pre>
-<h5 id="1下载并上传centos-7-x86_64-minimal-1810iso到虚拟机">1、下载并上传CentOS-7-x86_64-Minimal-1810.iso到虚拟机。</h5>
+<h2 id="1下载并上传centos-7-x86_64-minimal-1810iso到虚拟机">1、下载并上传CentOS-7-x86_64-Minimal-1810.iso到虚拟机。</h2>
 <p><a href="https://www.centos.org/download/" target="_blank">centos下载地址</a></p>
-<h5 id="2创建目录media并挂载iso">2、创建目录media，并挂载iso。</h5>
+<h2 id="2创建目录media并挂载iso">2、创建目录media，并挂载iso。</h2>
 <pre><code>mkdir /media
 mount CentOS-7-x86_64-Minimal-1810.iso /media
 </code></pre>
-<h5 id="3创建镜像目录并拷贝media下的所有文件">3、创建镜像目录，并拷贝/media下的所有文件。</h5>
+<h2 id="3创建镜像目录并拷贝media下的所有文件">3、创建镜像目录，并拷贝/media下的所有文件。</h2>
 <pre><code>mkdir /root/TMPOS
 cp -pRf /media/* /root/TMPOS/
 cp /media/.discinfo /root/TMPOS/
 cp /media/.treeinfo /root/TMPOS/
 </code></pre>
-<h5 id="4修改centos-release可选">4、修改centos-release（可选）。</h5>
+<h2 id="4修改centos-release可选">4、修改centos-release（可选）。</h2>
 <p><a href="https://www.cnblogs.com/appresearch/p/5484450.html" target="_blank">iso 系统定制</a></p>
 <pre><code>%define product_family CentOS
 
 http://rpm.pbone.net/index.php3/stat/3/srodzaj/2/search/centos-release-7-3.1611.el7.centos.src.rpm
 </code></pre>
-<h5 id="5修改centos-logos可选">5、修改centos-logos（可选）。</h5>
+<h2 id="5修改centos-logos可选">5、修改centos-logos（可选）。</h2>
 <pre><code>tar -xf centos-logos-70.0.6.tar.xz
 tar -cvf centos-logos-70.0.6.tar.xz centos-logos-70.0.6/
 cd centos-logos-70.0.6/pixmaps
 </code></pre>
-<h5 id="6修改isolinux可选">6、修改isolinux（可选）。</h5>
+<h2 id="6修改isolinux可选">6、修改isolinux（可选）。</h2>
 <pre><code>mkdir tmp
 cp initrd.img tmp/
 xz -dc initrd.img |cpio -id
@@ -3253,7 +3253,7 @@ Product=CentOS
 cd usr/share/pixmaps
 find . |cpio -c -o |xz -9 --format=lzma &gt; initrd.img
 </code></pre>
-<h5 id="7修改liveos可选">7、修改LiveOS（可选）。</h5>
+<h2 id="7修改liveos可选">7、修改LiveOS（可选）。</h2>
 <pre><code>cd LiveOS/
 unsquashfs squashfs.img
 cd squashfs-root
@@ -3274,7 +3274,7 @@ rm -rf squashfs.img
 mksquashfs squashfs-root/ squashfs.img -all-root -noF
 rm -rf squashfs-root
 </code></pre>
-<h5 id="8准备kscfg文件-isolinuxkscfg">8、准备ks.cfg文件 isolinux/ks.cfg。</h5>
+<h2 id="8准备kscfg文件-isolinuxkscfg">8、准备ks.cfg文件 isolinux/ks.cfg。</h2>
 <pre><code>安装前运行自定义脚本
 %pre表示系统安装前，此时ISO镜像文件被挂载到内存中Linux的/mnt/source
 
@@ -3405,7 +3405,7 @@ cp -r /usr/share/kystack /opt
 
 %end
 </code></pre>
-<h5 id="9修改isolinuxcfg文件isolinuxisolinuxcfg">9、修改isolinux.cfg文件,isolinux/isolinux.cfg。</h5>
+<h2 id="9修改isolinuxcfg文件isolinuxisolinuxcfg">9、修改isolinux.cfg文件,isolinux/isolinux.cfg。</h2>
 <pre><code>找到lable linux，在append里面添加ks=cdrom:/isolinux/ks.cfg net.ifnames=0 biosdevname=0，修改LABLE=TMPOS（在之后构建TMPOS时-V参数会用到）。
 net.ifnames=0 biosdevname=0 修改网卡名为ethx。
 
@@ -3496,10 +3496,10 @@ menu separator # insert an empty line
 
 menu end
 </code></pre>
-<h5 id="10安装相关软件">10、安装相关软件。</h5>
+<h2 id="10安装相关软件">10、安装相关软件。</h2>
 <pre><code>yum -y install xorriso syslinux isomd5sum squashfs-tools createrepo
 </code></pre>
-<h5 id="11准备efi启动">11、准备efi启动。</h5>
+<h2 id="11准备efi启动">11、准备efi启动。</h2>
 <pre><code>mkdir -p /root/TMPOS/efi_image
 dd bs=1M count=100 if=/dev/zero of=/root/TMPOS/efiboot.img
 mkfs.vfat -n EFI /root/TMPOS/efiboot.img
@@ -3529,7 +3529,7 @@ umount /root/TMPOS/efi_image
 mv -f /root/TMPOS/efiboot.img /root/TMPOS/images/
 rm -rf /root/TMPOS/efi_image/
 </code></pre>
-<h5 id="12准备安装源">12、准备安装源。</h5>
+<h2 id="12准备安装源">12、准备安装源。</h2>
 <pre><code> 1）将需要的源追加复制到/root/TMPOS/Packages中。
  2) 清除/root/TMPOS/repodata 中除了*.comps.xml外的其他文件，并将新加的包名写入*.comps.xml里
       &lt;packagereq type="default"&gt;ntp&lt;/packagereq&gt;
@@ -3585,7 +3585,7 @@ rm -rf /root/TMPOS/efi_image/
  @kolla
  %end
 </code></pre>
-<h5 id="13构建tmpos">13、构建TMPOS。</h5>
+<h2 id="13构建tmpos">13、构建TMPOS。</h2>
 <pre><code>mkisofs参数简介
 -o 指定映像文件的名称。
 -o /root/boot.iso ：创建完后放在哪
@@ -3615,7 +3615,8 @@ rm -rf /root/TMPOS/efi_image/
     
 implantisomd5 /root/TMPOS/TMPOS.iso
 </code></pre>
-<h5 id="14makesh">14、make.sh</h5>
+<h2 id="14整理-makesh-并验收镜像">14、整理 make.sh 并验收镜像</h2>
+<p>将构建命令放进脚本时，把 ISO 输出位置移到源目录之外。先用 <code>bash -n make.sh</code> 检查语法，再核对输入目录、目标位置和可用空间。分别使用 BIOS 和 UEFI 的空白测试虚拟机启动，确认菜单、安装源与 Kickstart 路径都能访问。无人值守安装可能重新分区，测试机只挂载空盘。</p>
 
                                 
                                 </section>
@@ -3657,7 +3658,7 @@ implantisomd5 /root/TMPOS/TMPOS.iso
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"next":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"path":"notes/linux/linux_u.md","ref":"notes/linux/linux_u.md","articles":[]},"previous":{"title":"cobbler","level":"1.9.9","depth":2,"path":"notes/linux/cobbler.md","ref":"notes/linux/cobbler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/diy_centos_iso.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"next":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"path":"notes/linux/linux_u.md","ref":"notes/linux/linux_u.md","articles":[]},"previous":{"title":"cobbler","level":"1.9.9","depth":2,"path":"notes/linux/cobbler.md","ref":"notes/linux/cobbler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/diy_centos_iso.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3688,7 +3689,7 @@ implantisomd5 /root/TMPOS/TMPOS.iso
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

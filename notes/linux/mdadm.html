@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,34 +3198,20 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="软-raid">软 raid</h1>
-<blockquote>
-<p>由于EFI并不能安装在RAID中，以上的操作只能确保系统从第一块硬盘启动，而不能从第二块硬盘启动。如果第一块硬盘出现问题，则系统将不能启动。以下过程，将使能从第二块硬盘启动。当第一块硬盘异常的时候，系统可以从第二块硬盘正常启动。</p>
-</blockquote>
-<pre><code>将/sda1的内容，克隆到/sdb1中，如下所示：
-
-dd if=/dev/sda1 of=/dev/sdb1
-
-最后，将/sdb1加入到启动目录中，如下：
-
-efibootmgr -c -g -d /dev/sdb -p 1 -L "Ubuntu #2" -l '\EFI\Ubuntu\grubx64.efi'
-至此，安装的系统将可以分别从/sda和/sdb硬盘上启动。
-
-mkfs.ext4 /dev/sda
-mkfs.ext4 /dev/sdb
-mdadm -C /dev/md0 -a yes -n 2 -l 1 /dev/sda /dev/sdc
-mdadm -Ds &gt;/etc/mdadm.conf
-mdadm -Ds &gt;/etc/mdadm/mdadm.conf
-update-initramfs -u
-mkfs.ext4 -F /dev/md0
+<h2 id="先分清数据阵列和引导分区">先分清数据阵列和引导分区</h2>
+<p>RAID 1 镜像可以为数据提供冗余，但两块盘是否都能独立引导还取决于 EFI 系统分区、引导文件和固件启动项。不要将已有系统盘作为新建阵列的空盘。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /proc/mdstat
+lsblk <span class="hljs-attr">-o</span> NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT,UUID
+<span class="hljs-built_in">sudo</span> mdadm <span class="hljs-attr">--detail</span> <span class="hljs-attr">--scan</span>
 </code></pre>
-<pre><code>mdadm --detail --scan
-
-mdadm -Ds
-
-mdadm -Ds &gt;&gt; /etc/mdadm/mdadm.conf
-</code></pre>
+<ul>
+<li>从 <code>/proc/mdstat</code> 确认实际阵列名，再用 <code>mdadm --detail /dev/md0</code> 检查示例阵列的活动设备数量和同步进度。</li>
+<li>在 UEFI 系统中，用 <code>findmnt /boot/efi</code> 和 <code>efibootmgr -v</code> 对照启动项对应的磁盘。先验证恢复介质和独立备份，再安排维护窗口测试冗余启动。</li>
+<li>生成持久配置时，把扫描结果和现有配置比较。避免将重复的 <code>ARRAY</code> 行追加到配置文件，发行版之间的配置路径也不同。</li>
+</ul>
+<p>下文的创建、移除和故障标记操作针对可丢弃的实验设备。已挂载或持有数据的磁盘不要用作练习。</p>
 <h2 id="软raid管理命令mdadm详解">软RAID管理命令mdadm详解</h2>
-<h5 id="一创建模式">一、创建模式</h5>
+<h3 id="一创建模式">一、创建模式</h3>
 <p>选项：-C
 专用选项：
 -l 级别
@@ -3284,10 +3270,10 @@ mdadm /dev/md1 -a /dev/sdb7
 选项：-S = --stop
 mdadm -S /dev/md1
 </code></pre>
-<h5 id="三监控模式">三、监控模式</h5>
+<h3 id="三监控模式">三、监控模式</h3>
 <p>选项：-F
 不常用，不做详细说明。</p>
-<h5 id="四增长模式用于增加磁盘为阵列扩容">四、增长模式，用于增加磁盘，为阵列扩容：</h5>
+<h3 id="四增长模式用于增加磁盘为阵列扩容">四、增长模式，用于增加磁盘，为阵列扩容：</h3>
 <pre><code>选项：-G
 示例，将上述raid5的热备磁盘增加到阵列工作磁盘中
 [root@localhost ~]# mdadm -G /dev/md2  -n 4
@@ -3296,7 +3282,7 @@ mdadm -S /dev/md1
 
 mdadm -D /dev/md2
 </code></pre>
-<h5 id="五装配模式软raid是基于系统的当原系统损坏了需要重新装配raid">五、装配模式，软RAID是基于系统的，当原系统损坏了，需要重新装配RAID</h5>
+<h3 id="五装配模式软raid是基于系统的当原系统损坏了需要重新装配raid">五、装配模式，软RAID是基于系统的，当原系统损坏了，需要重新装配RAID</h3>
 <pre><code>选项：-A
 示例：将上述已经停止的阵列重新装配：
 mdadm -A /dev/md1 /dev/sdb5 /dev/sdb6
@@ -3384,7 +3370,7 @@ mdadm 常用参数解释
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"软 raid","level":"1.17.9","depth":2,"next":{"title":"虚拟内存盘","level":"1.17.10","depth":2,"path":"notes/linux/ramdisk.md","ref":"notes/linux/ramdisk.md","articles":[]},"previous":{"title":"将 home 目录空间扩容到根目录","level":"1.17.8","depth":2,"path":"notes/linux/root_extend.md","ref":"notes/linux/root_extend.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/mdadm.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"软 raid","level":"1.17.9","depth":2,"next":{"title":"虚拟内存盘","level":"1.17.10","depth":2,"path":"notes/linux/ramdisk.md","ref":"notes/linux/ramdisk.md","articles":[]},"previous":{"title":"将 home 目录空间扩容到根目录","level":"1.17.8","depth":2,"path":"notes/linux/root_extend.md","ref":"notes/linux/root_extend.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/mdadm.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3415,7 +3401,7 @@ mdadm 常用参数解释
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

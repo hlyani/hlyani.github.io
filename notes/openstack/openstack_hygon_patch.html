@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,25 +3198,26 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="openstack对hygon的兼容">OpenStack对hygon的兼容</h1>
-<h3 id="一为什么要对openstack进行配置">一、为什么要对OpenStack进行配置</h3>
+<p>以下兼容补丁针对原环境的 Nova、libvirt 和 QEMU 组合。先核对现有版本对 CPU 型号的支持。测试时同时验证冷启动和跨宿主机迁移，避免引入目标节点不支持的 CPU 特性。</p>
+<h2 id="一为什么要对openstack进行配置">一、为什么要对OpenStack进行配置</h2>
 <p>海光处理器采用了与AMD EPYC 类似的体系结构，为了便于 QEMU 虚拟化处理器提供更好的兼容模式，需要对 QEMU-KVM进行CPU Vendor ID进行替换，进而支持 QEMU 虚拟机虚拟化 ；</p>
 <p>QEMU在使用KVM虚拟化的时候只支持使用主机的CPU Vendor ID,目前海光处理器还不在此KVM虚拟化版本支持列表中，如果不配置就直接使用 QEMU/KVM，那么虚拟出来的虚拟机也为海光的 CPU VendorID，这将会导致某些OS虚拟机无法正常启动（例如Windows）；</p>
 <p>Libvirt调用QEMU创建虚拟机进程，在配置Libvirt XML文件的时候需要指定CPU Model和VendorID，把这些参数传递给QEMU，虚拟机才能正常启动。</p>
 <p>Openstack NOVA组件调用Libvirt接口控制虚拟机的生命周期，创建虚拟机的时候生成XML文件，原版的Openstack不会传递CPU的VendorID，需要做一些修改，传递相关的CPU参数才能生成正确的XML文件。</p>
-<h3 id="二配置方法">二、配置方法</h3>
-<h5 id="1给nova_compute打补丁将补丁文件hygon_openstack_trainpatch拷贝到usrlibpython27site-packagesnova目录">1、给nova_compute打补丁，将补丁文件Hygon_OpenStack_Train.patch拷贝到/usr/lib/python2.7/site-packages/nova目录</h5>
+<h2 id="二配置方法">二、配置方法</h2>
+<h3 id="1给nova_compute打补丁将补丁文件hygon_openstack_trainpatch拷贝到usrlibpython27site-packagesnova目录">1、给nova_compute打补丁，将补丁文件Hygon_OpenStack_Train.patch拷贝到/usr/lib/python2.7/site-packages/nova目录</h3>
 <pre><code>cd /var/lib/kolla/venv/lib/python2.7/site-packages/nova
 </code></pre>
-<h5 id="2应用补丁">2、应用补丁</h5>
-<h5 id="补丁地址"><a href="https://github.com/hlyani/openstack_hygon_patch" target="_blank">补丁地址</a></h5>
+<h3 id="2应用补丁">2、应用补丁</h3>
+<h3 id="补丁地址"><a href="https://github.com/hlyani/openstack_hygon_patch" target="_blank">补丁地址</a></h3>
 <pre><code>git clone https://github.com/hlyani/openstack_hygon_patch.git
 </code></pre>
 <pre><code>patch -p1 &lt; Hygon_OpenStack_Train.patch
 </code></pre>
-<h5 id="3重新nova-compute服务">3、重新nova-compute服务</h5>
+<h3 id="3重新nova-compute服务">3、重新nova-compute服务</h3>
 <pre><code>systemctl restart openstack-nova-compute
 </code></pre>
-<h5 id="4先查看cpu型号">4、先查看cpu型号</h5>
+<h3 id="4先查看cpu型号">4、先查看cpu型号</h3>
 <pre><code># lscpu
 
 Architecture:          x86_64
@@ -3248,7 +3249,7 @@ NUMA node2 CPU(s):     8-11,24-27
 NUMA node3 CPU(s):     12-15,28-31
 Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc art rep_good nopl nonstop_tsc extd_apicid amd_dcm aperfmperf eagerfpu pni monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_l2 hw_pstate retpoline_amd ssbd ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 clzero irperf xsaveerptr arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif overflow_recov succor smca
 </code></pre>
-<h5 id="5创建新的flavor">5、创建新的flavor</h5>
+<h3 id="5创建新的flavor">5、创建新的flavor</h3>
 <pre><code>nova flavor-create 4-8192-40-hygon 1000 8192 40 4
 # win10内核的一个bug，win10对EPYC的支持有问题，hw:cpu_name='EPYC'
 nova flavor-key 4-8192-40-hygon set hw:cpu_name='phenom'
@@ -3257,7 +3258,7 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_model_id='Hygon C86 7151 16-core Proc
 nova flavor-key 4-8192-40-hygon set hw:cpu_sockets=2
 nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
 </code></pre>
-<h5 id="6基于新创的flavor创建虚拟机即可解决win10蓝屏问题">6、基于新创的flavor创建虚拟机即可解决win10蓝屏问题</h5>
+<h3 id="6基于新创的flavor创建虚拟机即可解决win10蓝屏问题">6、基于新创的flavor创建虚拟机即可解决win10蓝屏问题</h3>
 
                                 
                                 </section>
@@ -3299,7 +3300,7 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack对hygon的兼容","level":"1.19.14","depth":2,"next":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"previous":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_hygon_patch.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack对hygon的兼容","level":"1.19.14","depth":2,"next":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"previous":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_hygon_patch.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3330,7 +3331,7 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

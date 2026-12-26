@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,28 +3197,19 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="pyhdfs-相关">pyhdfs 相关</h1>
-<blockquote>
-<p>在HDFS中，要实现对文件的操作，一般可以在shell中发送指令完成，但这样太麻烦了。
-当然我们可以调用HDFS的API，这里我们可以使用python的pyHdfs库来实现对HDFS的文件操作。</p>
-</blockquote>
-<h5 id="1安装pyhdfs">1、安装pyhdfs</h5>
-<pre><code>apt -y install python-pip
-pip install -U pip
-pip install PyHDFS
+                                <h1 id="用-pyhdfs-访问-hdfs">用 PyHDFS 访问 HDFS</h1>
+<p>在项目环境安装 <code>python -m pip install PyHDFS</code>。客户端通过 WebHDFS 访问 NameNode，先查集群配置里的 HTTP 地址。下面沿用旧集群的 <code>hadoop3:50070</code>，不要填入 <code>fs.defaultFS</code> 的 RPC 端口。</p>
+<h2 id="只读验证">只读验证</h2>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> pyhdfs <span class="hljs-keyword">import</span> HdfsClient
+
+client = HdfsClient(hosts=<span class="hljs-string">"hadoop3:50070"</span>)
+<span class="hljs-built_in">print</span>(client.<span class="hljs-title function_ invoke__">get_home_directory</span>())
+<span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> client.<span class="hljs-title function_ invoke__">listdir</span>(<span class="hljs-string">"/"</span>)[:<span class="hljs-number">10</span>]:
+    <span class="hljs-built_in">print</span>(name)
 </code></pre>
-<h5 id="2调用方法详细的可见官方文档-pyhdfs">2、调用方法，详细的可见官方文档 <a href="http://pyhdfs.readthedocs.io/en/latest/pyhdfs.html" target="_blank">pyhdfs</a></h5>
-<pre><code>from pyhdfs import HdfsClient
-
-client = HdfsClient(hosts='hadoop3:50070')  
-print client.list_status('/')
-
-help(client)
-help(client.listdir)
-dir(client)
-
-['__class__', '__delattr__', '__dict__', '__doc__', '__format__', '__getattribute__', '__hash__', '__init__', '__module__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__weakref__', '_delete', '_get', '_last_time_recorded_active', '_parse_hosts', '_parse_path', '_post', '_put', '_record_last_active', '_request', '_requests_kwargs', '_requests_session', 'append', 'concat', 'copy_from_local', 'copy_to_local', 'create', 'create_snapshot', 'create_symlink', 'delete', 'delete_snapshot', 'exists', 'get_active_namenode', 'get_content_summary', 'get_file_checksum', 'get_file_status', 'get_home_directory', 'get_xattrs', 'hosts', 'list_status', 'list_xattrs', 'listdir', 'max_tries', 'mkdirs', 'open', 'randomize_hosts', 'remove_xattr', 'rename', 'rename_snapshot', 'retry_delay', 'set_owner', 'set_permission', 'set_replication', 'set_times', 'set_xattr', 'timeout', 'user_name', 'walk']
-</code></pre>
+<p>用同一身份的 <code>hdfs dfs -ls /</code> 对照目录项。若能列目录却读不到文件，还要检查客户端能否解析并访问 DataNode 地址。</p>
+<h2 id="常用方法">常用方法</h2>
+<p><a href="https://pyhdfs.readthedocs.io/en/latest/pyhdfs.html" target="_blank">PyHDFS 接口说明</a> · <a href="hadoop.html">HDFS 读写流程</a></p>
 <ul>
 <li><p>copy_from_local(self, localsrc, dest, **kwargs)</p>
 </li>
@@ -3289,7 +3280,7 @@ dir(client)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"pyhdfs","level":"1.22.6","depth":2,"next":{"title":"Hive","level":"1.22.7","depth":2,"path":"notes/bigdata/hive.md","ref":"notes/bigdata/hive.md","articles":[]},"previous":{"title":"mapreduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pyhdfs.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"pyhdfs","level":"1.22.6","depth":2,"next":{"title":"Hive","level":"1.22.7","depth":2,"path":"notes/bigdata/hive.md","ref":"notes/bigdata/hive.md","articles":[]},"previous":{"title":"mapreduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pyhdfs.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3320,7 +3311,7 @@ dir(client)
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

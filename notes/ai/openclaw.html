@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="openclaw">openclaw</h1>
+<p>本文记录一次特定版本的安装。先确定运行在宿主机还是容器里，再在实际运行环境中执行 <code>node -v</code>。首次测试只连接测试工作区，确认配置目录可持久化，再启用外部消息渠道。</p>
 <h2 id="一安装">一、安装</h2>
 <p>nodejs &gt; 22</p>
 <pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
@@ -3213,84 +3214,84 @@ nvm -v
 </code></pre>
 <p>配置</p>
 <p>~/.openclaw/openclaw.json</p>
-<pre><code>{
-  "meta": {
-    "lastTouchedVersion": "2026.1.24-3",
-    "lastTouchedAt": "2026-01-29T01:42:18.692Z"
+<pre><code class="lang-json">{
+  <span class="hljs-string">"meta"</span>: {
+    <span class="hljs-string">"lastTouchedVersion"</span>: <span class="hljs-string">"2026.1.24-3"</span>,
+    <span class="hljs-string">"lastTouchedAt"</span>: <span class="hljs-string">"2026-01-29T01:42:18.692Z"</span>
   },
-  "wizard": {
-    "lastRunAt": "2026-01-29T01:13:03.344Z",
-    "lastRunVersion": "2026.1.24-3",
-    "lastRunCommand": "onboard",
-    "lastRunMode": "remote"
+  <span class="hljs-string">"wizard"</span>: {
+    <span class="hljs-string">"lastRunAt"</span>: <span class="hljs-string">"2026-01-29T01:13:03.344Z"</span>,
+    <span class="hljs-string">"lastRunVersion"</span>: <span class="hljs-string">"2026.1.24-3"</span>,
+    <span class="hljs-string">"lastRunCommand"</span>: <span class="hljs-string">"onboard"</span>,
+    <span class="hljs-string">"lastRunMode"</span>: <span class="hljs-string">"remote"</span>
   },
-  "models": {
-    "mode": "merge",
-    "providers": {
-      "local": {
-        "baseUrl": "https://api.scnet.cn/api/llm/v1",
-        "apiKey": "APIKEY",
-        "api": "openai-completions",
-        "models": [
+  <span class="hljs-string">"models"</span>: {
+    <span class="hljs-string">"mode"</span>: <span class="hljs-string">"merge"</span>,
+    <span class="hljs-string">"providers"</span>: {
+      <span class="hljs-string">"local"</span>: {
+        <span class="hljs-string">"baseUrl"</span>: <span class="hljs-string">"https://api.scnet.cn/api/llm/v1"</span>,
+        <span class="hljs-string">"apiKey"</span>: <span class="hljs-string">"APIKEY"</span>,
+        <span class="hljs-string">"api"</span>: <span class="hljs-string">"openai-completions"</span>,
+        <span class="hljs-string">"models"</span>: [
           {
-            "id": "Qwen3-30B-A3B",
-            "name": "Qwen3-30B-A3B",
-            "reasoning": false,
-            "input": [
-              "text"
+            <span class="hljs-string">"id"</span>: <span class="hljs-string">"Qwen3-30B-A3B"</span>,
+            <span class="hljs-string">"name"</span>: <span class="hljs-string">"Qwen3-30B-A3B"</span>,
+            <span class="hljs-string">"reasoning"</span>: <span class="hljs-literal">false</span>,
+            <span class="hljs-string">"input"</span>: [
+              <span class="hljs-string">"text"</span>
             ],
-            "cost": {
-              "input": 0,
-              "output": 0,
-              "cacheRead": 0,
-              "cacheWrite": 0
+            <span class="hljs-string">"cost"</span>: {
+              <span class="hljs-string">"input"</span>: <span class="hljs-number">0</span>,
+              <span class="hljs-string">"output"</span>: <span class="hljs-number">0</span>,
+              <span class="hljs-string">"cacheRead"</span>: <span class="hljs-number">0</span>,
+              <span class="hljs-string">"cacheWrite"</span>: <span class="hljs-number">0</span>
             },
-            "contextWindow": 196608,
-            "maxTokens": 8192
+            <span class="hljs-string">"contextWindow"</span>: <span class="hljs-number">196608</span>,
+            <span class="hljs-string">"maxTokens"</span>: <span class="hljs-number">8192</span>
           }
         ]
       }
     }
   },
-  "agents": {
-    "defaults": {
-      "model": {
-        "primary": "local/Qwen3-30B-A3B"
+  <span class="hljs-string">"agents"</span>: {
+    <span class="hljs-string">"defaults"</span>: {
+      <span class="hljs-string">"model"</span>: {
+        <span class="hljs-string">"primary"</span>: <span class="hljs-string">"local/Qwen3-30B-A3B"</span>
       },
-      "models": {
-        "local/Qwen3-30B-A3B": {}
+      <span class="hljs-string">"models"</span>: {
+        <span class="hljs-string">"local/Qwen3-30B-A3B"</span>: {}
       },
-      "workspace": "C:\\Users\\Admin\\openclaw",
-      "compaction": {
-        "mode": "safeguard"
+      <span class="hljs-string">"workspace"</span>: <span class="hljs-string">"C:\\Users\\Admin\\openclaw"</span>,
+      <span class="hljs-string">"compaction"</span>: {
+        <span class="hljs-string">"mode"</span>: <span class="hljs-string">"safeguard"</span>
       },
-      "maxConcurrent": 4,
-      "subagents": {
-        "maxConcurrent": 8
+      <span class="hljs-string">"maxConcurrent"</span>: <span class="hljs-number">4</span>,
+      <span class="hljs-string">"subagents"</span>: {
+        <span class="hljs-string">"maxConcurrent"</span>: <span class="hljs-number">8</span>
       }
     }
   },
-  "messages": {
-    "ackReactionScope": "group-mentions"
+  <span class="hljs-string">"messages"</span>: {
+    <span class="hljs-string">"ackReactionScope"</span>: <span class="hljs-string">"group-mentions"</span>
   },
-  "commands": {
-    "native": "auto",
-    "nativeSkills": "auto"
+  <span class="hljs-string">"commands"</span>: {
+    <span class="hljs-string">"native"</span>: <span class="hljs-string">"auto"</span>,
+    <span class="hljs-string">"nativeSkills"</span>: <span class="hljs-string">"auto"</span>
   },
-  "gateway": {
-    "port": 18789,
-    "mode": "local",
-    "bind": "lan",
-    "controlUi": {
-      "allowInsecureAuth": true
+  <span class="hljs-string">"gateway"</span>: {
+    <span class="hljs-string">"port"</span>: <span class="hljs-number">18789</span>,
+    <span class="hljs-string">"mode"</span>: <span class="hljs-string">"local"</span>,
+    <span class="hljs-string">"bind"</span>: <span class="hljs-string">"lan"</span>,
+    <span class="hljs-string">"controlUi"</span>: {
+      <span class="hljs-string">"allowInsecureAuth"</span>: <span class="hljs-literal">true</span>
     },
-    "tailscale": {
-      "mode": "off",
-      "resetOnExit": false
+    <span class="hljs-string">"tailscale"</span>: {
+      <span class="hljs-string">"mode"</span>: <span class="hljs-string">"off"</span>,
+      <span class="hljs-string">"resetOnExit"</span>: <span class="hljs-literal">false</span>
     },
-    "remote": {
-      "url": "ws://0.0.0.0:18789",
-      "token": "aaa"
+    <span class="hljs-string">"remote"</span>: {
+      <span class="hljs-string">"url"</span>: <span class="hljs-string">"ws://0.0.0.0:18789"</span>,
+      <span class="hljs-string">"token"</span>: <span class="hljs-string">"aaa"</span>
     }
   }
 }
@@ -3322,15 +3323,15 @@ npm list -g --depth=0
 </code></pre>
 <pre><code>ssh -R 9999:localhost:8888 user@你的本机IP
 </code></pre>
-<pre><code>FROM node:25.5.0-alpine3.23
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> node:<span class="hljs-number">25.5</span>.<span class="hljs-number">0</span>-alpine3.<span class="hljs-number">23</span>
 
-ARG http_proxy=http://127.0.0.1:7890
-ENV http_proxy=$http_proxy
-ENV https_proxy=$http_proxy
-ENV HTTP_PROXY=$http_proxy
-ENV HTTPS_PROXY=$http_proxy
+<span class="hljs-keyword">ARG</span> http_proxy=http://<span class="hljs-number">127.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">7890</span>
+<span class="hljs-keyword">ENV</span> http_proxy=$http_proxy
+<span class="hljs-keyword">ENV</span> https_proxy=$http_proxy
+<span class="hljs-keyword">ENV</span> HTTP_PROXY=$http_proxy
+<span class="hljs-keyword">ENV</span> HTTPS_PROXY=$http_proxy
 
-RUN apk update &amp;&amp; apk add git &amp;&amp; npm config set registry https://registry.npmmirror.com &amp;&amp; npm i -g clawdbot
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apk update &amp;&amp; apk add git &amp;&amp; npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com &amp;&amp; npm i <span class="hljs-attr">-g</span> clawdbot</span>
 </code></pre>
 <pre><code>docker run -it --rm \
 -e HTTP_PROXY=http://127.0.0.1:7890 \
@@ -3383,7 +3384,7 @@ openclaw_base:1.0.0 sh
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenClaw","level":"1.8.3","depth":2,"next":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"path":"notes/ai/mcp_functioncall.md","ref":"notes/ai/mcp_functioncall.md","articles":[]},"previous":{"title":"AI 助手工作规范模板","level":"1.8.2","depth":2,"path":"notes/ai/assistant_templates.md","ref":"notes/ai/assistant_templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/openclaw.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenClaw","level":"1.8.3","depth":2,"next":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"path":"notes/ai/mcp_functioncall.md","ref":"notes/ai/mcp_functioncall.md","articles":[]},"previous":{"title":"AI 助手工作规范模板","level":"1.8.2","depth":2,"path":"notes/ai/assistant_templates.md","ref":"notes/ai/assistant_templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/openclaw.md","mtime":"2026-12-26T03:45:10.882Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3414,7 +3415,7 @@ openclaw_base:1.0.0 sh
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

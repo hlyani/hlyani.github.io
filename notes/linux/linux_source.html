@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3241,11 +3241,11 @@
 </tr>
 </tbody></table>
 <h2 id="二apt-下载软件做离线源">二、apt 下载软件做离线源</h2>
-<h6 id="1拷贝所需安装软件包">1、拷贝所需安装软件包</h6>
+<h3 id="1拷贝所需安装软件包">1、拷贝所需安装软件包</h3>
 <pre><code>通过apt-get安装的软件都在/var/cache/apt/archives目录下
 cp /var/cache/apt/archives/* /home/package
 </code></pre>
-<h6 id="2生成软件包信息含有重要的包的依赖关系">2、生成软件包信息（含有重要的包的依赖关系）</h6>
+<h3 id="2生成软件包信息含有重要的包的依赖关系">2、生成软件包信息（含有重要的包的依赖关系）</h3>
 <pre><code>apt-get install dpkg-dev
 
 dpkg-scanpackages package  /dev/null  | gzip &gt; packs/Packages.gz
@@ -3263,7 +3263,7 @@ section 用来指定软件包属于哪个section
 
 如果不需要对deb软件包做任何修改你就可以像例子中那样直接指定一个/dev/null文件。
 </code></pre>
-<h6 id="3添加本地源">3、添加本地源</h6>
+<h3 id="3添加本地源">3、添加本地源</h3>
 <pre><code>apt命令每次都会读取/etc/apt/sources.list源列表(这个源列表可以添加好多源,每次都选中开头的有效源)，因此我们编辑该文件，在第一行添加我们自己的本地源，如：
 
 deb http://172.18.20.161/ packs/
@@ -3272,10 +3272,10 @@ deb http://172.18.20.161/ packs/
 
 要注意中间的空格
 </code></pre>
-<h6 id="4打包本地源">4、打包本地源</h6>
+<h3 id="4打包本地源">4、打包本地源</h3>
 <pre><code>将/etc/apt/sources.list文件拷贝到packages目录下，将packages文件夹打包、备份，以便使用。
 </code></pre>
-<h6 id="5如何使用本地源">5、如何使用本地源</h6>
+<h3 id="5如何使用本地源">5、如何使用本地源</h3>
 <pre><code>将packages压缩包放到/目录(该目录只要和添加的本地源路径一致即可，以便apt能找到源）下解压，备份本机的sources.list，将packages目录下的sources.list拷贝到/etc/apt/目录下。修改/etc/apt/sources.list 之后一般会运行下面两个命令进行更新升级：
 sudo apt-get update
 sudo apt-get dist-upgrade
@@ -3288,10 +3288,10 @@ dist-upgrade - 发布版升级
 ## deb file:///opt/chuandge /packs/
 </code></pre>
 <h2 id="三使用-apt-mirror-建立本地-ubuntu-源">三、使用 apt-mirror 建立本地 ubuntu 源</h2>
-<h6 id="1安装apt-mirror">1、安装apt-mirror</h6>
+<h3 id="1安装apt-mirror">1、安装apt-mirror</h3>
 <pre><code>apt-get install apt-mirror
 </code></pre>
-<h6 id="2创建放镜像的文件夹">2、创建放镜像的文件夹</h6>
+<h3 id="2创建放镜像的文件夹">2、创建放镜像的文件夹</h3>
 <pre><code>例如将镜像等文件放在 /service/Ubuntu文件夹下：
 并新建以下文件夹（mirror.list里面提示要事先新建以下文件夹的）：
 /service/ubuntu
@@ -3299,7 +3299,7 @@ dist-upgrade - 发布版升级
 /service/ubuntu/skel
 /service/ubuntu/var
 </code></pre>
-<h6 id="3配置apt-mirror">3、配置apt-mirror：</h6>
+<h3 id="3配置apt-mirror">3、配置apt-mirror：</h3>
 <pre><code>vim /etc/apt/mirror.list
 
 ############# config ##################
@@ -3340,17 +3340,17 @@ clean http://archive.ubuntu.com/ubuntu
 如果什么都不加，直接使用deb http.....这种格式，则在同步时，只同步当前系统所使用的架构下的软件包。比如一个64位系统，直接debhttp....只同步64位的软件 包。如果还嫌麻烦，直接去改set defaultarch  &lt;running hostarchitecture&gt; 这个参数就好，比如改成set defaultarch i386，这样就使用debhttp.....这种格式，则在同步时，只同步i386的软件包了。
 如果你还想要源码，可以把源码也加到mirror.list里面同步过来，比如加上deb-src这样的标记。想要其他的东西也可以追加相应的标记来完成。
 </code></pre>
-<h6 id="4配置好后指定的镜像进行同步">4、配置好后指定的镜像进行同步</h6>
+<h3 id="4配置好后指定的镜像进行同步">4、配置好后指定的镜像进行同步</h3>
 <pre><code>apt-mirror
 </code></pre>
 <blockquote>
 <p>如果是第一次同步，官方镜像可能需要几天时间才能同步完整，如果与国内源进行同步，只同步常用软件，平均1秒钟网速1MB（Byte）要同步30G左右的数据，大概需要5-8小时的时间才能同步完整。</p>
 </blockquote>
-<h6 id="5清理无用软件包同步完成后我们可以利用cleansh清理无用软件包本文档以set-base_path-serverubuntu为例">5、清理无用软件包，同步完成后，我们可以利用clean.sh清理无用软件包（本文档以set base_path /server/ubuntu为例）：</h6>
+<h3 id="5清理无用软件包同步完成后我们可以利用cleansh清理无用软件包本文档以set-base_path-serverubuntu为例">5、清理无用软件包，同步完成后，我们可以利用clean.sh清理无用软件包（本文档以set base_path /server/ubuntu为例）：</h3>
 <pre><code>bash /service/ubuntu/var/clean.sh
 </code></pre>
-<h6 id="6更新完毕后使用apache发布源镜像了">6、更新完毕后，使用apache发布源镜像了。</h6>
-<h6 id="1配置apache2">1.配置apache2</h6>
+<h3 id="6更新完毕后使用apache发布源镜像了">6、更新完毕后，使用apache发布源镜像了。</h3>
+<h4 id="1配置apache2">1.配置apache2</h4>
 <pre><code>vim httpd.conf
 
 #&lt;Directory /&gt;
@@ -3381,10 +3381,10 @@ clean http://archive.ubuntu.com/ubuntu
 ProxyPass /source http://localhost:8081/source
 ProxyPassReverse /source http://localhost:8081/source
 </code></pre>
-<h6 id="2重启apache">2.重启apache</h6>
+<h4 id="2重启apache">2.重启apache</h4>
 <pre><code>service apache2 restart
 </code></pre>
-<h6 id="3客户端配置sourcelist">3.客户端配置source.list</h6>
+<h4 id="3客户端配置sourcelist">3.客户端配置source.list</h4>
 <pre><code>vim /etc/source.list
 
 deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty main restricted
@@ -3398,7 +3398,7 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security main restricted
 deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security universe
 deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
 </code></pre>
-<h6 id="4更新源">4.更新源</h6>
+<h4 id="4更新源">4.更新源</h4>
 <pre><code>apt-get update
 </code></pre>
 
@@ -3442,7 +3442,7 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"next":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"previous":{"title":"记一次被挖矿","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_source.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"next":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"previous":{"title":"记一次被挖矿","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_source.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3473,7 +3473,7 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

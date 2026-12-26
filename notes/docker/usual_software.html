@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,23 +3198,24 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="常用软件安装">常用软件安装</h1>
+<p>这些软件的启动示例可独立使用。部署前逐个列出镜像版本、宿主端口、持久目录与初始化变量。多个服务需要一起启停时可整理为 <a href="docker_compose.html">Compose 配置</a>。</p>
 <h2 id="一docker-构建">一、docker 构建</h2>
-<pre><code>FROM ubuntu:22.04
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> ubuntu:<span class="hljs-number">22.04</span>
 
-ARG http_proxy=http://127.0.0.1:1080 https_proxy=$http_proxy
+<span class="hljs-keyword">ARG</span> http_proxy=http://<span class="hljs-number">127.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span> https_proxy=$http_proxy
 
-RUN apt update &amp;&amp; \
-    apt install -y supervisor net-tools iputils-ping vim iproute2 openssh-server openssh-client &amp;&amp; \
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt update &amp;&amp; \
+    apt install <span class="hljs-attr">-y</span> supervisor net-tools iputils-ping vim iproute2 openssh-server openssh-client &amp;&amp; \
     apt clean &amp;&amp; \
-    sed -i "s/#PermitRootLogin prohibit-password/PermitRootLogin yes/g" /etc/ssh/sshd_config &amp;&amp; \
-    sed -i "s/#PasswordAuthentication yes/PasswordAuthentication yes/g" /etc/ssh/sshd_config &amp;&amp; \
-    echo "root:123" | chpasswd &amp;&amp; \
-    touch /entrypoint.sh &amp;&amp; \
-    chmod +x /entrypoint.sh &amp;&amp; \
-    echo "service ssh start" &gt;&gt; /entrypoint.sh &amp;&amp; \
-    echo "sleep infinity" &gt;&gt; /entrypoint.sh
+    sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/#PermitRootLogin prohibit-password/PermitRootLogin yes/g"</span> /etc/ssh/sshd_config &amp;&amp; \
+    sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/#PasswordAuthentication yes/PasswordAuthentication yes/g"</span> /etc/ssh/sshd_config &amp;&amp; \
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"root:123"</span> | chpasswd &amp;&amp; \
+    <span class="hljs-built_in">touch</span> /entrypoint.sh &amp;&amp; \
+    <span class="hljs-built_in">chmod</span> +x /entrypoint.sh &amp;&amp; \
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"service ssh start"</span> &gt;&gt; /entrypoint.sh &amp;&amp; \
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"sleep infinity"</span> &gt;&gt; /entrypoint.sh</span>
 
-CMD ["/usr/bin/sh", "-c", "/entrypoint.sh"]
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/usr/bin/sh"</span>, <span class="hljs-string">"-c"</span>, <span class="hljs-string">"/entrypoint.sh"</span>]</span>
 </code></pre>
 <pre><code>RUN apt update &amp;&amp; apt install -y perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 &amp;&amp; apt clean
 </code></pre>
@@ -3486,9 +3487,9 @@ docker run -d -name mariadb -e MYSQL_ROOT_PASSWORD=qwe -p 3306:3306 mariadb:10.4
 wget -O config.yaml "http://XXX/api/v1/client/subscribe?token=XXX&amp;flag=clash"
 wget https://cdn.jsdelivr.net/gh/Dreamacro/maxmind-geoip@release/Country.mmdb
 </code></pre>
-<pre><code>FROM alpine
-COPY clash cache.db config.yaml Country.mmdb /opt/
-CMD ["/opt/clash", "-d", "/opt"]
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> alpine
+<span class="hljs-keyword">COPY</span><span class="language-bash"> clash cache.db config.yaml Country.mmdb /opt/</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/opt/clash"</span>, <span class="hljs-string">"-d"</span>, <span class="hljs-string">"/opt"</span>]</span>
 </code></pre>
 <pre><code>docker run -d --net=host --restart=always --name clash clash:1.0.0
 </code></pre>
@@ -3576,7 +3577,7 @@ hagb/docker-easyconnect:cli
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"常用软件安装","level":"1.12.5","depth":2,"next":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"previous":{"title":"Docker Swarm","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/usual_software.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"常用软件安装","level":"1.12.5","depth":2,"next":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"previous":{"title":"Docker Swarm","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/usual_software.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3607,7 +3608,7 @@ hagb/docker-easyconnect:cli
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

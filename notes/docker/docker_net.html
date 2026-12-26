@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,34 +3198,35 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="docker-网络相关">docker 网络相关</h1>
+<p>先区分容器内部端口和宿主机发布端口。用 <code>docker port 容器名</code> 看映射，用 <code>docker network inspect 网络名</code> 核对成员。同一自定义网络内的服务可优先按服务名访问。</p>
 <h2 id="一docker-五种网络模式">一、docker 五种网络模式</h2>
 <p>在docker run --net选项指定容器网络模式，docker有以下4种网络模式：</p>
 <blockquote>
 <p>docker使用linux的namespace技术来进行资源隔离，如pid namespace隔离进程，mount namespace隔离文件系统，network namespace提供一份独立的网络环境，包括网卡、路由、iptable规则等都与其他的network namespace隔离。一个docker容器一般会分配一个独立的network namespace。</p>
 </blockquote>
-<h5 id="1host模式--nethost">1、host模式，--net=host</h5>
+<h3 id="1host模式--nethost">1、host模式，--net=host</h3>
 <blockquote>
 <p>但如果启动容器的时候使用host模式，那么这个容器将不会获得一个独立的network namespace，而是贺宿主机共用一个network namespace。容器将不会虚拟出自己的网卡、配置自己的ip等，而是使用宿主机的ip和端口。容器进程可以跟主机其它 root 进程一样可以打开低范围的端口，可以访问本地网络服务比如 D-bus，还可以让容器做一些影响整个主机系统的事情，比如重启主机。因此使用这个选项的时候要非常小心。如果进一步的使用 <code>--privileged=true</code>，容器会被允许直接配置主机的网络堆栈。</p>
 </blockquote>
 <blockquote>
 <p>例如，我们在10.10.101.105/24的机器上用host模式启动一个含有web应用的docker容器，监听tcp 80端口。在容器中执行任何类似ifconfig命令查看网络环境时，看到的都是宿主机上的信息。而外界访问容器中的应用，则直接使用10.10.101.105:80即可，不用任何nat转换，就如直接跑在宿主机中一样。但是，容器的其他方面，如文件系统、进程列表等还是和宿主机隔离的。</p>
 </blockquote>
-<h5 id="2container模式--netcontainername_or_id">2、container模式，--net=container:NAME_or_ID</h5>
+<h3 id="2container模式--netcontainername_or_id">2、container模式，--net=container:NAME_or_ID</h3>
 <blockquote>
 <p>这个模式指定新创建的容器和已经存在的一个容器共享一个network namespace，而不是和宿主机共享。新创建的容器不会创建自己的网卡、配置自己的ip，而是和一个指定的容器共享ip、端口范围等。同样，两个容器除了网络方面，其他的如文件系统、进程列表等还是隔离的。两个容器的进程可以通过lo回环网卡设备通信。</p>
 </blockquote>
-<h5 id="3none模式--netnone">3、none模式，--net=none</h5>
+<h3 id="3none模式--netnone">3、none模式，--net=none</h3>
 <blockquote>
 <p>这个模式和前两个不同。在这种模式下，docker容器拥有自己的network namespace，但是，并不为docker容器进行任何网络配置。也就是说，这个docker容器，只用lo回环网络，没有网卡、ip、路由等信息。需要我们自己为docker容器添加网卡、配置ip等。这个封闭的网络很好的保证了容器的安全性。</p>
 </blockquote>
-<h5 id="4bridge模式--netbridge">4、bridge模式，--net=bridge</h5>
+<h3 id="4bridge模式--netbridge">4、bridge模式，--net=bridge</h3>
 <blockquote>
 <p>bridge模式是docker默认的网络设置，此模式会为每一个容器分配network namespace、设置ip等，并将一个主机上的docker容器连接到一个虚拟网桥上。</p>
 <p>1.在主机上创建一对虚拟网卡veth pair设备。veth设备总是成对出现的，它们组成了一个数据的通道，数据从一个设备进入，就会从另一个设备出来。因此，veth设备常用来连接两个网络设备。</p>
 <p>2.docker将veth pair设备的一端放在新创建的容器中，并命名为eth0。另一端放在主机中，以veth65f9这样类似的名字命名，并将这个网络设备加入到docker0网桥中，可以通过brctl show命令查看。</p>
 <p>3.从docker0子网中分配一个IP给容器使用，并设置docker0的IP地址为容器的默认网关。</p>
 </blockquote>
-<h5 id="5user-defined模式">5、user-defined模式</h5>
+<h3 id="5user-defined模式">5、user-defined模式</h3>
 <blockquote>
 <p>用户自定义模式，主要可选的有三种网络驱动：bridge、overlay、macvlan。bridge驱动用于创建类似于前面提到的bridge网络。overlay和macvlan驱动主要用于跨主机的网络。</p>
 </blockquote>
@@ -3243,12 +3244,12 @@
 </blockquote>
 <h2 id="二跨主机通讯模式">二、跨主机通讯模式</h2>
 <p>docker在垮主机通信方面一直比较弱。目前主要有容器网络模型（CNM）和容器网络接口（CNI）。k8s和docker之间通信采纳的是CNI。</p>
-<h5 id="1cnm模式container-network-model">1、CNM模式（container network model）</h5>
+<h3 id="1cnm模式container-network-model">1、CNM模式（container network model）</h3>
 <blockquote>
 <p>CNM是一个被 Docker 提出的规范。现在已经被Cisco Contiv, Kuryr, Open Virtual Networking (OVN), Project Calico, VMware 和 Weave 这些公司和项目所采纳。</p>
 <p>libnetwork是CNM的原生实现。它为docker daemon和网络驱动程序之间提供了接口。网络控制器负责将驱动和一个网络进行对接。每个驱动程序负责管理它所拥有的网络以及为该网络提供的各种服务。网络驱动可以按提供方式被划分为原生驱动（libnetwork内置的或docker支持的）或者远程驱动（第三方插件）。原生驱动包括none、bridge、overlay以及macvlan。驱动也可以按照使用范围被划分为本地（单主机）和全局（多主机）。</p>
 </blockquote>
-<h5 id="2cni模式container-network-interface">2、CNI模式（container network interface）</h5>
+<h3 id="2cni模式container-network-interface">2、CNI模式（container network interface）</h3>
 <blockquote>
 <p>CNI是google和coreos主导制定的容器网络标准，可以理解成一个协议。这个标准是在rkt网络提议基础上发展去来的，综合考虑了灵活性、扩展性、ip分配、多网卡等因素。</p>
 </blockquote>
@@ -3328,12 +3329,12 @@
        valid_lft forever preferred_lft forever
 </code></pre>
 <h3 id="二网卡eth2if85172180916">（二）网卡eth2@if85，172.18.0.9/16</h3>
-<h5 id="1查看宿主机网络启动有一个网桥docker_gwbridge">1、查看宿主机网络，启动有一个网桥docker_gwbridge</h5>
+<h4 id="1查看宿主机网络启动有一个网桥docker_gwbridge">1、查看宿主机网络，启动有一个网桥docker_gwbridge</h4>
 <pre><code># docker network ls
 NETWORK ID          NAME                                              DRIVER              SCOPE
 b7d628709937        docker_gwbridge                                   bridge              local
 </code></pre>
-<h5 id="2查看docker_gwbridge详情能看到容器4b805190a5的网络挂载在该网桥上">2、查看docker_gwbridge详情，能看到容器4b805190a5的网络挂载在该网桥上</h5>
+<h4 id="2查看docker_gwbridge详情能看到容器4b805190a5的网络挂载在该网桥上">2、查看docker_gwbridge详情，能看到容器4b805190a5的网络挂载在该网桥上</h4>
 <pre><code># docker inspect docker_gwbridge
 [
     {
@@ -3385,14 +3386,14 @@ b7d628709937        docker_gwbridge                                   bridge    
     }
 ]
 </code></pre>
-<h5 id="3查看宿主机iptables规则发往172180016的包都转到docker_gwbridge网桥上">3、查看宿主机iptables规则，发往172.18.0.0/16的包都转到docker_gwbridge网桥上</h5>
+<h4 id="3查看宿主机iptables规则发往172180016的包都转到docker_gwbridge网桥上">3、查看宿主机iptables规则，发往172.18.0.0/16的包都转到docker_gwbridge网桥上</h4>
 <pre><code># iptables -t nat -S
 
 -A POSTROUTING -o docker_gwbridge -m addrtype --src-type LOCAL -j MASQUERADE
 -A POSTROUTING -s 172.18.0.0/16 ! -o docker_gwbridge -j MASQUERADE
 -A DOCKER -i docker_gwbridge -j RETURN
 </code></pre>
-<h5 id="4分别查看宿主机和容器内地址情况可以看到宿主机的-vethc0a30fbif84-对应容器内的-eth2if85设备号相连">4、分别查看宿主机和容器内地址情况，可以看到宿主机的 vethc0a30fb@if84 对应容器内的 eth2@if85，设备号相连</h5>
+<h4 id="4分别查看宿主机和容器内地址情况可以看到宿主机的-vethc0a30fbif84-对应容器内的-eth2if85设备号相连">4、分别查看宿主机和容器内地址情况，可以看到宿主机的 vethc0a30fb@if84 对应容器内的 eth2@if85，设备号相连</h4>
 <pre><code># ip ad
 8: docker_gwbridge: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default 
     link/ether 02:42:e5:6e:d4:18 brd ff:ff:ff:ff:ff:ff
@@ -3416,13 +3417,13 @@ b7d628709937        docker_gwbridge                                   bridge    
        valid_lft forever preferred_lft forever
 </code></pre>
 <h3 id="三网卡eth0if811025503316">（三）网卡eth0@if81，10.255.0.33/16</h3>
-<h5 id="1查看网络信息overlay的网络-ingress">1、查看网络信息，overlay的网络 ingress</h5>
+<h4 id="1查看网络信息overlay的网络-ingress">1、查看网络信息，overlay的网络 ingress</h4>
 <pre><code># docker network ls
 NETWORK ID          NAME                                              DRIVER              SCOPE
 b7d628709937        docker_gwbridge                                   bridge              local
 mp3mrjuxu0et        ingress                                           overlay             swarm
 </code></pre>
-<h5 id="2查看ingress详情子网102550016同一个命名空间的容器有1025503316">2、查看ingress详情，子网10.255.0.0/16，同一个命名空间的容器有10.255.0.33/16</h5>
+<h4 id="2查看ingress详情子网102550016同一个命名空间的容器有1025503316">2、查看ingress详情，子网10.255.0.0/16，同一个命名空间的容器有10.255.0.33/16</h4>
 <pre><code>]# docker inspect ingress
 [
     {
@@ -3482,7 +3483,7 @@ mp3mrjuxu0et        ingress                                           overlay   
     }
 ]
 </code></pre>
-<h5 id="3查看命名空间ingress-sbox的iptables规则">3、查看命名空间ingress-sbox的iptables规则</h5>
+<h4 id="3查看命名空间ingress-sbox的iptables规则">3、查看命名空间ingress-sbox的iptables规则</h4>
 <pre><code># nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t nat -S
 -P PREROUTING ACCEPT
 -P INPUT ACCEPT
@@ -3492,7 +3493,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 -N DOCKER_POSTROUTING
 -A POSTROUTING -d 10.255.0.0/16 -m ipvs --ipvs -j SNAT --to-source 10.255.0.3
 </code></pre>
-<h5 id="4查看命名空间ingress-sbox的地址情况">4、查看命名空间ingress-sbox的地址情况</h5>
+<h4 id="4查看命名空间ingress-sbox的地址情况">4、查看命名空间ingress-sbox的地址情况</h4>
 <pre><code># nsenter --net=/var/run/docker/netns/ingress_sbox ip ad
 
 6: eth0@if7: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1450 qdisc noqueue state UP group default 
@@ -3500,7 +3501,7 @@ mp3mrjuxu0et        ingress                                           overlay   
     inet 10.255.0.3/16 brd 10.255.255.255 scope global eth0
        valid_lft forever preferred_lft forever
 </code></pre>
-<h5 id="5查看命名空间ingressmp3mrjuxu0et">5、查看命名空间ingress，mp3mrjuxu0et</h5>
+<h4 id="5查看命名空间ingressmp3mrjuxu0et">5、查看命名空间ingress，mp3mrjuxu0et</h4>
 <pre><code># nsenter --net=/var/run/docker/netns/1-mp3mrjuxu0 ip a
 
 5: vxlan0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1450 qdisc noqueue master br0 state UNKNOWN group default 
@@ -3508,7 +3509,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 7: veth0@if6: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1450 qdisc noqueue master br0 state UP group default 
     link/ether b2:d9:de:6a:63:b5 brd ff:ff:ff:ff:ff:ff link-netnsid 1
 </code></pre>
-<h5 id="6查看容器端口有一个20229">6、查看容器端口，有一个20229</h5>
+<h4 id="6查看容器端口有一个20229">6、查看容器端口，有一个20229</h4>
 <pre><code># docker inspect 4b805190a52b
 [
     {
@@ -3522,12 +3523,12 @@ mp3mrjuxu0et        ingress                                           overlay   
     }
 ]
 </code></pre>
-<h5 id="7查看ingress-mangle表找到目的端口到20229的规则">7、查看ingress mangle表，找到目的端口到20229的规则</h5>
+<h4 id="7查看ingress-mangle表找到目的端口到20229的规则">7、查看ingress mangle表，找到目的端口到20229的规则</h4>
 <pre><code># nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t mangle -S
 
 -A PREROUTING -p tcp -m tcp --dport 20229 -j MARK --set-xmark 0x11e/0xffffffff
 </code></pre>
-<h5 id="8查看对应规则的-0x11e-对应10进制值">8、查看对应规则的 0x11e 对应10进制值</h5>
+<h4 id="8查看对应规则的-0x11e-对应10进制值">8、查看对应规则的 0x11e 对应10进制值</h4>
 <pre><code>(venv36) [root@hl ~]# python
 Python 3.6.6 (default, Aug 13 2018, 18:24:23) 
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-28)] on linux
@@ -3536,7 +3537,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 286
 &gt;&gt;&gt; 
 </code></pre>
-<h5 id="9查看ipvsadm信息找到端口转发到10255033">9、查看ipvsadm信息，找到端口转发到10.255.0.33</h5>
+<h4 id="9查看ipvsadm信息找到端口转发到10255033">9、查看ipvsadm信息，找到端口转发到10.255.0.33</h4>
 <pre><code># yum -y install ipvsadm
 
 # nsenter --net=/var/run/docker/netns/ingress_sbox ipvsadm -ln
@@ -3549,10 +3550,10 @@ FWM  286 rr
   -&gt; 10.255.0.33:0                Masq    1      0          0             
 </code></pre>
 <h2 id="四其他">四、其他</h2>
-<h5 id="1查看容器网络">1、查看容器网络</h5>
+<h3 id="1查看容器网络">1、查看容器网络</h3>
 <pre><code>docker network ls
 </code></pre>
-<h5 id="2使用命名空间进入虚拟机">2、使用命名空间进入虚拟机</h5>
+<h3 id="2使用命名空间进入虚拟机">2、使用命名空间进入虚拟机</h3>
 <pre><code>ip netns ls
 
 ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ip a
@@ -3600,7 +3601,7 @@ ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ssh root@20.1.1.11
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 网络","level":"1.12.3","depth":2,"next":{"title":"Docker Swarm","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"previous":{"title":"Docker Compose","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_net.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 网络","level":"1.12.3","depth":2,"next":{"title":"Docker Swarm","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"previous":{"title":"Docker Compose","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_net.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3631,7 +3632,7 @@ ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ssh root@20.1.1.11
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

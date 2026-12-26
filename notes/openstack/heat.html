@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,193 +3197,179 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="heat相关">heat相关</h1>
-<pre><code>read -p "how many groups do you want:" groups
-read -p "private_net_name:" private_net_name
+                                <h1 id="heat-编排模板与资源关系">Heat 编排模板与资源关系</h1>
+<p>只需在已有网络里启动虚拟机时，参考<a href="#%E5%8D%95%E5%AE%9E%E4%BE%8B%E6%A8%A1%E6%9D%BF">单实例模板</a>。需要理解端口、浮动 IP 与路由器依赖时，看<a href="#%E5%85%AD%E8%8A%82%E7%82%B9%E5%AE%9E%E9%AA%8C%E7%8E%AF%E5%A2%83">六节点实验环境</a>中的资源声明。</p>
+<h2 id="单实例模板">单实例模板</h2>
+<p>只在已有网络中创建一台 Nova 实例。准备镜像、实例名、密钥对、规格和网络这五个参数。资源 ID 取自当前项目，避免沿用其他环境的默认值。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">heat_template_version:</span> <span class="hljs-number">2013-05-23</span>
 
-for((i=1;i&lt;=$groups;i++));do
-heat stack-create -f /root/bigdata.yaml -P "private_net_name="$private_net_name$i"_private_net" hadoop_$i
-done
+<span class="hljs-attr">description:</span> <span class="hljs-string">在已有网络中创建一台</span> <span class="hljs-string">Nova</span> <span class="hljs-string">实例</span>
+
+<span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">myimage:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Glance</span> <span class="hljs-string">镜像名称或</span> <span class="hljs-string">ID</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">glance.image</span>
+
+  <span class="hljs-attr">myname:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">实例名称</span>
+
+  <span class="hljs-attr">key_name:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Name</span> <span class="hljs-string">of</span> <span class="hljs-string">keypair</span> <span class="hljs-string">to</span> <span class="hljs-string">assign</span> <span class="hljs-string">to</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">nova.keypair</span>
+
+  <span class="hljs-attr">flavor:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Flavor</span> <span class="hljs-string">to</span> <span class="hljs-string">use</span> <span class="hljs-string">for</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">nova.flavor</span>
+
+  <span class="hljs-attr">networks:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">现有网络名称或</span> <span class="hljs-string">ID</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">neutron.network</span>
+
+<span class="hljs-attr">resources:</span>
+  <span class="hljs-attr">servertest:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">myname</span> }
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">myimage</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span> [{ <span class="hljs-string">'network'</span><span class="hljs-string">:</span>{ <span class="hljs-attr">get_param:</span> <span class="hljs-string">networks</span>}}]
 </code></pre>
-<pre><code>heat_template_version: 2013-05-23
+<h2 id="六节点实验环境">六节点实验环境</h2>
+<p>这是旧版 HOT 模板的存档。先看 <code>parameters</code> 中的网络和规格，再从 <code>resources</code> 跟踪子网、路由器、端口和实例。<code>outputs</code> 只列地址，内网地址与浮动 IP 分开。</p>
+<p>旧脚本通过 <code>user_data</code> 传递登录信息，隐藏参数仍无法防止信息进入客户机。请勿填入真实口令或直接部署。批量创建前，应改用密钥或受管凭据，并逐组核对网络名、地址池、实例及浮动 IP 配额。原批量命名规则为 <code>hadoop_序号</code>，每组对应一个独立私网。</p>
+<p><a href="https://docs.openstack.org/heat/latest/template_guide/hot_spec.html" target="_blank">Heat 模板规范</a></p>
+<pre><code class="lang-yaml"><span class="hljs-attr">heat_template_version:</span> <span class="hljs-number">2013-05-23</span>
 
-description: &gt;
-  HOT template to create a new neutron network plus a router to the public
-  network, and for deploying two servers into the new network. The template also
-  assigns floating IP addresses to each server so they are routable from the
-  public network.
-
-parameters:
-  myimage:
-    type: string
-    description: testsssssssssssssssssssssssss
-    constraints:
-      - custom_constraint: glance.image
-    default: c1026774-a7ed-4dd3-8b1e-0f67b87b42af
-
-  myname:
-    type: string
-    description: myname
-    default: ttttt
-
-  key_name:
-    type: string
-    description: Name of keypair to assign to servers
-    constraints:
-      - custom_constraint: nova.keypair
-    default: mykey
-
-  flavor:
-    type: string
-    description: Flavor to use for servers
-    constraints:
-      - custom_constraint: nova.flavor
-    default: 7377696f-dd6b-41bd-85ec-2043dbebcc5e
-
-  networks:
-    type: string
-    description: Name of an existing to use for the server
-    constraints:
-      - custom_constraint: neutron.network
-
-
-resources:
-  servertest:
-    type: OS::Nova::Server
-    properties:
-      name: { get_param: myname }
-      image: { get_param: myimage }
-      flavor: { get_param: flavor }
-      key_name: { get_param: key_name }
-      networks: [{ 'network':{ get_param: networks}}]
-</code></pre>
-<pre><code>heat_template_version: 2013-05-23
-
-description: &gt;
-  HOT template to create a new neutron network plus a router to the public
-  network, and for deploying two servers into the new network. The template also
-  assigns floating IP addresses to each server so they are routable from the
-  public network.
-parameters:
-  key_name:
-    type: string
-    description: Name of keypair to assign to servers
-    constraints:
-      - custom_constraint: nova.keypair
-    default: mykey
-  image:
-    type: string
-    description: Name of image to use for servers
-    constraints:
-      - custom_constraint: glance.image
-    default: 16fa0162-35d7-4e92-8591-4f60f88c57f3
-  image_desktop:
-    type: string
-    description: Name of image to use for servers
-    constraints:
-      - custom_constraint: glance.image
-    default: 0b0147f5-34d2-47c3-b20b-82513caf6f83 
-  flavor:
-    type: string
-    description: Flavor to use for servers
-    constraints:
-      - custom_constraint: nova.flavor
-    default: 335eb246-f1c9-426f-a4da-36c5e71741a9
-  flavor_desktop:
-    type: string
-    description: Flavor to use for desktops
-    constraints:
-      - custom_constraint: nova.flavor
-    default: 335eb246-f1c9-426f-a4da-36c5e71741a9
-  login_pass:
-    type: string
-    description: Login password
-    hidden: false
-    default: 123456
-  public_net:
-    type: string
-    description: &gt;
+<span class="hljs-attr">description:</span> <span class="hljs-string">创建私网、子网、路由器和六台实例，并为部分实例分配浮动</span> <span class="hljs-string">IP</span>
+<span class="hljs-attr">parameters:</span>
+  <span class="hljs-attr">key_name:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Name</span> <span class="hljs-string">of</span> <span class="hljs-string">keypair</span> <span class="hljs-string">to</span> <span class="hljs-string">assign</span> <span class="hljs-string">to</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">nova.keypair</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">mykey</span>
+  <span class="hljs-attr">image:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Name</span> <span class="hljs-string">of</span> <span class="hljs-string">image</span> <span class="hljs-string">to</span> <span class="hljs-string">use</span> <span class="hljs-string">for</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">glance.image</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">16fa0162-35d7-4e92-8591-4f60f88c57f3</span>
+  <span class="hljs-attr">image_desktop:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Name</span> <span class="hljs-string">of</span> <span class="hljs-string">image</span> <span class="hljs-string">to</span> <span class="hljs-string">use</span> <span class="hljs-string">for</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">glance.image</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">0b0147f5-34d2-47c3-b20b-82513caf6f83</span> 
+  <span class="hljs-attr">flavor:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Flavor</span> <span class="hljs-string">to</span> <span class="hljs-string">use</span> <span class="hljs-string">for</span> <span class="hljs-string">servers</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">nova.flavor</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">335eb246-f1c9-426f-a4da-36c5e71741a9</span>
+  <span class="hljs-attr">flavor_desktop:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Flavor</span> <span class="hljs-string">to</span> <span class="hljs-string">use</span> <span class="hljs-string">for</span> <span class="hljs-string">desktops</span>
+    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">nova.flavor</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">335eb246-f1c9-426f-a4da-36c5e71741a9</span>
+  <span class="hljs-attr">login_pass:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Login</span> <span class="hljs-string">password</span>
+    <span class="hljs-attr">hidden:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">public_net:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">&gt;
       ID or name of public network for which floating IP addresses will be allocated
-    constraints:
-      - custom_constraint: neutron.network
-    default: 1f6a08a2-421e-4449-a768-095426d829e8
-  private_net_name:
-    type: string
-    description: Name of private network to be created
-  private_net_cidr:
-    type: string
-    description: Private network address (CIDR notation)
-    default: 192.168.1.0/24
-  private_net_gateway:
-    type: string
-    description: Private network gateway address
-    default: 192.168.1.254
-  private_net_pool_begin:
-    type: string
-    description: Start of private network IP address allocation pool
-    default: 192.168.1.1
-  private_net_pool_end:
-    type: string
-    description: End of private network IP address allocation pool
-    default: 192.168.1.253
-  dns_nameservers:
-    type: string
-    description: A specified set of DNS name servers to be used
-    default: 192.168.90.127
+</span>    <span class="hljs-attr">constraints:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">custom_constraint:</span> <span class="hljs-string">neutron.network</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-string">1f6a08a2-421e-4449-a768-095426d829e8</span>
+  <span class="hljs-attr">private_net_name:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Name</span> <span class="hljs-string">of</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span> <span class="hljs-string">to</span> <span class="hljs-string">be</span> <span class="hljs-string">created</span>
+  <span class="hljs-attr">private_net_cidr:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Private</span> <span class="hljs-string">network</span> <span class="hljs-string">address</span> <span class="hljs-string">(CIDR</span> <span class="hljs-string">notation)</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.0</span><span class="hljs-string">/24</span>
+  <span class="hljs-attr">private_net_gateway:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Private</span> <span class="hljs-string">network</span> <span class="hljs-string">gateway</span> <span class="hljs-string">address</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.254</span>
+  <span class="hljs-attr">private_net_pool_begin:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Start</span> <span class="hljs-string">of</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">allocation</span> <span class="hljs-string">pool</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.1</span>
+  <span class="hljs-attr">private_net_pool_end:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">End</span> <span class="hljs-string">of</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">allocation</span> <span class="hljs-string">pool</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.253</span>
+  <span class="hljs-attr">dns_nameservers:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">string</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">A</span> <span class="hljs-string">specified</span> <span class="hljs-string">set</span> <span class="hljs-string">of</span> <span class="hljs-string">DNS</span> <span class="hljs-string">name</span> <span class="hljs-string">servers</span> <span class="hljs-string">to</span> <span class="hljs-string">be</span> <span class="hljs-string">used</span>
+    <span class="hljs-attr">default:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.90</span><span class="hljs-number">.127</span>
 
-resources:
-  private_net:
-    type: OS::Neutron::Net
-    properties:
-      name: { get_param: private_net_name }
+<span class="hljs-attr">resources:</span>
+  <span class="hljs-attr">private_net:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Net</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">private_net_name</span> }
 
-  private_subnet:
-    type: OS::Neutron::Subnet
-    properties:
-      network_id: { get_resource: private_net }
-      cidr: { get_param: private_net_cidr }
-      gateway_ip: { get_param: private_net_gateway }
-      dns_nameservers: [{ get_param: dns_nameservers}]
-      allocation_pools:
-        - start: { get_param: private_net_pool_begin }
-          end: { get_param: private_net_pool_end }
+  <span class="hljs-attr">private_subnet:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Subnet</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">cidr:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">private_net_cidr</span> }
+      <span class="hljs-attr">gateway_ip:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">private_net_gateway</span> }
+      <span class="hljs-attr">dns_nameservers:</span> [{ <span class="hljs-attr">get_param:</span> <span class="hljs-string">dns_nameservers</span>}]
+      <span class="hljs-attr">allocation_pools:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">start:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">private_net_pool_begin</span> }
+          <span class="hljs-attr">end:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">private_net_pool_end</span> }
 
-  router:
-    type: OS::Neutron::Router
-    properties:
-      external_gateway_info:
-        network: { get_param: public_net }
+  <span class="hljs-attr">router:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Router</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">external_gateway_info:</span>
+        <span class="hljs-attr">network:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">public_net</span> }
 
-  router_interface:
-    type: OS::Neutron::RouterInterface
-    properties:
-      router_id: { get_resource: router }
-      subnet_id: { get_resource: private_subnet }
+  <span class="hljs-attr">router_interface:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::RouterInterface</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">router_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">router</span> }
+      <span class="hljs-attr">subnet_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_subnet</span> }
 
-  server1_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.2}]
+  <span class="hljs-attr">server1_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.2</span>}]
 
-  server1_floating_ip:
-    type: OS::Neutron::FloatingIP
-    properties:
-      floating_network: { get_param: public_net }
-      port_id: { get_resource: server1_port }
+  <span class="hljs-attr">server1_floating_ip:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::FloatingIP</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">floating_network:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">public_net</span> }
+      <span class="hljs-attr">port_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server1_port</span> }
 
-  server1:
-    type: OS::Nova::Server
-    properties:
-      name: Master
-      image: { get_param: image }
-      flavor: { get_param: flavor }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server1_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server1:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">Master</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server1_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             #change login password
@@ -3511,7 +3497,6 @@ resources:
             sed -i '25i &lt;/property&gt;' /opt/hadoop-2.7.3/etc/hadoop/yarn-site.xml
     
             #Instantiate NameNode
-
 
             ####################################ZOO KEEPER####################################
     
@@ -3677,37 +3662,29 @@ resources:
             nohup /root/start.sh &gt; /root/start.log
     
             #echo Login password
+</span>    
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
+  <span class="hljs-attr">server2_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.3</span>}]
 
-  server2_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.3}]
-
-  server2:
-    type: OS::Nova::Server
-    properties:
-      name: Slave1
-      image: { get_param: image }
-      flavor: { get_param: flavor }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server2_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server2:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">Slave1</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server2_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             #change login password
@@ -3806,7 +3783,6 @@ resources:
             sed -i '37i &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
             sed -i '38i &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/data&lt;/value&gt;' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
             sed -i '39i &lt;/property&gt;' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
-
 
             #configure /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             mv /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml.template /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
@@ -3878,36 +3854,29 @@ resources:
             echo 'Slave2' &gt;&gt; /opt/hbase-1.2.3/conf/regionservers
     
             #echo Login password
+</span>    
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
-  server3_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.4}]
+  <span class="hljs-attr">server3_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.4</span>}]
 
-  server3:
-    type: OS::Nova::Server
-    properties:
-      name: Slave2
-      image: { get_param: image }
-      flavor: { get_param: flavor }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server3_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server3:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">Slave2</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server3_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             #change login password
@@ -4007,7 +3976,6 @@ resources:
             sed -i '38i &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/data&lt;/value&gt;' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
             sed -i '39i &lt;/property&gt;' /opt/hadoop-2.7.3/etc/hadoop/hdfs-site.xml
 
-
             #configure /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             mv /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml.template /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
             sed -i '20i &lt;property&gt;' /opt/hadoop-2.7.3/etc/hadoop/mapred-site.xml
@@ -4078,42 +4046,35 @@ resources:
             echo 'Slave2' &gt;&gt; /opt/hbase-1.2.3/conf/regionservers
     
             #echo Login password
+</span>    
     
-            echo  "######################################################"
-            echo  "######################################################"
-            echo "Login as 'root' user. Default password: "login_pass
-            echo  "######################################################"
-            echo  "######################################################"
-    
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
-  server4_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.5}]
+  <span class="hljs-attr">server4_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.5</span>}]
 
-  server4_floating_ip:
-    type: OS::Neutron::FloatingIP
-    properties:
-      floating_network: { get_param: public_net }
-      port_id: { get_resource: server4_port }
+  <span class="hljs-attr">server4_floating_ip:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::FloatingIP</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">floating_network:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">public_net</span> }
+      <span class="hljs-attr">port_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server4_port</span> }
 
-  server4:
-    type: OS::Nova::Server
-    properties:
-      name: dev1
-      image: { get_param: image_desktop }
-      flavor: { get_param: flavor_desktop }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server4_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server4:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">dev1</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image_desktop</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor_desktop</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server4_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             /usr/bin/expect &lt;&lt; EOF
@@ -4132,36 +4093,35 @@ resources:
             EOF
     
             sed -i "s/localhost/localhost dev1/g" /etc/hosts
+</span>    
     
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
-  server5_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.6}]
+  <span class="hljs-attr">server5_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.6</span>}]
 
-  server5_floating_ip:
-    type: OS::Neutron::FloatingIP
-    properties:
-      floating_network: { get_param: public_net }
-      port_id: { get_resource: server5_port }
+  <span class="hljs-attr">server5_floating_ip:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::FloatingIP</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">floating_network:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">public_net</span> }
+      <span class="hljs-attr">port_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server5_port</span> }
 
-  server5:
-    type: OS::Nova::Server
-    properties:
-      name: dev2
-      image: { get_param: image_desktop }
-      flavor: { get_param: flavor_desktop }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server5_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server5:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">dev2</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image_desktop</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor_desktop</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server5_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             /usr/bin/expect &lt;&lt; EOF
@@ -4180,36 +4140,35 @@ resources:
             EOF
     
             sed -i "s/localhost/localhost dev2/g" /etc/hosts
+</span>    
     
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
-  server6_port:
-    type: OS::Neutron::Port
-    properties:
-      network_id: { get_resource: private_net }
-      fixed_ips: [{ 'ip_address': 192.168.1.7}]
+  <span class="hljs-attr">server6_port:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::Port</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">network_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">private_net</span> }
+      <span class="hljs-attr">fixed_ips:</span> [{ <span class="hljs-attr">'ip_address':</span> <span class="hljs-number">192.168</span><span class="hljs-number">.1</span><span class="hljs-number">.7</span>}]
 
-  server6_floating_ip:
-    type: OS::Neutron::FloatingIP
-    properties:
-      floating_network: { get_param: public_net }
-      port_id: { get_resource: server6_port }
+  <span class="hljs-attr">server6_floating_ip:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Neutron::FloatingIP</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">floating_network:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">public_net</span> }
+      <span class="hljs-attr">port_id:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server6_port</span> }
 
-  server6:
-    type: OS::Nova::Server
-    properties:
-      name: dev3
-      image: { get_param: image_desktop }
-      flavor: { get_param: flavor_desktop }
-      key_name: { get_param: key_name }
-      networks:
-        - port: { get_resource: server6_port }
-      user_data:
-        str_replace:
-          template: |
+  <span class="hljs-attr">server6:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">OS::Nova::Server</span>
+    <span class="hljs-attr">properties:</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">dev3</span>
+      <span class="hljs-attr">image:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">image_desktop</span> }
+      <span class="hljs-attr">flavor:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">flavor_desktop</span> }
+      <span class="hljs-attr">key_name:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">key_name</span> }
+      <span class="hljs-attr">networks:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">port:</span> { <span class="hljs-attr">get_resource:</span> <span class="hljs-string">server6_port</span> }
+      <span class="hljs-attr">user_data:</span>
+        <span class="hljs-attr">str_replace:</span>
+          <span class="hljs-attr">template:</span> <span class="hljs-string">|
             #!/bin/bash
 
             /usr/bin/expect &lt;&lt; EOF
@@ -4228,66 +4187,47 @@ resources:
             EOF
     
             sed -i "s/localhost/localhost dev3/g" /etc/hosts
+</span>    
     
-            echo "Login as 'root' user. Default password: "login_pass | tee &gt; /root/Login_Password
-    
-          params:
-            login_pass: { get_param: login_pass }
+          <span class="hljs-attr">params:</span>
+            <span class="hljs-attr">login_pass:</span> { <span class="hljs-attr">get_param:</span> <span class="hljs-string">login_pass</span> }
 
-outputs:
-  server1:
-    description: Login password of Master for user 'root'
-    value: {get_param: login_pass}
-  server1_private_ip:
-    description: IP address of Master in private network
-    value: { get_attr: [ server1, first_address ] }
-  server1_public_ip:
-    description: Floating IP address of Master in public network
-    value: { get_attr: [ server1_floating_ip, floating_ip_address ] }
+<span class="hljs-attr">outputs:</span>
+  <span class="hljs-attr">server1_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">Master</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server1</span>, <span class="hljs-string">first_address</span> ] }
+  <span class="hljs-attr">server1_public_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Floating</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">Master</span> <span class="hljs-string">in</span> <span class="hljs-string">public</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server1_floating_ip</span>, <span class="hljs-string">floating_ip_address</span> ] }
 
-  server2:
-    description: Login password of Slave1 for user 'root'
-    value: {get_param: login_pass}
-  server2_private_ip:
-    description: IP address of Slave1 in private network
-    value: { get_attr: [ server2, first_address ] }
+  <span class="hljs-attr">server2_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">Slave1</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server2</span>, <span class="hljs-string">first_address</span> ] }
 
-  server3:
-    description: Login password of Slave2 for user 'root'
-    value: {get_param: login_pass}
-  server3_private_ip:
-    description: IP address of Slave2 in private network
-    value: { get_attr: [ server3, first_address ] }
+  <span class="hljs-attr">server3_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">Slave2</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server3</span>, <span class="hljs-string">first_address</span> ] }
 
-  server4:
-    description: Login password of dev1 for user 'ubuntu'
-    value: {get_param: login_pass}
-  server4_private_ip:
-    description: IP address of dev1 in private network
-    value: { get_attr: [ server4, first_address ] }
-  server4_public_ip:
-    description: Floating IP address of ubuntu in public network
-    value: { get_attr: [ server4_floating_ip, floating_ip_address ] }
+  <span class="hljs-attr">server4_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">dev1</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server4</span>, <span class="hljs-string">first_address</span> ] }
+  <span class="hljs-attr">server4_public_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Floating</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">ubuntu</span> <span class="hljs-string">in</span> <span class="hljs-string">public</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server4_floating_ip</span>, <span class="hljs-string">floating_ip_address</span> ] }
 
-  server5:
-    description: Login password of dev2 for user 'ubuntu'
-    value: {get_param: login_pass}
-  server5_private_ip:
-    description: IP address of dev2 in private network
-    value: { get_attr: [ server5, first_address ] }
-  server5_public_ip:
-    description: Floating IP address of ubuntu in public network
-    value: { get_attr: [ server5_floating_ip, floating_ip_address ] }
+  <span class="hljs-attr">server5_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">dev2</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server5</span>, <span class="hljs-string">first_address</span> ] }
+  <span class="hljs-attr">server5_public_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Floating</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">ubuntu</span> <span class="hljs-string">in</span> <span class="hljs-string">public</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server5_floating_ip</span>, <span class="hljs-string">floating_ip_address</span> ] }
 
-  server6:
-    description: Login password of dev3 for user 'ubuntu'
-    value: {get_param: login_pass}
-  server6_private_ip:
-    description: IP address of dev3 in private network
-    value: { get_attr: [ server6, first_address ] }
-  server6_public_ip:
-    description: Floating IP address of ubuntu in public network
-    value: { get_attr: [ server6_floating_ip, floating_ip_address ] }
+  <span class="hljs-attr">server6_private_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">dev3</span> <span class="hljs-string">in</span> <span class="hljs-string">private</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server6</span>, <span class="hljs-string">first_address</span> ] }
+  <span class="hljs-attr">server6_public_ip:</span>
+    <span class="hljs-attr">description:</span> <span class="hljs-string">Floating</span> <span class="hljs-string">IP</span> <span class="hljs-string">address</span> <span class="hljs-string">of</span> <span class="hljs-string">ubuntu</span> <span class="hljs-string">in</span> <span class="hljs-string">public</span> <span class="hljs-string">network</span>
+    <span class="hljs-attr">value:</span> { <span class="hljs-attr">get_attr:</span> [ <span class="hljs-string">server6_floating_ip</span>, <span class="hljs-string">floating_ip_address</span> ] }
 </code></pre>
 
                                 
@@ -4330,7 +4270,7 @@ outputs:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Heat","level":"1.19.7","depth":2,"next":{"title":"OVS","level":"1.19.8","depth":2,"path":"notes/openstack/ovs.md","ref":"notes/openstack/ovs.md","articles":[]},"previous":{"title":"Devstack","level":"1.19.6","depth":2,"path":"notes/openstack/devstack.md","ref":"notes/openstack/devstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/heat.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Heat","level":"1.19.7","depth":2,"next":{"title":"OVS","level":"1.19.8","depth":2,"path":"notes/openstack/ovs.md","ref":"notes/openstack/ovs.md","articles":[]},"previous":{"title":"Devstack","level":"1.19.6","depth":2,"path":"notes/openstack/devstack.md","ref":"notes/openstack/devstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/heat.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4361,7 +4301,7 @@ outputs:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="linux-desktop-rdp-相关">Linux Desktop rdp 相关</h1>
+<p>如果需要查看开机与引导画面，先找虚拟化平台提供的控制台。如果系统已经启动但 RDP 登录后黑屏，检查桌面会话、用户权限及 xrdp 会话日志。</p>
 <h2 id="一spicevncrdp三种协议对比">一、SPICE、VNC、RDP三种协议对比</h2>
 <table>
 <thead>
@@ -3282,7 +3283,7 @@
 </tr>
 </tbody></table>
 <h2 id="二安装-xrdp">二、安装 xrdp</h2>
-<h6 id="1安装-xrdp">1、安装 xrdp</h6>
+<h3 id="1安装-xrdp">1、安装 xrdp</h3>
 <blockquote>
 <p>CentOS</p>
 </blockquote>
@@ -3295,14 +3296,14 @@
 </blockquote>
 <pre><code>apt install -y xrdp
 </code></pre>
-<h6 id="2启动-xrdp">2、启动 xrdp</h6>
+<h3 id="2启动-xrdp">2、启动 xrdp</h3>
 <pre><code>systemctl start xrdp
 systemctl enable xrdp
 </code></pre>
-<h6 id="3查看-rdp-协议端口-3389">3、查看 rdp 协议端口 3389</h6>
+<h3 id="3查看-rdp-协议端口-3389">3、查看 rdp 协议端口 3389</h3>
 <pre><code>netstat -antup | grep xrdp
 </code></pre>
-<h6 id="4其他关闭防火墙或允许-3389">4、其他，关闭防火墙或允许 3389</h6>
+<h3 id="4其他关闭防火墙或允许-3389">4、其他，关闭防火墙或允许 3389</h3>
 <pre><code>firewall-cmd --permanent --zone=public --add-port=3389/tcp
 firewall-cmd –reload
 
@@ -3311,11 +3312,11 @@ chcon --type=bin_t /usr/sbin/xrdp
 chcon --type=bin_t /usr/sbin/xrdp-sesman
 </code></pre>
 <h2 id="三安装桌面">三、安装桌面</h2>
-<h4 id="1安装-xfce-desktop">1、安装 xfce Desktop</h4>
+<h3 id="1安装-xfce-desktop">1、安装 xfce Desktop</h3>
 <blockquote>
 <p>XFCE是最轻量级的桌面环境之一。它速度快，系统资源少，但在视觉上仍然很吸引人。此外，它有一个非常活跃的社区，因此有许多定制选项可用。</p>
 </blockquote>
-<h6 id="1-安装">1) 安装</h6>
+<h4 id="1-安装">1) 安装</h4>
 <pre><code>yum install -y epel-release
 yum groupinstall -y "Xfce"            
 reboot
@@ -3323,12 +3324,12 @@ reboot
 <pre><code>echo "xfce4-session" &gt; ~/.Xclients
 chmod a+x ~/.Xclients
 </code></pre>
-<h6 id="2卸载">2）卸载</h6>
+<h4 id="2卸载">2）卸载</h4>
 <pre><code>yum groupremove -y "Xfce"
 yum remove -y libxfce4*
 </code></pre>
-<h4 id="2安装mate-desktop">2、安装MATE Desktop</h4>
-<h6 id="1-安装-1">1) 安装</h6>
+<h3 id="2安装mate-desktop">2、安装MATE Desktop</h3>
+<h4 id="1-安装-1">1) 安装</h4>
 <pre><code>yum install -y epel-release
 yum groupinstall -y "MATE Desktop"
 reboot
@@ -3336,15 +3337,15 @@ reboot
 <pre><code>echo "mate-session" &gt; ~/.Xclients
 chmod a+x ~/.Xclients
 </code></pre>
-<h6 id="2卸载-1">2）卸载</h6>
+<h4 id="2卸载-1">2）卸载</h4>
 <pre><code>yum groupremove -y "MATE Desktop"
 yum autoremove -y
 </code></pre>
-<h4 id="3安装-gnome-desktop">3、安装 GNOME Desktop</h4>
-<h6 id="1-安装-2">1) 安装</h6>
+<h3 id="3安装-gnome-desktop">3、安装 GNOME Desktop</h3>
+<h4 id="1-安装-2">1) 安装</h4>
 <pre><code>yum groupinstall "GNOME DESKTOP" -y
 </code></pre>
-<h6 id="2启动">2）启动</h6>
+<h4 id="2启动">2）启动</h4>
 <pre><code>systemctl get-default
 </code></pre>
 <blockquote>
@@ -3359,16 +3360,16 @@ yum autoremove -y
 </blockquote>
 <pre><code>systemctl isolate graphical.target
 </code></pre>
-<h4 id="4卸载">4、卸载</h4>
+<h3 id="4卸载">4、卸载</h3>
 <pre><code>yum groupremove -y "GNOME Desktop"
 yum autoremove -y
 </code></pre>
 <h2 id="四rdp-连接工具">四、RDP 连接工具</h2>
-<h6 id="1mremoteng">1、mRemoteNG</h6>
+<h3 id="1mremoteng">1、mRemoteNG</h3>
 <p><a href="https://github.com/mRemoteNG/mRemoteNG" target="_blank">mRemoteNG</a></p>
-<h6 id="2multidesk">2、multidesk</h6>
+<h3 id="2multidesk">2、multidesk</h3>
 <p><a href="https://www.syvik.com/multidesk/index_chs.htm" target="_blank">multidesk</a></p>
-<h6 id="3remmia">3、remmia</h6>
+<h3 id="3remmia">3、remmia</h3>
 <blockquote>
 <p>Debian/Ubuntu</p>
 </blockquote>
@@ -3659,7 +3660,7 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux Desktop rdp","level":"1.24.2","depth":2,"next":{"title":"HonKit 构建与旧 GitBook 记录","level":"1.25.1","depth":2,"path":"notes/other/gitbook.md","ref":"notes/other/gitbook.md","articles":[]},"previous":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/linux_desktop_rdp.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux Desktop rdp","level":"1.24.2","depth":2,"next":{"title":"HonKit 构建与旧 GitBook 记录","level":"1.25.1","depth":2,"path":"notes/other/gitbook.md","ref":"notes/other/gitbook.md","articles":[]},"previous":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/linux_desktop_rdp.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3690,7 +3691,7 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,26 +3198,27 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="webdriver-相关">webdriver 相关</h1>
+<p>浏览器启动失败先核对浏览器、驱动与 Selenium 的版本。能打开页面却取不到元素时，检查元素是否在 iframe 内，再按可见或可点击条件显式等待。逐步调试可使用本地测试页。</p>
 <h2 id="一准备">一、准备</h2>
-<h5 id="1环境要求">1、环境要求</h5>
+<h3 id="1环境要求">1、环境要求</h3>
 <ul>
 <li>Window 操作系统</li>
 <li>Python3.5.0-amd64(64位)</li>
 <li>Selenium 2.48.0</li>
 <li>Pycharm(2017.1.1)</li>
 </ul>
-<h5 id="2selenium-with-python中文文档">2、Selenium with Python中文文档</h5>
+<h3 id="2selenium-with-python中文文档">2、Selenium with Python中文文档</h3>
 <p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">https://selenium-python-zh.readthedocs.io/en/latest/index.html</a></p>
-<h5 id="3谷歌驱动">3、谷歌驱动</h5>
+<h3 id="3谷歌驱动">3、谷歌驱动</h3>
 <p><a href="https://sites.google.com/a/chromium.org/chromedriver/" target="_blank">https://sites.google.com/a/chromium.org/chromedriver/</a></p>
-<h5 id="4将驱动下载解压配置解压后的驱动位置">4、将驱动下载，解压，配置解压后的驱动位置</h5>
+<h3 id="4将驱动下载解压配置解压后的驱动位置">4、将驱动下载，解压，配置解压后的驱动位置</h3>
 <pre><code>driver = webdriver.Chrome(r"D:\chromedriver\chromedriver.exe")
 </code></pre>
-<h5 id="5安装selenium又名webdriver">5、安装selenium（又名webdriver）</h5>
+<h3 id="5安装selenium又名webdriver">5、安装selenium（又名webdriver）</h3>
 <pre><code>pip install selenium
 </code></pre>
 <h2 id="二快速入门">二、快速入门</h2>
-<h5 id="1创建文件webdriverpy输入以下内容">1、创建文件webdriver.py,输入以下内容</h5>
+<h3 id="1创建文件webdriverpy输入以下内容">1、创建文件webdriver.py,输入以下内容</h3>
 <pre><code>#导包
 from selenium import webdriver
 from selenium.webdriver.common.keys import Keys
@@ -3252,34 +3253,34 @@ assert "百度百科" not in driver.page_source
 #关闭webdriver实例
 driver.close()
 </code></pre>
-<h5 id="2执行程序">2、执行程序</h5>
+<h3 id="2执行程序">2、执行程序</h3>
 <pre><code>python webdriver.py
 </code></pre>
 <h2 id="三其他相关">三、其他相关</h2>
-<h5 id="1获取html-dom对象的常用方法">1、获取html dom对象的常用方法</h5>
+<h3 id="1获取html-dom对象的常用方法">1、获取html dom对象的常用方法</h3>
 <pre><code>element = driver.find_element_by_id("passwd-id")
 element = driver.find_element_by_name("passwd")
 element = driver.find_element_by_xpath("//input[@id='passwd-id']")
 </code></pre>
-<h5 id="2填写表格">2、填写表格</h5>
+<h3 id="2填写表格">2、填写表格</h3>
 <pre><code>element = driver.find_element_by_xpath("//select[@name='name']")
 all_options = element.find_elements_by_tag_name("option")
 for option in all_options:
     print("Value is: %s" % option.get_attribute("value"))
     option.click()
 </code></pre>
-<h5 id="3选择">3、选择</h5>
+<h3 id="3选择">3、选择</h3>
 <pre><code>from selenium.webdriver.support.ui import Select
 select = Select(driver.find_element_by_name('name'))
 select.select_by_index(index)
 select.select_by_visible_text("text")
 select.select_by_value(value)
 </code></pre>
-<h5 id="4取消option选择">4、取消OPTION选择</h5>
+<h3 id="4取消option选择">4、取消OPTION选择</h3>
 <pre><code>select = Select(driver.find_element_by_id('id'))
 select.deselect_all()
 </code></pre>
-<h5 id="5拖放">5、拖放</h5>
+<h3 id="5拖放">5、拖放</h3>
 <pre><code>element = driver.find_element_by_name("source")
 target = driver.find_element_by_name("target")
 
@@ -3287,7 +3288,7 @@ from selenium.webdriver import ActionChains
 action_chains = ActionChains(driver)
 action_chains.drag_and_drop(element, target).perform()
 </code></pre>
-<h5 id="6查找元素">6、查找元素</h5>
+<h3 id="6查找元素">6、查找元素</h3>
 <pre><code>find_element_by_id
 find_element_by_name
 find_element_by_xpath
@@ -3297,7 +3298,7 @@ find_element_by_tag_name
 find_element_by_class_name
 find_element_by_css_selector
 </code></pre>
-<h5 id="7其余请参照官网文档">7、其余请参照官网文档</h5>
+<h3 id="7其余请参照官网文档">7、其余请参照官网文档</h3>
 <p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">https://selenium-python-zh.readthedocs.io/en/latest/index.html</a></p>
 <h2 id="四例子">四、例子</h2>
 <pre><code class="lang-python"><span class="hljs-comment">#导包</span>
@@ -3355,7 +3356,7 @@ driver.<span class="hljs-title function_ invoke__">close</span>()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"webdriver","level":"1.21.11","depth":2,"next":{"title":"大数据相关环境安装","level":"1.22.1","depth":2,"path":"notes/bigdata/bigdata_deploy.md","ref":"notes/bigdata/bigdata_deploy.md","articles":[]},"previous":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/webdriver.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"webdriver","level":"1.21.11","depth":2,"next":{"title":"大数据相关环境安装","level":"1.22.1","depth":2,"path":"notes/bigdata/bigdata_deploy.md","ref":"notes/bigdata/bigdata_deploy.md","articles":[]},"previous":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/webdriver.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3386,7 +3387,7 @@ driver.<span class="hljs-title function_ invoke__">close</span>()
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

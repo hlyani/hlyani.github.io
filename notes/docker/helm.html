@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3199,46 +3199,34 @@
                                 
                                 <h1 id="helm-相关">helm 相关</h1>
 <h2 id="一快速安装">一、快速安装</h2>
-<p><a href="https://github.com/helm/helm/releases" target="_blank">helm  release</a></p>
-<pre><code>wget https://get.helm.sh/helm-v3.8.0-linux-amd64.tar.gz
-tar -zxvf helm-*-linux-amd64.tar.gz
-cp helm /usr/local/bin/helm
-chmod 777 /usr/local/bin/helm
+<p>先通过 <a href="https://helm.sh/docs/intro/install/" target="_blank">Helm 官方安装说明</a> 选定版本、系统和 CPU 架构，核验下载包后再解压。以下重现 Linux amd64 的 v3.8.0 文件布局，其他版本替换压缩包文件名。</p>
+<pre><code class="lang-bash">tar <span class="hljs-attr">-xzf</span> helm-v3.8.0-linux-amd64.tar.gz
+install <span class="hljs-attr">-d</span> <span class="hljs-string">"<span class="hljs-variable">$HOME</span>/.local/bin"</span>
+install <span class="hljs-attr">-m</span> 0755 linux-amd64/helm <span class="hljs-string">"<span class="hljs-variable">$HOME</span>/.local/bin/helm"</span>
+<span class="hljs-built_in">export</span> PATH=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/.local/bin:<span class="hljs-variable">$PATH</span>"</span>
+helm version <span class="hljs-attr">--short</span>
 </code></pre>
-<p><a href="https://github.com/chartmuseum/helm-push/releases" target="_blank">https://github.com/chartmuseum/helm-push releases</a></p>
-<pre><code>wget https://github.com/chartmuseum/helm-push/releases/download/v0.10.2/helm-push_0.10.2_linux_amd64.tar.gz
-HELM_PUSH=${HOME}/.local/share/helm/plugins
-mkdir -p ${HELM_PUSH}
-tar -zxvf helm-push-*.tar.gz -C ${HELM_PUSH}
-
-cp registries.yaml /etc/cloud/k8s/
-systemctl restart k8s
-</code></pre>
+<p>若需要向 ChartMuseum 上传，先核对 <a href="https://github.com/chartmuseum/helm-push/releases" target="_blank">helm-push 插件版本</a> 和 <a href="chartmuseum.html">仓库类型</a>。安装客户端无需重启 Kubernetes。</p>
 <h2 id="二helm-v3">二、Helm v3</h2>
 <p><img src="../../imgs/helmv3.jpg" alt="helmv3"></p>
 <p><img src="../../imgs/helm-v2-v3.jpeg" alt="helm-v2-v3"></p>
-<h2 id="三helm-客户端安装v300">三、Helm 客户端安装（v3.0.0）</h2>
-<h5 id="1使用官方脚本安装">1、使用官方脚本安装</h5>
-<pre><code>curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+<h2 id="三helm-3-仓库与安装">三、Helm 3 仓库与安装</h2>
+<h3 id="1确认上下文">1、确认上下文</h3>
+<p><code>helm version</code> 检查本地客户端，<code>kubectl config current-context</code> 确认目标集群。只查仓库时不需要创建集群资源。</p>
+<h3 id="2添加和查询-chart-源">2、添加和查询 Chart 源</h3>
+<pre><code class="lang-bash">helm repo add goharbor https://helm.goharbor.io
+helm repo update goharbor
+helm repo list
+helm search repo goharbor/harbor <span class="hljs-attr">--versions</span>
 </code></pre>
-<p>或</p>
-<pre><code>curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 &gt; get_helm.sh
-chmod 700 get_helm.sh
-./get_helm.sh
+<p>使用内部仓库时，把名称、地址和 CA 文件替换成实际值。私有仓库的认证信息由本机或 CI 的凭据管理工具提供。</p>
+<pre><code class="lang-bash">helm repo add <span class="hljs-built_in">local</span> https://registry.example.org/chartrepo/k8s <span class="hljs-attr">--ca-file</span> /path/to/ca.crt
 </code></pre>
-<h5 id="2添加常用-chart-源">2、添加常用 Chart 源</h5>
-<pre><code>#应该都不需要墙，stable是官方的，aliyuncs最快
-helm repo add stable https://kubernetes-charts.storage.googleapis.com
-helm repo add aliyuncs https://apphub.aliyuncs.com
-helm repo add bitnami https://charts.bitnami.com/bitnami
-</code></pre>
-<h5 id="3查看-chart-源">3、查看 Chart 源</h5>
-<pre><code>helm repo list
-</code></pre>
-<h5 id="4查找应用">4、查找应用</h5>
-<pre><code>helm search repo tomcat
-</code></pre>
-<h5 id="5直接从-chart-在线安装需要实现创建动态存储卷等">5、直接从 Chart 在线安装，需要实现创建动态存储卷等。</h5>
+<h3 id="3迁移旧配置">3、迁移旧配置</h3>
+<p>老记录中出现过 <code>stable</code>、<code>aliyuncs</code>、<code>az</code>、<code>bitnami</code> 和 <code>emqx</code>。这些是本机别名，在其他机器上未必指向同一仓库。先对照 <code>helm repo list</code> 和项目文档核对来源。</p>
+<h3 id="4核对安装条件">4、核对安装条件</h3>
+<p>例如旧命令 <code>helm search repo tomcat</code> 只会查已加入的索引。查到结果后用 <code>helm show values 仓库名/Chart名</code> 核对镜像、存储和服务类型，再选择版本。以下旧版安装片段沿用当时的仓库名称。</p>
+<h3 id="5直接从-chart-在线安装需要实现创建动态存储卷等">5、直接从 Chart 在线安装，需要实现创建动态存储卷等。</h3>
 <pre><code>helm install my-tomcat aliyuncs/tomcat
 </code></pre>
 <pre><code>NAME: my-tomcat
@@ -3264,7 +3252,7 @@ NOTES:
   echo Username: user
   echo Password: $(kubectl get secret --namespace default my-tomcat -o jsonpath="{.data.tomcat-password}" | base64 --decode)
 </code></pre>
-<h5 id="6离线安装">6、离线安装</h5>
+<h3 id="6离线安装">6、离线安装</h3>
 <pre><code>helm pull aliyuncs/tomcat
 </code></pre>
 <p>解压</p>
@@ -3329,42 +3317,34 @@ NOTES:
   echo Password: $(kubectl get secret --namespace default aa-tomcat -o jsonpath="{.data.tomcat-password}" | base64 --decode)
 </code></pre>
 <h2 id="四常用功能">四、常用功能</h2>
-<h5 id="1创建一个-chart-模板">1、创建一个 Chart 模板</h5>
+<h3 id="1创建一个-chart-模板">1、创建一个 Chart 模板</h3>
 <pre><code>helm create test
 </code></pre>
-<h5 id="2打包-chart-模板">2、打包 Chart 模板</h5>
+<h3 id="2打包-chart-模板">2、打包 Chart 模板</h3>
 <pre><code>helm package test
 </code></pre>
-<h5 id="3查看-chart-信息">3、查看 Chart 信息</h5>
+<h3 id="3查看-chart-信息">3、查看 Chart 信息</h3>
 <pre><code>helm show chart test-0.1.0.tgz
 </code></pre>
-<h5 id="4先移除原先的仓库">4、先移除原先的仓库</h5>
-<pre><code>helm repo remove stable
-</code></pre>
-<h5 id="5添加新的仓库地址">5、添加新的仓库地址</h5>
-<pre><code>helm repo add stable https://kubernetes.oss-cn-hangzhou.aliyuncs.com/charts
-</code></pre>
-<h5 id="6更新仓库">6、更新仓库</h5>
-<pre><code>helm repo update
-</code></pre>
+<h3 id="4更新仓库时保留回退信息">4、更新仓库时保留回退信息</h3>
+<p>先记录 <code>helm repo list</code> 中的原始地址，使用另一别名验证新源。按上文步骤更新索引，并确认所用的 Chart 和版本仍存在。等项目引用都迁移完再移除旧别名。</p>
 <h2 id="五使用-harbor-作为仓库存储-charts">五、使用 harbor 作为仓库存储 Charts</h2>
 <p><a href="https://github.com/goharbor/harbor-helm" target="_blank">https://github.com/goharbor/harbor-helm</a></p>
-<h5 id="1添加-harbor-repo">1、添加 harbor repo</h5>
-<pre><code>helm repo add goharbor https://helm.goharbor.io
-</code></pre>
-<h5 id="2创建命名空间-test可以跳过">2、创建命名空间 test（可以跳过）</h5>
+<h3 id="1确认-harbor-仓库">1、确认 Harbor 仓库</h3>
+<p>按前文添加仓库后，用 <code>helm show chart goharbor/harbor</code> 查看 Chart 版本和应用版本。</p>
+<h3 id="2创建命名空间-test可以跳过">2、创建命名空间 test（可以跳过）</h3>
 <pre><code>kubectl create namespace test
 </code></pre>
-<h5 id="3查看当前context可以跳过">3、查看当前context（可以跳过）</h5>
+<h3 id="3查看当前context可以跳过">3、查看当前context（可以跳过）</h3>
 <pre><code>kubectl config current-context
 </code></pre>
-<h5 id="4设置-context-指定对应的-namespace不指定使用的是-default可以跳过">4、设置 context 指定对应的 namespace，不指定使用的是 default（可以跳过）</h5>
+<h3 id="4设置-context-指定对应的-namespace不指定使用的是-default可以跳过">4、设置 context 指定对应的 namespace，不指定使用的是 default（可以跳过）</h3>
 <pre><code>kubectl config set-context &lt;current-context&gt; --namespace test
 </code></pre>
 <blockquote>
 <p>这里是因为，helm 3 开始helm 3 的执行权限和kubectl config 的权限是一致的，通过kubectl config的方式来控制helm 3 的执行权限。</p>
 </blockquote>
-<h5 id="5可以提前拉取以下镜像harbor-123">5、可以提前拉取以下镜像（harbor-1.2.3）</h5>
+<h3 id="5可以提前拉取以下镜像harbor-123">5、可以提前拉取以下镜像（harbor-1.2.3）</h3>
 <pre><code>docker pull goharbor/chartmuseum-photon:v0.9.0-v1.9.3
 docker pull goharbor/redis-photon:v1.9.3
 docker pull goharbor/clair-photon:v2.1.0-v1.9.3
@@ -3377,7 +3357,7 @@ docker pull goharbor/harbor-jobservice:v1.9.3
 docker pull goharbor/harbor-core:v1.9.3
 docker pull goharbor/harbor-portal:v1.9.3
 </code></pre>
-<h5 id="61安装-harbor-关闭数据卷挂载并使用-nodeport-方式进行访问">6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。</h5>
+<h3 id="61安装-harbor-关闭数据卷挂载并使用-nodeport-方式进行访问">6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。</h3>
 <pre><code>helm -n test install harbor goharbor/harbor \
 --set persistence.enabled=false \
 --set expose.type=nodePort \
@@ -3391,19 +3371,19 @@ docker pull goharbor/harbor-portal:v1.9.3
 <li>expose.tls.enabled=false 关闭tls</li>
 <li>externalURL=<a href="http://192.168.0.11:30002" target="_blank">http://192.168.0.11:30002</a> 设置登录 harbor 的外部链接</li>
 </ul>
-<h5 id="62配置-harbor-使用--ceph-持续存储根据情况可选">6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）</h5>
-<h6 id="查看已有的-storageclasses">查看已有的 storageclasses</h6>
+<h3 id="62配置-harbor-使用--ceph-持续存储根据情况可选">6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）</h3>
+<h4 id="查看已有的-storageclasses">查看已有的 storageclasses</h4>
 <pre><code>kubectl get sc
 NAME       PROVISIONER    AGE
 ceph-rbd   ceph.com/rbd   8h
 </code></pre>
-<h6 id="下载-harbor">下载 harbor</h6>
+<h4 id="下载-harbor">下载 harbor</h4>
 <pre><code>helm pull goharbor/harbor
 </code></pre>
-<h6 id="解压">解压</h6>
+<h4 id="解压">解压</h4>
 <pre><code>tar -zxvf harbor-1.2.3.tgz
 </code></pre>
-<h6 id="vim-harborvaluesyaml">vim harbor/values.yaml</h6>
+<h4 id="vim-harborvaluesyaml">vim harbor/values.yaml</h4>
 <pre><code>expose:
     type: nodePort
     tls:
@@ -3415,29 +3395,25 @@ persistence:
             # 所有 storageClass 都修改为以下内容
             storageClass: "ceph-rbd"
 </code></pre>
-<h6 id="部署">部署</h6>
+<h4 id="部署">部署</h4>
 <pre><code>helm install harbor harbor/
 </code></pre>
-<h5 id="7访问界面登录-http19216801130002">7、访问界面登录 <a href="http://192.168.0.11:30002" target="_blank">http://192.168.0.11:30002</a></h5>
-<blockquote>
-<p> 默认账号密码 admin/Harbor12345</p>
-</blockquote>
-<h5 id="8添加仓库-chart_repo">8、添加仓库 chart_repo</h5>
-<h5 id="9创建用户-hlxxx">9、创建用户 hl/XXX</h5>
-<h5 id="101添加-repo-到-helm">10.1、添加 repo 到 helm</h5>
+<h3 id="7准备-harbor-项目及访问权限">7、准备 Harbor 项目及访问权限</h3>
+<p>在 Harbor 控制台创建私有项目 <code>chart_repo</code>。推送账号只授予该项目需要的权限，部署账号只读。以下 <code>chartrepo</code> 地址对应旧版 ChartMuseum，使用 OCI 的仓库请看后面的 registry 示例。</p>
+<h3 id="81添加-repo-到-helm">8.1、添加 repo 到 helm</h3>
 <pre><code>helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
 </code></pre>
-<h5 id="102访问私有仓库">10.2、访问私有仓库</h5>
+<h3 id="82访问私有仓库">8.2、访问私有仓库</h3>
 <p><a href="harbor.html">Harbor 仓库配置</a> 集中记录了证书、登录和推送步骤。旧版 ChartMuseum 插件的命令与 OCI 推送方式不同，先确认服务端的仓库类型。</p>
 <h2 id="六其他">六、其他</h2>
-<h2 id="1helm-hub">1、helm hub</h2>
+<h3 id="1helm-hub">1、helm hub</h3>
 <p><a href="https://artifacthub.io/" target="_blank">Artifact Hub</a></p>
-<h2 id="2helm-官网">2、helm 官网</h2>
+<h3 id="2helm-官网">2、helm 官网</h3>
 <p><a href="https://v3.helm.sh/docs/" target="_blank">https://v3.helm.sh/docs/</a></p>
-<h2 id="3通过-curl-创建仓库">3、通过 curl 创建仓库</h2>
+<h3 id="3通过-curl-创建仓库">3、通过 curl 创建仓库</h3>
 <pre><code>curl -u "user:password" -H "Content-Type: application/json" -X POST -d '{"project_name": "test", "public": true}' https://192.168.0.127:5000/api/v2.0/projects -k
 </code></pre>
-<h2 id="4registry相关操作">4、registry相关操作</h2>
+<h3 id="4registry相关操作">4、registry相关操作</h3>
 <p>1.登录</p>
 <pre><code>helm registry login my.harbor.com:5000 --username user --password password --insecure
 </code></pre>
@@ -3449,7 +3425,7 @@ persistence:
 <p>3.拉取</p>
 <pre><code>helm pull oci://my.harbor.com:5000/test/template --version 1.0.0
 </code></pre>
-<h2 id="5部署">5、部署</h2>
+<h3 id="5部署">5、部署</h3>
 <pre><code>helm upgrade --install --create-namespace \
 -n hl \
 --set-json 'image={"repository":"gradiant/jupyter","tag":"6.0.3"}' \
@@ -3506,7 +3482,7 @@ helm install -n {NAMESPACE} -f values.yaml jupyter jupyter-6.0.3.tgz
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Helm","level":"1.14.5","depth":2,"next":{"title":"chartmuseum","level":"1.14.6","depth":2,"path":"notes/docker/chartmuseum.md","ref":"notes/docker/chartmuseum.md","articles":[]},"previous":{"title":"Kubeflow","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/helm.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Helm","level":"1.14.5","depth":2,"next":{"title":"chartmuseum","level":"1.14.6","depth":2,"path":"notes/docker/chartmuseum.md","ref":"notes/docker/chartmuseum.md","articles":[]},"previous":{"title":"Kubeflow","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/helm.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3537,7 +3513,7 @@ helm install -n {NAMESPACE} -f values.yaml jupyter jupyter-6.0.3.tgz
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

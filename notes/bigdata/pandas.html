@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="pandas-相关">pandas 相关</h1>
+<p>做关联前先用 <code>df.dtypes</code> 核对键类型，再检查空值和重复键。预期多对一时可以在 <code>merge</code> 中设置 <code>validate="many_to_one"</code>，防止右表重复记录放大行数。完整例子见 <a href="etl.html">ETL</a>。</p>
 <h2 id="一安装">一、安装</h2>
 <pre><code>pip install pandas matplotlib -i https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
@@ -3221,7 +3222,7 @@ Out[4]:
 2  8  9  10  11
 axis=1（按列方向操作）、inplace=True（修改完数据，在原数据上保存）
 </code></pre>
-<h5 id="1按标签来删除列">1、按标签来删除列</h5>
+<h3 id="1按标签来删除列">1、按标签来删除列</h3>
 <pre><code>df.drop(['B','C'],axis=1,inplace=True)
 
    A   D
@@ -3229,7 +3230,7 @@ axis=1（按列方向操作）、inplace=True（修改完数据，在原数据�
 1  4   7
 2  8  11
 </code></pre>
-<h5 id="2按序号来删除列">2、按序号来删除列</h5>
+<h3 id="2按序号来删除列">2、按序号来删除列</h3>
 <pre><code>x = [1,2]    #删除多列需给定列表，否则参数过多
 
 df.drop(df.columns[x],axis=1,inplace=True)
@@ -3239,7 +3240,7 @@ df.drop(df.columns[x],axis=1,inplace=True)
 1  4   7
 2  8  11
 </code></pre>
-<h5 id="3按序号来删除行">3、按序号来删除行</h5>
+<h3 id="3按序号来删除行">3、按序号来删除行</h3>
 <pre><code>df.drop([0,1],inplace=True)        #默认axis=0
 
    A  B   C   D
@@ -3257,7 +3258,7 @@ df = pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006],
   "price":[1200,np.nan,2133,5433,np.nan,4432]},
   columns =['id','date','city','category','age','price'])
 </code></pre>
-<h5 id="4数据表信息查看">4、数据表信息查看</h5>
+<h3 id="4数据表信息查看">4、数据表信息查看</h3>
 <blockquote>
 <p>查看维度</p>
 </blockquote>
@@ -3304,7 +3305,7 @@ df = pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006],
 <pre><code>df.head() #默认前10行数据
 df.tail()    #默认后10 行数据
 </code></pre>
-<h5 id="5数据表清洗">5、数据表清洗</h5>
+<h3 id="5数据表清洗">5、数据表清洗</h3>
 <blockquote>
 <p>用数字0填充空值</p>
 </blockquote>
@@ -3400,7 +3401,7 @@ df[df.notnull()]
 </blockquote>
 <pre><code>print frame.drop(['Ohio'], axis = 1)
 </code></pre>
-<h5 id="6数据预处理">6、数据预处理</h5>
+<h3 id="6数据预处理">6、数据预处理</h3>
 <pre><code>df1=pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006,1007,1008], 
 "gender":['male','female','male','female','male','female','male','female'],
 "pay":['Y','N','Y','Y','N','Y','N','Y',],
@@ -3449,7 +3450,7 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 </blockquote>
 <pre><code>df_inner=pd.merge(df_inner,split,right_index=True, left_index=True)
 </code></pre>
-<h5 id="7数据提取">7、数据提取</h5>
+<h3 id="7数据提取">7、数据提取</h3>
 <blockquote>
 <p>主要用到的三个函数：loc,iloc和ix，loc函数按标签值进行提取，iloc按位置进行提取，ix可以同时按标签和位置进行提取。 </p>
 </blockquote>
@@ -3508,7 +3509,7 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 </blockquote>
 <pre><code>pd.DataFrame(category.str[:3])
 </code></pre>
-<h5 id="8数据筛选">8、数据筛选</h5>
+<h3 id="8数据筛选">8、数据筛选</h3>
 <blockquote>
 <p>使用与、或、非三个条件配合大于、小于、等于对数据进行筛选，并进行计数和求和。 </p>
 </blockquote>
@@ -3542,7 +3543,7 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 </blockquote>
 <pre><code>df_inner.query('city == ["beijing", "shanghai"]').price.sum()
 </code></pre>
-<h5 id="9数据汇总">9、数据汇总</h5>
+<h3 id="9数据汇总">9、数据汇总</h3>
 <blockquote>
 <p>主要函数是groupby和pivote_table </p>
 </blockquote>
@@ -3566,7 +3567,7 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 </blockquote>
 <pre><code>df_inner.groupby('city')['price'].agg([len,np.sum, np.mean]) 
 </code></pre>
-<h5 id="10数据统计">10、数据统计</h5>
+<h3 id="10数据统计">10、数据统计</h3>
 <blockquote>
 <p>数据采样，计算标准差，协方差和相关系数 </p>
 </blockquote>
@@ -3621,7 +3622,7 @@ df_inner.sample(n=2, weights=weights)
 </blockquote>
 <pre><code>df_inner.corr()
 </code></pre>
-<h5 id="11数据输出">11、数据输出</h5>
+<h3 id="11数据输出">11、数据输出</h3>
 <blockquote>
 <p>分析后的数据可以输出为xlsx格式和csv格式 </p>
 </blockquote>
@@ -3707,7 +3708,7 @@ print movie
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"pandas","level":"1.21.3","depth":2,"next":{"title":"matplotlib","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"previous":{"title":"numpy","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pandas.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"pandas","level":"1.21.3","depth":2,"next":{"title":"matplotlib","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"previous":{"title":"numpy","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pandas.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3738,7 +3739,7 @@ print movie
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

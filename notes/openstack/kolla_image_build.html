@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3199,14 +3199,14 @@
                                 
                                 <h1 id="kolla镜像构建">kolla镜像构建</h1>
 <p><a href="https://docs.openstack.org/kolla/latest/admin/image-building.html" target="_blank">官网地址</a></p>
-<h5 id="1环境准备">1、环境准备</h5>
+<h2 id="1环境准备">1、环境准备</h2>
 <pre><code>git clone https://github.com/openstack/kolla.git
 cd kolla
 git checkout -b queens origin/stable/queens
 pip install tox
 tox -e genconfig
 </code></pre>
-<h5 id="2配置">2、配置</h5>
+<h2 id="2配置">2、配置</h2>
 <blockquote>
 <p>build配置文件 kolla/etc/kolla/kolla-build.conf</p>
 </blockquote>
@@ -3266,14 +3266,13 @@ git archive --format=tar.gz --prefix=cinder-12.0.1/ master &gt;cinder-12.0.1.tar
 <p><code>kp.list</code></p>
 <pre><code class="lang-text">nova neutron keystone glance cinder ceph magnum horizon toolbox fluentd openvswitch mariadb memcached rabbitmq keepalived haproxy cron iscsi
 </code></pre>
-<h5 id="3修改kolladockerbase中的源为国内源">3、修改kolla/docker/base中的源为国内源</h5>
-<pre><code>略
-</code></pre>
-<h5 id="4编译">4、编译</h5>
+<h2 id="3修改kolladockerbase中的源为国内源">3、修改kolla/docker/base中的源为国内源</h2>
+<p>先从基础镜像的 <code>/etc/os-release</code> 确认发行版，再按<a href="../linux_source.html">软件源配置</a>选择匹配的版本。只修改对应基础镜像的仓库配置，保留签名校验。先单独构建基础镜像，确认仓库元数据与依赖能够下载，再批量构建。</p>
+<h2 id="4编译">4、编译</h2>
 <pre><code>cd kolla
 cat ~/kp.list | xargs ./tools/build.py --config-file ./etc/kolla/kolla-build.conf
 </code></pre>
-<h5 id="5kolla-image">5、kolla image</h5>
+<h2 id="5kolla-image">5、kolla image</h2>
 <pre><code>kolla/centos-source-elasticsearch
 kolla/centos-source-kibana
 kolla/centos-source-ceilometer-compute
@@ -3365,7 +3364,7 @@ kolla/centos-source-memcached
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"next":{"title":"Devstack","level":"1.19.6","depth":2,"path":"notes/openstack/devstack.md","ref":"notes/openstack/devstack.md","articles":[]},"previous":{"title":"Kolla 部署","level":"1.19.4","depth":2,"path":"notes/openstack/kolla_deploy.md","ref":"notes/openstack/kolla_deploy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_image_build.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"next":{"title":"Devstack","level":"1.19.6","depth":2,"path":"notes/openstack/devstack.md","ref":"notes/openstack/devstack.md","articles":[]},"previous":{"title":"Kolla 部署","level":"1.19.4","depth":2,"path":"notes/openstack/kolla_deploy.md","ref":"notes/openstack/kolla_deploy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_image_build.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3396,7 +3395,7 @@ kolla/centos-source-memcached
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

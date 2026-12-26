@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3215,8 +3215,7 @@ version: 20.10.7
 cgroupDriver: systemd
 </code></pre>
 <h2 id="二安装k8s">二、安装k8s</h2>
-<pre><code>略
-</code></pre>
+<p>原实验依赖上表中的 Kubernetes 与 KubeEdge 版本组合。先按<a href="k8s_deploy.html">历史集群搭建记录</a>核对环境，使用 <code>kubectl get nodes -o wide</code> 确认控制平面可用。边缘节点另行检查时间同步和到云端的网络连通性。</p>
 <h2 id="三安装golang">三、安装golang</h2>
 <pre><code>wget -O /usr/local/go1.16.4.linux-amd64.tar.gz https://golang.org/dl/go1.16.4.linux-amd64.tar.gz
 tar -C /usr/local -zxvf /usr/local/go1.16.4.linux-amd64.tar.gz
@@ -3519,7 +3518,7 @@ goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeedge","level":"1.13.10","depth":2,"next":{"title":"openshift","level":"1.13.11","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"previous":{"title":"kubebuilder","level":"1.13.9","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeedge.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeedge","level":"1.13.10","depth":2,"next":{"title":"openshift","level":"1.13.11","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"previous":{"title":"kubebuilder","level":"1.13.9","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeedge.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3550,7 +3549,7 @@ goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

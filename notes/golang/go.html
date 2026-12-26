@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="go-语言相关">Go 语言相关</h1>
+<p>初学从<a href="#%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95">基础语法</a>开始。排查运行问题可直接看<a href="#%E5%B9%B6%E5%8F%91">并发</a>、<a href="#gc">内存回收</a>与<a href="#dlv-%E8%B0%83%E8%AF%95">断点调试</a>。</p>
 <h2 id="并发">并发</h2>
 <h3 id="1gmp模型">1、GMP模型</h3>
 <p><img src="../../imgs/go_gmp.jpg" alt="go-gmp"></p>
@@ -3336,7 +3337,7 @@ func GetConfig() *Config {
     return config
 }
 </code></pre>
-<h4 id="5syncmap线程安全nao">5.sync.Map线程安全nao</h4>
+<h4 id="5syncmap并发安全的映射">5.sync.Map并发安全的映射</h4>
 <p>一个可以并发安全使用的map</p>
 <p>内部使用锁机制来保证并发安全，相比传统map有更好的扩展性。</p>
 <pre><code>var configMap sync.Map
@@ -3392,15 +3393,61 @@ func (q *MessageQueue) Dequeue() interface{} {
 }
 </code></pre>
 <h2 id="反射">反射</h2>
+<p><code>reflect.TypeOf(x)</code> 查看动态类型，<code>reflect.ValueOf(x)</code> 读取值。修改变量时要传入指针并取 <code>Elem()</code>。下面的程序可以直接运行，结果为 <code>int false</code> 和 <code>true 42</code>。</p>
+<pre><code class="lang-go"><span class="hljs-keyword">package</span> main
+
+<span class="hljs-keyword">import</span> (
+    <span class="hljs-string">"fmt"</span>
+    <span class="hljs-string">"reflect"</span>
+)
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+    n := <span class="hljs-number">7</span>
+    fmt.Println(reflect.TypeOf(n), reflect.ValueOf(n).CanSet())
+    v := reflect.ValueOf(&amp;n).Elem()
+    <span class="hljs-keyword">if</span> v.CanSet() {
+        v.SetInt(<span class="hljs-number">42</span>)
+    }
+    fmt.Println(v.CanSet(), n)
+}
+</code></pre>
 <h2 id="gc">GC</h2>
+<p>从全局变量和活跃 goroutine 的栈等根开始，仍能通过引用找到的对象会保留。队列里未处理的任务、没有上限的缓存、一直等待读取的 goroutine 都可能持有大对象。</p>
+<p>排查内存增长时，在相近负载下取两份堆剖析。用 <code>inuse_space</code> 看采样时仍占用的空间，用 <code>alloc_space</code> 找累计分配量大的代码。后者增长并不代表泄漏。参阅 <a href="https://go.dev/doc/gc-guide" target="_blank">Go GC 指南</a>。</p>
 <h2 id="struct">struct</h2>
+<p>结构体赋值会复制字段。下面 <code>Name</code> 独立变化，两个 <code>Tags</code> 仍指向同一个底层数组。在函数内运行，输出 <code>a go</code>。</p>
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> Note <span class="hljs-keyword">struct</span> {
+    Name <span class="hljs-type">string</span>
+    Tags []<span class="hljs-type">string</span>
+}
+a := Note{Name: <span class="hljs-string">"a"</span>, Tags: []<span class="hljs-type">string</span>{<span class="hljs-string">"draft"</span>}}
+b := a
+b.Name = <span class="hljs-string">"b"</span>
+b.Tags[<span class="hljs-number">0</span>] = <span class="hljs-string">"go"</span>
+fmt.Println(a.Name, a.Tags[<span class="hljs-number">0</span>])
+</code></pre>
+<p>要单独修改标签，可以在赋值后先执行 <code>b.Tags = append([]string(nil), a.Tags...)</code>。</p>
 <h2 id="interface">Interface</h2>
+<p>类型只要具备接口要求的方法就满足接口。下面的 <code>var _</code> 在编译期检查方法集。<code>Save</code> 使用指针接收者，因此赋给 <code>Saver</code> 的是 <code>*File</code>。</p>
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> Saver <span class="hljs-keyword">interface</span> {
+    Save() <span class="hljs-type">error</span>
+}
+
+<span class="hljs-keyword">type</span> File <span class="hljs-keyword">struct</span>{}
+
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(*File)</span> <span class="hljs-title">Save</span><span class="hljs-params">()</span></span> <span class="hljs-type">error</span> { <span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span> }
+
+<span class="hljs-keyword">var</span> _ Saver = (*File)(<span class="hljs-literal">nil</span>)
+</code></pre>
+<p>接口值包含动态类型和值。将一个空的 <code>*File</code> 赋给接口后，接口仍带有类型信息，与 <code>nil</code> 比较的结果为假。</p>
 <h2 id="常用包">常用包</h2>
-<h3 id="1sync">1、Sync</h3>
-<h3 id="big">big</h3>
+<h3 id="sync">sync</h3>
+<p>互斥访问共享状态用 <code>Mutex</code>，等待一批任务完成用 <code>WaitGroup</code>，只执行一次初始化用 <code>Once</code>。并发章节给出了各自的示例。</p>
+<h3 id="mathbig">math/big</h3>
+<p>需要超出 <code>int64</code> 范围的整数时，可以用 <code>n, ok := new(big.Int).SetString("18446744073709551616", 10)</code> 解析。先检查 <code>ok</code>。<code>new(big.Int).Add(n, n)</code> 把和写进新对象，<code>n.Add(n, n)</code> 会改动原值。</p>
 <h3 id="os">os</h3>
 <p>1.os.Args 获取命令行参数</p>
-<pre><code>args[0]永远都是程序本身的路径,args[1:]包含所有参数。
+<pre><code>// os.Args[0] 是启动程序时使用的名称，os.Args[1:] 是传入的参数。
 
 
 for _, arg := range os.Args[1:] {
@@ -3642,10 +3689,23 @@ func main() {
   fmt.Println("Time difference:", diff)
 }
 </code></pre>
-<h3 id="context">Context</h3>
+<h3 id="context">context</h3>
+<p>在调用边界传入 <code>ctx context.Context</code>。对可能阻塞的操作设置超时，并用 <code>defer cancel()</code> 释放关联资源。被调用方需要监听 <code>ctx.Done()</code>，或把上下文传给支持取消的 API。</p>
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">wait</span><span class="hljs-params">(ctx context.Context, ready &lt;-<span class="hljs-keyword">chan</span> <span class="hljs-keyword">struct</span>{})</span></span> <span class="hljs-type">error</span> {
+    <span class="hljs-keyword">select</span> {
+    <span class="hljs-keyword">case</span> &lt;-ready:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
+    <span class="hljs-keyword">case</span> &lt;-ctx.Done():
+        <span class="hljs-keyword">return</span> ctx.Err()
+    }
+}
+</code></pre>
 <h3 id="flag">flag</h3>
+<p>用 <code>port := flag.Int("port", 8080, "监听端口")</code> 定义参数，调用 <code>flag.Parse()</code> 后读取 <code>*port</code>。命令行传入 <code>-port 9000</code> 时应读到 <code>9000</code>。</p>
 <h3 id="log">log</h3>
-<h3 id="io">IO</h3>
+<p><code>log.Printf</code> 适合记录一次失败并继续处理。<code>log.Fatal</code> 会调用 <code>os.Exit(1)</code>，跳过尚未执行的 <code>defer</code>。需要关闭文件或回滚时，让内部函数返回错误，在入口统一处理。</p>
+<h3 id="io">io</h3>
+<p>用 <code>n, err := io.Copy(dst, src)</code> 流式复制，检查 <code>err</code> 和实际字节数 <code>n</code>。它不会替调用方关闭文件。若 <code>dst</code> 是 <code>bufio.Writer</code>，返回前还要检查 <code>Flush()</code> 的错误。</p>
 <h2 id="常用">常用</h2>
 <h3 id="1调试显示代码位置">1、调试显示代码位置</h3>
 <pre><code>log.SetFlags(log.Llongfile)
@@ -3705,47 +3765,8 @@ replace github.com/containerd/containerd =&gt; build/aaa/containerd
 1-9，9代表最高压缩率  
 go build -ldflags="-s -w" -o main main.go &amp;&amp; upx -9 main
 </code></pre>
-<h3 id="8go-mod">8、go mod</h3>
-<pre><code>go mod download
-</code></pre>
-<blockquote>
-<p>下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）</p>
-</blockquote>
-<pre><code>go mod edit
-</code></pre>
-<blockquote>
-<p>编辑go.mod文件</p>
-</blockquote>
-<pre><code>go mod graph
-</code></pre>
-<blockquote>
-<p>打印模块依赖图</p>
-</blockquote>
-<pre><code>go mod init
-</code></pre>
-<blockquote>
-<p>初始化当前文件夹, 创建go.mod文件</p>
-</blockquote>
-<pre><code>go mod tidy 
-</code></pre>
-<blockquote>
-<p>增加缺少的module，删除无用的module</p>
-</blockquote>
-<pre><code>go mod vendor
-</code></pre>
-<blockquote>
-<p>将依赖复制到vendor下</p>
-</blockquote>
-<pre><code>go mod verify
-</code></pre>
-<blockquote>
-<p>校验依赖</p>
-</blockquote>
-<pre><code>go mod why 
-</code></pre>
-<blockquote>
-<p>解释为什么需要依赖</p>
-</blockquote>
+<h3 id="8定位模块依赖来源">8、定位模块依赖来源</h3>
+<p>先用 <code>go list -m all</code> 查询选中的模块版本，再用 <code>go mod why -m 模块路径</code> 找最短引用链。要查看是哪个依赖声明了某个版本，可以在 <code>go mod graph</code> 中按模块路径过滤。调整后复查 <code>git diff -- go.mod go.sum</code>。</p>
 <h3 id="9交叉编译">9、交叉编译</h3>
 <pre><code>GOOS=linux GOARCH=arm64 go build ...
 GOOS=linux GOARCH=amd64 go build ...
@@ -3774,7 +3795,7 @@ echo "export PATH=$PATH:/usr/local/go/bin" |tee &gt;&gt; /etc/profile
 source /etc/profile
 </code></pre>
 <h2 id="基础语法">基础语法</h2>
-<h6 id="1第一个程序">1、第一个程序</h6>
+<h3 id="1第一个程序">1、第一个程序</h3>
 <pre><code>vim hello.go
 
 package main
@@ -3790,7 +3811,7 @@ go run hello.go
 <blockquote>
 <p>func main() 是程序开始执行的函数。main 函数是每一个可执行程序所必须包含的，一般来说都是在启动后第一个执行的函数（如果有 init() 函数则会先执行该函数）。</p>
 </blockquote>
-<h6 id="2声明">2、声明</h6>
+<h3 id="2声明">2、声明</h3>
 <pre><code>var a int = 10
 var b = 10
 c := 10
@@ -3817,7 +3838,7 @@ var (
 常量的定义格式：
 const identifier [type] = value
 </code></pre>
-<h6 id="3字符串相关操作">3、字符串相关操作</h6>
+<h3 id="3字符串相关操作">3、字符串相关操作</h3>
 <pre><code>// 拼接
 fmt.Println("hello" + "world")
 
@@ -3828,7 +3849,7 @@ var url="Code=%d &amp; endDate=%s"
 var target_url=fmt.Sprintf(url,stockcode,enddate)
 fmt.Println(target_url)
 </code></pre>
-<h6 id="4运算符">4、运算符</h6>
+<h3 id="4运算符">4、运算符</h3>
 <table>
 <thead>
 <tr>
@@ -3903,7 +3924,7 @@ B = 0000 1101
 <td>A&gt;&gt;2=15，0000 1111</td>
 </tr>
 </tbody></table>
-<h6 id="5条件语句循环语句">5、条件语句、循环语句</h6>
+<h3 id="5条件语句循环语句">5、条件语句、循环语句</h3>
 <pre><code>if a &lt; 20 {
     fmt.Printf("a 小于 20\n" );
 } else if a == 20 {
@@ -3975,7 +3996,7 @@ for {
     fmt.Printf("这是无限循环。\n");
 }
 </code></pre>
-<h6 id="6指针">6、指针</h6>
+<h3 id="6指针">6、指针</h3>
 <blockquote>
 <p>一个指针变量指向一个值的内存地址</p>
 </blockquote>
@@ -3997,7 +4018,7 @@ fmt.Printf("ip 变量存储的指针地址：%x\n", ip)
 fmt.Printf("*ip 变量的值：%d\n", *ip)
 // 20
 </code></pre>
-<h6 id="7函数">7、函数</h6>
+<h3 id="7函数">7、函数</h3>
 <pre><code>func max(num1, num2 int) int {
    var result int
 
@@ -4040,7 +4061,7 @@ func main(){
     }
 }
 </code></pre>
-<h6 id="8结构体">8、结构体</h6>
+<h3 id="8结构体">8、结构体</h3>
 <pre><code>type Books struct {
    title string
    author string
@@ -4057,7 +4078,7 @@ func main(){
     struct_pointer.title
 }
 </code></pre>
-<h6 id="9切片-slice">9、切片 Slice</h6>
+<h3 id="9切片-slice">9、切片 Slice</h3>
 <pre><code>var slice1 []type = make([]type, length, capacity)
 slice1 := make([]type, len)
 
@@ -4088,13 +4109,13 @@ slice = append(slice[:index], slice[index+1:]...)
 // 删除index1~index2之间的元素
 slice = append(slice[:index1], slice[index2:]...)
 </code></pre>
-<h6 id="10范围-range">10、范围 Range</h6>
+<h3 id="10范围-range">10、范围 Range</h3>
 <pre><code>nums := []int{2, 3, 4}
 for k, v := range nums {
     fmt.Println(k, v)
 }
 </code></pre>
-<h6 id="11集合-map">11、集合 Map</h6>
+<h3 id="11集合-map">11、集合 Map</h3>
 <pre><code>var map_variable map[key_data_type]value_data_type
 或
 map_variable := make(map[key_data_type]value_data_type)
@@ -4106,7 +4127,7 @@ countryCapitalMap [ "Italy" ] = "罗马"
 
 delete(countryCapitalMap, "France")
 </code></pre>
-<h6 id="12类型转换">12、类型转换</h6>
+<h3 id="12类型转换">12、类型转换</h3>
 <pre><code>var sum int = 17
 var count int = 5
 var mean float32
@@ -4116,7 +4137,7 @@ var a int64 = 3
 var b int32
 b = int32(a)
 </code></pre>
-<h6 id="13错误处理">13、错误处理</h6>
+<h3 id="13错误处理">13、错误处理</h3>
 <pre><code>type error interface {
     Error() string
 }
@@ -4161,7 +4182,7 @@ func main() {
 
 }
 </code></pre>
-<h6 id="14并发">14、并发</h6>
+<h3 id="14并发">14、并发</h3>
 <blockquote>
 <p>goroutine 是轻量级线程，goroutine 的调度是由 Golang 运行时进行管理的。同一个程序中的所有 goroutine 共享同一个地址空间。</p>
 </blockquote>
@@ -4184,7 +4205,7 @@ func main() {
     say("hello")
 }
 </code></pre>
-<h6 id="15通道channel">15、通道（channel）</h6>
+<h3 id="15通道channel">15、通道（channel）</h3>
 <blockquote>
 <p>通道是用来传递数据的一个数据结构，通道可用于两个goroutine之间通过传递一个指定类型的值来同步运行和通讯。操作符&lt;-用于指定通道的方向，发送或接受。如果未指定方向，则为双向通道。</p>
 </blockquote>
@@ -4248,35 +4269,35 @@ math.MaxInt64
 <pre><code>GODEBUG=1 make
 </code></pre>
 <h3 id="3通过dlv运行程序">3、通过dlv运行程序</h3>
-<pre><code>/opt/go/bin/dlv exec ./bin/containerd --headless --listen 0.0.0.0:2345 --api-version 2
+<pre><code>/opt/go/bin/dlv exec ./bin/containerd --headless --listen 127.0.0.1:2345 --api-version 2
 </code></pre>
 <h3 id="4配置vscode">4、配置vscode</h3>
-<pre><code>lauch.json
-
-{
-    "version": "0.2.0",
-    "configurations": [
+<p><code>.vscode/launch.json</code> 示例，使用本机调试端口。</p>
+<pre><code class="lang-json">{
+    <span class="hljs-string">"version"</span>: <span class="hljs-string">"0.2.0"</span>,
+    <span class="hljs-string">"configurations"</span>: [
 
         {
-            "name": "Launch Package",
-            "type": "go",
-            "request": "attach",
-            "mode": "remote",
-            "remotePath": "/opt/containerd",
-            "port": 2345,
-            "dlvLoadConfig": {
-                "followPointers": true,
-                "maxVariableRecurse": 1,
-                "maxStringLen": 2048,
-                "maxArrayValues": 64,
-                "maxStructFields": -1
+            <span class="hljs-string">"name"</span>: <span class="hljs-string">"Launch Package"</span>,
+            <span class="hljs-string">"type"</span>: <span class="hljs-string">"go"</span>,
+            <span class="hljs-string">"request"</span>: <span class="hljs-string">"attach"</span>,
+            <span class="hljs-string">"mode"</span>: <span class="hljs-string">"remote"</span>,
+            <span class="hljs-string">"remotePath"</span>: <span class="hljs-string">"/opt/containerd"</span>,
+            <span class="hljs-string">"port"</span>: <span class="hljs-number">2345</span>,
+            <span class="hljs-string">"dlvLoadConfig"</span>: {
+                <span class="hljs-string">"followPointers"</span>: <span class="hljs-literal">true</span>,
+                <span class="hljs-string">"maxVariableRecurse"</span>: <span class="hljs-number">1</span>,
+                <span class="hljs-string">"maxStringLen"</span>: <span class="hljs-number">2048</span>,
+                <span class="hljs-string">"maxArrayValues"</span>: <span class="hljs-number">64</span>,
+                <span class="hljs-string">"maxStructFields"</span>: -<span class="hljs-number">1</span>
             },
-            "host": "192.168.0.127"
+            <span class="hljs-string">"host"</span>: <span class="hljs-string">"127.0.0.1"</span>
         }
     ]
 }
 </code></pre>
-<h3 id="5vscode-f5-启用调试">5、vscode F5 启用调试</h3>
+<h3 id="5在-vs-code-中按-f5-调试">5、在 VS Code 中按 F5 调试</h3>
+<p>在会执行到的位置设置断点。若断点显示灰色，先确认编译时源码路径和编辑器中的文件对应，再检查运行的二进制是否来自同一次构建。结束后关闭调试服务。</p>
 
                                 
                                 </section>
@@ -4318,7 +4339,7 @@ math.MaxInt64
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go 语言与调试","level":"1.23.1","depth":2,"next":{"title":"Java","level":"1.23.2","depth":2,"path":"notes/other/java.md","ref":"notes/other/java.md","articles":[]},"previous":{"title":"Storm 拓扑与计数","level":"1.22.14","depth":2,"path":"notes/bigdata/storm.md","ref":"notes/bigdata/storm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go 语言与调试","level":"1.23.1","depth":2,"next":{"title":"Java","level":"1.23.2","depth":2,"path":"notes/other/java.md","ref":"notes/other/java.md","articles":[]},"previous":{"title":"Storm 拓扑与计数","level":"1.22.14","depth":2,"path":"notes/bigdata/storm.md","ref":"notes/bigdata/storm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4349,7 +4370,7 @@ math.MaxInt64
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

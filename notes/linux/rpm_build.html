@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,8 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="python-rpm编译">Python rpm编译</h1>
-<h5 id="1编写程序首先将实现python源代码包括如下目录和文件">1、编写程序，首先将实现python源代码,包括如下目录和文件：</h5>
+<p>构建前用 <code>rpm --eval '%{_topdir}'</code> 确认工作目录。产物可用 <code>rpm -qpl 文件.rpm</code> 检查文件清单，用 <code>rpm -qpR 文件.rpm</code> 核对依赖，再在干净环境中试装。</p>
+<h2 id="1编写程序首先将实现python源代码包括如下目录和文件">1、编写程序，首先将实现python源代码,包括如下目录和文件：</h2>
 <pre><code>Filebackup-1.0.0
 ├── Filebackup
 │   ├── backup.py
@@ -3211,7 +3212,7 @@
 ├── requirements.txt
 └── setup.py
 </code></pre>
-<h5 id="2查看setuppy文件内容">2、查看setup.py文件内容</h5>
+<h2 id="2查看setuppy文件内容">2、查看setup.py文件内容</h2>
 <pre><code>cat setup.py
 
 from setuptools import setup, find_packages
@@ -3229,10 +3230,10 @@ setup(name='Filebackup',
         ],
        },) 
 </code></pre>
-<h5 id="3将文件打包">3、将文件打包：</h5>
+<h2 id="3将文件打包">3、将文件打包：</h2>
 <pre><code>tar -zcvf Filebackup-1.0.0.tar.gz Filebackup-1.0.0
 </code></pre>
-<h5 id="4创建systemd-service文件">4、创建systemd service文件</h5>
+<h2 id="4创建systemd-service文件">4、创建systemd service文件</h2>
 <pre><code>cat Filebackup.service 
 
 [Unit]
@@ -3251,14 +3252,14 @@ RestartSec=42s
 [Install]
 WantedBy=multi-user.target
 </code></pre>
-<h5 id="5使用rpmbuild打包首先安装rpmbuild并生成打包目录">5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：</h5>
+<h2 id="5使用rpmbuild打包首先安装rpmbuild并生成打包目录">5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：</h2>
 <pre><code>yum install -y rpm-build
 yum install -y rpmdevtools pcre-devel gcc make
 rpmdev-setuptree
 
 此时会生成rpmbuild目录
 </code></pre>
-<h5 id="6编写spec文件">6、编写*.spec文件：</h5>
+<h2 id="6编写spec文件">6、编写*.spec文件：</h2>
 <pre><code>%define _unpackaged_files_terminate_build 0
 %if 0%{?_version:1}
 %define         _verstr      %{_version}
@@ -3359,7 +3360,7 @@ rm -rf %{buildroot}
 * Thu Jun 30 2016 Paul Lussier &lt;pllsaph@gmail.com&gt;
 - Created new spec file to build Filebackup for rhel7
 </code></pre>
-<h5 id="7将文件放入rpmbuild打包目录">7、将文件放入rpmbuild打包目录：</h5>
+<h2 id="7将文件放入rpmbuild打包目录">7、将文件放入rpmbuild打包目录：</h2>
 <pre><code>[root@leon ~]# tree rpmbuild/
 rpmbuild/
 ├── BUILD
@@ -3383,12 +3384,12 @@ rpmbuild/
 │   └── Filebackup.spec
 └── SRPMS
 </code></pre>
-<h5 id="8进入specs目录并执行打包命令">8、进入SPECS目录，并执行打包命令：</h5>
+<h2 id="8进入specs目录并执行打包命令">8、进入SPECS目录，并执行打包命令：</h2>
 <pre><code>cd /root/rpmbuild/SPECS
 rpmbuild -bb Filebackup.spec
 执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。
 </code></pre>
-<h5 id="9其他specs文件">9、其他specs文件</h5>
+<h2 id="9其他specs文件">9、其他specs文件</h2>
 <pre><code>[root@delta SPECS]# cat grafana.spec
 %global debug_package   %{nil}
 
@@ -3518,7 +3519,7 @@ Release:    0.1%{?milestone}%{?dist}
 Summary:    Build OpenStack container images
 
 License:    ASL 2.0
-URL:        http://pypi.python.org/pypi/kolla
+URL:        https://pypi.org/project/kolla/
 Source0:    https://tarballs.openstack.org/kolla/kolla-%{upstream_version}.tar.gz
 
 #
@@ -3763,7 +3764,7 @@ chmod -R 777 %{buildroot}/var/log/deltaclient.log
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python rpm编译","level":"1.10.5","depth":2,"next":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"previous":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/rpm_build.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python rpm编译","level":"1.10.5","depth":2,"next":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"previous":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/rpm_build.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3794,7 +3795,7 @@ chmod -R 777 %{buildroot}/var/log/deltaclient.log
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

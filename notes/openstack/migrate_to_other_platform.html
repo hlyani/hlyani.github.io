@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,12 +3198,13 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="迁移虚拟机到其他平台">迁移虚拟机到其他平台</h1>
-<h5 id="1查看虚拟机基本信息">1、查看虚拟机基本信息</h5>
+<p>迁移前记录固件类型、磁盘格式与后端链、网卡型号及 IP 配置。先在隔离网络中对副本试启动，确认应用与数据完整后再切换，防止两台实例同时使用相同地址。</p>
+<h2 id="1查看虚拟机基本信息">1、查看虚拟机基本信息</h2>
 <pre><code>openstack server list --all-project|grep hl_cirros
 
 bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G/1核/1GB |
 </code></pre>
-<h5 id="2查看虚拟机详情">2、查看虚拟机详情</h5>
+<h2 id="2查看虚拟机详情">2、查看虚拟机详情</h2>
 <pre><code>openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 
 +-------------------------------------+----------------------------------------------------------+
@@ -3241,12 +3242,12 @@ bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G
 |                                     | id='7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b'                |
 +-------------------------------------+----------------------------------------------------------+
 </code></pre>
-<h5 id="3查看磁盘信息">3、查看磁盘信息</h5>
+<h2 id="3查看磁盘信息">3、查看磁盘信息</h2>
 <pre><code>openstack volume list --all-project|grep hl_cirros
 
 |7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b|hl_cirros|in-use|1|Attached to bf8f03d1-5e96-4f63-8348-5e703d2c8c01 on /dev/vdb|
 </code></pre>
-<h5 id="4查看磁盘详情">4、查看磁盘详情</h5>
+<h2 id="4查看磁盘详情">4、查看磁盘详情</h2>
 <pre><code>openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 
 +--------------------------------+------------------------------------------------------------------------------------------+
@@ -3317,7 +3318,7 @@ u'checksum': u'ba3cd24377dde5dfdd58728894004abb',
   u'min_disk': u'1', u'os_type': u'windows', u'size': u'46137344'}               |
 +--------------------------------+-------------------------------------------------+
 </code></pre>
-<h5 id="5查看ceph存储池">5、查看ceph存储池</h5>
+<h2 id="5查看ceph存储池">5、查看ceph存储池</h2>
 <pre><code>(ceph-mon)[root@tmp1 opt]# rados lspools
 .rgw.root
 default.rgw.control
@@ -3333,27 +3334,27 @@ default.rgw.buckets.data
 default.rgw.buckets.non-ec
 c_bak
 </code></pre>
-<h5 id="6查看-vms-pool">6、查看 vms pool</h5>
+<h2 id="6查看-vms-pool">6、查看 vms pool</h2>
 <pre><code>rbd -p vms ls
 </code></pre>
-<h5 id="7查看-volumes-pool">7、查看 volumes pool</h5>
+<h2 id="7查看-volumes-pool">7、查看 volumes pool</h2>
 <pre><code>rbd -p volumes ls|grep b0db72fd-2440-4aba-bbf9-d768c966571a
 volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
 rbd -p volumes ls|grep 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 </code></pre>
-<h5 id="8导出volumes-rbd">8、导出volumes rbd</h5>
+<h2 id="8导出volumes-rbd">8、导出volumes rbd</h2>
 <pre><code>rbd export  volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a  /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
 rbd export  volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b  /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 </code></pre>
-<h5 id="9重新导入volumes-rbd">9、重新导入volumes rbd</h5>
+<h2 id="9重新导入volumes-rbd">9、重新导入volumes rbd</h2>
 <pre><code>rbd import /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a --image-format 2
 
 rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b --image-format 2
 </code></pre>
-<h5 id="10查看虚拟机xml配置文件">10、查看虚拟机xml配置文件</h5>
+<h2 id="10查看虚拟机xml配置文件">10、查看虚拟机xml配置文件</h2>
 <pre><code>virsh # dumpxml instance-000028ae 
 &lt;domain type='kvm' id='53'&gt;
   &lt;name&gt;instance-000028ae&lt;/name&gt;
@@ -3534,15 +3535,15 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
   &lt;/seclabel&gt;
 &lt;/domain&gt;
 </code></pre>
-<h5 id="11查看虚拟机网络信息">11、查看虚拟机网络信息</h5>
+<h2 id="11查看虚拟机网络信息">11、查看虚拟机网络信息</h2>
 <pre><code>openstack network list|grep hl
 | 1221dbf4-fb34-4517-8f2e-738a14070271 | hl      | fd08b9a6-5429-4015-a8ad-02df4c4103b0 |
 </code></pre>
-<h5 id="12查看网络子网信息">12、查看网络子网信息</h5>
+<h2 id="12查看网络子网信息">12、查看网络子网信息</h2>
 <pre><code>openstack subnet list |grep fd08b9a6-5429-4015-a8ad-02df4c4103b0
 | fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.168.10.0/24  |
 </code></pre>
-<h5 id="13查看子网详情">13、查看子网详情</h5>
+<h2 id="13查看子网详情">13、查看子网详情</h2>
 <pre><code>openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
 +-------------------+-----------------------------------------------------+
 | Field             | Value                                               |
@@ -3570,7 +3571,7 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
 | updated_at        | 2019-01-04T03:24:05Z                                |
 +-------------------+-----------------------------------------------------+
 </code></pre>
-<h5 id="14查看网络详情">14、查看网络详情</h5>
+<h2 id="14查看网络详情">14、查看网络详情</h2>
 <pre><code>openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
 
 +---------------------------+--------------------------------------+
@@ -3605,14 +3606,14 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
 | updated_at                | 2019-01-04T03:24:05Z                 |
 +---------------------------+--------------------------------------+
 </code></pre>
-<h5 id="15创建flavor">15、创建flavor</h5>
+<h2 id="15创建flavor">15、创建flavor</h2>
 <pre><code>openstack flavor create --id 0 --vcpus 1 --ram 1024 --disk 1 111
 </code></pre>
-<h5 id="16创建安全组">16、创建安全组</h5>
+<h2 id="16创建安全组">16、创建安全组</h2>
 <pre><code>openstack security group rule create --proto icmp default
 openstack security group rule create --proto tcp --dst-port 22 default
 </code></pre>
-<h5 id="17创建网络">17、创建网络</h5>
+<h2 id="17创建网络">17、创建网络</h2>
 <pre><code>openstack network create hl --provider-network-type vxlan
 openstack subnet create hl-subnet --network hl --subnet-range 192.168.10.0/24
 openstack network create --external --provider-physical-network physnet1 \
@@ -3628,11 +3629,11 @@ openstack router create demo-router
 openstack router add subnet demo-router demo-subnet
 openstack router set --external-gateway public1 demo-router
 </code></pre>
-<h5 id="18创建虚拟机">18、创建虚拟机</h5>
+<h2 id="18创建虚拟机">18、创建虚拟机</h2>
 <pre><code>nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 </code></pre>
 <p>原问答已不可访问。使用对应版本的 <a href="https://docs.openstack.org/nova/latest/admin/" target="_blank">Nova 管理文档</a> 核对实例和 libvirt 配置。</p>
-<h5 id="19查看数据库中虚拟机信息">19、查看数据库中虚拟机信息</h5>
+<h2 id="19查看数据库中虚拟机信息">19、查看数据库中虚拟机信息</h2>
 <pre><code>MariaDB [nova]&gt; select*from block_device_mapping where instance_uuid='a168e661-73d5-4c9b-ba00-7c16557f7fe8';
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 | created_at          | updated_at          | deleted_at | id    | device_name | delete_on_termination | snapshot_id | volume_id | volume_size | no_device | connection_info | instance_uuid                        | deleted | source_type | destination_type | guest_format | device_type | disk_bus | boot_index | image_id                             | tag  | attachment_id | uuid                                 |
@@ -3641,7 +3642,7 @@ openstack router set --external-gateway public1 demo-router
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 1 row in set (0.00 sec)
 </code></pre>
-<h5 id="20创建虚拟机">20、创建虚拟机</h5>
+<h2 id="20创建虚拟机">20、创建虚拟机</h2>
 <pre><code>nova boot --flavor 03ee3258-8e54-4b4f-ba58-86250b98bbb4 --image 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 --nic auto hl
 
 nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
@@ -3687,7 +3688,7 @@ nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"next":{"title":"OpenStack对hygon的兼容","level":"1.19.14","depth":2,"path":"notes/openstack/openstack_hygon_patch.md","ref":"notes/openstack/openstack_hygon_patch.md","articles":[]},"previous":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/migrate_to_other_platform.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"next":{"title":"OpenStack对hygon的兼容","level":"1.19.14","depth":2,"path":"notes/openstack/openstack_hygon_patch.md","ref":"notes/openstack/openstack_hygon_patch.md","articles":[]},"previous":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/migrate_to_other_platform.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3718,7 +3719,7 @@ nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

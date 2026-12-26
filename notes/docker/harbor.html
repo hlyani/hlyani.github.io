@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="harbor-相关">harbor 相关</h1>
+<p>上传失败先按域名解析、证书信任、项目权限的顺序排查。用完整引用 <code>仓库域名/项目/镜像:标签</code> 做一次小镜像往返测试，核对推送和拉取的摘要。Chart 见 <a href="helm.html">Helm</a>。</p>
 <h2 id="1安装-docker-与-compose">1、安装 Docker 与 Compose</h2>
 <p>先按 <a href="docker.html">Docker 安装说明</a> 与 <a href="docker_compose.html">Compose 配置</a> 验证容器运行环境。本页保留 Harbor 2.0 早期部署记录，具体要求以 <a href="https://goharbor.io/docs/" target="_blank">Harbor 文档</a> 的对应版本为准。</p>
 <h2 id="2下载-harbor">2、下载 harbor</h2>
@@ -3205,26 +3206,26 @@
 <pre><code>wget https://github.com/goharbor/harbor/releases/download/v2.0.0-rc2/harbor-offline-installer-v2.0.0-rc2.tgz
 </code></pre>
 <h2 id="3生成证书">3、生成证书</h2>
-<h5 id="1生成私钥">1、生成私钥</h5>
+<h3 id="1生成私钥">1、生成私钥</h3>
 <pre><code>openssl genrsa -out ca.key 4096
 </code></pre>
-<h5 id="2生成证书">2、生成证书</h5>
+<h3 id="2生成证书">2、生成证书</h3>
 <pre><code>openssl req -x509 -new -nodes -sha512 -days 3650 \
  -subj "/C=CN/ST=Chengdu/L=Chengdu/O=example/OU=Personal/CN=local.com" \
  -key ca.key \
  -out ca.crt
 </code></pre>
 <h2 id="4生成-server-端证书">4、生成 server 端证书</h2>
-<h5 id="1生私钥">1、生私钥</h5>
+<h3 id="1生私钥">1、生私钥</h3>
 <pre><code>openssl genrsa -out local.com.key 4096
 </code></pre>
-<h5 id="2生成证书请求文件">2、生成证书请求文件</h5>
+<h3 id="2生成证书请求文件">2、生成证书请求文件</h3>
 <pre><code>openssl req -sha512 -new \
     -subj "/C=CN/ST=Chengdu/L=Chengdu/O=example/OU=Personal/CN=local.com" \
     -key local.com.key \
     -out local.com.csr
 </code></pre>
-<h5 id="3生成-x509-v3">3、生成 x509 v3</h5>
+<h3 id="3生成-x509-v3">3、生成 x509 v3</h3>
 <pre><code>cat &gt; v3.ext &lt;&lt;-EOF
 authorityKeyIdentifier=keyid,issuer
 basicConstraints=CA:FALSE
@@ -3238,28 +3239,28 @@ DNS.2=local
 DNS.3=hostname
 EOF
 </code></pre>
-<h5 id="4使用-v3ext-文件生成-harbor-主机证书">4、使用 v3.ext 文件生成 harbor 主机证书</h5>
+<h3 id="4使用-v3ext-文件生成-harbor-主机证书">4、使用 v3.ext 文件生成 harbor 主机证书</h3>
 <pre><code>openssl x509 -req -sha512 -days 3650 \
     -extfile v3.ext \
     -CA ca.crt -CAkey ca.key -CAcreateserial \
     -in local.com.csr \
     -out local.com.crt
 </code></pre>
-<h5 id="5提供证书给harbor或docker">5、提供证书给harbor或docker</h5>
+<h3 id="5提供证书给harbor或docker">5、提供证书给harbor或docker</h3>
 <pre><code>cp local.com.crt /data/cert/
 cp local.com.key /data/cert/
 </code></pre>
-<h5 id="6转换-crt-为-cert-以给-docker-使用">6、转换 *.crt 为 *.cert， 以给 docker 使用</h5>
+<h3 id="6转换-crt-为-cert-以给-docker-使用">6、转换 *.crt 为 *.cert， 以给 docker 使用</h3>
 <pre><code>openssl x509 -inform PEM -in local.com.crt -out local.com.cert
 </code></pre>
-<h5 id="7创建文件和复制-server-端证书key-ca文件到-harbor-主机上的-docker-的认证文件夹">7、创建文件和复制 server 端证书、key 、Ca文件到 harbor 主机上的 docker 的认证文件夹</h5>
+<h3 id="7创建文件和复制-server-端证书key-ca文件到-harbor-主机上的-docker-的认证文件夹">7、创建文件和复制 server 端证书、key 、Ca文件到 harbor 主机上的 docker 的认证文件夹</h3>
 <pre><code>mkdir -p /etc/docker/certs.d/local.com/
 </code></pre>
 <pre><code>cp local.com.cert /etc/docker/certs.d/local.com/
 cp local.com.key /etc/docker/certs.d/local.com/
 cp ca.crt /etc/docker/certs.d/local.com/
 </code></pre>
-<h5 id="8重启-docker">8、重启 docker</h5>
+<h3 id="8重启-docker">8、重启 docker</h3>
 <pre><code>systemctl restart docker
 </code></pre>
 <h2 id="5准备和配置-harbor配置文件">5、准备和配置 harbor配置文件</h2>
@@ -3291,24 +3292,24 @@ docker-compose up -d
 </code></pre>
 <h2 id="8使用">8、使用</h2>
 <h3 id="一docker-image">一、docker image</h3>
-<h5 id="1将证书拷贝到需要使用harbor的主机">1、将证书拷贝到需要使用harbor的主机</h5>
+<h4 id="1将证书拷贝到需要使用harbor的主机">1、将证书拷贝到需要使用harbor的主机</h4>
 <pre><code>scp -r 127.0.0.1:/etc/docker/certs.d/local.com/ *.*.*.*:/etc/docker/certs.d/
 </code></pre>
-<h5 id="2编辑-etcdockerdaemonjson">2、编辑 /etc/docker/daemon.json</h5>
+<h4 id="2编辑-etcdockerdaemonjson">2、编辑 /etc/docker/daemon.json</h4>
 <pre><code class="lang-json">{
   <span class="hljs-string">"insecure-registries"</span>: [<span class="hljs-string">"local.com"</span>]
 }
 </code></pre>
-<h5 id="3重启-docker">3、重启 docker</h5>
+<h4 id="3重启-docker">3、重启 docker</h4>
 <pre><code>systemctl restart docker
 </code></pre>
-<h5 id="4配置-hosts-文件">4、配置 hosts 文件</h5>
+<h4 id="4配置-hosts-文件">4、配置 hosts 文件</h4>
 <pre><code>127.0.0.1 local.com
 </code></pre>
-<h5 id="5登录">5、登录</h5>
+<h4 id="5登录">5、登录</h4>
 <pre><code>docker login local.com
 </code></pre>
-<h5 id="6使用">6、使用</h5>
+<h4 id="6使用">6、使用</h4>
 <pre><code>for i in `docker images|egrep -v '9001|none|REPOSITORY'|awk '{print $1":"$2}'`;do docker tag $i "local.com/stx/"$i;done
 </code></pre>
 <pre><code>for i in `docker images|grep local.com|awk '{print $1":"$2}'`;do docker push $i;done
@@ -3328,22 +3329,22 @@ helm repo update
 helm pull <span class="hljs-built_in">local</span>/nginx
 </code></pre>
 <p>推送到旧版仓库可参考 <a href="chartmuseum.html">ChartMuseum</a> 和 <a href="https://github.com/chartmuseum/helm-push" target="_blank">helm-push 插件</a>。</p>
-<h5 id="4安装">4、安装</h5>
+<h4 id="4安装">4、安装</h4>
 <pre><code>helm install --ca-file=ca.crt --username=admin --password=Passw0rd --version 6.0.1 local/nginx
 </code></pre>
 <h2 id="10忘记密码">10、忘记密码</h2>
-<h5 id="1运行harbor-db容器">1、运行harbor-db容器</h5>
+<h3 id="1运行harbor-db容器">1、运行harbor-db容器</h3>
 <pre><code>docker exec -it harbor-db bash
 </code></pre>
-<h5 id="2进入数据库并选择表">2、进入数据库并选择表</h5>
+<h3 id="2进入数据库并选择表">2、进入数据库并选择表</h3>
 <pre><code>psql -U postgres -d registry
 </code></pre>
-<h5 id="3查看用户信息">3、查看用户信息</h5>
+<h3 id="3查看用户信息">3、查看用户信息</h3>
 <pre><code>select * from harbor_user;
 </code></pre>
 <pre><code>admin     |       | ce058f765a36af71a7c43d95710d6074 | system admin   | admin user     | f       |            | rdk5buqqqi975je9hcv6hv0040agvf3b | t             | 2020-07-01 09:48:17.048602 | 2020-07-01 09:48:20.272419 | sha256
 </code></pre>
-<h5 id="4更新密码当前harbor版本v200">4、更新密码（当前harbor版本v2.0.0）</h5>
+<h3 id="4更新密码当前harbor版本v200">4、更新密码（当前harbor版本v2.0.0）</h3>
 <blockquote>
 <p>密码修改后为admin/qwe</p>
 </blockquote>
@@ -3393,7 +3394,7 @@ helm pull <span class="hljs-built_in">local</span>/nginx
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"next":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"path":"notes/docker/convert_iso_to_docker_img.md","ref":"notes/docker/convert_iso_to_docker_img.md","articles":[]},"previous":{"title":"docker registry","level":"1.12.12","depth":2,"path":"notes/docker/docker_registry.md","ref":"notes/docker/docker_registry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/harbor.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"next":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"path":"notes/docker/convert_iso_to_docker_img.md","ref":"notes/docker/convert_iso_to_docker_img.md","articles":[]},"previous":{"title":"docker registry","level":"1.12.12","depth":2,"path":"notes/docker/docker_registry.md","ref":"notes/docker/docker_registry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/harbor.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3424,7 +3425,7 @@ helm pull <span class="hljs-built_in">local</span>/nginx
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

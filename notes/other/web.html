@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,19 +3198,20 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="web-相关">Web 相关</h1>
+<p>用一个宽 200px、左右各 12px 内边距和 1px 边框的元素验证盒模型。<code>content-box</code> 的边框盒宽为 226px，<code>border-box</code> 为 200px。外边距另计，可在开发者工具中对照计算值。</p>
 <h2 id="一htmlcss部分">一、HTML/CSS部分</h2>
-<h5 id="1什么是盒子模型">1、什么是盒子模型？</h5>
+<h3 id="1什么是盒子模型">1、什么是盒子模型？</h3>
 <blockquote>
 <p>在网页中，一个元素占有空间的大小由几个部分构成，其中包括元素的内容（content），元素的内边距（padding），元素的边框（border），元素的外边距（margin）四个部分。这四个部分占有的空间中，有的部分可以显示相应的内容，而有的部分只用来分隔相邻的区域或区域。4个部分一起构成了css中元素的盒模型。</p>
 </blockquote>
-<h5 id="2行内元素有哪些块级元素有哪些-空void元素有那些">2、行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？</h5>
+<h3 id="2行内元素有哪些块级元素有哪些-空void元素有那些">2、行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？</h3>
 <pre><code>行内元素：a、b、span、img、input、strong、select、label、em、button、textarea
 
 块级元素：div、ul、li、dl、dt、dd、p、h1-h6、blockquote
 
 空元素：即系没有内容的HTML元素，例如：br、meta、hr、link、input、img
 </code></pre>
-<h5 id="3css实现垂直水平居中">3、CSS实现垂直水平居中</h5>
+<h3 id="3css实现垂直水平居中">3、CSS实现垂直水平居中</h3>
 <p>一道经典的问题，实现方法有很多种，以下是其中一种实现：</p>
 <p>HTML结构：</p>
 <pre><code>&lt;div class="wrapper"&gt;
@@ -3230,14 +3231,14 @@
     margin-left: -100px;
 }
 </code></pre>
-<h5 id="4简述一下src与href的区别">4、简述一下src与href的区别</h5>
+<h3 id="4简述一下src与href的区别">4、简述一下src与href的区别</h3>
 <blockquote>
 <p>href 是指向网络资源所在位置，建立和当前元素（锚点）或当前文档（链接）之间的链接，用于超链接。</p>
 </blockquote>
 <blockquote>
 <p>src是指向外部资源的位置，指向的内容将会嵌入到文档中当前标签所在位置；在请求src资源时会将其指向的资源下载并应用到文档内，例如js脚本，img图片和frame等元素。当浏览器解析到该元素时，会暂停其他资源的下载和处理，直到将该资源加载、编译、执行完毕，图片和框架等元素也如此，类似于将所指向资源嵌入当前标签内。这也是为什么将js脚本放在底部而不是头部。</p>
 </blockquote>
-<h5 id="5什么是css-hack">5、什么是CSS Hack?</h5>
+<h3 id="5什么是css-hack">5、什么是CSS Hack?</h3>
 <p>一般来说是针对不同的浏览器写不同的CSS,就是 CSS Hack。</p>
 <p>IE浏览器Hack一般又分为三种，条件Hack、属性级Hack、选择符Hack（详细参考CSS文档：css文档）。例如：</p>
 <pre><code>1、条件Hack
@@ -3259,7 +3260,7 @@ _color:#ff0;  /* For IE6 and earlier */
 - html .test{color:#090;}       /* For IE6 and earlier */
 - - html .test{color:#ff0;}     /* For IE7 */  
 </code></pre>
-<h5 id="6简述同步和异步的区别">6、简述同步和异步的区别</h5>
+<h3 id="6简述同步和异步的区别">6、简述同步和异步的区别</h3>
 <blockquote>
 <p>同步是阻塞模式，异步是非阻塞模式。</p>
 </blockquote>
@@ -3269,14 +3270,14 @@ _color:#ff0;  /* For IE6 and earlier */
 <blockquote>
 <p>异步是指进程不需要一直等下去，而是继续执行下面的操作，不管其他进程的状态。当有消息返回时系统会通知进程进行处理，这样可以提高执行的效率。</p>
 </blockquote>
-<h5 id="7px和em的区别">7、px和em的区别</h5>
+<h3 id="7px和em的区别">7、px和em的区别</h3>
 <blockquote>
 <p>px和em都是长度单位，区别是，px的值是固定的，指定是多少就是多少，计算比较容易。em得值不是固定的，并且em会继承父级元素的字体大小。</p>
 </blockquote>
 <blockquote>
 <p>浏览器的默认字体高都是16px。所以未经调整的浏览器都符合: 1em=16px。那么12px=0.75em, 10px=0.625em</p>
 </blockquote>
-<h5 id="8什么叫优雅降级和渐进增强">8、什么叫优雅降级和渐进增强？</h5>
+<h3 id="8什么叫优雅降级和渐进增强">8、什么叫优雅降级和渐进增强？</h3>
 <pre><code>渐进增强 progressive enhancement：
 针对低版本浏览器进行构建页面，保证最基本的功能，然后再针对高级浏览器进行效果、交互等改进和追加功能达到更好的用户体验。
 
@@ -3289,7 +3290,7 @@ a. 优雅降级是从复杂的现状开始，并试图减少用户体验的供�
 b. 渐进增强则是从一个非常基础的，能够起作用的版本开始，并不断扩充，以适应未来环境的需要
 c. 降级（功能衰减）意味着往回看；而渐进增强则意味着朝前看，同时保证其根基处于安全地带
 </code></pre>
-<h5 id="9浏览器的内核分别是什么">9、浏览器的内核分别是什么?</h5>
+<h3 id="9浏览器的内核分别是什么">9、浏览器的内核分别是什么?</h3>
 <pre><code>IE: trident内核
 
 Firefox：gecko内核
@@ -3301,7 +3302,7 @@ Opera：以前是presto内核，Opera现已改用Google Chrome的Blink内核
 Chrome：Blink(基于webkit，Google与Opera Software共同开发)
 </code></pre>
 <h2 id="二javascript部分">二、JavaScript部分</h2>
-<h5 id="1怎样添加移除移动复制创建和查找节点">1、怎样添加、移除、移动、复制、创建和查找节点？</h5>
+<h3 id="1怎样添加移除移动复制创建和查找节点">1、怎样添加、移除、移动、复制、创建和查找节点？</h3>
 <pre><code>1）创建新节点
 
 createDocumentFragment() //创建一个DOM片段
@@ -3321,7 +3322,7 @@ getElementsByTagName() //通过标签名称
 getElementsByName() //通过元素的Name属性的值
 getElementById() //通过元素Id，唯一性
 </code></pre>
-<h5 id="2实现一个函数clone可以对javascript中的5种主要的数据类型包括numberstringobjectarrayboolean进行值复制">2、实现一个函数clone，可以对JavaScript中的5种主要的数据类型（包括Number、String、Object、Array、Boolean）进行值复制。</h5>
+<h3 id="2实现一个函数clone可以对javascript中的5种主要的数据类型包括numberstringobjectarrayboolean进行值复制">2、实现一个函数clone，可以对JavaScript中的5种主要的数据类型（包括Number、String、Object、Array、Boolean）进行值复制。</h3>
 <pre><code>- 对象克隆
 - 支持基本数据类型及对象
 - 递归方法
@@ -3363,7 +3364,7 @@ function clone(obj) {
     return o;
 }
 </code></pre>
-<h5 id="3如何消除一个数组里面重复的元素">3、如何消除一个数组里面重复的元素？</h5>
+<h3 id="3如何消除一个数组里面重复的元素">3、如何消除一个数组里面重复的元素？</h3>
 <pre><code>// 方法一：
 var arr1 =[1,2,2,2,3,3,3,4,5,6],
     arr2 = [];
@@ -3374,8 +3375,8 @@ for(var i = 0,len = arr1.length; i&lt; len; i++){
 }
 document.write(arr2); // 1,2,3,4,5,6
 </code></pre>
-<h5 id="4想实现一个对页面某个节点的拖曳如何做使用原生js">4、想实现一个对页面某个节点的拖曳？如何做？（使用原生JS）。</h5>
-<h5 id="5在javascript中什么是伪数组如何将伪数组转化为标准数组">5、在Javascript中什么是伪数组？如何将伪数组转化为标准数组？</h5>
+<h3 id="4想实现一个对页面某个节点的拖曳如何做使用原生js">4、想实现一个对页面某个节点的拖曳？如何做？（使用原生JS）。</h3>
+<h3 id="5在javascript中什么是伪数组如何将伪数组转化为标准数组">5、在Javascript中什么是伪数组？如何将伪数组转化为标准数组？</h3>
 <blockquote>
 <p>伪数组（类数组）：无法直接调用数组方法或期望length属性有什么特殊的行为，但仍可以对真正数组遍历方法来遍历它们。典型的是函数的argument参数，还有像调用getElementsByTagName,document.childNodes之类的,它们都返回NodeList对象都属于伪数组。可以使用Array.prototype.slice.call(fakeArray)将数组转化为真正的Array对象。</p>
 </blockquote>
@@ -3386,14 +3387,14 @@ document.write(arr2); // 1,2,3,4,5,6
       console.log.apply(console, args);
 };
 </code></pre>
-<h5 id="6javascript中callee和caller的作用">6、Javascript中callee和caller的作用？</h5>
+<h3 id="6javascript中callee和caller的作用">6、Javascript中callee和caller的作用？</h3>
 <blockquote>
 <p>caller是返回一个对函数的引用，该函数调用了当前函数；</p>
 </blockquote>
 <blockquote>
 <p>callee是返回正在被执行的function函数，也就是所指定的function对象的正文。</p>
 </blockquote>
-<h5 id="7请描述一下cookiessessionstorage和localstorage的区别">7、请描述一下cookies，sessionStorage和localStorage的区别</h5>
+<h3 id="7请描述一下cookiessessionstorage和localstorage的区别">7、请描述一下cookies，sessionStorage和localStorage的区别</h3>
 <blockquote>
 <p>sessionStorage用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面才能访问并且当会话结束后数据也随之销毁。因此sessionStorage不是一种持久化的本地存储，仅仅是会话级别的存储。而localStorage用于持久化的本地存储，除非主动删除数据，否则数据是永远不会过期的。</p>
 </blockquote>
@@ -3404,7 +3405,7 @@ document.write(arr2); // 1,2,3,4,5,6
 <blockquote>
 <p>除此之外，Web Storage拥有setItem,getItem,removeItem,clear等方法，不像cookie需要前端开发者自己封装setCookie，getCookie。但是Cookie也是不可以或缺的：Cookie的作用是与服务器进行交互，作为HTTP规范的一部分而存在 ，而Web Storage仅仅是为了在本地“存储”数据而生。</p>
 </blockquote>
-<h5 id="8手写数组快速排序">8、手写数组快速排序</h5>
+<h3 id="8手写数组快速排序">8、手写数组快速排序</h3>
 <blockquote>
 <p>关于快排算法的详细说明，可以参考阮一峰老师的文章快速排序</p>
 </blockquote>
@@ -3414,7 +3415,7 @@ document.write(arr2); // 1,2,3,4,5,6
 <p>（1）在数据集之中，选择一个元素作为”基准”（pivot）。
 （2）所有小于”基准”的元素，都移到”基准”的左边；所有大于”基准”的元素，都移到”基准”的右边。
 （3）对”基准”左边和右边的两个子集，不断重复第一步和第二步，直到所有子集只剩下一个元素为止。</p>
-<h5 id="9统计字符串aaaabbbccccddfgh中字母个数或统计最多字母数">9、统计字符串”aaaabbbccccddfgh”中字母个数或统计最多字母数。</h5>
+<h3 id="9统计字符串aaaabbbccccddfgh中字母个数或统计最多字母数">9、统计字符串”aaaabbbccccddfgh”中字母个数或统计最多字母数。</h3>
 <pre><code>var str = "aaaabbbccccddfgh";
 var obj  = {};
 for(var i=0;i&lt;str.length;i++){
@@ -3431,7 +3432,7 @@ for(key in obj){
     document.write(obj[key].value +'='+obj[key].count+' '); // a=4  b=3  c=4  d=2  f=1  g=1  h=1 
 }
 </code></pre>
-<h5 id="10写一个function清除字符串前后的空格兼容所有浏览器">10、写一个function，清除字符串前后的空格。（兼容所有浏览器）</h5>
+<h3 id="10写一个function清除字符串前后的空格兼容所有浏览器">10、写一个function，清除字符串前后的空格。（兼容所有浏览器）</h3>
 <pre><code>function trim(str) {
     if (str &amp;&amp; typeof str === "string") {
         return str.replace(/(^\s*)|(\s*)$/g,""); //去除前后空白符
@@ -3439,7 +3440,7 @@ for(key in obj){
 }
 </code></pre>
 <h2 id="三其他">三、其他</h2>
-<h5 id="1一次完整的http事务是怎样的一个过程">1、一次完整的HTTP事务是怎样的一个过程？</h5>
+<h3 id="1一次完整的http事务是怎样的一个过程">1、一次完整的HTTP事务是怎样的一个过程？</h3>
 <p>基本流程：</p>
 <pre><code>a. 域名解析
 
@@ -3489,10 +3490,10 @@ f. 针对服务器的优化、拥抱最新前端技术。
 <p>10、使用CDN(内容分发网络</p>
 <h2 id="五数据库调优">五、数据库调优</h2>
 <p>数据库的调优，总的来说分为以下三部分：</p>
-<h5 id="1sql调优主要集中在索引减少跨表与大数据join查询等">1、SQL调优：主要集中在索引、减少跨表与大数据join查询等。</h5>
-<h5 id="2数据库端架构设计优化">2、数据库端架构设计优化：</h5>
+<h3 id="1sql调优主要集中在索引减少跨表与大数据join查询等">1、SQL调优：主要集中在索引、减少跨表与大数据join查询等。</h3>
+<h3 id="2数据库端架构设计优化">2、数据库端架构设计优化：</h3>
 <p>通过读写分离调整对数据库的写操作，通过垂直拆分以及水平拆分(分库分表)来解决数据库端连接池瓶颈等问题。</p>
-<h5 id="3连接池调优">3、连接池调优</h5>
+<h3 id="3连接池调优">3、连接池调优</h3>
 <p>可以通过熟悉连接池的原理，以及具体的连接池监控数据，来不断调试出最终的连接池参数。</p>
 <h2 id="六通过缓存减少后端压力">六、通过缓存减少后端压力</h2>
 <p>目前分布式缓存已经比较成熟，常见的有redis、memcached以及开源的淘宝分布式tair等。</p>
@@ -3558,7 +3559,7 @@ f. 针对服务器的优化、拥抱最新前端技术。
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Web","level":"1.23.4","depth":2,"next":{"title":"websocket","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"previous":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/web.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Web","level":"1.23.4","depth":2,"next":{"title":"websocket","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"previous":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/web.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3589,7 +3590,7 @@ f. 针对服务器的优化、拥抱最新前端技术。
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

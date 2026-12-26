@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3453,12 +3453,12 @@ systemctl restart docker
 <pre><code>docker run -itd --net docker01 --ip 10.10.10.51  镜像名
 </code></pre>
 <h3 id="30多阶段构建">30、多阶段构建</h3>
-<pre><code>FROM gcc AS mybuildstage
-COPY hello.c .
-RUN gcc -o hello hello.c
-FROM ubuntu
-COPY --from=mybuildstage hello .
-CMD ["./hello"]
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> gcc AS mybuildstage
+<span class="hljs-keyword">COPY</span><span class="language-bash"> hello.c .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> gcc <span class="hljs-attr">-o</span> hello hello.c</span>
+<span class="hljs-keyword">FROM</span> ubuntu
+<span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=mybuildstage hello .</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"./hello"</span>]</span>
 </code></pre>
 <h3 id="31修改-cgroupdriver">31、修改 cgroupdriver</h3>
 <pre><code>vim /etc/systemd/system/docker.service.d/docker-options.conf
@@ -3538,14 +3538,14 @@ service docker restart
 <h3 id="36访问-kubernetes-api">36、访问 Kubernetes API</h3>
 <p>参见 <a href="k8s_use.html">kubectl 本地代理</a>。</p>
 <h3 id="37docker-目录迁移">37、docker 目录迁移</h3>
-<h6 id="方法一">方法一</h6>
+<h4 id="方法一">方法一</h4>
 <pre><code>systemctl stop docker
 mv /var/lib/docker /data/
 #cp -arv /var/lib/docker /data/
 ln -s /data/docker /var/lib/docker
 systemctl start docker
 </code></pre>
-<h6 id="方法二">方法二</h6>
+<h4 id="方法二">方法二</h4>
 <pre><code>vim /lib/systemd/system/docker.service
 ExecStart=/usr/bin/dockerd --graph=/data/docker/
 </code></pre>
@@ -3561,13 +3561,13 @@ ExecStart=/usr/bin/dockerd --graph=/data/docker/
 }
 </code></pre>
 <h3 id="38设备空间不足">38、设备空间不足</h3>
-<h6 id="1磁盘用完">1、磁盘用完</h6>
+<h4 id="1磁盘用完">1、磁盘用完</h4>
 <pre><code>docker info
 
 du -d1 -h /var/lib/docker/containers | sort -h
 cat /dev/null &gt; /var/lib/docker/containers/container_id/container_log_name
 </code></pre>
-<h6 id="2容器默认大小限制">2、容器默认大小限制</h6>
+<h4 id="2容器默认大小限制">2、容器默认大小限制</h4>
 <blockquote>
 <p>CentOS7 使用docker容器默认的创建大小为10GB</p>
 </blockquote>
@@ -3588,7 +3588,7 @@ ExecStart=/usr/bin/dockerd --storage-opt dm.basesize=20G
 systemctl daemon-reload
 systemctl start docker
 </code></pre>
-<h6 id="3inode节点数满了">3、inode节点数满了</h6>
+<h4 id="3inode节点数满了">3、inode节点数满了</h4>
 <blockquote>
 <p>文件存储在磁盘上，磁盘的最小存储单位叫做扇区（Sector）。每个扇区存储 512字节（0.5KB），操作系统读取硬盘的时候，不会一个扇区的读取，效率太低，而是一次性读取多个扇区，即一次性读取一个块（block）。这种由多个扇区组成的块，是文件系统存取的最小单位。块的大小，最常见的是4KB，即连续八个sector组成一个块。文件数据存储在块中，还必须找个一个地方存储文件的元数据，比如文件的创建者、文件的创建日期 、文件的大小等等。这种存储元数据的区域就叫做索引节点（inode）。每个文件都有对应的inode，里面包含了文件名以外的所有文件信息。</p>
 </blockquote>
@@ -3721,9 +3721,9 @@ docker rmi $(docker images --filter "dangling=true" -q --no-trunc)
 </code></pre>
 <h3 id="47scratch镜像">47、scratch镜像</h3>
 <p><a href="https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch" target="_blank">https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch</a></p>
-<pre><code>FROM scratch
-ADD hello /
-CMD ["/hello"]
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> scratch
+<span class="hljs-keyword">ADD</span><span class="language-bash"> hello /</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/hello"</span>]</span>
 </code></pre>
 <pre><code>apt-get install build-essential
 gcc -o hello -static hello.c
@@ -3815,30 +3815,10 @@ docker system prune -a：删除所有未使用的资源。
 
 docker rmi $(docker images -f "dangling=true" -q)
 </code></pre>
-<h3 id="56debug">56、debug</h3>
-<pre><code>kubectl debug -it aaaa --image=busybox:1.28  -n kube-system -- bash
-</code></pre>
-<h3 id="57secret">57、secret</h3>
-<pre><code>kubectl get secret kubeconfig-admin -n kubesphere-system -o jsonpath='{.data.token}'|base64 --decode &gt; token
-kubectl get secret kubeconfig-admin -n kubesphere-system -o jsonpath='{.data.ca\.crt}'|base64 --decode &gt; ca.crt
-kubectl --server=https://127.0.0.1:6443 --kubeconfig=./ca.crt  get po
-</code></pre>
-<pre><code>kubectl config view --raw &gt; kubeconfig.yaml
-cat kubeconfig.yaml | base64
-
-kubectl config view --raw|base64
-</code></pre>
-<pre><code>kubectl apply -f - &lt;&lt;EOF
-apiVersion: v1
-kind: Secret
-metadata:
-  name: test-kubeconfig
-  namespace: test
-type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
-</code></pre>
+<h3 id="56容器调试">56、容器调试</h3>
+<p>本地容器先查 <code>docker ps -a</code>、<code>docker logs --tail 50 容器名</code> 和 <code>docker inspect 容器名</code>。若工作负载由 Kubernetes 管理，先看 <a href="k8s_use.html">Pod 状态与日志</a>。</p>
+<h3 id="57pod-的访问身份">57、Pod 的访问身份</h3>
+<p>使用 <a href="k8s_yaml.html#serviceaccount">ServiceAccount 与授权示例</a> 区分应用身份和管理员身份。CA 证书只能用于验证服务端，不能作为完整的 kubeconfig。</p>
 <h3 id="58docker-build-proxy">58、docker build proxy</h3>
 <pre><code>docker build --build-arg HTTP_PROXY=http://192.168.0.127:1080 --build-arg HTTPS_PROXY=http://192.168.0.127:1080 .
 </code></pre>
@@ -3851,36 +3831,36 @@ FROM ${IMAGE} AS builder
 <pre><code>docker build -t a:latest -f Dockerfile --build-arg REGISTRY=image.bb.cn:5000 .
 </code></pre>
 <h3 id="60构建并导出">60、构建并导出</h3>
-<pre><code>FROM golang:1.26-bookworm AS builder
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> golang:<span class="hljs-number">1.26</span>-bookworm AS builder
 
-WORKDIR /src
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /src</span>
 
-ARG GOPROXY=https://goproxy.cn,direct
-ARG GOSUMDB=sum.golang.org
-ARG HTTP_PROXY=http://10.0.0.1:1080
-ARG HTTPS_PROXY=http://10.0.0.1:1080
-ARG NO_PROXY
-ENV GOPROXY=${GOPROXY}
-ENV GOSUMDB=${GOSUMDB}
+<span class="hljs-keyword">ARG</span> GOPROXY=https://goproxy.cn,direct
+<span class="hljs-keyword">ARG</span> GOSUMDB=sum.golang.org
+<span class="hljs-keyword">ARG</span> HTTP_PROXY=http://<span class="hljs-number">10.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> HTTPS_PROXY=http://<span class="hljs-number">10.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> NO_PROXY
+<span class="hljs-keyword">ENV</span> GOPROXY=${GOPROXY}
+<span class="hljs-keyword">ENV</span> GOSUMDB=${GOSUMDB}
 
-COPY go.mod go.sum ./
-RUN --mount=type=cache,target=/go/pkg/mod \
-    go mod download
+<span class="hljs-keyword">COPY</span><span class="language-bash"> go.mod go.sum ./</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-attr">--mount</span>=<span class="hljs-built_in">type</span>=cache,target=/go/pkg/mod \
+    go mod download</span>
 
-COPY . .
+<span class="hljs-keyword">COPY</span><span class="language-bash"> . .</span>
 
-ARG TARGETOS=linux
-ARG TARGETARCH=amd64
+<span class="hljs-keyword">ARG</span> TARGETOS=linux
+<span class="hljs-keyword">ARG</span> TARGETARCH=amd64
 
-RUN --mount=type=cache,target=/go/pkg/mod \
-    --mount=type=cache,target=/root/.cache/go-build \
-    CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
-    go build -trimpath -ldflags="-s -w" \
-    -o /out/openclaw-agent-${TARGETOS}-${TARGETARCH} ./cmd/server
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-attr">--mount</span>=<span class="hljs-built_in">type</span>=cache,target=/go/pkg/mod \
+    <span class="hljs-attr">--mount</span>=<span class="hljs-built_in">type</span>=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=<span class="hljs-variable">${TARGETOS}</span> GOARCH=<span class="hljs-variable">${TARGETARCH}</span> \
+    go build <span class="hljs-attr">-trimpath</span> <span class="hljs-attr">-ldflags</span>=<span class="hljs-string">"-s -w"</span> \
+    <span class="hljs-attr">-o</span> /out/openclaw-agent-<span class="hljs-variable">${TARGETOS}</span>-<span class="hljs-variable">${TARGETARCH}</span> ./cmd/server</span>
 
-FROM scratch AS artifact
+<span class="hljs-keyword">FROM</span> scratch AS artifact
 
-COPY --from=builder /out/ /
+<span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=builder /out/ /</span>
 </code></pre>
 <pre><code># docker buildx build --platform linux/amd64 -f Dockerfile --output type=local,dest=./dist .
 docker build -f Dockerfile --target artifact -o . .
@@ -3897,7 +3877,7 @@ docker build -f Dockerfile --target artifact -o . .
 </ul>
 <h2 id="三理解docker容器和镜像">三、理解Docker容器和镜像</h2>
 <p><img src="../../imgs/docker_layer.jpg" alt="理解Docker容器和镜像"></p>
-<h6 id="image-definition">Image Definition</h6>
+<h3 id="image-definition">Image Definition</h3>
 <blockquote>
 <p>镜像（Image）就是一堆只读层（read-only layer）的统一视角，也许这个定义有些难以理解，下面的这张图能够帮助理解镜像的定义。</p>
 </blockquote>
@@ -3907,7 +3887,7 @@ docker build -f Dockerfile --target artifact -o . .
 </blockquote>
 <pre><code>sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── containers├── graph├── init├── linkgraph.db├── repositories-aufs├── tmp├── trust└── volumes7 directories, 2 files
 </code></pre>
-<h6 id="container-definition">Container Definition</h6>
+<h3 id="container-definition">Container Definition</h3>
 <blockquote>
 <p>容器（container）的定义和镜像（image）几乎一模一样，也是一堆层的统一视角，唯一区别在于容器的最上面那一层是可读可写的。</p>
 </blockquote>
@@ -3915,7 +3895,7 @@ docker build -f Dockerfile --target artifact -o . .
 <blockquote>
 <p>可能会发现，容器的定义并没有提及容器是否在运行，没错，这是故意的。要点：容器 = 镜像 + 读写层。并且容器的定义并没有提及是否要运行容器。</p>
 </blockquote>
-<h6 id="running-container-definition">Running Container Definition</h6>
+<h3 id="running-container-definition">Running Container Definition</h3>
 <blockquote>
 <p>一个运行态容器（running container）被定义为一个可读写的统一文件系统加上隔离的进程空间和包含其中的进程。下面这张图片展示了一个运行中的容器。</p>
 </blockquote>
@@ -3934,7 +3914,7 @@ docker build -f Dockerfile --target artifact -o . .
 </blockquote>
 <pre><code>find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 </code></pre>
-<h6 id="image-layer-definition">Image Layer Definition</h6>
+<h3 id="image-layer-definition">Image Layer Definition</h3>
 <blockquote>
 <p>为了将零星的数据整合起来，提出了镜像层（image layer）这个概念。下面的这张图描述了一个镜像层，通过图片能够发现一个层并不仅仅包含文件系统的改变，它还能包含了其他重要信息。</p>
 </blockquote>
@@ -3947,7 +3927,7 @@ docker build -f Dockerfile --target artifact -o . .
 <p>除此之外，每一层都包括了一个指向父层的指针。如果一个层没有这个指针，说明它处于最底层。</p>
 </blockquote>
 <p><img src="../../imgs/layer_point.jpg" alt="深入理解Docker容器和镜像"></p>
-<h6 id="metadata-location">Metadata Location</h6>
+<h3 id="metadata-location">Metadata Location</h3>
 <blockquote>
 <p>我发现在我自己的主机上，镜像层（image layer）的元数据被保存在名为”json”的文件中，比如说：</p>
 </blockquote>
@@ -3959,7 +3939,7 @@ docker build -f Dockerfile --target artifact -o . .
 <blockquote>
 <p>一个容器的元数据好像是被分成了很多文件，但或多或少能够在/var/lib/docker/containers/<id>目录下找到，<id>就是一个可读层的id。这个目录下的文件大多是运行时的数据，比如说网络，日志等等。</id></id></p>
 </blockquote>
-<h5 id="全局理解tying-it-all-together">全局理解（Tying It All Together)</h5>
+<h3 id="全局理解tying-it-all-together">全局理解（Tying It All Together)</h3>
 <blockquote>
 <p>现在，让结合上面提到的实现细节来理解Docker的命令。</p>
 </blockquote>
@@ -4088,49 +4068,49 @@ docker build -f Dockerfile --target artifact -o . .
 <p>docker history命令递归地输出指定镜像的历史镜像。</p>
 </blockquote>
 <h2 id="四编写dockerfile的最佳实践">四、编写dockerfile的最佳实践</h2>
-<h6 id="1创建短暂的容器">1、创建短暂的容器</h6>
+<h3 id="1创建短暂的容器">1、创建短暂的容器</h3>
 <blockquote>
 <p>你定义的图像Dockerfile应该生成尽可能短暂的容器。通过“短暂”，我们的意思是容器可以被停止和销毁，然后重建并用绝对最小的设置和配置替换。</p>
 </blockquote>
-<h6 id="2了解构建上下文">2、了解构建上下文</h6>
+<h3 id="2了解构建上下文">2、了解构建上下文</h3>
 <blockquote>
 <p>发出docker build命令时，当前工作目录称为<em>构建上下文</em>。默认情况下，假定Dockerfile位于此处，但您可以使用文件flag（-f）指定其他位置。无论Dockerfile实际存在的位置如何，当前目录中的所有文件和目录的递归内容都将作为构建上下文发送到Docker守护程序。</p>
 </blockquote>
-<h6 id="3通过stdin管道dockerfile">3、通过stdin管道Dockerfile</h6>
+<h3 id="3通过stdin管道dockerfile">3、通过stdin管道Dockerfile</h3>
 <blockquote>
 <p>Docker能够通过stdin与本地或远程构建上下文管道Dockerfile来构建映像。 通过stdin管道Dockerfile对于执行一次性构建非常有用，无需将Dockerfile写入磁盘，或者在生成Dockerfile的情况下，并且之后不应该持久化。</p>
 </blockquote>
-<h6 id="4排除dockerignore">4、排除.dockerignore</h6>
+<h3 id="4排除dockerignore">4、排除.dockerignore</h3>
 <blockquote>
 <p>要排除与构建无关的文件（不重构源存储库），请使用.dockerignore文件。此文件支持与.gitignore文件类似的排除模式。</p>
 </blockquote>
-<h6 id="5使用多阶段构建">5、使用多阶段构建</h6>
+<h3 id="5使用多阶段构建">5、使用多阶段构建</h3>
 <blockquote>
 <p>多阶段构建允许您大幅减小最终image的大小，而无需减少中间层和文件的数量。</p>
 </blockquote>
 <blockquote>
 <p>由于image是在构建过程的最后阶段构建的，因此可以通过利用构建缓存来最小化image层。</p>
 </blockquote>
-<h6 id="6避免安装不必要的包">6、避免安装不必要的包</h6>
+<h3 id="6避免安装不必要的包">6、避免安装不必要的包</h3>
 <blockquote>
 <p>为了降低复杂性，依赖性，文件大小和构建时间，请避免安装额外的或不必要的软件包，只是因为它们可能“很好”。</p>
 </blockquote>
-<h6 id="7解耦应用程序">7、解耦应用程序</h6>
+<h3 id="7解耦应用程序">7、解耦应用程序</h3>
 <blockquote>
 <p>每个容器应该只关注一个问题。将应用程序分离到多个容器中可以更容易地水平扩展和重用容器。</p>
 </blockquote>
-<h6 id="8最小化层数">8、最小化层数</h6>
+<h3 id="8最小化层数">8、最小化层数</h3>
 <blockquote>
 <p>只有说明RUN，COPY，ADD创建图层。其他指令创建临时中间图像，并不增加构建的大小。</p>
 </blockquote>
 <blockquote>
 <p>在可能的情况下，使用多阶段构建，并仅将所需的工件复制到最终图像中。这允许您在中间构建阶段中包含工具和调试信息，而不会增加最终图像的大小。</p>
 </blockquote>
-<h6 id="9对多行参数进行排序">9、对多行参数进行排序</h6>
+<h3 id="9对多行参数进行排序">9、对多行参数进行排序</h3>
 <blockquote>
 <p>只要有可能，通过按字母顺序排序多行参数来缓解以后的更改。这有助于避免重复包并使列表更容易更新。这也使PR更容易阅读和审查。</p>
 </blockquote>
-<h6 id="10利用构建缓存">10、利用构建缓存</h6>
+<h3 id="10利用构建缓存">10、利用构建缓存</h3>
 <blockquote>
 <p>构建映像时，Docker会逐步Dockerfile执行您的指令， 按指定的顺序执行每个指令。在检查每条指令时，Docker会在其缓存中查找可以重用的现有image，而不是创建新的（重复）image。</p>
 </blockquote>
@@ -4225,7 +4205,7 @@ ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"next":{"title":"Docker Compose","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"previous":{"title":"将虚拟机作为router","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"next":{"title":"Docker Compose","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"previous":{"title":"将虚拟机作为router","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4256,7 +4236,7 @@ ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

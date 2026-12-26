@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,65 +3198,66 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="将iso镜像转换为docker镜像">将ISO镜像转换为docker镜像</h1>
-<h3 id="一转换">一、转换</h3>
-<h5 id="1准备-iso">1、准备 iso</h5>
+<p>ISO 中可能同时含安装程序、内核和压缩根文件系统。导入前检查根目录层级与目标架构。容器共享宿主机内核，ISO 的引导菜单和内核参数不会随文件系统导入而生效。</p>
+<h2 id="一转换">一、转换</h2>
+<h3 id="1准备-iso">1、准备 iso</h3>
 <blockquote>
 <p>例： ubuntu-16.04.6-desktop-amd64.iso</p>
 </blockquote>
-<h5 id="2安装工具-squashfs-tools">2、安装工具 squashfs-tools</h5>
+<h3 id="2安装工具-squashfs-tools">2、安装工具 squashfs-tools</h3>
 <pre><code>yum install -y squashfs-tools
 </code></pre>
-<h5 id="3创建两个目录">3、创建两个目录</h5>
+<h3 id="3创建两个目录">3、创建两个目录</h3>
 <pre><code>mkdir rootfs unquashfs
 </code></pre>
-<h5 id="4挂载-iso">4、挂载 iso</h5>
+<h3 id="4挂载-iso">4、挂载 iso</h3>
 <pre><code>mount -o loop ubuntu-16.04.6-desktop-amd64.iso rootfs
 </code></pre>
-<h5 id="5找到-filesystemsquashfsfile-文件路径">5、找到 filesystem.squashfs.file 文件路径</h5>
+<h3 id="5找到-filesystemsquashfsfile-文件路径">5、找到 filesystem.squashfs.file 文件路径</h3>
 <pre><code>find . -type f | grep filesystem.squashfs
 </code></pre>
 <pre><code>find . -type f | grep filesystem.squashfs
 ./rootfs/casper/filesystem.squashfs
 ./rootfs/casper/filesystem.squashfs.gpg
 </code></pre>
-<h5 id="6使用-unsquashfs-解压-filesystemsquashfs-到-unsquashfs-文件夹">6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹</h5>
+<h3 id="6使用-unsquashfs-解压-filesystemsquashfs-到-unsquashfs-文件夹">6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹</h3>
 <pre><code>unsquashfs -f -d unsquashfs/ rootfs/casper/filesystem.squashfs
 </code></pre>
-<h5 id="7压缩并导入到-docker">7、压缩并导入到 docker</h5>
+<h3 id="7压缩并导入到-docker">7、压缩并导入到 docker</h3>
 <pre><code>tar -C unsquashfs -c . | docker import - ubuntu/myimg
 </code></pre>
-<h5 id="8查看">8、查看</h5>
+<h3 id="8查看">8、查看</h3>
 <pre><code>docker images|grep "ubuntu/mying"
 </code></pre>
-<h3 id="二安装桌面">二、安装桌面</h3>
-<h5 id="1clone-以下项目">1、clone 以下项目</h5>
+<h2 id="二安装桌面">二、安装桌面</h2>
+<h3 id="1clone-以下项目">1、clone 以下项目</h3>
 <p><a href="https://github.com/hlyani/docker-ubuntu-desktop.git" target="_blank">https://github.com/hlyani/docker-ubuntu-desktop.git</a></p>
 <pre><code>git clone https://github.com/hlyani/docker-ubuntu-desktop.git
 </code></pre>
-<h5 id="2修改-dockerfile-文件将镜像改为刚才构建好的">2、修改 dockerfile 文件，将镜像改为刚才构建好的</h5>
-<pre><code>FROM ubuntu/myimg
+<h3 id="2修改-dockerfile-文件将镜像改为刚才构建好的">2、修改 dockerfile 文件，将镜像改为刚才构建好的</h3>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> ubuntu/myimg
 
-ENV DEBIAN_FRONTEND noninteractive
-ENV USER root
+<span class="hljs-keyword">ENV</span> DEBIAN_FRONTEND noninteractive
+<span class="hljs-keyword">ENV</span> <span class="hljs-keyword">USER</span> root
 
-COPY sources.list /etc/apt/
+<span class="hljs-keyword">COPY</span><span class="language-bash"> sources.list /etc/apt/</span>
 
-RUN apt-get update &amp;&amp; \
-    apt-get install -y --no-install-recommends ubuntu-desktop &amp;&amp; \
-    apt-get install -y gnome-panel gnome-settings-daemon metacity nautilus gnome-terminal &amp;&amp; \
-    apt-get install -y tightvncserver &amp;&amp; \
-    mkdir /root/.vnc
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apt-get update &amp;&amp; \
+    apt-get install <span class="hljs-attr">-y</span> <span class="hljs-attr">--no-install-recommends</span> ubuntu-desktop &amp;&amp; \
+    apt-get install <span class="hljs-attr">-y</span> gnome-panel gnome-settings-daemon metacity nautilus gnome-terminal &amp;&amp; \
+    apt-get install <span class="hljs-attr">-y</span> tightvncserver &amp;&amp; \
+    <span class="hljs-built_in">mkdir</span> /root/.vnc</span>
 
-ADD xstartup /root/.vnc/xstartup
-ADD passwd /root/.vnc/passwd
+<span class="hljs-keyword">ADD</span><span class="language-bash"> xstartup /root/.vnc/xstartup</span>
+<span class="hljs-keyword">ADD</span><span class="language-bash"> passwd /root/.vnc/passwd</span>
 
-RUN chmod 600 /root/.vnc/passwd
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">chmod</span> 600 /root/.vnc/passwd</span>
 
-CMD /usr/bin/vncserver :1 -geometry 1280x800 -depth 24 &amp;&amp; tail -f /root/.vnc/*:1.log
+<span class="hljs-keyword">CMD</span><span class="language-bash"> /usr/bin/vncserver :1 <span class="hljs-attr">-geometry</span> 1280x800 <span class="hljs-attr">-depth</span> 24 &amp;&amp; <span class="hljs-built_in">tail</span> <span class="hljs-attr">-f</span> /root/.vnc/*:1.<span class="hljs-built_in">log</span></span>
 
-EXPOSE 5901
+<span class="hljs-keyword">EXPOSE</span> <span class="hljs-number">5901</span>
 </code></pre>
-<h5 id="3测试运行构建好的镜像">3、测试、运行构建好的镜像</h5>
+<h3 id="3测试运行构建好的镜像">3、测试、运行构建好的镜像</h3>
 <blockquote>
 <p>vnc://<host>:5901</host></p>
 <p>password: password</p>
@@ -3304,7 +3305,7 @@ EXPOSE 5901
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"next":{"title":"挂载USB到docker容器","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"previous":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/convert_iso_to_docker_img.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"将ISO镜像转换为docker镜像","level":"1.12.14","depth":2,"next":{"title":"挂载USB到docker容器","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"previous":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/convert_iso_to_docker_img.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3335,7 +3336,7 @@ EXPOSE 5901
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

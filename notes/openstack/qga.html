@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,10 +3198,11 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="qemu-guest-agent-相关">qemu-guest-agent 相关</h1>
-<h5 id="1配置nova">1、配置nova</h5>
+<p>QEMU Guest Agent 通信需要宿主机提供通道，客户机内也要运行代理。检查实例 XML 中的 channel 和客户机服务状态，镜像元数据只能说明创建时的配置意图。</p>
+<h2 id="1配置nova">1、配置nova</h2>
 <pre><code>nova image-meta image-id set hw_qemu_guest_agent=yes 
 </code></pre>
-<h5 id="2配置glance">2、配置glance</h5>
+<h2 id="2配置glance">2、配置glance</h2>
 <pre><code>glance image-create --name cirros \
 --disk-format raw \
 --container-format bare \
@@ -3210,7 +3211,7 @@
 --property hw_qemu_guest_agent=yes \
 --progress
 </code></pre>
-<h5 id="3可以通过命令来读取虚拟机内部真实-ip">3、可以通过命令来读取虚拟机内部真实 ip</h5>
+<h2 id="3可以通过命令来读取虚拟机内部真实-ip">3、可以通过命令来读取虚拟机内部真实 ip</h2>
 <pre><code>virsh qemu-agent-command instance-xxx '{"execute":"guest-network-get-interfaces"}' 
 
 virsh qemu-agent-command instance-00000083 '{"execute":"guest-info"}' |python -m json.tool
@@ -3219,7 +3220,7 @@ virsh qemu-agent-command instance-00000083 '{"execute":"guest-file-open", "argum
 
 virsh qemu-agent-command instance-00000083 '{"execute":"guest-file-read", "arguments":{"handle":1003,"count":10000}}'
 </code></pre>
-<h5 id="4已有功能">4、已有功能</h5>
+<h2 id="4已有功能">4、已有功能</h2>
 <pre><code>目前qga最新版本为1.5.50，linux已经实现下面的所有功能，windows仅支持加*的那些功能：
 
 Ø guest-sync-delimited*：宿主机发送一个int数字给qga，qga返回这个数字，并且在后续返回字符串响应中加入ascii码为0xff的字符，其作用是检查宿主机与qga通信的同步状态，主要用在宿主机上多客户端与qga通信的情况下客户端间切换过程的状态同步检查，比如有两个客户端A、B，qga发送给A的响应，由于A已经退出，目前B连接到qga的socket，所以这个响应可能被B收到，如果B连接到socket之后，立即发送该请求给qga，响应中加入了这个同步码就能区分是A的响应还是B的响应；在qga返回宿主机客户端发送的int数字之前，qga返回的所有响应都要忽略；
@@ -3309,7 +3310,7 @@ guest-set-vcpus：Attempt to reconfigure (currently: enable/disable) logical pro
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"qemu-guest-agent","level":"1.18.6","depth":2,"next":{"title":"guestfish","level":"1.18.7","depth":2,"path":"notes/linux/guestfish.md","ref":"notes/linux/guestfish.md","articles":[]},"previous":{"title":"QEMU 源码编译","level":"1.18.5","depth":2,"path":"notes/openstack/qemu_make.md","ref":"notes/openstack/qemu_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/qga.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"qemu-guest-agent","level":"1.18.6","depth":2,"next":{"title":"guestfish","level":"1.18.7","depth":2,"path":"notes/linux/guestfish.md","ref":"notes/linux/guestfish.md","articles":[]},"previous":{"title":"QEMU 源码编译","level":"1.18.5","depth":2,"path":"notes/openstack/qemu_make.md","ref":"notes/openstack/qemu_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/qga.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3340,7 +3341,7 @@ guest-set-vcpus：Attempt to reconfigure (currently: enable/disable) logical pro
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

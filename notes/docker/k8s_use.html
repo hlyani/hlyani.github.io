@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="k8s-使用">K8S 使用</h1>
+<p>先用 <code>kubectl config current-context</code> 确认目标集群。查不到资源时核对命名空间和当前身份的权限。<a href="#%E4%B8%89%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4">常用命令</a>和<a href="#%E4%B8%83faq">故障排查</a>可直接跳转。创建对象前可用 <code>kubectl diff -f 文件名</code> 预览变更，注意输出可能包含敏感字段。</p>
 <h2 id="一常用操作">一、常用操作</h2>
 <h3 id="1探针">1、探针</h3>
 <pre><code>livenessProbe:
@@ -3575,48 +3576,9 @@ kubectl delete node node2
     <span class="hljs-attr">requests:</span>
       <span class="hljs-attr">storage:</span> <span class="hljs-string">10Gi</span>
 </code></pre>
-<h3 id="9获取-kubeconfig-并在-pod-中使用">9、获取 kubeconfig 并在 pod 中使用</h3>
-<pre><code>kubectl apply -f - &lt;&lt;EOF
-apiVersion: v1
-kind: Secret
-metadata:
-  name: hpa-kubeconfig
-  namespace: hpa
-type: Opaque
-data:
-  config: $(kubectl config view --raw|base64|tr -d '\n')
-EOF
-</code></pre>
-<pre><code>kubectl apply -f - &lt;&lt;EOF
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: hpa-cronjob
-  namespace: hpa
-spec:
-  schedule: "* * * * *"
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-          - name: hpa-cronjob
-            image: kubectl:v1.26.8
-            command:
-            - "/bin/sh"
-            - "-c"
-            - "kubectl get no"
-            volumeMounts:
-            - name: kubeconfig
-              mountPath: /root/.kube/config
-              subPath: config
-          volumes:
-          - name: kubeconfig
-            secret:
-              secretName: hpa-kubeconfig
-          restartPolicy: OnFailure
-EOF
-</code></pre>
+<h3 id="9pod-如何访问-kubernetes-api">9、Pod 如何访问 Kubernetes API</h3>
+<p>先判断程序是否需要调用 API。只运行 NGINX 或输出时间的任务可以关闭自动挂载凭据。需要读节点列表的任务，单独建立一个 ServiceAccount，参照 <a href="k8s_yaml.html#clusterrole">节点只读授权</a> 和 <a href="k8s_yaml.html#cronjob">周期任务</a>。</p>
+<p>检查任务的 <code>serviceAccountName</code>、所在命名空间和绑定主体是否一致。<code>Forbidden</code> 时对照报错中的资源、动词和身份排查，避免把操作员的 kubeconfig 复制给 Pod。</p>
 <h3 id="10日志轮转">10、日志轮转</h3>
 <pre><code>kubelet
 --container-log-max-size=50Mi
@@ -3667,39 +3629,15 @@ spec:
     clientIP:
       timeoutSeconds: 3600  # 粘性时间为 1 小时
 </code></pre>
-<h3 id="13cronjob">13、CronJob</h3>
-<pre><code>并发控制
-通过 spec.concurrencyPolicy 字段，控制 CronJob 在新任务触发时是否允许并发运行：
-
-Allow（默认值）：允许并发运行多个任务。
-Forbid：禁止并发运行，若前一个任务未完成，新任务会被跳过。
-Replace：如果上一个任务未完成，会终止上一个任务，并启动新任务。
-任务重试策略
-通过 spec.jobTemplate.spec.backoffLimit 定义失败任务的重试次数（默认为 6 次）。超过重试次数后，任务标记为失败。
-
-超时控制
-通过 spec.jobTemplate.spec.activeDeadlineSeconds 设置任务的最长运行时间（以秒为单位）。如果超过这个时间，任务会被强制终止。
-
-历史保留策略
-spec.successfulJobsHistoryLimit：保留成功任务的数量（默认 3）。
-spec.failedJobsHistoryLimit：保留失败任务的数量（默认 1）。
-
-spec:
-  schedule: "*/5 * * * *"  # 每 5 分钟触发一次
-  successfulJobsHistoryLimit: 0  # 保留所有成功任务
-  failedJobsHistoryLimit: 0  # 保留所有失败任务
+<h3 id="13cronjob-没有按预期执行">13、CronJob 没有按预期执行</h3>
+<p>在任务所在命名空间检查。<code>LAST SCHEDULE</code> 为空先看调度表达式、暂停标志和事件。已有 Job 时查 Job 和 Pod 的失败原因。</p>
+<pre><code class="lang-bash">kubectl get cronjob,<span class="hljs-built_in">jobs</span>
+kubectl describe cronjob my-cronjob
+kubectl get pods <span class="hljs-attr">-l</span> job-name=实际的Job名称
 </code></pre>
-<h2 id="二常用helm源">二、常用helm源</h2>
-<pre><code class="lang-bash">helm repo add aliyuncs https://apphub.aliyuncs.com
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm repo add stable https://kubernetes-charts.storage.googleapis.com
-helm repo add <span class="hljs-built_in">local</span> https://local.com/chartrepo/k8s
-helm repo add az https://mirror.azure.cn/kubernetes/charts/
-helm repo add goharbor https://helm.goharbor.io
-helm repo add emqx https://repos.emqx.io/charts
-</code></pre>
-<pre><code class="lang-bash">helm repo add <span class="hljs-attr">--ca-file</span> /etc/docker/certs.d/local.com/ca.crt <span class="hljs-attr">--username</span>=admin <span class="hljs-attr">--password</span>=XXX <span class="hljs-built_in">local</span> https://local.com/chartrepo/k8s
-</code></pre>
+<p><a href="k8s_yaml.html#cronjob">清单与并发策略</a> 中有可运行的时间输出示例。历史保留数为 <code>0</code> 时，相应的已结束 Job 不会保留。需要复盘时应先保存日志。</p>
+<h2 id="二常用-helm-源">二、常用 Helm 源</h2>
+<p>仓库添加、索引更新、搜索以及私有 CA 的用法见 <a href="helm.html">Helm 仓库与安装</a>。部署前核对集群上下文及命名空间。</p>
 <h2 id="三常用命令">三、常用命令</h2>
 <h3 id="1jsonpath">1.jsonpath</h3>
 <pre><code class="lang-bash">kubectl get deploy <span class="hljs-attr">-l</span> app.kubernetes.io/name=controller <span class="hljs-attr">-o</span> jsonpath={.items[0].status.availableReplicas}
@@ -4058,7 +3996,7 @@ systemctl restart kubelet
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"日常操作、证书与排障","level":"1.13.2","depth":2,"next":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"previous":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"path":"notes/docker/k8s.md","ref":"notes/docker/k8s.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_use.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"日常操作、证书与排障","level":"1.13.2","depth":2,"next":{"title":"工作负载与资源 YAML","level":"1.13.3","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"previous":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"path":"notes/docker/k8s.md","ref":"notes/docker/k8s.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_use.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4089,7 +4027,7 @@ systemctl restart kubelet
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

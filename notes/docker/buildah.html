@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,34 +3198,35 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="buildah">Buildah</h1>
+<p>先在同一账号下比较 <code>buildah info</code> 和 <code>buildah images</code>。普通用户与 root 可能使用不同的存储目录，切换用户后看不到镜像时先检查这里。构建基础文件系统见 <a href="debootstrap.html">debootstrap</a>。</p>
 <h2 id="一编译部署">一、编译部署</h2>
-<h6 id="1拉取代码">1、拉取代码</h6>
+<h3 id="1拉取代码">1、拉取代码</h3>
 <pre><code>git clone https://gitlabwh.uniontech.com/wuhan/container/buildah
 </code></pre>
-<h6 id="2安装依赖">2、安装依赖</h6>
+<h3 id="2安装依赖">2、安装依赖</h3>
 <pre><code>apt install -y pkg-config libgpgme-dev libseccomp-dev libdevmapper-dev
 </code></pre>
 <pre><code>go get github.com/sbinet/go-python
 </code></pre>
-<h6 id="3构建">3、构建</h6>
+<h3 id="3构建">3、构建</h3>
 <pre><code> cd buildah
  git checkout v1.18.0
  make
 </code></pre>
-<h6 id="4复制配置文件">4、复制配置文件</h6>
+<h3 id="4复制配置文件">4、复制配置文件</h3>
 <pre><code>mkdir /etc/containers/
 cp docs/samples/registries.conf /etc/containers/
 cp tests/policy.json /etc/containers/
 
 cp ./vendor/github.com/containers/storage/storage.conf /etc/containers/
 </code></pre>
-<h6 id="5部署网络插件">5、部署网络插件</h6>
+<h3 id="5部署网络插件">5、部署网络插件</h3>
 <pre><code>git clone https://ghproxy.com/https://github.com/containernetworking/plugins
 cd ./plugins; ./build_linux.sh 
 mkdir -p /opt/cni/bin
 install -v ./bin/* /opt/cni/bin
 </code></pre>
-<h6 id="6安装buildah">6、安装buildah</h6>
+<h3 id="6安装buildah">6、安装buildah</h3>
 <pre><code>make install
 </code></pre>
 <p>或</p>
@@ -3233,32 +3234,32 @@ install -v ./bin/* /opt/cni/bin
 chmod 755 /usr/local/bin/buildah
 </code></pre>
 <h2 id="二使用">二、使用</h2>
-<h6 id="1根据dockerfile构建镜像">1、根据Dockerfile构建镜像</h6>
+<h3 id="1根据dockerfile构建镜像">1、根据Dockerfile构建镜像</h3>
 <pre><code>buildah bud -t test
 </code></pre>
-<h6 id="2推送镜像">2、推送镜像</h6>
+<h3 id="2推送镜像">2、推送镜像</h3>
 <pre><code>buildah push --tls-verify=false --creds admin:123 192.168.0.127:3000/test/test:latest
 </code></pre>
-<h6 id="3挂载已有镜像并修改重新生成镜像">3、挂载已有镜像并修改、重新生成镜像</h6>
+<h3 id="3挂载已有镜像并修改重新生成镜像">3、挂载已有镜像并修改、重新生成镜像</h3>
 <pre><code>buildah from localhost/test
 buildah mount $mycontainer
   
 buildah commit $mycontainer containers-storage:myecho2
 </code></pre>
-<h6 id="4查看容器">4、查看容器</h6>
+<h3 id="4查看容器">4、查看容器</h3>
 <blockquote>
 <p>1）在构建容器镜像是的零时容器</p>
 <p>2）mount后的容器</p>
 </blockquote>
 <pre><code>buildah containers
 </code></pre>
-<h6 id="5修改镜像">5、修改镜像</h6>
+<h3 id="5修改镜像">5、修改镜像</h3>
 <pre><code>buildah copy myecho-working-container-2 newecho /usr/local/bin
 buildah config --entrypoint "/bin/sh -c /usr/local/bin/newecho" myecho-working-container-2
 buildah run myecho-working-container-2 -- sh -c '/usr/local/bin/newecho'
 buildah commit myecho-working-container-2 containers-storage:mynewecho
 </code></pre>
-<h6 id="6基于scratch构建">6、基于scratch构建</h6>
+<h3 id="6基于scratch构建">6、基于scratch构建</h3>
 <pre><code>buildah from scratch
 </code></pre>
 <h2 id="三其他">三、其他</h2>
@@ -3309,7 +3310,7 @@ $(MAKE) -C docs install
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Buildah","level":"1.12.8","depth":2,"next":{"title":"容器交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"previous":{"title":"Buildkit","level":"1.12.7","depth":2,"path":"notes/docker/buildkit.md","ref":"notes/docker/buildkit.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildah.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Buildah","level":"1.12.8","depth":2,"next":{"title":"容器交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"previous":{"title":"Buildkit","level":"1.12.7","depth":2,"path":"notes/docker/buildkit.md","ref":"notes/docker/buildkit.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildah.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3340,7 +3341,7 @@ $(MAKE) -C docs install
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

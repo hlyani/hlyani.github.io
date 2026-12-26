@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,19 +3198,20 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="centos-修改默认启动内核">CentOS 修改默认启动内核</h1>
-<h5 id="1查看当前内核">1、查看当前内核</h5>
+<p><code>uname -r</code> 显示当前正在运行的内核，<code>grubby --default-kernel</code> 显示下次默认项。两者在切换后、重启前可能不同。保留已验证的旧内核并准备控制台访问。</p>
+<h2 id="1查看当前内核">1、查看当前内核</h2>
 <pre><code>uname -r
 </code></pre>
-<h5 id="2显示已经安装的内核">2、显示已经安装的内核</h5>
+<h2 id="2显示已经安装的内核">2、显示已经安装的内核</h2>
 <pre><code>rpm -qa | grep kernel
 </code></pre>
-<h5 id="3安装指定内核">3、安装指定内核</h5>
+<h2 id="3安装指定内核">3、安装指定内核</h2>
 <pre><code>rpm -ivh http://soft.91yun.org/ISO/Linux/CentOS/kernel/kernel-3.10.0-229.1.2.el7.x86_64.rpm --force
 </code></pre>
-<h5 id="4卸载内核">4、卸载内核</h5>
+<h2 id="4卸载内核">4、卸载内核</h2>
 <pre><code>yum remove kernel-3.10.0-229.1.2.el7.x86_64.rpm
 </code></pre>
-<h5 id="5启动内核修改">5、启动内核修改</h5>
+<h2 id="5启动内核修改">5、启动内核修改</h2>
 <pre><code>1.查看启动项 cat /boot/grub2/grub.cfg
 /查看启动项 cat /boot/grub2/grubenv
 
@@ -3222,7 +3223,7 @@
 4. 生成配置 grub2-mkconfig -o /boot/grub2/grub.cfg
 #备注： 在生成grub.cfg之前，最好先备份原始的grub.cfg文件
 </code></pre>
-<h6 id="6重新安装内核即可">6、重新安装内核即可</h6>
+<h3 id="6重新安装内核即可">6、重新安装内核即可</h3>
 <pre><code>yum -y update
 </code></pre>
 
@@ -3266,7 +3267,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"next":{"title":"cobbler","level":"1.9.9","depth":2,"path":"notes/linux/cobbler.md","ref":"notes/linux/cobbler.md","articles":[]},"previous":{"title":"UnixBench 虚拟机性能测试工具","level":"1.9.7","depth":2,"path":"notes/linux/unixbench.md","ref":"notes/linux/unixbench.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/change_centos_boot_kernel.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"next":{"title":"cobbler","level":"1.9.9","depth":2,"path":"notes/linux/cobbler.md","ref":"notes/linux/cobbler.md","articles":[]},"previous":{"title":"UnixBench 虚拟机性能测试工具","level":"1.9.7","depth":2,"path":"notes/linux/unixbench.md","ref":"notes/linux/unixbench.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/change_centos_boot_kernel.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3297,7 +3298,7 @@
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,8 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="guestfish-相关">guestfish 相关</h1>
-<h5 id="1安装相关软件">1、安装相关软件</h5>
+<p>检查镜像内容优先使用 <code>guestfish --ro</code> 打开离线副本。先识别分区和逻辑卷，再挂载需要查看的文件系统。不要对运行中虚拟机使用可写方式打开同一磁盘。</p>
+<h2 id="1安装相关软件">1、安装相关软件</h2>
 <pre><code>yum install  -y libguestfs-tools
 </code></pre>
 <blockquote>
@@ -3206,37 +3207,37 @@
 </blockquote>
 <pre><code>yum install libguestfs-winsupport
 </code></pre>
-<h5 id="2查看镜像中的文件">2、查看镜像中的文件</h5>
+<h2 id="2查看镜像中的文件">2、查看镜像中的文件</h2>
 <pre><code>virt-cat tmp-CentOS7.4_x86_64-20171128.img /etc/hosts
 </code></pre>
-<h5 id="3镜像磁盘空间使用查看">3、镜像磁盘空间使用查看</h5>
+<h2 id="3镜像磁盘空间使用查看">3、镜像磁盘空间使用查看</h2>
 <pre><code>virt-df
 </code></pre>
-<h5 id="4列出指定目录内文件">4、列出指定目录内文件</h5>
+<h2 id="4列出指定目录内文件">4、列出指定目录内文件</h2>
 <pre><code>virt-ls
 </code></pre>
-<h5 id="5显示指定文件内容">5、显示指定文件内容</h5>
+<h2 id="5显示指定文件内容">5、显示指定文件内容</h2>
 <pre><code>virt-cat
 </code></pre>
-<h5 id="6编辑指定文件">6、编辑指定文件</h5>
+<h2 id="6编辑指定文件">6、编辑指定文件</h2>
 <pre><code>virt-edit
 </code></pre>
-<h5 id="7将文件拷贝到虚拟机内部">7、将文件拷贝到虚拟机内部</h5>
+<h2 id="7将文件拷贝到虚拟机内部">7、将文件拷贝到虚拟机内部</h2>
 <pre><code>virt-copy-in
 </code></pre>
-<h5 id="8将虚拟机内部文件拷贝出来">8、将虚拟机内部文件拷贝出来</h5>
+<h2 id="8将虚拟机内部文件拷贝出来">8、将虚拟机内部文件拷贝出来</h2>
 <pre><code>virt-copy-out
 </code></pre>
-<h5 id="9tar压缩文件拷贝进虚拟机并解压">9、tar压缩文件拷贝进虚拟机并解压</h5>
+<h2 id="9tar压缩文件拷贝进虚拟机并解压">9、tar压缩文件拷贝进虚拟机并解压</h2>
 <pre><code>virt-tar-in
 </code></pre>
-<h5 id="10镜像内指定目录文件拷贝并压缩">10、镜像内指定目录文件拷贝并压缩</h5>
+<h2 id="10镜像内指定目录文件拷贝并压缩">10、镜像内指定目录文件拷贝并压缩</h2>
 <pre><code>virt-tar-out
 </code></pre>
-<h5 id="11解压或者上传文件到虚拟机">11、解压或者上传文件到虚拟机</h5>
+<h2 id="11解压或者上传文件到虚拟机">11、解压或者上传文件到虚拟机</h2>
 <pre><code>virt-tar
 </code></pre>
-<h5 id="12交互的shell">12、交互的shell</h5>
+<h2 id="12交互的shell">12、交互的shell</h2>
 <pre><code>guestfish --rw -a CentOS-6-x86_64-GenericCloud.qcow2 
 
 &gt;&lt;fs&gt; run
@@ -3247,13 +3248,13 @@
 &gt;&lt;fs&gt; umount /
 &gt;&lt;fs&gt; exit
 </code></pre>
-<h5 id="13guestfish修改镜像格式和大小修改镜像格式和大小主要使用以下命令">13、guestfish修改镜像格式和大小，修改镜像格式和大小主要使用以下命令</h5>
+<h2 id="13guestfish修改镜像格式和大小修改镜像格式和大小主要使用以下命令">13、guestfish修改镜像格式和大小，修改镜像格式和大小主要使用以下命令</h2>
 <pre><code>virt-convert - convert virtual machines between formats
 </code></pre>
-<h5 id="14转化虚拟机镜像格式">14、转化虚拟机镜像格式</h5>
+<h2 id="14转化虚拟机镜像格式">14、转化虚拟机镜像格式</h2>
 <pre><code>virt-resize - Resize a virtual machine disk
 </code></pre>
-<h5 id="15修改虚拟机镜像磁盘">15、修改虚拟机镜像磁盘</h5>
+<h2 id="15修改虚拟机镜像磁盘">15、修改虚拟机镜像磁盘</h2>
 <pre><code>raw转qcow2格式
 需要先用qemu-img命令创建一个一样大小的空qcow2格式镜像文件，然后使用virt-convert命令，原始镜像可以是 vmware镜像vmx，kvm进行，ovf的镜像。
 virt-convert -i raw -o qcow2 old.img new.qcow2
@@ -3319,7 +3320,7 @@ virt-resize --expand /dev/sda2 olddisk newdisk.qcow2
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"guestfish","level":"1.18.7","depth":2,"next":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"previous":{"title":"qemu-guest-agent","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/guestfish.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"guestfish","level":"1.18.7","depth":2,"next":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"previous":{"title":"qemu-guest-agent","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/guestfish.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3350,7 +3351,7 @@ virt-resize --expand /dev/sda2 olddisk newdisk.qcow2
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

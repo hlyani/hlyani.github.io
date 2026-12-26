@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kubeasz">Kubeasz</h1>
+<p>离线部署先记录 kubeasz 版本、Kubernetes 版本、CPU 架构和镜像清单。逐台核对主机名、时钟、节点地址，确认 Pod 和 Service 网段与宿主机路由不重叠。</p>
 <p><a href="https://github.com/easzlab/kubeasz" target="_blank">https://github.com/easzlab/kubeasz</a></p>
 <h2 id="一准备">一、准备</h2>
 <h3 id="1下载工具ezdown">1.下载工具ezdown</h3>
@@ -3285,26 +3286,26 @@ $ kubectl describe -n kube-system secrets dashboard-read-user
 <blockquote>
 <p>Admin kubeconfig文件默认位置：<code>/root/.kube/config</code>，该文件中默认没有token字段，使用Kubeconfig方式登录，还需要将token追加到该文件中，完整的文件格式如下：</p>
 </blockquote>
-<pre><code>apiVersion: v1
-clusters:
-- cluster:
-    certificate-authority-data: "&lt;REPLACE_ME&gt;"
-    server: https://192.168.0.127:6443
-  name: kubernetes
-contexts:
-- context:
-    cluster: kubernetes
-    user: admin
-  name: kubernetes
-current-context: kubernetes
-kind: Config
-preferences: {}
-users:
-- name: admin
-  user:
-    client-certificate-data: "&lt;REPLACE_ME&gt;"
-    client-key-data: "&lt;REPLACE_ME&gt;"
-    token: "&lt;REPLACE_ME&gt;"
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">clusters:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">cluster:</span>
+    <span class="hljs-attr">certificate-authority-data:</span> <span class="hljs-string">"&lt;REPLACE_ME&gt;"</span>
+    <span class="hljs-attr">server:</span> <span class="hljs-string">https://192.168.0.127:6443</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">kubernetes</span>
+<span class="hljs-attr">contexts:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">context:</span>
+    <span class="hljs-attr">cluster:</span> <span class="hljs-string">kubernetes</span>
+    <span class="hljs-attr">user:</span> <span class="hljs-string">admin</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">kubernetes</span>
+<span class="hljs-attr">current-context:</span> <span class="hljs-string">kubernetes</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Config</span>
+<span class="hljs-attr">preferences:</span> {}
+<span class="hljs-attr">users:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">admin</span>
+  <span class="hljs-attr">user:</span>
+    <span class="hljs-attr">client-certificate-data:</span> <span class="hljs-string">"&lt;REPLACE_ME&gt;"</span>
+    <span class="hljs-attr">client-key-data:</span> <span class="hljs-string">"&lt;REPLACE_ME&gt;"</span>
+    <span class="hljs-attr">token:</span> <span class="hljs-string">"&lt;REPLACE_ME&gt;"</span>
 </code></pre>
 <h2 id="五清理">五、清理</h2>
 <pre><code>docker exec -it kubeasz ezctl destroy default
@@ -3350,7 +3351,7 @@ users:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeasz","level":"1.13.5","depth":2,"next":{"title":"k3s 安装与使用","level":"1.13.6","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"previous":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeasz.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeasz","level":"1.13.5","depth":2,"next":{"title":"k3s 安装与使用","level":"1.13.6","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"previous":{"title":"上下文、命名空间与节点工具","level":"1.13.4","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeasz.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3381,7 +3382,7 @@ users:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

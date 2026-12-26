@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,19 +3198,20 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="docker-registry-相关">docker registry 相关</h1>
+<p>只需托管镜像时可用 Registry。需要项目、用户和权限管理时参看 <a href="harbor.html">Harbor</a>。检查 <code>/v2/</code> 时，收到 401 及认证挑战说明已到达认证入口，需与 DNS 或 TLS 连接错误分开排查。</p>
 <h2 id="一docker-registry">一、docker registry</h2>
-<h5 id="1拉取registry镜像">1、拉取registry镜像</h5>
+<h3 id="1拉取registry镜像">1、拉取registry镜像</h3>
 <pre><code>docker pull registry
 </code></pre>
-<h5 id="2启动registry镜像">2、启动registry镜像</h5>
+<h3 id="2启动registry镜像">2、启动registry镜像</h3>
 <pre><code>docker run -d --name registry -p 4000:5000 --restart=always -v /opt/registry/:/var/lib/registry/docker/registry registry:latest
 </code></pre>
-<h5 id="3测试拉取busybox镜像push到registy中">3、测试，拉取busybox镜像，push到registy中</h5>
+<h3 id="3测试拉取busybox镜像push到registy中">3、测试，拉取busybox镜像，push到registy中</h3>
 <pre><code>docker pull busybox
 docker tag busybox 127.0.0.1:4000/busybox
 docker push 127.0.0.1:4000/busybox
 </code></pre>
-<h5 id="4查看registry仓库">4、查看registry仓库</h5>
+<h3 id="4查看registry仓库">4、查看registry仓库</h3>
 <p><a href="https://docs.docker.com/registry/spec/api/#detail" target="_blank">registry api</a></p>
 <pre><code>curl http://127.0.0.1:4000/v2/_catalog
 
@@ -3220,7 +3221,7 @@ curl http://127.0.0.1:4000/v2/kolla/centos-source-nova-api/tags/list
 
 curl http://127.0.0.1:4000/v2/flannel/manifests/latest
 </code></pre>
-<h5 id="5配置docker-registy">5、配置docker registy</h5>
+<h3 id="5配置docker-registy">5、配置docker registy</h3>
 <pre><code>tee /etc/docker/daemon.json &lt;&lt;-'EOF'
 {
   "insecure-registries": ["127.0.0.1:4000"]
@@ -3230,17 +3231,17 @@ EOF
 systemctl daemon-reload
 systemctl restart docker
 </code></pre>
-<h5 id="6打包registry镜像文件">6、打包registry镜像文件</h5>
+<h3 id="6打包registry镜像文件">6、打包registry镜像文件</h3>
 <pre><code>tar -zcvf  registry-20190618.tar.gz /opt/registry/
 </code></pre>
-<h5 id="7再次使用">7、再次使用</h5>
+<h3 id="7再次使用">7、再次使用</h3>
 <pre><code>tar -zxvf registry-20190618.tar.gz -C /opt/
 
 docker run -d --name registry -p 4000:5000 --restart=always -v /opt/registry/:/var/lib/registry/docker/registry registry:latest
 </code></pre>
 <h2 id="二docker-harbor">二、docker harbor</h2>
 <p>这是 Harbor 1.5 的安装记录。其他版本请参考 <a href="https://goharbor.io/docs/" target="_blank">Harbor 文档</a> 和<a href="harbor.html">证书配置示例</a>。</p>
-<h5 id="1安装dockerdocker-compose">1、安装docker、docker-compose</h5>
+<h3 id="1安装dockerdocker-compose">1、安装docker、docker-compose</h3>
 <pre><code>yum -y install yum-utils device-mapper-persistent-data lvm2
 yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 yum -y install docker-ce
@@ -3249,19 +3250,19 @@ systemctl enable docker
 curl -L https://github.com/docker/compose/releases/download/1.22.0/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
 chmod +x /usr/local/bin/docker-compose
 </code></pre>
-<h5 id="2下载harbor-offline-installer-v152tgz">2、下载harbor-offline-installer-v1.5.2.tgz</h5>
+<h3 id="2下载harbor-offline-installer-v152tgz">2、下载harbor-offline-installer-v1.5.2.tgz</h3>
 <pre><code>tar -xvf harbor-offline-installer-v1.5.2.tgz
 cd harbor
 </code></pre>
-<h5 id="3编辑配置文件-harborcfg">3、编辑配置文件 harbor.cfg</h5>
+<h3 id="3编辑配置文件-harborcfg">3、编辑配置文件 harbor.cfg</h3>
 <pre><code>hostname = 192.168.21.232
 customize_crt = off
 harbor_admin_password = admin
 </code></pre>
-<h5 id="4安装">4、安装</h5>
+<h3 id="4安装">4、安装</h3>
 <pre><code>./install.sh
 </code></pre>
-<h5 id="5使用">5、使用</h5>
+<h3 id="5使用">5、使用</h3>
 <p><a href="harbor.html">Harbor 镜像与 Chart 管理</a></p>
 <pre><code>浏览器登陆 192.168.21.232
 
@@ -3320,7 +3321,7 @@ push image 先 login
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"docker registry","level":"1.12.12","depth":2,"next":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"previous":{"title":"overlay2","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_registry.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"docker registry","level":"1.12.12","depth":2,"next":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"previous":{"title":"overlay2","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_registry.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3351,7 +3352,7 @@ push image 先 login
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

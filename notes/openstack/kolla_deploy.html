@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kolla部署相关">kolla部署相关</h1>
+<p>进入分区和网络配置前，先整理每台主机的管理地址、外部接口、存储盘和系统盘。对照 <a href="kolla_network.html">网络规划</a> 做逐机检查，避免把示例设备名直接套到目标节点。</p>
 <blockquote>
 <p>文中的 CentOS Linux 7 已<a href="https://centos.org/centos-linux/" target="_blank">结束支持</a>，相关镜像与部署参数仅供旧环境维护。</p>
 </blockquote>
@@ -3210,14 +3211,14 @@
 </blockquote>
 <h2 id="二安装">二、安装</h2>
 <p><a href="https://docs.openstack.org/project-deploy-guide/kolla-ansible/ocata/quickstart.html#deploy-kolla" target="_blank">kolla deploy</a></p>
-<h5 id="1安装相关依赖">1、安装相关依赖</h5>
+<h3 id="1安装相关依赖">1、安装相关依赖</h3>
 <pre><code>#CentOS
 dnf install -y python3-devel libffi-devel gcc openssl-devel python3-libselinux python3-venv
 
 #Ubuntu
 apt install -y python3-dev libffi-dev gcc libssl-dev python3-venv
 </code></pre>
-<h5 id="2安装docker">2、安装docker</h5>
+<h3 id="2安装docker">2、安装docker</h3>
 <p><a href="https://yq.aliyun.com/articles/110806" target="_blank">aliyun 安装docker-ce</a></p>
 <p><a href="https://mirrors.tuna.tsinghua.edu.cn/help/docker-ce/" target="_blank">tsinghua 安装docker-ce</a></p>
 <pre><code>curl -sSL https://get.docker.io | bash
@@ -3226,19 +3227,19 @@ or
 
 curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
 </code></pre>
-<h5 id="3python-虚拟环境">3、python 虚拟环境</h5>
+<h3 id="3python-虚拟环境">3、python 虚拟环境</h3>
 <pre><code>mkdir /kolla
 python3 -m venv /kolla/venv3
 source /kolla/venv3/bin/activate
 </code></pre>
-<h5 id="4禁用防火墙">4、禁用防火墙</h5>
+<h3 id="4禁用防火墙">4、禁用防火墙</h3>
 <pre><code>setenforce 0
 systemctl stop firewalld
 systemctl disable firewalld
 
 iptables -L
 </code></pre>
-<h5 id="5安装-kolla-和-kolla-ansible">5、安装 kolla 和 kolla-ansible</h5>
+<h3 id="5安装-kolla-和-kolla-ansible">5、安装 kolla 和 kolla-ansible</h3>
 <pre><code>cd /kolla
 
 git clone -b stable/wallaby --depth=1 https://github.com/openstack/kolla
@@ -3249,11 +3250,11 @@ pip install ./kolla-ansible
 
 pip install docker python-openstackclient
 </code></pre>
-<h5 id="6复制配置文件globalsymlpasswordyml到etc中">6、复制配置文件globals.yml、password.yml到/etc中</h5>
+<h3 id="6复制配置文件globalsymlpasswordyml到etc中">6、复制配置文件globals.yml、password.yml到/etc中</h3>
 <pre><code>cp -r kolla-ansible/etc/kolla /etc/
 cp -r kolla-ansible/ansible/inventory/multinode .
 </code></pre>
-<h5 id="7修改multinode">7、修改multinode</h5>
+<h3 id="7修改multinode">7、修改multinode</h3>
 <pre><code>[control]
 node1 ansible_python_interpreter=/kolla/venv3/bin/python3
 
@@ -3272,7 +3273,7 @@ node1 ansible_python_interpreter=/kolla/venv3/bin/python3
 [deployment]
 node1 ansible_connection=local ansible_python_interpreter=/kolla/venv3/bin/python3
 </code></pre>
-<h5 id="8ceph-准备">8、ceph 准备</h5>
+<h3 id="8ceph-准备">8、ceph 准备</h3>
 <blockquote>
 <p>部署步骤见 <a href="../ceph/ceph.html">Ceph 部署与运维</a>。</p>
 </blockquote>
@@ -3294,7 +3295,7 @@ ceph auth get-or-create client.glance|tee ceph.client.glance.keyring
 ceph auth get-or-create client.cinder|tee ceph.client.cinder.keyring
 ceph auth get-or-create client.cinder-backup|tee ceph.client.cinder-backup.keyring
 </code></pre>
-<h5 id="9部署前配置">9、部署前配置</h5>
+<h3 id="9部署前配置">9、部署前配置</h3>
 <pre><code>kolla-genpwd
 </code></pre>
 <pre><code>tree /etc/kolla/config/
@@ -3351,15 +3352,15 @@ glance_backend_file: "no"
 cinder_backend_ceph: "yes"
 nova_backend_ceph: "yes"
 </code></pre>
-<h5 id="10部署前检查可选">10、部署前检查（可选）</h5>
+<h3 id="10部署前检查可选">10、部署前检查（可选）</h3>
 <pre><code>kolla-ansible -i /kolla/multinode prechecks
 </code></pre>
-<h5 id="11拉取镜像可选">11、拉取镜像（可选）</h5>
+<h3 id="11拉取镜像可选">11、拉取镜像（可选）</h3>
 <pre><code>kolla-ansible -i /kolla/multinode pull
 
 kolla-ansible pull -e 'ansible_python_interpreter=/kolla/venv3/bin/python3'
 </code></pre>
-<h5 id="12部署">12、部署</h5>
+<h3 id="12部署">12、部署</h3>
 <pre><code>kolla-ansible -i /kolla/multinode deploy
 
 # 只部署某些组件
@@ -3368,24 +3369,24 @@ kolla-ansible -i /kolla/multinode deploy --tags="haproxy"
 # 过滤部署某些组件
 kolla-ansible -i /kolla/multinode deploy --skip-tags="haproxy"
 </code></pre>
-<h5 id="13生成-admin-openrcsh">13、生成 admin-openrc.sh</h5>
+<h3 id="13生成-admin-openrcsh">13、生成 admin-openrc.sh</h3>
 <pre><code>kolla-ansible -i /kolla/multinode post-deploy
 </code></pre>
-<h5 id="14运行-init-runonce">14、运行 init-runonce</h5>
+<h3 id="14运行-init-runonce">14、运行 init-runonce</h3>
 <p><a href="https://github.com/hlyani/kolla/blob/master/init-runonce" target="_blank">init-runonce参考</a></p>
 <pre><code>cd /usr/share/kolla-ansible
 vim init-runonce
 ./init-runonce
 </code></pre>
 <h2 id="二其他问题">二、其他问题</h2>
-<h5 id="1ceph-pg-size问题">1、ceph pg size问题</h5>
+<h3 id="1ceph-pg-size问题">1、ceph pg size问题</h3>
 <pre><code>pool_pg_num 默认是128，用户需要根据需要进行修改,对于此平台我们提供以下计算公式供用户设定pool_pg_num。
 40*osd_size &gt;= replic_size *(8 + pool_pg_num)
 注: osd_size为集群中osd的总数，此处即为所有存储服务器上用作存储的硬盘数目之和。
 replic_size为每个pool的副本数，默认为3.
 pool_pg_num是我们需要计算的pg数，pool_pg_num必须为2的N次方。
 </code></pre>
-<h5 id="2kolla-ansible自带工具">2、kolla-ansible自带工具</h5>
+<h3 id="2kolla-ansible自带工具">2、kolla-ansible自带工具</h3>
 <pre><code># 可用于从系统中移除部署的容器
 /usr/local/share/kolla-ansible/tools/cleanup-containers
 
@@ -3395,7 +3396,7 @@ pool_pg_num是我们需要计算的pg数，pool_pg_num必须为2的N次方。
 #可用于从本地缓存中移除所有的docker image
 /usr/local/share/kolla-ansible/tools/cleanup-images
 </code></pre>
-<h5 id="3mariadb集群出现故障">3、mariadb集群出现故障</h5>
+<h3 id="3mariadb集群出现故障">3、mariadb集群出现故障</h3>
 <pre><code>#!/bin/bash
 ansible -i multinode all  -m shell -a 'docker stop mariadb'
 
@@ -3403,17 +3404,17 @@ ansible -i multinode all -m shell -a "sed -i 's/safe_to_bootstrap: 0/safe_to_boo
 
 kolla-ansible mariadb_recovery -i multinode
 </code></pre>
-<h5 id="4some-qemu-processes-were-detectedndocker-will-not-be-able-to-stop-the-nova_libvirt-container-with-those-running">4、Some qemu processes were detected.\nDocker will not be able to stop the nova_libvirt container with those running.</h5>
+<h3 id="4some-qemu-processes-were-detectedndocker-will-not-be-able-to-stop-the-nova_libvirt-container-with-those-running">4、Some qemu processes were detected.\nDocker will not be able to stop the nova_libvirt container with those running.</h3>
 <pre><code>pgrep qemu  ##查找qemu的进程ID
 kill -9 &lt;QEMU_ID&gt;
 </code></pre>
-<h5 id="5清除-iptables-规则">5、清除 iptables 规则</h5>
+<h3 id="5清除-iptables-规则">5、清除 iptables 规则</h3>
 <pre><code>iptables -F; iptables -X; iptables -Z
 </code></pre>
-<h5 id="6清除上次部署">6、清除上次部署</h5>
+<h3 id="6清除上次部署">6、清除上次部署</h3>
 <pre><code>kolla-ansible destroy -i multinode --yes-i-really-really-mean-it
 </code></pre>
-<h5 id="7rabbitmq异常">7、rabbitmq异常</h5>
+<h3 id="7rabbitmq异常">7、rabbitmq异常</h3>
 <pre><code>先重启所有节点rabbitmq（多适用于关机导致的异常）
 ansible -i multinode all -m shell -a 'docker restart rabbitmq'
 #Multiple different configurations with equal version numbers detected. Shutting down.
@@ -3424,10 +3425,10 @@ ansible -i multinode all -m shell -a 'docker volume rm rabbitmq'
 ansible -i multinode all -m shell -a 'rm -rf /etc/kolla/rabbitmq'
 kolla-ansible deploy -i multinode
 </code></pre>
-<h5 id="8nova_libvirt异常">8、nova_libvirt异常</h5>
+<h3 id="8nova_libvirt异常">8、nova_libvirt异常</h3>
 <pre><code>ansible -i multinode all -m shell -a 'rm -rf /var/run/libvirtd.pid;docker restart nova_libvirt nova_compute'
 </code></pre>
-<h5 id="9扩展">9、扩展</h5>
+<h3 id="9扩展">9、扩展</h3>
 <pre><code>修改globals.yaml
 若只是修改一些不涉及组件和镜像的配置（不增删容器），只需修改完globals后，upgrade、post-deploy即可
 kolla-ansible upgrade -i multinode
@@ -3441,7 +3442,7 @@ kolla-ansible post-deploy -i multinode
 如果修改了/etc/config/[server].conf
 kolla-ansible reconfigure --tags [server] -i multinode
 </code></pre>
-<h5 id="10缩减">10、缩减</h5>
+<h3 id="10缩减">10、缩减</h3>
 <pre><code>ceph
 mon(例删除mon 10.0.0.1)
 docker exec ceph_mon ceph mon dump
@@ -3465,13 +3466,13 @@ openstack compute service list
 openstack compute service delete ID
 vim multinode 去掉相关计算节点
 </code></pre>
-<h5 id="11修改openstack容器内的源码">11、修改openstack容器内的源码</h5>
+<h3 id="11修改openstack容器内的源码">11、修改openstack容器内的源码</h3>
 <pre><code>例nova-api：
 
 docker exec -itu0 nova_api bash
 cd /var/lib/kolla/venv/lib/python2.7/site-packages/nova/
 </code></pre>
-<h5 id="12指定python环境">12、指定python环境</h5>
+<h3 id="12指定python环境">12、指定python环境</h3>
 <pre><code>kolla-ansible pull -e 'ansible_python_interpreter=/root/venv3/bin/python3'
 
 kolla-ansible -e 'ansible_python_interpreter=/root/venv3/bin/python3' -i multinode prechecks
@@ -3483,7 +3484,7 @@ kolla1 ansible_python_interpreter=/root/venv3/bin/python3
 kolla2 ansible_python_interpreter=/root/venv3/bin/python3
 kolla3 ansible_python_interpreter=/root/venv3/bin/python3
 </code></pre>
-<h5 id="13防止部署neutron-dhcp-agent时失败配置kollaconf">13、防止部署neutron-dhcp-agent时失败，配置kolla.conf</h5>
+<h3 id="13防止部署neutron-dhcp-agent时失败配置kollaconf">13、防止部署neutron-dhcp-agent时失败，配置kolla.conf</h3>
 <pre><code># Create the drop-in unit directory for docker.service
 mkdir -p /etc/systemd/system/docker.service.d
 
@@ -3496,7 +3497,7 @@ EOF
 systemctl daemon-reload
 systemctl restart docker
 </code></pre>
-<h5 id="14禁用宿主机的libvirt">14、禁用宿主机的libvirt</h5>
+<h3 id="14禁用宿主机的libvirt">14、禁用宿主机的libvirt</h3>
 <pre><code># CentOS 7
 systemctl stop libvirtd.service
 systemctl disable libvirtd.service
@@ -3508,7 +3509,7 @@ update-rc.d libvirt-bin disable
 libvirt-admin.so.0: cannot open shared object file: Permission denied
 sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
 </code></pre>
-<h5 id="15旧版本配置磁盘新版本默认使用-bluestore">15、旧版本，配置磁盘（新版本默认使用 bluestore）</h5>
+<h3 id="15旧版本配置磁盘新版本默认使用-bluestore">15、旧版本，配置磁盘（新版本默认使用 bluestore）</h3>
 <pre><code>[storage]
 storage_node1_hostname ceph_osd_store_type=bluestore
 storage_node2_hostname ceph_osd_store_type=bluestore
@@ -3533,16 +3534,9 @@ parted /dev/vdd -s mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB_J 0% 5GB \
 parted /dev/vdb print
 parted /dev/vdc print
 </code></pre>
-<h5 id="16配置网络">16、配置网络</h5>
-<pre><code>bond0 宿主机网卡，管理网网卡（internel、存储。。。）
-bond1：管理网外部网卡（public,vip）
-bond2：外网网卡（浮动ip等，up网卡，不用配置ip）
-bond3:存储网络、tunnel网络
-
-ip addr show
-ip link set bond2 up
-</code></pre>
-<h5 id="17添加config文件可选">17、添加config文件（可选）</h5>
+<h3 id="16配置网络">16、配置网络</h3>
+<p>本次使用四组 bond，按照<a href="kolla_network.html">Kolla 网络规划</a>中的四组 bond 一列核对。检查 <code>ip -br link show bond2</code>，确认它是专用外部上联，并在宿主机网络配置中持久化链路状态。</p>
+<h3 id="17添加config文件可选">17、添加config文件（可选）</h3>
 <pre><code>mkdir /etc/kolla/config
 cd /etc/kolla/config
 touch ceph.conf
@@ -3594,15 +3588,15 @@ expiration = 86400
   <span class="hljs-bullet">-</span> <span class="hljs-string">disk.device.iops</span>
   <span class="hljs-attr">name:</span> <span class="hljs-string">some_pollsters</span>
 </code></pre>
-<h5 id="18调整日志">18、调整日志</h5>
+<h3 id="18调整日志">18、调整日志</h3>
 <pre><code>ln -sf /var/lib/docker/volumes/kolla_logs/_data/ /var/log/kolla
 </code></pre>
-<h5 id="19格式转换与上次镜像">19、格式转换与上次镜像</h5>
+<h3 id="19格式转换与上次镜像">19、格式转换与上次镜像</h3>
 <pre><code>qemu-img convert -f qcow2 -O raw cirros-0.5.2-x86_64-disk.img cirros-0.5.2-x86_64-disk.raw
 </code></pre>
 <pre><code>openstack image create --disk-format qcow2 --container-format bare --public --property os_type=linux --file cirros-0.5.2-x86_64-disk.img cirros
 </code></pre>
-<h5 id="20镜像">20、镜像</h5>
+<h3 id="20镜像">20、镜像</h3>
 <pre><code>kolla/ubuntu-source-nova-compute:wallaby
 kolla/ubuntu-source-cinder-volume:wallaby
 kolla/ubuntu-source-nova-novncproxy:wallaby
@@ -3724,7 +3718,7 @@ done
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 部署","level":"1.19.4","depth":2,"next":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"previous":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_deploy.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 部署","level":"1.19.4","depth":2,"next":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"previous":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_deploy.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3755,7 +3749,7 @@ done
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

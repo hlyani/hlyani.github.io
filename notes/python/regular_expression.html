@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,157 +3198,106 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="正则表达式相关">正则表达式相关</h1>
-<h3 id="一常用元字符和语法">一、常用元字符和语法</h3>
+<p>提取子串用 <code>re.search</code>，要求整个输入符合格式时用 <code>re.fullmatch</code>。先为同一个表达式准备正常值、空串和带前后缀的反例。匹配失败返回 <code>None</code>，取分组前要判断。</p>
+<h2 id="一常用元字符和语法">一、常用元字符和语法</h2>
+<p>下表按 Python 3 的 <code>str</code> 模式说明，默认启用 Unicode。写成原始字符串，例如 <code>r"\d+"</code>，可避免字符串字面量先解释反斜杠。</p>
 <table>
 <thead>
 <tr>
 <th>语法</th>
 <th>说明</th>
-<th>实例</th>
-<th>匹配结果</th>
+<th>示例</th>
+<th>匹配文本</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>.</td>
-<td>匹配任意除换行符"\n"外的所有字符。</td>
-<td>a.c</td>
-<td>abc</td>
+<td><code>.</code></td>
+<td>默认匹配换行符以外的一个字符</td>
+<td><code>a.c</code></td>
+<td><code>abc</code></td>
 </tr>
 <tr>
-<td>[..]</td>
-<td>字符集，对应位置可以是字符集中任意字符。</td>
-<td>a[bcd]e</td>
-<td>abe<br>ace<br>ade</td>
+<td><code>[...]</code></td>
+<td>字符集合中的一个字符</td>
+<td><code>a[bcd]e</code></td>
+<td><code>abe</code>、<code>ace</code></td>
 </tr>
 <tr>
-<td>\d</td>
-<td>数字，[0-9]</td>
-<td>a\dc</td>
-<td>a1c</td>
+<td><code>\d</code>、<code>\D</code></td>
+<td>十进制数字及其补集。限定 ASCII 数字用 <code>[0-9]</code></td>
+<td><code>a\dc</code></td>
+<td><code>a1c</code></td>
 </tr>
 <tr>
-<td>\D</td>
-<td>非数字，<sup><a href="#fn_\d\" id="reffn_\d\">\d\</a></sup></td>
-<td>a\Dc</td>
-<td>abc</td>
+<td><code>\s</code>、<code>\S</code></td>
+<td>空白字符及其补集</td>
+<td><code>a\sc</code></td>
+<td><code>a c</code></td>
 </tr>
 <tr>
-<td>\s</td>
-<td>空白字符，匹配任何空白字符，包括空格、制表符、换页符等等，[ \t\r\n\f\v]</td>
-<td>a\sc</td>
-<td>a c</td>
+<td><code>\w</code>、<code>\W</code></td>
+<td>Unicode 字母数字或下划线，及其补集</td>
+<td><code>a\wc</code></td>
+<td><code>a_c</code></td>
 </tr>
 <tr>
-<td>\S</td>
-<td>非空白字符，<sup><a href="#fn_\s\" id="reffn_\s\">\s\</a></sup></td>
-<td>a\Sc</td>
-<td>abc</td>
+<td><code>*</code>、<code>+</code>、<code>?</code></td>
+<td>前一项重复零次以上、一次以上、零或一次</td>
+<td><code>abc?</code></td>
+<td><code>ab</code>、<code>abc</code></td>
 </tr>
 <tr>
-<td>\w</td>
-<td>单词字符，[A-Za-z0-9]</td>
-<td>a\wc</td>
-<td>abc</td>
+<td><code>{m}</code>、<code>{m,n}</code></td>
+<td>重复指定次数或指定范围</td>
+<td><code>ab{2,3}c</code></td>
+<td><code>abbc</code>、<code>abbbc</code></td>
 </tr>
 <tr>
-<td>\W</td>
-<td>非单词字符，<sup><a href="#fn_\w\" id="reffn_\w\">\w\</a></sup></td>
-<td>a\Wc</td>
-<td>a c</td>
+<td><code>^</code>、<code>$</code></td>
+<td>字符串开头和结尾，<code>$</code> 也能匹配末尾换行前的位置。多行模式下按行匹配</td>
+<td><code>^abc$</code></td>
+<td><code>abc</code></td>
 </tr>
 <tr>
-<td>*</td>
-<td>匹配前一个字符0次或多次</td>
-<td>abc*</td>
-<td>ab<br>abccc</td>
+<td><code>\A</code>、<code>\Z</code></td>
+<td>字符串的绝对开头和结尾</td>
+<td><code>\Aabc\Z</code></td>
+<td><code>abc</code></td>
 </tr>
 <tr>
-<td>+</td>
-<td>匹配前一个字符1次或多次</td>
-<td>abc+</td>
-<td>abc<br>abccc</td>
+<td><code>\b</code>、<code>\B</code></td>
+<td>单词边界和非单词边界</td>
+<td><code>a\b!bc</code>、<code>a\Bbc</code></td>
+<td><code>a!bc</code>、<code>abc</code></td>
 </tr>
 <tr>
-<td>?</td>
-<td>匹配前一个字符0次或1次</td>
-<td>abc？</td>
-<td>ab<br>abc</td>
+<td><code>(...)</code></td>
+<td>捕获分组，可对整组重复</td>
+<td><code>(abc){2}</code></td>
+<td><code>abcabc</code></td>
 </tr>
 <tr>
-<td>{m}</td>
-<td>匹配前一个字符m次</td>
-<td>ab{2}c</td>
-<td>abbc</td>
+<td><code>[\u4e00-\u9fff]</code></td>
+<td>基本汉字区的一个字符，不能覆盖所有汉字</td>
+<td><code>[\u4e00-\u9fff]+</code></td>
+<td><code>笔记</code></td>
 </tr>
 <tr>
-<td>{m,n}</td>
-<td>匹配前一个字符m到n次。<br>m和n可以省略，若省略m，则匹配0到n次；若省略n，则匹配m至多次</td>
-<td>ab{1,2}c</td>
-<td>abc<br>abbc</td>
-</tr>
-<tr>
-<td>^</td>
-<td>匹配字符串开头。在多行时，匹配每一行开头。<br>匹配输入字符串的开始位置，除非在方括号表达式中使用，此时它表示不接受该字符集合。</td>
-<td>^abc</td>
-<td>abc</td>
-</tr>
-<tr>
-<td>$</td>
-<td>匹配字符串末尾。在多行时，匹配每一行末尾。</td>
-<td>abc$</td>
-<td>abc</td>
-</tr>
-<tr>
-<td>\A</td>
-<td>仅匹配字符串开头。</td>
-<td>\Aabc</td>
-<td>abc</td>
-</tr>
-<tr>
-<td>\Z</td>
-<td>仅匹配字符串末尾。</td>
-<td>abc\Z</td>
-<td>abc</td>
-</tr>
-<tr>
-<td>\b</td>
-<td>匹配\w和\W之间<br>匹配一个单词边界，即字与空格间的位置。</td>
-<td>a\b!bc</td>
-<td>a!bc</td>
-</tr>
-<tr>
-<td>\B</td>
-<td>非单词边界匹配。[^\b]</td>
-<td>a\Bbc</td>
-<td>abc</td>
-</tr>
-<tr>
-<td>|</td>
-<td>左右表达式任意匹配一个</td>
-<td>abc|def</td>
-<td>abc<br>def</td>
-</tr>
-<tr>
-<td>(...)</td>
-<td>标记一个子表达式的开始和结束位置。子表达式可以获取供以后使用。</td>
-<td>(abc){2}<br>a(123|456)c</td>
-<td>abcabc<br>a456c</td>
-</tr>
-<tr>
-<td>[\u4e00-\u9fa5]</td>
-<td>匹配中文字符</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>[\s\S]*?</td>
-<td>表示匹配任意字符</td>
-<td></td>
-<td></td>
+<td><code>[\s\S]*?</code></td>
+<td>可跨行、非贪婪地匹配任意数量的字符</td>
+<td><code>a[\s\S]*?c</code></td>
+<td><code>a1c</code></td>
 </tr>
 </tbody></table>
-<h3 id="二相关概念">二、相关概念</h3>
-<h5 id="1数量词的贪婪模式和非贪婪模式">1、数量词的贪婪模式和非贪婪模式</h5>
+<p>用竖线表达备选项，例如 <code>r"abc|def"</code>。分组可以限制选择范围。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> re
+
+<span class="hljs-keyword">assert</span> re.<span class="hljs-title function_ invoke__">fullmatch</span>(<span class="hljs-string">r"a(123|456)c"</span>, <span class="hljs-string">"a456c"</span>).<span class="hljs-title function_ invoke__">group</span>(<span class="hljs-number">1</span>) == <span class="hljs-string">"456"</span>
+<span class="hljs-keyword">assert</span> re.<span class="hljs-title function_ invoke__">fullmatch</span>(<span class="hljs-string">r"\w+"</span>, <span class="hljs-string">"笔记_01"</span>)
+<span class="hljs-keyword">assert</span> re.<span class="hljs-title function_ invoke__">fullmatch</span>(<span class="hljs-string">r"[0-9]+"</span>, <span class="hljs-string">"12a"</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
+</code></pre>
+<h2 id="二相关概念">二、相关概念</h2>
+<h3 id="1数量词的贪婪模式和非贪婪模式">1、数量词的贪婪模式和非贪婪模式</h3>
 <blockquote>
 <p>正则表达式通常用于在文本中查找匹配的字符串。</p>
 </blockquote>
@@ -3370,11 +3319,11 @@
 
 匹配结果二：&lt;div&gt;test1&lt;/div&gt;（这里指的是一次匹配结果，所以没包括&lt;div&gt;test2&lt;/div&gt;） 
 </code></pre>
-<h5 id="2原生字符串">2、原生字符串</h5>
+<h3 id="2原生字符串">2、原生字符串</h3>
 <blockquote>
 <p>匹配一个数字的"\d"可以写成r"\d"</p>
 </blockquote>
-<h5 id="3flags">3、flags</h5>
+<h3 id="3flags">3、flags</h3>
 <ul>
 <li>re.I(全拼：IGNORECASE): 忽略大小写（括号内是完整写法，下同）</li>
 <li>re.M(全拼：MULTILINE): 多行模式，改变'^'和'$'的行为（参见上图）</li>
@@ -3383,7 +3332,7 @@
 <li>re.U(全拼：UNICODE): 使预定字符类 \w \W \b \B \s \S \d \D 取决于unicode定义的字符属性</li>
 <li>re.X(全拼：VERBOSE): 详细模式。这个模式下正则表达式可以是多行，忽略空白字符，并可以加入注释。</li>
 </ul>
-<h5 id="4group">4、group</h5>
+<h3 id="4group">4、group</h3>
 <blockquote>
 <p>除了简单地判断是否匹配之外，正则表达式还有提取子串的强大功能。用<code>()</code>表示的就是要提取的分组（Group）。比如：<code>^(\d{3})-(\d{3,8})$</code>分别定义了两个组，可以直接从匹配的字符串中提取出区号和本地号码 </p>
 </blockquote>
@@ -3396,20 +3345,20 @@ print(m.group(2))
 # 010
 # 12345
 </code></pre>
-<h3 id="三常用方法">三、常用方法</h3>
-<h5 id="1match">1、match</h5>
+<h2 id="三常用方法">三、常用方法</h2>
+<h3 id="1match">1、match</h3>
 <blockquote>
 <p> re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match()就返回none。 </p>
 </blockquote>
 <pre><code>print(re.match('com', 'www.test.com'))
 </code></pre>
-<h5 id="2search">2、search</h5>
+<h3 id="2search">2、search</h3>
 <blockquote>
 <p>  扫描整个字符串并返回第一个成功的匹配 </p>
 </blockquote>
 <pre><code>print(re.search('www', 'www.test.com').span()) 
 </code></pre>
-<h5 id="3findall">3、findall</h5>
+<h3 id="3findall">3、findall</h3>
 <blockquote>
 <p> 在字符串中找到正则表达式所匹配的所有子串，并返回一个列表，如果没有找到匹配的，则返回空列表。 </p>
 </blockquote>
@@ -3421,7 +3370,7 @@ print p.findall('one1two2three3four4')
 ### output ###
 # ['1', '2', '3', '4']
 </code></pre>
-<h5 id="4sub">4、sub</h5>
+<h3 id="4sub">4、sub</h3>
 <blockquote>
 <p> sub用于替换字符串中的匹配项 </p>
 </blockquote>
@@ -3431,14 +3380,14 @@ print p.findall('one1two2three3four4')
 num = re.sub(r'#.*$', "", phone)
 print ("电话号码 : ", num)
 </code></pre>
-<h5 id="5split">5、split</h5>
+<h3 id="5split">5、split</h3>
 <blockquote>
 <p> split 方法按照能够匹配的子串将字符串分割后返回列表 </p>
 </blockquote>
 <pre><code>re.split('\W+', 'runoob, runoob, runoob.')
 ['runoob', 'runoob', 'runoob', '']
 </code></pre>
-<h5 id="6compile">6、compile</h5>
+<h3 id="6compile">6、compile</h3>
 <blockquote>
 <p> compile 函数用于编译正则表达式，生成一个正则表达式（ Pattern ）对象，供 match() 和 search() 这两个函数使用。 </p>
 <p> 如果一个正则表达式要重复使用几千次，出于效率的考虑，我们可以预编译该正则表达式 </p>
@@ -3448,7 +3397,7 @@ tele = re.compile(r'^(\d{3})-(\d{3,8})$')
 # 使用：
 print(tele.match('010-12345').groups())
 </code></pre>
-<h5 id="7finditer">7、finditer</h5>
+<h3 id="7finditer">7、finditer</h3>
 <blockquote>
 <p> 和 findall 类似，在字符串中找到正则表达式所匹配的所有子串，并把它们作为一个迭代器返回 </p>
 </blockquote>
@@ -3497,7 +3446,7 @@ for match in it:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"正则表达式","level":"1.20.9","depth":2,"next":{"title":"Flask","level":"1.20.10","depth":2,"path":"notes/python/flask.md","ref":"notes/python/flask.md","articles":[]},"previous":{"title":"yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/regular_expression.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"正则表达式","level":"1.20.9","depth":2,"next":{"title":"Flask","level":"1.20.10","depth":2,"path":"notes/python/flask.md","ref":"notes/python/flask.md","articles":[]},"previous":{"title":"yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/regular_expression.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3528,7 +3477,7 @@ for match in it:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

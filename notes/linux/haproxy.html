@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,26 +3198,27 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="haproxy-相关">haproxy 相关</h1>
-<h5 id="1检查配置文件语法">1、检查配置文件语法</h5>
+<p>修改配置后先检查语法。服务仍不可用时，区分前端是否监听、后端健康检查是否通过、请求是否命中预期的 ACL。若由 systemd 管理，避免同时手工启动第二个进程。</p>
+<h2 id="1检查配置文件语法">1、检查配置文件语法</h2>
 <pre><code>haproxy -c -f /etc/haproxy/haproxy.cfg
 </code></pre>
-<h5 id="2以daemon模式启动以systemd管理的daemon模式启动">2、以daemon模式启动，以systemd管理的daemon模式启动</h5>
+<h2 id="2以daemon模式启动以systemd管理的daemon模式启动">2、以daemon模式启动，以systemd管理的daemon模式启动</h2>
 <pre><code>haproxy -D -f /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
 haproxy -Ds -f /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
 </code></pre>
-<h5 id="3启动调试功能将显示所有连接和处理信息在屏幕">3、启动调试功能，将显示所有连接和处理信息在屏幕</h5>
+<h2 id="3启动调试功能将显示所有连接和处理信息在屏幕">3、启动调试功能，将显示所有连接和处理信息在屏幕</h2>
 <pre><code>haproxy -d -f /etc/haproxy/haproxy.cfg
 </code></pre>
-<h5 id="4restart需要使用st选项指定pid列表">4、restart，需要使用st选项指定pid列表</h5>
+<h2 id="4restart需要使用st选项指定pid列表">4、restart，需要使用st选项指定pid列表</h2>
 <pre><code>haproxy -f /etc/haproxy.cfg [-p /var/run/haproxy.pid] -st `cat /var/run/haproxy.pid
 </code></pre>
-<h5 id="5graceful-restart即reload需要使用sf选项指定pid列表">5、graceful restart，即reload。需要使用sf选项指定pid列表</h5>
+<h2 id="5graceful-restart即reload需要使用sf选项指定pid列表">5、graceful restart，即reload。需要使用sf选项指定pid列表</h2>
 <pre><code>haproxy -f /etc/haproxy.cfg [-p /var/run/haproxy.pid] -sf `cat /var/run/haproxy.pid
 </code></pre>
-<h5 id="6显示haproxy编译和启动信息">6、显示haproxy编译和启动信息</h5>
+<h2 id="6显示haproxy编译和启动信息">6、显示haproxy编译和启动信息</h2>
 <pre><code>haproxy -vv
 </code></pre>
-<h5 id="7配置实例">7、配置实例</h5>
+<h2 id="7配置实例">7、配置实例</h2>
 <pre><code>yum install haproxy -y
 
 # 然后启动Haproxy
@@ -3317,7 +3318,7 @@ backend openstack_backend
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"haproxy","level":"1.15.5","depth":2,"next":{"title":"keepalived","level":"1.15.6","depth":2,"path":"notes/other/keepalived.md","ref":"notes/other/keepalived.md","articles":[]},"previous":{"title":"nginx","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/haproxy.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"haproxy","level":"1.15.5","depth":2,"next":{"title":"keepalived","level":"1.15.6","depth":2,"path":"notes/other/keepalived.md","ref":"notes/other/keepalived.md","articles":[]},"previous":{"title":"nginx","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/haproxy.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3348,7 +3349,7 @@ backend openstack_backend
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

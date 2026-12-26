@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3199,213 +3199,130 @@
                                 
                                 <h1 id="ruff">ruff</h1>
 <h2 id="一配置">一、配置</h2>
-<p>pyproject.yaml</p>
-<pre><code>[build-system]
-requires = ["hatchling&gt;=1.27.0"]
-build-backend = "hatchling.build"
+<p><code>pyproject.toml</code> 中的 <code>[tool.ruff]</code> 设置目标 Python 和行宽，<code>[tool.ruff.lint]</code> 选择检查规则。下面是一个项目的完整配置。只使用 Ruff 时无需一并引入其他工具。先用 <code>ruff check .</code> 查看诊断，用 <code>ruff format --check .</code> 预览格式差异。参阅 <a href="https://docs.astral.sh/ruff/configuration/" target="_blank">Ruff 配置文档</a>。</p>
+<pre><code class="lang-toml"><span class="hljs-section">[build-system]</span>
+<span class="hljs-attr">requires</span> = [<span class="hljs-string">"hatchling&gt;=1.27.0"</span>]
+<span class="hljs-attr">build-backend</span> = <span class="hljs-string">"hatchling.build"</span>
 
-[project]
-name = "aaa"
-version = "1.0.0"
-description = "project"
-readme = "README.md"
-requires-python = "&gt;=3.12"
-dependencies = [
-    "mcp&gt;=1.13.1",
+<span class="hljs-section">[project]</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">"aaa"</span>
+<span class="hljs-attr">version</span> = <span class="hljs-string">"1.0.0"</span>
+<span class="hljs-attr">description</span> = <span class="hljs-string">"project"</span>
+<span class="hljs-attr">readme</span> = <span class="hljs-string">"README.md"</span>
+<span class="hljs-attr">requires-python</span> = <span class="hljs-string">"&gt;=3.12"</span>
+<span class="hljs-attr">dependencies</span> = [
+    <span class="hljs-string">"mcp&gt;=1.13.1"</span>,
 ]
 
-[dependency-groups]
-dev = [
-  "black&gt;=25.11.0",
-  "ruff&gt;=0.8.0",
-  "pre-commit&gt;=4.5.0",
-  "hatchling&gt;=1.27.0",
-  "pytest",
-  "pytest-cov",
-  "pytest-asyncio"
+<span class="hljs-section">[dependency-groups]</span>
+<span class="hljs-attr">dev</span> = [
+  <span class="hljs-string">"black&gt;=25.11.0"</span>,
+  <span class="hljs-string">"ruff&gt;=0.8.0"</span>,
+  <span class="hljs-string">"pre-commit&gt;=4.5.0"</span>,
+  <span class="hljs-string">"hatchling&gt;=1.27.0"</span>,
+  <span class="hljs-string">"pytest"</span>,
+  <span class="hljs-string">"pytest-cov"</span>,
+  <span class="hljs-string">"pytest-asyncio"</span>
 ]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-python_files = ["test_*.py"]
-addopts = "-v --cov=src --cov-report=term-missing"
-filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+<span class="hljs-section">[tool.pytest.ini_options]</span>
+<span class="hljs-attr">testpaths</span> = [<span class="hljs-string">"tests"</span>]
+<span class="hljs-attr">python_files</span> = [<span class="hljs-string">"test_*.py"</span>]
+<span class="hljs-attr">addopts</span> = <span class="hljs-string">"-v --cov=src --cov-report=term-missing"</span>
+<span class="hljs-attr">filterwarnings</span> = [<span class="hljs-string">"ignore::DeprecationWarning"</span>, <span class="hljs-string">"ignore::UserWarning"</span>]
 
-[tool.coverage.report]
-fail_under = 25
+<span class="hljs-section">[tool.coverage.report]</span>
+<span class="hljs-attr">fail_under</span> = <span class="hljs-number">25</span>
 
-[tool.hatch.build.targets.wheel]
-packages = ["src"]
+<span class="hljs-section">[tool.hatch.build.targets.wheel]</span>
+<span class="hljs-attr">packages</span> = [<span class="hljs-string">"src"</span>]
 
-# === 代码质量工具配置 ===
+<span class="hljs-comment"># === 代码质量工具配置 ===</span>
 
-[tool.black]
-line-length = 88
-target-version = ["py312"]
-include = '\.pyi?$'
-extend-exclude = '''
+<span class="hljs-section">[tool.black]</span>
+<span class="hljs-attr">line-length</span> = <span class="hljs-number">88</span>
+<span class="hljs-attr">target-version</span> = [<span class="hljs-string">"py312"</span>]
+<span class="hljs-attr">include</span> = <span class="hljs-string">'\.pyi?$'</span>
+<span class="hljs-attr">extend-exclude</span> = <span class="hljs-string">'''
 ^/build/
 ^/dist/
 ^/.venv/
 ^/venv/
-'''
+'''</span>
 
-[[tool.uv.index]]
-name = "tsinghua"
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
+<span class="hljs-section">[[tool.uv.index]]</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">"tsinghua"</span>
+<span class="hljs-attr">url</span> = <span class="hljs-string">"https://pypi.tuna.tsinghua.edu.cn/simple"</span>
+<span class="hljs-attr">default</span> = <span class="hljs-literal">true</span>
 
-[tool.ruff]
-target-version = "py312"
-line-length = 120
+<span class="hljs-section">[tool.ruff]</span>
+<span class="hljs-attr">target-version</span> = <span class="hljs-string">"py312"</span>
+<span class="hljs-attr">line-length</span> = <span class="hljs-number">88</span>
 
-[tool.ruff.lint]
-select = [
-    "E",    # pycodestyle errors (代码错误)
-    "W",    # pycodestyle warnings (代码警告)
-    "F",    # pyflakes (未使用导入、未定义变量等)
-    "I",    # isort (导入排序)
-    "B",    # flake8-bugbear (潜在bug)
-    "C4",   # flake8-comprehensions (列表推导式优化)
-    "UP",   # pyupgrade (Python升级建议)
-    "SIM",  # flake8-simplify (代码简化)
-    # "T20",  # flake8-print (print语句检查)
-    "RET",  # flake8-return (返回语句优化)
-    # "PTH",  # flake8-use-pathlib (pathlib使用建议)
+<span class="hljs-section">[tool.ruff.lint]</span>
+<span class="hljs-attr">select</span> = [
+    <span class="hljs-string">"E"</span>,    <span class="hljs-comment"># pycodestyle errors (代码错误)</span>
+    <span class="hljs-string">"W"</span>,    <span class="hljs-comment"># pycodestyle warnings (代码警告)</span>
+    <span class="hljs-string">"F"</span>,    <span class="hljs-comment"># pyflakes (未使用导入、未定义变量等)</span>
+    <span class="hljs-string">"I"</span>,    <span class="hljs-comment"># isort (导入排序)</span>
+    <span class="hljs-string">"B"</span>,    <span class="hljs-comment"># flake8-bugbear (潜在bug)</span>
+    <span class="hljs-string">"C4"</span>,   <span class="hljs-comment"># flake8-comprehensions (列表推导式优化)</span>
+    <span class="hljs-string">"UP"</span>,   <span class="hljs-comment"># pyupgrade (Python升级建议)</span>
+    <span class="hljs-string">"SIM"</span>,  <span class="hljs-comment"># flake8-simplify (代码简化)</span>
+    <span class="hljs-comment"># "T20",  # flake8-print (print语句检查)</span>
+    <span class="hljs-string">"RET"</span>,  <span class="hljs-comment"># flake8-return (返回语句优化)</span>
+    <span class="hljs-comment"># "PTH",  # flake8-use-pathlib (pathlib使用建议)</span>
 ]
-ignore = [
-    "E501",  # 行长度由Black处理
-    "B008",  # 函数默认参数中不允许函数调用
-    "C901",  # 函数复杂度过高
-    "RET504", # 不必要的赋值后再返回
-    "SIM108",   
-    "SIM112",   
-    "SIM115",
-    "E741",  # 避免使用l、O、I作为变量名
-    "B006",
-    "F811",
+<span class="hljs-attr">ignore</span> = [
+    <span class="hljs-string">"E501"</span>,  <span class="hljs-comment"># 行宽由格式化工具控制</span>
+    <span class="hljs-string">"B008"</span>,  <span class="hljs-comment"># 函数默认参数中不允许函数调用</span>
+    <span class="hljs-string">"C901"</span>,  <span class="hljs-comment"># 函数复杂度过高</span>
+    <span class="hljs-string">"RET504"</span>, <span class="hljs-comment"># 不必要的赋值后再返回</span>
+    <span class="hljs-string">"SIM108"</span>,   
+    <span class="hljs-string">"SIM112"</span>,   
+    <span class="hljs-string">"SIM115"</span>,
+    <span class="hljs-string">"E741"</span>,  <span class="hljs-comment"># 避免使用l、O、I作为变量名</span>
+    <span class="hljs-string">"B006"</span>,
+    <span class="hljs-string">"F811"</span>,
 ]
-fixable = [
-    "E", "W", "F", "I", "UP", "SIM", "C4", "RET", "F841"
+<span class="hljs-attr">fixable</span> = [
+    <span class="hljs-string">"E"</span>, <span class="hljs-string">"W"</span>, <span class="hljs-string">"F"</span>, <span class="hljs-string">"I"</span>, <span class="hljs-string">"UP"</span>, <span class="hljs-string">"SIM"</span>, <span class="hljs-string">"C4"</span>, <span class="hljs-string">"RET"</span>, <span class="hljs-string">"F841"</span>
 ]
 
-# 文件级忽略规则
-per-file-ignores = { "__init__.py" = ["F401"], "agent_manager.py" = ["F401"] }
+<span class="hljs-comment"># 文件级忽略规则</span>
+<span class="hljs-attr">per-file-ignores</span> = { <span class="hljs-string">"__init__.py"</span> = [<span class="hljs-string">"F401"</span>], <span class="hljs-string">"agent_manager.py"</span> = [<span class="hljs-string">"F401"</span>] }
 
-# 导入排序配置
-[tool.ruff.lint.isort]
-known-first-party = ["src"]
-known-third-party = ["langchain", "langgraph", "pydantic", "fastapi"]
-section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+<span class="hljs-comment"># 导入排序配置</span>
+<span class="hljs-section">[tool.ruff.lint.isort]</span>
+<span class="hljs-attr">known-first-party</span> = [<span class="hljs-string">"src"</span>]
+<span class="hljs-attr">known-third-party</span> = [<span class="hljs-string">"langchain"</span>, <span class="hljs-string">"langgraph"</span>, <span class="hljs-string">"pydantic"</span>, <span class="hljs-string">"fastapi"</span>]
+<span class="hljs-attr">section-order</span> = [<span class="hljs-string">"future"</span>, <span class="hljs-string">"standard-library"</span>, <span class="hljs-string">"third-party"</span>, <span class="hljs-string">"first-party"</span>, <span class="hljs-string">"local-folder"</span>]
 
-# 规则特定配置
-[tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
+<span class="hljs-comment"># 规则特定配置</span>
+<span class="hljs-section">[tool.ruff.lint.flake8-bugbear]</span>
+<span class="hljs-attr">extend-immutable-calls</span> = [<span class="hljs-string">"fastapi.Depends"</span>, <span class="hljs-string">"fastapi.Query"</span>]
 
-[tool.ruff.lint.pyupgrade]
-keep-runtime-typing = true
+<span class="hljs-section">[tool.ruff.lint.pyupgrade]</span>
+<span class="hljs-attr">keep-runtime-typing</span> = <span class="hljs-literal">true</span>
 </code></pre>
-<p>setup-precommit.py</p>
-<pre><code>#!/usr/bin/env python3
-"""
-Pre-commit钩子安装脚本
-基于现代pre-commit框架
-"""
-
-import subprocess
-import sys
-from pathlib import Path
-
-
-def install_precommit():
-    """安装pre-commit钩子"""
-    print("🚀 安装pre-commit钩子...")
-
-    try:
-        # 安装pre-commit
-        subprocess.run([sys.executable, "-m", "pip", "install", "pre-commit"], check=True)
-
-        # 安装钩子
-        subprocess.run(["pre-commit", "install"], check=True)
-
-        # 运行一次检查配置
-        subprocess.run(["pre-commit", "run", "--all-files"], check=True)
-
-        print("✅ pre-commit钩子安装完成！")
-        print("💡 钩子将在每次git commit时自动运行")
-        print("💡 手动运行: pre-commit run --all-files")
-
-    except subprocess.CalledProcessError as e:
-        print(f"❌ 安装失败: {e}")
-        sys.exit(1)
-
-
-def main():
-    """主函数"""
-    if not Path(".pre-commit-config.yaml").exists():
-        print("❌ 未找到.pre-commit-config.yaml文件")
-        sys.exit(1)
-
-    install_precommit()
-
-
-if __name__ == "__main__":
-    main()
+<h2 id="二接入-pre-commit">二、接入 pre-commit</h2>
+<p>在仓库根目录创建 <code>.pre-commit-config.yaml</code>。这个配置只报告问题。导入排序由前面的 <code>I</code> 规则检查，<code>ruff-format</code> 用于检查整体格式。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">repos:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">repo:</span> <span class="hljs-string">https://github.com/astral-sh/ruff-pre-commit</span>
+    <span class="hljs-attr">rev:</span> <span class="hljs-string">v0.14.10</span>
+    <span class="hljs-attr">hooks:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">ruff-check</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">ruff-format</span>
+        <span class="hljs-attr">args:</span> [<span class="hljs-string">--check</span>]
 </code></pre>
-<p>.pre-commit-config.yaml</p>
-<pre><code># 现代pre-commit配置
-# 基于Ruff的单一工具链
-repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.10
-    hooks:
-      # Ruff代码规范检查和自动修复
-      - id: ruff
-        args: [--fix, --unsafe-fixes, --exit-non-zero-on-fix]
-      
-      # 导入排序
-      - id: ruff-format
-        args: [--check]
-
-  # Ruff-format 替代 Black，避免冲突
-  - repo: local
-    hooks:
-      # 自定义检查：确保没有函数级导入
-      - id: no-function-imports
-        name: Check for function-level imports
-        entry: bash -c 'ruff check --select=E402 src/ || (echo "❌ 发现函数级导入问题" &amp;&amp; exit 1)'
-        language: system
-        pass_filenames: false
-        always_run: true
+<h2 id="三安装与验证">三、安装与验证</h2>
+<p>以下步骤使用已有虚拟环境。若项目已经通过 uv 锁定开发依赖，优先沿用锁文件，并通过 <code>uv run</code> 调用命令。</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-m</span> pip install ruff==0.14.10 pre-commit
+pre-commit validate-config
+pre-commit run <span class="hljs-attr">--all-files</span>
 </code></pre>
-<h2 id="二使用">二、使用</h2>
-<h3 id="1安装">1、安装</h3>
-<pre><code># 安装Ruff和pre-commit
-uv add ruff pre-commit
-
-# 安装git hooks（首次使用）
-mkdir -p .git/hooks
-pre-commit install
-
-# 更新
-pre-commit autoupdate
-</code></pre>
-<h3 id="2使用">2、使用</h3>
-<pre><code># 直接运行钩子脚本（如当前脚本）
-./.git/hooks/pre-commit
-</code></pre>
-<pre><code># 对所有文件运行 pre-commit 检查
-pre-commit run --all-files
-
-# 对暂存区的文件运行 pre-commit 检查
-pre-commit run
-</code></pre>
-<pre><code>ruff format .
-</code></pre>
-<pre><code># 跳过检查（紧急情况）
-git commit --no-verify -m "紧急提交"
-git commit -n -m "紧急提交"
-</code></pre>
+<p>确认规则和结果符合预期后执行 <code>pre-commit install</code> 安装本地 Git 钩子。日常用 <code>pre-commit run</code> 检查暂存文件。更新钩子版本时同步核对本地 Ruff 版本。</p>
+<p>需要改写文件时分开执行 <code>ruff check --fix .</code> 和 <code>ruff format .</code>，用 <code>git diff</code> 审阅改动后再跑测试。若项目继续用 Black 负责格式化，移除 <code>ruff-format</code> 钩子，仅启用 Ruff 规则检查。</p>
 
                                 
                                 </section>
@@ -3447,7 +3364,7 @@ git commit -n -m "紧急提交"
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"ruff","level":"1.20.3","depth":2,"next":{"title":"Python 代码规范","level":"1.20.4","depth":2,"path":"notes/python/python_code_standards.md","ref":"notes/python/python_code_standards.md","articles":[]},"previous":{"title":"Conda 环境管理","level":"1.20.2","depth":2,"path":"notes/linux/conda.md","ref":"notes/linux/conda.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/ruff.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"ruff","level":"1.20.3","depth":2,"next":{"title":"Python 代码规范","level":"1.20.4","depth":2,"path":"notes/python/python_code_standards.md","ref":"notes/python/python_code_standards.md","articles":[]},"previous":{"title":"Conda 环境管理","level":"1.20.2","depth":2,"path":"notes/linux/conda.md","ref":"notes/linux/conda.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/ruff.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3478,7 +3395,7 @@ git commit -n -m "紧急提交"
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

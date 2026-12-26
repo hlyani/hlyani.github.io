@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,27 +3197,23 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="pip-本地源">pip 本地源</h1>
-<h2 id="1安装-pip2pi-工具">1、安装 pip2pi 工具</h2>
-<pre><code>pip install pip2pi
+                                <h1 id="pip-本地包目录与离线索引">pip 本地包目录与离线索引</h1>
+<h2 id="只给一台离线机器安装">只给一台离线机器安装</h2>
+<p>在与目标机系统、架构和 Python 版本匹配的联网环境中准备 <code>requirements.txt</code>，尽量固定版本。只下载 wheel，提前发现缺少二进制包的依赖。</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-m</span> pip download <span class="hljs-attr">--only-binary</span>=:all: <span class="hljs-attr">-r</span> requirements.txt <span class="hljs-attr">-d</span> wheelhouse
 </code></pre>
-<h2 id="2建立索引会创建-simple-文件夹">2、建立索引，会创建 simple 文件夹</h2>
-<pre><code>dir2pi path
+<p>把依赖清单和整个 <code>wheelhouse</code> 目录一起复制到目标机，在新建的虚拟环境内执行。<code>--no-index</code> 禁用索引查找，清单中的直接 URL 或版本库依赖仍需提前转换为本地包。</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-m</span> pip install <span class="hljs-attr">--no-index</span> <span class="hljs-attr">--find-links</span>=wheelhouse <span class="hljs-attr">-r</span> requirements.txt
+python <span class="hljs-attr">-m</span> pip check
 </code></pre>
-<h2 id="3更新索引">3、更新索引</h2>
-<pre><code>多个包: pip2acmeco -r requirements.txt 
-单个包: pip2acmeco package==1.0.0
+<p>若提示找不到匹配版本，先比较 <code>python -m pip debug --verbose</code> 中兼容的 wheel 标签，再核对包目录是否包含间接依赖。</p>
+<h2 id="给多台机器提供-simple-索引">给多台机器提供 simple 索引</h2>
+<p>旧环境使用 <code>pip2pi</code>。已有该工具时，可按以下方式更新索引。每次新增包后都要重新生成 <code>simple/</code>，发布目录要包含链接指向的包文件。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /work/pypi/Packages
+pip2tgz /work/pypi/Packages <span class="hljs-attr">-r</span> requirements.txt
+dir2pi /work/pypi/Packages
 </code></pre>
-<h2 id="4同步软件包">4、同步软件包</h2>
-<pre><code>1、创建目录
-mkdir  /work/pypi/Packages/
-2、同步单个软件包
-pip2tgz /work/pypi/Packages requests
-3、批量同步
-pip2tgz /work/pypi/Packages -r ./requirements.txt
-4、创建索引
-dir2pi /work/pypi/Packages/
-</code></pre>
+<p>单独同步一个包时可将 <code>-r requirements.txt</code> 换成具体包名和版本。客户端配置见<a href="../pip.html">pip 源</a>，构建自己的 wheel 见<a href="build_pypi.html">Python 包发布</a>。</p>
 
                                 
                                 </section>
@@ -3259,7 +3255,7 @@ dir2pi /work/pypi/Packages/
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"pip 本地源","level":"1.10.3","depth":2,"next":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"previous":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/pypi_local_source.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"pip 本地源","level":"1.10.3","depth":2,"next":{"title":"发布pypi软件包","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"previous":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/pypi_local_source.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3290,7 +3286,7 @@ dir2pi /work/pypi/Packages/
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

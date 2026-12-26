@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,135 +3197,53 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="mapreduce-相关">mapreduce 相关</h1>
-<h2 id="一例1">一、例1</h2>
-<p><a href="https://www.cnblogs.com/kaituorensheng/p/3826114.html" target="_blank">https://www.cnblogs.com/kaituorensheng/p/3826114.html</a></p>
-<blockquote>
-<p>python利用streaming编写mapreducer程序</p>
-</blockquote>
-<h5 id="1先编写一个mappy">1、先编写一个map.py</h5>
-<pre><code># coding: utf8
+                                <h1 id="hadoop-streaming-与-python-mapreduce">Hadoop Streaming 与 Python MapReduce</h1>
+<p>把词频统计和电影筛选放在同一条流水线中。Mapper 负责把每条记录变成键和值，排序把相同的键排到一起，Reducer 再按键求和。先在本地验证，两个脚本都从标准输入读取数据。</p>
+<h2 id="mapperpy">mapper.py</h2>
+<p>默认按空白分词，区分大小写，标点保留。指定 <code>film</code> 时仅比较分号前的片名，这个例子假定字段里没有带引号的分号。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> sys
 
-import sys
-
-for line in sys.stdin:
-   line = line.strip()
-   film_d = line.split(";")
-   print(film_d[0])
+film_mode = sys.<span class="hljs-property">arg</span>v[<span class="hljs-number">1</span>:] == [<span class="hljs-string">"film"</span>]
+<span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.<span class="hljs-property">stdin</span>:
+    <span class="hljs-keyword">if</span> film_mode:
+        title = line.<span class="hljs-title function_ invoke__">partition</span>(<span class="hljs-string">";"</span>)[<span class="hljs-number">0</span>].<span class="hljs-title function_ invoke__">strip</span>()
+        <span class="hljs-keyword">if</span> title == <span class="hljs-string">"惊天魔盗团2"</span>:
+            <span class="hljs-built_in">print</span>(title, <span class="hljs-number">1</span>, sep=<span class="hljs-string">"\t"</span>)
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">for</span> word <span class="hljs-keyword">in</span> line.<span class="hljs-title function_ invoke__">split</span>():
+            <span class="hljs-built_in">print</span>(word, <span class="hljs-number">1</span>, sep=<span class="hljs-string">"\t"</span>)
 </code></pre>
-<h5 id="2再编写一个redpy">2、再编写一个red.py：</h5>
-<pre><code># coding: utf8
+<h2 id="reducerpy">reducer.py</h2>
+<p><code>itertools.groupby</code> 只会合并连续的同名键。直接把 Mapper 的输出传过来可能得到多行相同的单词。这里用制表符分隔键和值，便于保留片名中的空格。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> groupby
+<span class="hljs-keyword">from</span> operator <span class="hljs-keyword">import</span> itemgetter
 
-import sys
-
-cur_film = "惊天魔盗团2"
-cur_count = 0
-for line in sys.stdin:
-    if cur_film  in line:
-        cur_count  += 1
-print('%s总共出现了，%s次。' % ( cur_film,cur_count))
+rows = (line.<span class="hljs-title function_ invoke__">rstrip</span>(<span class="hljs-string">"\n"</span>).<span class="hljs-title function_ invoke__">split</span>(<span class="hljs-string">"\t"</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> line <span class="hljs-keyword">in</span> sys.<span class="hljs-property">stdin</span>)
+<span class="hljs-keyword">for</span> key, group <span class="hljs-keyword">in</span> groupby(rows, key=itemgetter(<span class="hljs-number">0</span>)):
+    <span class="hljs-built_in">print</span>(key, <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">int</span>(value) <span class="hljs-keyword">for</span> _, value <span class="hljs-keyword">in</span> group), sep=<span class="hljs-string">"\t"</span>)
 </code></pre>
-<h5 id="3运行程序">3、运行程序：</h5>
-<pre><code>1）数据上传
-• Hdfs dfs –put ~/dat0203_1.log input/
+<h2 id="本地核对结果">本地核对结果</h2>
+<p>把上面的代码分别存为同名脚本。在 Bash 中执行下面两条管道，<code>sort</code> 用于模拟集群的排序阶段。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">printf</span> <span class="hljs-string">'hello\nhello world\nworld hi\nhi world\n'</span> |
+  python3 mapper.py | LC_ALL=C <span class="hljs-built_in">sort</span> | python3 reducer.py
 
-2）修改文件属性
-• chmod 777 map.py
-• chmod 777 red.py
-
-3）开始运行
-Hadoop jar /usr/local/hadoop/share/hadoop/tools/lib/hadoopstreaming-2.7.1.jar
-–file ~/map.py –mapper ~/map.py
-–file ~/red.py –reducer ~/red.py –input input –output
-output
+<span class="hljs-built_in">printf</span> <span class="hljs-string">'惊天魔盗团2;2016\n其他;2015\n惊天魔盗团2;2016\n'</span> |
+  python3 mapper.py film | LC_ALL=C <span class="hljs-built_in">sort</span> | python3 reducer.py
 </code></pre>
-<h2 id="二例2">二、例2</h2>
-<h5 id="1mapperpy">1、mapper.py</h5>
-<pre><code>#!/usr/bin/python
-# -*- coding: utf-8 -*-
- 
-import sys
-
-# input comes from STDIN (standard input)
-for line in sys.stdin:
-   # remove leading and trailing whitespace
-   line = line.strip()
-   # split the line into words
-   words = line.split()
-   # increase counters
-   for word in words:
-       # write the results to STDOUT (standard output);
-       # what we output here will be the input for the
-       # Reduce step, i.e. the input for reducer.py
-       #
-       # tab-delimited; the trivial word count is 1
-       print '%s\t%s' % (word, 1)
+<p>第一组应得到 <code>hello = 2</code>、<code>hi = 2</code>、<code>world = 3</code>。第二组只输出 <code>惊天魔盗团2</code>，计数为 <code>2</code>。空输入应没有输出。</p>
+<h2 id="提交到-hadoop">提交到 Hadoop</h2>
+<p>下面沿用 Hadoop 2.7.3 的目录。先确认实际 JAR 文件名、各节点的 Python 3 环境和 HDFS 输入路径。输出目录必须尚不存在，重复试验时换一个目录名。</p>
+<pre><code class="lang-bash">hadoop jar <span class="hljs-string">"<span class="hljs-variable">$HADOOP_HOME</span>/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar"</span> \
+  <span class="hljs-attr">-files</span> mapper.py,reducer.py \
+  <span class="hljs-attr">-mapper</span> <span class="hljs-string">"python3 mapper.py"</span> \
+  <span class="hljs-attr">-reducer</span> <span class="hljs-string">"python3 reducer.py"</span> \
+  <span class="hljs-attr">-input</span> /data/input \
+  <span class="hljs-attr">-output</span> /data/wordcount-01
+hdfs dfs <span class="hljs-attr">-cat</span> <span class="hljs-string">'/data/wordcount-01/part-*'</span>
 </code></pre>
-<h5 id="2recuderpy">2、recuder.py</h5>
-<pre><code>#!/usr/bin/python
-# -*- coding: utf-8 -*-
-
-from operator import itemgetter
-import sys
-
-current_word = None
-current_count = 0
-word = None
-
-# input comes from STDIN
-for line in sys.stdin:
-   # remove leading and trailing whitespace
-   line = line.strip()
-
-   # parse the input we got from mapper.py
-   word, count = line.split('\t', 1)
-
-   # convert count (currently a string) to int
-   try:
-       count = int(count)
-   except ValueError:
-       # count was not a number, so silently
-       # ignore/discard this line
-       continue
-
-   # this IF-switch only works because Hadoop sorts map output
-   # by key (here: word) before it is passed to the reducer
-   if current_word == word:
-       current_count += count
-   else:
-       if current_word:
-           # write result to STDOUT
-           print '%s\t%s' % (current_word, current_count)
-       current_count = count
-       current_word = word
-
-# do not forget to output the last word if needed!
-if current_word == word:
-   print '%s\t%s' % (current_word, current_count)
-</code></pre>
-<h5 id="3testtxt">3、test.txt</h5>
-<pre><code>hello
-hello world
-world hi
-hi world
-</code></pre>
-<h5 id="4运行程序">4、运行程序</h5>
-<pre><code>chmod 777 mapper.py
-chmod 777 reducer.py
-
-ls /
-
-root@hadoop1:~# ls
-mapper.py  reducer.py  test.txt
-
-hdfs dfs -put test.txt /
-
-hadoop jar /opt/hadoop-2.7.3/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar ©¦
- -file mapper.py -mapper mapper.py  -file reducer.py -reducer reducer.py -input /test.txt -outp©¦
-ut /output
-
-hdfs dfs -cat /output/*
-</code></pre>
+<p>统计电影时将 Mapper 命令改为 <code>python3 mapper.py film</code>，同时换成对应的数据目录。排查时把日志写到 <code>sys.stderr</code>，标准输出中的日志也会被当作数据处理。</p>
+<p>参阅 <a href="https://hadoop.apache.org/docs/stable/hadoop-streaming/HadoopStreaming.html" target="_blank">Hadoop Streaming 手册</a> 和 <a href="https://www.cnblogs.com/kaituorensheng/p/3826114.html" target="_blank">原始示例</a>。</p>
 
                                 
                                 </section>
@@ -3367,7 +3285,7 @@ hdfs dfs -cat /output/*
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"mapreduce","level":"1.22.5","depth":2,"next":{"title":"pyhdfs","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"previous":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/mapreduce.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"mapreduce","level":"1.22.5","depth":2,"next":{"title":"pyhdfs","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"previous":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/mapreduce.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3398,7 +3316,7 @@ hdfs dfs -cat /output/*
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

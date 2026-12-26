@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,34 +3198,35 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="iscsi-相关">iscsi 相关</h1>
+<p>服务端导出 LUN，客户端登录目标后会出现新的块设备。用 <code>iscsiadm -m session</code> 与 <code>lsblk -f</code> 对照设备标识。已有文件系统的 LUN 不要重新格式化，普通文件系统也不应由多台主机同时读写挂载。</p>
 <h2 id="一服务端">一、服务端</h2>
-<h5 id="1安装">1、安装</h5>
+<h3 id="1安装">1、安装</h3>
 <pre><code>yum -y install targetcli
 systemctl start target
 systemctl enable target
 </code></pre>
-<h5 id="2create-a-backstore">2、Create a Backstore</h5>
+<h3 id="2create-a-backstore">2、Create a Backstore</h3>
 <pre><code>targetcli
 /backstores/fileio create file1 /tmp/disk1.img 200M write_back=false
 /backstores/block create name=block_backend dev=/dev/sdb
 /backstores/pscsi/ create name=pscsi_backend dev=/dev/sr0
 /backstores/ramdisk/ create name=rd_backend size=1GB
 </code></pre>
-<h5 id="3create-an-iscsi-target">3、Create an iSCSI Target</h5>
+<h3 id="3create-an-iscsi-target">3、Create an iSCSI Target</h3>
 <pre><code>targetcli
 iscsi/
 create //create iqn.2006-04.com.example:444
 </code></pre>
-<h5 id="4configure-an-iscsi-portal">4、Configure an iSCSI Portal</h5>
+<h3 id="4configure-an-iscsi-portal">4、Configure an iSCSI Portal</h3>
 <pre><code>iqn.2006-04.example:444/tpg1/
 portals/ create
 portals/ create 192.168.122.137
 </code></pre>
-<h5 id="5-configure-acls">5、 Configure ACLs</h5>
+<h3 id="5-configure-acls">5、 Configure ACLs</h3>
 <pre><code>/iscsi/iqn.20...mple:444/tpg1&gt; acls/
 create iqn.2006-04.com.example.foo:888
 </code></pre>
-<h5 id="6configure-luns">6、Configure LUNs</h5>
+<h3 id="6configure-luns">6、Configure LUNs</h3>
 <pre><code>luns/ create /backstores/ramdisk/rd_backend 
 /iscsi/iqn.2016-02.local.itzgeek.server:disk1/tpg1/
 set attribute generate_node_acls=1
@@ -3233,15 +3234,15 @@ set attribute authentication=0
 clearconfig confirm=True
 </code></pre>
 <h2 id="二客户端">二、客户端</h2>
-<h5 id="1安装客户端在需要连接iscsi的主机中操作">1、安装客户端（在需要连接iscsi的主机中操作）</h5>
+<h3 id="1安装客户端在需要连接iscsi的主机中操作">1、安装客户端（在需要连接iscsi的主机中操作）</h3>
 <pre><code>yum -y install iscsi-initiator-utils
 </code></pre>
-<h5 id="2设置授权客户端的iqn编辑etciscsiinitiatornameiscsi要和服务端提供iscsi的服务器acls配置一致">2、设置授权客户端的iqn，编辑/etc/iscsi/initiatorname.iscsi要和服务端（提供iscsi的服务器）acls配置一致</h5>
+<h3 id="2设置授权客户端的iqn编辑etciscsiinitiatornameiscsi要和服务端提供iscsi的服务器acls配置一致">2、设置授权客户端的iqn，编辑/etc/iscsi/initiatorname.iscsi要和服务端（提供iscsi的服务器）acls配置一致</h3>
 <pre><code>vim /etc/iscsi/initiatorname.iscsi
 InitiatorName=iqn.2003-01.org.linux-iscsi.hl.x8664:sn.18da323b85e7
 systemctl restart iscsid
 </code></pre>
-<h5 id="3发现并登陆iscsi服务器-t-senbtargets表示发布的target我这上面缩写为-t-st选项-p-ipport--用来指定服务器ip地址-m-node选项表示管理目标节点选项-l表示登录连接--login-也可以">3、发现并登陆iscsi服务器-t senbtargets”表示发布的target（我这上面缩写为“-t st”），选项“-p ”ip：port  用来指定服务器IP地址。“-m node”选项表示管理目标节点，选项“-l”表示登录连接（--login 也可以）</h5>
+<h3 id="3发现并登陆iscsi服务器-t-senbtargets表示发布的target我这上面缩写为-t-st选项-p-ipport--用来指定服务器ip地址-m-node选项表示管理目标节点选项-l表示登录连接--login-也可以">3、发现并登陆iscsi服务器-t senbtargets”表示发布的target（我这上面缩写为“-t st”），选项“-p ”ip：port  用来指定服务器IP地址。“-m node”选项表示管理目标节点，选项“-l”表示登录连接（--login 也可以）</h3>
 <pre><code>iscsiadm -m discovery -t st -p 192.168.21.33 -l
 lsblk
 blkid
@@ -3250,7 +3251,7 @@ iscsiadm -m node -U all
 Optionally, set auto_cd_after_create to false to prevent targetcli from automatically changing object contexts after the creation of a new object:
 set global auto_add_mapped_luns=false
 </code></pre>
-<h5 id="4设置开机自动登录">4、设置开机自动登录</h5>
+<h3 id="4设置开机自动登录">4、设置开机自动登录</h3>
 <pre><code>sudo iscsiadm -m node -o update -n node.startup -v automatic 
 </code></pre>
 
@@ -3294,7 +3295,7 @@ set global auto_add_mapped_luns=false
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"iscsi","level":"1.17.6","depth":2,"next":{"title":"LVM 逻辑卷","level":"1.17.7","depth":2,"path":"notes/linux/lvm.md","ref":"notes/linux/lvm.md","articles":[]},"previous":{"title":"minio","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/iscsi.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"iscsi","level":"1.17.6","depth":2,"next":{"title":"LVM 逻辑卷","level":"1.17.7","depth":2,"path":"notes/linux/lvm.md","ref":"notes/linux/lvm.md","articles":[]},"previous":{"title":"minio","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/iscsi.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3325,7 +3326,7 @@ set global auto_add_mapped_luns=false
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

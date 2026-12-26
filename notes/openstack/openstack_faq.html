@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,9 +3198,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="openstack中遇到的问题">openstack中遇到的问题</h1>
+<p>定位故障时保存时间、项目、资源 UUID 与请求 ID，按同一次请求对照 API、调度和后端服务日志。下文的补丁和缺陷链接对应历史版本，应用前要核实当前发行版是否已包含修复。</p>
 <p>[TOC]</p>
 <h2 id="一配置ceilometer采集间隔">一、配置ceilometer采集间隔</h2>
-<h5 id="ceilometer相关配置">ceilometer相关配置</h5>
+<h3 id="ceilometer相关配置">ceilometer相关配置</h3>
 <pre><code>1、修改ceilometer采集数据时间间隔。
 sed -i '/^-\ interval: /c -\ interval:\ 60' /etc/kolla/ceilometer-compute/polling.yaml
 
@@ -3209,7 +3210,7 @@ docker restart ceilometer_compute
 2、使用配置在重新部署kolla时依然生效。
 cp /etc/kolla/ceilometer-compute/polling.yaml /etc/kolla/config/
 </code></pre>
-<h5 id="gnocchi相关配置">gnocchi相关配置</h5>
+<h3 id="gnocchi相关配置">gnocchi相关配置</h3>
 <pre><code>将基于low策略的metric更改基于medium：
 1，删除原有 policy-rule 。
 gnocchi archive-policy-rule delete default
@@ -3219,13 +3220,15 @@ gnocchi archive-policy-rule create -a medium -m "*" default
 3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。
 for i in `gnocchi metric list -c id -f value`; do gnocchi metric delete $i; done
 </code></pre>
-<h5 id="gnocchi相关配置-1">gnocchi相关配置</h5>
+<h3 id="gnocchi相关配置-1">gnocchi相关配置</h3>
 <pre><code>gnocchi archive-policy create -d granularity:0:03:00,points:3360 &lt;POLICY-NAME&gt;
 granularity为时间频率
 points为 保存周期/时间频率
 </code></pre>
 <h2 id="二ceph-bug虚拟机异常关机之后启动失败">二、ceph bug，虚拟机异常关机之后启动失败</h2>
-<h6 id="由于-ceph版本过新虚拟机异常关机之后导致启动失败需要手动配置一下-capsbug地址httpsbugslaunchpadnetkolla-ansiblebug1760065-">由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：<a href="https://bugs.launchpad.net/kolla-ansible/+bug/1760065" target="_blank">https://bugs.launchpad.net/kolla-ansible/+bug/1760065</a> 。</h6>
+<blockquote>
+<p>由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：<a href="https://bugs.launchpad.net/kolla-ansible/+bug/1760065" target="_blank">https://bugs.launchpad.net/kolla-ansible/+bug/1760065</a> 。</p>
+</blockquote>
 <pre><code>1、配置完成需要重启 osd, 首先将 osd 标记为 unout。
 # docker exec ceph_mon ceph osd set noout
 
@@ -3269,9 +3272,15 @@ noout is set
 6、如要重新部署或者更新组件需参照上面步骤，将“osd blacklist”权限移除。
 </code></pre>
 <h2 id="三neutron-ovs-导致cpu占用过高的问题">三、neutron ovs 导致CPU占用过高的问题</h2>
-<h6 id="查看进程openvswith-agent-cpu利用率一直100">查看进程,openvswith agent CPU利用率,一直100%</h6>
-<h6 id="bughttpsbugslaunchpadnetneutronbug1750777">bug:<a href="https://bugs.launchpad.net/neutron/+bug/1750777" target="_blank">https://bugs.launchpad.net/neutron/+bug/1750777</a></h6>
-<h6 id="commit">commit：</h6>
+<blockquote>
+<p>查看进程,Open vSwitch agent CPU利用率,一直100%</p>
+</blockquote>
+<blockquote>
+<p>bug:<a href="https://bugs.launchpad.net/neutron/+bug/1750777" target="_blank">https://bugs.launchpad.net/neutron/+bug/1750777</a></p>
+</blockquote>
+<blockquote>
+<p>commit：</p>
+</blockquote>
 <ul>
 <li>"Do not start conntrack worker thread from <strong>init</strong>"<ul>
 <li><a href="https://opendev.org/openstack/neutron/commit/4c8b97eca32c9c2beadf95fef14ed5b7d8981c5a" target="_blank">https://opendev.org/openstack/neutron/commit/4c8b97eca32c9c2beadf95fef14ed5b7d8981c5a</a></li>
@@ -3287,10 +3296,18 @@ noout is set
 update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9924-493e-a6c5-c4df5a8fd643';
 </code></pre>
 <h2 id="五虚拟机在线迁移失败">五、虚拟机在线迁移失败</h2>
-<h6 id="error--live-migration-failure-ascii-codec-cant-encode-characters-in-position-251-252">error : "Live Migration failure: 'ascii' codec can't encode characters in position 251-252“</h6>
-<h6 id="bughttpsbugslaunchpadnetnovabug1768807">bug：<a href="https://bugs.launchpad.net/nova/+bug/1768807" target="_blank">https://bugs.launchpad.net/nova/+bug/1768807</a></h6>
-<h6 id="commithandle-unicode-characters-in-migration-params">commit:Handle unicode characters in migration params</h6>
-<h6 id="原因如下">原因如下：</h6>
+<blockquote>
+<p>error : "Live Migration failure: 'ascii' codec can't encode characters in position 251-252“</p>
+</blockquote>
+<blockquote>
+<p>bug：<a href="https://bugs.launchpad.net/nova/+bug/1768807" target="_blank">https://bugs.launchpad.net/nova/+bug/1768807</a></p>
+</blockquote>
+<blockquote>
+<p>commit:Handle unicode characters in migration params</p>
+</blockquote>
+<blockquote>
+<p>原因如下：</p>
+</blockquote>
 <pre><code>                if six.PY2:
 -                    params = {key: str(value) if isinstance(value, unicode)
 -                                              else value
@@ -3300,25 +3317,33 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 
                 self._domain.migrateToURI3(
 </code></pre>
-<h2 id="六ceph间隙失败导致imagenotfound">六、ceph间隙失败导致"ImageNotFound"</h2>
-<h6 id="errorceph-job-fails-intermittently-with-imagenotfound-errno-2-error-opening-image-volume-ac0586ce-26c6-4e04-a4d6-78a941a93ad7-at-snapshot-none">error:'ceph job fails intermittently with "ImageNotFound: [errno 2] error opening image volume-ac0586ce-26c6-4e04-a4d6-78a941a93ad7 at snapshot None"'</h6>
-<h6 id="bug-httpsbugslaunchpadnetcinderbug1765845">bug: <a href="https://bugs.launchpad.net/cinder/+bug/1765845" target="_blank">https://bugs.launchpad.net/cinder/+bug/1765845</a></h6>
-<h6 id="commithandle-imagenotfound-exception-in-_get_usage_info-correctly">commit:Handle ImageNotFound exception in _get_usage_info correctly</h6>
+<h2 id="六ceph-间歇性失败导致imagenotfound">六、Ceph 间歇性失败导致"ImageNotFound"</h2>
+<blockquote>
+<p>error:'ceph job fails intermittently with "ImageNotFound: [errno 2] error opening image volume-ac0586ce-26c6-4e04-a4d6-78a941a93ad7 at snapshot None"'</p>
+</blockquote>
+<blockquote>
+<p>bug: <a href="https://bugs.launchpad.net/cinder/+bug/1765845" target="_blank">https://bugs.launchpad.net/cinder/+bug/1765845</a></p>
+</blockquote>
+<blockquote>
+<p>commit:Handle ImageNotFound exception in _get_usage_info correctly</p>
+</blockquote>
 <ul>
 <li><a href="https://opendev.org/openstack/cinder/commit/3cc8cbdee7c98e1fcf41bb27d81e34fef3a2d032" target="_blank">https://opendev.org/openstack/cinder/commit/3cc8cbdee7c98e1fcf41bb27d81e34fef3a2d032</a></li>
 </ul>
 <h2 id="七ceilometer内存监控不准确">七、ceilometer内存监控不准确</h2>
-<h6 id="commitinspector-memory-use-usable-of-memorystats-if-available">commit：inspector: memory: use usable of memoryStats if available</h6>
+<blockquote>
+<p>commit：inspector: memory: use usable of memoryStats if available</p>
+</blockquote>
 <ul>
 <li><a href="https://github.com/openstack/ceilometer/commit/2dee485da7a6f2cdf96525fabc18a8c27c8be570" target="_blank">https://github.com/openstack/ceilometer/commit/2dee485da7a6f2cdf96525fabc18a8c27c8be570</a></li>
 </ul>
 <h2 id="八镜像验证问题">八、镜像验证问题</h2>
-<h6 id="问题描述通过volume创建镜像镜像的元数据中会多一个signature_verifiedfalse-并且使用该镜像创建虚拟机会失败">问题描述：通过volume创建镜像，镜像的元数据中会多一个signature_verified=False, 并且使用该镜像创建虚拟机会失败。</h6>
+<blockquote>
+<p>问题描述：通过volume创建镜像，镜像的元数据中会多一个signature_verified=False, 并且使用该镜像创建虚拟机会失败。</p>
+</blockquote>
 <p><a href="https://specs.openstack.org/openstack/cinder-specs/specs/rocky/support-image-signature-verification.html" target="_blank">Support Image Signature Verification</a></p>
 <p><a href="https://docs.openstack.org/cinder/train/configuration/block-storage/samples/cinder.conf.html" target="_blank">cinder.conf</a></p>
-<h6 id="解决方式1删除镜像元数据中的signature_verified2修改cinder的配置文件-verify_glance_signatures-默认是enabled">解决方式，1、删除镜像元数据中的signature_verified。2、修改cinder的配置文件 verify_glance_signatures 默认是enabled。</h6>
-<pre><code>verify_glance_signatures=disabled
-</code></pre>
+<p>核对卷来源、镜像签名与验证日志，检查当前版本的 Cinder 配置及其信任链。原案例涉及验证失败，直接删除元数据或关闭全局签名校验会掩盖原因，不应作为常规修复。</p>
 <h2 id="九cinder-配置">九、cinder 配置</h2>
 <blockquote>
 <p>cinder.conf</p>
@@ -3444,7 +3469,7 @@ junior_member 实际权限参考
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"next":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"previous":{"title":"OpenStack","level":"1.19.1","depth":2,"path":"notes/openstack/openstack.md","ref":"notes/openstack/openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_faq.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"next":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"previous":{"title":"OpenStack","level":"1.19.1","depth":2,"path":"notes/openstack/openstack.md","ref":"notes/openstack/openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_faq.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3475,7 +3500,7 @@ junior_member 实际权限参考
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

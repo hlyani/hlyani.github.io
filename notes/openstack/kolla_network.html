@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,22 +3197,58 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="kolla网络规划">kolla网络规划</h1>
-<pre><code>kolla_internal_vip_address: "192.168.110.10"
-kolla_external_vip_address: "192.168.21.10"
-network_interface: "em1"
-kolla_external_vip_interface: "em2"
-#api_interface: "{{ network_interface }}"
-#storage_interface: "{{ network_interface }}"
-#cluster_interface: "{{ network_interface }}"
-#tunnel_interface: "{{ network_interface }}"
-#dns_interface: "{{ network_interface }}"
-neutron_external_interface: "em3"
-
-em1：管理网网卡（internel、存储。。。）
-em2：管理网外部网卡（public）
-em3：外网网卡（浮动ip等，up网卡，不用配置ip）
+                                <h1 id="kolla-网络规划">Kolla 网络规划</h1>
+<p>先用 <code>ip -br link</code> 和 <code>ip -br addr</code> 记录各节点的接口名称、链路状态和地址。下表是两种部署的对照，每列独立使用。bond 编号只在对应环境内有意义。</p>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>三网卡示例</th>
+<th>四组 bond 示例</th>
+<th>核对项</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>内部管理和 API</td>
+<td>em1</td>
+<td>bond0</td>
+<td>管理地址互通，内部 VIP 在同一网段</td>
+</tr>
+<tr>
+<td>对外 API</td>
+<td>em2</td>
+<td>bond1</td>
+<td>外部 VIP 所在网段与客户端路由一致</td>
+</tr>
+<tr>
+<td>Neutron 外部网络</td>
+<td>em3</td>
+<td>bond2</td>
+<td>示例使用专用上联，链路启用，接口不承载宿主管理地址</td>
+</tr>
+<tr>
+<td>存储与隧道</td>
+<td>复用 em1</td>
+<td>bond3</td>
+<td>分离后要显式设置相应接口，检查 MTU</td>
+</tr>
+</tbody></table>
+<h2 id="三网卡对应的-globalsyml">三网卡对应的 globals.yml</h2>
+<pre><code class="lang-yaml"><span class="hljs-attr">kolla_internal_vip_address:</span> <span class="hljs-string">"192.168.110.10"</span>
+<span class="hljs-attr">kolla_external_vip_address:</span> <span class="hljs-string">"192.168.21.10"</span>
+<span class="hljs-attr">network_interface:</span> <span class="hljs-string">"em1"</span>
+<span class="hljs-attr">kolla_external_vip_interface:</span> <span class="hljs-string">"em2"</span>
+<span class="hljs-comment">#api_interface: "{{ network_interface }}"</span>
+<span class="hljs-comment">#storage_interface: "{{ network_interface }}"</span>
+<span class="hljs-comment">#cluster_interface: "{{ network_interface }}"</span>
+<span class="hljs-comment">#tunnel_interface: "{{ network_interface }}"</span>
+<span class="hljs-comment">#dns_interface: "{{ network_interface }}"</span>
+<span class="hljs-attr">neutron_external_interface:</span> <span class="hljs-string">"em3"</span>
 </code></pre>
+<p>注释行只是原环境的默认值示意。使用独立存储网时，分别核对 <code>storage_interface</code>、<code>cluster_interface</code> 和 <code>tunnel_interface</code>。内部和外部 VIP 必须预留，不能与节点地址或 DHCP 池冲突。</p>
+<h2 id="切换前检查">切换前检查</h2>
+<p>用 <code>ip route get 管理端地址</code> 查回程接口。若管理连接经过计划交给 Neutron 的接口，先调整网络规划，避免远程操作中断。接口映射核实后回到<a href="kolla_deploy.html">Kolla 部署流程</a>。</p>
+<p><a href="https://docs.openstack.org/kolla-ansible/latest/reference/networking/neutron.html" target="_blank">Kolla Ansible 网络接口说明</a></p>
 
                                 
                                 </section>
@@ -3254,7 +3290,7 @@ em3：外网网卡（浮动ip等，up网卡，不用配置ip）
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"next":{"title":"Kolla 部署","level":"1.19.4","depth":2,"path":"notes/openstack/kolla_deploy.md","ref":"notes/openstack/kolla_deploy.md","articles":[]},"previous":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_network.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"next":{"title":"Kolla 部署","level":"1.19.4","depth":2,"path":"notes/openstack/kolla_deploy.md","ref":"notes/openstack/kolla_deploy.md","articles":[]},"previous":{"title":"OpenStack 中遇到的问题","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_network.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3285,7 +3321,7 @@ em3：外网网卡（浮动ip等，up网卡，不用配置ip）
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

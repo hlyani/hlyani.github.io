@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,8 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="vim-常用命令">Vim 常用命令</h1>
-<h5 id="1set">1、set</h5>
+<p>遇到设置没有生效，执行 <code>:verbose set tabstop?</code> 可同时查看缩进值和最后设置它的文件。定位快捷键冲突时，将命令换成 <code>:verbose nmap 按键</code>。</p>
+<h2 id="1set">1、set</h2>
 <pre><code>忽略大小写查找
 :set ignorecase
 :set noignorecase
@@ -3211,7 +3212,7 @@
 :w ++enc=gbk，不管当前文件什么编码，把它转存成gbk编码。
 :set fenc或:set fileencoding，查看当前文件的编码。
 </code></pre>
-<h5 id="2快捷键">2、快捷键</h5>
+<h2 id="2快捷键">2、快捷键</h2>
 <pre><code>w 光标移动向后一个单词，单词首，2w向后两个
 e 光标移动向后一个单词，单词尾,2e
 ge 和e相反，向前
@@ -3237,31 +3238,31 @@ dd 删除当前行
 dj 删除上一行
 dk 删除下一行
 </code></pre>
-<h5 id="3执行shell">3、执行shell</h5>
+<h2 id="3执行shell">3、执行shell</h2>
 <pre><code>:!command
 :!ls 列出当前目录下文件
 :!perl -c script.pl 检查perl脚本语法，可以不用退出vim，非常方便。
 :!perl script.pl 执行perl脚本，可以不用退出vim，非常方便。
 :suspend或Ctrl - Z 挂起vim，回到shell，按fg可以返回vim。
 </code></pre>
-<h5 id="4注释命令">4、注释命令</h5>
+<h2 id="4注释命令">4、注释命令</h2>
 <pre><code>3,5 s/^/#/g 注释第3-5行
 3,5 s/^#//g 解除3-5行的注释
 1,$ s/^/#/g 注释整个文档。
 :%s/^/#/g 注释整个文档，此法更快。
 </code></pre>
-<h5 id="5宏">5、宏</h5>
+<h2 id="5宏">5、宏</h2>
 <pre><code>. 重复上一个编辑动作
 qa 开始录制宏a（键盘操作记录）
 q 停止录制
 @a 播放宏a
 </code></pre>
-<h5 id="6文件加解密">6、文件加解密</h5>
+<h2 id="6文件加解密">6、文件加解密</h2>
 <pre><code>vim -x file 开始编辑一个加密的文件。
 :X 为当前文件设置密码。
 :set key= 去除文件的密码。
 </code></pre>
-<h5 id="7常用配置">7、常用配置</h5>
+<h2 id="7常用配置">7、常用配置</h2>
 <pre><code>vim ~/.vimrc
 
 set nobackup
@@ -3309,7 +3310,7 @@ set nowritebackup
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Vim 常用命令","level":"1.7.5","depth":2,"next":{"title":"性能测试工具","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"previous":{"title":"yq","level":"1.7.4","depth":2,"path":"notes/linux/yq.md","ref":"notes/linux/yq.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/vim.md","mtime":"2026-12-26T03:44:43.308Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Vim 常用命令","level":"1.7.5","depth":2,"next":{"title":"性能测试工具","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"previous":{"title":"yq","level":"1.7.4","depth":2,"path":"notes/linux/yq.md","ref":"notes/linux/yq.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/vim.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3340,7 +3341,7 @@ set nowritebackup
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,18 +3197,16 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="linux-u盘占用">Linux U盘占用</h1>
-<h5 id="强制解除u盘占用">强制解除U盘占用</h5>
-<pre><code>multipath -ll
-
-/etc/multipath.conf
-
-blacklist {
-        devnode "^sd[a-z]"
-}
-
-systemctl restart multipathd.service
+                                <h1 id="linux-u-盘与挂载点占用排查">Linux U 盘与挂载点占用排查</h1>
+<p>先区分“卸载时忙”和“设备被多路径服务接管”。前者要找出使用文件系统的进程，后者要核对设备身份。</p>
+<h2 id="找到挂载点和占用者">找到挂载点和占用者</h2>
+<pre><code class="lang-bash">lsblk <span class="hljs-attr">-o</span> NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL,SERIAL
+findmnt <span class="hljs-attr">--mountpoint</span> /mnt/usb
+fuser <span class="hljs-attr">-vm</span> /mnt/usb
 </code></pre>
+<p>把 <code>/mnt/usb</code> 换成实际路径。若 <code>findmnt</code> 没有返回匹配项，先纠正路径。查看进程的工作目录、打开的文件以及子挂载点，退出相关终端目录，等待写入完成。正常卸载后，确认该挂载点已从 <code>findmnt</code> 输出消失。</p>
+<h2 id="设备仍被映射">设备仍被映射</h2>
+<p>已启用 multipath 的主机上，用 <code>multipath -ll</code> 对照 WWID 与设备路径。旧配置中的 <code>^sd[a-z]</code> 会匹配大量磁盘，可能连存储业务盘也一起排除。只有在确认该设备应由本机单独管理后才评估精确例外，并先保存原配置和路径状态。</p>
 
                                 
                                 </section>
@@ -3250,7 +3248,7 @@ systemctl restart multipathd.service
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"next":{"title":"dd","level":"1.9.12","depth":2,"path":"notes/linux/dd.md","ref":"notes/linux/dd.md","articles":[]},"previous":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_u.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"next":{"title":"dd","level":"1.9.12","depth":2,"path":"notes/linux/dd.md","ref":"notes/linux/dd.md","articles":[]},"previous":{"title":"CentOS iso 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_u.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3281,7 +3279,7 @@ systemctl restart multipathd.service
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

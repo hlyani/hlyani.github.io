@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3199,15 +3199,15 @@
                                 
                                 <h1 id="apidoc-相关">apidoc 相关</h1>
 <p><a href="https://apidocjs.com/" target="_blank">https://apidocjs.com/</a></p>
-<h5 id="1安装-nodejs">1、安装 nodejs</h5>
-<p>略</p>
-<h5 id="2安装-apidoc">2、安装 apidoc</h5>
+<h2 id="1确认-nodejs-环境">1、确认 Node.js 环境</h2>
+<p>参照<a href="../nodejs.html">Node.js 与 npm 安装</a>配置运行环境。在生成文档的同一终端执行 <code>node -v</code> 和 <code>npm -v</code>，记录所用版本。</p>
+<h2 id="2安装-apidoc">2、安装 apidoc</h2>
 <pre><code>npm install apidoc -g
 </code></pre>
-<h5 id="3将-npm-bin-目录写入环境变量">3、将 npm bin 目录，写入环境变量</h5>
+<h2 id="3将-npm-bin-目录写入环境变量">3、将 npm bin 目录，写入环境变量</h2>
 <pre><code>echo -e "export PATH=$(npm prefix -g)/bin:$PATH" &gt;&gt; ~/.bashrc &amp;&amp; source ~/.bashrc
 </code></pre>
-<h5 id="4在项目目录创建-apidocapi">4、在项目目录创建 apidoc.api</h5>
+<h2 id="4在项目目录创建-apidocapi">4、在项目目录创建 apidoc.api</h2>
 <pre><code>cat apidoc.json 
 {
   "name": "libvirtapi",
@@ -3217,7 +3217,7 @@
   "url" : "http://YOUR_IP:8778"
 }
 </code></pre>
-<h5 id="5请求方法后面写上注释">5、请求方法后面写上注释</h5>
+<h2 id="5请求方法后面写上注释">5、请求方法后面写上注释</h2>
 <pre><code>def get(self, scene=None, cluster=None, path=None):
     """
     @api {get} /daovoid_api/{scene}/{cluster}/{resource} 请求资源列表
@@ -3256,7 +3256,7 @@
     }
     """
 </code></pre>
-<h5 id="6在项目目录执行以下命令生成文档">6、在项目目录执行以下命令，生成文档</h5>
+<h2 id="6在项目目录执行以下命令生成文档">6、在项目目录执行以下命令，生成文档</h2>
 <pre><code>apidoc -i ./ -o apidoc
 </code></pre>
 
@@ -3300,7 +3300,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"apidoc","level":"1.23.6","depth":2,"next":{"title":"stratos-ui","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"previous":{"title":"websocket","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/apidoc.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"apidoc","level":"1.23.6","depth":2,"next":{"title":"stratos-ui","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"previous":{"title":"websocket","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/apidoc.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3331,7 +3331,7 @@
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

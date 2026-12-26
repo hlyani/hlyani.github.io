@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,37 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="http-状态码">HTTP 状态码</h1>
-<p>​    HTTP状态码（HTTP Status Code）是用以表示网页服务器超文本传输协议响应状态的数字代码。这些状态码由RFC 2616规范定义，并得到其他多个规范的扩展。HTTP状态码由三位数字组成，第一个数字表示响应的类型，后两个数字表示具体的响应代码。根据HTTP协议的规定，状态码被分为五个类别，每个类别都有特定的含义：</p>
+<p>HTTP 响应状态码由三位数字组成，首位表示类别。完整清单和规范出处见 <a href="https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml" target="_blank">IANA 状态码注册表</a>。</p>
+<h2 id="排查接口响应">排查接口响应</h2>
+<table>
+<thead>
+<tr>
+<th>状态码</th>
+<th>首先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>301、302、307、308</td>
+<td>查看 <code>Location</code>，检查是否在两个地址之间循环跳转。307 和 308 保留原请求方法</td>
+</tr>
+<tr>
+<td>401、403</td>
+<td>401 先检查认证信息，403 再看访问策略和资源权限</td>
+</tr>
+<tr>
+<td>404、405</td>
+<td>分别核对路径和方法，405 可查看 <code>Allow</code></td>
+</tr>
+<tr>
+<td>429</td>
+<td>核对限流窗口，若有 <code>Retry-After</code> 则按提示等待</td>
+</tr>
+<tr>
+<td>502、503、504</td>
+<td>先区分上游响应异常、服务不可用和网关等待超时，再按请求 ID 对照日志</td>
+</tr>
+</tbody></table>
+<p>连接被拒绝或域名解析失败时，客户端可能根本没有收到 HTTP 响应。</p>
 <h2 id="1xx信息性状态码">1xx（信息性状态码）</h2>
 <p>表示请求已被接收，继续处理。这类状态码一般不会出现在浏览器的最终显示中，而是在通信过程中起到辅助作用。</p>
 <ul>
@@ -3206,8 +3236,10 @@
 <p>服务器已经接收到请求的一部分，客户端可以继续发送剩余的请求。服务器已接收到请求头，客户端可以继续发送请求体。</p>
 </li>
 <li><p>101（Switching Protocols 切换协议）</p>
-<p>服务器根据客户端的请求切换协议。例如，切换到更高级的HTTP/1.1协议。例如，从 HTTP/1.1 切换到 WebSocket。</p>
 </li>
+</ul>
+<p>服务器同意按请求切换协议，例如使用 HTTP/1.1 的 Upgrade 握手建立 WebSocket 连接。</p>
+<ul>
 <li><p>102（Processing 处理中，WebDAV 扩展）</p>
 <p>服务器已收到并正在处理请求，但尚未产生响应。</p>
 </li>
@@ -3469,7 +3501,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"HTTP 状态码","level":"1.7.7","depth":2,"next":{"title":"OpenCode、Claude Code 与 Codex","level":"1.8.1","depth":2,"path":"notes/ai/opencode.md","ref":"notes/ai/opencode.md","articles":[]},"previous":{"title":"性能测试工具","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/http_status_code.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"HTTP 状态码","level":"1.7.7","depth":2,"next":{"title":"OpenCode、Claude Code 与 Codex","level":"1.8.1","depth":2,"path":"notes/ai/opencode.md","ref":"notes/ai/opencode.md","articles":[]},"previous":{"title":"性能测试工具","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/http_status_code.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3500,7 +3532,7 @@
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

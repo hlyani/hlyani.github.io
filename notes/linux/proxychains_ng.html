@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,28 +3198,29 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="proxychains-ng-代理工具">proxychains-ng 代理工具</h1>
-<h5 id="1安装gitgcc">1、安装git、gcc</h5>
+<p>这里只记录旧版命令行代理环境。排查连接差异时，先确认程序是否有自己的代理设置，再核对进程继承的环境变量。避免在共享日志中记录含认证信息的代理地址。</p>
+<h2 id="1安装gitgcc">1、安装git、gcc</h2>
 <pre><code>yum -y install git gcc
 </code></pre>
-<h5 id="2下载源码">2、下载源码</h5>
+<h2 id="2下载源码">2、下载源码</h2>
 <pre><code>git clone https://github.com/rofl0r/proxychains-ng
 </code></pre>
-<h5 id="3生成配置文件">3、生成配置文件</h5>
+<h2 id="3生成配置文件">3、生成配置文件</h2>
 <pre><code>cd /root/proxychains-ng
 ./configure --prefix=/usr --sysconfdir=/etc
 </code></pre>
-<h5 id="4编译">4、编译</h5>
+<h2 id="4编译">4、编译</h2>
 <pre><code>make
 make install
 make install-config
 </code></pre>
-<h5 id="5修改配置文件-etcproxychainsconf">5、修改配置文件 /etc/proxychains.conf</h5>
+<h2 id="5修改配置文件-etcproxychainsconf">5、修改配置文件 /etc/proxychains.conf</h2>
 <pre><code>修改
 socks4  127.0.0.1 9050
 为
 socks5  192.168.21.81 1080
 </code></pre>
-<h5 id="6使用测试">6、使用、测试</h5>
+<h2 id="6使用测试">6、使用、测试</h2>
 <pre><code>proxychains4 curl www.google.com
 </code></pre>
 
@@ -3263,7 +3264,7 @@ socks5  192.168.21.81 1080
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"proxychains-ng 代理工具","level":"1.11.4","depth":2,"next":{"title":"ssr privoxy","level":"1.11.5","depth":2,"path":"notes/linux/ssr_privoxy.md","ref":"notes/linux/ssr_privoxy.md","articles":[]},"previous":{"title":"frp","level":"1.11.3","depth":2,"path":"notes/linux/frp.md","ref":"notes/linux/frp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/proxychains_ng.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"proxychains-ng 代理工具","level":"1.11.4","depth":2,"next":{"title":"ssr privoxy","level":"1.11.5","depth":2,"path":"notes/linux/ssr_privoxy.md","ref":"notes/linux/ssr_privoxy.md","articles":[]},"previous":{"title":"frp","level":"1.11.3","depth":2,"path":"notes/linux/frp.md","ref":"notes/linux/frp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/proxychains_ng.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3294,7 +3295,7 @@ socks5  192.168.21.81 1080
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

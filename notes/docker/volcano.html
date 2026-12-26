@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,16 +3198,17 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="volcano">Volcano</h1>
+<p>任务长期 Pending 时，依次核对 Pod 的调度器名称、队列注解、PodGroup 最小资源要求和队列剩余容量。权重与资源上限是不同约束，字段含义见 <a href="https://volcano.sh/en/docs/queue/" target="_blank">Volcano Queue</a>。</p>
 <p><a href="https://github.com/volcano-sh/volcano" target="_blank">https://github.com/volcano-sh/volcano</a></p>
 <p><a href="https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html" target="_blank">https://docs.otc.t-systems.com/cloud-container-engine/umn/add-ons/volcano_scheduler.html</a></p>
 <h2 id="一安装">一、安装</h2>
-<h6 id="1helm">1、helm</h6>
+<h3 id="1helm">1、helm</h3>
 <pre><code>helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
 helm repo update
 helm pull volcano-sh/volcano
 helm install volcano volcano-sh/volcano -n volcano-system --create-namespace
 </code></pre>
-<h6 id="2镜像">2、镜像</h6>
+<h3 id="2镜像">2、镜像</h3>
 <pre><code>volcanosh/vc-controller-manager:v1.9.0
 volcanosh/vc-webhook-manager:v1.9.0
 volcanosh/vc-scheduler:v1.9.0
@@ -3218,65 +3219,65 @@ volcanosh/vc-scheduler:v1.9.0
 <p>binpack 刚好相反，资源使用越低，分数越低。这种调度算法能够尽可能减小节点内的碎片，在空闲的机器上为申请了更大资源请求的Pod预留足够的资源空间，使集群下空闲资源得到最大化的利用。LeastRequestedPriority</p>
 </blockquote>
 <h3 id="1queue">1、queue</h3>
-<pre><code>apiVersion: scheduling.volcano.sh/v1beta1
-kind: Queue
-metadata:
-  name: default
-spec:
-  reclaimable: true          # 表示该queue在资源使用量超过该queue所应得的资源份额时，是否允许其他queue回收该queue使用超额的资源，默认值为true。（需要开启reclaim action）
-  weight: 1                  # 软限制  表示该queue在集群资源划分中所占的相对比重，该queue应得资源总量为 (weight/total-weight) * total-resource。当queue中任务较多时可以超过weight限制，去借用其他空闲queue的部分资源。
-  capability:                # 硬限制  表示该queue内所有podgroup使用资源量之和的上限。
-    cpu: 4
-    memory: 4096Mi
-  quarantee：                # 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。
-    resource:
-      cpu: 500m
-      memory: 1024Mi
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">scheduling.volcano.sh/v1beta1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Queue</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">reclaimable:</span> <span class="hljs-literal">true</span>          <span class="hljs-comment"># 表示该queue在资源使用量超过该queue所应得的资源份额时，是否允许其他queue回收该queue使用超额的资源，默认值为true。（需要开启reclaim action）</span>
+  <span class="hljs-attr">weight:</span> <span class="hljs-number">1</span>                  <span class="hljs-comment"># 软限制  表示该queue在集群资源划分中所占的相对比重，该queue应得资源总量为 (weight/total-weight) * total-resource。当queue中任务较多时可以超过weight限制，去借用其他空闲queue的部分资源。</span>
+  <span class="hljs-attr">capability:</span>                <span class="hljs-comment"># 硬限制  表示该queue内所有podgroup使用资源量之和的上限。</span>
+    <span class="hljs-attr">cpu:</span> <span class="hljs-number">4</span>
+    <span class="hljs-attr">memory:</span> <span class="hljs-string">4096Mi</span>
+  <span class="hljs-attr">guarantee:</span>                <span class="hljs-comment"># 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。</span>
+    <span class="hljs-attr">resource:</span>
+      <span class="hljs-attr">cpu:</span> <span class="hljs-string">500m</span>
+      <span class="hljs-attr">memory:</span> <span class="hljs-string">1024Mi</span>
 </code></pre>
-<pre><code>cat queue.yaml 
-# create test queue and then run deployment.
-apiVersion: scheduling.volcano.sh/v1beta1
-kind: Queue
-metadata:
-  name: queue
-spec:
-  weight: 1
-  reclaimable: false
-  capability:
-    cpu: 1
+<p><code>queue.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-comment"># create test queue and then run deployment.</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">scheduling.volcano.sh/v1beta1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Queue</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">queue</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">weight:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">reclaimable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-attr">capability:</span>
+    <span class="hljs-attr">cpu:</span> <span class="hljs-number">1</span>
 </code></pre>
-<pre><code>cat deployment.yaml 
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: deploy-with-volcano
-  labels:
-    app: nginx
-spec:
-  replicas: 10
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-      annotations:
-        # create test queue and use this annotation
-        # to make deployment be scheduled into test queue
-        scheduling.volcano.sh/queue-name: queue
-    spec:
-      # set spec.schedulerName to 'volcano' instead of
-      # 'default-scheduler' for deployment.
-      schedulerName: volcano
-      containers:
-        - name: nginx
-          image: easzlab.io.local:5000/nginx:1.21.3
-          ports:
-            - containerPort: 80
-          resources:
-            requests:
-              cpu: 100m
+<p><code>deployment.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">deploy-with-volcano</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">nginx</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">10</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">nginx</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">nginx</span>
+      <span class="hljs-attr">annotations:</span>
+        <span class="hljs-comment"># create test queue and use this annotation</span>
+        <span class="hljs-comment"># to make deployment be scheduled into test queue</span>
+        <span class="hljs-attr">scheduling.volcano.sh/queue-name:</span> <span class="hljs-string">queue</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-comment"># set spec.schedulerName to 'volcano' instead of</span>
+      <span class="hljs-comment"># 'default-scheduler' for deployment.</span>
+      <span class="hljs-attr">schedulerName:</span> <span class="hljs-string">volcano</span>
+      <span class="hljs-attr">containers:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+          <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/nginx:1.21.3</span>
+          <span class="hljs-attr">ports:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">80</span>
+          <span class="hljs-attr">resources:</span>
+            <span class="hljs-attr">requests:</span>
+              <span class="hljs-attr">cpu:</span> <span class="hljs-string">100m</span>
 </code></pre>
 <pre><code>cat volcano-scheduler-binpack.conf 
 actions: "enqueue, allocate, backfill"
@@ -3467,67 +3468,53 @@ tolerations:
 </ul>
 <h3 id="1podgroup">1.PodGroup</h3>
 <p>定义一组强关联的 Pod</p>
-<pre><code>apiVersion: scheduling.volcano.sh/v1beta1
-kind: PodGroup
-metadata:
-  name: test
-  namespace: default
-spec:
-  minMember: 1               # 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足miniMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。
-  minResources:              # minResources表示运行该podgroup所需要的最少资源。当集群可分配资源不满足minResources时，调度器将不会调度任何一个该podgroup内的pod。
-    cpu: "3"
-    memory: "2048Mi"
-  priorityClassName: high-prority
-  queue: default             # queue表示该podgroup所属的queue。queue必须提前已创建且状态为open。
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">scheduling.volcano.sh/v1beta1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">PodGroup</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">test</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">minMember:</span> <span class="hljs-number">1</span>               <span class="hljs-comment"># 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足miniMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。</span>
+  <span class="hljs-attr">minResources:</span>              <span class="hljs-comment"># minResources表示运行该podgroup所需要的最少资源。当集群可分配资源不满足minResources时，调度器将不会调度任何一个该podgroup内的pod。</span>
+    <span class="hljs-attr">cpu:</span> <span class="hljs-string">"3"</span>
+    <span class="hljs-attr">memory:</span> <span class="hljs-string">"2048Mi"</span>
+  <span class="hljs-attr">priorityClassName:</span> <span class="hljs-string">high-prority</span>
+  <span class="hljs-attr">queue:</span> <span class="hljs-string">default</span>             <span class="hljs-comment"># queue表示该podgroup所属的queue。queue必须提前已创建且状态为open。</span>
 </code></pre>
 <h3 id="2queue">2.Queue</h3>
 <p>划分集群中的计算资源，也是容纳PodGroup的队列</p>
-<pre><code>apiVersion: scheduling.volcano.sh/v1beta1
-kind: Queue
-metadata:
-  name: default
-spec:
-  reclaimable: true          # 表示该queue在资源使用量超过该queue所应得的资源份额时，是否允许其他queue回收该queue使用超额的资源，默认值为true。（需要开启reclaim action）
-  weight: 1                  # 软限制  表示该queue在集群资源划分中所占的相对比重，该queue应得资源总量为 (weight/total-weight) * total-resource。当queue中任务较多时可以超过weight限制，去借用其他空闲queue的部分资源。
-  capability:                # 硬限制  表示该queue内所有podgroup使用资源量之和的上限。
-    cpu: 4
-    memory: 4096Mi
-  quarantee：                # 硬限制  表示资源预留配置，即使queue空闲，也为其保留这些计算资源，这部分不许被其他queue共享。
-    resource:
-      cpu: 500m
-      memory: 1024Mi
-</code></pre>
+<p>队列字段及资源上限见前文的 Queue 示例。</p>
 <h3 id="3volcano-job">3.Volcano Job</h3>
 <p>vcjob，是 volcano 自定义的 job 资源类型。区别于 k8s job，vcjob 提供了更多高级功能，如可指定调度器、支持最小运行 pod 数、支持 task、支持生命周期管理、支持指定队列、支持优先级调度等。</p>
-<pre><code>apiVersion: batch.volcano.sh/v1alpha1
-kind: Job
-metadata:
-  name: volcano-sample-job
-spec:
-  minAvailable: 2  # Gang Scheduling：至少 2 个任务必须可用，任务才会被调度
-  schedulerName: volcano
-  tasks:
-    - replicas: 2  # 任务的副本数
-      name: "task1"
-      template:
-        spec:
-          containers:
-            - image: nginx
-              name: nginx
-              command: ["/bin/sh", "-c", "sleep 30"]
-          restartPolicy: Never
-    - replicas: 1  # 另一个任务
-      name: "task2"
-      policies:
-        - event: TaskCompleted
-          action: CompleteJob
-      template:
-        spec:
-          containers:
-            - image: busybox
-              name: busybox
-              command: ["/bin/sh", "-c", "echo 'Task 2 completed'"]
-          restartPolicy: Never
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">batch.volcano.sh/v1alpha1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Job</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">volcano-sample-job</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">minAvailable:</span> <span class="hljs-number">2</span>  <span class="hljs-comment"># Gang Scheduling：至少 2 个任务必须可用，任务才会被调度</span>
+  <span class="hljs-attr">schedulerName:</span> <span class="hljs-string">volcano</span>
+  <span class="hljs-attr">tasks:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>  <span class="hljs-comment"># 任务的副本数</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">"task1"</span>
+      <span class="hljs-attr">template:</span>
+        <span class="hljs-attr">spec:</span>
+          <span class="hljs-attr">containers:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">image:</span> <span class="hljs-string">nginx</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">nginx</span>
+              <span class="hljs-attr">command:</span> [<span class="hljs-string">"/bin/sh"</span>, <span class="hljs-string">"-c"</span>, <span class="hljs-string">"sleep 30"</span>]
+          <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">Never</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>  <span class="hljs-comment"># 另一个任务</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">"task2"</span>
+      <span class="hljs-attr">policies:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">event:</span> <span class="hljs-string">TaskCompleted</span>
+          <span class="hljs-attr">action:</span> <span class="hljs-string">CompleteJob</span>
+      <span class="hljs-attr">template:</span>
+        <span class="hljs-attr">spec:</span>
+          <span class="hljs-attr">containers:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">image:</span> <span class="hljs-string">busybox</span>
+              <span class="hljs-attr">name:</span> <span class="hljs-string">busybox</span>
+              <span class="hljs-attr">command:</span> [<span class="hljs-string">"/bin/sh"</span>, <span class="hljs-string">"-c"</span>, <span class="hljs-string">"echo 'Task 2 completed'"</span>]
+          <span class="hljs-attr">restartPolicy:</span> <span class="hljs-string">Never</span>
 </code></pre>
 <h3 id="4queuepodgroupvolcanojob-关系">4.Queue、PodGroup、VolcanoJob 关系</h3>
 <p>Queue 是一个 PodGroup 队列，PodGroup 是一组强关联的 Pod 集合。</p>
@@ -3600,7 +3587,7 @@ tiers:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Volcano","level":"1.14.2","depth":2,"next":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"previous":{"title":"kube-scheduler","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/volcano.md","mtime":"2026-12-26T03:44:43.305Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Volcano","level":"1.14.2","depth":2,"next":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"previous":{"title":"kube-scheduler","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/volcano.md","mtime":"2026-12-26T03:45:10.885Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3631,7 +3618,7 @@ tiers:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

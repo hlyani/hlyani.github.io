@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,264 +3197,140 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="python-logging模块">Python logging模块</h1>
-<h2 id="一介绍">一、介绍</h2>
-<h5 id="1日志级别">1、日志级别</h5>
-<blockquote>
-<p>日志一共分成5个等级，从低到高分别是：NOTSET &lt; DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL。</p>
-</blockquote>
-<ul>
-<li>DEBUG：详细的信息，通常只出现在诊断问题上</li>
-<li>INFO：确认一切按预期运行</li>
-<li>WARNING：一个迹象表明，一些意想不到的事情发生了，或表明一些问题在不久的将来(例如：磁盘空间低)。这个软件还能按预期工作。</li>
-<li>ERROR：更严重的问题，软件没能执行一些功能</li>
-<li>CRITICAL：一个严重的错误,这表明程序本身可能无法继续运行</li>
-</ul>
-<blockquote>
-<p>这5个等级，也分别对应5种打日志的方法： debug 、info 、warning 、error 、critical。默认的是WARNING，当在WARNING或之上时才被跟踪。</p>
-</blockquote>
-<blockquote>
-<p>既要把日志输出到控制台， 还要写入日志文件
-这就需要一个叫作Logger 的对象来帮忙，下面将对他进行详细介绍，现在这里先学习怎么实现把日志既要输出到控制台又要输出到文件的功能。</p>
-</blockquote>
-<h2 id="二使用">二、使用</h2>
-<h5 id="1第一步创建一个logger">1、第一步，创建一个logger</h5>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> logging  
-
-logger = logging.<span class="hljs-title function_ invoke__">getLogger</span>()  
-logger.<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">INFO</span>)    <span class="hljs-comment"># Log等级总开关  </span>
-</code></pre>
-<h5 id="2第二步创建一个handler用于写入日志文件">2、第二步，创建一个handler，用于写入日志文件</h5>
-<pre><code>logfile = './log/logger.txt'  
-fh = logging.FileHandler(logfile, mode='w')  
-fh.setLevel(logging.DEBUG)   # 输出到file的log等级的开关  
-</code></pre>
-<h5 id="3第三步再创建一个handler用于输出到控制台">3、第三步，再创建一个handler，用于输出到控制台</h5>
-<pre><code>ch = logging.StreamHandler()  
-ch.setLevel(logging.WARNING)   # 输出到console的log等级的开关  
-</code></pre>
-<h5 id="4第四步定义handler的输出格式">4、第四步，定义handler的输出格式</h5>
-<pre><code>formatter = logging.Formatter("%(asctime)s - %(filename)s[line:%(lineno)d] - %(levelname)s: %(message)s")  
-fh.setFormatter(formatter)  
-ch.setFormatter(formatter)  
-</code></pre>
-<h5 id="5第五步将logger添加到handler里面">5、第五步，将logger添加到handler里面</h5>
-<pre><code>logger.addHandler(fh)  
-logger.addHandler(ch)
-</code></pre>
-<h2 id="三日志">三、日志</h2>
-<pre><code>logger.debug('this is a logger debug message')  
-logger.info('this is a logger info message')  
-logger.warning('this is a logger warning message')  
-logger.error('this is a logger error message')  
-logger.critical('this is a logger critical message')  
-
-日志格式说明
-logging.basicConfig函数中，可以指定日志的输出格式format，这个参数可以输出很多有用的信息，如下所示：
-
-%(levelno)s: 打印日志级别的数值
-%(levelname)s: 打印日志级别名称
-%(pathname)s: 打印当前执行程序的路径，其实就是sys.argv[0]
-%(filename)s: 打印当前执行程序名
-%(funcName)s: 打印日志的当前函数
-%(lineno)d: 打印日志的当前行号
-%(asctime)s: 打印日志的时间
-%(thread)d: 打印线程ID
-%(threadName)s: 打印线程名称
-%(process)d: 打印进程ID
-%(message)s: 打印日志信息
-
-我在工作中给的常用格式在前面已经看到了。就是：
-format='%(asctime)s - %(filename)s[line:%(lineno)d] - %(levelname)s: %(message)s'
-</code></pre>
-<h5 id="1简单的将日志打印到屏幕">1、简单的将日志打印到屏幕</h5>
+                                <h1 id="python-logging-日志配置">Python logging 日志配置</h1>
+<p>日志没有输出时，先看记录器是否接收这个级别，再看各处理器的过滤条件。日志重复时，检查同一个处理器是否被多次添加，以及消息是否继续传播给根记录器。</p>
+<h2 id="日志级别与默认输出">日志级别与默认输出</h2>
+<p>常用级别从低到高是 <code>DEBUG</code>、<code>INFO</code>、<code>WARNING</code>、<code>ERROR</code>、<code>CRITICAL</code>。非根记录器设为 <code>NOTSET</code> 时，沿父级查找有效级别。以下示例分别在新的 Python 进程中运行，避免上一段的配置干扰结果。</p>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> logging
 
-logging.<span class="hljs-title function_ invoke__">debug</span>(<span class="hljs-string">'This is debug message'</span>)
-logging.<span class="hljs-title function_ invoke__">info</span>(<span class="hljs-string">'This is info message'</span>)
-logging.<span class="hljs-title function_ invoke__">warning</span>(<span class="hljs-string">'This is warning message'</span>)
-
-屏幕上打印:
-WARNING:root:This <span class="hljs-keyword">is</span> warning message
+logging.<span class="hljs-title function_ invoke__">debug</span>(<span class="hljs-string">"调试"</span>)
+logging.<span class="hljs-title function_ invoke__">info</span>(<span class="hljs-string">"启动"</span>)
+logging.<span class="hljs-title function_ invoke__">warning</span>(<span class="hljs-string">"空间不足"</span>)
 </code></pre>
-<h5 id="2通过loggingbasicconfig函数对日志的输出格式及方式做相关配置">2、通过logging.basicConfig函数对日志的输出格式及方式做相关配置</h5>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> logging
-
-logging.<span class="hljs-title function_ invoke__">basicConfig</span>(level=logging.<span class="hljs-property">DEBUG</span>,
-                <span class="hljs-built_in">format</span>=<span class="hljs-string">'%(asctime)s %(filename)s[line:%(lineno)d] %(levelname)s %(message)s'</span>,
-                datefmt=<span class="hljs-string">'%a, %d %b %Y %H:%M:%S'</span>,
-                filename=<span class="hljs-string">'myapp.log'</span>,
-                filemode=<span class="hljs-string">'w'</span>)
-    
-logging.<span class="hljs-title function_ invoke__">debug</span>(<span class="hljs-string">'This is debug message'</span>)
-logging.<span class="hljs-title function_ invoke__">info</span>(<span class="hljs-string">'This is info message'</span>)
-logging.<span class="hljs-title function_ invoke__">warning</span>(<span class="hljs-string">'This is warning message'</span>)
-
-./myapp.<span class="hljs-property">log文件中内容为</span>:
-Sun, <span class="hljs-number">24</span> May <span class="hljs-number">2009</span> <span class="hljs-number">21</span>:<span class="hljs-number">48</span>:<span class="hljs-number">54</span> demo2.<span class="hljs-property">p</span>y[line:<span class="hljs-number">11</span>] DEBUG This <span class="hljs-keyword">is</span> debug message
-Sun, <span class="hljs-number">24</span> May <span class="hljs-number">2009</span> <span class="hljs-number">21</span>:<span class="hljs-number">48</span>:<span class="hljs-number">54</span> demo2.<span class="hljs-property">p</span>y[line:<span class="hljs-number">12</span>] INFO This <span class="hljs-keyword">is</span> info message
-Sun, <span class="hljs-number">24</span> May <span class="hljs-number">2009</span> <span class="hljs-number">21</span>:<span class="hljs-number">48</span>:<span class="hljs-number">54</span> demo2.<span class="hljs-property">p</span>y[line:<span class="hljs-number">13</span>] WARNING This <span class="hljs-keyword">is</span> warning message
-
-logging.<span class="hljs-property">basicConfig函数各参数</span>:
-filename: 指定日志文件名
-filemode: 和file函数意义相同，指定日志文件的打开模式，<span class="hljs-string">'w'</span>或<span class="hljs-string">'a'</span>
-<span class="hljs-built_in">format</span>: 指定输出的格式和内容，<span class="hljs-built_in">format</span>可以输出很多有用信息，如上例所示:
- %(levelno)s: 打印日志级别的数值
- %(levelname)s: 打印日志级别名称
- %(pathname)s: 打印当前执行程序的路径，其实就是sys.<span class="hljs-property">arg</span>v[<span class="hljs-number">0</span>]
- %(filename)s: 打印当前执行程序名
- %(funcName)s: 打印日志的当前函数
- %(lineno)d: 打印日志的当前行号
- %(asctime)s: 打印日志的时间
- %(thread)d: 打印线程ID
- %(threadName)s: 打印线程名称
- %(process)d: 打印进程ID
- %(message)s: 打印日志信息
-datefmt: 指定时间格式，同time.<span class="hljs-title function_ invoke__">strftime</span>()
-level: 设置日志级别，默认为logging.<span class="hljs-property">WARNING</span>
-stream: 指定将日志的输出流，可以指定输出到sys.<span class="hljs-property">stderr</span>,sys.<span class="hljs-property">stdout或者文件</span>，默认输出到sys.<span class="hljs-property">stderr</span>，当stream和filename同时指定时，stream被忽略
-</code></pre>
-<h5 id="3将日志同时输出到文件和屏幕">3、将日志同时输出到文件和屏幕</h5>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> logging
-
-logging.<span class="hljs-title function_ invoke__">basicConfig</span>(level=logging.<span class="hljs-property">DEBUG</span>,
-                <span class="hljs-built_in">format</span>=<span class="hljs-string">'%(asctime)s %(filename)s[line:%(lineno)d] %(levelname)s %(message)s'</span>,
-                datefmt=<span class="hljs-string">'%a, %d %b %Y %H:%M:%S'</span>,
-                filename=<span class="hljs-string">'myapp.log'</span>,
-                filemode=<span class="hljs-string">'w'</span>)
-</code></pre>
-<pre><code>定义一个StreamHandler，将INFO级别或更高的日志信息打印到标准错误，并将其添加到当前的日志处理对象
-
-console = logging.StreamHandler()
-console.setLevel(logging.INFO)
-formatter = logging.Formatter('%(name)-12s: %(levelname)-8s %(message)s')
-console.setFormatter(formatter)
-logging.getLogger('').addHandler(console)
-
-logging.debug('This is debug message')
-logging.info('This is info message')
-logging.warning('This is warning message')
-
-屏幕上打印:
-root        : INFO     This is info message
-root        : WARNING  This is warning message
-
-./myapp.log文件中内容为:
-Sun, 24 May 2009 21:48:54 demo2.py[line:11] DEBUG This is debug message
-Sun, 24 May 2009 21:48:54 demo2.py[line:12] INFO This is info message
-Sun, 24 May 2009 21:48:54 demo2.py[line:13] WARNING This is warning message
-</code></pre>
-<h5 id="4logging之日志回滚">4、logging之日志回滚</h5>
+<p>在未配置过日志的普通脚本中，只会在标准错误流看到 <code>WARNING:root:空间不足</code>。</p>
+<h2 id="同时写文件和控制台">同时写文件和控制台</h2>
+<p>只写文件时可使用 <code>logging.basicConfig(filename="myapp.log", level=logging.INFO)</code>。需要两个输出目标或按大小轮转时，使用处理器。以下示例将调试信息写入文件，控制台仅显示警告及以上级别。</p>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> logging
 <span class="hljs-keyword">from</span> logging.handlers <span class="hljs-keyword">import</span> RotatingFileHandler
 
-定义一个RotatingFileHandler，最多备份<span class="hljs-number">5</span>个日志文件，每个日志文件最大10M
+logger = logging.<span class="hljs-title function_ invoke__">getLogger</span>(<span class="hljs-string">"notes"</span>)
+logger.<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">DEBUG</span>)
+logger.<span class="hljs-property">propagate</span> = <span class="hljs-literal">False</span>
 
-Rthandler = RotatingFileHandler(<span class="hljs-string">'myapp.log'</span>, maxBytes=<span class="hljs-number">10</span>*<span class="hljs-number">1024</span>*<span class="hljs-number">1024</span>,backupCount=<span class="hljs-number">5</span>)
-Rthandler.<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">INFO</span>)
-formatter = logging.<span class="hljs-title function_ invoke__">Formatter</span>(<span class="hljs-string">'%(name)-12s: %(levelname)-8s %(message)s'</span>)
-Rthandler.<span class="hljs-title function_ invoke__">setFormatter</span>(formatter)
-logging.<span class="hljs-title function_ invoke__">getLogger</span>(<span class="hljs-string">''</span>).<span class="hljs-title function_ invoke__">addHandler</span>(Rthandler)
+file_log = RotatingFileHandler(
+    <span class="hljs-string">"notes.log"</span>, maxBytes=<span class="hljs-number">10</span> * <span class="hljs-number">1024</span> * <span class="hljs-number">1024</span>, backupCount=<span class="hljs-number">5</span>, encoding=<span class="hljs-string">"utf-8"</span>
+)
+file_log.<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">DEBUG</span>)
+console = logging.<span class="hljs-title function_ invoke__">StreamHandler</span>()
+console.<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">WARNING</span>)
+formatter = logging.<span class="hljs-title function_ invoke__">Formatter</span>(
+    <span class="hljs-string">"%(asctime)s %(filename)s:%(lineno)d %(levelname)s %(message)s"</span>
+)
+<span class="hljs-keyword">for</span> handler <span class="hljs-keyword">in</span> (file_log, console):
+    handler.<span class="hljs-title function_ invoke__">setFormatter</span>(formatter)
+    logger.<span class="hljs-title function_ invoke__">addHandler</span>(handler)
 
-从上例和本例可以看出，logging有一个日志处理的主对象，其它处理方式都是通过addHandler添加进去的。
-logging的几种handle方式如下：
-
-logging.<span class="hljs-property">StreamHandler</span>: 日志输出到流，可以是sys.<span class="hljs-property">stderr</span>、sys.<span class="hljs-property">stdout或者文件</span>
-logging.<span class="hljs-property">FileHandler</span>: 日志输出到文件
-
-日志回滚方式，实际使用时用RotatingFileHandler和TimedRotatingFileHandler
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">BaseRotatingHandler</span>
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">RotatingFileHandler</span>
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">TimedRotatingFileHandler</span>
-
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">SocketHandler</span>: 远程输出日志到TCP/IP sockets
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">DatagramHandler</span>:  远程输出日志到UDP sockets
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">SMTPHandler</span>:  远程输出日志到邮件地址
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">SysLogHandler</span>: 日志输出到syslog
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">NTEventLogHandler</span>: 远程输出日志到Windows NT/<span class="hljs-number">2000</span>/XP的事件日志
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">MemoryHandler</span>: 日志输出到内存中的制定buffer
-logging.<span class="hljs-property">handlers</span>.<span class="hljs-property">HTTPHandler</span>: 通过<span class="hljs-string">"GET"</span>或<span class="hljs-string">"POST"</span>远程输出到HTTP服务器
-
-由于StreamHandler和FileHandler是常用的日志处理方式，所以直接包含在logging模块中，而其他方式则包含在logging.<span class="hljs-property">handlers模块中</span>，
+logger.<span class="hljs-title function_ invoke__">debug</span>(<span class="hljs-string">"准备数据"</span>)
+logger.<span class="hljs-title function_ invoke__">info</span>(<span class="hljs-string">"服务就绪"</span>)
+logger.<span class="hljs-title function_ invoke__">warning</span>(<span class="hljs-string">"空间不足"</span>)
 </code></pre>
-<h5 id="5通过loggingconfig模块配置日志">5、通过logging.config模块配置日志</h5>
-<pre><code>vim logger.conf
+<p>在空目录中首次运行，<code>notes.log</code> 应有三行，终端只有一行。文件按 10 MiB 轮转，最多保留 5 个备份。把 <code>logger</code> 的级别调到 <code>INFO</code> 后，文件处理器即使仍是 <code>DEBUG</code> 也看不到调试记录。</p>
+<h2 id="字段与处理器速查">字段与处理器速查</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>格式字段或处理器</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>时间、日志级别、消息</td>
+<td><code>%(asctime)s</code>、<code>%(levelname)s</code>、<code>%(message)s</code></td>
+</tr>
+<tr>
+<td>记录器、文件、函数、行号</td>
+<td><code>%(name)s</code>、<code>%(pathname)s</code>、<code>%(funcName)s</code>、<code>%(lineno)d</code></td>
+</tr>
+<tr>
+<td>线程与进程</td>
+<td><code>%(threadName)s</code>、<code>%(thread)d</code>、<code>%(process)d</code></td>
+</tr>
+<tr>
+<td>标准错误流或单个文件</td>
+<td><code>StreamHandler</code>、<code>FileHandler</code></td>
+</tr>
+<tr>
+<td>按大小或按时间轮转</td>
+<td><code>RotatingFileHandler</code>、<code>TimedRotatingFileHandler</code></td>
+</tr>
+<tr>
+<td>系统日志、缓冲或队列</td>
+<td><code>SysLogHandler</code>、<code>MemoryHandler</code>、<code>QueueHandler</code></td>
+</tr>
+</tbody></table>
+<h2 id="用配置文件切换输出方式">用配置文件切换输出方式</h2>
+<p>将下面的配置另存为 <code>logger.conf</code>。<code>example01</code> 写普通文件，<code>example02</code> 写轮转文件。分开路径可以避免两个处理器同时管理同一个文件。</p>
+<pre><code class="lang-ini"><span class="hljs-section">[loggers]</span>
+<span class="hljs-attr">keys</span>=root,example01,example02
 
-[loggers]
-keys=root,example01,example02
+<span class="hljs-section">[logger_root]</span>
+<span class="hljs-attr">level</span>=DEBUG
+<span class="hljs-attr">handlers</span>=hand01,hand02
 
-[logger_root]
-level=DEBUG
-handlers=hand01,hand02
+<span class="hljs-section">[logger_example01]</span>
+<span class="hljs-attr">handlers</span>=hand01,hand02
+<span class="hljs-attr">qualname</span>=example01
+<span class="hljs-attr">propagate</span>=<span class="hljs-number">0</span>
 
-[logger_example01]
-handlers=hand01,hand02
-qualname=example01
-propagate=0
+<span class="hljs-section">[logger_example02]</span>
+<span class="hljs-attr">handlers</span>=hand01,hand03
+<span class="hljs-attr">qualname</span>=example02
+<span class="hljs-attr">propagate</span>=<span class="hljs-number">0</span>
 
-[logger_example02]
-handlers=hand01,hand03
-qualname=example02
-propagate=0
+<span class="hljs-section">[handlers]</span>
+<span class="hljs-attr">keys</span>=hand01,hand02,hand03
 
-[handlers]
-keys=hand01,hand02,hand03
+<span class="hljs-section">[handler_hand01]</span>
+<span class="hljs-attr">class</span>=StreamHandler
+<span class="hljs-attr">level</span>=INFO
+<span class="hljs-attr">formatter</span>=form02
+<span class="hljs-attr">args</span>=(sys.stderr,)
 
-[handler_hand01]
-class=StreamHandler
-level=INFO
-formatter=form02
-args=(sys.stderr,)
+<span class="hljs-section">[handler_hand02]</span>
+<span class="hljs-attr">class</span>=FileHandler
+<span class="hljs-attr">level</span>=DEBUG
+<span class="hljs-attr">formatter</span>=form01
+<span class="hljs-attr">args</span>=(<span class="hljs-string">'myapp.log'</span>, <span class="hljs-string">'a'</span>)
 
-[handler_hand02]
-class=FileHandler
-level=DEBUG
-formatter=form01
-args=('myapp.log', 'a')
+<span class="hljs-section">[handler_hand03]</span>
+<span class="hljs-attr">class</span>=handlers.RotatingFileHandler
+<span class="hljs-attr">level</span>=INFO
+<span class="hljs-attr">formatter</span>=form02
+<span class="hljs-attr">args</span>=(<span class="hljs-string">'rotating.log'</span>, <span class="hljs-string">'a'</span>, <span class="hljs-number">10</span>*<span class="hljs-number">1024</span>*<span class="hljs-number">1024</span>, <span class="hljs-number">5</span>)
 
-[handler_hand03]
-class=handlers.RotatingFileHandler
-level=INFO
-formatter=form02
-args=('myapp.log', 'a', 10*1024*1024, 5)
+<span class="hljs-section">[formatters]</span>
+<span class="hljs-attr">keys</span>=form01,form02
 
-[formatters]
-keys=form01,form02
+<span class="hljs-section">[formatter_form01]</span>
+<span class="hljs-attr">format</span>=%(asctime)s %(filename)s[line:%(line<span class="hljs-literal">no</span>)d] %(levelname)s %(message)s
+<span class="hljs-attr">datefmt</span>=%a, %d %b %Y %H:%M:%S
 
-[formatter_form01]
-format=%(asctime)s %(filename)s[line:%(lineno)d] %(levelname)s %(message)s
-datefmt=%a, %d %b %Y %H:%M:%S
-
-[formatter_form02]
-format=%(name)-12s: %(levelname)-8s %(message)s
+<span class="hljs-section">[formatter_form02]</span>
+<span class="hljs-attr">format</span>=%(name)-<span class="hljs-number">12</span>s: %(levelname)-<span class="hljs-number">8</span>s %(message)s
 datefmt=
-
-上例3：
-
-import logging
-import logging.config
-
-logging.config.fileConfig("logger.conf")
-logger = logging.getLogger("example01")
-
-logger.debug('This is debug message')
-logger.info('This is info message')
-logger.warning('This is warning message')
-
-上例4：
-
-import logging
-import logging.config
-
-logging.config.fileConfig("logger.conf")
-logger = logging.getLogger("example02")
-
-logger.debug('This is debug message')
-logger.info('This is info message')
-logger.warning('This is warning message')
 </code></pre>
-<h5 id="6logging是线程安全的">6、logging是线程安全的</h5>
-<p><a href="http://blog.csdn.net/yatere/article/details/6655445" target="_blank">http://blog.csdn.net/yatere/article/details/6655445</a></p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> logging
+<span class="hljs-keyword">import</span> logging.config
+
+logging.<span class="hljs-property">config</span>.<span class="hljs-title function_ invoke__">fileConfig</span>(<span class="hljs-string">"logger.conf"</span>, disable_existing_loggers=<span class="hljs-literal">False</span>)
+<span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> (<span class="hljs-string">"example01"</span>, <span class="hljs-string">"example02"</span>):
+    logger = logging.<span class="hljs-title function_ invoke__">getLogger</span>(name)
+    logger.<span class="hljs-title function_ invoke__">debug</span>(<span class="hljs-string">"debug"</span>)
+    logger.<span class="hljs-title function_ invoke__">info</span>(<span class="hljs-string">"info"</span>)
+    logger.<span class="hljs-title function_ invoke__">warning</span>(<span class="hljs-string">"warning"</span>)
+</code></pre>
+<p>在空目录中运行，<code>myapp.log</code> 应有三行，<code>rotating.log</code> 有两行。不要加载不可信的日志配置。多个进程写同一个轮转文件时，可改成通过队列交给单个进程写入。</p>
+<p><a href="https://docs.python.org/zh-cn/3/howto/logging-cookbook.html" target="_blank">Python 日志实践</a> · <a href="http://blog.csdn.net/yatere/article/details/6655445" target="_blank">原始笔记参考</a></p>
 
                                 
                                 </section>
@@ -3496,7 +3372,7 @@ logger.warning('This is warning message')
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python logging模块","level":"1.20.6","depth":2,"next":{"title":"Python 装饰器","level":"1.20.7","depth":2,"path":"notes/python/python_decorators.md","ref":"notes/python/python_decorators.md","articles":[]},"previous":{"title":"Python 文件操作","level":"1.20.5","depth":2,"path":"notes/python/python_file.md","ref":"notes/python/python_file.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_logging.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python logging模块","level":"1.20.6","depth":2,"next":{"title":"Python 装饰器","level":"1.20.7","depth":2,"path":"notes/python/python_decorators.md","ref":"notes/python/python_decorators.md","articles":[]},"previous":{"title":"Python 文件操作","level":"1.20.5","depth":2,"path":"notes/python/python_file.md","ref":"notes/python/python_file.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_logging.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3527,7 +3403,7 @@ logger.warning('This is warning message')
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

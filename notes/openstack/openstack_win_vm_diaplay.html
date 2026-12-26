@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,27 +3197,16 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="openstack-windows虚拟机分辨率问题">openstack windows虚拟机分辨率问题</h1>
-<pre><code>glance image-upload --property hw_video_model=vga …… 
-glance image-update --property hw_video_model=vga [image_uuid]
-</code></pre>
-<pre><code>Libvirt
-architecture - name of guest hardware architecture eg i686, x86_64, ppc64
-hw_cdrom_bus - name of the CDROM bus to use eg virtio, scsi, ide
-hw_disk_bus - name of the hard disk bus to use eg virtio, scsi, ide
-hw_floppy_bus - name of the floppy disk bus to use eg fd, scsi, ide
-hw_qemu_guest_agent - boolean 'yes' or 'no' to enable QEMU guest agent
-hw_rng - name of the RNG device type eg virtio (pending merge)
-hw_scsi_model - name of the SCSI bus controller eg 'virtio-scsi', 'lsilogic', etc (pending merge)
-hw_video_model - name of the video adapter model to use, eg cirrus, vga, xen, qxl
-hw_video_ram - MB of video RAM to provide eg 64 (pending merge)
-hw_vif_model - name of a NIC device model eg virtio, e1000, rtl8139
-hw_watchdog_action - action to take when watchdog device fires eg reset, poweroff, pause, none (pending merge)
-os_command_line - string of boot time command line arguments for the guest kernel
-VMWare
-</code></pre>
-<p><a href="https://zhuanlan.zhihu.com/p/26670418" target="_blank">https://zhuanlan.zhihu.com/p/26670418</a></p>
-<p><a href="https://wiki.openstack.org/wiki/VirtDriverImageProperties" target="_blank">https://wiki.openstack.org/wiki/VirtDriverImageProperties</a></p>
+                                <h1 id="openstack-windows-虚拟机分辨率问题">OpenStack Windows 虚拟机分辨率问题</h1>
+<h2 id="先区分显示路径">先区分显示路径</h2>
+<ol>
+<li>对照控制台与远程桌面的分辨率。如果只有远程桌面受限，先检查客户端的显示尺寸与缩放设置。</li>
+<li>如果两边都受限，在 Windows 设备管理器里查看显示适配器名称、驱动状态与可选分辨率。</li>
+<li>查看 <code>openstack server show &lt;实例ID&gt;</code> 确认来源。镜像启动时用 <code>openstack image show &lt;镜像ID&gt;</code> 检查 <code>properties</code> 中的 <code>hw_video_model</code>。从卷启动还要核对启动卷的镜像元数据。</li>
+</ol>
+<h2 id="验证修改是否生效">验证修改是否生效</h2>
+<p>在测试镜像上按<a href="make_openstack_image.html">镜像制作与属性对照表</a>选择显示设备。使用相同规格创建测试实例，比较驱动识别结果与可选分辨率。更新 Glance 中的镜像属性不会直接改变已运行实例的虚拟硬件。</p>
+<p><a href="https://zhuanlan.zhihu.com/p/26670418" target="_blank">历史案例</a> · <a href="https://wiki.openstack.org/wiki/VirtDriverImageProperties" target="_blank">驱动与镜像属性</a></p>
 
                                 
                                 </section>
@@ -3259,7 +3248,7 @@ VMWare
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"next":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"previous":{"title":"删除 Cinder 僵尸实例","level":"1.19.11","depth":2,"path":"notes/openstack/delete_cinder_volume.md","ref":"notes/openstack/delete_cinder_volume.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_win_vm_diaplay.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"next":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"previous":{"title":"删除 Cinder 僵尸实例","level":"1.19.11","depth":2,"path":"notes/openstack/delete_cinder_volume.md","ref":"notes/openstack/delete_cinder_volume.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_win_vm_diaplay.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3290,7 +3279,7 @@ VMWare
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

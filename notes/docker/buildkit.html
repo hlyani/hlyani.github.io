@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,7 +3197,8 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="buildkit--nerdctl--here-document">buildkit &amp; nerdctl &amp; here-document</h1>
+                                <p>构建前用 <code>docker buildx ls</code> 确认选中的构建器和目标平台。构建成功后看输出方式，<code>--load</code> 用于将单平台产物装入本地镜像库，<code>--push</code> 会写入远程仓库。跨架构示例见<a href="multiarch.html">多平台构建</a>。</p>
+<h1 id="buildkit--nerdctl--here-document">buildkit &amp; nerdctl &amp; here-document</h1>
 <h2 id="一部署">一、部署</h2>
 <h3 id="docker-buildxbuildkit">docker buildx/buildkit</h3>
 <pre><code>wget https://github.com/docker/buildx/releases/download/v0.25.0/buildx-v0.25.0.linux-amd64
@@ -3213,7 +3214,7 @@ chmod +x ~/.docker/cli-plugins/docker-buildx
 cp bin/* /usr/bin/
 </code></pre>
 <h3 id="3启动">3、启动</h3>
-<h6 id="a用参数启动">a、用参数启动</h6>
+<h4 id="a用参数启动">a、用参数启动</h4>
 <pre><code>buildkitd &amp;
 
 buildkitd --oci-worker=false --containerd-worker=true &amp; 
@@ -3221,7 +3222,7 @@ buildkitd --oci-worker=false --containerd-worker=true &amp;
 <blockquote>
 <p>使用 --oci-worker=false --containerd-worker=true 参数,可以让buildkitd服务使用containerd后端</p>
 </blockquote>
-<h6 id="b使用配置文件启动">b、使用配置文件启动</h6>
+<h4 id="b使用配置文件启动">b、使用配置文件启动</h4>
 <p><a href="https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md" target="_blank">buildkitd.toml</a></p>
 <pre><code>mkdir /etc/buildkit/
 </code></pre>
@@ -3251,7 +3252,7 @@ EOF
 </blockquote>
 <pre><code>buildkitd --config /etc/buildkit/buildkitd.toml &amp; 
 </code></pre>
-<h6 id="c用-systemd-启动">c、用 systemd 启动</h6>
+<h4 id="c用-systemd-启动">c、用 systemd 启动</h4>
 <pre><code>cat &gt; /usr/lib/systemd/system/buildkitd.service &lt;&lt;EOF
 [Unit]
 Description=/usr/bin/buildkitd
@@ -3383,29 +3384,29 @@ nerdctl inspect --format '{{.RepoTags}}' ubuntu
 </code></pre>
 <h2 id="四here-document">四、here-document</h2>
 <p><a href="https://docs.docker.com/engine/reference/builder/#here-documents" target="_blank">here-documents</a></p>
-<pre><code># syntax=docker/dockerfile:1
+<pre><code class="lang-dockerfile"><span class="hljs-comment"># syntax=docker/dockerfile:1</span>
   
-FROM debian
+<span class="hljs-keyword">FROM</span> debian
 
-RUN &lt;&lt;EOT
+<span class="hljs-keyword">RUN</span><span class="language-bash"> &lt;&lt;<span class="hljs-string">EOT</span></span>
 mkdir /hl
 touch /hl/yani
 echo hl &gt; /hl/yani
 EOT
 </code></pre>
-<pre><code># syntax=docker/dockerfile:1
-FROM debian
-RUN &lt;&lt;EOT bash
+<pre><code class="lang-dockerfile"><span class="hljs-comment"># syntax=docker/dockerfile:1</span>
+<span class="hljs-keyword">FROM</span> debian
+<span class="hljs-keyword">RUN</span><span class="language-bash"> &lt;&lt;<span class="hljs-string">EOT bash</span></span>
   set -ex
   apt-get update
   apt-get install -y vim
 EOT
 
-# syntax=docker/dockerfile:1
-FROM python:3.6
-RUN &lt;&lt;EOT
-#!/usr/bin/env python
-print("hello world")
+<span class="hljs-comment"># syntax=docker/dockerfile:1</span>
+<span class="hljs-keyword">FROM</span> python:<span class="hljs-number">3.6</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"><span class="hljs-string"> &lt;&lt;EOT</span></span>
+<span class="hljs-comment">#!/usr/bin/env python</span>
+print(<span class="hljs-string">"hello world"</span>)
 EOT
 </code></pre>
 <pre><code>cat &gt; demo.txt &lt;&lt;EOF
@@ -3413,12 +3414,12 @@ EOT
 &gt; asdb
 &gt; EOF
 </code></pre>
-<pre><code># syntax=docker/dockerfile:1
-FROM alpine
-COPY &lt;&lt;-EOT /app/script.sh
+<pre><code class="lang-dockerfile"><span class="hljs-comment"># syntax=docker/dockerfile:1</span>
+<span class="hljs-keyword">FROM</span> alpine
+<span class="hljs-keyword">COPY</span><span class="language-bash"> &lt;&lt;-<span class="hljs-string">EOT /app/script.sh</span></span>
     echo hello ${FOO}
 EOT
-RUN FOO=abc ash /app/script.sh
+<span class="hljs-keyword">RUN</span><span class="language-bash"><span class="hljs-string"> FOO=abc ash /app/script.sh</span></span>
 </code></pre>
 <h2 id="五构建">五、构建</h2>
 <h3 id="1拉取代码">1、拉取代码</h3>
@@ -3544,7 +3545,7 @@ target "binaries-cross" {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Buildkit","level":"1.12.7","depth":2,"next":{"title":"Buildah","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"previous":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildkit.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Buildkit","level":"1.12.7","depth":2,"next":{"title":"Buildah","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"previous":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildkit.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3575,7 +3576,7 @@ target "binaries-cross" {
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

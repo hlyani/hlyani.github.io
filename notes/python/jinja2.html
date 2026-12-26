@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,18 +3198,19 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="jinja2-相关">Jinja2 相关</h1>
+<p>模板渲染缺字段时，在开发环境用 <code>StrictUndefined</code> 让错误指向缺失变量。对 HTML 输出显式配置自动转义，普通用户输入作为变量传入，避免将输入直接当作模板解析。</p>
 <blockquote>
 <p> jinja2 是 Flask 作者开发的一个模板系统 </p>
 </blockquote>
 <p><a href="https://jinja.palletsprojects.com/en/2.10.x/" target="_blank">jinja2 官网</a></p>
-<h3 id="一安装">一、安装</h3>
-<h5 id="1安装jinja2">1、安装jinja2</h5>
+<h2 id="一安装">一、安装</h2>
+<h3 id="1安装jinja2">1、安装jinja2</h3>
 <pre><code>pip install jinja2
 </code></pre>
-<h5 id="2测试是否安装成功">2、测试是否安装成功</h5>
+<h3 id="2测试是否安装成功">2、测试是否安装成功</h3>
 <pre><code>python -c "import jinja2"
 </code></pre>
-<h3 id="二基本语法">二、基本语法</h3>
+<h2 id="二基本语法">二、基本语法</h2>
 <ul>
 <li>控制结构</li>
 </ul>
@@ -3232,12 +3233,12 @@
 <blockquote>
 <p> 可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor最为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。 </p>
 </blockquote>
-<h5 id="1变量">1、变量</h5>
+<h3 id="1变量">1、变量</h3>
 <pre><code>&lt;p&gt;this is a dicectory:{{ mydict['key'] }} &lt;/p&gt;
 &lt;p&gt;this is a list:{{ mylist[3] }} &lt;/p&gt;
 &lt;p&gt;this is a object:{{ myobject.something() }} &lt;/p&gt;
 </code></pre>
-<h5 id="2过滤器">2、过滤器</h5>
+<h3 id="2过滤器">2、过滤器</h3>
 <blockquote>
 <p> 变量可以通过“过滤器”进行修改，过滤器可以理解为是jinja2里面的内置函数和字符串处理函数。 </p>
 </blockquote>
@@ -3308,7 +3309,7 @@
 {{ 18.18 | round | int }}
 # 18
 </code></pre>
-<h5 id="3控制结构">3、控制结构</h5>
+<h3 id="3控制结构">3、控制结构</h3>
 <pre><code>{% if daxin.safe %}
 daxin is safe.
 {% elif daxin.dead %}
@@ -3317,7 +3318,7 @@ daxin is dead
 daxin is okay
 {% endif %}
 </code></pre>
-<h5 id="4for-循环">4、for 循环</h5>
+<h3 id="4for-循环">4、for 循环</h3>
 <pre><code>&lt;title&gt;{% block title %}{% endblock %}&lt;/title&gt;
 &lt;ul&gt;
 {% for user in users %}
@@ -3383,7 +3384,7 @@ daxin is okay
 <td>到循环结束的次数(从0开始）</td>
 </tr>
 </tbody></table>
-<h5 id="5继承和super函数">5、继承和super函数</h5>
+<h3 id="5继承和super函数">5、继承和super函数</h3>
 <blockquote>
 <p> base.html </p>
 </blockquote>
@@ -3421,7 +3422,7 @@ daxin is okay
  
 # 其他不修改的原封不动的继承
 </code></pre>
-<h3 id="三基本使用方法">三、基本使用方法</h3>
+<h2 id="三基本使用方法">三、基本使用方法</h2>
 <pre><code>&gt;&gt;&gt; from jinja2 import Template
 &gt;&gt;&gt; template = Template('Hello {{ name }}!')
 &gt;&gt;&gt; template.render(name='John Doe')
@@ -3486,7 +3487,7 @@ template.render(name='daxin',age=18)   # 渲染
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Jinja2","level":"1.20.12","depth":2,"next":{"title":"Python Sqlalchemy","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"previous":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/jinja2.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Jinja2","level":"1.20.12","depth":2,"next":{"title":"Python Sqlalchemy","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"previous":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/jinja2.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3517,7 +3518,7 @@ template.render(name='daxin',age=18)   # 渲染
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

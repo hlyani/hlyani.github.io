@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3276,125 +3276,126 @@ AntiAffinity
 <p>2.分布约束：可以定义约束，指定在每个拓扑域中可以存在多少 Pods。例如 ，可能希望在每个可用区中至少有一个 Pod。</p>
 <p>3.权重：可以为不同的拓扑域分配权重，从而允许优先考虑在某些域之间的分布。</p>
 <h2 id="示例">示例</h2>
-<pre><code>apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: multipoint-scheduler-sa
-  namespace: kube-system
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: multipoint-scheduler-cr
-rules:
-  - apiGroups: [""]
-    resources:
-      - pods
-      - pods/logs
-      - pods/status
-      - pods/binding
-      - bindings
-      - nodes
-      - events
-      - services
-      - namespaces
-      - configmaps
-      - secrets
-      - serviceaccounts
-      - resourcequotas
-      - replicationcontrollers
-      - persistentvolumes
-      - persistentvolumeclaims
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["apps"]
-    resources:
-      - replicasets
-      - statefulsets
-      - deployments
-      - daemonsets
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["storage.k8s.io"]
-    resources:
-      - storageclasses
-      - volumeattachments
-      - csinodes
-      - csidrivers
-      - csistoragecapacities
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["policy"]
-    resources:
-      - poddisruptionbudgets
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["k8s.io", "events.k8s.io"]
-    resources:
-      - priorityclasses
-      - events
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
-  - apiGroups: ["node"]
-    resources:
-      - runtimeclasses
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups: ["coordination.k8s.io"]
-    resources:
-      - leases
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: multipoint-scheduler-crb
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: multipoint-scheduler-cr
-subjects:
-  - kind: ServiceAccount
-    name: multipoint-scheduler-sa
-    namespace: kube-system
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: multipoint-scheduler-config
-  namespace: kube-system
-data:
-  scheduler-config.yaml: |
+<p>此清单包含调度器的服务账号、集群角色、绑定和调度配置。检查绑定的 <code>roleRef.name</code>、主体命名空间与 Pod 的服务账号是否匹配。仅需读取节点的任务见 <a href="k8s_yaml.html#clusterrole">节点只读示例</a>。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-sa</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-cr</span>
+<span class="hljs-attr">rules:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">""</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">pods</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/logs</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/status</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">pods/binding</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">bindings</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">nodes</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">events</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">services</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">namespaces</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">configmaps</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">secrets</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">serviceaccounts</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">resourcequotas</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">replicationcontrollers</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">persistentvolumes</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">persistentvolumeclaims</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"apps"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">replicasets</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">statefulsets</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">deployments</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">daemonsets</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"storage.k8s.io"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">storageclasses</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">volumeattachments</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">csinodes</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">csidrivers</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">csistoragecapacities</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"policy"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">poddisruptionbudgets</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"k8s.io"</span>, <span class="hljs-string">"events.k8s.io"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">priorityclasses</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">events</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"node"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">runtimeclasses</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"coordination.k8s.io"</span>]
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">leases</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">create</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rbac.authorization.k8s.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRoleBinding</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-crb</span>
+<span class="hljs-attr">roleRef:</span>
+  <span class="hljs-attr">apiGroup:</span> <span class="hljs-string">rbac.authorization.k8s.io</span>
+  <span class="hljs-attr">kind:</span> <span class="hljs-string">ClusterRole</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-cr</span>
+<span class="hljs-attr">subjects:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-sa</span>
+    <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-config</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">scheduler-config.yaml:</span> <span class="hljs-string">|
     apiVersion: kubescheduler.config.k8s.io/v1
     kind: KubeSchedulerConfiguration
     profiles:
@@ -3437,56 +3438,56 @@ data:
           - name: NodeResourcesBalancedAllocation
           - name: PodTopologySpread
       schedulerName: image-locality-scheduler
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: multipoint-scheduler
-  namespace: kube-system
-  labels:
-    component: multipoint-scheduler
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      component: multipoint-scheduler
-  template:
-    metadata:
-      labels:
-        component: multipoint-scheduler
-        name: multipoint-scheduler
-        tier: control-plane
-    spec:
-      containers:
-      - name: multipoint-scheduler
-        image: easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8
-        imagePullPolicy: IfNotPresent
-        command:
-        - kube-scheduler
-        - --config=/etc/kubernetes/scheduler-config.yaml
-        - --leader-elect=true
-        - --leader-elect-resource-name=multipoint-scheduler
-        - --logging-format=text
-        - --v=6
-        resources:
-          requests:
-            cpu: 200m
-            memory: 128Mi
-          limits:
-            memory: 128Mi
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 10259
-            scheme: HTTPS
-        volumeMounts:
-        - name: config-volume
-          mountPath: /etc/kubernetes
-      serviceAccountName: multipoint-scheduler-sa
-      volumes:
-      - name: config-volume
-        configMap:
-          name: multipoint-scheduler-config
+</span><span class="hljs-meta">---</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">kube-system</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">component:</span> <span class="hljs-string">multipoint-scheduler</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">component:</span> <span class="hljs-string">multipoint-scheduler</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">component:</span> <span class="hljs-string">multipoint-scheduler</span>
+        <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler</span>
+        <span class="hljs-attr">tier:</span> <span class="hljs-string">control-plane</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler</span>
+        <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8</span>
+        <span class="hljs-attr">imagePullPolicy:</span> <span class="hljs-string">IfNotPresent</span>
+        <span class="hljs-attr">command:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">kube-scheduler</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">--config=/etc/kubernetes/scheduler-config.yaml</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">--leader-elect=true</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">--leader-elect-resource-name=multipoint-scheduler</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">--logging-format=text</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">--v=6</span>
+        <span class="hljs-attr">resources:</span>
+          <span class="hljs-attr">requests:</span>
+            <span class="hljs-attr">cpu:</span> <span class="hljs-string">200m</span>
+            <span class="hljs-attr">memory:</span> <span class="hljs-string">128Mi</span>
+          <span class="hljs-attr">limits:</span>
+            <span class="hljs-attr">memory:</span> <span class="hljs-string">128Mi</span>
+        <span class="hljs-attr">livenessProbe:</span>
+          <span class="hljs-attr">httpGet:</span>
+            <span class="hljs-attr">path:</span> <span class="hljs-string">/healthz</span>
+            <span class="hljs-attr">port:</span> <span class="hljs-number">10259</span>
+            <span class="hljs-attr">scheme:</span> <span class="hljs-string">HTTPS</span>
+        <span class="hljs-attr">volumeMounts:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">config-volume</span>
+          <span class="hljs-attr">mountPath:</span> <span class="hljs-string">/etc/kubernetes</span>
+      <span class="hljs-attr">serviceAccountName:</span> <span class="hljs-string">multipoint-scheduler-sa</span>
+      <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">config-volume</span>
+        <span class="hljs-attr">configMap:</span>
+          <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler-config</span>
 </code></pre>
 <p><a href="https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/" target="_blank">https://kubernetes.io/docs/reference/command-line-tools-reference/kube-scheduler/</a></p>
 <blockquote>
@@ -3506,25 +3507,25 @@ spec:
     - --leader-elect-resource-name=multipoint-scheduler
 </code></pre>
 </blockquote>
-<pre><code>apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: yani
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-     app: yani
-  template:
-    metadata:
-      labels:
-        app: yani
-    spec:
-      schedulerName: image-locality-scheduler
-      containers:
-      - name: yani
-        image: docker.io/library/nginx:1.21.3
-        imagePullPolicy: IfNotPresent
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">yani</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+     <span class="hljs-attr">app:</span> <span class="hljs-string">yani</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">yani</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">schedulerName:</span> <span class="hljs-string">image-locality-scheduler</span>
+      <span class="hljs-attr">containers:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">yani</span>
+        <span class="hljs-attr">image:</span> <span class="hljs-string">docker.io/library/nginx:1.21.3</span>
+        <span class="hljs-attr">imagePullPolicy:</span> <span class="hljs-string">IfNotPresent</span>
 </code></pre>
 
                                 
@@ -3567,7 +3568,7 @@ spec:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kube-scheduler","level":"1.14.1","depth":2,"next":{"title":"Volcano","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"previous":{"title":"Calico","level":"1.13.12","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kube-scheduler.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kube-scheduler","level":"1.14.1","depth":2,"next":{"title":"Volcano","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"previous":{"title":"Calico","level":"1.13.12","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kube-scheduler.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3598,7 +3599,7 @@ spec:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

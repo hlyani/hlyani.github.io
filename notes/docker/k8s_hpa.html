@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="k8s-hpa">K8S HPA</h1>
+<p>本文分原生 HPA 与 KEDA 两种路径。先用 <code>kubectl describe hpa</code> 查看事件和当前指标。按 CPU 利用率伸缩时还要检查容器的 CPU requests，外部指标则要核对查询结果与阈值单位。参阅 <a href="https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/" target="_blank">HPA 算法</a>。</p>
 <h2 id="一概述">一、概述</h2>
 <p>K8S HPA（HorizontalPodAutoscaler），主要适用于 Deployment 或 StatefulSet 对象。</p>
 <p><a href="https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/" target="_blank">https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/</a></p>
@@ -3358,31 +3359,31 @@ spec.triggers.type.threshold
       # 只有超出此范围时才会触发扩缩容操作。
 </code></pre>
 <h4 id="2cpu-利用率">2.CPU 利用率</h4>
-<pre><code>apiVersion: keda.sh/v1alpha1
-kind: ScaledObject
-metadata:
-  name: HPA_NAME
-  namespace: default
-spec:
-  scaleTargetRef:
-    name: DEPLOY_NAME
-  pollingInterval: 30
-  cooldownPeriod: 300
-  minReplicaCount: 1
-  maxReplicaCount: 10
-  advanced:
-    horizontalPodAutoscalerConfig:
-      behavior:
-        scaleUp:
-          stabilizationWindowSeconds: 30
-        scaleDown:
-          stabilizationWindowSeconds: 300
-  triggers:
-  - type: prometheus
-    metricType: "Value"
-    metadata:
-      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
-      query: |
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">keda.sh/v1alpha1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ScaledObject</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">example-scaler</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">scaleTargetRef:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">example-app</span>
+  <span class="hljs-attr">pollingInterval:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">cooldownPeriod:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">minReplicaCount:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">maxReplicaCount:</span> <span class="hljs-number">10</span>
+  <span class="hljs-attr">advanced:</span>
+    <span class="hljs-attr">horizontalPodAutoscalerConfig:</span>
+      <span class="hljs-attr">behavior:</span>
+        <span class="hljs-attr">scaleUp:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">30</span>
+        <span class="hljs-attr">scaleDown:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">triggers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">type:</span> <span class="hljs-string">prometheus</span>
+    <span class="hljs-attr">metricType:</span> <span class="hljs-string">"Value"</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">serverAddress:</span> <span class="hljs-string">http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090</span>
+      <span class="hljs-attr">query:</span> <span class="hljs-string">|
         clamp_min(
                 sum(
                   rate(container_cpu_usage_seconds_total{container!="",namespace="default",pod=~".*test.*"}[1m])
@@ -3397,35 +3398,35 @@ spec:
             vector(0),
           0
         )
-      threshold: "77.27"
-      activationThreshold: "66.666"
+</span>      <span class="hljs-attr">threshold:</span> <span class="hljs-string">"77.27"</span>
+      <span class="hljs-attr">activationThreshold:</span> <span class="hljs-string">"66.666"</span>
 </code></pre>
 <h4 id="3gpu-利用率">3.GPU 利用率</h4>
-<pre><code>apiVersion: keda.sh/v1alpha1
-kind: ScaledObject
-metadata:
-  name: HPA_NAME
-  namespace: default
-spec:
-  scaleTargetRef:
-    name: DEPLOY_NAME
-  pollingInterval: 30
-  cooldownPeriod: 300
-  minReplicaCount: 1
-  maxReplicaCount: 10
-  advanced:
-    horizontalPodAutoscalerConfig:
-      behavior:
-        scaleUp:
-          stabilizationWindowSeconds: 30
-        scaleDown:
-          stabilizationWindowSeconds: 300
-  triggers:
-  - type: prometheus
-    metricType: "Value"
-    metadata:
-      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
-      query: |
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">keda.sh/v1alpha1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ScaledObject</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">example-scaler</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">scaleTargetRef:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">example-app</span>
+  <span class="hljs-attr">pollingInterval:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">cooldownPeriod:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">minReplicaCount:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">maxReplicaCount:</span> <span class="hljs-number">10</span>
+  <span class="hljs-attr">advanced:</span>
+    <span class="hljs-attr">horizontalPodAutoscalerConfig:</span>
+      <span class="hljs-attr">behavior:</span>
+        <span class="hljs-attr">scaleUp:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">30</span>
+        <span class="hljs-attr">scaleDown:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">triggers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">type:</span> <span class="hljs-string">prometheus</span>
+    <span class="hljs-attr">metricType:</span> <span class="hljs-string">"Value"</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">serverAddress:</span> <span class="hljs-string">http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090</span>
+      <span class="hljs-attr">query:</span> <span class="hljs-string">|
         clamp_min(
               sum(
                 DCGM_FI_DEV_GPU_UTIL{exported_container!="",exported_namespace="default",exported_pod=~".*notebook-xxx.*"}
@@ -3444,44 +3445,41 @@ spec:
             vector(0),
           0
         )
-      threshold: "77.27"
-      activationThreshold: "66.666"
+</span>      <span class="hljs-attr">threshold:</span> <span class="hljs-string">"77.27"</span>
+      <span class="hljs-attr">activationThreshold:</span> <span class="hljs-string">"66.666"</span>
 </code></pre>
 <h4 id="4qpm">4.QPM</h4>
-<pre><code>apiVersion: keda.sh/v1alpha1
-kind: ScaledObject
-metadata:
-  name: HPA_NAME
-  namespace: default
-spec:
-  scaleTargetRef:
-    name: DEPLOY_NAME
-  pollingInterval: 30
-  cooldownPeriod: 300
-  minReplicaCount: 1
-  maxReplicaCount: 10
-  advanced:
-    horizontalPodAutoscalerConfig:
-      behavior:
-        scaleUp:
-          stabilizationWindowSeconds: 30
-        scaleDown:
-          stabilizationWindowSeconds: 300
-  triggers:
-  - type: prometheus
-    metricType: "Value"
-    metadata:
-      serverAddress: http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090
-      query: |
-          ceil(
-              sum(rate(nginx_ingress_controller_requests{exported_namespace="default",host=~".*test.*"}[1m]))
-            *
-              60
-          )
-        or
-          vector(0)
-      threshold: "77.27"
-      activationThreshold: "66.666"
+<p><code>rate</code> 给出每秒速率，乘 60 得到每分钟请求数。先在 Prometheus 中单独执行查询，确认只返回一个值。<code>or vector(0)</code> 会把无数据变为零，指标采集故障也可能因此被掩盖。使用前替换示例部署名和域名筛选条件。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">keda.sh/v1alpha1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ScaledObject</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">example-scaler</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">scaleTargetRef:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">example-app</span>
+  <span class="hljs-attr">pollingInterval:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">cooldownPeriod:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">minReplicaCount:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">maxReplicaCount:</span> <span class="hljs-number">10</span>
+  <span class="hljs-attr">advanced:</span>
+    <span class="hljs-attr">horizontalPodAutoscalerConfig:</span>
+      <span class="hljs-attr">behavior:</span>
+        <span class="hljs-attr">scaleUp:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">30</span>
+        <span class="hljs-attr">scaleDown:</span>
+          <span class="hljs-attr">stabilizationWindowSeconds:</span> <span class="hljs-number">300</span>
+  <span class="hljs-attr">triggers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">type:</span> <span class="hljs-string">prometheus</span>
+    <span class="hljs-attr">metricType:</span> <span class="hljs-string">"Value"</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">serverAddress:</span> <span class="hljs-string">http://kube-prometheus-stack-prometheus.monitoring.svc.cluster.local:9090</span>
+      <span class="hljs-attr">query:</span> <span class="hljs-string">|
+        ceil(
+          sum(rate(nginx_ingress_controller_requests{exported_namespace="default",host=~".*test.*"}[1m])) * 60
+        ) or vector(0)
+</span>      <span class="hljs-attr">threshold:</span> <span class="hljs-string">"77.27"</span>
+      <span class="hljs-attr">activationThreshold:</span> <span class="hljs-string">"66.666"</span>
 </code></pre>
 <h2 id="四示例">四、示例</h2>
 <h3 id="1部署-deploy">1、部署 deploy</h3>
@@ -3650,7 +3648,7 @@ hpa-test-6c7675c585-vkf7h   1/1     Running   0          2m
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"next":{"title":"Kubeflow","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"previous":{"title":"Volcano","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_hpa.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"HPA 与 KEDA 扩缩容","level":"1.14.3","depth":2,"next":{"title":"Kubeflow","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"previous":{"title":"Volcano","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_hpa.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3681,7 +3679,7 @@ hpa-test-6c7675c585-vkf7h   1/1     Running   0          2m
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

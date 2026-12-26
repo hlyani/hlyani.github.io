@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,22 +3197,38 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="删除cinder僵尸实例">删除cinder僵尸实例</h1>
-<h5 id="1使环境变量生效">1、使环境变量生效</h5>
-<pre><code>source admin-openrc
+                                <h1 id="cinder-残留卷排查与清理">Cinder 残留卷排查与清理</h1>
+<p>实例删除后卷仍存在，可能是创建时选择了保留数据盘。先确认所属项目、卷 ID、数据保留要求和备份状态。下列命令只查询资源，尖括号部分换成实际 ID。</p>
+<pre><code class="lang-text">openstack volume show &lt;卷ID&gt;
+openstack server show &lt;实例ID&gt;
+openstack volume snapshot list --volume &lt;卷ID&gt;
 </code></pre>
-<h5 id="2查看所有的磁盘">2、查看所有的磁盘</h5>
-<pre><code>cinder list --all
-</code></pre>
-<h5 id="3将磁盘的状态改为-available">3、将磁盘的状态改为 available</h5>
-<pre><code>cinder reset-state --state available &lt;UUID&gt;
-</code></pre>
-<h5 id="4将磁盘状态改为-detached">4、将磁盘状态改为 detached</h5>
-<pre><code>cidner reset-state --attach-status detached &lt;UUID&gt;
-</code></pre>
-<h5 id="5删除磁盘">5、删除磁盘</h5>
-<pre><code>cinder delete &lt;UUID&gt;
-</code></pre>
+<h2 id="按卷状态判断">按卷状态判断</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>in-use</code> 且 <code>attachments</code> 中的实例存在</td>
+<td>在实例内确认挂载和业务占用，由业务方停止写入并正常卸载，再按云平台流程分离</td>
+</tr>
+<tr>
+<td>实例查不到但卷仍有关联</td>
+<td>排除项目或权限不一致，再核对 Nova、Cinder 和后端映射，记录关联 ID 交管理员处理</td>
+</tr>
+<tr>
+<td><code>available</code> 且无挂载</td>
+<td>核对快照、备份和保留策略。确认可以销毁后，按卷 ID 在项目控制台删除，再复查卷列表</td>
+</tr>
+<tr>
+<td>长时间处于过渡状态</td>
+<td>保存请求 ID 和事件时间，查看服务日志及后端任务，不重复提交删除</td>
+</tr>
+</tbody></table>
+<p>旧客户端的 <code>cinder reset-state</code> 只会改管理状态，无法证明实际 I/O 已停止。不要把强制修改状态当成正常卸载步骤。更多案例见<a href="openstack_faq.html">OpenStack 故障记录</a>。</p>
 
                                 
                                 </section>
@@ -3254,7 +3270,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"删除 Cinder 僵尸实例","level":"1.19.11","depth":2,"next":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"previous":{"title":"给虚拟机添加网卡","level":"1.19.10","depth":2,"path":"notes/openstack/add_nic_to_vm.md","ref":"notes/openstack/add_nic_to_vm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/delete_cinder_volume.md","mtime":"2026-12-26T03:44:43.309Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"删除 Cinder 僵尸实例","level":"1.19.11","depth":2,"next":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"previous":{"title":"给虚拟机添加网卡","level":"1.19.10","depth":2,"path":"notes/openstack/add_nic_to_vm.md","ref":"notes/openstack/add_nic_to_vm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/delete_cinder_volume.md","mtime":"2026-12-26T03:45:10.889Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3285,7 +3301,7 @@
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

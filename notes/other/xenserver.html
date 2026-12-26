@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,8 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="xenserver-相关">xenserver 相关</h1>
-<h5 id="1xenserver-xva-转-raw">1、xenserver xva 转 raw</h5>
+<p>操作前记录资源池、宿主机、VM 和存储库的 UUID。同名虚拟机或快照容易混淆。迁移前核对目标网络与存储库能否被目标主机访问。</p>
+<h2 id="1xenserver-xva-转-raw">1、xenserver xva 转 raw</h2>
 <pre><code>wget https://github.com/eriklax/xva-img/archive/master.zip
 unzip master.zip
 cd xva-img-master
@@ -3211,7 +3212,7 @@ chmod -R 755 my-virtual-machine
 xva-img -p disk-export my-virtual-machine/Ref\:1/ disk.raw
 #dd if=win8.1.img of=/dev/desktop-xen/Win8.1 bs=64M
 </code></pre>
-<h5 id="2xenserver虚拟机开机自动启动">2、xenserver虚拟机开机自动启动</h5>
+<h2 id="2xenserver虚拟机开机自动启动">2、xenserver虚拟机开机自动启动</h2>
 <pre><code>查看所有的pool并设置pool自动启动： 
 1、xe pool-list 查看所有的pool：
 [root@xenserver ~]# xe pool-list
@@ -3241,7 +3242,7 @@ uuid ( RO)           : d7432a76-0486-492c-84f6-eab02c52af54
 3、如果只需要设置单台虚拟机自动启动，则根据虚拟机的UUID来指定auto_poweron=true，例如我要指定上面MYSQL-MASTER这台虚拟机自动启动，则操作如下：
 [root@xenserver ~]# xe vm-param-set uuid=adad6140-1cc8-30e9-dc4d-05fb426eaf4e other-config:auto_poweron=true
 </code></pre>
-<h5 id="3xenserver-bongding-lacp">3、xenserver Bongding LACP</h5>
+<h2 id="3xenserver-bongding-lacp">3、xenserver Bongding LACP</h2>
 <pre><code>bond45_uuid=`xe network-create name-label=bond45`
 host_uuids=`xe host-list|grep uuid|awk '{print $5}'`
 
@@ -3252,7 +3253,7 @@ do
     xe bond-create network-uuid=$bond45_uuid pif-uuids=$host_eth4_pif,$host_eth5_pif mode=lacp
 done
 </code></pre>
-<h5 id="4为xenserver挂载磁盘">4、为xenserver挂载磁盘</h5>
+<h2 id="4为xenserver挂载磁盘">4、为xenserver挂载磁盘</h2>
 <pre><code>fdisk /dev/nvme0n1
 
 n    新建分区
@@ -3382,7 +3383,7 @@ xe sr-create name-label=iso_image type=iso device-config:location=/iso device-co
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"xenserver","level":"1.18.11","depth":2,"next":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"previous":{"title":"oVirt 身份集成与运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/xenserver.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"xenserver","level":"1.18.11","depth":2,"next":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"previous":{"title":"oVirt 身份集成与运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/xenserver.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3413,7 +3414,7 @@ xe sr-create name-label=iso_image type=iso device-config:location=/iso device-co
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,8 +3198,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="mqtt-相关">MQTT 相关</h1>
+<p>在独立测试主题先启动订阅端，再发送带时间戳的消息。若刚订阅就收到旧值，先核对保留消息标志。多客户端同时连接时要为每个连接分配独立的 Client ID。</p>
 <h2 id="一mqtt-安装">一、MQTT 安装</h2>
-<h5 id="1下载">1、下载</h5>
+<h3 id="1下载">1、下载</h3>
 <pre><code>wget https://emqx.io/static/brokers/emqttd-docker-v2.3.11.zip --no-check-certificate
 
 unzip emqttd-docker-v2.3.11.zip
@@ -3210,7 +3211,7 @@ docker pull devicexx/emqttd
 
 http://emqtt.com/downloads
 </code></pre>
-<h5 id="2启动mqtt">2、启动mqtt</h5>
+<h3 id="2启动mqtt">2、启动mqtt</h3>
 <p>####### 1.直接容器启动</p>
 <pre><code>docker run -tid --name emqtt -p 1883:1883 -p 8083:8083 -p 8883:8883 -p 8084:8084 -p 18083:18083 emqttd-docker-v2.3.11
 
@@ -3350,7 +3351,7 @@ docker network create \
   
 docker run -tid --name emqtt_hl -p 31883:1883 -p 38083:18083 --network u8idzog4wrw6 emqttd-docker-v2.3.11
 </code></pre>
-<h5 id="3haproxy配置">3、haproxy配置</h5>
+<h3 id="3haproxy配置">3、haproxy配置</h3>
 <pre><code>global
   daemon
   log 127.0.0.1 local0 info
@@ -3388,7 +3389,7 @@ listen api
   server mqtt2.emq.tt mqtt2.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
   server mqtt3.emq.tt mqtt3.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
 </code></pre>
-<h5 id="4mqtt端口相关">4、mqtt端口相关</h5>
+<h3 id="4mqtt端口相关">4、mqtt端口相关</h3>
 <pre><code>18083 Dashboard 管理控制台端口
 1883 MQTT 协议端口
 8083 MQTT/WebSocket 端口
@@ -3399,7 +3400,7 @@ listen api
 8084    MQTT/WebSocket/SSL Port
 8080    HTTP Management API Port
 </code></pre>
-<h5 id="5常用命令">5、常用命令</h5>
+<h3 id="5常用命令">5、常用命令</h3>
 <pre><code>#查看状态
 docker exec -itu0 emqtt1 ./bin/emqttd_ctl status
 #加入集群
@@ -3414,12 +3415,12 @@ docker exec -itu0 emqtt1 ./bin/emqttd_ctl admins passwd admin 123456
 使用文档
 http://emqtt.com/docs/v2/getstarted.html
 </code></pre>
-<h6 id="6编译mqtt镜像">6、编译mqtt镜像</h6>
+<h4 id="6编译mqtt镜像">6、编译mqtt镜像</h4>
 <pre><code>git clone -b v2.3.11 https://github.com/emqtt/emq_docker.git
 cd emq_docker
 docker build -t emq:latest .
 </code></pre>
-<h5 id="7服务器优化">7、服务器优化</h5>
+<h3 id="7服务器优化">7、服务器优化</h3>
 <pre><code>cat &lt;&lt; EOF &gt;&gt; /etc/sysctl.conf
 fs.file-max=2097152 
 fs.nr_open=2097152
@@ -3477,7 +3478,7 @@ sysctl -w net.ipv4.tcp_fin_timeout=15
 ulimit -n 200000
 </code></pre>
 <h2 id="二mqtt使用与测试">二、MQTT使用与测试</h2>
-<h5 id="1使用">1、使用</h5>
+<h3 id="1使用">1、使用</h3>
 <pre><code>1.安装
 yum install -y mosquitto
 systemctl start mosquitto
@@ -3489,7 +3490,7 @@ mosquitto_sub -t x -q 1 -p 1883
 # emqttd2节点上向x发布消息
 mosquitto_pub -t x -q 1 -p 1883 -m hello
 </code></pre>
-<h5 id="2测试">2、测试</h5>
+<h3 id="2测试">2、测试</h3>
 <pre><code>https://github.com/emqtt/emqtt_benchmark
 
 netstat -nat|grep -i "1883"|wc -l
@@ -3583,7 +3584,7 @@ make
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"MQTT","level":"1.16.8","depth":2,"next":{"title":"Ceph","level":"1.17.1","depth":2,"path":"notes/ceph/ceph.md","ref":"notes/ceph/ceph.md","articles":[]},"previous":{"title":"Kafka","level":"1.16.7","depth":2,"path":"notes/other/kafka.md","ref":"notes/other/kafka.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/mqtt.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"MQTT","level":"1.16.8","depth":2,"next":{"title":"Ceph","level":"1.17.1","depth":2,"path":"notes/ceph/ceph.md","ref":"notes/ceph/ceph.md","articles":[]},"previous":{"title":"Kafka","level":"1.16.7","depth":2,"path":"notes/other/kafka.md","ref":"notes/other/kafka.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/mqtt.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3614,7 +3615,7 @@ make
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

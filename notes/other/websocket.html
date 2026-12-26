@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,103 +3197,62 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="websocket-相关">websocket 相关</h1>
-<h5 id="1后端安装">1、后端安装</h5>
-<pre><code>pip install websocket-server
+                                <h1 id="websocket-本地收发测试">WebSocket 本地收发测试</h1>
+<p>先验证握手，再验证消息往返。服务端只监听本机，示例使用明文回环连接，不包含生产环境的认证与 TLS 配置。</p>
+<h2 id="python-服务端">Python 服务端</h2>
+<p>用 <code>python -m pip install websocket-server</code> 安装<a href="https://pypi.org/project/websocket-server/" target="_blank">服务端依赖</a>，将以下代码存为 <code>server.py</code>，运行 <code>python server.py</code>。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> websocket_server <span class="hljs-keyword">import</span> WebsocketServer
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">connected</span>(<span class="hljs-params">client, server</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"connected"</span>, client[<span class="hljs-string">"id"</span>])
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">received</span>(<span class="hljs-params">client, server, message</span>):
+    server.<span class="hljs-title function_ invoke__">send_message</span>(client, message[:<span class="hljs-number">200</span>])
+
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">disconnected</span>(<span class="hljs-params">client, server</span>):
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"disconnected"</span>, client[<span class="hljs-string">"id"</span>])
+
+
+server = WebsocketServer(host=<span class="hljs-string">"127.0.0.1"</span>, port=<span class="hljs-number">9001</span>)
+server.<span class="hljs-title function_ invoke__">set_fn_new_client</span>(connected)
+server.<span class="hljs-title function_ invoke__">set_fn_message_received</span>(received)
+server.<span class="hljs-title function_ invoke__">set_fn_client_left</span>(disconnected)
+server.<span class="hljs-title function_ invoke__">run_forever</span>()
 </code></pre>
-<h5 id="2后端代码">2、后端代码</h5>
-<pre><code># coding: utf-8
-
-from websocket_server import WebsocketServer
-
-# Called for every client connecting (after handshake)                          
-
-def new_client(client, server):
-        print("New client connected and was given id %d" % client['id'])
-        server.send_message_to_all("Hey all, a new client has joined us")
-
-# Called for every client disconnecting                                         
-
-def client_left(client, server):
-        print("Client(%d) disconnected" % client['id'])
-
-# Called when a client sends a message                                          
-
-def message_received(client, server, message):
-        if len(message) &gt; 200:
-                message = message[:200]+'..'
-        print("Client(%d) said: %s" % (client['id'], message))
-
-PORT=9001
-server = WebsocketServer(PORT, "0.0.0.0")
-server.set_fn_new_client(new_client)
-server.set_fn_client_left(client_left)
-server.set_fn_message_received(message_received)
-server.run_forever()
+<h2 id="浏览器客户端">浏览器客户端</h2>
+<p>将以下内容存为 <code>index.html</code>，在同一台电脑打开，点击按钮。收到 <code>hello world</code> 后连接会主动关闭。服务端只把前 200 个字符回给当前连接。</p>
+<pre><code class="lang-html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"zh-CN"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"utf-8"</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>WebSocket 回显<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"test"</span>&gt;</span>测试连接<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">output</span> <span class="hljs-attr">id</span>=<span class="hljs-string">"result"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">output</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-keyword">const</span> button = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">"#test"</span>);
+<span class="hljs-keyword">const</span> result = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">"#result"</span>);
+button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+  button.<span class="hljs-property">disabled</span> = <span class="hljs-literal">true</span>;
+  result.<span class="hljs-property">textContent</span> = <span class="hljs-string">"连接中"</span>;
+  <span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">"ws://127.0.0.1:9001/"</span>);
+  ws.<span class="hljs-property">onopen</span> = <span class="hljs-function">() =&gt;</span> ws.<span class="hljs-title function_">send</span>(<span class="hljs-string">"hello world"</span>);
+  ws.<span class="hljs-property">onmessage</span> = <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+    result.<span class="hljs-property">textContent</span> = event.<span class="hljs-property">data</span>;
+    ws.<span class="hljs-title function_">close</span>();
+  };
+  ws.<span class="hljs-property">onerror</span> = <span class="hljs-function">() =&gt;</span> { result.<span class="hljs-property">textContent</span> = <span class="hljs-string">"连接失败"</span>; };
+  ws.<span class="hljs-property">onclose</span> = <span class="hljs-function">() =&gt;</span> {
+    button.<span class="hljs-property">disabled</span> = <span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">if</span> (result.<span class="hljs-property">textContent</span> === <span class="hljs-string">"连接中"</span>) result.<span class="hljs-property">textContent</span> = <span class="hljs-string">"连接已关闭，未收到消息"</span>;
+  };
+};
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span>
 </code></pre>
-<h5 id="3前端使用">3、前端使用</h5>
-<pre><code>&lt;!DOCTYPE HTML&gt;
-&lt;html&gt;
-   &lt;head&gt;
-   &lt;meta charset="utf-8"&gt;
-   &lt;title&gt;websocket&lt;/title&gt;
-
-  &lt;script type="text/javascript"&gt;
-     function WebSocketTest()
-     {
-        if ("WebSocket" in window)
-        {
-           console.log("您的浏览器支持 WebSocket!");
-           
-           // 打开一个 web socket
-           var ws = new WebSocket("ws://192.168.110.82:9001/echo");
-           // console.log(ws);
-            
-           ws.onopen = function()
-           {
-              // Web Socket 已连接上，使用 send() 方法发送数据
-              ws.send("hello world");
-              console.log("数据发送中...");
-           };
-            
-           ws.onmessage = function (evt) 
-           { 
-              var received_msg = evt.data;
-              console.log("数据已接收...");
-              // console.log(evt);
-              console.log(received_msg);
-           };
-            
-           ws.onclose = function()
-           { 
-              // 关闭 websocket
-              console.log("连接已关闭..."); 
-           };
-
-           ws.onerror = function(e) {                                              
-              output("onerror");                                                  
-              console.log(e)                                                      
-           };  
-        }
-        
-        else
-        {
-           // 浏览器不支持 WebSocket
-           console.log("您的浏览器不支持 WebSocket!");
-        }
-     }
-  &lt;/script&gt;
-
-   &lt;/head&gt;
-   &lt;body&gt;
-
-  &lt;div id="sse"&gt;
-     &lt;a href="javascript:WebSocketTest()"&gt;运行 WebSocket&lt;/a&gt;
-  &lt;/div&gt;
-
-   &lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<h2 id="排查顺序">排查顺序</h2>
+<p>浏览器开发者工具中查看网络面板的 WS 请求。HTTP/1.1 握手成功应看到 <code>101</code>，随后能在消息列表中分别看到发送和收到的内容。握手失败时检查端口与服务进程，握手成功却无回显时检查服务端的消息回调。</p>
 
                                 
                                 </section>
@@ -3335,7 +3294,7 @@ server.run_forever()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"websocket","level":"1.23.5","depth":2,"next":{"title":"apidoc","level":"1.23.6","depth":2,"path":"notes/other/apidoc.md","ref":"notes/other/apidoc.md","articles":[]},"previous":{"title":"Web","level":"1.23.4","depth":2,"path":"notes/other/web.md","ref":"notes/other/web.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/websocket.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"websocket","level":"1.23.5","depth":2,"next":{"title":"apidoc","level":"1.23.6","depth":2,"path":"notes/other/apidoc.md","ref":"notes/other/apidoc.md","articles":[]},"previous":{"title":"Web","level":"1.23.4","depth":2,"path":"notes/other/web.md","ref":"notes/other/web.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/websocket.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3366,7 +3325,7 @@ server.run_forever()
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

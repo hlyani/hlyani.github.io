@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,24 +3197,18 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="yum-安装时文件冲突">yum 安装时文件冲突</h1>
-<h5 id="1下载安装包到指定文件夹">1、下载安装包到指定文件夹</h5>
-<pre><code>mkdir /tmp/packages
-
-yum install --downloadonly --downloaddir /tmp/packages
+                                <h1 id="yum-安装时的文件冲突">YUM 安装时的文件冲突</h1>
+<p>先保存报错中列出的文件路径、已安装包和待安装包。文件名相同的两个包可能来自不同仓库，也可能是拆包前后的两个版本。</p>
+<h2 id="查清归属">查清归属</h2>
+<p>把变量改成实际路径。第一条查询当前系统，第二条读取下载到本机的 RPM。</p>
+<pre><code class="lang-bash">file=/path/from/error
+rpm_file=/path/to/candidate.rpm
+rpm <span class="hljs-attr">-qf</span> <span class="hljs-string">"<span class="hljs-variable">$file</span>"</span>
+rpm <span class="hljs-attr">-qpl</span> <span class="hljs-string">"<span class="hljs-variable">$rpm_file</span>"</span> | grep <span class="hljs-attr">-Fx</span> <span class="hljs-attr">--</span> <span class="hljs-string">"<span class="hljs-variable">$file</span>"</span>
+rpm <span class="hljs-attr">-qp</span> <span class="hljs-attr">--queryformat</span> <span class="hljs-string">'%{NAME} %{VERSION}-%{RELEASE} %{ARCH}\n'</span> <span class="hljs-string">"<span class="hljs-variable">$rpm_file</span>"</span>
 </code></pre>
-<h5 id="2使用rpm-忽略冲突文件安装">2、使用rpm 忽略冲突文件安装</h5>
-<blockquote>
-<pre><code>--replacefiles                   ignore file conflicts between packages
-</code></pre>
-</blockquote>
-<pre><code>cd /tmp/packages
-
-rpm -ivh * --replacefiles
-</code></pre>
-<h5 id="3查看">3、查看</h5>
-<pre><code>rpm -qa
-</code></pre>
+<h2 id="验证处理结果">验证处理结果</h2>
+<p>优先统一仓库、架构和包版本，先预览事务中的升级、降级和卸载项。<code>--replacefiles</code> 可能覆盖其他包管理的文件，尤其不能对目录中的全部 RPM 批量使用。安装完成后再次运行 <code>rpm -qf</code>，检查归属是否符合预期，并验证受影响的服务。</p>
 
                                 
                                 </section>
@@ -3256,7 +3250,7 @@ rpm -ivh * --replacefiles
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"next":{"title":"pip 本地源","level":"1.10.3","depth":2,"path":"notes/linux/pypi_local_source.md","ref":"notes/linux/pypi_local_source.md","articles":[]},"previous":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"path":"notes/linux/linux_source.md","ref":"notes/linux/linux_source.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/yum_install_conf.md","mtime":"2026-12-26T03:44:43.308Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"next":{"title":"pip 本地源","level":"1.10.3","depth":2,"path":"notes/linux/pypi_local_source.md","ref":"notes/linux/pypi_local_source.md","articles":[]},"previous":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"path":"notes/linux/linux_source.md","ref":"notes/linux/linux_source.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/yum_install_conf.md","mtime":"2026-12-26T03:45:10.888Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3287,7 +3281,7 @@ rpm -ivh * --replacefiles
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

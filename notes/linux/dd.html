@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,7 +3197,22 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="dd-相关">dd 相关</h1>
+                                <h1 id="dd-文件复制磁盘镜像与-io-测试">dd 文件复制、磁盘镜像与 I/O 测试</h1>
+<p><code>if</code> 是输入，<code>of</code> 是输出。写入已有设备会覆盖原数据。先用两个普通文件练习，再考虑磁盘镜像。原地读写同一块盘不能修复坏扇区。</p>
+<h2 id="先做一次可校验的复制">先做一次可校验的复制</h2>
+<p>在有 GNU coreutils 的 Linux 上运行。临时目录只包含这次练习的文件，<code>conv=excl</code> 防止覆盖已有目标。</p>
+<pre><code class="lang-bash">(
+  <span class="hljs-built_in">set</span> <span class="hljs-attr">-eu</span>
+  work=$(<span class="hljs-built_in">mktemp</span> <span class="hljs-attr">-d</span>)
+  <span class="hljs-built_in">cd</span> <span class="hljs-string">"<span class="hljs-variable">$work</span>"</span>
+  <span class="hljs-built_in">printf</span> <span class="hljs-string">'0123456789'</span> &gt; source.bin
+  <span class="hljs-built_in">dd</span> <span class="hljs-keyword">if</span>=source.bin of=part.bin bs=2 skip=1 count=3 conv=excl status=none
+  <span class="hljs-built_in">printf</span> <span class="hljs-string">'234567'</span> | cmp - part.bin
+  <span class="hljs-built_in">wc</span> <span class="hljs-attr">-c</span> &lt; part.bin
+  <span class="hljs-built_in">printf</span> <span class="hljs-string">'目录 %s\n'</span> <span class="hljs-string">"<span class="hljs-variable">$work</span>"</span>
+)
+</code></pre>
+<p>跳过 1 个 2 字节块，再读 3 个块。<code>cmp</code> 成功时不输出差异，<code>wc</code> 应输出 <code>6</code>。这是区分“字节数”和“块数”最小的例子。</p>
 <h2 id="一参数">一、参数</h2>
 <blockquote>
 <p>dd：用指定大小的块拷贝一个文件，并在拷贝的同时进行指定的转换</p>
@@ -3217,9 +3232,9 @@
 </li>
 <li><p>skip=blocks，从输入文件开头跳过blocks个块后再开始复制</p>
 </li>
-<li><p>seek=blocks，从输出文件开头跳出blocks个块后再开始复制</p>
+<li><p>seek=blocks，从输出文件开头跳过blocks个块后再开始复制</p>
 </li>
-<li><p>count=blocks，仅拷贝blocks个块，块大小等于lbs指定的字节数</p>
+<li><p>count=blocks，仅拷贝blocks个块，块大小等于ibs指定的字节数</p>
 </li>
 <li><p>conv=conversion，用指定的参数转换文件</p>
 <ul>
@@ -3227,7 +3242,7 @@
 <li>ebcdic，转换ascii为 ebcdic</li>
 <li>ibm，转换ascii为alternate ebcdic</li>
 <li>block，把每一行转换为长度为cbs，不足部分为空格填充</li>
-<li>unblock，使每一行的长度都为cbs，不足部分用空格填充</li>
+<li>unblock，将长度为 cbs 的记录去掉尾部空格，再补上换行符</li>
 <li>lcase，把大写字符转换为小写字符</li>
 <li>ucase，把小写字符转换为大写字符</li>
 <li>swab，交换输入的每对字符</li>
@@ -3244,76 +3259,51 @@
 <p>/dev/zero，是一个输入设备，可以用来初始化文件。该设备无穷尽的提供0。</p>
 </blockquote>
 <h2 id="二示例">二、示例</h2>
-<h6 id="1将本地devsda整盘备份到devsdb">1、将本地/dev/sda整盘备份到/dev/sdb</h6>
-<pre><code>dd if=/dev/sda of=/dev/sdb
+<h3 id="做镜像前确认方向">做镜像前确认方向</h3>
+<pre><code class="lang-bash">lsblk <span class="hljs-attr">-o</span> NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT,MODEL,SERIAL
+findmnt
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-h</span> .
 </code></pre>
-<h6 id="2将devsda全盘数据备份到指定路径的image文件">2、将/dev/sda全盘数据备份到指定路径的image文件</h6>
-<pre><code>dd if=/dev/sda of=/root/image
-
-dd if=/dev/sda of=/root/image bs=2M status='progress'
+<p>按容量、序列号和挂载点交叉核对。整盘、分区和光盘是不同的输入。镜像要写到另一块有足够空间的磁盘。正在写入的文件系统先停写或制作一致性快照。出现硬件读错时保留错误记录，优先按数据恢复流程处理。</p>
+<h3 id="从文件演练备份与恢复">从文件演练备份与恢复</h3>
+<p>在上一步输出的目录中执行。用 <code>cmp</code> 比较完整内容，只比较文件大小无法发现内容损坏。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">dd</span> <span class="hljs-keyword">if</span>=source.bin of=backup.img bs=1M conv=excl,fsync
+cmp source.bin backup.img
+gzip <span class="hljs-attr">-k</span> backup.img
+gzip <span class="hljs-attr">-t</span> backup.img.gz
+gzip <span class="hljs-attr">-dc</span> backup.img.gz | <span class="hljs-built_in">dd</span> of=restored.img bs=1M conv=excl,fsync
+cmp backup.img restored.img
 </code></pre>
-<h6 id="3将备份文件恢复到指定盘">3、将备份文件恢复到指定盘</h6>
-<pre><code>dd if=/root/image of=/dev/sda
-</code></pre>
-<h6 id="4备份devsda全盘数据并利用gzip工具进行压缩保存到指定路径">4、备份/dev/sda全盘数据，并利用gzip工具进行压缩，保存到指定路径</h6>
-<pre><code>dd if=/dev/sda | gzip &gt; /root/image.gz
-</code></pre>
-<h6 id="5将压缩的备份文件恢复到指定盘">5、将压缩的备份文件恢复到指定盘</h6>
-<pre><code>gzip -dc /root/image.gz | dd of=/dev/sda
-</code></pre>
-<h6 id="6拷贝内存内容到硬盘">6、拷贝内存内容到硬盘</h6>
-<pre><code>dd if=/dev/mem of=/root/mem.bin bs=1024(指定块大小为1K)
-</code></pre>
-<h6 id="7拷贝光盘内容到指定文件夹并保存为cdiso文件">7、拷贝光盘内容到指定文件夹，并保存为cd.iso文件</h6>
-<pre><code>dd if=/dev/cdrom(hdc) of=/root/cd.iso
-</code></pre>
-<h6 id="8增加swap分区文件大小">8、增加swap分区文件大小</h6>
-<pre><code>第一步：创建一个大小为256M的文件
-dd if=/dev/zero of=/swapfile bs=1024 count=262144
-
-第二步：把这个文件变成swap文件
-mkswap /swapfile
-
-第三步：启用这个swap文件
-swapon /swapfile
-
-第四步：编辑/etc/fstab文件
-/swapfile swap swap default 0 0
-</code></pre>
-<h6 id="9销毁磁盘数据">9、销毁磁盘数据</h6>
-<pre><code>dd if=/dev/urandom of=/dev/sda
-</code></pre>
-<h6 id="10测试磁盘的读写速度">10、测试磁盘的读写速度</h6>
-<pre><code>dd if=/dev/zero bs=1024 count=1000000 of=/root/1GB.file
-dd if=/dev/1GB.file bs=64K | dd of=/dev/null
-</code></pre>
-<h6 id="11确定磁盘的最佳块大小">11、确定磁盘的最佳块大小</h6>
-<pre><code>dd if=/dev/zero bs=1024 count=1000000 of=/root/1GB.file
-dd if=/dev/zero bs=2048 count=500000 of=/root/1GB.file
-dd if=/dev/zero bs=4096 count=250000 of=/root/1GB.file
-dd if=/dev/zero bs=8192 count=125000 of=/root/1GB.file
-</code></pre>
-<h6 id="12修复磁盘">12、修复磁盘</h6>
-<blockquote>
-<p>当硬盘较长时间(一年以上)放置不使用后，磁盘上会产生magnetic flux point，当磁头读到这些区域时会遇到困难，并可能导致I/O错误。当这种情况影响到硬盘的第一个扇区时，可能导致硬盘报废。上边的命令有可能使这些数 据起死回生。并且这个过程是安全、高效的。</p>
-</blockquote>
-<pre><code>dd if=/dev/sda of=/dev/sda
-</code></pre>
-<h6 id="13禁止标准输出">13、禁止标准输出</h6>
-<pre><code>cat $filename &gt; /dev/null
-</code></pre>
-<h6 id="14禁止标准错误">14、禁止标准错误</h6>
-<pre><code>rm $badname 2&gt;/dev/null
-</code></pre>
-<h6 id="15禁止标准输出和标准错误输出">15、禁止标准输出和标准错误输出</h6>
-<pre><code>cat $filename 2&gt;/dev/null &gt;/dev/null
-#cat $filename &amp;&gt;/dev/null
-</code></pre>
-<h6 id="16自动清空日志文件内容">16、自动清空日志文件内容</h6>
-<pre><code>cat /dev/null &gt; /var/log/messages
-
-# :&gt;/var/log/messages 有同样的效果，但不会产生新的进程（因为:是内建的）
-</code></pre>
+<p>旧机器记录中的 MBR 备份只取起始 512 字节，无法覆盖整个 GPT 分区表。要从镜像提取这部分，先确认镜像足够长，运行 <code>dd if=backup.img of=sector0.bin bs=512 count=1 conv=excl</code> 并核对输出长度。上面的 10 字节样本仅适合复制练习。</p>
+<h3 id="如何比较写入速度">如何比较写入速度</h3>
+<p>在有足够空间的测试目录中用 <code>dd if=/dev/zero of=io-test.bin bs=1M count=64 conv=excl,fdatasync</code> 写入 64 MiB。比较块大小时保持总量一致，每次换用新文件名，记录文件系统、负载和测试时间。全零数据在压缩或去重存储上可能得到偏高的结果。</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>计时包含的工作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>默认写入</td>
+<td>可能只写到了操作系统缓存</td>
+</tr>
+<tr>
+<td><code>oflag=direct</code></td>
+<td>请求直接 I/O，支持情况和对齐限制取决于文件系统</td>
+</tr>
+<tr>
+<td><code>oflag=dsync</code> / <code>oflag=sync</code></td>
+<td>每次写入都同步，后者还包括文件元数据</td>
+</tr>
+<tr>
+<td><code>conv=fdatasync</code> / <code>conv=fsync</code></td>
+<td>结束前同步一次，后者还包括文件元数据</td>
+</tr>
+</tbody></table>
+<p><code>conv=sync</code> 是输入块补齐，和落盘同步含义不同。参考 <a href="https://man7.org/linux/man-pages/man1/dd.1.html" target="_blank">dd 选项</a>。</p>
+<h3 id="丢弃输出与扩容">丢弃输出与扩容</h3>
+<p><code>command &gt;/dev/null</code> 丢弃标准输出，<code>command 2&gt;/dev/null</code> 丢弃标准错误。排障时保留错误信息。交换文件、分区扩容和文件系统检查分别涉及权限、卷大小和挂载状态，先看 <a href="linux.html">Linux 常用命令</a> 和 <a href="lvm.html">LVM</a>。</p>
 
                                 
                                 </section>
@@ -3355,7 +3345,7 @@ dd if=/dev/zero bs=8192 count=125000 of=/root/1GB.file
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"dd","level":"1.9.12","depth":2,"next":{"title":"记一次被挖矿","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"previous":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"path":"notes/linux/linux_u.md","ref":"notes/linux/linux_u.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/dd.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"dd","level":"1.9.12","depth":2,"next":{"title":"记一次被挖矿","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"previous":{"title":"Linux U盘占用","level":"1.9.11","depth":2,"path":"notes/linux/linux_u.md","ref":"notes/linux/linux_u.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/dd.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3386,7 +3376,7 @@ dd if=/dev/zero bs=8192 count=125000 of=/root/1GB.file
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

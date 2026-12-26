@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="docker-swarm-相关">docker swarm 相关</h1>
+<p>在管理节点用 <code>docker node ls</code> 确认可调度节点，再用 <code>docker service ps 服务名 --no-trunc</code> 查看任务失败原因。暂时离线的节点和准备永久移除的节点要分开处理。</p>
 <h2 id="一docker-swarm常用命令">一、docker swarm常用命令</h2>
 <blockquote>
 <p> docker swarm集群开放了三个端口：</p>
@@ -3205,7 +3206,7 @@
 <p>7946端口， 用于集群节点之间的通信</p>
 <p>4789端口， 用于overlay网络流量</p>
 </blockquote>
-<h5 id="1初始化swarm-manager并制定网卡地址">1、初始化swarm manager并制定网卡地址</h5>
+<h3 id="1初始化swarm-manager并制定网卡地址">1、初始化swarm manager并制定网卡地址</h3>
 <pre><code>docker swarm init --advertise-addr 192.168.10.10
 
 Swarm initialized: current node (anvkkvtgrxloqwleiyjjsw2gh) is now a manager.
@@ -3216,7 +3217,7 @@ To add a worker to this swarm, run the following command:
 
 To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 </code></pre>
-<h5 id="2强制删除集群如果是manager需要添加---force">2、强制删除集群，如果是manager，需要添加 --force、</h5>
+<h3 id="2强制删除集群如果是manager需要添加---force">2、强制删除集群，如果是manager，需要添加 --force、</h3>
 <pre><code>docker swarm leave --force
 docker node rm node1 --force
 
@@ -3234,39 +3235,39 @@ docker swarm update
 
 docker node inspect node1 --pretty
 </code></pre>
-<h5 id="6将节点升级为manager">6、将节点升级为manager</h5>
+<h3 id="6将节点升级为manager">6、将节点升级为manager</h3>
 <pre><code>docker node promote node1
 </code></pre>
 <p>#####7、将节点降级为worker</p>
 <pre><code>docker node demote node1
 </code></pre>
-<h5 id="8查看服务列表">8、查看服务列表</h5>
+<h3 id="8查看服务列表">8、查看服务列表</h3>
 <pre><code>docker service ls
 </code></pre>
-<h5 id="9查看服务的具体信息">9、查看服务的具体信息</h5>
+<h3 id="9查看服务的具体信息">9、查看服务的具体信息</h3>
 <p>docker service ps nginx</p>
-<h5 id="10创建一个指定nameversionrun-cmd的服务">10、创建一个指定name、version、run cmd的服务</h5>
+<h3 id="10创建一个指定nameversionrun-cmd的服务">10、创建一个指定name、version、run cmd的服务</h3>
 <pre><code>docker service create --name helloworld alping:3.6 ping docker.com
 </code></pre>
-<h5 id="11创建一个指定nameportreplicas的服务">11、创建一个指定name、port、replicas的服务</h5>
+<h3 id="11创建一个指定nameportreplicas的服务">11、创建一个指定name、port、replicas的服务</h3>
 <pre><code>docker service create --name my_web --replicas 3 -p 80:80 nginx
 </code></pre>
-<h5 id="12为指定的服务更新一个端口">12、为指定的服务更新一个端口</h5>
+<h3 id="12为指定的服务更新一个端口">12、为指定的服务更新一个端口</h3>
 <pre><code>docker service update --publish-add 80:80 my_web
 </code></pre>
-<h5 id="13为指定的服务删除一个端口">13、为指定的服务删除一个端口</h5>
+<h3 id="13为指定的服务删除一个端口">13、为指定的服务删除一个端口</h3>
 <pre><code>docker service update --publish-rm 80:80 my_web
 </code></pre>
-<h5 id="14将redis306更新至redis307">14、将redis:3.0.6更新至redis:3.0.7</h5>
+<h3 id="14将redis306更新至redis307">14、将redis:3.0.6更新至redis:3.0.7</h3>
 <pre><code>docker service update --image redis:3.0.7 redis
 </code></pre>
-<h5 id="15配置运行环境指定工作目录及环境变量">15、配置运行环境，指定工作目录及环境变量</h5>
+<h3 id="15配置运行环境指定工作目录及环境变量">15、配置运行环境，指定工作目录及环境变量</h3>
 <pre><code>docker service create --name helloworld --env MYVAR=myvalue --workdir /tmp --user my_user alping ping docker.com
 </code></pre>
-<h5 id="16更新helloworld服务的运行命令">16、更新helloworld服务的运行命令</h5>
+<h3 id="16更新helloworld服务的运行命令">16、更新helloworld服务的运行命令</h3>
 <pre><code>docker service update --args "ping www.baidu.com" helloworld
 </code></pre>
-<h5 id="17创建一个overlay网络">17、创建一个overlay网络</h5>
+<h3 id="17创建一个overlay网络">17、创建一个overlay网络</h3>
 <pre><code>docker network create --driver overlay my_network
 docker network create --driver overlay --subnet 10.10.10.0/24 --gateway 10.10.10.1 my-network
 
@@ -3276,12 +3277,12 @@ docker service update --network-rm my-network test
 
 docker service update --network-add my_network test
 </code></pre>
-<h5 id="18创建群组并配置cpu和内存">18、创建群组并配置cpu和内存</h5>
+<h3 id="18创建群组并配置cpu和内存">18、创建群组并配置cpu和内存</h3>
 <pre><code>docker service create --name my_nginx --reserve-cpu 2 --reserve-memory 512m --replicas 3 nginx
 
 docker service update --reserve-cpu 1 --reserve-memory 256m my_nginx
 </code></pre>
-<h5 id="19更新配置">19、更新配置</h5>
+<h3 id="19更新配置">19、更新配置</h3>
 <pre><code>docker config ls
 docker config inspect mysql
 docker config rm mysql
@@ -3291,7 +3292,7 @@ docker service update --config-rm mysql mysql
 docker config create homepage index.html
 docker service create --name nginx --publish 80:80 --replicas 3 --config src=homepage,target=/usr/share/nginx/html/index.html nginx 
 </code></pre>
-<h5 id="20使用编排文件">20、使用编排文件</h5>
+<h3 id="20使用编排文件">20、使用编排文件</h3>
 <p>将 <a href="../other/kafka.html">Kafka 集群编排示例</a> 中的配置保存为 <code>kafka.yaml</code>，检查网络、存储和端口后执行下列命令。</p>
 <pre><code>docker stack deploy -c kafka.yaml my_kafka
 </code></pre>
@@ -3338,7 +3339,7 @@ docker service create --name nginx --publish 80:80 --replicas 3 --config src=hom
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker Swarm","level":"1.12.4","depth":2,"next":{"title":"常用软件安装","level":"1.12.5","depth":2,"path":"notes/docker/usual_software.md","ref":"notes/docker/usual_software.md","articles":[]},"previous":{"title":"Docker 网络","level":"1.12.3","depth":2,"path":"notes/docker/docker_net.md","ref":"notes/docker/docker_net.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_swarm.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker Swarm","level":"1.12.4","depth":2,"next":{"title":"常用软件安装","level":"1.12.5","depth":2,"path":"notes/docker/usual_software.md","ref":"notes/docker/usual_software.md","articles":[]},"previous":{"title":"Docker 网络","level":"1.12.3","depth":2,"path":"notes/docker/docker_net.md","ref":"notes/docker/docker_net.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_swarm.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3369,7 +3370,7 @@ docker service create --name nginx --publish 80:80 --replicas 3 --config src=hom
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

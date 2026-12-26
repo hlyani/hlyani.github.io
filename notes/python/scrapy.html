@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="scrapy-爬虫">scrapy 爬虫</h1>
+<p>在含 <code>scrapy.cfg</code> 的目录执行 <code>scrapy list</code>，确认爬虫名称能被发现。先用本地 HTML 样本验证 <a href="xpath.html">XPath 表达式</a>，再分别检查字段清洗和导出结果。</p>
 <p><a href="https://scrapy-chs.readthedocs.io/zh_CN/latest/intro/overview.html" target="_blank">scrapy官网</a></p>
 <pre><code>scrapy.cfg: 项目的配置文件
 tutorial/: 该项目的python模块。之后您将在此加入代码。
@@ -3210,40 +3211,40 @@ tutorial/spiders/: 放置spider代码的目录.
 <li>Item 是保存爬取到的数据的容器</li>
 <li>Spider是用户编写用于从单个网站(或者一些网站)爬取数据的类</li>
 </ul>
-<h5 id="为了创建一个spider您必须继承-scrapyspider-类-且定义以下三个属性">为了创建一个Spider，您必须继承 scrapy.Spider 类， 且定义以下三个属性:</h5>
+<h2 id="为了创建一个spider您必须继承-scrapyspider-类-且定义以下三个属性">为了创建一个Spider，您必须继承 scrapy.Spider 类， 且定义以下三个属性:</h2>
 <ul>
 <li>name: 用于区别Spider。 该名字必须是唯一的，您不可以为不同的Spider设定相同的名字。</li>
 <li>start_urls: 包含了Spider在启动时进行爬取的url列表。 因此，第一个被获取到的页面将是其中之一。 后续的URL则从初始的URL获取到的数据中提取。</li>
 <li>parse() 是spider的一个方法。 被调用时，每个初始URL完成下载后生成的 Response 对象将会作为唯一的参数传递给该函数。 该方法负责解析返回的数据(response data)，提取数据(生成item)以及生成需要进一步处理的URL的 Request 对象。</li>
 </ul>
-<h5 id="selector有四个基本的方法点击相应的方法可以看到详细的api文档">Selector有四个基本的方法(点击相应的方法可以看到详细的API文档):</h5>
+<h2 id="selector有四个基本的方法点击相应的方法可以看到详细的api文档">Selector有四个基本的方法(点击相应的方法可以看到详细的API文档):</h2>
 <ul>
 <li>xpath(): 传入xpath表达式，返回该表达式所对应的所有节点的selector list列表 。</li>
 <li>css(): 传入CSS表达式，返回该表达式所对应的所有节点的selector list列表。</li>
 <li>extract(): 序列化该节点为unicode字符串并返回list。</li>
 <li>re(): 根据传入的正则表达式对数据进行提取，返回unicode字符串list列表。</li>
 </ul>
-<h3 id="一基本使用">一、基本使用</h3>
-<h5 id="1安装">1、安装</h5>
+<h2 id="一基本使用">一、基本使用</h2>
+<h3 id="1安装">1、安装</h3>
 <pre><code>pip install scrapy
 </code></pre>
-<h5 id="2查看所有命令">2、查看所有命令</h5>
+<h3 id="2查看所有命令">2、查看所有命令</h3>
 <pre><code>scrapy genspider -l
 </code></pre>
-<h5 id="3查看模板命令">3、查看模板命令</h5>
+<h3 id="3查看模板命令">3、查看模板命令</h3>
 <pre><code>scrapy genspider -d 模板名称
 </code></pre>
-<h5 id="4展示爬虫应用列表">4、展示爬虫应用列表</h5>
+<h3 id="4展示爬虫应用列表">4、展示爬虫应用列表</h3>
 <pre><code>scrapy list
 </code></pre>
-<h5 id="5创建scrapy项目">5、创建scrapy项目</h5>
+<h3 id="5创建scrapy项目">5、创建scrapy项目</h3>
 <pre><code>scrapy startproject yani
 cd yani/
 </code></pre>
-<h5 id="6生成-spider">6、生成 spider</h5>
+<h3 id="6生成-spider">6、生成 spider</h3>
 <pre><code>scrapy genspider hotel "https://hotels.ctrip.com/hotel/"
 </code></pre>
-<h5 id="7运行单独爬虫应用">7、运行单独爬虫应用</h5>
+<h3 id="7运行单独爬虫应用">7、运行单独爬虫应用</h3>
 <blockquote>
 <p>scrapy crawl 爬虫应用名称</p>
 </blockquote>
@@ -3251,24 +3252,24 @@ cd yani/
 </code></pre>
 <pre><code>scrapy crawl hotel -o output.json
 </code></pre>
-<h5 id="8示例代码">8、示例代码</h5>
+<h3 id="8示例代码">8、示例代码</h3>
 <p><a href="https://github.com/hlyani/myscrapy" target="_blank"> https://github.com/hlyani/myscrapy </a></p>
 <pre><code>git clone https://github.com/hlyani/myscrapy.git
 </code></pre>
-<h5 id="9scrapy-shell">9、scrapy shell</h5>
+<h3 id="9scrapy-shell">9、scrapy shell</h3>
 <pre><code>scrapy shell 'http://scrapy.org' --nolog
 
 response.xpath('//title/text()').re('(\w+):')
 </code></pre>
-<h3 id="二节点匹配相关">二、节点匹配相关</h3>
-<h5 id="1xpath">1、xpath</h5>
+<h2 id="二节点匹配相关">二、节点匹配相关</h2>
+<h3 id="1xpath">1、xpath</h3>
 <p><a href="xpath.html">xpath</a></p>
-<h5 id="2正则">2、正则</h5>
+<h3 id="2正则">2、正则</h3>
 <pre><code>response.xpath("//span[contains(@class, 'bookmark-btn')]/text()").re('.*?(\d+).*')
 response.css(".bookmark-btn::text").re('.*?(\d+).*')
 response.xpath('//div[@class="quote"]/span[@class="text"]/text()').re("Harry, (\w.*)far more than")
 </code></pre>
-<h5 id="3css">3、css</h5>
+<h3 id="3css">3、css</h3>
 <pre><code>response.css("a::attr(href)")
 response.css(".page-navigator a::attr(href)").extract()
 response.css(".post-content img::attr(src)").extract()
@@ -3322,7 +3323,7 @@ response.xpath('//div[@class="quote"]/span[@class="text"]/text()').re("Harry, (\
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"next":{"title":"webdriver","level":"1.21.11","depth":2,"path":"notes/other/webdriver.md","ref":"notes/other/webdriver.md","articles":[]},"previous":{"title":"xpath","level":"1.21.9","depth":2,"path":"notes/python/xpath.md","ref":"notes/python/xpath.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/scrapy.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"scrapy 爬虫","level":"1.21.10","depth":2,"next":{"title":"webdriver","level":"1.21.11","depth":2,"path":"notes/other/webdriver.md","ref":"notes/other/webdriver.md","articles":[]},"previous":{"title":"xpath","level":"1.21.9","depth":2,"path":"notes/python/xpath.md","ref":"notes/python/xpath.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/scrapy.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3353,7 +3354,7 @@ response.xpath('//div[@class="quote"]/span[@class="text"]/text()').re("Harry, (\
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="k3s-安装与使用">k3s 安装与使用</h1>
+<p>已有可用二进制时从安装步骤开始，自行修改源码才需要 <a href="k3s_make.html">编译 K3s</a>。服务启动后用 <code>sudo k3s kubectl get nodes -o wide</code> 检查节点地址和 Ready 状态。</p>
 <h2 id="一安装">一、安装</h2>
 <h3 id="1安装">1、安装</h3>
 <pre><code>curl -sfL https://get.k3s.io | sh -
@@ -3314,8 +3315,7 @@ configs:
 <pre><code>curl -sfL https://get.k3s.io -o install.sh
 </code></pre>
 <h3 id="2准备-k3s离线镜像">2、准备 k3s、离线镜像</h3>
-<pre><code>略
-</code></pre>
+<p>按同一个 K3s 发行版本、CPU 架构准备二进制、离线镜像归档、安装脚本及校验文件。逐台核对校验值，确认后续步骤所用的路径和文件名与下载结果一致。</p>
 <h3 id="3server-安装">3、server 安装</h3>
 <pre><code>vim install.sh
 ...
@@ -3442,7 +3442,7 @@ curl --insecure https://192.168.163.121:6443/api --header "Authorization: bearer
 <p>全部删除完，包括配置和数据。</p>
 </blockquote>
 <h3 id="6设置私有仓库">6、设置私有仓库</h3>
-<h6 id="1k3s">1）k3s</h6>
+<h4 id="1k3s">1）k3s</h4>
 <pre><code>cat &gt;&gt; /etc/rancher/k3s/registries.yaml &lt;&lt;EOF
 mirrors:
   "192.168.0.10:3000":
@@ -3462,13 +3462,13 @@ cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
   endpoint = ["192.168.0.10:3000"]
 ...
 </code></pre>
-<h6 id="2docker">2)、docker</h6>
+<h4 id="2docker">2)、docker</h4>
 <pre><code>cat /etc/docker/daemon.json
 {
  "insecure-registries":  ["192.168.0.90:3000"]
 }
 </code></pre>
-<h6 id="3containerd">3)、containerd</h6>
+<h4 id="3containerd">3)、containerd</h4>
 <pre><code>containerd config default &gt; /etc/containerd/config.toml 
 
 cat /etc/containerd/config.toml 
@@ -3481,7 +3481,7 @@ systemctl restart containerd.service
 </code></pre>
 <h2 id="五k3s证书有效期">五、k3s证书有效期</h2>
 <p><a href="https://kingsd.top/2022/04/07/k3s-custom-ca/" target="_blank">https://kingsd.top/2022/04/07/k3s-custom-ca/</a></p>
-<h6 id="1创建100年有效期ca证书">1、创建100年有效期CA证书</h6>
+<h3 id="1创建100年有效期ca证书">1、创建100年有效期CA证书</h3>
 <pre><code>mkdir -p /var/lib/rancher/k3s/server/tls
 cd /var/lib/rancher/k3s/server/tls
 openssl genrsa -out client-ca.key 2048
@@ -3491,14 +3491,14 @@ openssl req -x509 -new -nodes -key client-ca.key -sha256 -days 36500 -out client
 openssl req -x509 -new -nodes -key server-ca.key -sha256 -days 36500 -out server-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-server-ca'
 openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -out request-header-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-request-header-ca'
 </code></pre>
-<h6 id="2使用自签名ca证书启动k3s">2、使用自签名CA证书启动k3s</h6>
+<h3 id="2使用自签名ca证书启动k3s">2、使用自签名CA证书启动k3s</h3>
 <blockquote>
 <p>因为已经在 /var/lib/rancher/k3s/server/tls 创建了CA证书，所以当启动k3s时，将使用已创建的CA颁发证书。</p>
 <p>直接安装k3s</p>
 </blockquote>
 <pre><code>curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL=v1.21  sh -
 </code></pre>
-<h6 id="3查看证书有效期">3、查看证书有效期</h6>
+<h3 id="3查看证书有效期">3、查看证书有效期</h3>
 <pre><code>cd /var/lib/rancher/k3s/server/tls
 
 for i in `ls /var/lib/rancher/k3s/server/tls/*.crt`; do echo $i; openssl x509 -enddate -noout -in $i; done
@@ -3534,7 +3534,7 @@ notAfter=Apr  7 02:50:31 2023 GMT
 <blockquote>
 <p>从结果可以看到，CA证书的有效期已经变成100年，其他客户端证书的有效期依然是1年</p>
 </blockquote>
-<h6 id="4模拟证书过期轮换证书">4、模拟证书过期，轮换证书</h6>
+<h3 id="4模拟证书过期轮换证书">4、模拟证书过期，轮换证书</h3>
 <blockquote>
 <p>将服务器时间调整为50年后</p>
 </blockquote>
@@ -3590,7 +3590,7 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 <blockquote>
 <p>k3s 服务重启后，会自动轮换k3s证书。从以上结果可以看到k3s的证书已经更新到2073年，已经突破了k3s默认生成CA的10年有限期，证明自签名的CA已经生效，客户端证书是由自签名CA颁发</p>
 </blockquote>
-<h6 id="5后记">5、后记</h6>
+<h3 id="5后记">5、后记</h3>
 <blockquote>
 <p>通过使用自签名CA的形式来延长CA证书的有效期，其他客户端证书有效期依然为1年，因此还需要在证书已经过期或剩余的时间不足90天时重启k3s来触发客户端证书轮换。</p>
 </blockquote>
@@ -3656,7 +3656,7 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"k3s 安装与使用","level":"1.13.6","depth":2,"next":{"title":"k3s 源码编译","level":"1.13.7","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"previous":{"title":"kubeasz","level":"1.13.5","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_deploy.md","mtime":"2026-12-26T03:44:43.303Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"k3s 安装与使用","level":"1.13.6","depth":2,"next":{"title":"k3s 源码编译","level":"1.13.7","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"previous":{"title":"kubeasz","level":"1.13.5","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_deploy.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3687,7 +3687,7 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

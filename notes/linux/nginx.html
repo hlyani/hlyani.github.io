@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3199,16 +3199,16 @@
                                 
                                 <h1 id="nginx-相关">nginx 相关</h1>
 <h2 id="一介绍">一、介绍</h2>
-<h6 id="正向代理">正向代理</h6>
+<h3 id="正向代理">正向代理</h3>
 <p><img src="../../imgs/forward_proxy.jpg" alt="forward_proxy"></p>
-<h6 id="反向代理">反向代理</h6>
+<h3 id="反向代理">反向代理</h3>
 <p><img src="../../imgs/reverse_proxy.jpg" alt="reverse_proxy"></p>
 <p>由于不能直接访问google，那么可以借助NPV来实现，这就是一个简单的正向代理的例子。可以发现，正向代理“代理”的是客户端，而且客户端是知道目标的，而目标是不知道客户端是通过NPV访问的。</p>
 <p>当我们在外网访问百度的时候，其实会进行一个转发，代理到内网去，这就是所谓的反向代理，即反向代理“代理”的是服务器端，而且这一个过程对于客户端而言是透明的。</p>
-<h6 id="1启动ngnx">1、启动ngnx</h6>
+<h3 id="1启动ngnx">1、启动ngnx</h3>
 <pre><code>docker run -d -p 192.168.21.32:80:80 --name nginx nginx
 </code></pre>
-<h6 id="2下面四种情况分别用http19216814proxytesthtml-进行访问">2、下面四种情况分别用<a href="http://192.168.1.4/proxy/test.html" target="_blank">http://192.168.1.4/proxy/test.html</a> 进行访问。</h6>
+<h3 id="2下面四种情况分别用http19216814proxytesthtml-进行访问">2、下面四种情况分别用<a href="http://192.168.1.4/proxy/test.html" target="_blank">http://192.168.1.4/proxy/test.html</a> 进行访问。</h3>
 <ul>
 <li><p>第一种：</p>
 <pre><code>location /proxy/ {
@@ -3239,7 +3239,7 @@
 </code></pre>
 </li>
 </ul>
-<h6 id="3配置实例nginx">3、配置实例nginx</h6>
+<h3 id="3配置实例nginx">3、配置实例nginx</h3>
 <pre><code>server {
     listen 80;
     server_name  192.168.21.33;
@@ -3314,77 +3314,33 @@ autoindex_localtime on;# 显示文件时间
     proxy_buffering off;
 }
 </code></pre>
-<h2 id="三yaml">三、yaml</h2>
-<pre><code>cat &lt;&lt;EOF | kubectl apply -f -
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-spec:
-  selector:
-    matchLabels:
-      app: nginx
-  replicas: 2 
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      containers:
-      - name: nginx
-        image: nginx:latest
-        ports:
-        - containerPort: 80
---- 
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-spec:
-  selector: 
-    app: nginx
-  type: NodePort  
-  ports:
-    - port: 80
-      targetPort: 80
-      nodePort: 30080
-EOF
-</code></pre>
-<pre><code>apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nginx-deployment
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: nginx
-  template:
-    metadata:
-      labels:
-        app: nginx
-    spec:
-      nodeName: master
-      containers:
-      - name: nginx
-        image: nginx:1.21.3
-        ports:
-        - containerPort: 80
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: nginx-service
-spec:
-  ports:
-    - name: nginx-service
-      port: 80
-      targetPort: 80
-      nodePort: 30080
-  type: NodePort
-  selector:
-    app: nginx
-</code></pre>
+<h2 id="三在-kubernetes-中验证-nginx">三、在 Kubernetes 中验证 NGINX</h2>
+<p>Deployment、Service 和本地端口转发共用 <a href="../docker/k8s_yaml.html">NGINX 最小清单</a>。只看欢迎页时保留默认的 ClusterIP。若要复现原来的双副本 NodePort 实验，在该清单中作以下调整。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>调整</th>
+<th>验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Deployment 的 <code>spec.replicas</code></td>
+<td>改为 <code>2</code></td>
+<td>两个 Pod 均已就绪，Service 的 EndpointSlice 中可看到后端</td>
+</tr>
+<tr>
+<td>Service 的 <code>spec.type</code></td>
+<td>改为 <code>NodePort</code></td>
+<td>在 <code>kubectl get svc test-service</code> 中查看分配的端口</td>
+</tr>
+<tr>
+<td>第一个端口的 <code>nodePort</code></td>
+<td>原例为 <code>30080</code>，仅在范围允许且未占用时指定</td>
+<td>从允许访问的测试机检查节点地址和端口</td>
+</tr>
+</tbody></table>
+<p>原单副本试验把 <code>nodeName</code> 写死为 <code>master</code>。复现时先核对节点存在且符合调度要求。若要比较两个路径的返回值，用 <a href="../docker/gateway_demo.html">网关测试应用</a>。</p>
 <h2 id="四文件访问">四、文件访问</h2>
 <pre><code>cat /etc/nginx/nginx.conf
 user nginx;
@@ -3480,7 +3436,7 @@ http {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"nginx","level":"1.15.4","depth":2,"next":{"title":"haproxy","level":"1.15.5","depth":2,"path":"notes/linux/haproxy.md","ref":"notes/linux/haproxy.md","articles":[]},"previous":{"title":"APISIX 限速、压测与调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nginx.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"nginx","level":"1.15.4","depth":2,"next":{"title":"haproxy","level":"1.15.5","depth":2,"path":"notes/linux/haproxy.md","ref":"notes/linux/haproxy.md","articles":[]},"previous":{"title":"APISIX 限速、压测与调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nginx.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3511,7 +3467,7 @@ http {
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,6 +3198,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kubebuilder">kubebuilder</h1>
+<p>修改 API 字段后，先看生成的 CRD 与深拷贝代码是否同步。对同一资源重复执行协调逻辑，第二次应不再产生无意义的更新。调试时同时记录对象的 generation 和状态条件。</p>
 <h2 id="一环境准备">一、环境准备</h2>
 <h3 id="1容器环境">1、容器环境</h3>
 <pre><code>docker run -itd --name go_dev -w /go/src -v /go_src:/go/src/ golang:1.17.6 bash
@@ -3211,17 +3212,17 @@ chmod +x kubebuilder &amp;&amp; mv kubebuilder /usr/local/bin/
 <pre><code>go env -w GO111MODULE=on &amp;&amp; go env -w GOPROXY=https://goproxy.cn,direct
 </code></pre>
 <h3 id="4编译环境可选">4、编译环境（可选）</h3>
-<pre><code>FROM golang:1.17.6
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> golang:<span class="hljs-number">1.17</span>.<span class="hljs-number">6</span>
 
-ARG http_proxy=http://192.168.0.1:1080
-ENV http_proxy=$http_proxy
-ENV https_proxy=$http_proxy
+<span class="hljs-keyword">ARG</span> http_proxy=http://<span class="hljs-number">192.168</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ENV</span> http_proxy=$http_proxy
+<span class="hljs-keyword">ENV</span> https_proxy=$http_proxy
 
-WORKDIR /go/src
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /go/src</span>
 
-RUN curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH) &amp;&amp; \
-    chmod +x kubebuilder &amp;&amp; mv kubebuilder /usr/local/bin/ &amp;&amp; \
-    go env -w GO111MODULE=on &amp;&amp; go env -w GOPROXY=https://goproxy.cn,direct
+<span class="hljs-keyword">RUN</span><span class="language-bash"> curl <span class="hljs-attr">-L</span> <span class="hljs-attr">-o</span> kubebuilder https://go.kubebuilder.io/dl/latest/$(go <span class="hljs-built_in">env</span> GOOS)/$(go <span class="hljs-built_in">env</span> GOARCH) &amp;&amp; \
+    <span class="hljs-built_in">chmod</span> +x kubebuilder &amp;&amp; <span class="hljs-built_in">mv</span> kubebuilder /usr/local/bin/ &amp;&amp; \
+    go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GO111MODULE=on &amp;&amp; go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOPROXY=https://goproxy.cn,direct</span>
 </code></pre>
 <pre><code>docker build -t crd_dev_golang1.17.6:1.0.0 .
 </code></pre>
@@ -3390,18 +3391,18 @@ func newContainers(app *rtv1.RTContainer) []corev1.Container {
 make run
 </code></pre>
 <h3 id="7运行实例">7、运行实例</h3>
-<pre><code>apiVersion: rt.rtcontainer.io/v1
-kind: RTContainer
-metadata:
-  name: rt1
-spec:
-  rootagent:
-  -  ip: "192.168.2.2"
-     port: "8888"
-     nfs: "/mount/fatfs_C/nfs_root"
-  action: "Create"
-  image: vm1:1.0
-  replicas: 1
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">rt.rtcontainer.io/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">RTContainer</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">rt1</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">rootagent:</span>
+  <span class="hljs-bullet">-</span>  <span class="hljs-attr">ip:</span> <span class="hljs-string">"192.168.2.2"</span>
+     <span class="hljs-attr">port:</span> <span class="hljs-string">"8888"</span>
+     <span class="hljs-attr">nfs:</span> <span class="hljs-string">"/mount/fatfs_C/nfs_root"</span>
+  <span class="hljs-attr">action:</span> <span class="hljs-string">"Create"</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">vm1:1.0</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
 </code></pre>
 
                                 
@@ -3444,7 +3445,7 @@ spec:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubebuilder","level":"1.13.9","depth":2,"next":{"title":"kubeedge","level":"1.13.10","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"previous":{"title":"rancher","level":"1.13.8","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubebuilder.md","mtime":"2026-12-26T03:44:43.304Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubebuilder","level":"1.13.9","depth":2,"next":{"title":"kubeedge","level":"1.13.10","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"previous":{"title":"rancher","level":"1.13.8","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubebuilder.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3475,7 +3476,7 @@ spec:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

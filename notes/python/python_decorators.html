@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,11 +3198,12 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="python-装饰器">Python 装饰器</h1>
+<p>调试装饰器时分别检查函数返回值和 <code>__name__</code>。包装函数需要返回被装饰函数的结果，使用 <code>functools.wraps</code> 保留名称和文档。多层装饰器 <code>@a</code> 在 <code>@b</code> 上方时等价于 <code>a(b(func))</code>。</p>
 <blockquote>
 <p>装饰器本质上是一个Python函数，它可以让其他函数在不需要做任何代码变动的前提下增加额外功能，装饰器的返回值也是一个函数对象。它经常用于有切面需求的场景，比如：插入日志、性能测试、事务处理、缓存、权限校验等场景。装饰器是解决这类问题的绝佳设计，有了装饰器，我们就可以抽离出大量与函数功能本身无关的雷同代码并继续重用。</p>
 </blockquote>
 <p><a href="https://www.cnblogs.com/cicaday/p/python-decorator.html" target="_blank">https://www.cnblogs.com/cicaday/p/python-decorator.html</a></p>
-<h5 id="1python-24之前实现函数添加额外功能">1、python 2.4之前实现，函数添加额外功能</h5>
+<h2 id="1python-24之前实现函数添加额外功能">1、python 2.4之前实现，函数添加额外功能</h2>
 <pre><code>def debug(func):
     def wrapper():
         print "[DEBUG]: enter {}()".format(func.__name__)
@@ -3214,7 +3215,7 @@ def say_hello():
 
 say_hello = debug(say_hello)
 </code></pre>
-<h5 id="2支持语法糖后">2、支持@语法糖后</h5>
+<h2 id="2支持语法糖后">2、支持@语法糖后</h2>
 <pre><code>def debug(func):
     def wrapper():
         print "[DEBUG]: enter {}()".format(func.__name__)
@@ -3225,7 +3226,7 @@ say_hello = debug(say_hello)
 def say_hello():
     print "hello!"
 </code></pre>
-<h5 id="3被装饰函数传入参数">3、被装饰函数传入参数</h5>
+<h2 id="3被装饰函数传入参数">3、被装饰函数传入参数</h2>
 <pre><code>def debug(func):
     def wrapper(something):  # 指定一毛一样的参数
         print "[DEBUG]: enter {}()".format(func.__name__)
@@ -3236,7 +3237,7 @@ def say_hello():
 def say(something):
     print "hello {}!".format(something)
 </code></pre>
-<h5 id="4被装饰函数传入可变参数">4、被装饰函数传入可变参数</h5>
+<h2 id="4被装饰函数传入可变参数">4、被装饰函数传入可变参数</h2>
 <pre><code>def debug(func):
     def wrapper(*args, **kwargs):  # 指定宇宙无敌参数
         print "[DEBUG]: enter {}()".format(func.__name__)
@@ -3248,7 +3249,7 @@ def say(something):
 def say(something):
     print "hello {}!".format(something)
 </code></pre>
-<h5 id="5装饰器传入参数">5、装饰器传入参数</h5>
+<h2 id="5装饰器传入参数">5、装饰器传入参数</h2>
 <pre><code>def logging(level):
     def wrapper(func):
         def inner_wrapper(*args, **kwargs):
@@ -3274,7 +3275,7 @@ if __name__ == '__main__':
     say('hello')
     do("my work")
 </code></pre>
-<h5 id="6基于类实现的装饰器让类的构造函数__init__接受一个函数然后重载__call__并返回一个函数也可以达到装饰器函数的效果">6、基于类实现的装饰器，让类的构造函数__init__()接受一个函数，然后重载__call__()并返回一个函数，也可以达到装饰器函数的效果。</h5>
+<h2 id="6基于类实现的装饰器让类的构造函数__init__接受一个函数然后重载__call__并返回一个函数也可以达到装饰器函数的效果">6、基于类实现的装饰器，让类的构造函数__init__()接受一个函数，然后重载__call__()并返回一个函数，也可以达到装饰器函数的效果。</h2>
 <pre><code>class logging(object):
     def __init__(self, func):
         self.func = func
@@ -3287,7 +3288,7 @@ if __name__ == '__main__':
 def say(something):
     print "say {}!".format(something)
 </code></pre>
-<h5 id="7带参数的类装饰器">7、带参数的类装饰器</h5>
+<h2 id="7带参数的类装饰器">7、带参数的类装饰器</h2>
 <pre><code>class logging(object):
     def __init__(self, level='INFO'):
         self.level = level
@@ -3304,7 +3305,7 @@ def say(something):
 def say(something):
     print "say {}!".format(something)
 </code></pre>
-<h5 id="8装饰器-property">8、装饰器 @property</h5>
+<h2 id="8装饰器-property">8、装饰器 @property</h2>
 <p>@property</p>
 <pre><code>def getx(self):
     return self._x
@@ -3341,7 +3342,7 @@ def _grant_role(self,openstack_user):
         user = openstack_user.id, 
         project = self.default_project)
 </code></pre>
-<h5 id="9wraps-作用">9、wraps 作用</h5>
+<h2 id="9wraps-作用">9、wraps 作用</h2>
 <pre><code># wraps作用 https://blog.csdn.net/hqzxsc2006/article/details/50337865
 Python装饰器（decorator）在实现的时候，被装饰后的函数其实已经是另外一个函数了（函数名等函数属性会发生改变），为了不影响，Python的functools包中提供了一个叫wraps的decorator来消除这样的副作用。写一个decorator的时候，最好在实现之前加上functools的wrap，它能保留原有函数的名称和docstring。
 
@@ -3383,7 +3384,7 @@ def addition_func(x):
  
 result = addition_func(4)
 </code></pre>
-<h5 id="10装饰器-staticmethod">10、装饰器 @staticmethod</h5>
+<h2 id="10装饰器-staticmethod">10、装饰器 @staticmethod</h2>
 <pre><code>返回函数的静态方法,无需实例化就可以使用。
  
 class C(object):
@@ -3395,7 +3396,7 @@ C.f();          # 静态方法无需实例化
 cobj = C()
 cobj.f()        # 也可以实例化后调用
 </code></pre>
-<h5 id="11装饰器-classmethod">11、装饰器 @classmethod</h5>
+<h2 id="11装饰器-classmethod">11、装饰器 @classmethod</h2>
 <pre><code>classmethod 修饰符对应的函数不需要实例化，不需要 self 参数，但第一个参数需要是表示自身类的 cls 参数，可以来调用类的属性，类的方法，实例化对象等。
 
 class A(object):
@@ -3410,7 +3411,7 @@ class A(object):
  
 A.func2()               # 不需要实例化
 </code></pre>
-<h5 id="12闭包">12、闭包</h5>
+<h2 id="12闭包">12、闭包</h2>
 <blockquote>
 <p>在一些语言中，在函数中可以（嵌套）定义另一个函数时，如果内部的函数引用了外部的函数的变量，则可能产生闭包。闭包可以用来在一个函数与一组“私有”变量之间创建关联关系。在给定函数被多次调用的过程中，这些私有变量能够保持其持久性。</p>
 </blockquote>
@@ -3467,7 +3468,7 @@ printer()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 装饰器","level":"1.20.7","depth":2,"next":{"title":"yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"previous":{"title":"Python logging模块","level":"1.20.6","depth":2,"path":"notes/python/python_logging.md","ref":"notes/python/python_logging.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_decorators.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 装饰器","level":"1.20.7","depth":2,"next":{"title":"yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"previous":{"title":"Python logging模块","level":"1.20.6","depth":2,"path":"notes/python/python_logging.md","ref":"notes/python/python_logging.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_decorators.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3498,7 +3499,7 @@ printer()
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

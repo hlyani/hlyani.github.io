@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3206,12 +3206,12 @@
 <p>upsample 可以添加一层代码，重新编译caffe</p>
 <p>yolo 只能自己写</p>
 </blockquote>
-<h6 id="1拉取caffe镜像">1、拉取caffe镜像</h6>
+<h3 id="1拉取caffe镜像">1、拉取caffe镜像</h3>
 <p><a href="https://hub.docker.com/r/bvlc/caffe/dockerfile" target="_blank">Dockerfile</a></p>
 <p><a href="https://github.com/hlyani/caffe" target="_blank">git</a></p>
 <pre><code>docker pull bvlc/caffe:cpu
 </code></pre>
-<h6 id="2进入容器">2、进入容器</h6>
+<h3 id="2进入容器">2、进入容器</h3>
 <p><a href="https://github.com/hlyani/darknet2caffe" target="_blank">hlyani/darknet2caffe</a></p>
 <pre><code>git clone https://github.com/hlyani/darknet2caffe
 </code></pre>
@@ -3221,7 +3221,7 @@
 
 pip install torch future -i https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
-<h6 id="3修改caffe环境">3、修改caffe环境</h6>
+<h3 id="3修改caffe环境">3、修改caffe环境</h3>
 <pre><code>cp upsample_layer.hpp /opt/caffe/include/caffe/layers/
 cp upsample_layer.cpp upsample_layer.cu /opt/caffe/src/caffe/layers/
 
@@ -3242,30 +3242,31 @@ message UpsampleParameter{
   optional int32 scale = 1 [default = 1];
 }
 </code></pre>
-<h6 id="4重新编译-caffe">4、重新编译 caffe</h6>
+<h3 id="4重新编译-caffe">4、重新编译 caffe</h3>
 <p><a href="https://github.com/hlyani/caffe/blob/master/docker/gpu/Dockerfile" target="_blank">参考Dockerfile</a></p>
 <pre><code>cd /opt/caffe/build
 cmake -DUSE_CUDNN=1 -DUSE_NCCL=0 ..
 make -j"$(nproc)"
 </code></pre>
-<h6 id="5转换">5、转换</h6>
+<h3 id="5转换">5、转换</h3>
 <p><a href="https://github.com/ChenYingpeng/darknet2caffe" target="_blank">darknet2caffe</a></p>
 <pre><code>python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-tiny.caffemodel
 </code></pre>
-<h6 id="todo-yolo-层转换">Todo: yolo 层转换</h6>
+<h3 id="转换边界与结果核对">转换边界与结果核对</h3>
+<p>原记录未完成 YOLO 检测层转换。先固定一张输入图和预处理参数，对比转换前后相同中间层的形状与数值。若检测头未导出，需另外实现解码和非极大值抑制，不能仅凭模型文件生成就判定转换成功。</p>
 <h2 id="二caffemodel-to-om">二、.caffemodel to .om</h2>
-<h6 id="1安装环境">1、安装环境</h6>
+<h3 id="1安装环境">1、安装环境</h3>
 <pre><code>参考：Atlas 300 编译、部署、使用手册-20210826.docx
 </code></pre>
 <p>原手册存放在旧示例仓库，公开访问已不可用。相关操作可参考 <a href="../other/build_atlas.html">Atlas 驱动构建</a>。</p>
 <p><a href="https://github.com/hlyani/detection" target="_blank">https://github.com/hlyani/detection</a></p>
-<h6 id="2转换">2、转换</h6>
+<h3 id="2转换">2、转换</h3>
 <blockquote>
 <p>使用上面转换的.caffemodel</p>
 </blockquote>
 <pre><code>atc --model=yolov3-tiny.prototxt --weight=yolov3-tiny.caffemodel --framework=0 --output=yolov3-tiny.om --soc_version=Ascend310
 </code></pre>
-<h6 id="3运行-sample">3、运行 sample</h6>
+<h3 id="3运行-sample">3、运行 sample</h3>
 <p>旧示例地址为 <code>git@github.com:hlyani/darknet2caffe_sample.git</code>，需要确认仓库权限。</p>
 <pre><code>git clone git@github.com:hlyani/darknet2caffe_sample.git
 </code></pre>
@@ -3315,7 +3316,7 @@ make -j"$(nproc)"
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Darknet to Caffe","level":"1.8.10","depth":2,"next":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"previous":{"title":"cifar-10","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/darknet_to_caffe.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Darknet to Caffe","level":"1.8.10","depth":2,"next":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"previous":{"title":"cifar-10","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/darknet_to_caffe.md","mtime":"2026-12-26T03:45:10.882Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3346,7 +3347,7 @@ make -j"$(nproc)"
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

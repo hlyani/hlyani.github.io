@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,39 +3197,40 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="ionic-cordova--编译-andriod">ionic 、cordova  编译 andriod</h1>
-<h5 id="1安装npm略">1、安装npm（略）</h5>
-<h5 id="2安装ionic-cordova">2、安装ionic cordova</h5>
+                                <h1 id="ionic-与-cordova-构建-android-应用">Ionic 与 Cordova 构建 Android 应用</h1>
+<h2 id="1准备-npm">1、准备 npm</h2>
+<p>参照<a href="../nodejs.html">Node.js 环境</a>确认 <code>node -v</code> 和 <code>npm -v</code>。这是旧版 Gradle 4.10 环境记录。重建前先从原项目取出 Cordova Android 平台、JDK、SDK 和 Gradle 的版本组合。安装包调试见 <a href="../linux/adb.html">ADB</a>。</p>
+<h3 id="2安装ionic-cordova">2、安装ionic cordova</h3>
 <pre><code>npm install -g  ionic cordova
 </code></pre>
-<h5 id="3安装gradle">3、安装gradle</h5>
+<h3 id="3安装gradle">3、安装gradle</h3>
 <pre><code>wget https://services.gradle.org/distributions/gradle-4.10-bin.zip
 cd /hl/
 unzip gradle-4.10-bin.zip
 export PATH=$PATH:/hl/gradle-4.10/bin
 </code></pre>
-<h5 id="4下载android-sdk">4、下载android SDK</h5>
+<h3 id="4下载android-sdk">4、下载android SDK</h3>
 <pre><code>cd /opt &amp;&amp; wget https://dl.google.com/android/repository/sdk-tools-linux-3859397.zip
 unzip sdk-tools-linux-3859397.zip -d android-sdk-linux
 </code></pre>
-<h5 id="5修改环境变量">5、修改环境变量</h5>
+<h3 id="5修改环境变量">5、修改环境变量</h3>
 <pre><code>export ANDROID_HOME="/opt/android-sdk-linux"
 export PATH="$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools:$PATH"
 source /etc/profile
 echo $ANDROID_HOME
 </code></pre>
-<h5 id="6更新build工具">6、更新build工具</h5>
+<h3 id="6更新build工具">6、更新build工具</h3>
 <pre><code>cd /opt/android-sdk-linux
 tools/bin/sdkmanager --update
 tools/bin/sdkmanager "platforms;android-26" "build-tools;26.0.2" "extras;google;m2repository" "extras;android;m2repository"
 tools/bin/sdkmanager --licenses
 tools/bin/sdkmanager --list
 </code></pre>
-<h5 id="7更新缺少的依赖">7、更新缺少的依赖</h5>
+<h3 id="7更新缺少的依赖">7、更新缺少的依赖</h3>
 <pre><code>tools/bin/sdkmanager "extras;m2repository;com;android;support;constraint;constraint-layout;1.0.0-alpha9"
 tools/bin/sdkmanager "extras;m2repository;com;android;support;constraint;constraint-layout-solver;1.0.0-alpha9"
 </code></pre>
-<h5 id="8编译">8、编译</h5>
+<h3 id="8编译">8、编译</h3>
 <pre><code>ionic cordova build android --prod --release
 </code></pre>
 
@@ -3273,7 +3274,7 @@ tools/bin/sdkmanager "extras;m2repository;com;android;support;constraint;constra
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ionic 与 Cordova 构建 Android","level":"1.23.8","depth":2,"next":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"previous":{"title":"stratos-ui","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ionic_cordova.md","mtime":"2026-12-26T03:44:43.310Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ionic 与 Cordova 构建 Android","level":"1.23.8","depth":2,"next":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"previous":{"title":"stratos-ui","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ionic_cordova.md","mtime":"2026-12-26T03:45:10.890Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3304,7 +3305,7 @@ tools/bin/sdkmanager "extras;m2repository;com;android;support;constraint;constra
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,7 +3198,18 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="pyecharts-相关">pyecharts 相关</h1>
-<h5 id="1爬取链家使用pyecharts显示">1、爬取链家使用pyecharts显示</h5>
+<h2 id="从本地数据生成折线图">从本地数据生成折线图</h2>
+<p>用虚构的同单位数据验证图表。安装 <code>pyecharts</code> 后运行以下示例，在浏览器中打开 <code>prices.html</code>。横轴应有三个样本，最高点为 B。页面需要能够加载 ECharts 脚本。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> pyecharts.charts <span class="hljs-keyword">import</span> Line
+
+chart = Line()
+chart.<span class="hljs-title function_ invoke__">add_xaxis</span>([<span class="hljs-string">"A"</span>, <span class="hljs-string">"B"</span>, <span class="hljs-string">"C"</span>])
+chart.<span class="hljs-title function_ invoke__">add_yaxis</span>(<span class="hljs-string">"单价（元/平方米）"</span>, [<span class="hljs-number">12000</span>, <span class="hljs-number">14500</span>, <span class="hljs-number">13800</span>])
+chart.<span class="hljs-title function_ invoke__">render</span>(<span class="hljs-string">"prices.html"</span>)
+</code></pre>
+<p>若要同时展示面积和单价，优先分成两张图，避免把不同单位画在同一数轴上。清洗缺失值和统一类型见 <a href="pandas.html">pandas</a>。</p>
+<h2 id="历史案例">历史案例</h2>
+<p>下面保留 Python 2、urllib2 和旧版图表 API 的实验记录，旧网站结构和接口不能保证可用。处理本地网页样本参见<a href="reptile.html">数据提取</a>。</p>
 <pre><code># coding: utf-8
 
 import urllib2 as ulib
@@ -3299,7 +3310,7 @@ bar.render()    # 生成本地 HTML 文件
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"pyecharts","level":"1.21.5","depth":2,"next":{"title":"ETL 校验与去重","level":"1.21.6","depth":2,"path":"notes/bigdata/etl.md","ref":"notes/bigdata/etl.md","articles":[]},"previous":{"title":"matplotlib","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pyecharts.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"pyecharts","level":"1.21.5","depth":2,"next":{"title":"ETL 校验与去重","level":"1.21.6","depth":2,"path":"notes/bigdata/etl.md","ref":"notes/bigdata/etl.md","articles":[]},"previous":{"title":"matplotlib","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pyecharts.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3330,7 +3341,7 @@ bar.render()    # 生成本地 HTML 文件
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

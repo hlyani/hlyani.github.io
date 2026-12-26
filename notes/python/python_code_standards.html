@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,17 +3198,14 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="python-代码规范">Python 代码规范</h1>
-<h3 id="一编码">一、编码</h3>
-<ul>
-<li>如无特殊情况，文件一律使用 UTF-8 编码。</li>
-<li>如无特殊情况，文件头部必须加入 # coding: utf-8 标识。</li>
-</ul>
-<h3 id="二代码格式">二、代码格式</h3>
-<h5 id="1缩进">1、缩进</h5>
+<h2 id="一编码">一、编码</h2>
+<p>Python 3 源文件默认使用 UTF-8，通常无需额外编码声明。维护旧项目时先查看文件实际编码和团队约定。可自动检查的格式规则见 <a href="ruff.html">Ruff 配置</a>。</p>
+<h2 id="二代码格式">二、代码格式</h2>
+<h3 id="1缩进">1、缩进</h3>
 <ul>
 <li>统一使用4个空格进行缩进</li>
 </ul>
-<h5 id="2行宽">2、行宽</h5>
+<h3 id="2行宽">2、行宽</h3>
 <ul>
 <li>每行代码尽量不超过80个字符，特殊情况下可以略微超过80，但最长不超过120。</li>
 </ul>
@@ -3220,7 +3217,7 @@
 <li>太长可能是设计缺陷</li>
 </ul>
 </blockquote>
-<h5 id="3引号">3、引号</h5>
+<h3 id="3引号">3、引号</h3>
 <p>自然语言使用双引号，机器标识使用单引号，因此代码里多数应该使用单引号。</p>
 <ul>
 <li>自然语言使用双引号""。例如：错误信息；unicode 信息，u"你好世界"。</li>
@@ -3228,7 +3225,7 @@
 <li>正则表达式使用原生的双引号 r"..."。</li>
 <li>文档字符串（docstring）使用三引号"""..."""。</li>
 </ul>
-<h5 id="4空行">4、空行</h5>
+<h3 id="4空行">4、空行</h3>
 <ul>
 <li>模块级函数和类定义之间空两行。</li>
 <li>类成员函数之间空一行。</li>
@@ -3289,7 +3286,7 @@ if foo == 'blah':
 # 不推荐的写法
 if foo == 'blah': do_blash_thing()
 </code></pre>
-<h5 id="5import">5、import</h5>
+<h3 id="5import">5、import</h3>
 <ul>
 <li>import 语句应该分行书写</li>
 </ul>
@@ -3338,7 +3335,7 @@ import foo.bar
 bar.Bar()
 foo.bar.Bar()
 </code></pre>
-<h5 id="6空格">6、空格</h5>
+<h3 id="6空格">6、空格</h3>
 <ul>
 <li>在二元运算符两边各空一格[=, -, +=, ==, &gt;, in, is not, and]:</li>
 </ul>
@@ -3398,7 +3395,7 @@ x             = 1
 y             = 2
 long_variable = 3
 </code></pre>
-<h5 id="7注释">7、注释</h5>
+<h3 id="7注释">7、注释</h3>
 <ul>
 <li>在代码的关键部分(或比较复杂的地方)，能写注释的要尽量写注释。</li>
 <li>比较重要的注释段，使用多个等号隔开，可以更加醒目，突出重要性。</li>
@@ -3430,7 +3427,7 @@ x = x + 1 # 边框加粗一个像素
 # 不推荐的写法(无意义的注释)
 x = x + 1 # x加1
 </code></pre>
-<h5 id="8docstring">8、docstring</h5>
+<h3 id="8docstring">8、docstring</h3>
 <p>1）、所有的公共模板、函数、类、方法，都应该写 docstring。私有方法不一定需要，但应该在 def 后提供一个块注释来说明。</p>
 <p>2）、docstring 的结束“”“应该独占一行，除非此 docstring 只有一行</p>
 <pre><code>"""Return a foobar
@@ -3513,7 +3510,7 @@ def function(a, b):
 <li>文档注释不是越长越好，通常一两句话能把情况说清楚即可。</li>
 <li>模块、公有类、公有方法，能写文档注释的，应该尽量写文档注释。</li>
 </ul>
-<h5 id="9命名规范">9、命名规范</h5>
+<h3 id="9命名规范">9、命名规范</h3>
 <ul>
 <li>应避免使用小写字母 l(L)，大写字母 O(o)，大写字母 I(i )单独作为一个变量的名称，以区分数字1和0</li>
 <li>包和模块使用全小写命名，尽量不使用下划线</li>
@@ -3570,7 +3567,7 @@ Class FooBar:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 代码规范","level":"1.20.4","depth":2,"next":{"title":"Python 文件操作","level":"1.20.5","depth":2,"path":"notes/python/python_file.md","ref":"notes/python/python_file.md","articles":[]},"previous":{"title":"ruff","level":"1.20.3","depth":2,"path":"notes/python/ruff.md","ref":"notes/python/ruff.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_code_standards.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 代码规范","level":"1.20.4","depth":2,"next":{"title":"Python 文件操作","level":"1.20.5","depth":2,"path":"notes/python/python_file.md","ref":"notes/python/python_file.md","articles":[]},"previous":{"title":"ruff","level":"1.20.3","depth":2,"path":"notes/python/ruff.md","ref":"notes/python/ruff.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_code_standards.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3601,7 +3598,7 @@ Class FooBar:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

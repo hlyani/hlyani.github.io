@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,124 +3197,54 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="yield">yield</h1>
-<pre><code>def fab(max):
-    n, a, b, ret = 0, 0, 1,[0]
-    while n &lt; max:
-        print(b)
-        ret.append(b)
+                                <h1 id="yield-与迭代器">yield 与迭代器</h1>
+<p>用斐波那契数列对比三种写法。这里的 <code>n</code> 是要取的项数，第一项为 1。下面三段可以放在同一个 Python 3 文件中顺序执行。</p>
+<h2 id="列表与迭代器">列表与迭代器</h2>
+<p>列表适合多次遍历和按下标查找。迭代器只保留当前位置，用 <code>next</code> 取下一项，到末尾时抛出 <code>StopIteration</code>。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_list</span>(<span class="hljs-params">n</span>):
+    result = []
+    a, b = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        result.<span class="hljs-title function_ invoke__">append</span>(b)
         a, b = b, a + b
-        n += 1
-    return ret
+    <span class="hljs-keyword">return</span> result
 
-print(fab(10))
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Fab</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, n</span>):
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">remaining</span> = n
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">a</span>, <span class="hljs-variable language_">self</span>.<span class="hljs-property">b</span> = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__iter__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__next__</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">remaining</span> &lt;= <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">raise</span> StopIteration
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">remaining</span> -= <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">a</span>, <span class="hljs-variable language_">self</span>.<span class="hljs-property">b</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-property">b</span>, <span class="hljs-variable language_">self</span>.<span class="hljs-property">a</span> + <span class="hljs-variable language_">self</span>.<span class="hljs-property">b</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">a</span>
 </code></pre>
-<pre><code>class Fab(object):
-    def __init__(self, max):
-        self.max = max
-        self.n, self.a, self.b = 0, 0, 1
-
-    def __iter__(self):
-        return self
-
-    def next(self):
-        if self.n &lt; self.max:
-            r = self.b
-            self.a, self.b = self.b, self.a + self.b
-            self.n = self.n + 1
-            return r
-        raise StopIteration()
-
-for i in Fab(5):
-    print(i)
-</code></pre>
-<pre><code>def fab(max):
-    n, a, b = 0, 0, 1
-    while n &lt; max:
-        yield b
+<h2 id="生成器在何处暂停">生成器在何处暂停</h2>
+<p>调用含 <code>yield</code> 的生成器函数会得到生成器对象。第一次取值才开始执行函数体，每次 <code>yield</code> 交出一个值，下一次取值时从暂停处继续，局部变量仍然保留。执行到 <code>return</code> 或函数末尾就结束迭代。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">fab</span>(<span class="hljs-params">n</span>):
+    a, b = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">yield</span> b
         a, b = b, a + b
-        n += 1
-
-print([i for i in fab(5)])
-print(type(fab(5)))
-print(fab(5).next())
-
-for i in fab(5):
-    print(i)
 </code></pre>
-<pre><code>def yani():
-    i = 1
-    print('aaa')
-    return i
-    print('bbb')
-
-ret = yani()
-print(ret)
+<h2 id="为什么第二次遍历为空">为什么第二次遍历为空</h2>
+<pre><code class="lang-python">expected = [<span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>]
+<span class="hljs-keyword">assert</span> fib_list(<span class="hljs-number">5</span>) == <span class="hljs-built_in">list</span>(Fab(<span class="hljs-number">5</span>)) == <span class="hljs-built_in">list</span>(fab(<span class="hljs-number">5</span>)) == expected
+it = fab(<span class="hljs-number">5</span>)
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">next</span>(it) == <span class="hljs-number">1</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">list</span>(it) == expected[<span class="hljs-number">1</span>:]
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">list</span>(it) == []
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">next</span>(it, <span class="hljs-literal">None</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">list</span>(fab(<span class="hljs-number">0</span>)) == []
 </code></pre>
-<pre><code>def fab(max):
-    n, a, b = 0, 0, 1
-    L = []
-    while n &lt; max:
-        L.append(b)
-        a, b = b, a+b
-        n += 1
-    return L
-
-print(fab(10))
-for i in fab(10):
-    print(i)
-
-for i in [0,1,2,3,4,5,6,7,8,9]:
-    print(i)
-
-for i in xrange(10):
-    print(i)
-</code></pre>
-<pre><code>class Fab(object):
-    def __init__(self, max):
-        self.max = max
-        self.n, self.a, self.b = 0, 0, 1
-
-    def __iter__(self):
-        return self
-
-    def next(self):
-        if self.n &lt; self.max:
-            r = self.b
-            self.a, self.b = self.b, self.a + self.b
-            self.n = self.n + 1
-            return r
-        raise StopIteration()
-
-print(Fab(10))
-for i in Fab(10):
-    print(i)
-</code></pre>
-<pre><code>def fab(max):
-    n, a, b = 0, 0, 1
-    while n &lt; max:
-        print('aaa')
-        yield b
-        print('bbb')
-        a, b = b, a+b
-        n += 1
-
-print(fab(10))
-
-for i in fab(10):
-    print(i)
-
-print(dir(fab(10)))
-
-f = fab(3)
-print(f.next())
-print("\n")
-print(f.next())
-print("\n")
-print(f.next())
-print("\n")
-print(f.next())
-</code></pre>
+<p>要从头开始就重新调用 <code>fab(5)</code>。要重复读取同一批结果，可以第一次就把它转成列表。旧版 Python 的 <code>it.next()</code> 在 Python 3 中写作 <code>next(it)</code>。</p>
+<p><a href="https://docs.python.org/zh-cn/3/tutorial/classes.html#generators" target="_blank">Python 教程中的生成器</a></p>
 
                                 
                                 </section>
@@ -3356,7 +3286,7 @@ print(f.next())
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"yield","level":"1.20.8","depth":2,"next":{"title":"正则表达式","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"previous":{"title":"Python 装饰器","level":"1.20.7","depth":2,"path":"notes/python/python_decorators.md","ref":"notes/python/python_decorators.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/yield.md","mtime":"2026-12-26T03:44:43.311Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"yield","level":"1.20.8","depth":2,"next":{"title":"正则表达式","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"previous":{"title":"Python 装饰器","level":"1.20.7","depth":2,"path":"notes/python/python_decorators.md","ref":"notes/python/python_decorators.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/yield.md","mtime":"2026-12-26T03:45:10.891Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3387,7 +3317,7 @@ print(f.next())
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

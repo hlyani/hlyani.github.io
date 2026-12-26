@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,11 +3198,11 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="hadoop-单机伪分布式部署">Hadoop 单机伪分布式部署</h1>
-<h5 id="1安装软件如果没有">1、安装软件（如果没有）</h5>
+<h2 id="1安装软件如果没有">1、安装软件（如果没有）</h2>
 <pre><code>apt update
 apt -y install vim openssh-server
 </code></pre>
-<h5 id="2免密">2、免密</h5>
+<h2 id="2免密">2、免密</h2>
 <blockquote>
 <p>修改ssh配置文件</p>
 </blockquote>
@@ -3234,11 +3234,11 @@ PermitRootLogin yes
 </blockquote>
 <pre><code>ssh hadoop1
 </code></pre>
-<h5 id="3解压相关包">3、解压相关包</h5>
+<h2 id="3解压相关包">3、解压相关包</h2>
 <pre><code>tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 </code></pre>
-<h5 id="4修改环境变量">4、修改环境变量</h5>
+<h2 id="4修改环境变量">4、修改环境变量</h2>
 <pre><code>vim ~/.bashrc
 export JAVA_HOME=/opt/jdk1.8.0_111
 export HADOOP_HOME=/opt/hadoop-2.7.3
@@ -3249,19 +3249,19 @@ export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 </blockquote>
 <pre><code>source /etc/profile
 </code></pre>
-<h5 id="5验证">5、验证</h5>
+<h2 id="5验证">5、验证</h2>
 <pre><code>jps
 hadoop version
 java -version
 hadoop version
 </code></pre>
-<h5 id="6单机版hadoop测试">6、单机版hadoop测试</h5>
+<h2 id="6单机版hadoop测试">6、单机版hadoop测试</h2>
 <pre><code>mkdir input
 hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep input output 'dfs[a-z.]+'
 hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep /root/hp output 'hello'
 cat output/*
 </code></pre>
-<h5 id="7编辑hostshostname">7、编辑hosts、hostname</h5>
+<h2 id="7编辑hostshostname">7、编辑hosts、hostname</h2>
 <pre><code>vim /etc/hosts
 ...
 192.169.1.1 hadoop1
@@ -3272,12 +3272,12 @@ hp
 
 hostnamectl set-hostname hp 或者 reboot
 </code></pre>
-<h5 id="8解压相关软件包">8、解压相关软件包</h5>
+<h2 id="8解压相关软件包">8、解压相关软件包</h2>
 <pre><code>cd /opt
 tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 </code></pre>
-<h5 id="9配置hadoop">9、配置hadoop</h5>
+<h2 id="9配置hadoop">9、配置hadoop</h2>
 <pre><code>cd hadoop-2.7.3/etc/hadoop
 </code></pre>
 <pre><code>vim hadoop-env.sh
@@ -3291,55 +3291,14 @@ export JAVA_HOME=/opt/jdk1.8.0_111
 
 hadoop1
 </code></pre>
-<blockquote>
-<p>编辑相关配置文件</p>
-</blockquote>
-<pre><code>vim core-site.xml
-
-...
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;fs.defaultFS&lt;/name&gt;
-    &lt;value&gt;hdfs://hadoop1:9000&lt;/value&gt;
-  &lt;/property&gt;
-　&lt;!-- 指定hadoop运行时产生文件的存储目录 --&gt;
-  &lt;property&gt;        
-    &lt;name&gt;hadoop.tmp.dir&lt;/name&gt;
-    &lt;value&gt;file:/usr/local/hadoop/tmp&lt;/value&gt;
-    &lt;description&gt;Abase for other temporary directories.&lt;/description&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<p>配置 <code>core-site.xml</code> 与 <code>hdfs-site.xml</code> 时，使用<a href="hadoop_cluster.html#7%E7%BC%96%E8%BE%91core-sitexml">集群搭建</a>第 7、8 节中的 XML。单机的 <code>hadoop1</code> 要能解析到本机，<code>dfs.replication</code> 设为 <code>1</code>。数据目录使用持久路径，避免临时目录被系统清理。</p>
+<p>在同一套环境中读取实际生效的配置，期望分别为 <code>hdfs://hadoop1:9000</code> 和 <code>1</code>。</p>
+<pre><code class="lang-bash">hdfs getconf <span class="hljs-attr">-confKey</span> fs.defaultFS
+hdfs getconf <span class="hljs-attr">-confKey</span> dfs.replication
 </code></pre>
-<pre><code>vim hdfs-site.xml
-
-...
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.http-address&lt;/name&gt;
-      &lt;value&gt;hadoop1:50070&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.secondary.http-address&lt;/name&gt;
-      &lt;value&gt;hadoop1:50090&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;!-- 指定HDFS副本的数量 --&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.replication&lt;/name&gt;
-      &lt;value&gt;1&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.name.dir&lt;/name&gt;
-      &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/name&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;
-      &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/data&lt;/value&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
-</code></pre>
-<h5 id="10启动hadoop">10、启动hadoop</h5>
+<h2 id="10启动hadoop">10、启动hadoop</h2>
 <blockquote>
-<p>首次启动需要先在master节点（这里的hadoop1）上执行namenode的格式化操作,成功的话，会看到"Exitting with status 0"的提示，若为"Exitting with status 1"则是出错。</p>
+<p>格式化只用于首次初始化空的 NameNode 数据目录。已有集群重启或出现启动错误时，跳过格式化，先检查元数据目录和日志。</p>
 </blockquote>
 <pre><code>hdfs namenode -format
 </code></pre>
@@ -3365,7 +3324,7 @@ hadoop1
 <li>NameNode结点                <a href="http://hp:50070" target="_blank">http://hp:50070</a></li>
 <li>SecondaryNameNode    <a href="http://hp:50090" target="_blank">http://hp:50090</a></li>
 </ul>
-<h5 id="11运行hadoop伪分布式实例">11、运行hadoop伪分布式实例</h5>
+<h2 id="11运行hadoop伪分布式实例">11、运行hadoop伪分布式实例</h2>
 <blockquote>
 <p>单机模式，以grep例子读取的是本地数据，伪分布式读取的则是HDFS上的数据，要使用HDFS，首先要在</p>
 </blockquote>
@@ -3403,7 +3362,7 @@ hdfs dfs -cat output/*
 </blockquote>
 <pre><code>sbin/stop-dfs.sh
 </code></pre>
-<h5 id="12关于yarn伪分布式不启动yarn也可以一般不会影响程序执行">12、关于yarn，伪分布式不启动yarn也可以，一般不会影响程序执行</h5>
+<h2 id="12关于yarn伪分布式不启动yarn也可以一般不会影响程序执行">12、关于yarn，伪分布式不启动yarn也可以，一般不会影响程序执行</h2>
 <pre><code>cp mapred-site.xml.template mapred-site.xml
 </code></pre>
 <pre><code>vim mapred-site.xml
@@ -3440,8 +3399,8 @@ hdfs dfs -cat output/*
   &lt;oproperty&gt;
 &lt;/configuration&gt;
 </code></pre>
-<h5 id="13如果是集群拷贝配置到所有其他节点伪分布式跳过此步">13、如果是集群，拷贝配置到所有其他节点，伪分布式跳过此步</h5>
-<h5 id="14开启yarn">14、开启yarn</h5>
+<h2 id="13如果是集群拷贝配置到所有其他节点伪分布式跳过此步">13、如果是集群，拷贝配置到所有其他节点，伪分布式跳过此步</h2>
+<h2 id="14开启yarn">14、开启yarn</h2>
 <pre><code>start-yarn.sh
 </code></pre>
 <pre><code>jps
@@ -3475,7 +3434,7 @@ YARN 的情况下，运行程序会提示 “Retrying connect to server:
 NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 在 Slave 节点可以看到 DataNode 和 NodeManager 进程。</p>
 </blockquote>
-<h5 id="15开启历史服务器才能在web中查看任务运行情况">15、开启历史服务器，才能在web中查看任务运行情况</h5>
+<h2 id="15开启历史服务器才能在web中查看任务运行情况">15、开启历史服务器，才能在web中查看任务运行情况</h2>
 <pre><code>mr-jobhistory-daemon.sh start historyserver
 </code></pre>
 <pre><code>jps
@@ -3488,7 +3447,7 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 59304 DataNode
 60108 JobHistoryServer
 </code></pre>
-<h5 id="16验证hadoop">16、验证hadoop</h5>
+<h2 id="16验证hadoop">16、验证hadoop</h2>
 <blockquote>
 <p>另外还需要在Master节点(hadoop1)上通过命令</p>
 </blockquote>
@@ -3505,7 +3464,7 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 <li>SecondaryNameNode                            <a href="http://hp:50090" target="_blank">http://hp:50090</a></li>
 <li>cluser                                                          <a href="http://192.168.0.10:8088/cluster" target="_blank">http://192.168.0.10:8088/cluster</a></li>
 </ul>
-<h5 id="17系统正常启动跑个程序试试">17、系统正常启动，跑个程序试试</h5>
+<h2 id="17系统正常启动跑个程序试试">17、系统正常启动，跑个程序试试</h2>
 <p><a href="http://hadoop.apache.org/docs/r1.0.4/cn/hdfs_shell.html" target="_blank">hdfs 常用命令</a></p>
 <pre><code>mkdir input
 cd input
@@ -3523,37 +3482,9 @@ Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取�
 <blockquote>
 <p>此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。</p>
 </blockquote>
-<h5 id="18python利用streaming编写mapreduce程序">18、python利用streaming编写mapreduce程序</h5>
-<pre><code>#先编写一个map.py
-
-# coding: utf8
-import sys
-
-for line in sys.stdin:
-   line = line.strip()
-   film_d = line.split(";")
-   print(film_d[0])
-</code></pre>
-<pre><code>#再编写一个red.py：
-
-# coding: utf8
-import sys
-
-cur_film = "惊天魔盗团2"
-cur_count = 0
-for line in sys.stdin:
-    if cur_film  in line:
-        cur_count  += 1
-print('%s总共出现了，%s次。' % ( cur_film,cur_count))
-</code></pre>
-<pre><code>hdfs dfs -put film-csv.txt /
-
-chmod 777 mapper.py 
-chmod 777 reducer.py
-
-hadoop jar /opt/hadoop-2.7.3/share/hadoop/tools/lib/hadoop-streaming-2.7.3.jar -file /root/mapper.py -mapper "python mapper.py" -file /root/reducer.py -reducer "python reducer.py" -input /film-csv.txt -output /output
-</code></pre>
-<h5 id="19实例">19、实例</h5>
+<h2 id="18用-python-验证-streaming">18、用 Python 验证 Streaming</h2>
+<p><a href="mapreduce.html">电影筛选与词频统计</a> 包含两个完整脚本、输入和预期输出。先在本机核对词频，再使用下一节的 HDFS 目录提交任务。</p>
+<h2 id="19实例">19、实例</h2>
 <pre><code>#查看帮助命令
 hdfs dfs -help
 </code></pre>
@@ -3626,7 +3557,7 @@ hdfs dfs -rm -r output
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"next":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"previous":{"title":"Hadoop","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_single.md","mtime":"2026-12-26T03:44:43.302Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"next":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"previous":{"title":"Hadoop","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_single.md","mtime":"2026-12-26T03:45:10.883Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3657,7 +3588,7 @@ hdfs dfs -rm -r output
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

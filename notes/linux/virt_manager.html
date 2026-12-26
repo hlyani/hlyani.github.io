@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,30 +3198,31 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="virt-manager-相关">virt-manager 相关</h1>
+<p>连接成功却看不到实例时，在 virt-manager 和命令行分别核对连接 URI、远端主机与用户。若 <code>virsh list --all</code> 也为空，先检查 <a href="libvirt.html">libvirt 连接</a>。</p>
 <h2 id="一centos">一、CentOS</h2>
-<h6 id="1安装相关软件">1、安装相关软件</h6>
+<h3 id="1安装相关软件">1、安装相关软件</h3>
 <pre><code>yum install -y virt-manager xorg-x11-xauth
 </code></pre>
 <pre><code>yum install -y qemu-kvm qemu-img virt-manager libvirt libvirt-python libvirt-client virt-install virt-viewer bridge-utils
 </code></pre>
 <h2 id="二ubuntu">二、Ubuntu</h2>
-<h6 id="1安装软件">1、安装软件</h6>
+<h3 id="1安装软件">1、安装软件</h3>
 <pre><code>apt install -y qemu qemu-kvm qemu-system-arm qemu-efi-aarch64 qemu-utils libvirt-daemon libvirt-clients bridge-utils virt-manager
 </code></pre>
-<h6 id="2重启-libvirt">2、重启 libvirt</h6>
+<h3 id="2重启-libvirt">2、重启 libvirt</h3>
 <pre><code>systemctl restart libvirtd
 </code></pre>
-<h6 id="3配置网桥">3、配置网桥</h6>
+<h3 id="3配置网桥">3、配置网桥</h3>
 <p>按 <a href="net_bridge.html">Netplan 网桥配置</a> 创建网桥。远程主机修改网络时先保留控制台访问方式，确认接口名称与网关。</p>
-<h6 id="4重启网络查看网桥状态">4、重启网络、查看网桥状态</h6>
+<h3 id="4重启网络查看网桥状态">4、重启网络、查看网桥状态</h3>
 <pre><code>netplan apply
 networkctl status br0
 </code></pre>
-<h6 id="5使用">5、使用</h6>
+<h3 id="5使用">5、使用</h3>
 <pre><code>virt-manager
 </code></pre>
 <h2 id="三常见问题">三、常见问题</h2>
-<h6 id="1virt-manager方格乱码的问题">1.virt-manager方格乱码的问题</h6>
+<h3 id="1virt-manager方格乱码的问题">1.virt-manager方格乱码的问题</h3>
 <pre><code>解决CentOS和Ubuntu下virt-manager方格乱码的问题，virt-manager显示乱码的解决方法，安装相应字体： 
 ubuntu下：
 apt install font-manager 
@@ -3234,10 +3235,10 @@ apt install ttf-mscorefonts-installer
 CentOS下安装：
 yum install -y dejavu-lgc-sans-fonts
 </code></pre>
-<h6 id="2打印运行日志">2.打印运行日志</h6>
+<h3 id="2打印运行日志">2.打印运行日志</h3>
 <pre><code>virt-manager --no-fork
 </code></pre>
-<h6 id="3virt-installerror-internal-error-process-exited-while-connecting-to-monitor">3.virt-installERROR internal error process exited while connecting to monitor</h6>
+<h3 id="3virt-installerror-internal-error-process-exited-while-connecting-to-monitor">3.virt-installERROR internal error process exited while connecting to monitor</h3>
 <pre><code>ERROR internal error process exited while connecting to monitor: char device redirected to /dev/pts/2
 kvm: -drive file=/home/muge0913/workstation/kvm/test.img,if=none,id=drive-ide0-0-0,format=raw: could not open disk image
 /home/muge0913/workstation/kvm/test.img: Permission denied
@@ -3254,13 +3255,13 @@ dynamic_ownership = 0
 
 service libvirt-bin restart
 </code></pre>
-<h6 id="4virt-manager-输入字符响应两次的问题">4、virt-manager 输入字符响应两次的问题</h6>
+<h3 id="4virt-manager-输入字符响应两次的问题">4、virt-manager 输入字符响应两次的问题</h3>
 <pre><code>1、打开Xbrowser.exe之后，点击最上面的工具。
 2、点击Xconfig开始。
 3、右键点击Default Profile,选择属性
 4、在打开的界面选择高级。取消XKEYBOARD的勾选。
 </code></pre>
-<h6 id="5删除默认网桥-virbr0">5、删除默认网桥 virbr0</h6>
+<h3 id="5删除默认网桥-virbr0">5、删除默认网桥 virbr0</h3>
 <pre><code>virbr0
 virsh 
 net-list 
@@ -3268,7 +3269,7 @@ net-autostart --disable default
 net-destroy default
 systemctl restart libvirtd
 </code></pre>
-<h6 id="6docker0与libvirt-br0网桥冲突问题">6、docker0与libvirt br0网桥冲突问题</h6>
+<h3 id="6docker0与libvirt-br0网桥冲突问题">6、docker0与libvirt br0网桥冲突问题</h3>
 <pre><code>touch /etc/docker/daemon.json
 
 vim /etc/docker/daemon.json
@@ -3321,7 +3322,7 @@ systemctl restart docker
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"virt-manager","level":"1.18.3","depth":2,"next":{"title":"qemu-img","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"previous":{"title":"libvirt","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/virt_manager.md","mtime":"2026-12-26T03:44:43.308Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"virt-manager","level":"1.18.3","depth":2,"next":{"title":"qemu-img","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"previous":{"title":"libvirt","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/virt_manager.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3352,7 +3353,7 @@ systemctl restart docker
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

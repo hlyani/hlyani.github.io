@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3198,28 +3198,29 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="嵌套虚拟化">嵌套虚拟化</h1>
-<h5 id="1查看内核版本">1、查看内核版本</h5>
+<p>嵌套虚拟化分两层检查。物理宿主机需要启用对应模块参数，第一层虚拟机还要能看到 vmx 或 svm 标志并访问 <code>/dev/kvm</code>。卸载内核模块前先确认没有运行中的虚拟机。</p>
+<h2 id="1查看内核版本">1、查看内核版本</h2>
 <pre><code>[root@kvm ~]# uname -r
 3.10.0-327.el7.x86_64
 </code></pre>
-<h5 id="2查看netsted引导参数默认不开启需要重新加载模块并修改它的引导参数">2、查看netsted引导参数，默认不开启，需要重新加载模块，并修改它的引导参数</h5>
+<h2 id="2查看netsted引导参数默认不开启需要重新加载模块并修改它的引导参数">2、查看netsted引导参数，默认不开启，需要重新加载模块，并修改它的引导参数</h2>
 <pre><code>[root@kvm ~]# cat /sys/module/kvm_intel/parameters/nested   
 N
 </code></pre>
-<h5 id="3移除kvm_intel模块移除前先关闭所有虚拟机不然会报错">3、移除kvm_intel模块，移除前先关闭所有虚拟机，不然会报错</h5>
+<h2 id="3移除kvm_intel模块移除前先关闭所有虚拟机不然会报错">3、移除kvm_intel模块，移除前先关闭所有虚拟机，不然会报错</h2>
 <pre><code>[root@kvm ~]# rmmod kvm_intel
 
 或
 
 modprobe -r kvm_intel
 </code></pre>
-<h5 id="4重新加载并开启nested功能">4、重新加载并开启nested功能</h5>
+<h2 id="4重新加载并开启nested功能">4、重新加载并开启nested功能</h2>
 <p>[root@kvm ~]# modprobe kvm_intel nested=1</p>
-<h5 id="5再次查看netsted引导参数">5、再次查看netsted引导参数</h5>
+<h2 id="5再次查看netsted引导参数">5、再次查看netsted引导参数</h2>
 <pre><code>[root@kvm ~]# cat /sys/module/kvm_intel/parameters/nested   
 Y
 </code></pre>
-<h5 id="6以上开启nested的方式在重启的时候失效如果需要永久生效可以通过如下方式">6、以上开启nested的方式在重启的时候失效，如果需要永久生效可以通过如下方式：</h5>
+<h2 id="6以上开启nested的方式在重启的时候失效如果需要永久生效可以通过如下方式">6、以上开启nested的方式在重启的时候失效，如果需要永久生效可以通过如下方式：</h2>
 <pre><code>[root@kvm ~]# echo "options kvm-intel nested=1" &gt;&gt; /etc/modprobe.d/kvm_intel.conf 
 </code></pre>
 
@@ -3263,7 +3264,7 @@ Y
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"next":{"title":"oVirt 安装与编译","level":"1.18.9","depth":2,"path":"notes/other/ovirt.md","ref":"notes/other/ovirt.md","articles":[]},"previous":{"title":"guestfish","level":"1.18.7","depth":2,"path":"notes/linux/guestfish.md","ref":"notes/linux/guestfish.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nested.md","mtime":"2026-12-26T03:44:43.307Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"next":{"title":"oVirt 安装与编译","level":"1.18.9","depth":2,"path":"notes/other/ovirt.md","ref":"notes/other/ovirt.md","articles":[]},"previous":{"title":"guestfish","level":"1.18.7","depth":2,"path":"notes/linux/guestfish.md","ref":"notes/linux/guestfish.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nested.md","mtime":"2026-12-26T03:45:10.887Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3294,7 +3295,7 @@ Y
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>

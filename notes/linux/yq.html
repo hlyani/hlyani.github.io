@@ -46,7 +46,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256688100">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
 
         
     
@@ -3197,25 +3197,29 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="yq">yq</h1>
-<p><a href="https://github.com/mikefarah/yq/" target="_blank">https://github.com/mikefarah/yq/</a></p>
-<h2 id="1下载">1、下载</h2>
-<pre><code>wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
-chmod +x /usr/bin/yq
+                                <h1 id="yq-读取与修改-yaml">yq 读取与修改 YAML</h1>
+<p>使用 <a href="https://mikefarah.gitbook.io/yq/" target="_blank">Mike Farah 的 yq v4</a>。用 <code>yq --version</code> 确认实现和主版本，同名工具的参数可能不同。</p>
+<h2 id="准备样本">准备样本</h2>
+<p>保存为 <code>a.yaml</code>。</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">hl:</span>
+  <span class="hljs-attr">yani:</span> <span class="hljs-string">bbb</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
 </code></pre>
-<h2 id="2测试">2、测试</h2>
-<pre><code>cat a.yaml 
-hl:
-  yani: bbb
+<h2 id="先预览再修改副本">先预览，再修改副本</h2>
+<pre><code class="lang-bash">yq <span class="hljs-string">'.hl.yani'</span> a.yaml
+yq <span class="hljs-string">'.hl.replicas = 3'</span> a.yaml
+yq <span class="hljs-string">'.hl.replicas'</span> a.yaml
 </code></pre>
-<pre><code>yq .hl a.yaml
+<p>第一条输出 <code>bbb</code>。第二条打印修改后的整份文档，第三条仍应输出 <code>2</code>。</p>
+<pre><code class="lang-bash"><span class="hljs-keyword">if</span> <span class="hljs-built_in">test</span> <span class="hljs-attr">-e</span> a-test.yaml || <span class="hljs-built_in">test</span> <span class="hljs-attr">-L</span> a-test.yaml; <span class="hljs-keyword">then</span>
+  <span class="hljs-built_in">echo</span> <span class="hljs-string">'目标已存在，请选择新文件名'</span>
+<span class="hljs-keyword">else</span>
+  <span class="hljs-built_in">cp</span> a.yaml a-test.yaml &amp;&amp;
+    yq <span class="hljs-attr">-i</span> <span class="hljs-string">'.hl.replicas = 3'</span> a-test.yaml &amp;&amp;
+    diff <span class="hljs-attr">-u</span> a.yaml a-test.yaml
+<span class="hljs-keyword">fi</span>
 </code></pre>
-<pre><code>yq e -i '.hl.yani = "bbb"'  a.yaml
-</code></pre>
-<pre><code>cat a.yaml | yq .hl
-</code></pre>
-<pre><code>admin_key=$(yq '.deployment.admin.admin_key[0].key' conf/config.yaml | sed 's/"//g')
-</code></pre>
+<p>仅在 <code>a-test.yaml</code> 尚不存在的目录里试验。差异应只有副本数从 2 变为 3。若 <code>diff</code> 返回 1，表示两个文件内容不同。处理 Kubernetes 多文档清单前还要按资源类型和名称限定范围。</p>
 
                                 
                                 </section>
@@ -3257,7 +3261,7 @@ hl:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"yq","level":"1.7.4","depth":2,"next":{"title":"Vim 常用命令","level":"1.7.5","depth":2,"path":"notes/linux/vim.md","ref":"notes/linux/vim.md","articles":[]},"previous":{"title":"ansible","level":"1.7.3","depth":2,"path":"notes/linux/ansible.md","ref":"notes/linux/ansible.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/yq.md","mtime":"2026-12-26T03:44:43.308Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:44:48.100Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"yq","level":"1.7.4","depth":2,"next":{"title":"Vim 常用命令","level":"1.7.5","depth":2,"path":"notes/linux/vim.md","ref":"notes/linux/vim.md","articles":[]},"previous":{"title":"ansible","level":"1.7.3","depth":2,"path":"notes/linux/ansible.md","ref":"notes/linux/ansible.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/yq.md","mtime":"2026-12-26T03:45:10.888Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3288,7 +3292,7 @@ hl:
         
     
 
-    <script src="../../styles/navigation.js?v=1798256688100" defer></script>
+    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
 
     </body>
 </html>
