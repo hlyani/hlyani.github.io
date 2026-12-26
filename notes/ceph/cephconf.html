@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>ceph.conf · harley的技术笔记</title>
+        <title>Ceph 配置与性能调优 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -15,10 +15,6 @@
     <link rel="stylesheet" href="../../gitbook/style.css">
 
     
-            
-                
-                <link rel="stylesheet" href="../../gitbook/gitbook-plugin-search-pro/search.css">
-                
             
                 
                 <link rel="stylesheet" href="../../gitbook/gitbook-plugin-back-to-top-button/plugin.css">
@@ -46,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798256716534">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798281245372">
 
         
     
@@ -73,11 +69,7 @@
         
             
     <a class="brand" href="../.."><b aria-hidden="true">&gt;_</b>harley的技术笔记</a>
-    
-<div id="book-search-input" role="search">
-    <input type="text" placeholder="输入并搜索" />
-</div>
-
+    <button type="button" id="book-search-input" aria-haspopup="dialog">搜索笔记</button>
 
             
                 <nav role="navigation">
@@ -204,7 +196,7 @@
                 <a href="../other/svn.html">
             
                     
-                    svn
+                    SVN 仓库与客户端配置
             
                 </a>
             
@@ -217,7 +209,7 @@
                 <a href="../linux/ansible.html">
             
                     
-                    ansible
+                    Ansible 主机清单与常用命令
             
                 </a>
             
@@ -230,7 +222,7 @@
                 <a href="../linux/yq.html">
             
                     
-                    yq
+                    yq 读取与修改 YAML
             
                 </a>
             
@@ -256,7 +248,7 @@
                 <a href="../linux/test_tools.html">
             
                     
-                    性能测试工具
+                    性能测试工具与压测结果
             
                 </a>
             
@@ -327,7 +319,7 @@
                 <a href="../ai/openclaw.html">
             
                     
-                    OpenClaw
+                    OpenClaw 安装与配置
             
                 </a>
             
@@ -366,7 +358,7 @@
                 <a href="../ai/ollama_vllm.html">
             
                     
-                    Ollama 与 vLLM
+                    Ollama 与 vLLM 模型服务
             
                 </a>
             
@@ -392,7 +384,7 @@
                 <a href="../ai/tensorflow_and_keras.html">
             
                     
-                    tensorflow 和 keras
+                    TensorFlow 与 Keras 环境配置
             
                 </a>
             
@@ -405,7 +397,7 @@
                 <a href="../ai/cifar_10.html">
             
                     
-                    cifar-10
+                    CIFAR-10 数据集与加载示例
             
                 </a>
             
@@ -463,7 +455,7 @@
                 <a href="../linux/linux.html">
             
                     
-                    Linux 常用命令
+                    Linux 常用命令与系统配置
             
                 </a>
             
@@ -476,7 +468,7 @@
                 <a href="../linux/systemd.html">
             
                     
-                    systemd
+                    systemd 服务启动与故障定位
             
                 </a>
             
@@ -489,7 +481,7 @@
                 <a href="../linux/crontabs.html">
             
                     
-                    crontabs 计划任务
+                    Cron 定时任务与时间表达式
             
                 </a>
             
@@ -502,7 +494,7 @@
                 <a href="../linux/alpine.html">
             
                     
-                    alpine
+                    Alpine 容器镜像
             
                 </a>
             
@@ -515,7 +507,7 @@
                 <a href="../linux/kernel_make.html">
             
                     
-                    kernel 内核编译
+                    Linux 内核编译与交叉编译
             
                 </a>
             
@@ -528,7 +520,7 @@
                 <a href="../linux/uboot.html">
             
                     
-                    uboot
+                    U-Boot 环境变量与启动命令
             
                 </a>
             
@@ -567,7 +559,7 @@
                 <a href="../linux/cobbler.html">
             
                     
-                    cobbler
+                    Cobbler 网络安装
             
                 </a>
             
@@ -580,7 +572,7 @@
                 <a href="../linux/diy_centos_iso.html">
             
                     
-                    CentOS iso 镜像定制
+                    CentOS ISO 镜像定制
             
                 </a>
             
@@ -593,7 +585,7 @@
                 <a href="../linux/linux_u.html">
             
                     
-                    Linux U盘占用
+                    Linux U 盘与挂载点占用排查
             
                 </a>
             
@@ -606,7 +598,7 @@
                 <a href="../linux/dd.html">
             
                     
-                    dd
+                    dd 文件复制与磁盘镜像
             
                 </a>
             
@@ -619,7 +611,7 @@
                 <a href="../other/be_mined.html">
             
                     
-                    记一次被挖矿
+                    挖矿进程与 CPU 异常排查记录
             
                 </a>
             
@@ -677,7 +669,7 @@
                 <a href="../linux/pypi_local_source.html">
             
                     
-                    pip 本地源
+                    pip 本地包与离线索引
             
                 </a>
             
@@ -690,7 +682,7 @@
                 <a href="../linux/build_pypi.html">
             
                     
-                    发布pypi软件包
+                    PyPI 软件包构建与发布
             
                 </a>
             
@@ -703,7 +695,7 @@
                 <a href="../linux/rpm_build.html">
             
                     
-                    Python rpm编译
+                    Python 应用的 RPM 打包
             
                 </a>
             
@@ -774,7 +766,7 @@
                 <a href="../linux/frp.html">
             
                     
-                    frp
+                    frp 服务端与客户端配置
             
                 </a>
             
@@ -800,7 +792,7 @@
                 <a href="../linux/ssr_privoxy.html">
             
                     
-                    ssr privoxy
+                    SSR 与 Privoxy 旧环境记录
             
                 </a>
             
@@ -826,7 +818,7 @@
                 <a href="../linux/linux_network.html">
             
                     
-                    linux 网络配置
+                    Linux 网卡与路由配置
             
                 </a>
             
@@ -839,7 +831,7 @@
                 <a href="../linux/net_bridge.html">
             
                     
-                    创建网桥
+                    Linux 网桥配置
             
                 </a>
             
@@ -852,7 +844,7 @@
                 <a href="../linux/netns.html">
             
                     
-                    netns
+                    netns 网络命名空间
             
                 </a>
             
@@ -865,7 +857,7 @@
                 <a href="../linux/nic_bond.html">
             
                     
-                    网络端口聚合绑定
+                    网卡绑定与链路聚合
             
                 </a>
             
@@ -878,7 +870,7 @@
                 <a href="../linux/tcpdump.html">
             
                     
-                    tcpdump
+                    tcpdump 抓包与过滤规则
             
                 </a>
             
@@ -891,7 +883,7 @@
                 <a href="../linux/dns.html">
             
                     
-                    搭建本地 dns 服务器
+                    dnsmasq 本地 DNS 服务
             
                 </a>
             
@@ -904,7 +896,7 @@
                 <a href="../linux/ib.html">
             
                     
-                    ib
+                    InfiniBand 安装与链路测试
             
                 </a>
             
@@ -917,7 +909,7 @@
                 <a href="../other/ptp.html">
             
                     
-                    ptp
+                    PTP 时钟同步
             
                 </a>
             
@@ -930,7 +922,7 @@
                 <a href="../linux/vm_to_router.html">
             
                     
-                    将虚拟机作为router
+                    虚拟机路由与网络转发
             
                 </a>
             
@@ -975,7 +967,7 @@
                 <a href="../docker/docker_compose.html">
             
                     
-                    Docker Compose
+                    Docker Compose 服务编排
             
                 </a>
             
@@ -988,7 +980,7 @@
                 <a href="../docker/docker_net.html">
             
                     
-                    Docker 网络
+                    Docker 网络与端口映射
             
                 </a>
             
@@ -1001,7 +993,7 @@
                 <a href="../docker/docker_swarm.html">
             
                     
-                    Docker Swarm
+                    Docker Swarm 集群管理
             
                 </a>
             
@@ -1014,7 +1006,7 @@
                 <a href="../docker/usual_software.html">
             
                     
-                    常用软件安装
+                    常用软件的容器部署
             
                 </a>
             
@@ -1040,7 +1032,7 @@
                 <a href="../docker/buildkit.html">
             
                     
-                    Buildkit
+                    BuildKit 与 nerdctl 构建镜像
             
                 </a>
             
@@ -1053,7 +1045,7 @@
                 <a href="../docker/buildah.html">
             
                     
-                    Buildah
+                    Buildah 编译与镜像构建
             
                 </a>
             
@@ -1066,7 +1058,7 @@
                 <a href="../docker/multiarch.html">
             
                     
-                    容器交叉编译
+                    多架构镜像与交叉编译
             
                 </a>
             
@@ -1079,7 +1071,7 @@
                 <a href="../docker/debootstrap.html">
             
                     
-                    容器基础镜像构建
+                    debootstrap 构建基础镜像
             
                 </a>
             
@@ -1092,7 +1084,7 @@
                 <a href="../docker/overlay2.html">
             
                     
-                    overlay2
+                    overlay2 镜像分层与存储
             
                 </a>
             
@@ -1105,7 +1097,7 @@
                 <a href="../docker/docker_registry.html">
             
                     
-                    docker registry
+                    Docker Registry 私有仓库
             
                 </a>
             
@@ -1131,7 +1123,7 @@
                 <a href="../docker/convert_iso_to_docker_img.html">
             
                     
-                    将ISO镜像转换为docker镜像
+                    从 ISO 提取 Docker 镜像
             
                 </a>
             
@@ -1144,7 +1136,7 @@
                 <a href="../docker/mount_usb_to_docker.html">
             
                     
-                    挂载USB到docker容器
+                    Docker 挂载 USB 设备
             
                 </a>
             
@@ -1184,12 +1176,25 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.2" data-path="../docker/k8s_use.html">
+        <li class="chapter " data-level="1.13.2" data-path="../docker/k8s_troubleshooting.html">
+            
+                <a href="../docker/k8s_troubleshooting.html">
+            
+                    
+                    Kubernetes 故障排查
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.13.3" data-path="../docker/k8s_use.html">
             
                 <a href="../docker/k8s_use.html">
             
                     
-                    日常操作、证书与排障
+                    kubectl 常用命令与集群排障
             
                 </a>
             
@@ -1197,12 +1202,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.3" data-path="../docker/k8s_yaml.html">
+        <li class="chapter " data-level="1.13.4" data-path="../docker/k8s_yaml.html">
             
                 <a href="../docker/k8s_yaml.html">
             
                     
-                    工作负载与资源 YAML
+                    Kubernetes 工作负载与 YAML 清单
             
                 </a>
             
@@ -1210,7 +1215,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.4" data-path="../docker/k8s_advance.html">
+        <li class="chapter " data-level="1.13.5" data-path="../docker/k8s_advance.html">
             
                 <a href="../docker/k8s_advance.html">
             
@@ -1223,12 +1228,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.5" data-path="../docker/kubeasz.html">
+        <li class="chapter " data-level="1.13.6" data-path="../docker/kubeasz.html">
             
                 <a href="../docker/kubeasz.html">
             
                     
-                    kubeasz
+                    kubeasz 集群部署
             
                 </a>
             
@@ -1236,12 +1241,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.6" data-path="../docker/k3s_deploy.html">
+        <li class="chapter " data-level="1.13.7" data-path="../docker/k3s_deploy.html">
             
                 <a href="../docker/k3s_deploy.html">
             
                     
-                    k3s 安装与使用
+                    K3s 安装与使用
             
                 </a>
             
@@ -1249,12 +1254,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.7" data-path="../docker/k3s_make.html">
+        <li class="chapter " data-level="1.13.8" data-path="../docker/k3s_make.html">
             
                 <a href="../docker/k3s_make.html">
             
                     
-                    k3s 源码编译
+                    K3s 源码编译
             
                 </a>
             
@@ -1262,12 +1267,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.8" data-path="../docker/rancher.html">
+        <li class="chapter " data-level="1.13.9" data-path="../docker/rancher.html">
             
                 <a href="../docker/rancher.html">
             
                     
-                    rancher
+                    Rancher 构建与运行
             
                 </a>
             
@@ -1275,12 +1280,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.9" data-path="../docker/kubebuilder.html">
+        <li class="chapter " data-level="1.13.10" data-path="../docker/kubebuilder.html">
             
                 <a href="../docker/kubebuilder.html">
             
                     
-                    kubebuilder
+                    Kubebuilder 开发环境
             
                 </a>
             
@@ -1288,12 +1293,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.10" data-path="../docker/kubeedge.html">
+        <li class="chapter " data-level="1.13.11" data-path="../docker/kubeedge.html">
             
                 <a href="../docker/kubeedge.html">
             
                     
-                    kubeedge
+                    KubeEdge 云边部署
             
                 </a>
             
@@ -1301,12 +1306,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.11" data-path="../docker/openshift.html">
+        <li class="chapter " data-level="1.13.12" data-path="../docker/openshift.html">
             
                 <a href="../docker/openshift.html">
             
                     
-                    openshift
+                    OpenShift 3.11 单节点部署
             
                 </a>
             
@@ -1314,12 +1319,12 @@
             
         </li>
     
-        <li class="chapter " data-level="1.13.12" data-path="../docker/calico.html">
+        <li class="chapter " data-level="1.13.13" data-path="../docker/calico.html">
             
                 <a href="../docker/calico.html">
             
                     
-                    Calico
+                    Calico 网络与 BGP 路由
             
                 </a>
             
@@ -1351,7 +1356,7 @@
                 <a href="../docker/kube-scheduler.html">
             
                     
-                    kube-scheduler
+                    kube-scheduler 调度器配置
             
                 </a>
             
@@ -1364,7 +1369,7 @@
                 <a href="../docker/volcano.html">
             
                     
-                    Volcano
+                    Volcano 任务调度与队列
             
                 </a>
             
@@ -1377,7 +1382,7 @@
                 <a href="../docker/k8s_hpa.html">
             
                     
-                    HPA 与 KEDA 扩缩容
+                    HPA 与 KEDA 自动扩缩容
             
                 </a>
             
@@ -1390,7 +1395,7 @@
                 <a href="../docker/kubeflow.html">
             
                     
-                    Kubeflow
+                    Kubeflow 与 TFJob 训练任务
             
                 </a>
             
@@ -1403,7 +1408,7 @@
                 <a href="../docker/helm.html">
             
                     
-                    Helm
+                    Helm 安装与 Chart 管理
             
                 </a>
             
@@ -1416,7 +1421,7 @@
                 <a href="../docker/chartmuseum.html">
             
                     
-                    chartmuseum
+                    ChartMuseum 仓库管理
             
                 </a>
             
@@ -1429,7 +1434,7 @@
                 <a href="../docker/local_static_provisioner.html">
             
                     
-                    local-static-provisioner
+                    Kubernetes 本地卷与静态供给
             
                 </a>
             
@@ -1474,7 +1479,7 @@
                 <a href="../docker/apisix.html">
             
                     
-                    APISIX 安装与路由
+                    APISIX 安装与路由验证
             
                 </a>
             
@@ -1500,7 +1505,7 @@
                 <a href="../linux/nginx.html">
             
                     
-                    nginx
+                    NGINX 代理与服务配置
             
                 </a>
             
@@ -1513,7 +1518,7 @@
                 <a href="../linux/haproxy.html">
             
                     
-                    haproxy
+                    HAProxy 配置检查与调试
             
                 </a>
             
@@ -1526,7 +1531,7 @@
                 <a href="../other/keepalived.html">
             
                     
-                    keepalived
+                    Keepalived 与 LVS 高可用
             
                 </a>
             
@@ -1539,7 +1544,7 @@
                 <a href="../linux/apache_multi_ports.html">
             
                     
-                    apache 多端口
+                    Apache 多端口与虚拟主机
             
                 </a>
             
@@ -1571,7 +1576,7 @@
                 <a href="../linux/prometheus.html">
             
                     
-                    prometheus
+                    Prometheus 监控与 PromQL 查询
             
                 </a>
             
@@ -1597,7 +1602,7 @@
                 <a href="../linux/etcd.html">
             
                     
-                    etcd
+                    etcd 集群搭建与管理
             
                 </a>
             
@@ -1610,7 +1615,7 @@
                 <a href="../linux/redis.html">
             
                     
-                    redis
+                    Redis 高可用与常用命令
             
                 </a>
             
@@ -1623,7 +1628,7 @@
                 <a href="../linux/mysql.html">
             
                     
-                    mysql
+                    MySQL 部署与连接配置
             
                 </a>
             
@@ -1649,7 +1654,7 @@
                 <a href="../other/kafka.html">
             
                     
-                    Kafka
+                    Kafka 部署与消息收发
             
                 </a>
             
@@ -1662,7 +1667,7 @@
                 <a href="../other/mqtt.html">
             
                     
-                    MQTT
+                    MQTT 服务与消息订阅
             
                 </a>
             
@@ -1694,7 +1699,7 @@
                 <a href="ceph.html">
             
                     
-                    Ceph
+                    Ceph 集群部署与故障排查
             
                 </a>
             
@@ -1707,7 +1712,7 @@
                 <a href="crushmap.html">
             
                     
-                    crushmap
+                    Ceph CRUSH Map 与数据分布
             
                 </a>
             
@@ -1720,7 +1725,7 @@
                 <a href="cephconf.html">
             
                     
-                    ceph.conf
+                    Ceph 配置与性能调优
             
                 </a>
             
@@ -1746,7 +1751,7 @@
                 <a href="../linux/minio.html">
             
                     
-                    minio
+                    MinIO 对象存储
             
                 </a>
             
@@ -1759,7 +1764,7 @@
                 <a href="../linux/iscsi.html">
             
                     
-                    iscsi
+                    iSCSI 目标与客户端配置
             
                 </a>
             
@@ -1772,7 +1777,7 @@
                 <a href="../linux/lvm.html">
             
                     
-                    LVM 逻辑卷
+                    LVM 逻辑卷管理
             
                 </a>
             
@@ -1785,7 +1790,7 @@
                 <a href="../linux/root_extend.html">
             
                     
-                    将 home 目录空间扩容到根目录
+                    根卷扩容与家目录空间调整
             
                 </a>
             
@@ -1798,7 +1803,7 @@
                 <a href="../linux/mdadm.html">
             
                     
-                    软 raid
+                    mdadm 软件 RAID 管理
             
                 </a>
             
@@ -1811,7 +1816,7 @@
                 <a href="../linux/ramdisk.html">
             
                     
-                    虚拟内存盘
+                    tmpfs 内存盘与临时目录
             
                 </a>
             
@@ -1824,7 +1829,7 @@
                 <a href="../linux/samba.html">
             
                     
-                    Samba
+                    Samba 文件共享
             
                 </a>
             
@@ -1837,7 +1842,7 @@
                 <a href="../linux/ftp.html">
             
                     
-                    ftp
+                    FTP 服务与用户权限
             
                 </a>
             
@@ -1850,7 +1855,7 @@
                 <a href="../linux/synology.html">
             
                     
-                    synology
+                    Synology DSM 安装记录
             
                 </a>
             
@@ -1895,7 +1900,7 @@
                 <a href="../linux/libvirt.html">
             
                     
-                    libvirt
+                    libvirt 虚拟机管理
             
                 </a>
             
@@ -1908,7 +1913,7 @@
                 <a href="../linux/virt_manager.html">
             
                     
-                    virt-manager
+                    virt-manager 安装与连接
             
                 </a>
             
@@ -1921,7 +1926,7 @@
                 <a href="../linux/qemu_img.html">
             
                     
-                    qemu-img
+                    qemu-img 磁盘镜像转换
             
                 </a>
             
@@ -1947,7 +1952,7 @@
                 <a href="../openstack/qga.html">
             
                     
-                    qemu-guest-agent
+                    QEMU Guest Agent 配置
             
                 </a>
             
@@ -1960,7 +1965,7 @@
                 <a href="../linux/guestfish.html">
             
                     
-                    guestfish
+                    guestfish 离线查看虚拟机镜像
             
                 </a>
             
@@ -2012,7 +2017,7 @@
                 <a href="../other/xenserver.html">
             
                     
-                    xenserver
+                    XenServer 虚拟机管理
             
                 </a>
             
@@ -2057,7 +2062,7 @@
                 <a href="../openstack/openstack.html">
             
                     
-                    OpenStack
+                    OpenStack 实例管理
             
                 </a>
             
@@ -2070,7 +2075,7 @@
                 <a href="../openstack/openstack_faq.html">
             
                     
-                    OpenStack 中遇到的问题
+                    OpenStack 常见故障与处理记录
             
                 </a>
             
@@ -2096,7 +2101,7 @@
                 <a href="../openstack/kolla_deploy.html">
             
                     
-                    Kolla 部署
+                    Kolla Ansible 部署 OpenStack
             
                 </a>
             
@@ -2122,7 +2127,7 @@
                 <a href="../openstack/devstack.html">
             
                     
-                    Devstack
+                    DevStack 实验环境搭建
             
                 </a>
             
@@ -2135,7 +2140,7 @@
                 <a href="../openstack/heat.html">
             
                     
-                    Heat
+                    Heat 编排模板与资源关系
             
                 </a>
             
@@ -2148,7 +2153,7 @@
                 <a href="../openstack/ovs.html">
             
                     
-                    OVS
+                    Open vSwitch 网桥与端口调试
             
                 </a>
             
@@ -2161,7 +2166,7 @@
                 <a href="../openstack/make_openstack_image.html">
             
                     
-                    制作 OpenStack 镜像
+                    OpenStack 镜像制作与属性配置
             
                 </a>
             
@@ -2187,7 +2192,7 @@
                 <a href="../openstack/delete_cinder_volume.html">
             
                     
-                    删除 Cinder 僵尸实例
+                    Cinder 残留卷排查与清理
             
                 </a>
             
@@ -2226,7 +2231,7 @@
                 <a href="../openstack/openstack_hygon_patch.html">
             
                     
-                    OpenStack对hygon的兼容
+                    OpenStack 与海光 CPU 兼容记录
             
                 </a>
             
@@ -2271,7 +2276,7 @@
                 <a href="../python/python.html">
             
                     
-                    Python
+                    Python 环境与常用代码
             
                 </a>
             
@@ -2297,7 +2302,7 @@
                 <a href="../python/ruff.html">
             
                     
-                    ruff
+                    Ruff 检查与 pre-commit 配置
             
                 </a>
             
@@ -2336,7 +2341,7 @@
                 <a href="../python/python_logging.html">
             
                     
-                    Python logging模块
+                    Python logging 日志配置
             
                 </a>
             
@@ -2362,7 +2367,7 @@
                 <a href="../python/yield.html">
             
                     
-                    yield
+                    Python 生成器与 yield
             
                 </a>
             
@@ -2375,7 +2380,7 @@
                 <a href="../python/regular_expression.html">
             
                     
-                    正则表达式
+                    Python 正则表达式与匹配示例
             
                 </a>
             
@@ -2388,7 +2393,7 @@
                 <a href="../python/flask.html">
             
                     
-                    Flask
+                    Flask 路由、模板与请求处理
             
                 </a>
             
@@ -2414,7 +2419,7 @@
                 <a href="../python/jinja2.html">
             
                     
-                    Jinja2
+                    Jinja2 模板渲染
             
                 </a>
             
@@ -2427,7 +2432,7 @@
                 <a href="../python/sqlalchemy.html">
             
                     
-                    Python Sqlalchemy
+                    SQLAlchemy 数据库连接与 ORM
             
                 </a>
             
@@ -2453,7 +2458,7 @@
                 <a href="../other/pyqt5.html">
             
                     
-                    PyQt5
+                    PyQt5 界面开发与打包
             
                 </a>
             
@@ -2485,7 +2490,7 @@
                 <a href="../other/jupyter.html">
             
                     
-                    jupyter
+                    Jupyter Notebook 本地使用
             
                 </a>
             
@@ -2498,7 +2503,7 @@
                 <a href="../bigdata/numpy.html">
             
                     
-                    numpy
+                    NumPy 数组与维度变换
             
                 </a>
             
@@ -2511,7 +2516,7 @@
                 <a href="../bigdata/pandas.html">
             
                     
-                    pandas
+                    pandas 数据处理
             
                 </a>
             
@@ -2524,7 +2529,7 @@
                 <a href="../bigdata/matplotlib.html">
             
                     
-                    matplotlib
+                    Matplotlib 绘图示例
             
                 </a>
             
@@ -2537,7 +2542,7 @@
                 <a href="../bigdata/pyecharts.html">
             
                     
-                    pyecharts
+                    pyecharts 交互图表
             
                 </a>
             
@@ -2589,7 +2594,7 @@
                 <a href="../python/xpath.html">
             
                     
-                    xpath
+                    XPath 选择器与节点查询
             
                 </a>
             
@@ -2602,7 +2607,7 @@
                 <a href="../python/scrapy.html">
             
                     
-                    scrapy 爬虫
+                    Scrapy 项目与数据提取
             
                 </a>
             
@@ -2615,7 +2620,7 @@
                 <a href="../other/webdriver.html">
             
                     
-                    webdriver
+                    Selenium WebDriver 浏览器自动化
             
                 </a>
             
@@ -2647,7 +2652,7 @@
                 <a href="../bigdata/bigdata_deploy.html">
             
                     
-                    大数据相关环境安装
+                    Hadoop 与大数据环境部署
             
                 </a>
             
@@ -2660,7 +2665,7 @@
                 <a href="../bigdata/hadoop.html">
             
                     
-                    Hadoop
+                    Hadoop 存储、调度与计算
             
                 </a>
             
@@ -2699,7 +2704,7 @@
                 <a href="../bigdata/mapreduce.html">
             
                     
-                    mapreduce
+                    Hadoop Streaming 与 Python MapReduce
             
                 </a>
             
@@ -2712,7 +2717,7 @@
                 <a href="../bigdata/pyhdfs.html">
             
                     
-                    pyhdfs
+                    PyHDFS 文件操作
             
                 </a>
             
@@ -2725,7 +2730,7 @@
                 <a href="../bigdata/hive.html">
             
                     
-                    Hive
+                    Hive 安装与数据查询
             
                 </a>
             
@@ -2738,7 +2743,7 @@
                 <a href="../bigdata/hbase.html">
             
                     
-                    Hbase
+                    HBase 数据模型与部署
             
                 </a>
             
@@ -2751,7 +2756,7 @@
                 <a href="../bigdata/spark.html">
             
                     
-                    spark
+                    Spark 部署与 PySpark 示例
             
                 </a>
             
@@ -2848,7 +2853,7 @@
                 <a href="../golang/go.html">
             
                     
-                    Go 语言与调试
+                    Go 语法、并发与调试
             
                 </a>
             
@@ -2861,7 +2866,7 @@
                 <a href="../other/java.html">
             
                     
-                    Java
+                    Java 基础、集合与垃圾回收
             
                 </a>
             
@@ -2887,7 +2892,7 @@
                 <a href="../other/web.html">
             
                     
-                    Web
+                    Web 前端与浏览器基础
             
                 </a>
             
@@ -2900,7 +2905,7 @@
                 <a href="../other/websocket.html">
             
                     
-                    websocket
+                    WebSocket 本地收发测试
             
                 </a>
             
@@ -2913,7 +2918,7 @@
                 <a href="../other/apidoc.html">
             
                     
-                    apidoc
+                    apiDoc 接口文档生成
             
                 </a>
             
@@ -2926,7 +2931,7 @@
                 <a href="../other/stratos_ui.html">
             
                     
-                    stratos-ui
+                    Stratos UI 构建与运行
             
                 </a>
             
@@ -2984,7 +2989,7 @@
                 <a href="../other/linux_desktop_rdp.html">
             
                     
-                    Linux Desktop rdp
+                    Linux 远程桌面与 xrdp
             
                 </a>
             
@@ -3182,7 +3187,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href="../.." >ceph.conf</a>
+        <a href="../.." >Ceph 配置与性能调优</a>
     </h1>
 </div>
 
@@ -3192,194 +3197,177 @@
                     <div class="page-wrapper" tabindex="-1" role="main">
                         <div class="page-inner">
                             
-<div id="book-search-results">
-    <div class="search-noresults">
-    
+    <div id="book-search-results">
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="cephconf">ceph.conf</h1>
+                                <h1 id="ceph-配置与性能调优">Ceph 配置与性能调优</h1>
 <p>先记录当前生效值和负载基线，每次只修改一项。比较变更前后的吞吐、尾延迟和恢复流量。调整 MTU 时同时核对客户端、交换机和存储节点。</p>
 <h2 id="一优化">一、优化</h2>
 <h3 id="1-kernel-pid-max">1、 Kernel pid max</h3>
-<pre><code>echo 4194303 &gt; /proc/sys/kernel/pid_max
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> 4194303 &gt; /proc/sys/kernel/pid_max
 </code></pre>
 <h3 id="2-设置mtu交换机端需要支持该功能系统网卡设置才有效果">2、 设置MTU，交换机端需要支持该功能，系统网卡设置才有效果</h3>
 <pre><code>配置文件追加MTU=9000
 </code></pre>
 <h3 id="3-read_ahead-通过数据预读并且记载到随机访问内存方式提高磁盘读操作">3、 read_ahead, 通过数据预读并且记载到随机访问内存方式提高磁盘读操作</h3>
-<pre><code>echo “8192” &gt; /sys/block/sda/queue/read_ahead_kb
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> “8192” &gt; /sys/block/sda/queue/read_ahead_kb
 </code></pre>
 <h3 id="4-swappiness-主要控制系统对swap的使用">4、 swappiness, 主要控制系统对swap的使用</h3>
-<pre><code>echo “vm.swappiness = 0″/etc/sysctl.conf ; sysctl –p
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> “vm.swappiness = 0″/etc/sysctl.conf ; sysctl –p
 </code></pre>
 <h3 id="5-io-schedulerssd要用noopsatasas使用deadline">5、 I/O Scheduler，SSD要用noop，SATA/SAS使用deadline</h3>
-<pre><code>echo “deadline” &gt;/sys/block/sd[x]/queue/scheduler
-echo “noop” &gt;/sys/block/sd[x]/queue/scheduler
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> “deadline” &gt;/sys/block/sd[x]/queue/scheduler
+<span class="hljs-built_in">echo</span> “noop” &gt;/sys/block/sd[x]/queue/scheduler
 </code></pre>
 <h2 id="二配置">二、配置</h2>
-<pre><code>[global]
-fsid = 6c4d5e9e-03ee-4812-a565-cec78596ae68
-mon_initial_members = comp-1, comp-2, comp-3, comp-4, comp-5
-mon_host = 172.18.20.1,172.18.20.2,172.18.20.3,172.18.20.4,172.18.20.5
-auth_cluster_required = cephx
-auth_service_required = cephx
-auth_client_required = cephx
-osd pool default size = 2
-osd pool default min size = 1
-mon_pg_warn_max_per_osd = 0
-mon osd full ratio = .98
-mon osd nearfull ratio = .95
+<pre><code class="lang-ini"><span class="hljs-section">[global]</span>
+<span class="hljs-attr">fsid</span> = <span class="hljs-number">6</span>c4d5e9e-<span class="hljs-number">03</span>ee-<span class="hljs-number">4812</span>-a565-cec78596ae68
+<span class="hljs-attr">mon_initial_members</span> = comp-<span class="hljs-number">1</span>, comp-<span class="hljs-number">2</span>, comp-<span class="hljs-number">3</span>, comp-<span class="hljs-number">4</span>, comp-<span class="hljs-number">5</span>
+<span class="hljs-attr">mon_host</span> = 172.18.20.1,172.18.20.2,172.18.20.3,172.18.20.4,172.18.20.5
+<span class="hljs-attr">auth_cluster_required</span> = cephx
+<span class="hljs-attr">auth_service_required</span> = cephx
+<span class="hljs-attr">auth_client_required</span> = cephx
+osd pool default <span class="hljs-attr">size</span> = <span class="hljs-number">2</span>
+osd pool default min <span class="hljs-attr">size</span> = <span class="hljs-number">1</span>
+<span class="hljs-attr">mon_pg_warn_max_per_osd</span> = <span class="hljs-number">0</span>
+mon osd full <span class="hljs-attr">ratio</span> = .98
+mon osd nearfull <span class="hljs-attr">ratio</span> = .95
 
-[osd]
-osd journal size = 20000
-osd mkfs type = xfs
-osd mkfs options xfs = -f
+<span class="hljs-section">[osd]</span>
+osd journal <span class="hljs-attr">size</span> = <span class="hljs-number">20000</span>
+osd mkfs <span class="hljs-attr">type</span> = xfs
+osd mkfs options <span class="hljs-attr">xfs</span> = -f
 
-filestore xattr use omap = true
-filestore min sync interval = 10
-filestore max sync interval = 15
-filestore queue max ops = 25000
-filestore queue max bytes = 10485760
-filestore queue committing max ops = 5000
-filestore queue committing max bytes = 10485760000
+filestore xattr use <span class="hljs-attr">omap</span> = <span class="hljs-literal">true</span>
+filestore min sync <span class="hljs-attr">interval</span> = <span class="hljs-number">10</span>
+filestore max sync <span class="hljs-attr">interval</span> = <span class="hljs-number">15</span>
+filestore queue max <span class="hljs-attr">ops</span> = <span class="hljs-number">25000</span>
+filestore queue max <span class="hljs-attr">bytes</span> = <span class="hljs-number">10485760</span>
+filestore queue committing max <span class="hljs-attr">ops</span> = <span class="hljs-number">5000</span>
+filestore queue committing max <span class="hljs-attr">bytes</span> = <span class="hljs-number">10485760000</span>
 
-journal max write bytes = 1073714824
-journal max write entries = 10000
-journal queue max ops = 50000
-journal queue max bytes = 10485760000
+journal max write <span class="hljs-attr">bytes</span> = <span class="hljs-number">1073714824</span>
+journal max write <span class="hljs-attr">entries</span> = <span class="hljs-number">10000</span>
+journal queue max <span class="hljs-attr">ops</span> = <span class="hljs-number">50000</span>
+journal queue max <span class="hljs-attr">bytes</span> = <span class="hljs-number">10485760000</span>
 
-osd max write size = 512
-osd client message size cap = 2147483648
-osd deep scrub stride = 131072
-osd op threads = 8
-osd disk threads = 4
-osd map cache size = 1024
-osd map cache bl size = 128
-osd mount options xfs = "rw,noexec,nodev,noatime,nodiratime,nobarrier"
-osd recovery op priority = 4
-osd recovery max active = 10
-osd max backfills = 4
-osd crush update on start = false
+osd max write <span class="hljs-attr">size</span> = <span class="hljs-number">512</span>
+osd client message size <span class="hljs-attr">cap</span> = <span class="hljs-number">2147483648</span>
+osd deep scrub <span class="hljs-attr">stride</span> = <span class="hljs-number">131072</span>
+osd op <span class="hljs-attr">threads</span> = <span class="hljs-number">8</span>
+osd disk <span class="hljs-attr">threads</span> = <span class="hljs-number">4</span>
+osd map cache <span class="hljs-attr">size</span> = <span class="hljs-number">1024</span>
+osd map cache bl <span class="hljs-attr">size</span> = <span class="hljs-number">128</span>
+osd mount options <span class="hljs-attr">xfs</span> = <span class="hljs-string">"rw,noexec,nodev,noatime,nodiratime,nobarrier"</span>
+osd recovery op <span class="hljs-attr">priority</span> = <span class="hljs-number">4</span>
+osd recovery max <span class="hljs-attr">active</span> = <span class="hljs-number">10</span>
+osd max <span class="hljs-attr">backfills</span> = <span class="hljs-number">4</span>
+osd crush update on <span class="hljs-attr">start</span> = <span class="hljs-literal">false</span>
 
-[client]
-rbd cache = true
-rbd cache size = 268435456
-rbd cache max dirty = 134217728
-rbd cache max dirty age = 5
+<span class="hljs-section">[client]</span>
+rbd <span class="hljs-attr">cache</span> = <span class="hljs-literal">true</span>
+rbd cache <span class="hljs-attr">size</span> = <span class="hljs-number">268435456</span>
+rbd cache max <span class="hljs-attr">dirty</span> = <span class="hljs-number">134217728</span>
+rbd cache max dirty <span class="hljs-attr">age</span> = <span class="hljs-number">5</span>
 
-[client.glance]
-    key = &lt;CEPH_CLIENT_KEY&gt;
+<span class="hljs-section">[client.glance]</span>
+    <span class="hljs-attr">key</span> = &lt;CEPH_CLIENT_KEY&gt;
 
-[client.cinder]
-    key = &lt;CEPH_CLIENT_KEY&gt;
+<span class="hljs-section">[client.cinder]</span>
+    <span class="hljs-attr">key</span> = &lt;CEPH_CLIENT_KEY&gt;
 
-[client.cinder-backup]
-    key = &lt;CEPH_CLIENT_KEY&gt;
+<span class="hljs-section">[client.cinder-backup]</span>
+    <span class="hljs-attr">key</span> = &lt;CEPH_CLIENT_KEY&gt;
 </code></pre>
-<pre><code>[global]
-cluster_network = 192.168.180.0/24         #集群网络
-public_network = 192.168.170.0/24          #管理网络，分配集群的外网网段，即对外数据交流的网段。
-osd_pool_default_size = 2                  #osd的默认副本数，默认值3
-osd_pool_default_min_size = 1              # 这是处于degraded状态的副本数目，它应该小于osd_pool_default_size的值，
+<pre><code class="lang-ini"><span class="hljs-section">[global]</span>
+<span class="hljs-attr">cluster_network</span> = 192.168.180.0/<span class="hljs-number">24</span>         <span class="hljs-comment">#集群网络</span>
+<span class="hljs-attr">public_network</span> = 192.168.170.0/<span class="hljs-number">24</span>          <span class="hljs-comment">#管理网络，分配集群的外网网段，即对外数据交流的网段。</span>
+<span class="hljs-attr">osd_pool_default_size</span> = <span class="hljs-number">2</span>                  <span class="hljs-comment">#osd的默认副本数，默认值3</span>
+<span class="hljs-attr">osd_pool_default_min_size</span> = <span class="hljs-number">1</span>              <span class="hljs-comment"># 这是处于degraded状态的副本数目，它应该小于osd_pool_default_size的值，</span>
                                              为存储池中的object设置最小副本数目来确认写操作。即使集群处于degraded状态。
                                              如果最小值不匹配，Ceph将不会确认写操作给客户端。
-osd_pool_default_pg_num = 128              #每个存储池默认的pg数，默认32
-osd_pool_default_pgp_num = 128             #PG和PGP的个数应该保持一致。PG和PGP的值很大程度上取决于集群大小，默认32
-osd_crush_chooseleaf type = 1              #CRUSH规则用到chooseleaf时的bucket的类型，默认值就是1
-osd_journal_size = 1024                    # 缺省值为0。你应该使用这个参数来设置日志大小。
+<span class="hljs-attr">osd_pool_default_pg_num</span> = <span class="hljs-number">128</span>              <span class="hljs-comment">#每个存储池默认的pg数，默认32</span>
+<span class="hljs-attr">osd_pool_default_pgp_num</span> = <span class="hljs-number">128</span>             <span class="hljs-comment">#PG和PGP的个数应该保持一致。PG和PGP的值很大程度上取决于集群大小，默认32</span>
+osd_crush_chooseleaf <span class="hljs-attr">type</span> = <span class="hljs-number">1</span>              <span class="hljs-comment">#CRUSH规则用到chooseleaf时的bucket的类型，默认值就是1</span>
+<span class="hljs-attr">osd_journal_size</span> = <span class="hljs-number">1024</span>                    <span class="hljs-comment"># 缺省值为0。你应该使用这个参数来设置日志大小。</span>
                                              日志大小应该至少是预期磁盘速度和filestore最大同步时间间隔的两倍。如果使用了SSD日志，
                                              最好创建大于10GB的日志，并调大filestore的最小、最大同步时间间隔。
-mon_pg_warn_max_per_osd = 1000             #每个osd上pg数量警告值，这个可以根据具体规划来设定
-mon_osd_full_ratio = .85                   #存储使用率达到85%将不再提供数据存储，默认0.95
-mon_osd_backfillfull_ratio = .80           #OSD被认为已满而不能回填之前的设备空间利用率阈值，默认0.90
-mon_osd_nearfull_ratio = .75               #存储使用率达到70%集群将会warn状态，默认0.85
-osd_deep_scrub_randomize_ratio = 0.01      #随机深度清洗概率,值越大，随机深度清洗概率越高,太高会影响业务
+<span class="hljs-attr">mon_pg_warn_max_per_osd</span> = <span class="hljs-number">1000</span>             <span class="hljs-comment">#每个osd上pg数量警告值，这个可以根据具体规划来设定</span>
+<span class="hljs-attr">mon_osd_full_ratio</span> = .85                   <span class="hljs-comment">#存储使用率达到85%将不再提供数据存储，默认0.95</span>
+<span class="hljs-attr">mon_osd_backfillfull_ratio</span> = .80           <span class="hljs-comment">#OSD被认为已满而不能回填之前的设备空间利用率阈值，默认0.90</span>
+<span class="hljs-attr">mon_osd_nearfull_ratio</span> = .75               <span class="hljs-comment">#存储使用率达到70%集群将会warn状态，默认0.85</span>
+<span class="hljs-attr">osd_deep_scrub_randomize_ratio</span> = <span class="hljs-number">0.01</span>      <span class="hljs-comment">#随机深度清洗概率,值越大，随机深度清洗概率越高,太高会影响业务</span>
 
-[mon]
-mon_clock_drift_allowed = 1                #monitor间的clock drift，默认值0.05
-mon_osd_min_down_reporters = 13            #向monitor报告down的最小OSD数，默认值2
-mon_osd_down_out_interval = 600              #标记一个OSD状态为down和out之前ceph等待的秒数，默认值600
-mon_cpu_threads = 4
-mon_osd_cache_size = 500
-mon_osd_cache_size_min = 134217728
+<span class="hljs-section">[mon]</span>
+<span class="hljs-attr">mon_clock_drift_allowed</span> = <span class="hljs-number">1</span>                <span class="hljs-comment">#monitor间的clock drift，默认值0.05</span>
+<span class="hljs-attr">mon_osd_min_down_reporters</span> = <span class="hljs-number">13</span>            <span class="hljs-comment">#向monitor报告down的最小OSD数，默认值2</span>
+<span class="hljs-attr">mon_osd_down_out_interval</span> = <span class="hljs-number">600</span>              <span class="hljs-comment">#标记一个OSD状态为down和out之前ceph等待的秒数，默认值600</span>
+<span class="hljs-attr">mon_cpu_threads</span> = <span class="hljs-number">4</span>
+<span class="hljs-attr">mon_osd_cache_size</span> = <span class="hljs-number">500</span>
+<span class="hljs-attr">mon_osd_cache_size_min</span> = <span class="hljs-number">134217728</span>
 
-[osd]
-osd_journal_size = 20000                   #osd journal大小，默认5120   
-osd_max_write_size = 512                   #OSD一次可写入的最大值(MB)，默认值90   
-osd_client_message_size_cap = 2147483648   #客户端允许在内存中的最大数据(bytes)，默认值524288000,500M
-osd_deep_scrub_stride = 131072             #在Deep Scrub时候允许读取的字节数(bytes)，默认值524288                         
-osd_map_cache_size = 1024                  #保留OSD Map的缓存(MB)，默认值50
-osd_recovery_sleep = 0                     #recovery的时间间隔，会影响recovery时长，如果recovery导致业务不正常，可以调大该值，增加时间间隔，默认0
-osd_recovery_op_priority = 3               #恢复操作优先级，取值1-63，值越高占用资源越高，默认值3
-osd_recovery_max_chunk = 1048576           #设置恢复数据块的大小，以防网络阻塞，默认为8388608
-osd_recovery_max_active = 0                #同一时间内活跃的恢复请求数，默认值0
-osd_recovery_max_single_start = 1          # 和osd_recovery_max_active一起使用。
+<span class="hljs-section">[osd]</span>
+<span class="hljs-attr">osd_journal_size</span> = <span class="hljs-number">20000</span>                   <span class="hljs-comment">#osd journal大小，默认5120   </span>
+<span class="hljs-attr">osd_max_write_size</span> = <span class="hljs-number">512</span>                   <span class="hljs-comment">#OSD一次可写入的最大值(MB)，默认值90   </span>
+<span class="hljs-attr">osd_client_message_size_cap</span> = <span class="hljs-number">2147483648</span>   <span class="hljs-comment">#客户端允许在内存中的最大数据(bytes)，默认值524288000,500M</span>
+<span class="hljs-attr">osd_deep_scrub_stride</span> = <span class="hljs-number">131072</span>             <span class="hljs-comment">#在Deep Scrub时候允许读取的字节数(bytes)，默认值524288                         </span>
+<span class="hljs-attr">osd_map_cache_size</span> = <span class="hljs-number">1024</span>                  <span class="hljs-comment">#保留OSD Map的缓存(MB)，默认值50</span>
+<span class="hljs-attr">osd_recovery_sleep</span> = <span class="hljs-number">0</span>                     <span class="hljs-comment">#recovery的时间间隔，会影响recovery时长，如果recovery导致业务不正常，可以调大该值，增加时间间隔，默认0</span>
+<span class="hljs-attr">osd_recovery_op_priority</span> = <span class="hljs-number">3</span>               <span class="hljs-comment">#恢复操作优先级，取值1-63，值越高占用资源越高，默认值3</span>
+<span class="hljs-attr">osd_recovery_max_chunk</span> = <span class="hljs-number">1048576</span>           <span class="hljs-comment">#设置恢复数据块的大小，以防网络阻塞，默认为8388608</span>
+<span class="hljs-attr">osd_recovery_max_active</span> = <span class="hljs-number">0</span>                <span class="hljs-comment">#同一时间内活跃的恢复请求数，默认值0</span>
+<span class="hljs-attr">osd_recovery_max_single_start</span> = <span class="hljs-number">1</span>          <span class="hljs-comment"># 和osd_recovery_max_active一起使用。</span>
                                              假设配置osd_recovery_max_single_start为1，
                                              osd_recovery_max_active为3
                                              意味着OSD在某个时刻会为一个PG启动一个恢复操作，而且最多可以有三个恢复操作同时处于活动状态。
-osd_max_backfills = 4                      #一个OSD允许的最大backfills数，默认值1 
-osd_min_pg_log_entries = 250               #修建PGLog是保留的最小PGLog数，默认值250 
-osd_max_pg_log_entries = 10000             #修建PGLog是保留的最大PGLog数，默认值10000 
-osd_mon_heartbeat_interval = 40            #OSD ping一个monitor的时间间隔，默认值30 
-ms_dispatch_throttle_bytes = 1048576000    #等待派遣的最大消息数，默认值 104857600
-objecter_inflight_ops = 819200             #客户端流控，允许的最大未发送io请求数，超过阀值会堵塞应用io，为0表示不受限，默认值1024
-osd_op_log_threshold = 50                  #一次显示多少操作的log，默认值5 
-filestore_min_sync_interval = 0.1          #从日志到数据盘最小同步间隔(seconds)，默认值0.01
-filestore_max_sync_interval = 15           #从日志到数据盘最大同步间隔(seconds)，默认5
-filestore_queue_max_ops = 25000            #数据盘最大接受的操作数，默认值50
-filestore_queue_max_bytes = 1048576000     #数据盘一次操作最大字节数(bytes)，默认104857600
-filestore_split_multiple = 8               #前一个子目录分裂成子目录中的文件的最大数量，默认值2   
-filestore_merge_threshold = -10            #前一个子类目录中的文件合并到父类的最小数量，默认值-10
-filestore_fd_cache_size = 1024             #对象文件句柄缓存大小，默认值128
-filestore_op_threads = 32                  #并发文件系统操作数，默认值2
-journal_max_write_bytes = 1073714824       #journal一次性写入的最大字节数(bytes)，默认值10485760
-journal_max_write_entries = 10000          #journal一次性写入的最大记录数，默认值100  
-osd_scrub_begin_hour = 22                  #清洗开始时间为晚上22点，默认0
-osd_scrub_end_hour = 7                     #清洗结束时间为早上7点，默认0
-osd_crush_update_on_start = false          # 新加的osd会up/in,但并不会更新crushmap，prepare+active期间不会导致数据迁移，默认true
-osd_crush_chooseleaf_type = 0              #CRUSH规则用到chooseleaf时的bucket的类型，默认值1 
-rbd_op_threads = 10                        #rbd 操作线程数，默认值1
+<span class="hljs-attr">osd_max_backfills</span> = <span class="hljs-number">4</span>                      <span class="hljs-comment">#一个OSD允许的最大backfills数，默认值1 </span>
+<span class="hljs-attr">osd_min_pg_log_entries</span> = <span class="hljs-number">250</span>               <span class="hljs-comment">#修建PGLog是保留的最小PGLog数，默认值250 </span>
+<span class="hljs-attr">osd_max_pg_log_entries</span> = <span class="hljs-number">10000</span>             <span class="hljs-comment">#修建PGLog是保留的最大PGLog数，默认值10000 </span>
+<span class="hljs-attr">osd_mon_heartbeat_interval</span> = <span class="hljs-number">40</span>            <span class="hljs-comment">#OSD ping一个monitor的时间间隔，默认值30 </span>
+<span class="hljs-attr">ms_dispatch_throttle_bytes</span> = <span class="hljs-number">1048576000</span>    <span class="hljs-comment">#等待派遣的最大消息数，默认值 104857600</span>
+<span class="hljs-attr">objecter_inflight_ops</span> = <span class="hljs-number">819200</span>             <span class="hljs-comment">#客户端流控，允许的最大未发送io请求数，超过阀值会堵塞应用io，为0表示不受限，默认值1024</span>
+<span class="hljs-attr">osd_op_log_threshold</span> = <span class="hljs-number">50</span>                  <span class="hljs-comment">#一次显示多少操作的log，默认值5 </span>
+<span class="hljs-attr">filestore_min_sync_interval</span> = <span class="hljs-number">0.1</span>          <span class="hljs-comment">#从日志到数据盘最小同步间隔(seconds)，默认值0.01</span>
+<span class="hljs-attr">filestore_max_sync_interval</span> = <span class="hljs-number">15</span>           <span class="hljs-comment">#从日志到数据盘最大同步间隔(seconds)，默认5</span>
+<span class="hljs-attr">filestore_queue_max_ops</span> = <span class="hljs-number">25000</span>            <span class="hljs-comment">#数据盘最大接受的操作数，默认值50</span>
+<span class="hljs-attr">filestore_queue_max_bytes</span> = <span class="hljs-number">1048576000</span>     <span class="hljs-comment">#数据盘一次操作最大字节数(bytes)，默认104857600</span>
+<span class="hljs-attr">filestore_split_multiple</span> = <span class="hljs-number">8</span>               <span class="hljs-comment">#前一个子目录分裂成子目录中的文件的最大数量，默认值2   </span>
+<span class="hljs-attr">filestore_merge_threshold</span> = -<span class="hljs-number">10</span>            <span class="hljs-comment">#前一个子类目录中的文件合并到父类的最小数量，默认值-10</span>
+<span class="hljs-attr">filestore_fd_cache_size</span> = <span class="hljs-number">1024</span>             <span class="hljs-comment">#对象文件句柄缓存大小，默认值128</span>
+<span class="hljs-attr">filestore_op_threads</span> = <span class="hljs-number">32</span>                  <span class="hljs-comment">#并发文件系统操作数，默认值2</span>
+<span class="hljs-attr">journal_max_write_bytes</span> = <span class="hljs-number">1073714824</span>       <span class="hljs-comment">#journal一次性写入的最大字节数(bytes)，默认值10485760</span>
+<span class="hljs-attr">journal_max_write_entries</span> = <span class="hljs-number">10000</span>          <span class="hljs-comment">#journal一次性写入的最大记录数，默认值100  </span>
+<span class="hljs-attr">osd_scrub_begin_hour</span> = <span class="hljs-number">22</span>                  <span class="hljs-comment">#清洗开始时间为晚上22点，默认0</span>
+<span class="hljs-attr">osd_scrub_end_hour</span> = <span class="hljs-number">7</span>                     <span class="hljs-comment">#清洗结束时间为早上7点，默认0</span>
+<span class="hljs-attr">osd_crush_update_on_start</span> = <span class="hljs-literal">false</span>          <span class="hljs-comment"># 新加的osd会up/in,但并不会更新crushmap，prepare+active期间不会导致数据迁移，默认true</span>
+<span class="hljs-attr">osd_crush_chooseleaf_type</span> = <span class="hljs-number">0</span>              <span class="hljs-comment">#CRUSH规则用到chooseleaf时的bucket的类型，默认值1 </span>
+<span class="hljs-attr">rbd_op_threads</span> = <span class="hljs-number">10</span>                        <span class="hljs-comment">#rbd 操作线程数，默认值1</span>
 
-[client]
-rbd_cache = true                           #RBD缓存，默认值 true
-rbd_op_threads = 10                        #rbd 操作线程数，默认值1
-rbd_cache_size = 335544320                 #RBD缓存大小(bytes)，默认值33554432
-rbd_cache_max_dirty = 134217728            #缓存为write-back时允许的最大dirty字节数(bytes)，如果为0，使用write-through，默认值25165824
-rbd_cache_max_dirty_age = 30               #在被刷新到存储盘前dirty数据存在缓存的时间(seconds)，默认值1
-rbd_cache_writethrough_until_flush = false # 该选项是为了兼容linux-2.6.32之前的virtio驱动，
+<span class="hljs-section">[client]</span>
+<span class="hljs-attr">rbd_cache</span> = <span class="hljs-literal">true</span>                           <span class="hljs-comment">#RBD缓存，默认值 true</span>
+<span class="hljs-attr">rbd_op_threads</span> = <span class="hljs-number">10</span>                        <span class="hljs-comment">#rbd 操作线程数，默认值1</span>
+<span class="hljs-attr">rbd_cache_size</span> = <span class="hljs-number">335544320</span>                 <span class="hljs-comment">#RBD缓存大小(bytes)，默认值33554432</span>
+<span class="hljs-attr">rbd_cache_max_dirty</span> = <span class="hljs-number">134217728</span>            <span class="hljs-comment">#缓存为write-back时允许的最大dirty字节数(bytes)，如果为0，使用write-through，默认值25165824</span>
+<span class="hljs-attr">rbd_cache_max_dirty_age</span> = <span class="hljs-number">30</span>               <span class="hljs-comment">#在被刷新到存储盘前dirty数据存在缓存的时间(seconds)，默认值1</span>
+<span class="hljs-attr">rbd_cache_writethrough_until_flush</span> = <span class="hljs-literal">false</span> <span class="hljs-comment"># 该选项是为了兼容linux-2.6.32之前的virtio驱动，</span>
                                              避免因为不发送flush请求，数据不回写，设置该参数后，
                                              librbd会以writethrough的方式执行io，
                                              直到收到第一个flush请求，才切换为writeback方式。默认值true
-rbd_cache_max_dirty_object = 2             # 最大的Object对象数，表示通过rbd cache size计算得到，
+<span class="hljs-attr">rbd_cache_max_dirty_object</span> = <span class="hljs-number">2</span>             <span class="hljs-comment"># 最大的Object对象数，表示通过rbd cache size计算得到，</span>
                                              librbd默认以4MB为单位对磁盘Image进行逻辑切分，
                                              每个chunk对象抽象为一个Object，librbd中以Object为单位来管理缓存，
                                              增大该值可以提升性能，默认值0
-rbd_cache_target_dirty = 235544320         #开始执行回写过程的脏数据大小，不能超过 rbd_cache_max_dirty，默认值16777216
+<span class="hljs-attr">rbd_cache_target_dirty</span> = <span class="hljs-number">235544320</span>         <span class="hljs-comment">#开始执行回写过程的脏数据大小，不能超过 rbd_cache_max_dirty，默认值16777216</span>
 </code></pre>
 <h2 id="三其他">三、其他</h2>
-<pre><code>ceph osd set-nearfull-ratio 0.85
+<pre><code class="lang-bash">ceph osd set-nearfull-ratio 0.85
 ceph osd set-backfillfull-ratio 0.90
 ceph osd set-full-ratio 0.95
 </code></pre>
 
                                 
                                 </section>
-                            
-    </div>
-    <div class="search-results">
-        <div class="has-results">
-            
-            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
-            <ul class="search-results-list"></ul>
-            
-        </div>
-        <div class="no-results">
-            
-            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
-            
-        </div>
-    </div>
-</div>
+                            </div>
 
                         </div>
                     </div>
@@ -3388,7 +3376,7 @@ ceph osd set-full-ratio 0.95
 
             
                 
-                <a href="crushmap.html" class="navigation navigation-prev " aria-label="Previous page: crushmap">
+                <a href="crushmap.html" class="navigation navigation-prev " aria-label="Previous page: Ceph CRUSH Map 与数据分布">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3402,7 +3390,7 @@ ceph osd set-full-ratio 0.95
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"ceph.conf","level":"1.17.3","depth":2,"next":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"path":"notes/docker/k8s_ceph.md","ref":"notes/docker/k8s_ceph.md","articles":[]},"previous":{"title":"crushmap","level":"1.17.2","depth":2,"path":"notes/ceph/crushmap.md","ref":"notes/ceph/crushmap.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","search-pro","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"search-pro":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ceph/cephconf.md","mtime":"2026-12-26T03:45:10.884Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T03:45:16.534Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ceph 配置与性能调优","level":"1.17.3","depth":2,"next":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"path":"notes/docker/k8s_ceph.md","ref":"notes/docker/k8s_ceph.md","articles":[]},"previous":{"title":"Ceph CRUSH Map 与数据分布","level":"1.17.2","depth":2,"path":"notes/ceph/crushmap.md","ref":"notes/ceph/crushmap.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ceph/cephconf.md","mtime":"2026-12-26T10:33:57.518Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-26T10:34:05.372Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3417,14 +3405,6 @@ ceph osd set-full-ratio 0.95
     <script src="../../gitbook/theme.js" defer></script>
     
         
-        <script src="../../gitbook/gitbook-plugin-search-pro/jquery.mark.min.js" defer></script>
-        
-    
-        
-        <script src="../../gitbook/gitbook-plugin-search-pro/search.js" defer></script>
-        
-    
-        
         <script src="../../gitbook/gitbook-plugin-back-to-top-button/plugin.js" defer></script>
         
     
@@ -3433,7 +3413,8 @@ ceph osd set-full-ratio 0.95
         
     
 
-    <script src="../../styles/navigation.js?v=1798256716534" defer></script>
+    <script src="../../styles/search.js?v=1798281245372" defer></script>
+    <script src="../../styles/navigation.js?v=1798281245372" defer></script>
 
     </body>
 </html>
