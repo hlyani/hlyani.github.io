@@ -147,6 +147,12 @@ function checkSite() {
   }
   for (const [query, expected] of Object.entries({
     docker: 'docker/docker.html', 'docker compose': 'docker/docker_compose.html',
+    dokcer: 'docker/docker.html', dckr: 'docker/docker.html',
+    dockercompose: 'docker/docker_compose.html', 'doker compose': 'docker/docker_compose.html',
+    kubctl: 'docker/k8s_use.html', ngnix: 'linux/nginx.html',
+    'K8s OOMKiled': 'docker/k8s_troubleshooting.html#oomkilled',
+    'docker磁盘': 'docker/docker.html#磁盘空间不足',
+    '磁盘不足': 'docker/docker.html#磁盘空间不足',
     git: 'git.html', k8s: 'docker/k8s.html', kubectl: 'docker/k8s_use.html',
     'git reset': 'git.html#9reset', 'k8s yaml': 'docker/k8s_yaml.html',
     'k8s OOMKilled': 'docker/k8s_troubleshooting.html#oomkilled',
@@ -158,6 +164,10 @@ function checkSite() {
     if (!first || decodeURIComponent(first.url) !== 'notes/' + expected)
       fail('搜索', query + ' 首项错误 ' + decodeURIComponent(first?.url || '无结果'));
   }
+  if (rank(index, 'docker')[0]?.correction || rank(index, 'dokcer')[0]?.correction !== 'docker')
+    fail('搜索', '模糊匹配提示不正确');
+  if (rank(index, '无关测试词甲乙丙丁').length || rank(index, '   ').length)
+    fail('搜索', '空查询或无关查询不应返回结果');
   if (Object.keys(index).length !== pages.length) fail('_book', '搜索索引条目数量与页面数量不符');
   checkSecrets('search_plus_index.json', JSON.stringify(index));
 }
