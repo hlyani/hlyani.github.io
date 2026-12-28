@@ -26,6 +26,7 @@
   * [CIFAR-10 数据集与加载示例](notes/ai/cifar_10.md)
   * [Darknet to Caffe](notes/ai/darknet_to_caffe.md)
   * [Atlas 驱动构建](notes/other/build_atlas.md)
+  * [FDE 前线部署工程师与企业智能体交付](notes/ai/fde.md)
 * Linux 系统与运维
   * [Linux 常用命令与系统配置](notes/linux/linux.md)
   * [systemd 服务启动与故障定位](notes/linux/systemd.md)
