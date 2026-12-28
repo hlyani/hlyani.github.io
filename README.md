@@ -1,6 +1,6 @@
 # harley的技术笔记
 
-> #  I always forget to tell you that how lucky I am to encounter you.
+> I always forget to tell you that how lucky I am to encounter you.
 
 记录 Linux 运维、容器与云平台、开发工具和 AI 应用的配置方法与排障过程。
 
