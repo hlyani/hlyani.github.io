@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798425760734">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798452151514">
 
         
     
@@ -3002,161 +3002,6 @@
             
         </li>
     
-        <li class="chapter " data-level="1.25" >
-            
-                <span>
-            
-                    
-                    站点维护
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.25.1" data-path="../other/gitbook.html">
-            
-                <a href="../other/gitbook.html">
-            
-                    
-                    HonKit 构建与旧 GitBook 记录
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.25.2" data-path="../other/github_pages.html">
-            
-                <a href="../other/github_pages.html">
-            
-                    
-                    GitHub Pages 发布
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-            </ul>
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26" >
-            
-                <span>
-            
-                    
-                    历史环境与旧入口
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.26.1" data-path="k8s_deploy.html">
-            
-                <a href="k8s_deploy.html">
-            
-                    
-                    Kubernetes 1.15 / 1.17 部署
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.2" data-path="k8s_ceph_legacy.html">
-            
-                <a href="k8s_ceph_legacy.html">
-            
-                    
-                    Ceph RBD / CephFS 旧版驱动
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.3" data-path="ingress.html">
-            
-                <a href="ingress.html">
-            
-                    
-                    Ingress NGINX 维护与迁移
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.4" data-path="../bigdata/sqoop.html">
-            
-                <a href="../bigdata/sqoop.html">
-            
-                    
-                    Sqoop 数据导入
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.5" data-path="../other/nativefier.html">
-            
-                <a href="../other/nativefier.html">
-            
-                    
-                    Nativefier 历史打包
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.6" data-path="../other/anaconda.html">
-            
-                <a href="../other/anaconda.html">
-            
-                    
-                    Anaconda（旧入口）
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.26.7" data-path="../linux/ssh_interval.html">
-            
-                <a href="../linux/ssh_interval.html">
-            
-                    
-                    SSH 保活（旧入口）
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-            </ul>
-            
-        </li>
-    
 
     
 
@@ -3228,8 +3073,8 @@
 <li>弹性伸缩</li>
 <li>负载均衡</li>
 </ul>
-<p><img src="../../imgs/k8s.png" alt="k8s-basic"></p>
-<p><img src="../../imgs/k8s_arch.jpg" alt="architecture"></p>
+<p>![[k8s-basic.excalidraw]]</p>
+<p>![[k8s-arch.excalidraw]]</p>
 <h3 id="控制平面组件">控制平面组件：</h3>
 <table>
 <thead>
@@ -3573,15 +3418,15 @@
 </ul>
 </li>
 </ul>
-<p><img src="../../imgs/k8s_net.jpg" alt="k8s_net"></p>
-<p><img src="../../imgs/k8s_net1.jpg" alt="k8s_net1"></p>
+<p>![[k8s-net.excalidraw]]</p>
+<p>![[k8s-net-topology.excalidraw]]</p>
 <ol>
 <li>默认docker0网络为172.17.0.0/16的网段，每个容器都在这个子网内获得ip并且将docker0作为网关</li>
 <li>2.k8s中，每个node上的docker0都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod  ip，并不需要在主机上做端口映射。</li>
 <li>当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反映，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause来负责端口规划和映射。如下图：</li>
 </ol>
-<p><img src="../../imgs/k8s_net2.jpg" alt="k8s_net2"></p>
-<p><img src="../../imgs/cni.jpg" alt="cni"></p>
+<p>![[k8s-pause.excalidraw]]</p>
+<p>![[cni-drivers.excalidraw]]</p>
 <p>​         k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。</p>
 <h3 id="3flannelhost-gwvxlan">3、Flannel（host-gw、vxlan）</h3>
 <p>Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络包里面进行路由转发和通信，目前已经支持UDP、VXLAN、AWS  VPC和GCE路由等数据转发方式。Flannel通过给每台宿主机分配一个子网的方式为容器提供虚拟网络，它基于Linux TUN/TAP，使用UDP封装IP包来创建overlay网络，并借助etcd维护网络的分配情况。</p>
@@ -3591,8 +3436,8 @@
 <li><p>它能给这些IP地址之间建立一个覆盖网络，通过覆盖网络，将数据包原封不动的传递到目标容器内。</p>
 </li>
 </ul>
-<p><img src="../../imgs/flannel-networking.png" alt="flannel-networking"></p>
-<p><img src="../../imgs/flannel.jpg" alt="flannel"></p>
+<p>![[flannel-networking.excalidraw]]</p>
+<p>![[flannel-principle.excalidraw]]</p>
 <h3 id="4calicoipipbgp">4、Calico（IPIP、BGP）</h3>
 <ul>
 <li>是一个纯3层的数据中心网络方案。</li>
@@ -3614,8 +3459,8 @@
 <li><p>Calicoctl：Calico命令行管理工具。</p>
 </li>
 </ul>
-<p><img src="../../imgs/calico.jpg" alt="calico"></p>
-<p><img src="../../imgs/calico_arch.jpg" alt="calico_arch"></p>
+<p>![[calico-overview.excalidraw]]</p>
+<p>![[calico-arch.excalidraw]]</p>
 <h2 id="三prestop">三、PreStop</h2>
 <pre><code>PreStop钩子：
 在Pod的Deployment.yaml配置中，可以定义一个名为PreStop的特殊钩子。这个钩子可以是一个命令或HTTP请求，它会在Pod的容器被终止前执行。
@@ -3764,7 +3609,7 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-28T02:42:36.061Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T02:42:40.734Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-28T10:02:25.153Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T10:02:31.514Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3787,8 +3632,8 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
         
     
 
-    <script src="../../styles/search.js?v=1798425760734" defer></script>
-    <script src="../../styles/navigation.js?v=1798425760734" defer></script>
+    <script src="../../styles/search.js?v=1798452151514" defer></script>
+    <script src="../../styles/navigation.js?v=1798452151514" defer></script>
 
     </body>
 </html>
