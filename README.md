@@ -1,5 +1,7 @@
 # harley的技术笔记
 
+# I always forget to tell you that how lucky I am to encounter you.
+
 记录 Linux 运维、容器与云平台、开发工具和 AI 应用的配置方法与排障过程。
 
 ## 从一个问题开始
@@ -17,20 +19,3 @@
 ## 使用说明
 
 按 `/`、`⌘ K` 或 `Ctrl K` 搜索标题、命令和错误信息，用方向键选择，回车跳到匹配章节。长文可从顶部的「本页目录」定位当前小节。旧版本的实操记录保留了当时的环境与限制。执行前请核对版本、架构、命名空间和目标地址，涉及证书、磁盘或数据的操作先验证备份和恢复流程。
-
-## 维护这本笔记
-
-在 `source` 分支编辑 `notes/` 下的 Markdown，图片放在 `imgs/`，新页面登记到 `SUMMARY.md`。每篇保留一个主标题，注明适用版本、前提、验证方式与预期结果。密钥使用占位符，部署步骤写清回退方法。
-
-使用 Node.js 24，在仓库根目录运行：
-
-```bash
-npm ci --ignore-scripts
-npm run check
-npm run build
-npm run dev
-```
-
-本地预览地址以终端输出为准。构建目录为 `_book/`，无需手工提交。详见 [HonKit 构建](notes/other/gitbook.md)、[GitHub Pages 发布](notes/other/github_pages.md) 与 [GitHub 源码](https://github.com/hlyani/hlyani.github.io/tree/source)。
-
-> I always forget to tell you that how lucky I am to encounter you.

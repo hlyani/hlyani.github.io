@@ -1,3 +1,5 @@
 {
-  "showRibbon": true
+  "showRibbon": false,
+  "cssTheme": "Minimal",
+  "accentColor": "#6cb80f"
 }
