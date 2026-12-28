@@ -126,9 +126,6 @@ mv /usr/local/src/apache-hive-1.1.0-bin /usr/local/src/hive
 tar -zxvf hbase-1.2.0-bin.tar.gz -C /usr/local/src
 mv /usr/local/src/hbase-1.2.0 /usr/local/src/hbase
 
-tar -zxvf sqoop-1.4.7.bin__hadoop-2.6.0.tar.gz -C /usr/local/src
-mv /usr/local/src/sqoop-1.4.7.bin__hadoop-2.6.0 /usr/local/src/sqoop
-               
 tar -zxvf jdk1.8.0_111.tar.gz -C /usr/local/src
 mv /usr/local/src/jdk1.8.0_111 /usr/local/src/jdk
 
@@ -145,10 +142,9 @@ export JAVA_HOME=/usr/local/src/jdk
 export HADOOP_HOME=/usr/local/src/hadoop
 export ZOOKEEPER_HOME=/usr/local/src/zookeeper
 export HBASE_HOME=/usr/local/src/hbase
-export SQOOP_HOME=/usr/local/src/sqoop
 export HIVE=/usr/local/src/hive
 
-export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_HOME/bin:$HBASE_HOME/bin:$SQOOP_HOME/bin:$HIVE/bin
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_HOME/bin:$HBASE_HOME/bin:$HIVE/bin
 ```
 
 > 使环境变量生效
@@ -620,48 +616,7 @@ hadoop jar /usr/local/src/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-example
 hdfs dfs -cat /out/*
 ```
 
-### 6、配置 Sqoop
-
-按 [Sqoop 安装部署](sqoop.md) 设置 Hadoop 和 Hive 路径、复制 MySQL 驱动并验证连接。能列出测试数据库后，再做下面的导入。
-
-#### 将 mysql 中数据导入到 hdfs 中
-
-```
-mysql -uroot -pqwe
-create database hotels;
-use hotels;
-```
-
-```
-CREATE TABLE IF NOT EXISTS `hotel`(
-   `id` INT UNSIGNED AUTO_INCREMENT,
-   `name` VARCHAR(255) NOT NULL,
-   `diamond` VARCHAR(255) NOT NULL,
-   `last_order` VARCHAR(255) NOT NULL,
-   `address` VARCHAR(255) NOT NULL,
-   `score` VARCHAR(255) NOT NULL,
-   `level` VARCHAR(255) NOT NULL,
-   `recommend` VARCHAR(255) NOT NULL,
-   `commend_people` VARCHAR(255) NOT NULL,
-   `commend` VARCHAR(255) NOT NULL,
-   PRIMARY KEY ( `id` )
-)ENGINE=InnoDB DEFAULT CHARSET=utf8;
-```
-
-```
-insert into hotel (name,diamond,last_order,address,score,level,recommend,commend_people,commend) values ('长沙华晨豪生大酒店','豪华型','最新预订：2分钟前','雨花区万家丽中路二段8号(长沙大道与万家丽中路交叉处、近高桥居然之家)。','4.7','很好','98%','903','早餐丰富')
-```
-
-```
-sqoop import   \
---connect jdbc:mysql://hp1:3306/hotels   \
---username root  \
---password qwe   \
---table hotel   \
--m 1
-```
-
-### 7、配置hbase
+### 6、配置hbase
 
 #### 1）、进入配置文件目录
 
@@ -866,7 +821,6 @@ hive --service hiveserver2 &
 > ```
 
 ```
-cp /usr/local/src/hive/lib/hive-exec-1.1.0.jar /usr/local/src/sqoop/lib/
 ```
 
 ### 9、重启 hadoop 相关环境

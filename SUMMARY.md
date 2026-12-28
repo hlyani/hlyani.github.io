@@ -216,14 +216,3 @@
 * 桌面与设备
   * [Android 调试桥（ADB）](notes/linux/adb.md)
   * [Linux 远程桌面与 xrdp](notes/other/linux_desktop_rdp.md)
-* 站点维护
-  * [HonKit 构建与旧 GitBook 记录](notes/other/gitbook.md)
-  * [GitHub Pages 发布](notes/other/github_pages.md)
-* 历史环境与旧入口
-  * [Kubernetes 1.15 / 1.17 部署](notes/docker/k8s_deploy.md)
-  * [Ceph RBD / CephFS 旧版驱动](notes/docker/k8s_ceph_legacy.md)
-  * [Ingress NGINX 维护与迁移](notes/docker/ingress.md)
-  * [Sqoop 数据导入](notes/bigdata/sqoop.md)
-  * [Nativefier 历史打包](notes/other/nativefier.md)
-  * [Anaconda（旧入口）](notes/other/anaconda.md)
-  * [SSH 保活（旧入口）](notes/linux/ssh_interval.md)

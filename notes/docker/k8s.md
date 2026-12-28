@@ -31,9 +31,9 @@
 - 弹性伸缩
 - 负载均衡
 
-![k8s-basic](../../imgs/k8s.png)
+![[k8s-basic.excalidraw]]
 
-![architecture](../../imgs/k8s_arch.jpg)
+![[k8s-arch.excalidraw]]
 
 ### 控制平面组件：
 
@@ -278,17 +278,17 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 
   - 2)Pod中的数据在发出时，需要有一个机制知道对方的pod ip在哪个node上
 
-![k8s_net](../../imgs/k8s_net.jpg)
+![[k8s-net.excalidraw]]
 
-![k8s_net1](../../imgs/k8s_net1.jpg)
+![[k8s-net-topology.excalidraw]]
 
 1. 默认docker0网络为172.17.0.0/16的网段，每个容器都在这个子网内获得ip并且将docker0作为网关
 2. 2.k8s中，每个node上的docker0都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod  ip，并不需要在主机上做端口映射。
 3. 当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反映，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause来负责端口规划和映射。如下图：
 
-![k8s_net2](../../imgs/k8s_net2.jpg)
+![[k8s-pause.excalidraw]]
 
-![cni](../../imgs/cni.jpg)
+![[cni-drivers.excalidraw]]
 
 ​         k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。
 
@@ -300,9 +300,9 @@ Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络
 
 * 它能给这些IP地址之间建立一个覆盖网络，通过覆盖网络，将数据包原封不动的传递到目标容器内。
 
-![flannel-networking](../../imgs/flannel-networking.png)
+![[flannel-networking.excalidraw]]
 
-![flannel](../../imgs/flannel.jpg)
+![[flannel-principle.excalidraw]]
 
 ### 4、Calico（IPIP、BGP）
 
@@ -330,9 +330,9 @@ Calico的主要组件如下：
 - Calicoctl：Calico命令行管理工具。
 
 
-![calico](../../imgs/calico.jpg)
+![[calico-overview.excalidraw]]
 
-![calico_arch](../../imgs/calico_arch.jpg)
+![[calico-arch.excalidraw]]
 
 ## 三、PreStop
 

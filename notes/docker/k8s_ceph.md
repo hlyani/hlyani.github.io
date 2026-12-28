@@ -3,7 +3,6 @@
 > 这份部署记录基于 2021 年的环境。先核对 Kubernetes、Ceph、CSI 驱动及 sidecar 版本，示例中的集群 ID、镜像与密钥都需要替换。没有在当前集群验证。
 
 - 新建存储先核对 [Ceph 集群健康和存储池](../ceph/ceph.md)。
-- 旧版外部驱动的维护见 [RBD / CephFS Provisioner](k8s_ceph_legacy.md)。
 
 ## 1、创建pool
 
@@ -885,5 +884,3 @@ EOF
 ```
 kubectl apply -f pod.yaml
 ```
-
-旧版外部驱动及测试步骤见 [RBD 和 CephFS 历史部署](k8s_ceph_legacy.md)。
