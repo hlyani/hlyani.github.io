@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798460746324">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798462896996">
 
         
     
@@ -422,6 +422,19 @@
             
                     
                     Atlas 驱动构建
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.8.12" data-path="../ai/fde.html">
+            
+                <a href="../ai/fde.html">
+            
+                    
+                    FDE 前线部署工程师与企业智能体交付
             
                 </a>
             
@@ -3056,9 +3069,9 @@
     <div id="book-search-results">
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="obsidian-15-个宝藏插件">Obsidian 15 个宝藏插件</h1>
+                                <h1 id="obsidian-插件与-llm-wiki">Obsidian 插件与 LLM Wiki</h1>
 <blockquote>
-<p>按使用场景选，先解决最常遇到的问题。下面 15 个插件分为「记录与执行」「知识组织」「思考与 AI」三类。</p>
+<p>按使用场景选，先解决最常遇到的问题。下面 15 个宝藏插件分为「记录与执行」「知识组织」「思考与 AI」三类。想把收集到的资料整理成可查询的知识库，可以直接看 <a href="#%E4%BA%94llm-wiki-%E6%98%AF%E4%BB%80%E4%B9%88">LLM Wiki</a>。</p>
 </blockquote>
 <h2 id="一记录与执行">一、记录与执行</h2>
 <table>
@@ -3169,6 +3182,77 @@
 <blockquote>
 <p>QuickAdd 快记 → Templater 定格式 → Dataview 做汇总</p>
 </blockquote>
+<h2 id="五llm-wiki-是什么">五、LLM Wiki 是什么</h2>
+<p><strong>LLM Wiki 让大语言模型在收录资料时就把要点整理成相互链接的知识页。</strong> 以后再提问，模型可以沿着已有链接查找答案，必要时回到原文核对。新资料到来时，模型会继续补充或修订相关页面。</p>
+<p>Karpathy 在 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank">llm-wiki.md</a> 中介绍了这种知识整理方法。在 Obsidian 里，一种做法是沿用现有笔记库，约定好目录和读写规则，再用一组 Skill 和对应的斜杠命令完成收录、整理和查询。</p>
+<h3 id="三层结构">三层结构</h3>
+<p><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/kJgMlSXdCiccO5IGlKuEf6xYxibAFFHZB64o1mVvHLCpJbgYhqGu4RxXRaOibzu5VdiaF3lzM6fnkHAGXiaOJLj2nCCian7PJ5D6yzrn1c8socvMU/640?wx_fmt=png&amp;from=appmsg" target="_blank"><img src="../../imgs/obsidian_llm_wiki.png" alt="LLM Wiki 三层结构，AI 按 AGENTS.md 的规则读取 raw 中的原始资料，更新 wiki 中的知识页"></a></p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>位置</th>
+<th>谁维护、怎么用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原始资料</td>
+<td><code>raw/</code>、<code>assets/</code></td>
+<td>自己收集和归档。AI 只读原稿，图片和媒体按文章分目录存放在与 <code>raw/</code> 平级的 <code>assets/</code> 下。</td>
+</tr>
+<tr>
+<td>处理规则</td>
+<td><code>AGENTS.md</code></td>
+<td>约定 AI 可以读写哪些文件、如何提炼内容、怎样引用来源和更新目录。可参考 <a href="../ai/assistant_templates.html">AI 助手工作规范模板</a>。</td>
+</tr>
+<tr>
+<td>知识页</td>
+<td><code>wiki/</code></td>
+<td>AI 按规则维护摘要、概念、实体和综合页面，补充交叉引用。发现总结有误时，依据原文修正知识页。</td>
+</tr>
+</tbody></table>
+<p>图中将 <code>raw/</code> 分为 <code>01-项目</code>、<code>02-写作</code>、<code>03-书籍</code>、<code>04-归档</code>、<code>05-日志</code> 和 <code>06-Clippings</code> 六类。可以按自己的资料类型调整。</p>
+<h3 id="一份资料怎么变成知识页">一份资料怎么变成知识页</h3>
+<p>假设把上面的插件清单作为一份原始资料收录。它对应一篇摘要，其中的工具和方法可以被多篇资料共同引用。</p>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>用途</th>
+<th>以插件清单为例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wiki/摘要/</code></td>
+<td>每份原始资料对应一篇摘要，并链接回原文</td>
+<td>保留 15 个插件的名称、分组和用途</td>
+</tr>
+<tr>
+<td><code>wiki/实体/</code></td>
+<td>记录人、组织、工具或项目</td>
+<td>分别记录 QuickAdd、Templater 和 Dataview 的用途</td>
+</tr>
+<tr>
+<td><code>wiki/概念/</code></td>
+<td>归纳可复用的方法和原理</td>
+<td>解释笔记模板如何统一记录格式</td>
+</tr>
+<tr>
+<td><code>wiki/综合/</code></td>
+<td>围绕问题汇总多份资料，给出有出处的结论</td>
+<td>结合插件清单和使用教程，整理从快速记录到定期汇总的流程</td>
+</tr>
+</tbody></table>
+<h3 id="和普通笔记有什么不同">和普通笔记有什么不同</h3>
+<ol>
+<li><strong>原稿和结论分开保存。</strong> 可以随时回到 <code>raw/</code> 检查某条结论的出处，修订摘要时原稿保持不变。</li>
+<li><strong>收录时同步维护目录和记录。</strong> AI 用 <code>wiki/ingested.json</code> 里的资料指纹和摘要路径查重，在 <code>wiki/index.md</code> 为每页登记链接和一句话摘要，再把本次操作写到 <code>wiki/log.md</code> 最前面。</li>
+<li><strong>提问时沿着引用查找答案。</strong> AI 先读目录定位相关页面，再看摘要、实体和概念，必要时核对原文，最后给出带出处的回答。</li>
+</ol>
+<h3 id="提问示例">提问示例</h3>
+<blockquote>
+<p>我想随手记下一个想法，按统一模板保存，再把一周的记录汇总起来。每一步可以用哪个插件？请按使用顺序列出，附上对应笔记和原文出处。资料里没有提到的配置请明确标出。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -3191,7 +3275,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Obsidian","level":"1.24.3","depth":2,"previous":{"title":"Linux 远程桌面与 xrdp","level":"1.24.2","depth":2,"path":"notes/other/linux_desktop_rdp.md","ref":"notes/other/linux_desktop_rdp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/obsidian.md","mtime":"2026-12-28T12:25:35.880Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T12:25:46.324Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Obsidian","level":"1.24.3","depth":2,"previous":{"title":"Linux 远程桌面与 xrdp","level":"1.24.2","depth":2,"path":"notes/other/linux_desktop_rdp.md","ref":"notes/other/linux_desktop_rdp.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/obsidian.md","mtime":"2026-12-28T13:01:31.238Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T13:01:36.996Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3214,8 +3298,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798460746324" defer></script>
-    <script src="../../styles/navigation.js?v=1798460746324" defer></script>
+    <script src="../../styles/search.js?v=1798462896996" defer></script>
+    <script src="../../styles/navigation.js?v=1798462896996" defer></script>
 
     </body>
 </html>
