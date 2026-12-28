@@ -216,3 +216,4 @@
 * 桌面与设备
   * [Android 调试桥（ADB）](notes/linux/adb.md)
   * [Linux 远程桌面与 xrdp](notes/other/linux_desktop_rdp.md)
+  * [Obsidian](notes/other/obsidian.md)
