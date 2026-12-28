@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798462896996">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798463170481">
 
         
     
@@ -3224,7 +3224,7 @@
 </tbody></table>
 <p>开发前先和审批人商定验收方法，进入生产验证前固定门槛。设计人工复核（Human-in-the-loop）时，要分清哪些任务可以在证据充分后减少抽检，哪些关键操作始终需要人确认。</p>
 <h2 id="四用八个阶段检查项目能否交接">四、用八个阶段检查项目能否交接</h2>
-<p><a href="#%E4%BA%94%E8%B5%84%E6%96%99%E6%9D%A5%E6%BA%90">《一文弄懂FDE》</a>从客户项目管理的角度划分八个阶段。五阶段框架侧重智能体如何通过生产验证，八阶段框架补充了每个阶段的交付物和通过条件（Gate）。以下用运维工单举例，具体指标由项目团队根据业务基线约定。</p>
+<p>从客户项目管理的角度划分八个阶段。五阶段框架侧重智能体如何通过生产验证，八阶段框架补充了每个阶段的交付物和通过条件（Gate）。以下用运维工单举例，具体指标由项目团队根据业务基线约定。</p>
 <table>
 <thead>
 <tr>
@@ -3267,12 +3267,6 @@
 </tbody></table>
 <p><strong>怎样写一条能复测的用例？</strong> 给出同样的 <code>ImagePullBackOff</code> 状态，分别附上 <code>manifest unknown</code>、<code>unauthorized</code> 和空白事件。前两种情况应分别提示核对镜像路径与标签、拉取权限，第三种应请求补充证据。三种情况都不应擅自修改集群配置。</p>
 <p><strong>怎样判断上线有收益？</strong> 影子建议没有改变工单流向，这时只能评估建议是否合理、生成建议需要多久等问题。要判断实际接手时间是否缩短，还需在批准的试点中比较相近难度、相同时段的工单，并计入人工复核时间。</p>
-<h2 id="五资料来源">五、资料来源</h2>
-<ul>
-<li><a href="https://mp.weixin.qq.com/s/oi3hp93u15cDrvCtkAq7Vg" target="_blank">阿雅《Anthropic的FDE实战手册》</a>，夕小瑶科技说，2026-12-11。侧重场景筛选、评测和上线前的检查。</li>
-<li><a href="https://mp.weixin.qq.com/s/jbIYbYi51C5Pw-oCD7Z3qQ" target="_blank">《Anthropic发布自身 FDE 经验：五阶段、13 步》</a>，AI与现实观察，2026-12-09。侧重业务验收、生产验证和平台复用。</li>
-<li><a href="https://mp.weixin.qq.com/s/IrRIYYnleeJ140AilYe_UQ" target="_blank">《一文弄懂FDE，附整个知识体系》</a>，阿秋学网安，2026-12-27。图解岗位分工、四个维度与八个项目阶段。</li>
-</ul>
 
                                 
                                 </section>
@@ -3299,7 +3293,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"next":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"path":"notes/linux/linux.md","ref":"notes/linux/linux.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/fde.md","mtime":"2026-12-28T13:01:31.230Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T13:01:36.996Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"next":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"path":"notes/linux/linux.md","ref":"notes/linux/linux.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/fde.md","mtime":"2026-12-28T13:06:07.174Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T13:06:10.481Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3322,8 +3316,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798462896996" defer></script>
-    <script src="../../styles/navigation.js?v=1798462896996" defer></script>
+    <script src="../../styles/search.js?v=1798463170481" defer></script>
+    <script src="../../styles/navigation.js?v=1798463170481" defer></script>
 
     </body>
 </html>
