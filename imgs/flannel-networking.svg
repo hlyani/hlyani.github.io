@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1113" height="668" viewBox="16 16 1113 668">
+<rect x="16" y="16" width="1113" height="668" fill="#ffffff"/>
+<rect x="40" y="40" width="1020" height="230" rx="0" fill="#f1f3f5" stroke="#dee2e6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" fill="#495057" text-anchor="start"><tspan x="65" y="69.4">NODE 1</tspan></text>
+<rect x="70" y="95" width="190" height="150" rx="0" fill="#e9ecef" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#495057" text-anchor="start"><tspan x="90" y="117">POD</tspan></text>
+<rect x="90" y="170" width="150" height="44" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="165" y="194.45">Container 1</tspan></text>
+<rect x="320" y="120" width="170" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="405" y="148.7">veth0</tspan><tspan x="405" y="166.2">10.1.15.2/24</tspan></text>
+<rect x="540" y="120" width="170" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="625" y="148.7">docker0</tspan><tspan x="625" y="166.2">10.1.15.1/24</tspan></text>
+<rect x="760" y="120" width="190" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#868e96" text-anchor="middle"><tspan x="855" y="157.625">Routing Table</tspan></text>
+<rect x="760" y="215" width="190" height="44" rx="0" fill="#2f9e44" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="855" y="239.625">flanneld</tspan></text>
+<rect x="990" y="130" width="70" height="40" rx="0" fill="#ced4da" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="1025" y="152.275">eth0</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="955" y="190.4">192.168.0.100</tspan></text>
+<path d="M260,164.0625 L320,160.3125" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490,155 L540,155" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710,155 L760,155" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950,152.2058823529412 L990,151.02941176470588" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="760" y="330" width="190" height="60" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#868e96" text-anchor="middle"><tspan x="855" y="362.8">etcd</tspan></text>
+<rect x="40" y="430" width="1020" height="230" rx="0" fill="#f1f3f5" stroke="#dee2e6" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" fill="#495057" text-anchor="start"><tspan x="65" y="459.4">NODE 2</tspan></text>
+<rect x="760" y="470" width="190" height="44" rx="0" fill="#2f9e44" stroke="#2b8a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#ffffff" text-anchor="middle"><tspan x="855" y="494.625">flanneld</tspan></text>
+<rect x="70" y="485" width="190" height="150" rx="0" fill="#e9ecef" stroke="#adb5bd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#495057" text-anchor="start"><tspan x="90" y="507">POD</tspan></text>
+<rect x="90" y="560" width="150" height="44" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="165" y="584.45">Container 2</tspan></text>
+<rect x="320" y="510" width="170" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="405" y="538.7">veth0</tspan><tspan x="405" y="556.2">10.1.20.2/24</tspan></text>
+<rect x="540" y="510" width="170" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#868e96" text-anchor="middle"><tspan x="625" y="538.7">docker0</tspan><tspan x="625" y="556.2">10.1.20.1/24</tspan></text>
+<rect x="760" y="510" width="190" height="70" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#868e96" text-anchor="middle"><tspan x="855" y="547.625">Routing Table</tspan></text>
+<rect x="990" y="520" width="70" height="40" rx="0" fill="#ced4da" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="1025" y="542.275">eth0</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="955" y="580.4">192.168.0.200</tspan></text>
+<path d="M260,554.0625 L320,550.3125" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490,545 L540,545" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M710,545 L760,545" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M950,542.2058823529412 L990,541.0294117647059" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M855,259 L855,330" fill="none" stroke="#495057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M855,390 L855,470" fill="none" stroke="#495057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M1060,150 L1105,150 L1105,540 L1065,540" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1075.7526299703063,534.6726227164138 L1065,540 L1075.7526299703063,545.3273772835862" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

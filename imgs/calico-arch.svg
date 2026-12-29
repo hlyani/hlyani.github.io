@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="708" viewBox="16 -4 768 708">
+<rect x="16" y="-4" width="768" height="708" fill="#ffffff"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="40" y="36">Calico 架构</tspan></text>
+<rect x="330" y="50" width="160" height="44" rx="0" fill="#e9ecef" stroke="#495057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="middle"><tspan x="410" y="74.45">交换机</tspan></text>
+<rect x="330" y="120" width="160" height="54" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1e1e1e" text-anchor="middle"><tspan x="410" y="140.7">Route</tspan><tspan x="410" y="158.2">Reflector</tspan></text>
+<path d="M410,94 L410,120" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="350" y="330" width="120" height="64" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#f08c00" text-anchor="middle"><tspan x="410" y="364.8">ETCD</tspan></text>
+<rect x="40" y="210" width="280" height="470" rx="12" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="178" width="60" height="26" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="middle"><tspan x="90" y="193.1">eth0</tspan></text>
+<path d="M120,179.84375 L350.84033613445376,94" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="230" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="180" y="253.45">BGP Client</tspan></text>
+<rect x="60" y="290" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="180" y="313.45">confd</tspan></text>
+<rect x="60" y="350" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="180" y="373.45">Felix</tspan></text>
+<rect x="60" y="410" width="240" height="100" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#495057" text-anchor="start"><tspan x="155" y="424.6">Kernel</tspan></text>
+<rect x="70" y="445" width="105" height="40" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="122.5" y="467.275">Routes</tspan></text>
+<rect x="185" y="445" width="105" height="40" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="237.5" y="467.275">Iptables</tspan></text>
+<path d="M180,277 L180,285" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.67262271641377,274.2473700296937 L180,285 L185.32737728358623,274.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180,337 L180,345" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.67262271641377,334.2473700296937 L180,345 L185.32737728358623,334.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180,397 L180,405" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M174.67262271641377,394.2473700296937 L180,405 L185.32737728358623,394.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M230.99820145703484,227.93994368899294 L345.7325677737344,176.06005631100706" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338.1299392453405,185.34445394678565 L345.7325677737344,176.06005631100706 L333.7400603676735,175.63606796732978" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M279.587316516002,333.08240496659175 L345.1185658369392,347.6132472073213" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M333.4676388548458,350.48655548488716 L345.1185658369392,347.6132472073213 L335.7741907071105,340.0844588962423" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304.9961764131056,366.1088452707915 L345.0038235868944,364.54332864225194" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M334.4677195139878,370.28706531491383 L345.0038235868944,364.54332864225194 L334.0511131652022,359.64045862372654" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="530" width="100" height="36" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="120" y="550.1">cali xxx</tspan></text>
+<rect x="70" y="585" width="100" height="32" rx="0" fill="#99e9f2" stroke="#0c8599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0c8599" text-anchor="middle"><tspan x="120" y="603.1">eth0</tspan></text>
+<rect x="70" y="635" width="100" height="36" rx="0" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2f9e44" text-anchor="middle"><tspan x="120" y="655.275">Pod1</tspan></text>
+<path d="M120,510 L120,530" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120,566 L120,585" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120,617 L120,635" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="190" y="530" width="100" height="36" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="240" y="550.1">cali xxx</tspan></text>
+<rect x="190" y="585" width="100" height="32" rx="0" fill="#99e9f2" stroke="#0c8599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0c8599" text-anchor="middle"><tspan x="240" y="603.1">eth0</tspan></text>
+<rect x="190" y="635" width="100" height="36" rx="0" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2f9e44" text-anchor="middle"><tspan x="240" y="655.275">Pod2</tspan></text>
+<path d="M240,510 L240,530" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240,566 L240,585" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240,617 L240,635" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="480" y="210" width="280" height="470" rx="12" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="500" y="178" width="60" height="26" rx="0" fill="#ffffff" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#1e1e1e" text-anchor="middle"><tspan x="530" y="193.1">eth0</tspan></text>
+<path d="M516.890756302521,178 L432.1848739495798,94" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="500" y="230" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="620" y="253.45">BGP Client</tspan></text>
+<rect x="500" y="290" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="620" y="313.45">confd</tspan></text>
+<rect x="500" y="350" width="240" height="42" rx="0" fill="#ffffff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="620" y="373.45">Felix</tspan></text>
+<rect x="500" y="410" width="240" height="100" rx="0" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#495057" text-anchor="start"><tspan x="595" y="424.6">Kernel</tspan></text>
+<rect x="510" y="445" width="105" height="40" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="562.5" y="467.275">Routes</tspan></text>
+<rect x="625" y="445" width="105" height="40" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="677.5" y="467.275">Iptables</tspan></text>
+<path d="M620,277 L620,285" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614.6726227164138,274.2473700296937 L620,285 L625.3273772835862,274.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620,337 L620,345" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614.6726227164138,334.2473700296937 L620,345 L625.3273772835862,334.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620,397 L620,405" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614.6726227164138,394.2473700296937 L620,405 L625.3273772835862,394.2473700296937" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M573.1155159172118,227.78101740661924 L468.9998686981727,176.21898259338076" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480.99986852646913,176.21695259709153 L468.9998686981727,176.21898259338076 L476.2713255422091,185.7649720845396" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M528.6706432449847,333.17998664050367 L474.8587685197211,346.2485847880678" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484.05042971579695,338.53409423738634 L474.8587685197211,346.2485847880678 L486.5649233252188,348.88789145265275" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M495.00458552091163,365.6430536651819 L474.99541447908837,364.78551776338946" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M485.96628994706066,359.9234306121504 L474.99541447908837,364.78551776338946 L485.510076387895,370.56841365934764" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="530" width="100" height="36" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="560" y="550.1">cali xxx</tspan></text>
+<rect x="510" y="585" width="100" height="32" rx="0" fill="#99e9f2" stroke="#0c8599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0c8599" text-anchor="middle"><tspan x="560" y="603.1">eth0</tspan></text>
+<rect x="510" y="635" width="100" height="36" rx="0" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2f9e44" text-anchor="middle"><tspan x="560" y="655.275">Pod3</tspan></text>
+<path d="M560,510 L560,530" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560,566 L560,585" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560,617 L560,635" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="630" y="530" width="100" height="36" rx="0" fill="#ffffff" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="680" y="550.1">cali xxx</tspan></text>
+<rect x="630" y="585" width="100" height="32" rx="0" fill="#99e9f2" stroke="#0c8599" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0c8599" text-anchor="middle"><tspan x="680" y="603.1">eth0</tspan></text>
+<rect x="630" y="635" width="100" height="36" rx="0" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2f9e44" text-anchor="middle"><tspan x="680" y="655.275">Pod4</tspan></text>
+<path d="M680,510 L680,530" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680,566 L680,585" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680,617 L680,635" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="668" height="399" viewBox="36 1 668 399">
+<rect x="36" y="1" width="668" height="399" fill="#ffffff"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="130" y="41">Container Network Interface (CNI) Drivers</tspan></text>
+<rect x="280" y="70" width="180" height="64" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="370" y="95.25">Container</tspan><tspan x="370" y="114">Runtime</tspan></text>
+<rect x="60" y="190" width="620" height="54" rx="0" fill="#1971c2" stroke="#1864ab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#ffffff" text-anchor="middle"><tspan x="370" y="219.8">Container Network Interface (CNI)</tspan></text>
+<path d="M370,139 L370,185" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364.67262271641374,174.24737002969368 L370,185 L375.32737728358626,174.24737002969368" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="106" y="332.15">Loopback</tspan><tspan x="106" y="348.4">Plugin</tspan></text>
+<path d="M106,244 L106,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100.67262271641377,289.2473700296937 L106,300 L111.32737728358623,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="164" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="210" y="332.15">Bridge</tspan><tspan x="210" y="348.4">Plugin</tspan></text>
+<path d="M210,244 L210,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204.67262271641377,289.2473700296937 L210,300 L215.32737728358623,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="268" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="314" y="332.15">PTP</tspan><tspan x="314" y="348.4">Plugin</tspan></text>
+<path d="M314,244 L314,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308.67262271641374,289.2473700296937 L314,300 L319.32737728358626,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="372" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="418" y="332.15">MACvlan</tspan><tspan x="418" y="348.4">Plugin</tspan></text>
+<path d="M418,244 L418,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M412.67262271641374,289.2473700296937 L418,300 L423.32737728358626,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="476" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="522" y="332.15">IPVlan</tspan><tspan x="522" y="348.4">Plugin</tspan></text>
+<path d="M522,244 L522,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M516.6726227164138,289.2473700296937 L522,300 L527.3273772835862,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="300" width="92" height="76" rx="0" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="626" y="332.15">3rd-Party</tspan><tspan x="626" y="348.4">Plugin</tspan></text>
+<path d="M626,244 L626,300" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620.6726227164138,289.2473700296937 L626,300 L631.3273772835862,289.2473700296937" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

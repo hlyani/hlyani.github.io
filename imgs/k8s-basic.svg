@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1228" height="628" viewBox="16 16 1228 628">
+<rect x="16" y="16" width="1228" height="628" fill="#ffffff"/>
+<rect x="40" y="40" width="540" height="580" rx="0" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" fill="#495057" text-anchor="start"><tspan x="70" y="74.4">Kubernetes Control Plane（控制平面）</tspan></text>
+<rect x="80" y="120" width="210" height="70" rx="12" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="185" y="148.25">kube-controller</tspan><tspan x="185" y="167">manager</tspan></text>
+<rect x="330" y="120" width="210" height="70" rx="12" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="435" y="148.25">cloud-controller</tspan><tspan x="435" y="167">manager</tspan></text>
+<rect x="200" y="300" width="240" height="70" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" fill="#1971c2" text-anchor="middle"><tspan x="320" y="337.975">kube-apiserver</tspan></text>
+<ellipse cx="165" cy="495" rx="75" ry="55" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="17" fill="#1971c2" text-anchor="middle"><tspan x="165" y="497.975">etcd</tspan></text>
+<rect x="330" y="450" width="210" height="70" rx="12" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1971c2" text-anchor="middle"><tspan x="435" y="487.8">kube-scheduler</tspan></text>
+<path d="M290.75,296 L214.25,194" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M224.96347980905276,199.4056776060933 L214.25,194 L216.4396761553148,205.79853034639677" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280.0365201909472,290.5943223939067 L290.75,296 L288.56032384468523,284.2014696536032" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M345.0530574966221,295.7865187009393 L409.9469425033779,194.2134812990607" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M408.64720273820353,206.14288516274243 L409.9469425033779,194.2134812990607 L399.66848091523093,200.40647955362107" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346.35279726179647,283.8571148372576 L345.0530574966221,295.7865187009393 L355.33151908476907,289.593520446379" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M282.61477392086493,373.5912011139459 L211.9150558533703,446.5715552481339" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215.5703476972226,435.14182027586673 L211.9150558533703,446.5715552481339 L223.22302099131252,442.5553475295164" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278.95948207701264,385.02093608621306 L282.61477392086493,373.5912011139459 L271.3068087829227,377.6074088325634" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M349.875491051619,373.9680318064596 L405.124508948381,446.0319681935404" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M394.3544291959175,440.7399570327836 L405.124508948381,446.0319681935404 L402.81011019842964,434.2572682641909" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M360.6455708040825,379.2600429672164 L349.875491051619,373.9680318064596 L352.18988980157036,385.7427317358091" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="1000" cy="145" rx="140" ry="65" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1971c2" text-anchor="middle"><tspan x="1000" y="137.8">Cloud</tspan><tspan x="1000" y="157.8">（云厂商 API）</tspan></text>
+<path d="M544.9992170372642,153.05311120288027 L855.1023978810009,147.5645593295398" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M844.4457267907467,153.08138461897394 L855.1023978810009,147.5645593295398 L844.2571765940738,142.42829850695844" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660" y="300" width="560" height="320" rx="0" fill="none" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="18" fill="#495057" text-anchor="start"><tspan x="850" y="594.4">Kubernetes Nodes（工作节点）</tspan></text>
+<rect x="690" y="340" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="765" y="367.625">kubelet</tspan></text>
+<rect x="690" y="410" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="765" y="437.625">kube-proxy</tspan></text>
+<rect x="690" y="480" width="150" height="50" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="765" y="499.6">container</tspan><tspan x="765" y="514.6">runtime</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="start"><tspan x="740" y="556.2">Node 1</tspan></text>
+<rect x="870" y="340" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="945" y="367.625">kubelet</tspan></text>
+<rect x="870" y="410" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="945" y="437.625">kube-proxy</tspan></text>
+<rect x="870" y="480" width="150" height="50" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="945" y="499.6">container</tspan><tspan x="945" y="514.6">runtime</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="start"><tspan x="920" y="556.2">Node 2</tspan></text>
+<rect x="1050" y="340" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="1125" y="367.625">kubelet</tspan></text>
+<rect x="1050" y="410" width="150" height="50" rx="10" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="1125" y="437.625">kube-proxy</tspan></text>
+<rect x="1050" y="480" width="150" height="50" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#868e96" text-anchor="middle"><tspan x="1125" y="499.6">container</tspan><tspan x="1125" y="514.6">runtime</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="start"><tspan x="1100" y="556.2">Node 3</tspan></text>
+<path d="M444.98867638204166,343.4262029021601 L685.0113236179583,359.6075049630084" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673.924709725346,364.1995624970705 L685.0113236179583,359.6075049630084 L674.6413810394903,353.5689380039297" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M456.0752902746539,338.83414536809806 L444.98867638204166,343.4262029021601 L455.3586189605096,349.46476986123884" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M444.87834207160836,363.0625487801367 L685.1216579283916,417.0498107704251" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M673.4626219456393,419.89003610530364 L685.1216579283916,417.0498107704251 L675.7986910453111,409.4945286117639" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M456.5373780543607,360.22232344525816 L444.87834207160836,363.0625487801367 L454.20130895468884,370.6178309387979" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

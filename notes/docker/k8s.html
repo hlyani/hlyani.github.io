@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798532755822">
 
         
     
@@ -3099,8 +3099,8 @@
 <li>弹性伸缩</li>
 <li>负载均衡</li>
 </ul>
-<p>![[k8s-basic.excalidraw]]</p>
-<p>![[k8s-arch.excalidraw]]</p>
+<p><img src="../../imgs/k8s-basic.svg" alt="Kubernetes 基本组件关系"></p>
+<p><img src="../../imgs/k8s-arch.svg" alt="Kubernetes 架构总览"></p>
 <h3 id="控制平面组件">控制平面组件：</h3>
 <table>
 <thead>
@@ -3441,16 +3441,16 @@
 </ul>
 </li>
 </ul>
-<p>![[k8s-net.excalidraw]]</p>
-<p>![[k8s-net-topology.excalidraw]]</p>
+<p><img src="../../imgs/k8s-net.svg" alt="Kubernetes 网络模型"></p>
+<p><img src="../../imgs/k8s-net-topology.svg" alt="跨节点 Pod 通信拓扑"></p>
 <p>以下以早期 Docker 部署为例；使用 containerd + CNI 时由 cni0 等网桥承担类似角色。</p>
 <ol>
 <li>默认docker0网络为172.17.0.0/16的网段，每个容器都在这个子网内获得ip并且将docker0作为网关</li>
 <li>k8s中，每个node上的网桥都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod ip，并不需要在主机上做端口映射。</li>
 <li>当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反应，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause持有网络命名空间。如下图：</li>
 </ol>
-<p>![[k8s-pause.excalidraw]]</p>
-<p>![[cni-drivers.excalidraw]]</p>
+<p><img src="../../imgs/k8s-pause.svg" alt="pause 容器持有网络命名空间"></p>
+<p><img src="../../imgs/cni-drivers.svg" alt="CNI 驱动与网络方案"></p>
 <p>k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。</p>
 <h3 id="3flannelhost-gwvxlan">3、Flannel（host-gw、vxlan）</h3>
 <p>Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络包里面进行路由转发和通信，支持VXLAN、host-gw、AWS VPC和GCE路由等数据转发方式（早期基于Linux TUN/TAP的UDP封装模式已废弃）。Flannel通过给每台宿主机分配一个子网的方式为容器提供虚拟网络，子网分配信息可存于etcd或Kubernetes API（kube subnet manager，现默认）。</p>
@@ -3460,8 +3460,8 @@
 <li><p>它能给这些IP地址之间建立一个覆盖网络，通过覆盖网络，将数据包原封不动的传递到目标容器内。</p>
 </li>
 </ul>
-<p>![[flannel-networking.excalidraw]]</p>
-<p>![[flannel-principle.excalidraw]]</p>
+<p><img src="../../imgs/flannel-networking.svg" alt="Flannel 覆盖网络"></p>
+<p><img src="../../imgs/flannel-principle.svg" alt="Flannel 转发原理"></p>
 <h3 id="4calicoipipbgp">4、Calico（IPIP、BGP）</h3>
 <ul>
 <li>是一个纯3层的数据中心网络方案。</li>
@@ -3483,8 +3483,8 @@
 <li><p>Calicoctl：Calico命令行管理工具。</p>
 </li>
 </ul>
-<p>![[calico-overview.excalidraw]]</p>
-<p>![[calico-arch.excalidraw]]</p>
+<p><img src="../../imgs/calico-overview.svg" alt="Calico 网络概览"></p>
+<p><img src="../../imgs/calico-arch.svg" alt="Calico 组件架构"></p>
 <h2 id="三prestop">三、PreStop</h2>
 <pre><code class="lang-text">PreStop钩子：
 在Pod的Deployment.yaml配置中，可以定义一个名为PreStop的特殊钩子。这个钩子可以是一个命令或HTTP请求，它会在Pod的容器被终止前执行。
@@ -3636,7 +3636,7 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-29T08:25:49.366Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T08:25:55.822Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3659,8 +3659,8 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
         
     
 
-    <script src="../../styles/search.js?v=1798523920753" defer></script>
-    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
+    <script src="../../styles/search.js?v=1798532755822" defer></script>
+    <script src="../../styles/navigation.js?v=1798532755822" defer></script>
 
     </body>
 </html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="628" viewBox="16 -4 828 628">
+<rect x="16" y="-4" width="828" height="628" fill="#ffffff"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="40" y="36">Kubernetes 架构总览</tspan></text>
+<rect x="40" y="60" width="780" height="540" rx="0" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1e1e1e" text-anchor="start"><tspan x="60" y="87.8">Kubernetes Cluster</tspan></text>
+<rect x="250" y="120" width="380" height="160" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1864ab" text-anchor="start"><tspan x="270" y="142">Kubernetes Master Server(s)</tspan></text>
+<rect x="270" y="165" width="100" height="40" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="320" y="187.45">etcd</tspan></text>
+<rect x="385" y="165" width="120" height="40" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="445" y="187.45">API Server</tspan></text>
+<rect x="520" y="165" width="95" height="40" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="567.5" y="187.275">Scheduler</tspan></text>
+<rect x="270" y="220" width="345" height="40" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1971c2" text-anchor="middle"><tspan x="442.5" y="242.45">Controller Manager</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="645" y="260.4">Linux Server(s)</tspan></text>
+<rect x="80" y="400" width="210" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1864ab" text-anchor="start"><tspan x="95" y="421.2">Kubernetes Node</tspan></text>
+<rect x="95" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="137.5" y="464.775">Docker</tspan></text>
+<rect x="190" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="232.5" y="464.775">Kubelet</tspan></text>
+<rect x="95" y="490" width="180" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="185" y="509.775">Kubernetes Proxy</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="135" y="560.4">Linux Server</tspan></text>
+<path d="M361.01132677962585,283.6350657627491 L254.5442287759297,396.3649342372509" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M258.05416420103063,384.8897282124502 L254.5442287759297,396.3649342372509 L265.8003109085553,392.2055334362235" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="325" y="400" width="210" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1864ab" text-anchor="start"><tspan x="340" y="421.2">Kubernetes Node</tspan></text>
+<rect x="340" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="382.5" y="464.775">Docker</tspan></text>
+<rect x="435" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="477.5" y="464.775">Kubelet</tspan></text>
+<rect x="340" y="490" width="180" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="430" y="509.775">Kubernetes Proxy</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="380" y="560.4">Linux Server</tspan></text>
+<path d="M436.8519787344876,284.99657416883383 L432.777650895142,395.00342583116617" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M427.85189644063155,384.06098812040585 L432.777650895142,395.00342583116617 L438.4993507297512,384.4553382792621" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="570" y="400" width="210" height="140" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#1864ab" text-anchor="start"><tspan x="585" y="421.2">Kubernetes Node</tspan></text>
+<rect x="585" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="627.5" y="464.775">Docker</tspan></text>
+<rect x="680" y="445" width="85" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="722.5" y="464.775">Kubelet</tspan></text>
+<rect x="585" y="490" width="180" height="35" rx="7" fill="#d0ebff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="675" y="509.775">Kubernetes Proxy</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="625" y="560.4">Linux Server</tspan></text>
+<path d="M512.9122520197467,283.77152359715575 L610.7914516839571,396.22847640284425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M599.7136210781237,391.6152704602856 L610.7914516839571,396.22847640284425 L607.7505527325224,384.62016327960526" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
