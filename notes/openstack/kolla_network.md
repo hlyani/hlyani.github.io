@@ -12,8 +12,8 @@
 ## 三网卡对应的 globals.yml
 
 ```yaml
-kolla_internal_vip_address: "192.168.110.10"
-kolla_external_vip_address: "192.168.21.10"
+kolla_internal_vip_address: "192.0.2.10"
+kolla_external_vip_address: "198.51.100.10"
 network_interface: "em1"
 kolla_external_vip_interface: "em2"
 #api_interface: "{{ network_interface }}"
@@ -24,7 +24,7 @@ kolla_external_vip_interface: "em2"
 neutron_external_interface: "em3"
 ```
 
-注释行只是原环境的默认值示意。使用独立存储网时，分别核对 `storage_interface`、`cluster_interface` 和 `tunnel_interface`。内部和外部 VIP 必须预留，不能与节点地址或 DHCP 池冲突。
+注释行只是原环境的默认值示意。示例 VIP 使用文档保留地址（192.0.2.0/24、198.51.100.0/24），部署时替换为实际预留地址。使用独立存储网时，分别核对 `storage_interface`、`cluster_interface` 和 `tunnel_interface`。内部和外部 VIP 必须预留，不能与节点地址或 DHCP 池冲突。
 
 ## 切换前检查
 

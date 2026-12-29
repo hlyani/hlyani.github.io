@@ -19,7 +19,7 @@ chart.render("prices.html")
 
 下面保留 Python 2、urllib2 和旧版图表 API 的实验记录，旧网站结构和接口不能保证可用。处理本地网页样本参见[数据提取](reptile.md)。
 
-```
+```python
 # coding: utf-8
 
 import urllib2 as ulib

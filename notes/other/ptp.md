@@ -18,7 +18,7 @@
 
 > 操作系统支持PTP被分开在kernel和user space，比如Redhat或者CentOS，内核支持PTP时钟，由网络驱动提供（硬件PTP依赖物理网卡提供硬件时钟），可以手动检查网卡是否支持PTP
 
-```
+```bash
 ethtool -T eth0
 ```
 
@@ -36,22 +36,21 @@ ethtool -T eth0
 
 1) 加载kvm ptp驱动
 
-```
-modprobe kvm_ptp
+```bash
+modprobe ptp_kvm
 
-#lsmod | grep ptp
-#modprobe -r raid1
+# lsmod | grep ptp
 ```
 
 2)将下面内容添加到chrony的配置文件中(/etc/chrony.conf)
 
-```
+```text
 refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
 ```
 
 3) 确认ptp设备是否在时间源列表里
 
-```
+```bash
 chronyc sources
 ```
 
@@ -81,19 +80,19 @@ chronyc sources
 
 1) PTP硬件接口名称
 
-```
+```yaml
 PtpInterface: 'nic1'
 ```
 
 2) 配置PTP时钟为从模式
 
-```
+```yaml
 PtpSlaveMode: 1
 ```
 
 3) 配置PTP消息传输协议
 
-```
+```yaml
 PtpMessageTransport: 'UDPv4'
 ```
 
@@ -137,35 +136,41 @@ PtpMessageTransport: 'UDPv4'
 
 #### 1、查看网卡是否支持ptp
 
-```
+```bash
 ethtool -T eth0
 ```
 
 #### 2、安装ptp4l和phc2sys
 
-```
+```bash
 yum -y install linuxptp
 ```
 
 #### 3、启动ptp4l
 
-```
+```bash
 service ptp4l start
 ```
 
 #### 4、选择eth0作为ptp时钟，网卡上的时钟同步到主设备时从ptp4l输出的示例
 
-```
+```bash
 ptp4l -i eth0 -m -S
 ```
 
+> `-S` 表示软件时间戳；使用网卡硬件时间戳时去掉 `-S`（默认 `-H`）。
+
 #### 5、phc2sys程序是用来同步网卡上的系统时钟和ptp硬件时钟（PHC）（可选）
 
-```
+```bash
 vim /etc/sysconfig/phc2sys
+```
 
-OPTIONS="-a-r"
+```text
+OPTIONS="-a -r"
+```
 
+```bash
 service phc2sys restart
 ```
 
@@ -176,7 +181,7 @@ service phc2sys restart
 
 #### 6、当不想启动phc2sys作为一个系统服务，可以在命令行启动
 
-```
+```bash
 phc2sys -a -r
 ```
 
@@ -184,37 +189,47 @@ phc2sys -a -r
 >
 >  -w选项等待正在运行的ptp4l应用程序同步PTP时钟，然后从ptp4l检索TAI到UTC的偏移量。
 
-```
+```bash
 phc2sys -s eth0 -w
 ```
 
-> PTP以国际原子时（TAI）时间刻度运行，而系统时钟保持协调世界时（UTC）。 TAI和UTC时间尺度之间的当前偏移量为36秒。 插入或删除闰秒时，偏移量会发生变化，这通常每隔几年就会发生一次。 当不使用-w时，需要使用-O选项手动设置此偏移量，如下所示：
+> PTP以国际原子时（TAI）时间刻度运行，而系统时钟保持协调世界时（UTC）。 TAI 与 UTC 的偏移量自 2017-01-01 起为 37 秒（原记录写作 36 秒，为更早的数值）。插入或删除闰秒时偏移量会变化，以 IERS 公告为准。当不使用 -w 时，需要用 -O 选项手动设置此偏移量，如下所示：
 
-```
-phc2sys -s eth0 -O -36
+```bash
+phc2sys -s eth0 -O -37
 ```
 
 ### （2）在虚拟机中执行
 
 #### 1、deltaos6
 
-```
+```bash
 gettime
 ```
 
 #### 2、centos7
 
-```
-1、查看是否支持ptp
+1) 查看是否支持ptp：
+
+```bash
 ethtool -T eth0
+```
 
-2、加载kvm ptp驱动
+2) 加载kvm ptp驱动：
+
+```bash
 modprobe ptp_kvm
+```
 
-3、添加配置到chrony配置文件（/etc/chrony.conf）
+3) 添加配置到chrony配置文件（/etc/chrony.conf）：
+
+```text
 refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
+```
 
-4、确认ptp设备在时钟源列表中
+4) 确认ptp设备在时钟源列表中：
+
+```bash
 chronyc sources -v
 
 for f in `seq 1 100`; do chronyc sources | grep PHC0 ; sleep 1s; done
@@ -222,9 +237,8 @@ for f in `seq 1 100`; do chronyc sources | grep PHC0 ; sleep 1s; done
 
 ## 三、参考链接
 
-https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/
-https://events.static.linuxfound.org/sites/events/files/slides/lcjp14_ichikawa_0.pdf
-https://opensource.com/article/17/6/timekeeping-linux-vms
-https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/
-https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-starting_ptp4l
-https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-synchronizing_the_clocks
+- [Sync your cloud with PTP](https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/)
+- [Linux Foundation Japan 2014：KVM virtual PTP driver](https://events.static.linuxfound.org/sites/events/files/slides/lcjp14_ichikawa_0.pdf)
+- [Timekeeping in Linux virtual machines](https://opensource.com/article/17/6/timekeeping-linux-vms)
+- [RHEL 6：Starting ptp4l](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-starting_ptp4l)
+- [RHEL 6：Synchronizing the clocks](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-synchronizing_the_clocks)

@@ -6,7 +6,7 @@
 
 ### 1、查询集群状态
 
-```
+```bash
 # 健康状态
 ceph -s
 ceph health
@@ -41,33 +41,33 @@ ceph osd df tree
 
 ### 2、删除data，metadata池
 
-```
+```bash
 ceph osd pool delete metadata metadata --yes-i-really-really-mean-it
 ceph osd pool delete data data --yes-i-really-really-mean-it
 ```
 
 ### 3、创建volumes存储池
 
-```
+```bash
 ceph osd pool create volumes 4000 4000
 ```
 
 ### 4、查询 volumes 池当前复制副本数量
 
-```
+```bash
 ceph osd dump | grep 'replicated size' | grep volumes
 ```
 
 ### 5、修改复制副本为 2 并验证
 
-```
+```bash
 ceph osd pool set volumes size 2
 ceph osd dump | grep 'replicated size' | grep volumes
 ```
 
 ### 6、查看存储使用情况
 
-```
+```bash
 ceph df
 ```
 
@@ -75,7 +75,7 @@ ceph df
 
 > 分数越低越好
 
-```
+```bash
 ceph balancer eval
 
 current cluster score 0.032004 (lower is better)
@@ -83,14 +83,14 @@ current cluster score 0.032004 (lower is better)
 
 ### 8、修复
 
-```
+```bash
 ceph pg deep-scrub 4.b6
 ceph pg repair 4.b6
 ```
 
 ### 9、暂停与恢复osd对外访问
 
-```
+```bash
 ceph osd pause
 ceph osd unpause
 ```
@@ -99,13 +99,13 @@ ceph osd unpause
 
 > 按利用率调整OSD的权重
 
-```
+```bash
 ceph osd reweight-by-utilization
 ```
 
 > 按归置组分布情况调整OSD的权重
 
-```
+```bash
 ceph osd reweight-by-pg
 ```
 
@@ -113,14 +113,14 @@ ceph osd reweight-by-pg
 
 > crush 显示osd磁盘本身大小的标签
 
-```
+```bash
 ceph osd crush reweight osd.8 1
 ceph osd reweight osd.8 0.2
 ```
 
 ### 12、删除pool
 
-```
+```bash
 ceph tell mon.\* injectargs '--mon-allow-pool-delete=true'
 ceph osd pool rm tmp tmp --yes-i-really-really-mean-it
 ceph tell mon.\* injectargs '--mon-allow-pool-delete=false'
@@ -128,7 +128,7 @@ ceph tell mon.\* injectargs '--mon-allow-pool-delete=false'
 
 ### 13、rbdmap
 
-```
+```bash
 apt -y install ceph-common
 
 cat > /etc/ceph/rbdmap <<EOF
@@ -142,7 +142,7 @@ systemctl restart rbdmap.service
 
 ### 14、rbd快照
 
-```
+```bash
 rbd snap create --snap snapshot1 rbd/hl
 rbd snap list rbd/hl
 rbd info rbd/hl
@@ -152,7 +152,7 @@ rbd snap rm rbd/hl@snapshot1
 
 ### 15、rbd调整大小
 
-```
+```bash
 rbd showmapped
 
 rbd info foo
@@ -163,7 +163,7 @@ resize2fs /dev/rbd0
 
 ### 16、PG PGP
 
-```
+```text
 PG = Placement Group
 PGP = Placement Group for Placement purpose
 
@@ -184,13 +184,23 @@ pgp_num的增加会使PG的分布方式发生变化，但是PG内的对象并不
 pgp决定pg分布时的组合方式的变化
 ```
 
+### 17、移除 OSD
+
+```bash
+ceph osd tree
+ceph osd out osd.0
+ceph osd crush rm osd.0
+ceph auth del osd.0
+ceph osd rm osd.0
+```
+
 ## 二、部署
 
 ### 1、cephadm
 
 #### 1.安装依赖
 
-```
+```bash
 apt install -y cephadm
 
 #curl --silent --remote-name --location https://github.com/ceph/ceph/raw/pacific/src/cephadm/cephadm
@@ -202,11 +212,11 @@ cephadm install ceph-common
 
 #### 2.初始化
 
-```
-cephadm bootstrap --mon-ip 192.168.0.31
+```bash
+cephadm bootstrap --mon-ip <MON_IP>
 ```
 
-```
+```bash
 #ceph config assimilate-conf -i <input file> -o <output file>
 
 cat <<EOF > initial-ceph.conf
@@ -215,11 +225,11 @@ cat <<EOF > initial-ceph.conf
     osd_pool_default_min_size = 1
     mon_osd_full_ratio = .90
     mon_osd_nearfull_ratio = .80
-    public_network = 192.168.0.0/24
-    cluster_network = 10.0.0.0/24
+    public_network = 192.0.2.0/24
+    cluster_network = 198.51.100.0/24
 EOF
 
-cephadm bootstrap --config initial-ceph.conf --mon-ip 192.168.0.31
+cephadm bootstrap --config initial-ceph.conf --mon-ip <MON_IP>
 
 cephadm shell -- ceph -s
 #cephadm shell --fsid XXX -c /etc/ceph/ceph.conf -k /etc/ceph/ceph.client.admin.keyring
@@ -227,12 +237,12 @@ cephadm shell -- ceph -s
 
 #### 3.host 配置
 
-```
+```bash
 ssh-copy-id -f -i /etc/ceph/ceph.pub node2
 ssh-copy-id -f -i /etc/ceph/ceph.pub node3
 ```
 
-```
+```bash
 ceph orch host add node2 mon
 #ceph orch host rm node2
 
@@ -242,31 +252,33 @@ ceph orch host label add node1 mon
 #ceph orch host label rm node1 mon
 ```
 
-```
+```bash
 ceph orch apply mon "node1,node2,node3"
 ceph orch host ls
 ```
 
-```
-禁用自动部署 mon
+```bash
+# 禁用自动部署 mon
 ceph orch apply mon --unmanaged
 
-不同网络添加 mon
+# 不同网络添加 mon
 ceph orch apply mon --unmanaged
-ceph orch daemon add mon newhost1:10.1.2.123
-ceph orch daemon add mon newhost2:10.1.2.0/24
+ceph orch daemon add mon newhost1:<NEW_MON_IP>
+ceph orch daemon add mon newhost2:<MON_NETWORK>
 ```
 
 #### 4.osd 配置
 
-```
+```bash
 ceph orch device ls
 ceph orch apply osd --all-available-devices  
 #ceph orch daemon add osd node1:/dev/sdb
 ```
 
-```
-删除 osd
+> cephadm 管理的集群推荐 `ceph orch osd rm <osd-id>`；以下为手工流程。
+
+```bash
+# 删除 osd
 ceph osd crush remove {name}
 ceph auth del osd.{osd-num}
 ceph osd stop {osd-num}
@@ -275,26 +287,26 @@ ceph osd rm {osd-num}
 
 #### 5.使用 cephfs
 
-```
+```bash
 ceph fs volume create fs
 ```
 
 > _netdev：表示当系统联网后再进行挂载操作
 > noatime：这个参数来禁止记录最近一次访问时间戳，提高性能
 
-```
-使用 ceph-fuse
+```bash
+# 使用 ceph-fuse
 cephadm install ceph-fuse
 #apt install -y ceph-fuse
 
-ceph-fuse -m 192.168.0.31:6789,192.168.0.32:6789,192.168.0.33:6789 /fs
+ceph-fuse -m <MON_IP_1>:6789,<MON_IP_2>:6789,<MON_IP_3>:6789 /fs
 
-scp -r 192.168.0.61:/etc/ceph /etc
+scp -r <CEPH_NODE>:/etc/ceph /etc
 vim /etc/fstab
-192.168.0.61:6789,192.168.0.62:6789,192.168.0.64:6789:/ /fs fuse.ceph ceph.id=admin,ceph.conf=/etc/ceph/ceph.conf,noatime,_netdev,defaults 0 0
+# <MON_IP_1>:6789,<MON_IP_2>:6789,<MON_IP_3>:6789:/ /fs fuse.ceph ceph.id=admin,ceph.conf=/etc/ceph/ceph.conf,noatime,_netdev,defaults 0 0
 ```
 
-```
+```bash
 ceph fs authorize *file_system_name* client.*client_name* /*specified_directory* rw
 
 ceph fs authorize fs client.fs / rw
@@ -309,22 +321,24 @@ ceph fs authorize fs client.fs /yani rw
 mount -t ceph :/yani /fs -o name=fs,secret="${CEPH_CLIENT_KEY:?请提供客户端密钥}"
 ```
 
-```
-使用 linux kernel
+```bash
+# 使用 linux kernel
 
-ssh 192.168.0.61 "ceph-authtool -p /etc/ceph/ceph.client.admin.keyring" > admin.key
+ssh <CEPH_NODE> "ceph-authtool -p /etc/ceph/ceph.client.admin.keyring" > admin.key
 
-mount -t ceph 192.168.0.61:6789,192.168.0.62:6789,192.168.0.64:6789:/ /fs -o name=admin,secret=AQDXXXXX==
-#mount -t ceph :/ /fs -o name=admin,secret=AQDXXXXX==
-#mount -t ceph 192.168.0.61:6789,192.168.0.62:6789,192.168.0.64:6789:/ /fs -o name=admin,secretfile=admin.key
+mount -t ceph <MON_IP_1>:6789,<MON_IP_2>:6789,<MON_IP_3>:6789:/ /fs -o name=admin,secret="${CEPH_CLIENT_KEY:?请提供客户端密钥}"
+#mount -t ceph :/ /fs -o name=admin,secret=<CEPH_CLIENT_KEY>
+#mount -t ceph <MON_IP_1>:6789,<MON_IP_2>:6789,<MON_IP_3>:6789:/ /fs -o name=admin,secretfile=admin.key
 vim /etc/fstab
-192.168.0.61:6789,192.168.0.62:6789,192.168.0.64:6789:/ /fs ceph name=admin,secret=AQDXXXXX==,noatime,_netdev,defaults 0 0
-#:/ /fs ceph name=admin,secret=AQDXXXXX==,noatime,_netdev,defaults 0 0
+# <MON_IP_1>:6789,<MON_IP_2>:6789,<MON_IP_3>:6789:/ /fs ceph name=admin,secret=<CEPH_CLIENT_KEY>,noatime,_netdev,defaults 0 0
+# :/ /fs ceph name=admin,secret=<CEPH_CLIENT_KEY>,noatime,_netdev,defaults 0 0
 ```
 
 #### 6.使用 rbd
 
-```
+以下为操作记录，含命令、输出与说明：
+
+```text
 1、创建 rbd
 ceph osd pool create rbd
 rbd pool init rbd
@@ -412,7 +426,7 @@ rbd children rbd/test@mysnap
 rbd flatten rbd/test1
 ```
 
-```
+```text
 rbd create       创建块设备映像
 rbd ls           列出 rbd 存储池中的块设备
 rbd info         查看块设备信息
@@ -427,7 +441,7 @@ rbd import /tmp/test rbd/test --image-format 2    导入rbd镜像
 
 #### 7.性能测试
 
-```
+```bash
 rados bench -p $poolname 60 write  [ --no-cleanup ]  #测试写性能，不删除写入的数据用来测试读取性能
 rados bench -p $poolname 60 [ seq | rand ]  #测试读取性能
 rados -p $poolname cleanup #清理测试写性能时写入的数据
@@ -435,34 +449,33 @@ rados -p $poolname cleanup #清理测试写性能时写入的数据
 
 #### 8.其他
 
-```
-创建 pool
+```bash
+# 创建 pool
 ceph osd pool create test_metadata 32 32
 
-重新设置权重
+# 重新设置权重
 ceph osd crush reweight osd.3 3.3
 ceph osd reweight osd.4 0.3
 ceph osd crush tree --show-shadow
 
-获取 osdmap
+# 获取 osdmap
 ceph osd dump
 ceph osd getmap -o osds.map
 osdmaptool --print osds.map
 
-获取 monmap
+# 获取 monmap
 ceph mon dump
 ceph mon getmap -o monmap.map
 monmaptool --print monmap.map
 
-获取 crushmap
+# 获取 crushmap
 ceph osd getcrushmap -o crushmap.dump
 crushtool -d crushmap.dump -o crushmap.txt
 
 crushtool -c crushmap.txt -o crushmap.done
 ceph osd setcrushmap -i crushmap.done
 
-新创建的 osd 不会自动加入 crushmap
-osd crush update on start = false
+# 新创建的 osd 不会自动加入 crushmap（ceph.conf 设置 osd crush update on start = false）
 
 ceph osd lspools
 rbd ls -l
@@ -475,60 +488,61 @@ ceph mds stat
 
 ### 2、ceph deploy
 
+> ceph-deploy 已停止维护（官方转向 cephadm），以下为 jewel 时期的记录；apt-key 与 python2.7 路径仅适用于旧系统。
+
 #### 1、添加release.key
-```
+```bash
 apt-get update && apt-get -y upgrade
 
 wget -q -O- 'https://download.ceph.com/keys/autobuild.asc' | apt-key add -
 ```
 #### 2、查看当前系统的发行版本信息
-```
+```bash
 lsb_release -sc
 ```
 #### 3、添加Ceph软件包源，用Ceph稳定版（如cuttlefish、dumpling、emperor、firefly、hammer、jewel等）替换掉jewel
-```
+```bash
 echo deb http://mirrors.aliyun.com/ceph/debian-jewel/ $(lsb_release -sc) main | tee /etc/apt/sources.list.d/ceph.list
 
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E84AC2C0460F3994
 ```
 #### 4、更新源仓库并安装Ceph
-```
+```bash
 apt-get update && apt-get -y install ceph-deploy
 ```
 #### 5、将ceph deploy源换为国内源
-```
+```bash
 vim /usr/lib/python2.7/dist-packages/ceph_deploy/hosts/debian/install.py
 
-sed -i 's/{protocol}:\/\/download.ceph.com/http:\/\/mirrors.aliyun.com\/ceph/g' /usr/lib/python2.7/dist-packages/ceph_deploy/hosts/debian/install.py
 sed -i 's/{protocol}:\/\/download.ceph.com/http:\/\/mirrors.aliyun.com\/ceph/g' /usr/lib/python2.7/dist-packages/ceph_deploy/hosts/debian/install.py
 sed -i 's/download.ceph.com/mirrors.tuna.tsinghua.edu.cn\/ceph/g' /usr/lib/python2.7/dist-packages/ceph_deploy/util/constants.py
 ```
 #### 6、安装NTP（以免因时钟漂移导致故障）
-```
+```bash
 apt-get -y install ntp
 ```
 #### 7、安装 SSH 服务器
-```
+```bash
 apt-get -y install openssh-server
 ```
 #### 8、配置hosts
-```
+```bash
 echo "
-172.18.20.181 ceph-node1
-172.18.20.182 ceph-node2
-172.18.20.183 ceph-node3" | tee >> /etc/hosts
+<NODE_IP_1> ceph-node1
+<NODE_IP_2> ceph-node2
+<NODE_IP_3> ceph-node3" | tee >> /etc/hosts
 ```
 #### 9、创建部署 CEPH 的用户（可不用）
-```
-1、在各 Ceph 节点创建新用户。
+```bash
+# 1、在各 Ceph 节点创建新用户。
 useradd -d /home/myCeph -m myCeph
 passwd myCeph
-2、确保各 Ceph 节点上新创建的用户都有 sudo 权限。
+# 2、确保各 Ceph 节点上新创建的用户都有 sudo 权限。
 echo "myCeph ALL = (root) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/myCeph
 chmod 0440 /etc/sudoers.d/myCeph
 ```
 #### 10、允许无密码 SSH 登录
-```
+```text
 1、生成 SSH 密钥对，但不要用 sudo 或 root 用户。提示 “Enter passphrase” 时，直接回车，口令即为空：
 ssh-keygen
 2、把公钥拷贝到各 Ceph 节点，把下列命令中的 myCeph 替换成前面创建部署 Ceph 的用户里的用户名。
@@ -542,21 +556,21 @@ Host node1
 ssh-copy-id ceph-node1
 ```
 #### 11、安装Ceph
-```
+```bash
 ceph-deploy install controller compute{2,3,4,5,6,7,8}
 ```
 #### 12、创建集群
-```
+```bash
 ceph-deploy new controller compute{2,3,4,5}
 ```
 #### 13、修改配置文件 ，把下面这行加入 [global] 段：
-```
+```bash
 echo "osd crush chooseleaf type = 0" >> ceph.conf
         echo "osd pool default size = 1" >> ceph.conf
         echo "osd journal size = 100" >> ceph.conf
 ```
 #### 14、配置初始monitor(s)、并收集所有秘钥：
-```
+```bash
 #ceph-deploy mon create-initial
 
 ceph-deploy mon create controller compute{2,3,4,5}
@@ -564,40 +578,40 @@ ceph-deploy mon create controller compute{2,3,4,5}
 ceph-deploy gatherkeys controller compute{2,3,4,5}
 ```
 #### 15、擦净磁盘
-```
+```bash
 ceph-deploy disk zap controller:sd{b,c,d,e} compute2:sd{b,c,d} compute{3,4,5,6,7,8}:sd{b,c,d,e}
 ```
 #### 16、准备磁盘
-```
+```bash
 ceph-deploy osd prepare controller:sd{b,c,d,e} compute2:sd{b,c,d} compute{3,4,5,6,7,8}:sd{b,c,d,e}
 
 ceph-deploy osd prepare ceph-node1:xvdb ceph-node1:xvdc ceph-node1:xvde ceph-node2:xvdb ceph-node2:xvdc ceph-node2:xvde ceph-node3:xvdb ceph-node3:xvdc ceph-node3:xvde
 ```
 #### 17、激活磁盘
-```
+```bash
 ceph-deploy osd activate controller:sd{b1,c1,d1,e1} compute2:sd{b1,c1,d1} compute{3,4,5,6,7,8}:sd{b1,c1,d1,e1}
 ```
 #### 18、复制
 
 复制配置文件到所有节点，用ceph-deploy 把配置文件和 admin 密钥拷贝到管理节点和 Ceph 节点，这样每次执行 Ceph 命令行时就无需指定 monitor 地址和 ceph.client.admin.keyring 了。
 
-```
+```bash
 ceph-deploy admin node1
 
 ceph-deploy --overwrite-conf admin ceph-node1 ceph-node2 ceph-node3
 ```
 #### 19、确保你对 ceph.client.admin.keyring 有正确的操作权限。
-```
+```bash
 chmod +r /etc/ceph/ceph.client.admin.keyring
 ```
 #### 20、检查集群的健康状况
-```
+```bash
 ceph health
 ceph -s
 ceph osd tree 
 ```
 #### 21、清除部署
-```
+```bash
 ceph-deploy purge ceph-node1 ceph-node2 ceph-node3
 ceph-deploy purgedata ceph-node1 ceph-node2 ceph-node3
 ceph-deploy forgetkeys
@@ -605,29 +619,34 @@ ceph-deploy forgetkeys
 ceph osd pool delete rbd rbd --yes-i-really-really-mean-it
 ```
 #### 22、修改crushmap
-```
-1、获得 crush map，获得默认 crushmap (加密)
+
+详见 [Ceph CRUSH Map 与数据分布](crushmap.md)。
+
+```bash
+# 1、获得 crush map，获得默认 crushmap (二进制)
 ceph osd getcrushmap -o crushmap.dump
-2、转换 crushmap 格式 (加密 -> 明文格式)
+# 2、转换 crushmap 格式 (二进制 -> 文本格式)
 crushtool -d crushmap.dump -o crushmap.txt
-3、转换 crushmap 格式(明文 -> 加密格式)
+# 3、转换 crushmap 格式(文本 -> 二进制格式)
 crushtool -c crushmap.txt -o crushmap.done
-4、重新使用新 crushmap
+# 4、重新使用新 crushmap
 ceph osd setcrushmap -i crushmap.done
 ```
 #### 23、修改osd权重
 
-```
+```bash
 ceph osd crush reweight osd.1 1
 ```
 
 ## 三、使用
 
-### 1、将ceph配置文openstack的后端配置
+### 1、将 Ceph 配置为 OpenStack 的后端
+
+OpenStack 侧的 Ceph 接入与运维（客户端 caps、noout 处理、外部 Ceph 准备等）见 [OpenStack FAQ](../openstack/openstack_faq.md) 与 [Kolla 部署](../openstack/kolla_deploy.md)。
 
 1、创建pool，初始化pool。
 
-```
+```bash
 ceph osd pool create volumes 128
 ceph osd pool create images 128
 ceph osd pool create backups 128
@@ -641,21 +660,21 @@ rbd pool init vms
 
 2、在glance-api节点安装以下包。
 
-```
+```bash
 apt-get -y install python-rbd
 yum -y install python-rbd
 ```
 
 3、在nova-compute, cinder-backup,cinder-volume安装以下包。
 
-```
+```bash
 apt-get -y install ceph-common
 yum -y install ceph-common
 ```
 
 4、如果开启了 cephx authentication, 需要为nova、cinder、glance创建新用户。
 
-```
+```bash
 #ceph auth get-or-create client.glance mon 'allow r' osd 'allow class-read object_prefix rbd_children, allow rwx pool=images, allow rwx pool=images.cache'
 
 ceph auth get-or-create client.glance mon 'profile rbd' osd 'profile rbd pool=images'
@@ -667,7 +686,7 @@ ceph auth get-or-create client.cinder-backup mon 'profile rbd' osd 'profile rbd 
 
 5、为相应节点的client.cinder, client.glance, client.cinder-backup添加keyrings，改变它们的所有权。
 
-```
+```bash
 ceph auth get-or-create client.glance | ssh {your-glance-api-server} tee /etc/ceph/ceph.client.glance.keyring
 ssh {your-glance-api-server} chown glance:glance /etc/ceph/ceph.client.glance.keyring
 ceph auth get-or-create client.cinder | ssh {your-volume-server} tee /etc/ceph/ceph.client.cinder.keyring
@@ -678,19 +697,19 @@ ssh {your-cinder-backup-server} chown cinder:cinder /etc/ceph/ceph.client.cinder
 
 6、运行了nova-compute的节点需要keyring文件。
 
-```
+```bash
 ceph auth get-or-create client.cinder | ssh {your-nova-compute-server} tee /etc/ceph/ceph.client.cinder.keyring
 ```
 
 7、需要将client.cinder用户的秘钥配置到libvirt中，libvirt进程从cinder挂载块设备时，需要有权限访问ceph集群。获取并拷贝一个临时的secret key到所有运行的nova-compute节点。
 
-```
+```bash
 ceph auth get-key client.cinder | ssh {your-compute-node} tee client.cinder.key
 ```
 
 8、然后，在compute节点，添加secret key到libvirt，再删除临时的secret key。
 
-```
+```text
 # 保存uuid，后面会用到
 uuidgen
 457eb676-33da-42ec-9a8c-9293d545c337
@@ -711,7 +730,7 @@ virsh secret-set-value --secret 457eb676-33da-42ec-9a8c-9293d545c337 --base64 $(
 
 9、修改glance-api.conf。
 
-```
+```bash
 [glance_store]
 stores = rbd
 default_store = rbd
@@ -730,7 +749,7 @@ flavor = keystone
 
 10、修改cinder.conf。
 
-```
+```bash
 [DEFAULT]
 ...
 enabled_backends = ceph
@@ -761,7 +780,7 @@ rbd_secret_uuid = 457eb676-33da-42ec-9a8c-9293d545c337
 
 11、配置nova.conf将nova挂载到ceph rbd块设备。
 
-```
+```bash
 [libvirt]
 ...
 images_type = rbd
@@ -774,7 +793,7 @@ disk_cachemodes="network=writeback"
 
 12、重启服务
 
-```
+```bash
 glance-control api restart
 service nova-compute restart
 service cinder-volume restart
@@ -788,18 +807,18 @@ service openstack-cinder-backup restart
 
 13、使用块设备
 
-```
+```bash
 cinder create --image-id {id of image} --display-name {name of volume} {size of volume}
 
 qemu-img convert -f {source-format} -O {output-format} {source-filename} {output-filename}
 qemu-img convert -f qcow2 -O raw precise-cloudimg.img precise-cloudimg.raw
 ```
 
-### 2、使用glance task-create上传镜像并将格式转为raw。
+### 2、使用 glance task-create 上传镜像并将格式转为 raw
 
 1、编辑glance-api.conf。
 
-```
+```bash
 [task]
 task_executor = taskflow
 work_dir=/tmp
@@ -812,7 +831,7 @@ conversion_format=raw
 
 2、重启服务
 
-```
+```bash
 glance-control api restart
 
 service openstack-glance-api restart
@@ -820,23 +839,13 @@ service openstack-glance-api restart
 
 3、上传镜像
 
-```
-glance task-create --type import --input '{"import_from_format": "qcow2", "import_from": "http://172.18.20.160/cirros-0.3.4-x86_64-disk.img", "image_properties": {"name": "cirros-RAW", "disk_format": "qcow2", "container_format": "bare"}}'
-```
-
-4.移除osd。
-
-```
-ceph osd tree
-ceph osd out osd.0
-ceph osd crush rm osd.0
-ceph auth del osd.0
-ceph osd rm osd.0
+```bash
+glance task-create --type import --input '{"import_from_format": "qcow2", "import_from": "http://<IMAGE_SERVER_IP>/cirros-0.3.4-x86_64-disk.img", "image_properties": {"name": "cirros-RAW", "disk_format": "qcow2", "container_format": "bare"}}'
 ```
 
 ### 3、添加mon，移除mon
 
-```
+```bash
 ceph-deploy install ctrl
 ceph-deploy mon create ctrl 
 ceph-deploy mon add ctrl
@@ -853,89 +862,89 @@ ceph-deploy gatherkeys comp-1
 
 1、查看 ceph 状态
 
-```
+```bash
 ceph -s
 ```
 
 2、启用 dashboard
 
-```
+```bash
 ceph mgr module enable dashboard
 ```
 
 3、生成并安装一个自签名证书
 
-```
+```bash
 ceph dashboard create-self-signed-cert
 ```
 
 4、配置服务地址、端口，默认的端口是8443
 
-```
-ceph config set mgr mgr/dashboard/server_addr 192.168.0.127
+```bash
+ceph config set mgr mgr/dashboard/server_addr <MGR_IP>
 ceph config set mgr mgr/dashboard/server_port 8443
 ceph mgr services
 ```
 
 5、创建一个用户、密码
 
-```
-ceph dashboard set-login-credentials admin admin
+```bash
+ceph dashboard set-login-credentials admin <DASHBOARD_PASSWORD>
 ```
 
 6、重启 mgr
 
-```
+```bash
 systemctl restart ceph-mgr@node1
 ```
 
-#### 7、访问
+7、访问
 
-```
-https://192.168.0.127:8443
+```text
+https://<MGR_IP>:8443
 ```
 
 ### 5、kolla 中ceph相关
 
-```
+```bash
 parted /dev/xvdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1
 
-修改globalsl.yaml
-enable_ceph: "yes"
-ceph_enable_cache: "yes"
-ceph_cache_mode: "writeback"
+# 修改 globals.yml：
+# enable_ceph: "yes"
+# ceph_enable_cache: "yes"
+# ceph_cache_mode: "writeback"
 
-2个240 固态(一个做journal，一个做cache)
+# 2个240 固态(一个做journal，一个做cache)
 
-【cache】
+# 【cache】
 parted /dev/xvdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_CACHE_BOOTSTRAP 1 -1
 
-【journal】
+# 【journal】
 parted /dev/xvdd \
 -s mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB_J 0% 5G \
 -s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 5G 10G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 10G 15G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 15G 20G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 20G 25G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 25G 30G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 30G 35G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 35G 40G \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 40G 45G
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDD_J 10G 15G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDE_J 15G 20G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDF_J 20G 25G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDG_J 25G 30G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDH_J 30G 35G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDI_J 35G 40G \
+-s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDJ_J 40G 45G
 
-9个2T SATA
+# 9个2T SATA
 
 parted /dev/vdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB 1 -1
 parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
+parted /dev/vdd -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDD 1 -1
+parted /dev/vde -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDE 1 -1
+parted /dev/vdf -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDF 1 -1
+parted /dev/vdg -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDG 1 -1
+parted /dev/vdh -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDH 1 -1
+parted /dev/vdi -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDI 1 -1
+parted /dev/vdj -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDJ 1 -1
 ```
 
-8、pg状态表
+### 6、PG 状态表
 
 | **状态**           | **描述**                                                     |
 | ------------------ | ------------------------------------------------------------ |
@@ -950,8 +959,8 @@ parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
 | Deep               | Ceph 正在检查PG数据和checksums的一致性。  *PG**正在或者即将进行对象一致性扫描清洗* |
 | Degraded           | PG中的一些对象还没有被复制到规定的份数。  *降级状态。**Peering**完成后，**PG**检测到任意一个**PG**实例存在不一致**(**需要被同步**/**修复**)**的对象，或者当前**ActingSet* *小于存储池副本数* |
 | Down               | 一个包含必备数据的副本离线，所以PG也离线了  *Peering**过程中，**PG**检测到某个不能被跳过的**Interval**中**(**例如该**Interval**期间，**PG**完成了**Peering**，并且成功切换至**Active**状态，从而有可能正常处理了来自客户端的读写请求**),**当前剩余在线的**OSD**不足以完成数据修复* |
-| Incomplete         | Ceph 探测到某一PG可能丢失了写入信息，或者没有健康的副本。如果你看到了这个状态，尝试启动有可能包含所需信息的失败OSD，  如果是erasure coded  pool的话，临时调整一下`min_size`也可能完成恢复  *Peering**过程中，* *由于* *a.* *无非选出权威日志* *b.* *通过**choose_acting**选出的**Acting Set**后续不足以完成数据修复，导致**Peering**无非正常完成* |
-| Inconsistent       | Ceph检测到PG中对象的一份或多份数据不一致（比如对象大学不一直，或者恢复成功后对象依然没有等）  *不一致态。集群清理和深度清理后检测到**PG**中的对象在副本存在不一致，例如对象的文件大小不一致或**Recovery**结束后一个对象的副本丢失* |
+| Incomplete         | Ceph 探测到某一PG可能丢失了写入信息，或者没有健康的副本。如果你看到了这个状态，尝试启动有可能包含所需信息的失败OSD，  如果是erasure coded  pool的话，临时调整一下`min_size`也可能完成恢复  *Peering**过程中，* *由于* *a.* *无法选出权威日志* *b.* *通过**choose_acting**选出的**Acting Set**后续不足以完成数据修复，导致**Peering**无法正常完成* |
+| Inconsistent       | Ceph检测到PG中对象的一份或多份数据不一致（比如对象大小不一致，或者恢复成功后对象依然缺失等）  *不一致态。集群清理和深度清理后检测到**PG**中的对象在副本存在不一致，例如对象的文件大小不一致或**Recovery**结束后一个对象的副本丢失* |
 | Peered             | PG已互联，但是不能向客户端提供服务，因为其副本数没达到本存储池的配置值（ min_size 参数）。  在此状态下恢复会进行，所以此PG最终能达到 min_size 。  Peering已经完成，但是PG当前ActingSet规模小于存储池规定的最小副本数(min_size) |
 | Peering            | PG正在互联过程中。正在同步态。PG正在执行同步处理。  类似Raft的Leader选举，使一个PG内的OSD达成一致，不涉及数据迁移等操作。 |
 | Recovering         | 正在恢复态。集群正在执行迁移或同步对象和他们的副本           |
@@ -971,18 +980,23 @@ parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
 | forced_recovery    | 用户指定的PG高优先级恢复                                     |
 | *forced_backfill*  | 用户指定的高优先级backfill                                   |
 
-### 6、参数调优
+### 7、参数调优
 
-```
+```bash
 ceph -s
+```
+
+```text
   cluster:                                                                                                                       
     id:     79d60ec1-cece-464e-9d2c-37ed3581a3dd                                                                                 
     health: HEALTH_ERR                                                                                                           
             1 scrub errors                                                                                                       
             Possible data damage: 1 pg inconsistent
+```
 
+```bash
 ceph health detail
-ceph healthrepair 14.1a
+ceph pg repair 14.1a
 
 #保留一段时间以来的访问记录，这样 Ceph 就能判断一客户端在一段时间内访问了某对象一次、还是多次（存活期与热度）。
 #为缓存存储池保留的命中集数量
@@ -1011,7 +1025,9 @@ ceph osd pool set vms.cache cache_min_flush_age 600
 
 #达到此时间（单位为秒）时，缓存代理就把某些对象从缓存存储池赶出
 ceph osd pool set vms.cache cache_min_evict_age 1800
+```
 
+```text
 hit_set_count
 描述:    为缓存存储池保留的命中集数量。此值越高， ceph-osd 守护进程消耗的内存越多。
 类型:    整数
@@ -1021,7 +1037,9 @@ hit_set_period
 描述:    为缓存存储池保留的命中集有效期。此值越高， ceph-osd 消耗的内存越多。
 类型:    整数
 实例:    3600 1hr
+```
 
+```bash
 ceph osd pool set vms-cache hit_set_count 1
 ceph osd pool set vms-cache hit_set_period 3600
 ceph osd pool set vms-cache cache_target_dirty_ratio 0.4
@@ -1077,7 +1095,9 @@ ceph osd pool set gnocchi-cache cache_min_evict_age 1800
 
 1、日志盘bug
 
-```
+> ceph-disk 已废弃，新版使用 ceph-volume；以下为旧版记录。
+
+```bash
 ceph-disk list
 
 vim /usr/lib/python2.7/dist-packages/ceph_disk/main.py
@@ -1088,30 +1108,29 @@ sgdisk --typecode=1:45b0969e-9b03-4f30-b4c6-b4b80ceff106 -- /dev/ssd
 
 chown -R ceph:ceph /dev/nvme0n1p2
 
+# parted 交互操作
 parted /dev/sdg
-mklabel        GPT
-
-mkpart cache xfs 0G 380G
-mkpart sdb_journal xfs 380G 385G
+# mklabel GPT
+# mkpart cache xfs 0G 380G
+# mkpart sdb_journal xfs 380G 385G
 ```
 
 2、NO_PUBKEY E84AC2C0460F3994
 
-```
+```bash
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E84AC2C0460F3994
 ```
 
 3、** ERROR: error creating empty object store in /var/lib/ceph/tmp/mnt.blV9DA: (13) Permission denied
 
-```
-将ceph集群需要使用的所有磁盘权限，所属用户、用户组改给ceph
- 
+```bash
+# 将ceph集群需要使用的所有磁盘权限，所属用户、用户组改给ceph
 chown ceph:ceph /dev/xvdb
 ```
 
 4、clock skew detected on mon.ceph-node2, mon.ceph-node3  Monitor clock skew detected 
 
-```
+```bash
 /etc/init.d/ntpd stop
 
 service chrony stop
@@ -1121,7 +1140,7 @@ service chrony start
 
 5、 OSD_SCRUB_ERRORS: 1 scrub errors；PG_DAMAGED: Possible data damage: 1 pg inconsistent
 
-```
+```bash
 docker exec ceph_mon sh -c 'for i in "`ceph health detail|grep -vE \"(PG_DAMAGED|HEALTH_ERR|OSD_SCRUB_ERRORS)\"|awk \"{print $2}\"`";do ceph pg repair $i ;done'
 
 for i in `ceph health  detail|grep 'active+clean+inconsistent'|awk '{print $2}'`;do ceph pg repair $i ;done
@@ -1130,7 +1149,7 @@ ceph -s
 
 6、往下刷缓存
 
-```
+```bash
 rados -p images-cache cache-flush-evict-all
 rados -p volumes-cache cache-flush-evict-all
 rados -p backups-cache cache-flush-evict-all
@@ -1140,13 +1159,13 @@ rados -p gnocchi-cache cache-flush-evict-all
 
 7、application not enabled on 1 pool(s)
 
-```
+```bash
 ceph osd pool application enable k8s rbd
 ```
 
 8、手动刷新 ceph-cache
 
-```
+```bash
 rados -p cache cache-flush-evict-all
 ```
 
@@ -1154,7 +1173,7 @@ rados -p cache cache-flush-evict-all
 
 > rbd: image foo: image uses unsupported features: 0x38
 
-```
+```text
 rbd info foo
 
 rbd image 'foo':
@@ -1172,13 +1191,13 @@ deep-flatten: 支持快照扁平化操作
 journaling: 支持记录 IO 操作（依赖独占锁）
 ```
 
-```
+```bash
 rbd feature disable foo exclusive-lock, object-map, fast-diff, deep-flatten
 ```
 
 10、源
 
-```
+```bash
 echo "deb https://download.ceph.com/debian-octopus/ bionic main" > /etc/apt/sources.list.d/ceph.list
 apt-key adv --keyserver keyserver.ubuntu.com --recv-keys E84AC2C0460F3994
 apt update
@@ -1189,7 +1208,7 @@ apt install ceph-common
 
 > Server
 
-```
+```text
 server 0.centos.pool.ntp.org iburst
 server 1.centos.pool.ntp.org iburst
 server 2.centos.pool.ntp.org iburst
@@ -1205,8 +1224,8 @@ makestep 1.0 3
 rtcsync
 
 # Allow NTP client access from local network.
-allow 192.168.0.0/16
-allow 10.0.0.0/24
+allow 192.0.2.0/24
+allow 198.51.100.0/24
 
 # 如果不需要其他机器访问该客户端的 NTP 服务，可以禁用访问
 # deny all
@@ -1216,8 +1235,8 @@ logdir /var/log/chrony
 
 > Client
 
-```
-server 10.0.0.1 iburst
+```text
+server <NTP_SERVER_IP> iburst
 driftfile /var/lib/chrony/drift
 makestep 1.0 3
 rtcsync
@@ -1226,9 +1245,11 @@ logdir /var/log/chrony
 
 > 验证
 
-```
+```bash
 chronyc sources -v
+```
 
+```text
 210 Number of sources = 1
   .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
  / .- Source state '*' = current synced, '+' = combined, '-' = not combined,
@@ -1239,14 +1260,14 @@ chronyc sources -v
 ||                               |     .--|----.  |  (time offset)
 MS Name/IP address         Stratum Poll Reach LastRx Last sample
 ===============================================================================
-^* 10.0.0.1                    2   6   377    32   -10us[  -15us] +/-  100ms
+^* <NTP_SERVER_IP>              2   6   377    32   -10us[  -15us] +/-  100ms
 ```
 
-> `^*` 表示已成功与 `10.0.31.13` 同步。
+> `^*` 表示已成功与 `<NTP_SERVER_IP>` 同步。
 >
 > `Reach` 的值为 `377` 表示与服务器的通信良好。
 
-```
+```bash
 # 检查当前时间差
 chronyc tracking
 # 强制同步时间源
@@ -1256,39 +1277,37 @@ timedatectl
 
 > 适用于一次性手动时间同步，非持续服务
 
-```
+```bash
 ntpdate ntp8.flashdance.cx
 ```
 
 12、ceph在容器启动前先启动
 
-```
-需要在每个节点的 service 中添加 docker.service，等 docker 先启动
+```bash
+# 需要在每个节点的 service 中添加 docker.service，等 docker 先启动
 
 vim /etc/systemd/system/ceph-de9c839a-bd3e-11eb-aefc-377d8c7eac71@.service
-...
-After=network-online.target local-fs.target time-sync.target docker.service
-Wants=network-online.target local-fs.target time-sync.target docker.service
-...
+# After=network-online.target local-fs.target time-sync.target docker.service
+# Wants=network-online.target local-fs.target time-sync.target docker.service
 ```
 
 13、Possible data damage: 1 pg inconsistent
 
-> 不一致性校验失败，数据不一致性（inconsisitent）指对象的大小不正确，恢复结束后某副本出现了对象丢失的情况，数据不一致会导致清理失败（scrub error）。Ceph在存储过程中，由于特殊原因，可能遇到对象信息大小和物理磁盘上实际数据大小不一致的情况，也会导致清理失败。
+> 不一致性校验失败，数据不一致性（inconsistent）指对象的大小不正确，恢复结束后某副本出现了对象丢失的情况，数据不一致会导致清理失败（scrub error）。Ceph在存储过程中，由于特殊原因，可能遇到对象信息大小和物理磁盘上实际数据大小不一致的情况，也会导致清理失败。
 
 (1)停止osd
 
 >  先查看所要恢复pg
 
-```
+```bash
 ceph health detail
 ```
 
-```
+```bash
 ceph pg repair 4.3f
 ```
 
-```
+```bash
 systemctl stop ceph-de9c839a-bd3e-11eb-aefc-377d8c7eac71@osd.14.service
 ```
 
@@ -1296,28 +1315,28 @@ systemctl stop ceph-de9c839a-bd3e-11eb-aefc-377d8c7eac71@osd.14.service
 
 > 需将相应数据复制进容器
 
-```
+```bash
 docker cp /etc/ceph b951114a1b9d:/etc
 docker cp /var/lib/ceph/de9c839a-bd3e-11eb-aefc-377d8c7eac71/osd.14/ b951114a1b9d:/var/lib/ceph/osd/ceph-14/
 docker exec -it b951114a1b9d bash
 ```
 
-```
+```bash
 ceph-osd -i 14 --flush-journal
 ```
 
 (3)启动osd
 
-```
+```bash
 systemctl start ceph-de9c839a-bd3e-11eb-aefc-377d8c7eac71@osd.14.service
 ```
 
 (4)修复
 
-```
+```bash
 ceph health detail
 ```
 
-```
+```bash
 ceph pg repair 4.3f
 ```

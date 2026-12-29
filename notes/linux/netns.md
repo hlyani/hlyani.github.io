@@ -4,7 +4,7 @@
 
 ## 1、基本命令
 
-```
+```bash
 ip netns list
 ip netns add test1
 ip netns delete test1
@@ -21,7 +21,7 @@ ip netns exec test2 ip link set dev veth-test2 up
 
 ## 2、示例
 
-```
+```bash
 # 创建test1,test2
 ip netns add test1
 ip netns add test2

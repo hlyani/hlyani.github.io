@@ -4,15 +4,15 @@
 
 ## 1、查看虚拟机基本信息
 
-```
-openstack server list --all-project|grep hl_cirros
+```text
+openstack server list --all-projects|grep hl_cirros
 
-bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G/1核/1GB |
+bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.0.2.7|| 1G/1核/1GB |
 ```
 
 ## 2、查看虚拟机详情
 
-```
+```text
 openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 
 +-------------------------------------+----------------------------------------------------------+
@@ -30,7 +30,7 @@ openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 | OS-SRV-USG:terminated_at            | None                                                     |
 | accessIPv4                          |                                                          |
 | accessIPv6                          |                                                          |
-| addresses                           | hl=192.168.10.7                                          |
+| addresses                           | hl=192.0.2.7                                             |
 | config_drive                        |                                                          |
 | created                             | 2019-01-10T13:40:20Z                                     |
 | flavor                              | 1G/1核/1GB (03ee3258-8e54-4b4f-ba58-86250b98bbb4)        |
@@ -53,15 +53,15 @@ openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 
 ## 3、查看磁盘信息
 
-```
-openstack volume list --all-project|grep hl_cirros
+```text
+openstack volume list --all-projects|grep hl_cirros
 
 |7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b|hl_cirros|in-use|1|Attached to bf8f03d1-5e96-4f63-8348-5e703d2c8c01 on /dev/vdb|
 ```
 
 ## 4、查看磁盘详情
 
-```
+```text
 openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 
 +--------------------------------+------------------------------------------------------------------------------------------+
@@ -95,7 +95,7 @@ openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 | user_id                        | 8cf334fc34814d62acdaef2a7a862654     
 ```
 
-```
+```text
 openstack volume show b0db72fd-2440-4aba-bbf9-d768c966571a
 
 +--------------------------------+-----------------------------------------------------------------------------+
@@ -137,7 +137,7 @@ u'checksum': u'ba3cd24377dde5dfdd58728894004abb',
 
 ## 5、查看ceph存储池
 
-```
+```text
 (ceph-mon)[root@tmp1 opt]# rados lspools
 .rgw.root
 default.rgw.control
@@ -156,13 +156,13 @@ c_bak
 
 ## 6、查看 vms pool
 
-```
+```bash
 rbd -p vms ls
 ```
 
 ## 7、查看 volumes pool
 
-```
+```text
 rbd -p volumes ls|grep b0db72fd-2440-4aba-bbf9-d768c966571a
 volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
@@ -172,7 +172,9 @@ volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 
 ## 8、导出volumes rbd
 
-```
+> 对 in-use 卷直接导出只能得到崩溃一致性数据；条件允许时先关机或暂停业务写入再导出。
+
+```bash
 rbd export  volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a  /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
 rbd export  volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b  /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
@@ -180,7 +182,9 @@ rbd export  volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b  /opt/volume-7b7
 
 ## 9、重新导入volumes rbd
 
-```
+> 在目标平台/目标 Ceph 集群执行导入；同名 image 已存在时会失败，先确认目标池状态。
+
+```bash
 rbd import /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a --image-format 2
 
 rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b --image-format 2
@@ -188,8 +192,11 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
 
 ## 10、查看虚拟机xml配置文件
 
+```bash
+virsh dumpxml instance-000028ae
 ```
-virsh # dumpxml instance-000028ae 
+
+```xml
 <domain type='kvm' id='53'>
   <name>instance-000028ae</name>
   <uuid>bf8f03d1-5e96-4f63-8348-5e703d2c8c01</uuid>
@@ -272,9 +279,9 @@ virsh # dumpxml instance-000028ae
         <secret type='ceph' uuid='3f22f224-7591-4837-aa78-792a5e61eb4d'/>
       </auth>
       <source protocol='rbd' name='volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a'>
-        <host name='192.168.110.1' port='6789'/>
-        <host name='192.168.110.2' port='6789'/>
-        <host name='192.168.110.4' port='6789'/>
+        <host name='198.51.100.1' port='6789'/>
+        <host name='198.51.100.2' port='6789'/>
+        <host name='198.51.100.4' port='6789'/>
       </source>
       <target dev='vda' bus='virtio'/>
       <serial>b0db72fd-2440-4aba-bbf9-d768c966571a</serial>
@@ -282,72 +289,72 @@ virsh # dumpxml instance-000028ae
 
       <address type='pci' domain='0x0000' bus='0x00' slot='0x04' function='0x0'/>
 
-​    </disk>
-​    <disk type='network' device='disk'>
-​      <driver name='qemu' type='raw' cache='writeback' discard='unmap'/>
-​      <auth username='cinder'>
-​        <secret type='ceph' uuid='3f22f224-7591-4837-aa78-792a5e61eb4d'/>
-​      </auth>
-​      <source protocol='rbd' name='volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b'>
-​        <host name='192.168.110.1' port='6789'/>
-​        <host name='192.168.110.2' port='6789'/>
-​        <host name='192.168.110.4' port='6789'/>
-​      </source>
-​      <target dev='vdb' bus='virtio'/>
-​      <serial>7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b</serial>
-​      <alias name='virtio-disk1'/>
+    </disk>
+    <disk type='network' device='disk'>
+      <driver name='qemu' type='raw' cache='writeback' discard='unmap'/>
+      <auth username='cinder'>
+        <secret type='ceph' uuid='3f22f224-7591-4837-aa78-792a5e61eb4d'/>
+      </auth>
+      <source protocol='rbd' name='volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b'>
+        <host name='198.51.100.1' port='6789'/>
+        <host name='198.51.100.2' port='6789'/>
+        <host name='198.51.100.4' port='6789'/>
+      </source>
+      <target dev='vdb' bus='virtio'/>
+      <serial>7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b</serial>
+      <alias name='virtio-disk1'/>
 
       <address type='pci' domain='0x0000' bus='0x00' slot='0x06' function='0x0'/>
 
-​    </disk>
-​    <controller type='usb' index='0' model='piix3-uhci'>
-​      <alias name='usb'/>
+    </disk>
+    <controller type='usb' index='0' model='piix3-uhci'>
+      <alias name='usb'/>
 
       <address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x2'/>
 
-​    </controller>
-​    <controller type='pci' index='0' model='pci-root'>
-​      <alias name='pci.0'/>
-​    </controller>
-​    <interface type='bridge'>
-​      <mac address='fa:16:3e:3e:b0:96'/>
-​      <source bridge='qbrb7ddd311-c0'/>
-​      <target dev='tapb7ddd311-c0'/>
-​      <model type='virtio'/>
-​      <alias name='net0'/>
+    </controller>
+    <controller type='pci' index='0' model='pci-root'>
+      <alias name='pci.0'/>
+    </controller>
+    <interface type='bridge'>
+      <mac address='fa:16:3e:3e:b0:96'/>
+      <source bridge='qbrb7ddd311-c0'/>
+      <target dev='tapb7ddd311-c0'/>
+      <model type='virtio'/>
+      <alias name='net0'/>
 
       <address type='pci' domain='0x0000' bus='0x00' slot='0x03' function='0x0'/>
 
-​    </interface>
-​    <serial type='pty'>
-​      <source path='/dev/pts/8'/>
-​      <log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/>
-​      <target type='isa-serial' port='0'>
-​        <model name='isa-serial'/>
-​      </target>
-​      <alias name='serial0'/>
-​    </serial>
-​    <console type='pty' tty='/dev/pts/8'>
-​      <source path='/dev/pts/8'/>
-​      <log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/>
-​      <target type='serial' port='0'/>
-​      <alias name='serial0'/>
-​    </console>
-​    <input type='tablet' bus='usb'>
-​      <alias name='input0'/>
+    </interface>
+    <serial type='pty'>
+      <source path='/dev/pts/8'/>
+      <log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/>
+      <target type='isa-serial' port='0'>
+        <model name='isa-serial'/>
+      </target>
+      <alias name='serial0'/>
+    </serial>
+    <console type='pty' tty='/dev/pts/8'>
+      <source path='/dev/pts/8'/>
+      <log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/>
+      <target type='serial' port='0'/>
+      <alias name='serial0'/>
+    </console>
+    <input type='tablet' bus='usb'>
+      <alias name='input0'/>
 
       <address type='usb' bus='0' port='1'/>
 
-​    </input>
-​    <input type='mouse' bus='ps2'>
-​      <alias name='input1'/>
-​    </input>
-​    <input type='keyboard' bus='ps2'>
-​      <alias name='input2'/>
-​    </input>
-​    <graphics type='vnc' port='5906' autoport='yes' listen='192.168.110.1' keymap='en-us'>
-​      <listen type='address' address='192.168.110.1'/>
-​    </graphics>
+    </input>
+    <input type='mouse' bus='ps2'>
+      <alias name='input1'/>
+    </input>
+    <input type='keyboard' bus='ps2'>
+      <alias name='input2'/>
+    </input>
+    <graphics type='vnc' port='5906' autoport='yes' listen='198.51.100.1' keymap='en-us'>
+      <listen type='address' address='198.51.100.1'/>
+    </graphics>
 
     <video>
       <model type='cirrus' vram='16384' heads='1' primary='yes'/>
@@ -355,49 +362,49 @@ virsh # dumpxml instance-000028ae
       <address type='pci' domain='0x0000' bus='0x00' slot='0x02' function='0x0'/>
     </video>
 
-​    <memballoon model='virtio'>
-​      <stats period='10'/>
-​      <alias name='balloon0'/>
+    <memballoon model='virtio'>
+      <stats period='10'/>
+      <alias name='balloon0'/>
 
       <address type='pci' domain='0x0000' bus='0x00' slot='0x05' function='0x0'/>
 
-​    </memballoon>
+    </memballoon>
   </devices>
   <seclabel type='dynamic' model='dac' relabel='yes'>
-​    <label>+42436:+42436</label>
-​    <imagelabel>+42436:+42436</imagelabel>
+    <label>+42436:+42436</label>
+    <imagelabel>+42436:+42436</imagelabel>
   </seclabel>
 </domain>
 ```
 
 ## 11、查看虚拟机网络信息
 
-```
+```text
 openstack network list|grep hl
 | 1221dbf4-fb34-4517-8f2e-738a14070271 | hl      | fd08b9a6-5429-4015-a8ad-02df4c4103b0 |
 ```
 
 ## 12、查看网络子网信息
 
-```
+```text
 openstack subnet list |grep fd08b9a6-5429-4015-a8ad-02df4c4103b0
-| fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.168.10.0/24  |
+| fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.0.2.0/24  |
 ```
 
 ## 13、查看子网详情
 
-```
+```text
 openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
 +-------------------+-----------------------------------------------------+
 | Field             | Value                                               |
 +-------------------+-----------------------------------------------------+
-| allocation_pools  | 192.168.10.2-192.168.10.254                         |
-| cidr              | 192.168.10.0/24                                     |
+| allocation_pools  | 192.0.2.2-192.0.2.254                               |
+| cidr              | 192.0.2.0/24                                        |
 | created_at        | 2019-01-04T03:24:05Z                                |
 | description       |                                                     |
 | dns_nameservers   | 114.114.114.114                                     |
 | enable_dhcp       | True                                                |
-| gateway_ip        | 192.168.10.1                                        |
+| gateway_ip        | 192.0.2.1                                           |
 | host_routes       |                                                     |
 | id                | fd08b9a6-5429-4015-a8ad-02df4c4103b0                |
 | ip_version        | 4                                                   |
@@ -417,7 +424,7 @@ openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
 
 ## 14、查看网络详情
 
-```
+```text
 openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
 
 +---------------------------+--------------------------------------+
@@ -455,27 +462,27 @@ openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
 
 ## 15、创建flavor
 
-```
+```bash
 openstack flavor create --id 0 --vcpus 1 --ram 1024 --disk 1 111
 ```
 
 ## 16、创建安全组
 
-```
+```bash
 openstack security group rule create --proto icmp default
 openstack security group rule create --proto tcp --dst-port 22 default
 ```
 
 ## 17、创建网络
 
-```
+```bash
 openstack network create hl --provider-network-type vxlan
-openstack subnet create hl-subnet --network hl --subnet-range 192.168.10.0/24
+openstack subnet create hl-subnet --network hl --subnet-range 192.0.2.0/24
 openstack network create --external --provider-physical-network physnet1 \
     --provider-network-type flat public1
 openstack subnet create --no-dhcp \
-    --allocation-pool start=192.168.21.120,end=192.168.21.130 --network public1 \
-    --subnet-range 192.168.21.0/24 --gateway 192.168.21.1 public1-subnet
+    --allocation-pool start=203.0.113.120,end=203.0.113.130 --network public1 \
+    --subnet-range 203.0.113.0/24 --gateway 203.0.113.1 public1-subnet
     
 openstack network create --provider-network-type vxlan --share --enable demo-net
 openstack subnet create --subnet-range 10.0.0.0/24 --network demo-net \
@@ -487,15 +494,18 @@ openstack router set --external-gateway public1 demo-router
 
 ## 18、创建虚拟机
 
-```
+```bash
 nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
+nova boot --flavor 03ee3258-8e54-4b4f-ba58-86250b98bbb4 --image 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 --nic auto hl
 ```
+
+> `nova boot` 为旧 CLI，`--nic auto` 表示自动分配项目可用网络。统一 CLI 等价命令：`openstack server create --flavor <flavor> --image <镜像ID> --network <网络ID> hl`。
 
 原问答已不可访问。使用对应版本的 [Nova 管理文档](https://docs.openstack.org/nova/latest/admin/) 核对实例和 libvirt 配置。
 
 ## 19、查看数据库中虚拟机信息
 
-```
+```text
 MariaDB [nova]> select*from block_device_mapping where instance_uuid='a168e661-73d5-4c9b-ba00-7c16557f7fe8';
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 | created_at          | updated_at          | deleted_at | id    | device_name | delete_on_termination | snapshot_id | volume_id | volume_size | no_device | connection_info | instance_uuid                        | deleted | source_type | destination_type | guest_format | device_type | disk_bus | boot_index | image_id                             | tag  | attachment_id | uuid                                 |
@@ -503,12 +513,4 @@ MariaDB [nova]> select*from block_device_mapping where instance_uuid='a168e661-7
 | 2019-01-15 08:23:48 | 2019-01-15 08:23:48 | NULL       | 51874 | /dev/vda    |                     1 | NULL        | NULL      |        NULL |         0 | NULL            | a168e661-73d5-4c9b-ba00-7c16557f7fe8 |       0 | image       | local            | NULL         | disk        | NULL     |          0 | 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 | NULL | NULL          | 2febe1b0-9730-4c4a-9a73-34f9bccffb01 |
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 1 row in set (0.00 sec)
-```
-
-## 20、创建虚拟机
-
-```
-nova boot --flavor 03ee3258-8e54-4b4f-ba58-86250b98bbb4 --image 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 --nic auto hl
-
-nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 ```

@@ -10,7 +10,7 @@
 
 ### 1、helm
 
-```
+```bash
 helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
 helm repo update
 helm pull volcano-sh/volcano
@@ -19,7 +19,7 @@ helm install volcano volcano-sh/volcano -n volcano-system --create-namespace
 
 ### 2、镜像
 
-```
+```text
 volcanosh/vc-controller-manager:v1.9.0
 volcanosh/vc-webhook-manager:v1.9.0
 volcanosh/vc-scheduler:v1.9.0
@@ -27,9 +27,7 @@ volcanosh/vc-scheduler:v1.9.0
 
 ## 二、binpack
 
-> priority，优先调度，逻辑是打分机制，默认打分机制是0-100，根据资源情况使用情况，使用越高，分数越低。
->
-> binpack 刚好相反，资源使用越低，分数越低。这种调度算法能够尽可能减小节点内的碎片，在空闲的机器上为申请了更大资源请求的Pod预留足够的资源空间，使集群下空闲资源得到最大化的利用。LeastRequestedPriority
+> priority 按任务优先级排序调度。节点打分方面，leastrequested（LeastRequestedPriority）资源使用越低分数越高；binpack（MostRequestedPriority）刚好相反，资源使用越高分数越高，尽可能填满已用节点、减小碎片，为申请更大资源请求的 Pod 预留整块空闲节点，使集群空闲资源得到最大化利用。
 
 ### 1、queue
 
@@ -105,8 +103,11 @@ spec:
 
 
 
-```
+```bash
 cat volcano-scheduler-binpack.conf 
+```
+
+```yaml
 actions: "enqueue, allocate, backfill"
 tiers:
 - plugins:
@@ -120,8 +121,11 @@ tiers:
   - name: predicates
 ```
 
-```
+```bash
 cat volcano-scheduler-default.conf 
+```
+
+```yaml
 actions: "enqueue, allocate, backfill"
 tiers:
 - plugins:
@@ -139,43 +143,11 @@ tiers:
   - name: binpack
 ```
 
+gang/predicates/nodeorder/binpack 的组合配置示例见[三.5 插件](#5插件)。
 
+### 2、volcano scheduler
 
-
-
-```
-actions: "enqueue, allocate, backfill"
-tiers:
-- plugins:
-  - name: gang                          # gang插件没有参数，开启即可。 podgroup的minMember依赖于gang插件
-  - name: predicates
-    arguments:
-      predicate.ProportionalEnable: true
-      predicate.resources: nvidia.com/gpu
-      predicate.resources.nvidia.com/gpu.cpu: 8
-      predicate.resources.nvidia.com/gpu.memory: 8
-  - name: nodeorder
-    arguments:
-      leastrequested.weight: 1
-      mostrequested.weight: 0
-      nodeaffinity.weight: 1
-      podaffinity.weight: 1
-      balancedresource.weight: 1
-      tainttoleration.weight: 1
-      imagelocality.weight: 2
-  - plugins:
-    - name: binpack
-      arguments:
-        binpack.weight: 10              # binpack插件的权重（allocate action有许多计算插件，可以把某个插件权重调大，作为主要计算标准）
-        binpack.cpu: 2                  # binpack计算时，cpu所占权重较高
-        binpack.memory: 1               # binpack计算时，mem所占权重较低
-```
-
-
-
-### volcano scheduler
-
-```
+```yaml
 colocation_enable: ''
 default_scheduler_conf:
   actions: 'allocate, backfill, preempt'
@@ -229,7 +201,7 @@ The following options are supported:
 
 ##### 1.binpack
 
-```
+```yaml
 - plugins:
   - name: binpack
     arguments:
@@ -243,7 +215,7 @@ The following options are supported:
 
 ##### 2.conformance
 
-```
+```yaml
 - plugins:
   - name: 'priority'
   - name: 'gang'
@@ -253,7 +225,7 @@ The following options are supported:
 
 ##### 3.lifecycle
 
-```
+```yaml
 - plugins:
   - name: priority
   - name: gang
@@ -269,7 +241,7 @@ The following options are supported:
 
 ##### 4.Gang
 
-```
+```yaml
 - plugins:
   - name: priority
   - name: gang
@@ -280,7 +252,7 @@ The following options are supported:
 
 ##### 5.priority
 
-```
+```yaml
 - plugins:
   - name: priority
   - name: gang
@@ -290,7 +262,7 @@ The following options are supported:
 
 ##### 6.overcommit
 
-```
+```yaml
 - plugins:
   - name: overcommit
     arguments:
@@ -299,7 +271,7 @@ The following options are supported:
 
 ##### 7.drf
 
-```
+```yaml
 - plugins:
   - name: 'drf'
   - name: 'predicates'
@@ -308,7 +280,7 @@ The following options are supported:
 
 ##### 8.predicates
 
-```
+```yaml
 - plugins:
   - name: 'drf'
   - name: 'predicates'
@@ -317,7 +289,7 @@ The following options are supported:
 
 ##### 9.nodeorder
 
-```
+```yaml
 - plugins:
   - name: nodeorder
     arguments:
@@ -350,11 +322,11 @@ metadata:
   name: test
   namespace: default
 spec:
-  minMember: 1               # 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足miniMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。
+  minMember: 1               # 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足minMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。
   minResources:              # minResources表示运行该podgroup所需要的最少资源。当集群可分配资源不满足minResources时，调度器将不会调度任何一个该podgroup内的pod。
     cpu: "3"
     memory: "2048Mi"
-  priorityClassName: high-prority
+  priorityClassName: high-priority
   queue: default             # queue表示该podgroup所属的queue。queue必须提前已创建且状态为open。
 ```
 
@@ -408,7 +380,7 @@ vcjob 对应的下一级资源是 PodGroup。
 
 ### 5.插件
 
-```
+```yaml
 actions: "enqueue, allocate, backfill"
 tiers:
 - plugins:

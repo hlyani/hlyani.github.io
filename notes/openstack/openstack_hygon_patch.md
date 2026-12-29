@@ -14,33 +14,37 @@ Openstack NOVA组件调用Libvirt接口控制虚拟机的生命周期，创建�
 
 ## 二、配置方法
 
-### 1、给nova_compute打补丁，将补丁文件Hygon_OpenStack_Train.patch拷贝到/usr/lib/python2.7/site-packages/nova目录
+### 1、给nova_compute打补丁，进入 nova 源码包目录
 
-```
+原环境为 Kolla 容器部署（Train，CentOS 7 基础镜像，Python 2.7），nova 包在容器内的 venv 路径下；补丁文件为 `Hygon_OpenStack_Train.patch`。非容器部署时对应 `/usr/lib/python2.7/site-packages/nova`。
+
+```bash
 cd /var/lib/kolla/venv/lib/python2.7/site-packages/nova
 ```
 
 ### 2、应用补丁
 
-### [补丁地址](https://github.com/hlyani/openstack_hygon_patch)
+补丁地址：<https://github.com/hlyani/openstack_hygon_patch>
 
-```
+```bash
 git clone https://github.com/hlyani/openstack_hygon_patch.git
 ```
 
-```
+```bash
 patch -p1 < Hygon_OpenStack_Train.patch
 ```
 
-### 3、重新nova-compute服务
+### 3、重启nova-compute服务
 
-```
+```bash
 systemctl restart openstack-nova-compute
 ```
 
+> Kolla 容器部署时在宿主机执行 `docker restart nova_compute`。
+
 ### 4、先查看cpu型号
 
-```
+```text
 # lscpu
 
 Architecture:          x86_64
@@ -75,7 +79,7 @@ Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca 
 
 ### 5、创建新的flavor
 
-```
+```bash
 nova flavor-create 4-8192-40-hygon 1000 8192 40 4
 # win10内核的一个bug，win10对EPYC的支持有问题，hw:cpu_name='EPYC'
 nova flavor-key 4-8192-40-hygon set hw:cpu_name='phenom'
@@ -84,5 +88,7 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_model_id='Hygon C86 7151 16-core Proc
 nova flavor-key 4-8192-40-hygon set hw:cpu_sockets=2
 nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
 ```
+
+> `hw:cpu_name`、`hw:cpu_vendor`、`hw:cpu_model_id` 是该补丁自定义的 extra specs，不是上游 Nova 的标准键，未打补丁的环境设置无效；`hw:cpu_sockets`、`hw:cpu_cores` 是标准键。统一 CLI 等价写法：`openstack flavor create --id 1000 --ram 8192 --disk 40 --vcpus 4 4-8192-40-hygon`，再用 `openstack flavor set --property hw:cpu_name=phenom ... 4-8192-40-hygon` 逐项设置。
 
 ### 6、基于新创的flavor创建虚拟机即可解决win10蓝屏问题

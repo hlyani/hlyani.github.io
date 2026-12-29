@@ -4,12 +4,12 @@
 
 ## 一、安装
 
-```
+```bash
 npm install -g opencode-ai
 opencode version
 ```
 
-```
+```bash
 npx oh-my-opencode install
 ```
 
@@ -17,16 +17,17 @@ npx oh-my-opencode install
 
 ### 1.项目初始化
 
-```
+```bash
 mkdir workspace
 cd workspace
 mkdir -p .opencode/skills
 ```
 
-```
+```bash
 cat > AGENTS.md <<'EOF'
 # AI 助手工作手册
-## 身份你是我的 AI 助手，帮我处理日常工作。
+## 身份
+你是我的 AI 助手，帮我处理日常工作。
 ## 规则
 1. 不确定就问我
 2. 修改文件前先确认
@@ -35,7 +36,7 @@ EOF
 
 ### 2.配置初始化
 
-> C:\Users\Admin\.config\opencode/opencode.json
+> C:\Users\<用户名>\.config\opencode\opencode.json
 
 ```json
 {
@@ -70,13 +71,13 @@ EOF
 
 ### 1.安装
 
-```
+```bash
 npm install -g @anthropic-ai/claude-code
 ```
 
 ### 2.配置
 
-> C:\Users\Admin\.claude\settings.json
+> C:\Users\<用户名>\.claude\settings.json
 
 ```json
 {
@@ -89,7 +90,7 @@ npm install -g @anthropic-ai/claude-code
 }
 ```
 
-> C:\Users\Admin\.claude\.claude.json
+> C:\Users\<用户名>\.claude\.claude.json
 
 ```json
 {
@@ -99,11 +100,11 @@ npm install -g @anthropic-ai/claude-code
 
 ## 四、codex
 
-> /Users/harley/.codex/config.toml
+> ~/.codex/config.toml
 
-> export CUSTOM_API_KEY=aaaa
+> export CUSTOM_API_KEY=<你的API密钥>
 
-```
+```toml
 model = "gpt-5.5"
 model_reasoning_effort = "medium"
 model_provider = "custom"
@@ -114,27 +115,27 @@ base_url = "https://api.aaa.com/api/v1"
 env_key = "CUSTOM_API_KEY"
 ```
 
-> /Users/harley/.codex/.env
+> ~/.codex/.env
 
-```
+```text
 HTTP_PROXY=http://127.0.0.1:7890
 HTTPS_PROXY=http://127.0.0.1:7890
 ALL_PROXY=http://127.0.0.1:7890
 NO_PROXY=localhost,127.0.0.1,::1
 ```
 
-## 其他
+## 五、其他
 
 ### 1.ark-helper
 
-```
+```bash
 curl -fsSL https://lf3-static.bytednsdoc.com/obj/eden-cn/ylwslo-yrh/ljhwZthlaukjlkulzlp/install.sh | sh
 ```
 
-```
+```bash
 ark-helper --version
 ```
 
-### 技能与助手配置
+### 2.技能与助手配置
 
 [查看简版和完整版工作规范模板](assistant_templates.md)

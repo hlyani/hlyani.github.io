@@ -28,14 +28,18 @@ where = ["src"]
 
 ### 1、准备setup.cfg
 
-```
+`universal = 1` 生成 py2.py3 通用 wheel，仅适用于纯 Python 且同时兼容 Python 2/3 的旧项目；新项目不需要。
+
+```ini
 [bdist_wheel]
 universal = 1
 ```
 
-### 2、准备README.rst，具体语法可以参考http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html
+### 2、准备README.rst
 
-```
+具体语法可以参考 http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html
+
+```rst
 ========
 autopep8
 ========
@@ -75,10 +79,10 @@ autopep8 requires pycodestyle_.
 * version：包版本，更新包时更新版本号
 * name：包名称
 * long_description：必须是rst（reStructuredText）格式，这个内容会显示在pypi包首页，具体语法可以参考http://rest-sphinx-memo.readthedocs.io/en/latest/ReST.html
-* install_requires：申明依赖包。安装包是pip会自动安装
+* install_requires：申明依赖包。安装包时pip会自动安装
 * packages = find_packages()，这个参数是导入目录下的所有\__init__.py包
 
-```
+```python
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -164,7 +168,7 @@ python -m twine check dist/*
 
 ## 七、命令行入口示例
 
-```
+```python
 #!/usr/bin/env python
 # coding: utf-8
 
@@ -192,7 +196,7 @@ setup(
 >
 > __init__.py 文件如下：
 
-```
+```python
 #!/usr/bin/env python
 # encoding=utf-8
 

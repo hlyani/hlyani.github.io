@@ -8,46 +8,55 @@ ChartMuseum 的 HTTP 仓库依赖 `index.yaml`。推送后先刷新本地索引�
 
 ### 1、添加 helm 源
 
-```
+> stable 仓库已归档，仅作历史记录；新部署建议直接用 ChartMuseum 官方镜像或 OCI 方式。
+
+```bash
 helm repo add stable https://charts.helm.sh/stable
 ```
 
 ### 2、拉取 chart 包
 
-```
+```bash
 helm pull stable/chartmuseum --untar
 ```
 
 ### 3、修改配置
 
+```bash
+vim chartmuseum/values.yaml
 ```
-vim chartmuseum/value.yaml
 
-DISABLE_API: false
-type: NodePort
+```yaml
+env:
+  open:
+    DISABLE_API: false   # 允许通过 API 上传/删除
+service:
+  type: NodePort
 ```
 
 ### 4、部署
 
-```
-helm install chartmuseum/
+```bash
+helm install chartmuseum ./chartmuseum
 ```
 
 ## 二、通过 helm 添加使用
 
-```
+```bash
 helm repo add chartmuseum http://localhost:8080
 ```
 
-```
+```bash
 helm search repo chartmuseum
 ```
 
-```
-helm install chartmuseum/mychart
+```bash
+helm install mychart chartmuseum/mychart
 ```
 
-```
+> HTTP 仓库推送需要 [helm-push 插件](https://github.com/chartmuseum/helm-push)；原生 `helm push` 仅支持 OCI 仓库，见 [Helm 安装与 Chart 管理](helm.md)。
+
+```bash
 helm push mychart/ chartmuseum
 ```
 
@@ -55,37 +64,37 @@ helm push mychart/ chartmuseum
 
 ### 1、查看仓库信息
 
-```
+```bash
 curl http://localhost:8080/index.yaml
 ```
 
 ### 2、查看所有软件
 
-```
+```bash
 curl http://localhost:8080/api/charts
 ```
 
 ### 3、查看某个软件的所有版本信息
 
-```
+```bash
 curl http://localhost:8080/api/charts/nginx
 ```
 
 ### 4、查看某个软件的具体版本的信息
 
-```
+```bash
 curl http://localhost:8080/api/charts/nginx/5.1.5
 ```
 
 ### 5、下载软件包
 
-```
+```bash
 curl -O http://localhost:8080/charts/nginx-5.1.5.tgz
 ```
 
 ### 6、上传软件包到仓库
 
-```
+```bash
 curl --data-binary "@rancher-2.5.1.tgz" http://localhost:8080/api/charts
 
 curl -X POST -k --data-binary "@mychart-1.0-0.1.1.tgz" localhost:8080/api/charts
@@ -93,18 +102,8 @@ curl -X POST -k --data-binary "@mychart-1.0-0.1.1.tgz" localhost:8080/api/charts
 
 ### 7、删除仓库中的软件
 
-```
+```bash
 curl -X DELETE http://localhost:8080/api/charts/nginx/5.1.5
 ```
 
-### 8、更新镜像描述
-
-```
-curl -X PUT -u admin:123 -H 'accept: application/json' -H 'Content-Type: application/json' -d '{"description": "aaaa"}' http://192.168.0.127:3000/api/v2.0/projects/ai/repositories/detection
-```
-
-### 9、获取镜像信息
-
-```
-curl -X GET -u admin:123  http://192.168.0.127:3000/api/v2.0/projects/ai/repositories/detection |jq
-```
+Harbor 镜像仓库 API（更新仓库描述、查询镜像信息）见 [Harbor 镜像与 Helm Chart](harbor.md)。

@@ -8,15 +8,15 @@
 
 ### 1、拉取代码
 
-```
-git clone --depth=1 -b v2.7.0 https://github.com/kubernetes/kubernetes
+```bash
+git clone --depth=1 -b v2.7.0 https://github.com/kubernetes-sigs/sig-storage-local-static-provisioner
 ```
 
-```
+```bash
 helm repo add sig-storage-local-static-provisioner https://kubernetes-sigs.github.io/sig-storage-local-static-provisioner
 ```
 
-```
+```bash
 helm template --debug sig-storage-local-static-provisioner/local-static-provisioner --version <version> --namespace <namespace> > local-volume-provisioner.generated.yaml
 
 kubectl create -f local-volume-provisioner.generated.yaml
@@ -24,7 +24,7 @@ kubectl create -f local-volume-provisioner.generated.yaml
 
 ### 2、安装
 
-```
+```bash
 helm install lp ./helm/provisioner
 ```
 
@@ -32,7 +32,7 @@ helm install lp ./helm/provisioner
 
 vim values.yaml
 
-```
+```yaml
 classes:
   - name: local-storage
     hostDir: /opt/local-provisioner
@@ -44,12 +44,12 @@ image: registry.k8s.io/sig-storage/local-volume-provisioner:v2.6.0
 
 > 必须mount，provisioner会实时检测hostDir目录下的mount目录，并自动创建pv
 
-```
+```bash
 mkdir -p /opt/local-provisioner/pv0
 mount --bind /opt/local-provisioner/pv0 /opt/local-provisioner/pv0
 ```
 
-### 二、其他
+## 二、其他
 
 根据本地文件夹创建 pv
 
@@ -95,7 +95,7 @@ spec:
   storageClassName: local-storage
 ```
 
-test
+测试：
 
 ```yaml
 apiVersion: v1

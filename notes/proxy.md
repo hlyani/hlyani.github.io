@@ -1,5 +1,9 @@
 # Linux 与开发工具代理配置
 
+需要让不支持代理环境变量的命令走 SOCKS 代理时，见 [proxychains-ng](linux/proxychains_ng.md)；旧的 SSR + Privoxy 组合记录见 [SSR 与 Privoxy 旧环境记录](linux/ssr_privoxy.md)。
+
+> 文中 `192.0.2.x` 为文档保留的示例地址，使用时替换为实际代理服务器地址；`127.0.0.1` 表示本机代理。
+
 ## Linux 终端代理
 
 只为单次命令设置代理时，可以用 `https_proxy=http://127.0.0.1:1080 curl -I https://example.com`。需要当前终端持续使用时，先确认代理监听的协议和端口。
@@ -22,64 +26,64 @@ unset ALL_PROXY HTTPS_PROXY HTTP_PROXY FTP_PROXY NO_PROXY
 ## curl 使用代理
 
 ```bash
-curl -O XX --socks5 192.168.0.127:1080
+curl -O --socks5 192.0.2.127:1080 https://example.com/file.tar.gz
 ```
 
 ## wget 使用代理
 
-##### 1、修改环境变量
+### 1、修改环境变量
 
 ```bash
-export http_proxy=http://192.168.0.127:1080
+export http_proxy=http://192.0.2.127:1080
 ```
 
-##### 2、修改 /etc/wgetrc 或 ~/.wgetrc
+### 2、修改 /etc/wgetrc 或 ~/.wgetrc
 
-```
+```ini
 #You can set the default proxies for Wget to use for http, https, and ftp.
 # They will override the value in the environment.
-https_proxy = http://192.168.0.127:1080/
-http_proxy = http://192.168.0.127:1080/
-ftp_proxy = http://192.168.0.127:1080/
+https_proxy = http://192.0.2.127:1080/
+http_proxy = http://192.0.2.127:1080/
+ftp_proxy = http://192.0.2.127:1080/
 
 # If you do not want to use proxy at all, set this to off.
 use_proxy = on
 ```
 
-##### 3、使用 -e
+### 3、使用 -e
 
 ```bash
-wget -e "http_proxy=http://192.168.0.127:1080"
+wget -e "http_proxy=http://192.0.2.127:1080" https://example.com/file.tar.gz
 ```
 
-##### 4、安装 tsocks
+### 4、安装 tsocks
 
 ```bash
 apt-get -y install tsocks
+vim /etc/tsocks.conf
 ```
 
-```
-vim /etc/tsocks.conf
-server = 192.168.0.127
+```ini
+server = 192.0.2.127
 server_type = 5
 server_port = 1080
 ```
 
-```
-tsocks wget http://*
+```bash
+tsocks wget https://example.com/file.tar.gz
 ```
 
 ## docker 使用代理
 
-##### proxy
+### 配置 systemd 代理
 
-```
+```bash
 mkdir -p /etc/systemd/system/docker.service.d
 
 echo '[Service]
-Environment="HTTP_PROXY=http://192.168.0.127:1080"
-Environment="HTTPS_PROXY=http://192.168.0.127:1080"
-Environment="NO_PROXY=localhost,127.0.0.1"' | tee > /etc/systemd/system/docker.service.d/http-proxy.conf
+Environment="HTTP_PROXY=http://192.0.2.127:1080"
+Environment="HTTPS_PROXY=http://192.0.2.127:1080"
+Environment="NO_PROXY=localhost,127.0.0.1"' | tee /etc/systemd/system/docker.service.d/http-proxy.conf
 ```
 
 ```bash
@@ -114,7 +118,7 @@ git clone https://github.com/silenceshell/docker-wrapper.git
 cp docker-wrapper/docker-wrapper.py /usr/local/bin/
 ```
 
-```
+```bash
 docker-wrapper pull registry.k8s.io/kube-apiserver:v1.14.1
 ```
 
@@ -129,19 +133,19 @@ chmod +x install.sh
 ./install.sh
 ```
 
-```
+```bash
 azk8spull quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
 ```
 
-## containerd使用代理
+## containerd 使用代理
 
-```
+```bash
 mkdir -p /etc/systemd/system/containerd.service.d
 
 echo '[Service]
-Environment="HTTP_PROXY=http://192.168.0.127:1080"
-Environment="HTTPS_PROXY=http://192.168.0.127:1080"
-Environment="NO_PROXY=localhost,127.0.0.1"' | tee > /etc/systemd/system/containerd.service.d/http_proxy.conf
+Environment="HTTP_PROXY=http://192.0.2.127:1080"
+Environment="HTTPS_PROXY=http://192.0.2.127:1080"
+Environment="NO_PROXY=localhost,127.0.0.1"' | tee /etc/systemd/system/containerd.service.d/http_proxy.conf
 ```
 
 ```bash
@@ -152,9 +156,11 @@ systemctl restart containerd
 ## git 代理
 
 ```bash
-git config --global http.proxy socks5://192.168.0.127:1080
-git config --global https.proxy socks5://192.168.0.127:1080
+git config --global http.proxy socks5://192.0.2.127:1080
+git config --global https.proxy socks5://192.0.2.127:1080
 ```
+
+下面的镜像重写与加速地址多为历史服务，可能已失效，使用前先确认可用性：
 
 ```bash
 git config --global url."https://github.com/".insteadOf https://github.com.cnpmjs.org
@@ -175,42 +181,42 @@ wget https://ghproxy.com/https://github.com/stilleshan/ServerStatus/archive/mast
 curl -O https://ghproxy.com/https://github.com/stilleshan/ServerStatus/archive/master.zip
 ```
 
-
-
 ## apt 代理
 
-```
+```bash
 vim /etc/apt/apt.conf
 ```
 
-```
-Acquire::http::proxy "http://192.168.0.127:1080";
-Acquire::https::proxy "http://192.168.0.127:1080";
+```text
+Acquire::http::proxy "http://192.0.2.127:1080";
+Acquire::https::proxy "http://192.0.2.127:1080";
 ```
 
-```
-echo 'Acquire::http::Proxy "http://192.168.0.127:1080";' > /etc/apt/apt.conf.d/proxy.conf
-echo 'Acquire::https::Proxy "http://192.168.0.127:1080";' >> /etc/apt/apt.conf.d/proxy.conf
+```bash
+echo 'Acquire::http::Proxy "http://192.0.2.127:1080";' > /etc/apt/apt.conf.d/proxy.conf
+echo 'Acquire::https::Proxy "http://192.0.2.127:1080";' >> /etc/apt/apt.conf.d/proxy.conf
 ```
 
 ## yum 代理
 
-```
+```bash
 vim /etc/yum.conf
 ```
 
-```
-# proxy=http://192.168.0.127:1080
+```ini
+# proxy=http://192.0.2.127:1080
 # proxy_username=username
 # proxy_password=password
 
 # proxy=http://username:password@proxy_ip:port/
-proxy=http://192.168.0.127:1080/
+proxy=http://192.0.2.127:1080/
 ```
 
 ## go 代理
 
-```
+本节只列公共 GOPROXY 代理；自建 Athens 模块代理见 [Go Athens 模块代理](golang/go_athens.md)。
+
+```bash
 # 启用 Go Modules 功能
 go env -w GO111MODULE=on
 
@@ -218,6 +224,7 @@ go env -w GO111MODULE=on
 # go env -w GOPROXY=https://goproxy.io,direct
 go env -w GOPROXY=https://goproxy.cn,direct
 
+# 其他可选代理（历史地址，使用前确认可用性）
 export GOPROXY="https://athens.azurefd.net"
 export GOPROXY="https://mirrors.tencent.com/go/"
 export GOPROXY="https://mirrors.aliyun.com/goproxy/"
@@ -228,23 +235,26 @@ export GOPROXY="https://mirrors.aliyun.com/goproxy/"
 ```bash
 npm config set registry https://registry.npmmirror.com
 npm config set cache /root/.npm
-npm config set proxy http://192.168.0.127:1080
-npm config set https-proxy http://192.168.0.127:1080
+npm config set proxy http://192.0.2.127:1080
+npm config set https-proxy http://192.0.2.127:1080
 ```
 
 ## GitHub
 
-> 以下是 GitHub 完全同步仓库
+> 以下是曾经使用的 GitHub 完全同步仓库，均为历史服务，可能已失效。
 
-```
+```text
 https://github.com.cnpmjs.org
 https://hub.fastgit.org
 ```
 
 ## systemd
 
-```
+```bash
 vim /etc/systemd/system.conf
+```
+
+```ini
 [Manager]
 DefaultEnvironment="http_proxy=http://proxy:port" "https_proxy=http://proxy:port"
 ```

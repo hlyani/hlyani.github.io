@@ -6,9 +6,9 @@
 
 ## 一、安装相关
 
-### 1、安装libvrit-python
+### 1、安装 libvirt-python
 
-```
+```bash
 yum install -y libvirt-devel gcc-c++ qemu-kvm
 
 pip install libvirt-python
@@ -17,18 +17,16 @@ pip install libvirt-python
 python -c 'import libvirt'
 ```
 
+### 2、安装 libvirt 客户端
 
-
-### 2、安装libvirt客户端
-
-```
+```bash
 yum install -y libvirt-client
 
 # 测试
 virsh list
 ```
 
-## 二、libvirt python api连接
+## 二、libvirt python api 连接
 
 [libvirt Python 接口](https://libvirt.org/python.html)
 
@@ -46,48 +44,48 @@ conn.close()
 exit(0)
 ```
 
-### 2、远程tcp免密连接
+### 2、远程 tcp 免密连接
 
-> 1、修改 /etc/libvirt/libvirtd.conf
+> 警告：`auth_tcp = "none"` 完全无认证，仅限隔离测试网络；生产用 TLS/SASL 或 `qemu+ssh://` 隧道。以下步骤适用于旧版 libvirtd（如 CentOS 7）；新版 libvirt 改用 systemd socket 激活（`systemctl enable --now libvirtd-tcp.socket`），不再使用 `--listen` 参数。
 
-```
+1、修改 /etc/libvirt/libvirtd.conf
+
+```text
 listen_tls = 0
 listen_tcp = 1
 listen_addr = "0.0.0.0"
 auth_tcp = "none"
 ```
 
-> 2、修改/etc/sysconfig/libvirtd，注释掉LIBVIRTD_ARGS="--listen"
+2、修改 /etc/sysconfig/libvirtd，取消注释（启用）LIBVIRTD_ARGS="--listen"
 
-```
-#LIBVIRTD_ARGS="--listen"
+```text
+LIBVIRTD_ARGS="--listen"
 ```
 
-> 3、重启libvirtd
+3、重启 libvirtd
 
-```
+```bash
 systemctl restart libvirtd
 ```
 
-> 4、查看进程和端口
+4、查看进程和端口
 
-```
+```text
 ps aux | grep libvirtd
 
 root     17419  0.0  0.0 2494136 50312 ?       Ssl  Oct22   0:01 /usr/sbin/libvirtd --listen
 ```
 
-```
+```text
 netstat -lntp | grep libvirtd
 
 tcp        0      0 0.0.0.0:16509           0.0.0.0:*               LISTEN      17419/libvirtd
 ```
 
-> 5、连接测试
+5、连接测试
 
-```
-python
-
+```python
 import libvirt
 conn = libvirt.open("qemu+tcp://192.168.0.1/system")
 conn.listDefinedDomains()
@@ -96,20 +94,23 @@ conn.listDomainsID()
 
 ## 三、隔离 CPU（isolcpus）
 
->  `isolcpus=2,3`，禁止普通进程运行在编号为2,3的cpu上 
+> `isolcpus=2,3`，禁止普通进程运行在编号为2,3的cpu上
 
 ### 1、修改配置 /etc/default/grub
 
-```
+```text
 GRUB_CMDLINE_LINUX="... isolcpus=2,3"
+```
 
-# 使生效
+```bash
+# 使生效（BIOS 启动路径；UEFI 系统按发行版输出到对应路径，
+# 如 CentOS 7 为 /boot/efi/EFI/centos/grub.cfg，写错路径不会生效）
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
-或
+或先确认实际布局与引导文件：
 
-```
+```text
 df -h
 ...
 /dev/sdb2                1014M   72M  943M   8% /boot
@@ -130,25 +131,25 @@ linuxefi /vmlinuz-4.19.31-rt18 root=/dev/mapper/deltaos-root ro crashkernel=auto
 
 ### 2、查看
 
-```
-cat /boot/grub2/grub.cfg |grep isolcpus
-或
-cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
+```bash
+cat /boot/grub2/grub.cfg | grep isolcpus
+# 或
+cat /boot/efi/EFI/centos/grub.cfg | grep isolcpus
 ```
 
 ### 3、重启服务器，并查看
 
-```
-[root@dao8 ~]# ps -eLo psr|grep 0|wc -l
+```text
+[root@dao8 ~]# ps -eLo psr | awk '$1==0' | wc -l
 74
 
-[root@dao8 ~]# ps -eLo psr|grep 3|wc -l
+[root@dao8 ~]# ps -eLo psr | awk '$1==2' | wc -l
 12
 ```
 
->  具体查看这12个进程 
+> 具体查看这12个进程
 
-```
+```text
 [root@dao8 ~]# ps -eLo psr,ruser,pid,lwp,args|awk '{if($1==2)print $0}'
   2 root        15    15 [kswork]
   2 root        28    28 [cpuhp/2]
@@ -183,12 +184,12 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
   2 root       171   171 [scsi_eh_4]
 ```
 
->  其中：`migration`用于进程在不通cpu间迁移,两个`kworker`用户处理`workqueues`，`ksoftirqd`用户调度CPU软中断的进程，也就说没有普通进程，说明CPU隔离生效了 
+> 其中：`migration`用于进程在不同cpu间迁移,`kworker`用于处理`workqueues`，`ksoftirqd`用于调度CPU软中断，也就是说没有普通进程，说明CPU隔离生效了
 
-### 4、把某线程固定到某CPU上
+### 4、把某线程固定到某 CPU 上
 
-```
+```bash
 taskset -p 0x4 3497
 ```
 
->  注：`0x4`二进制是`0100`，可知是CPU2，`3497`是线程号`lwp` 如果是`0x3`，即`0011`，那么可能绑定到cpu0或cpu1
+> 注：`0x4`二进制是`0100`，可知是CPU2，`3497`是线程号`lwp` 如果是`0x3`，即`0011`，那么可能绑定到cpu0或cpu1

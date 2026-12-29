@@ -1,6 +1,6 @@
 # Docker 安装与操作
 
-常见问题可直接查看[磁盘空间不足](#磁盘空间不足)和[容器反复退出](#39容器反复退出与存储错误)。多服务部署见 [Docker Compose](docker_compose.md)。
+常见问题可直接查看[磁盘空间不足](#40磁盘空间不足)和[容器反复退出](#41容器反复退出与存储错误)。多服务部署见 [Docker Compose](docker_compose.md)。
 
 ## 一、常用
 
@@ -8,14 +8,14 @@
 
 按 [Docker Engine 安装文档](https://docs.docker.com/engine/install/) 选择发行版和架构。安装后检查客户端、服务端、存储驱动和可用空间。
 
-```
+```bash
 docker --version
 docker info
 ```
 
 > install buildx
 
-```
+```bash
 mkdir -p ~/.docker/cli-plugins
 curl -sL https://github.com/docker/buildx/releases/download/v0.21.2/buildx-v0.21.2.linux-amd64 -o ~/.docker/cli-plugins/docker-buildx
 chmod +x ~/.docker/cli-plugins/docker-buildx
@@ -25,7 +25,7 @@ docker buildx version
 
 ### 2、二进制安装
 
-```
+```bash
 wget https://download.docker.com/linux/static/stable/aarch64/docker-20.10.8.tgz
 
 #wget https://download.docker.com/linux/static/stable/x86_64/docker-20.10.8.tgz
@@ -37,7 +37,7 @@ dockerd &
 
 > cat /etc/systemd/system/docker.service
 
-```
+```ini
 [Unit]
 Description=Docker Application Container Engine
 Documentation=https://docs.docker.com
@@ -74,9 +74,9 @@ StartLimitInterval=60s
 WantedBy=multi-user.target
 ```
 
-> cat /etc/systemd/system/docker.socket 
+> cat /etc/systemd/system/docker.socket
 
-```
+```ini
 [Unit]
 Description=Docker Socket for the API
 PartOf=docker.service
@@ -93,7 +93,7 @@ WantedBy=sockets.target
 
 ### 3、导入、导出镜像
 
-```
+```bash
 docker save registry:latest > registry.tar.gz
 docker save -o registry.tar.gz registry:latest
 
@@ -101,7 +101,7 @@ docker load < registry.tar.gz
 docker load -i registry.tar.gz
 ```
 
-```
+```bash
 docker export <容器ID> | docker import - <镜像名>[:标签]
 ```
 
@@ -109,28 +109,28 @@ docker export <容器ID> | docker import - <镜像名>[:标签]
 
 [https://github.com/jwilder/docker-squash](https://github.com/jwilder/docker-squash)
 
-```
+```bash
 docker save <image id> | sudo docker-squash -t newtag | docker load
 ```
 
 ### 4、启动容器
 
-```
-docker run -itd --name mariadb --restart=always -v /opt/mysql:/etc/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=qwe mariadb
+```bash
+docker run -itd --name mariadb --restart=always -v /opt/mysql:/etc/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=<root密码> mariadb
 
-docker run --name mariadb -e MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -v /tmp/my.cnf:/etc/mysql/my.cnf -d mariadb
+docker run --name mariadb -e MYSQL_ROOT_PASSWORD=<root密码> -p 3306:3306 -v /tmp/my.cnf:/etc/mysql/my.cnf -d mariadb
 ```
 
 ### 5、使用dockerpy
 
-```
+```pycon
 >>> import docker
 >>> client = docker.DockerClient(base_url='unix://var/run/docker.sock')
 ```
 
 ### 6、docker update
 
-```
+```bash
 docker update --restart=always wiki
 docker update --cpu-shares 512 -m 300M abebf7571666 hopeful_morse
 docker update --kernel-memory 80M test
@@ -138,22 +138,22 @@ docker update --kernel-memory 80M test
 
 ### 7、查看容器ip地址、id
 
-```
-docker inspect -f '\{\{.NetworkSettings.IPAddress\}\}' wiki
-docker inspect -f '\{\{.Id\}\}' registry
-docker inspect --format '\{\{.Id\}\}' registry
+```bash
+docker inspect -f '{{.NetworkSettings.IPAddress}}' wiki
+docker inspect -f '{{.Id}}' registry
+docker inspect --format '{{.Id}}' registry
 ```
 
 ### 8、查看全部容器id、占用空间
 
-```
+```bash
 docker ps -qa
 docker ps -as
 ```
 
 ### 9、保存镜像
 
-```
+```bash
 docker commit
 docker commit -a "user" -m "commit info" [CONTAINER] [imageName]:[imageTag]
 docker login --username=[userName] --password=[pwd] [registryURL]
@@ -165,9 +165,11 @@ docker diff
 docker commit --change='CMD ["gunicorn", "-b", "0.0.0.0:80", "httpbin:app", "-k", "gevent"]' c24d49252bdc httpbin:test
 ```
 
+> 交互式登录建议用 `docker login --username=[userName] --password-stdin [registryURL]`，避免密码进入 shell 历史。
+
 ### 10、--restart
 
-```
+```text
 no – 默认值，如果容器挂掉不自动重启
 
 on-failure – 当容器以非 0 码退出时重启容器,同时可接受一个可选的最大重启次数参数 (e.g. on-failure:10)
@@ -177,7 +179,7 @@ always – 不管退出码是多少都要重启
 
 ### 11、资源限制
 
-```
+```bash
 # 限制内存最大使用
 -m 1024m --memory-swap=1024m
 # 限制容器使用CPU
@@ -186,57 +188,61 @@ always – 不管退出码是多少都要重启
 
 ### 12、一个容器连接到另一个容器
 
-```
-docker run -i -t --name sonar -d -link mmysql:db  tpires/sonar-server sonar
+> `--link` 为遗留特性，新部署优先使用自定义网络（见 [Docker 网络与端口映射](docker_net.md)）。
+
+```bash
+docker run -i -t --name sonar -d --link mmysql:db tpires/sonar-server sonar
 ```
 
 ### 13、构建自己的镜像
 
-```
+```bash
 docker build -t <镜像名> <Dockerfile路径>
 docker build -t xx/gitlab .
 ```
 
 ### 14、查看容器端口
 
-```
+```bash
 docker port registry
 ```
 
 ### 15、查看容器进程
 
-```
+```bash
 docker top registry
 ```
 
 ### 16、监控容器资源使用情况
 
-```
+```bash
 docker stats
 docker stats --no-stream
 ```
 
 ### 17、批量删除名字包含"none"的镜像
 
-```
+```bash
 docker rmi $(docker images | grep "none" | awk '{print $3}')
 ```
 
 ### 18、查看可用命令
 
-```
+```bash
 docker help
 ```
 
 ### 19、login
 
-```
+> 新版 CLI 已移除 `--email` 参数，直接 `docker login [registryURL]` 即可。
+
+```bash
 docker login --username=yourhubusername --email=youremail@company.com
 ```
 
 ### 20、删除已安装docker
 
-```
+```bash
 yum list installed | grep docker
 yum remove -y docker.x86_64
 yum remove -y docker-client.x86_64
@@ -249,37 +255,45 @@ yum remove -y docker-common.x86_64
 
 ### 22、使用 --volumes-from 备份
 
-```
+```bash
 docker run --rm --volumes-from gitlab -v /backup1:/backup2 ubuntu tar cvf /backup2/gitlab-etc.tar /etc/gitlab
 ```
 
 ### 23、清理前确认资源归属
 
-先按[磁盘空间不足](#磁盘空间不足)定位占用来源。已停止的容器可能承载未导出的数据，未被挂载的卷也可能是备份。确认保留策略和恢复路径后再决定清理范围。
+先按[磁盘空间不足](#40磁盘空间不足)定位占用来源。已停止的容器可能承载未导出的数据，未被挂载的卷也可能是备份。确认保留策略和恢复路径后再决定清理范围。
 
 ### 24、docker 代理
 
-```
+```bash
 cat /etc/systemd/system/docker.service.d/http-proxy.conf
+```
 
+```ini
 [Service]
 Environment="HTTP_PROXY=http://proxy.server:port"
 Environment="HTTPS_PROXY=http://proxy.server:port"
 Environment="NO_PROXY=localhost,127.0.0.1"
+```
 
+```bash
 systemctl daemon-reload
 systemctl restart docker
 ```
 
 ### 25、使用本地仓库
 
-```
+```bash
 vim /etc/docker/daemon.json
+```
 
+```json
 {
-    "insecure-registries": ["192.168.0.11:30002"]
+    "insecure-registries": ["<registry-host>:30002"]
 }
+```
 
+```bash
 systemctl daemon-reload
 systemctl restart docker
 ```
@@ -296,13 +310,15 @@ systemctl restart docker
 
 ### 27、docker in docker
 
-```
+> 挂载宿主机 socket 的方式实为 DooD（Docker outside of Docker）：容器内操作的是宿主机守护进程。真正的 DinD 使用 `docker:dind` 镜像。
+
+```bash
 docker run -itd --privileged=true -v /var/run/docker.sock:/var/run/docker.sock -v $(which docker):/bin/docker --name centos centos
 ```
 
 ### 28、不裁剪输出
 
-```
+```bash
 docker ps -a --no-trunc
 ```
 
@@ -310,11 +326,11 @@ docker ps -a --no-trunc
 
 > 备注：subnet指定一个网段， -o选项可以解决使用ifconfig命令看不到自己创建的网桥名字的问题
 
-```
+```bash
 docker network create docker01 --subnet=10.10.10.0/24 -o com.docker.network.bridge.name=docker01
 ```
 
-```
+```bash
 docker run -itd --net docker01 --ip 10.10.10.51  镜像名
 ```
 
@@ -331,7 +347,7 @@ CMD ["./hello"]
 
 ### 31、修改 cgroupdriver
 
-```
+```text
 vim /etc/systemd/system/docker.service.d/docker-options.conf
 ...
 --exec-opt native.cgroupdriver=systemd
@@ -342,24 +358,24 @@ vim /etc/systemd/system/docker.service.d/docker-options.conf
 
 ### 32、build 不交互，ubuntu、debian
 
-```
+```bash
 export DEBIAN_FRONTEND=noninteractive
 ```
 
 ### 33、以非root用户运行docker
 
-```
-sudo groupadd docker 
-sudo usermod –aG docker $USER 
+```bash
+sudo groupadd docker
+sudo usermod -aG docker $USER
 ```
 
-### 32、qt in docker
+### 34、qt in docker
 
-```
+```bash
 xhost + > /dev/null 2>&1
 ```
 
-```
+```bash
 #!/bin/bash
 
 xhost + > /dev/null 2>&1
@@ -394,58 +410,63 @@ else
 fi
 ```
 
-### 33、最小化安装应用
+### 35、最小化安装应用
 
-```
+```bash
 apt install --no-install-recommends --no-install-suggests
 rm -rf /var/lib/apt/lists/*
 ```
 
-```
+```bash
 apk add --no-cache
 rm -rf /var/cache/apk/*
 ```
 
-```
+```bash
 pip install --no-cache-dir
 docker build --no-cache
 ```
 
-### 34、使用cache构建镜像
+### 36、使用cache构建镜像
 
-```
-docker build –cache-from mongo:3.2 -t mongo:3.2.1 .
+```bash
+docker build --cache-from mongo:3.2 -t mongo:3.2.1 .
 ```
 
-### 35、docker远程访问
+### 37、docker远程访问
 
-```
+> 警告：未启用 TLS 的 TCP 端口相当于把 root 权限开放给能访问该端口的任何人，仅限受信网络测试；生产使用 TLS（2376 惯例为 TLS 端口）。
+
+```bash
 vim /lib/systemd/system/docker.service
+```
+
+```ini
 ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H fd:// --containerd=/run/containerd/containerd.sock
 ```
 
-```
+```bash
 systemctl daemon-reload
 service docker restart
 ```
 
-```
-curl http://localhost:2375/version
-```
-
-```
-tcp://192.168.0.127:2376
+```bash
+curl http://localhost:2376/version
 ```
 
-### 36、访问 Kubernetes API
+```text
+tcp://<docker-host>:2376
+```
+
+### 38、访问 Kubernetes API
 
 参见 [kubectl 本地代理](k8s_use.md)。
 
-### 37、docker 目录迁移
+### 39、docker 目录迁移
 
 #### 方法一
 
-```
+```bash
 systemctl stop docker
 mv /var/lib/docker /data/
 #cp -arv /var/lib/docker /data/
@@ -455,27 +476,27 @@ systemctl start docker
 
 #### 方法二
 
-```
+> `--graph`/`-g` 与 daemon.json 的 `graph` 键已废弃（且 `graph` 应为字符串而非数组），新版本使用 `--data-root` / `data-root`。
+
+```bash
 vim /lib/systemd/system/docker.service
-ExecStart=/usr/bin/dockerd --graph=/data/docker/
 ```
 
+```ini
+ExecStart=/usr/bin/dockerd --data-root=/data/docker/
 ```
+
+```bash
 vim /etc/docker/daemon.json
+```
+
+```json
 {
-    "live-restore": true,
-    "graph": [ "/data/docker/" ]
+    "data-root": "/data/docker/"
 }
 ```
 
-```
-vim /etc/docker/daemon.json
-{
-    "data-root": "/data/docker/",
-}
-```
-
-### 磁盘空间不足
+### 40、磁盘空间不足
 
 报错 `No space left on device` 时，先在运行 Docker 守护进程的 Linux 主机检查真实数据目录。使用远程 Docker 上下文时，客户端本机的磁盘数据无法反映远端容量。
 
@@ -500,7 +521,7 @@ df -i "$root"
 
 避免直接删除 Docker 数据目录或手工截断运行时管理的文件。针对已确认的来源设置日志轮转、调整存储容量或清理可再生的测试产物。处理后复查两个使用率，再重试原来失败的写入。参见 [Docker 磁盘用量说明](https://docs.docker.com/reference/cli/docker/system/df/)。
 
-### 39、容器反复退出与存储错误
+### 41、容器反复退出与存储错误
 
 先用 `docker ps -a` 确认容器名和退出时间。将 `example-app` 替换为实际名称。
 
@@ -516,18 +537,23 @@ docker logs --tail 100 --timestamps "$name"
 
 复查容器运行时长和应用响应。Kubernetes 管理的容器参见 [CrashLoopBackOff](k8s_troubleshooting.md#crashloopbackoff)。
 
-### 40、docker 容器优雅的重启
+### 42、docker 容器优雅的重启
 
 > 不停止服务器上面的容器，重启dockerd服务。
 
 > 从docker-ce1.12开始，可以配置live-restore参数，以便在守护进程变得不可用时容器保持运行。
 
+```bash
+vim /etc/docker/daemon.json
 ```
-vim /etc/docker/daemon.yaml
+
+```json
 {
   "live-restore": true
 }
+```
 
+```bash
 # 在守护进程停机期间保持容器存活
 dockerd --live-restore
 
@@ -539,11 +565,13 @@ systemctl reload docker
 systemctl restart docker
 ```
 
-### 41、docker 容器无法删除
+### 43、docker 容器无法删除
 
 > Error response from daemon: Conflict, cannot remove the default name of the container
 
-```
+> 谨慎：手工删除数据目录仅限元数据损坏且已备份的场景，优先尝试 `docker rm -f`；误删会丢失其他容器共享的数据。
+
+```bash
 # 删除容器文件
 rm -rf /var/lib/docker/containers/f8e8c3...65720
 
@@ -551,9 +579,9 @@ rm -rf /var/lib/docker/containers/f8e8c3...65720
 systemctl restart docker.service
 ```
 
-### 42、docker 容器中文异常
+### 44、docker 容器中文异常
 
-```
+```bash
 # 临时解决
 docker exec -it some-mysql env LANG=C.UTF-8 /bin/bash
 
@@ -564,31 +592,38 @@ docker run --name some-mysql \
     --collation-server=utf8mb4_unicode_ci
 ```
 
-### 43、docker容器总线错误
+### 45、docker容器总线错误
 
 > Bus error (core dumped)
 
 > 原因是在 `docker` 运行的时候，`shm` 分区设置太小导致 `share memory` 不够。不设置 `--shm-size` 参数时，`docker` 给容器默认分配的 `shm` 大小为 `64M`，导致程序启动时不足。具体原因还是因为安装 `pytorch` 包导致了，多进程跑任务的时候，`docker` 容器分配的共享内存太小，导致 `torch` 要在 `tmpfs` 上面放模型数据用于子线程的 共享不足，就出现报错了。
 
-```
+```text
 # 问题原因
 df -TH
 Filesystem     Type     Size  Used Avail Use% Mounted on
 overlay        overlay  2.0T  221G  1.4T   3% /
 tmpfs          tmpfs     68M     0   68M   0% /dev
 shm            tmpfs     68M   41k   68M   1% /dev/shm
+```
 
+```bash
 # 启动docker的时候加上--shm-size参数(单位为b,k,m或g)
 docker run -it --rm --shm-size=200m pytorch/pytorch:latest
+```
 
+```yaml
 # 在docker-compose添加对应配置
 shm_size: '2gb'
 ```
 
-### 44、docker配置默认网段
+### 46、docker配置默认网段
 
-```
+```bash
 cat /etc/docker/daemon.json
+```
+
+```json
 {
     "registry-mirrors": ["https://XXXX"],
     "default-address-pools":[{"base":"172.17.0.0/12", "size":24}],
@@ -602,22 +637,26 @@ cat /etc/docker/daemon.json
         }
     }
 }
+```
 
+`base` 的 /12 边界应写 `172.16.0.0/12`；原记录 `172.17.0.0/12` 不是 /12 边界，解析时会被掩码归整到 172.16.0.0/12，新配置请直接写边界地址。
+
+```bash
 docker network inspect app | grep Subnet
 ```
 
-### 45、docker定时任务
+### 47、docker定时任务
 
-```
+> crontab 条目不支持反斜杠换行，命令需写在同一行。
+
+```text
 # Crontab定时任务
-0 */6 * * * \
-    docker exec -t <container_name> sh -c \
-        'exec mysqldump --all-databases -uroot -ppassword ......'
+0 */6 * * * docker exec -t <container_name> sh -c 'exec mysqldump --all-databases -uroot -p<密码>' > /backup/all-databases.sql
 ```
 
-### 46、docker删除镜像报错
+### 48、docker删除镜像报错
 
-```
+```bash
 # 查询依赖 - image_id表示镜像名称
 docker image inspect --format='{{.RepoTags}} {{.Id}} {{.Parent}}' $(docker image ls -q --filter since=<image_id>)
 
@@ -628,9 +667,11 @@ docker rmi -f c565xxxxc87f
 docker rmi $(docker images --filter "dangling=true" -q --no-trunc)
 ```
 
-### 47、scratch镜像
+### 49、scratch镜像
 
 [https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch](https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch)
+
+完整 rootfs 构建另见 [debootstrap 构建基础镜像](debootstrap.md)。
 
 ```dockerfile
 FROM scratch
@@ -638,21 +679,21 @@ ADD hello /
 CMD ["/hello"]
 ```
 
-```
+```bash
 apt-get install build-essential
 gcc -o hello -static hello.c
 
 musl-gcc -o hello -static hello.c
 ```
 
-### 48、通过镜像提取dockerfile
+### 50、通过镜像提取dockerfile
 
-```
+```bash
 alias dfimage="docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"
 dfimage -sV=1.36 mariadb:10.4
 ```
 
-### 49、distroless镜像
+### 51、distroless镜像
 
 [distroless](https://github.com/GoogleContainerTools/distroless)
 
@@ -672,7 +713,9 @@ dfimage -sV=1.36 mariadb:10.4
 > 
 > debug-nonroot
 
-```
+> 第三方代理地址（gcr.dockerproxy.com）可用性随时间变化，拉取失败时换回官方源。
+
+```bash
 docker pull gcr.io/distroless/base
 docker pull gcr.dockerproxy.com/distroless/static:nonroot
 docker pull gcr.dockerproxy.com/distroless/base
@@ -707,13 +750,13 @@ docker pull gcr.dockerproxy.com/distroless/static-debian11
 docker pull gcr.dockerproxy.com/distroless/static-debian9
 ```
 
-### 50、清除未使用容器
+### 52、清除未使用容器
 
-```
+```bash
 docker system prune
 ```
 
-### 51、docker/moby 官方工具
+### 53、docker/moby 官方工具
 
 [https://github.com/moby/moby/tree/master/contrib](https://github.com/moby/moby/tree/master/contrib)
 
@@ -721,13 +764,13 @@ docker system prune
 
 - download-frozen-image-v2.sh 通过sh拉取镜像
 
-### 52、拉取arm镜像
+### 54、拉取arm镜像
 
-```
+```bash
 docker pull arm64v8/alpine:3.18
 ```
 
-### 53、daemon.json 常用配置
+### 55、daemon.json 常用配置
 
 默认使用受信任的 HTTPS 仓库。测试环境确实需要 HTTP 仓库时，限制到单个内部地址，避免在公网使用。镜像缓存另见[代理与镜像说明](../proxy.md)。
 
@@ -737,46 +780,46 @@ docker pull arm64v8/alpine:3.18
 }
 ```
 
-### 54、Dozzle 日志查看器
+### 56、Dozzle 日志查看器
 
 [https://github.com/amir20/dozzle](https://github.com/amir20/dozzle)
 
-```
+```bash
 docker run --name dozzle -d --volume=/var/run/docker.sock:/var/run/docker.sock:ro -p 8888:8080 amir20/dozzle:latest
 ```
 
-### 55、区分镜像清理范围
+### 57、区分镜像清理范围
 
 先用 `docker image ls --filter dangling=true` 列出悬空镜像。`docker image prune` 默认针对悬空镜像，加 `-a` 会扩大到所有未被容器引用的镜像，包括可能需要的回退版本。`docker system prune` 还涉及停止的容器、未使用的网络与构建缓存。使用 nerdctl 时另行核对 containerd 的命名空间。
 
-### 56、容器调试
+### 58、容器调试
 
 本地容器先查 `docker ps -a`、`docker logs --tail 50 容器名` 和 `docker inspect 容器名`。若工作负载由 Kubernetes 管理，先看 [Pod 状态与日志](k8s_use.md)。
 
-### 57、Pod 的访问身份
+### 59、Pod 的访问身份
 
 使用 [ServiceAccount 与授权示例](k8s_yaml.md#serviceaccount) 区分应用身份和管理员身份。CA 证书只能用于验证服务端，不能作为完整的 kubeconfig。
 
-### 58、docker build proxy
+### 60、docker build proxy
 
-```
-docker build --build-arg HTTP_PROXY=http://192.168.0.127:1080 --build-arg HTTPS_PROXY=http://192.168.0.127:1080 .
+```bash
+docker build --build-arg HTTP_PROXY=http://<proxy-host>:1080 --build-arg HTTPS_PROXY=http://<proxy-host>:1080 .
 ```
 
-### 59、docker build  --build-arg
+### 61、docker build --build-arg
 
-```
+```dockerfile
 ARG REGISTRY=image.aa.cn:5000/
 ARG NAME_TAG=uv:python3.12-bookworm-slim
 ARG IMAGE=${REGISTRY}/${NAME_TAG}
 FROM ${IMAGE} AS builder
 ```
 
-```
+```bash
 docker build -t a:latest -f Dockerfile --build-arg REGISTRY=image.bb.cn:5000 .
 ```
 
-### 60、构建并导出
+### 62、构建并导出
 
 ```dockerfile
 FROM golang:1.26-bookworm AS builder
@@ -785,8 +828,8 @@ WORKDIR /src
 
 ARG GOPROXY=https://goproxy.cn,direct
 ARG GOSUMDB=sum.golang.org
-ARG HTTP_PROXY=http://10.0.0.1:1080
-ARG HTTPS_PROXY=http://10.0.0.1:1080
+ARG HTTP_PROXY=http://<proxy-host>:1080
+ARG HTTPS_PROXY=http://<proxy-host>:1080
 ARG NO_PROXY
 ENV GOPROXY=${GOPROXY}
 ENV GOSUMDB=${GOSUMDB}
@@ -811,7 +854,7 @@ FROM scratch AS artifact
 COPY --from=builder /out/ /
 ```
 
-```
+```bash
 # docker buildx build --platform linux/amd64 -f Dockerfile --output type=local,dest=./dist .
 docker build -f Dockerfile --target artifact -o . .
 ```
@@ -821,7 +864,7 @@ docker build -f Dockerfile --target artifact -o . .
 Linux 提供的主要的 NameSpace
 
 - Mount NameSpace- 用于隔离文件系统的挂载点
-- UTS NameSpace- 用于隔离 HostName 和 DomianName
+- UTS NameSpace- 用于隔离 HostName 和 DomainName
 - IPC NameSpace- 用于隔离进程间通信
 - PID NameSpace- 用于隔离进程 ID
 - Network NameSpace- 用于隔离网络
@@ -839,8 +882,21 @@ Linux 提供的主要的 NameSpace
 
 > 从左边看到了多个只读层，它们重叠在一起。除了最下面一层，其它层都会有一个指针指向下一层。这些层是Docker内部的实现细节，并且能够在主机（运行Docker的机器）的文件系统上访问到。统一文件系统（union file system）技术能够将不同的层整合成一个文件系统，为这些层提供了一个统一的视角，这样就隐藏了多层的存在，在用户的角度看来，只存在一个文件系统。就可以在图片的右边看到这个视角的形式。可以在主机文件系统上找到有关这些层的文件。需要注意的是，在一个运行中的容器内部，这些层是不可见的。在我的主机上，我发现它们存在于/var/lib/docker/aufs目录下。
 
-```
-sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── containers├── graph├── init├── linkgraph.db├── repositories-aufs├── tmp├── trust└── volumes7 directories, 2 files
+> 下文为早期 aufs/graph 存储驱动的目录结构；现代 overlay2 的目录与分层见 [overlay2 镜像分层与存储](overlay2.md)。
+
+```text
+sudo tree -L 1 /var/lib/docker/
+/var/lib/docker/
+├── aufs
+├── containers
+├── graph
+├── init
+├── linkgraph.db
+├── repositories-aufs
+├── tmp
+├── trust
+└── volumes
+7 directories, 2 files
 ```
 
 ### Container Definition
@@ -863,14 +919,18 @@ sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── container
 
 > 可以通过运行以下命令来验证上面所说的：
 
-```
+```bash
 docker run ubuntu touch happiness.txt
 ```
 
 > 即便是这个ubuntu容器不再运行，依旧能够在主机的文件系统上找到这个新文件。
 
+```bash
+find / -name happiness.txt
 ```
-find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
+
+```text
+/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 ```
 
 ### Image Layer Definition
@@ -891,7 +951,7 @@ find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 
 > 我发现在我自己的主机上，镜像层（image layer）的元数据被保存在名为”json”的文件中，比如说：
 
-```
+```text
 /var/lib/docker/graph/e809f156dc985.../json
 ```
 
@@ -903,7 +963,7 @@ find / -name happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 
 > 现在，让结合上面提到的实现细节来理解Docker的命令。
 
-```
+```bash
 docker create <image-id>
 ```
 
@@ -913,7 +973,7 @@ docker create <image-id>
 
 ![深入理解Docker容器和镜像](../../imgs/new_rw_layer.jpg)
 
-```
+```bash
 docker start <container-id>
 ```
 
@@ -921,7 +981,7 @@ docker start <container-id>
 
 > Docker start命令为容器文件系统创建了一个进程隔离空间。注意，每一个容器只能够有一个进程隔离空间。
 
-```
+```bash
 docker run <image-id>
 ```
 
@@ -933,7 +993,7 @@ docker run <image-id>
 
 > 从图片可以看出，docker run 命令先是利用镜像创建了一个容器，然后运行这个容器。这个命令非常的方便，并且隐藏了两个命令的细节，但从另一方面来看，这容易让用户产生误解。
 
-```
+```bash
 docker ps
 ```
 
@@ -941,15 +1001,15 @@ docker ps
 
 > docker ps 命令会列出所有运行中的容器。这隐藏了非运行态容器的存在，如果想要找出这些容器，我们需要使用下面这个命令。
 
-```
-docker ps –a
+```bash
+docker ps -a
 ```
 
 ![深入理解Docker容器和镜像](../../imgs/docker_ps_a.jpg)
 
-> docker ps –a命令会列出所有的容器，不管是运行的，还是停止的。
+> docker ps -a命令会列出所有的容器，不管是运行的，还是停止的。
 
-```
+```bash
 docker images
 ```
 
@@ -957,15 +1017,15 @@ docker images
 
 > docker images命令会列出了所有顶层（top-level）镜像。实际上，在这里我们没有办法区分一个镜像和一个只读层，所以我们提出了top-level镜像。只有创建容器时使用的镜像或者是直接pull下来的镜像能被称为顶层（top-level）镜像，并且每一个顶层镜像下面都隐藏了多个镜像层。
 
-```
-docker images –a
+```bash
+docker images -a
 ```
 
 ![深入理解Docker容器和镜像](../../imgs/docker_image_a.jpg)
 
-> docker images –a命令列出了所有的镜像，也可以说是列出了所有的可读层。如果想要查看某一个image-id下的所有层，可以使用docker history来查看。
+> docker images -a命令列出了所有的镜像，也可以说是列出了所有的可读层。如果想要查看某一个image-id下的所有层，可以使用docker history来查看。
 
-```
+```bash
 docker stop <container-id>
 ```
 
@@ -973,7 +1033,7 @@ docker stop <container-id>
 
 > docker stop命令会向运行中的容器发送一个SIGTERM的信号，然后停止所有的进程。
 
-```
+```bash
 docker kill <container-id>
 ```
 
@@ -981,7 +1041,7 @@ docker kill <container-id>
 
 > docker kill 命令向所有运行在容器中的进程发送了一个不友好的SIGKILL信号。
 
-```
+```bash
 docker pause <container-id>
 ```
 
@@ -989,7 +1049,7 @@ docker pause <container-id>
 
 > `docker stop` 和 `docker kill` 会发送信号。Linux 上的 `docker pause` 使用 cgroups 暂停容器内的进程，恢复时使用 `docker unpause`。参见 [Docker pause 文档](https://docs.docker.com/reference/cli/docker/container/pause/)。
 
-```
+```bash
 docker rm <container-id>
 ```
 
@@ -997,7 +1057,7 @@ docker rm <container-id>
 
 > docker rm命令会移除构成容器的可读写层。注意，这个命令只能对非运行态容器执行。
 
-```
+```bash
 docker rmi <image-id>
 ```
 
@@ -1005,7 +1065,7 @@ docker rmi <image-id>
 
 > docker rmi 命令会移除构成镜像的一个只读层。只能够使用docker rmi来移除最顶层（top level layer）（也可以说是镜像），也可以使用-f参数来强制删除中间的只读层。
 
-```
+```bash
 docker commit <container-id>
 ```
 
@@ -1015,7 +1075,7 @@ docker commit <container-id>
 
 > docker commit命令将容器的可读写层转换为一个只读层，这样就把一个容器转换成了不可变的镜像。
 
-```
+```bash
 docker build
 ```
 
@@ -1027,7 +1087,7 @@ docker build
 
 > 从上图可以看到，build命令根据Dockerfile文件中的FROM指令获取到镜像，然后重复地1）run（create和start）、2）修改、3）commit。在循环中的每一步都会生成一个新的层，因此许多新的层会被创建。
 
-```
+```bash
 docker exec <running-container-id>
 ```
 
@@ -1035,7 +1095,7 @@ docker exec <running-container-id>
 
 > docker exec 命令会在运行中的容器执行一个新进程。
 
-```
+```bash
 docker inspect <container-id> or <image-id>
 ```
 
@@ -1043,7 +1103,7 @@ docker inspect <container-id> or <image-id>
 
 > docker inspect命令会提取出容器或者镜像最顶层的元数据。
 
-```
+```bash
 docker save <image-id>
 ```
 
@@ -1051,15 +1111,15 @@ docker save <image-id>
 
 > docker save命令会创建一个镜像的压缩文件，这个文件能够在另外一个主机的Docker上使用。和export命令不同，这个命令为每一个层都保存了它们的元数据。这个命令只能对镜像生效。
 
-```
+```bash
 docker export <container-id>
 ```
 
 ![深入理解Docker容器和镜像](../../imgs/docker_export.jpg)
 
-> docker export命令创建一个tar文件，并且移除了元数据和不必要的层，将多个层整合成了一个层，只保存了当前统一视角看到的内容（译者注：expoxt后的容器再import到Docker中，通过docker images –tree命令只能看到一个镜像；而save后的镜像则不同，它能够看到这个镜像的历史镜像）。
+> docker export命令创建一个tar文件，并且移除了元数据和不必要的层，将多个层整合成了一个层，只保存了当前统一视角看到的内容（译者注：export后的容器再import到Docker中，通过docker images --tree命令只能看到一个镜像；而save后的镜像则不同，它能够看到这个镜像的历史镜像。--tree 为旧版命令，现已移除）。
 
-```
+```bash
 docker history <image-id>
 ```
 
@@ -1119,36 +1179,35 @@ docker history <image-id>
 
 [dockerhub_dockurr/windows](https://hub.docker.com/r/dockurr/windows)
 
-### 1、提前准备windows ios
+### 1、提前准备 Windows ISO
 
-> 必须使用custom.iso
+> 自定义 ISO 需绑定到容器内的 `/custom.iso`，此时 `VERSION` 环境变量被忽略；也可用 `VERSION` 指定 ISO 的下载 URL。
 
-```
+```bash
 mkdir /storage
-cp *.ios /storage/custom.iso
+cp *.iso /storage/custom.iso
 ```
 
 ### 2、启动容器
 
-```
+```bash
 docker run -itd \
     -p 8006:8006 \
     -p 3389:3389 \
     --device=/dev/kvm \
     --cap-add NET_ADMIN \
     --stop-timeout 120 \
-    -e VERSION="custom.iso" \
     -e RAM_SIZE="10G" \
     -e CPU_CORES="10" \
     -e DISK_SIZE="100G" \
-    -v /storage:/storage \
+    -v /storage/custom.iso:/custom.iso \
     --name win11 \
     dockurr/windows
 ```
 
 ### 3、通过浏览器安装
 
-```
+```text
 http://{IP}:8006
 ```
 
@@ -1160,7 +1219,7 @@ http://{IP}:8006
 
 [https://github.com/macOScontainers/homebrew-formula](https://github.com/macOScontainers/homebrew-formula)
 
-```
+```bash
 # Install packages
 brew install --cask macfuse
 brew install docker docker-buildx macOScontainers/formula/bindfs macOScontainers/formula/containerd macOScontainers/formula/dockerd macOScontainers/formula/rund 
@@ -1174,10 +1233,10 @@ mkdir -p ~/.docker/cli-plugins
 ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
 ```
 
-```
+```bash
 echo <YOUR_ACCESS_TOKEN> | docker login ghcr.io -u <GITHUB_USERNAME> --password-stdin
 ```
 
-```
+```bash
 docker run --rm -it ghcr.io/macoscontainers/macos-jail/ventura:latest echo "Hello from macOS container ^_^"
 ```

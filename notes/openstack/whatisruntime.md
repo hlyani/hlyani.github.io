@@ -4,7 +4,7 @@
 
 ## 一、物理机
 
-```
+```text
 dmidecode -s system-product-name
 
 X10DRH
@@ -14,7 +14,7 @@ X10DRH
 
 ### 1、kvm
 
-```
+```text
 dmidecode -s system-product-name
 
 KVM
@@ -22,15 +22,15 @@ KVM
 
 ### 2、OpenStack
 
-```
+```text
 dmidecode -s system-product-name
 
 OpenStack Nova
 ```
 
-#### 3、VMware
+### 3、VMware
 
-```
+```text
 dmidecode -s system-product-name
 
 VMware Virtual Platform
@@ -38,7 +38,7 @@ VMware Virtual Platform
 
 ### 4、VirtualBox
 
-```
+```text
 dmidecode -s system-product-name
 
 VirtualBox
@@ -48,9 +48,9 @@ VirtualBox
 
 ### 1、docker
 
-> docker 容器通常会在"/"目录下有个一个dockerenv文件。老版本可能是dockerinit文件。
+> docker 容器通常会在 `/` 目录下有一个 `.dockerenv` 文件，老版本可能是 `.dockerinit` 文件。该文件只是线索：部分 containerd/CRI-O 环境也可能保留或缺失此文件，需结合 cgroup 判断。
 
-```
+```text
 ls /*docker*
 
 /.dockerenv
@@ -58,7 +58,7 @@ ls /*docker*
 
 > 或者直接通过查看cgroup信息中是否包含docker字段。
 
-```
+```bash
 cat /proc/1/cgroup
 ```
 
@@ -66,14 +66,16 @@ cat /proc/1/cgroup
 
 > 查看环境变量
 
-```
+```bash
 env | grep KUBE
 ```
 
->如果有根目录下有docker文件，且env有k8s环境变量说明容器运行时使用docker，否则是containerd。可通过cgroup进一步确认。
+> 原环境的经验：根目录有 docker 标记文件且 env 有 k8s 环境变量时，容器运行时多为 docker，否则可能是 containerd。此判断不绝对，以 cgroup 中的运行时字段为准。
 
-```
+```text
 cat /proc/1/cgroup|grep docker
 
 11:pids:/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod10cb94c2_305c_4edd_99d0_09428515a8c7.slice/cri-containerd-272a744e650bf5f6e13a3f83ee21f9f8bb4d8a527d3656db057e1f21b10b0871.scope
 ```
+
+> 上例 cgroup 路径中出现 `cri-containerd`，说明该 Pod 的容器运行时是 containerd 而不是 docker。

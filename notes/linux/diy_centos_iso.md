@@ -8,8 +8,11 @@
 
 > Anaconda是RedHat、CentOS、Fedora等Linux的安装管理程序，使用Python编写。可以提供文本、图形等安装管理方式，并支持Kickstart等脚本提供自动安装的功能。
 
+```bash
+mksquashfs /mnt /root/install.img -all-root -noF
 ```
-mksquashfs /mnt /root/install.img –all-root -noF
+
+```text
 usr/bin/anaconda 安装程序的主执行文件
 usr/lib/anaconda/iw/ 图形安装模式的模块
 usr/lib/anaconda/textw/ 文本安装模式的模块。
@@ -25,14 +28,14 @@ usr/lib/anaconda/vnc.py 用于控制对VNC进行设置（当在安装过程中�
 
 ## 2、创建目录media，并挂载iso。
 
-```
+```bash
 mkdir /media
-mount CentOS-7-x86_64-Minimal-1810.iso /media
+mount -o loop CentOS-7-x86_64-Minimal-1810.iso /media
 ```
 
 ## 3、创建镜像目录，并拷贝/media下的所有文件。
 
-```
+```bash
 mkdir /root/TMPOS
 cp -pRf /media/* /root/TMPOS/
 cp /media/.discinfo /root/TMPOS/
@@ -43,7 +46,7 @@ cp /media/.treeinfo /root/TMPOS/
 
 [iso 系统定制](https://www.cnblogs.com/appresearch/p/5484450.html)
 
-```
+```text
 %define product_family CentOS
 
 http://rpm.pbone.net/index.php3/stat/3/srodzaj/2/search/centos-release-7-3.1611.el7.centos.src.rpm
@@ -51,46 +54,48 @@ http://rpm.pbone.net/index.php3/stat/3/srodzaj/2/search/centos-release-7-3.1611.
 
 ## 5、修改centos-logos（可选）。
 
-```
+```bash
 tar -xf centos-logos-70.0.6.tar.xz
-tar -cvf centos-logos-70.0.6.tar.xz centos-logos-70.0.6/
+# 重新打包 .tar.xz 要用 -J（xz 压缩），-cvf 只生成未压缩 tar
+tar -cJf centos-logos-70.0.6.tar.xz centos-logos-70.0.6/
 cd centos-logos-70.0.6/pixmaps
 ```
 
 ## 6、修改isolinux（可选）。
 
-```
+```bash
 mkdir tmp
 cp initrd.img tmp/
+cd tmp
 xz -dc initrd.img |cpio -id
 
 vim .buildstamp
-...
-Product=CentOS
-...
+# ...
+# Product=CentOS
+# ...
 
 cd usr/share/pixmaps
-find . |cpio -c -o |xz -9 --format=lzma > initrd.img
+# 替换图片资源后回到解包根目录重新打包
+cd ../../..
+find . |cpio -c -o |xz -9 --format=lzma > ../initrd.img
 ```
 
 ## 7、修改LiveOS（可选）。
 
-```
+```bash
 cd LiveOS/
 unsquashfs squashfs.img
-cd squashfs-root
 mkdir t
-mount -o rw rootfs.img t
-cd usr/share/anaconda/pixmaps/
-cd usr/share/anaconda/pixmaps/rnotes/en/
-vim etc/os-release
-vim etc/redhat-release
-vim etc/system-release
-vim etc/centos-release
+mount -o loop,rw squashfs-root/rootfs.img t
+# 替换 t/usr/share/anaconda/pixmaps/（含 rnotes/en/）下的图片
+vim t/etc/os-release
+vim t/etc/redhat-release
+vim t/etc/system-release
+vim t/etc/centos-release
 
-vim usr/lib64/python2.7/site-packages/pyanaconda/ui/gui/hubs/progress.py
+vim t/usr/lib64/python2.7/site-packages/pyanaconda/ui/gui/hubs/progress.py
 #self.set_warning(_("Use of this product is subject to the license agreement found at %s") % eulaLocation)
-umoun t
+umount t
 rm -rf t
 rm -rf squashfs.img
 mksquashfs squashfs-root/ squashfs.img -all-root -noF
@@ -99,14 +104,14 @@ rm -rf squashfs-root
 
 ## 8、准备ks.cfg文件 isolinux/ks.cfg。
 
-```
+```text
 安装前运行自定义脚本
 %pre表示系统安装前，此时ISO镜像文件被挂载到内存中Linux的/mnt/source
 
 安装后运行自定义脚本
 %post 在系统安装后执行
-–不带参数，其实就是在真实的操作系统里操作。
-–nochroot 已安装的真实操作系统被挂载到内存虚拟操作系统中的/mnt/sysimage目录。这个参数的用途主要是配合%pre使用的。先将光盘里的文件copy到内存运行的虚拟操作系统，再从内存虚拟操作系统copy到已安装的真实操作系统操作。
+- 不带参数，其实就是在真实的操作系统里操作。
+- nochroot 已安装的真实操作系统被挂载到内存虚拟操作系统中的/mnt/sysimage目录。这个参数的用途主要是配合%pre使用的。先将光盘里的文件copy到内存运行的虚拟操作系统，再从内存虚拟操作系统copy到已安装的真实操作系统操作。
 %post --nochroot
 mkdir /media
 mount /dev/cdrom /media/
@@ -126,8 +131,8 @@ keyboard --vckeymap=us --xlayouts='us'
 # Reboot after installation  
 reboot  
 # Root password  
-rootpw 123456 
-user --name="kyos" --password="123456" --groups=users 
+rootpw <ROOT_PASSWORD>
+user --name="kyos" --password="<USER_PASSWORD>" --groups=users
 # System timezone  
 timezone Asia/Shanghai --isUtc --nontp
 # System language
@@ -211,10 +216,10 @@ NETMASK=" |tee > /etc/sysconfig/network-scripts/ifcfg-eth$i
 
 done
 
-#add pcadmin to sudoers
-echo "tmpos ALL=(ALL)       ALL" >> /etc/sudoers
-# add tmpos to group users
-usermod -a -G users tmpos
+#add kyos to sudoers
+echo "kyos ALL=(ALL)       ALL" >> /etc/sudoers
+# add kyos to group users
+usermod -a -G users kyos
 
 # kolla
 systemctl disable postfix
@@ -236,8 +241,8 @@ cp -r /usr/share/kystack /opt
 
 ## 9、修改isolinux.cfg文件,isolinux/isolinux.cfg。
 
-```
-找到lable linux，在append里面添加ks=cdrom:/isolinux/ks.cfg net.ifnames=0 biosdevname=0，修改LABLE=TMPOS（在之后构建TMPOS时-V参数会用到）。
+```text
+找到label linux，在append里面添加ks=cdrom:/isolinux/ks.cfg net.ifnames=0 biosdevname=0，修改LABEL=TMPOS（在之后构建TMPOS时-V参数会用到）。
 net.ifnames=0 biosdevname=0 修改网卡名为ethx。
 
 ...
@@ -251,9 +256,9 @@ label linux
 [说明]：斜体部分可选，代表是否在安装时对网络部分进行提示交互。
 其他相关label可以根据需求注释掉。
 注意点：
-1）memu label 后面的内容是在光盘引导起来菜单的内容，^后面的字母是菜单的快捷键；
+1）menu label 后面的内容是在光盘引导起来菜单的内容，^后面的字母是菜单的快捷键；
 2）通过inst.ks关键字指明ks.cfg文件位置；
-3）inst.stages2标识的是系统按照介质位置，这里使用hd:LABEL表明寻找的是label为TMPOS的安装介质，使用LABEL关键字的好处是可以精确指定安装介质，为什么label是TMPOS，是因为我在制作光盘镜像的时候指定的，方法在后面有介绍。
+3）inst.stage2标识的是系统安装介质位置，这里使用hd:LABEL表明寻找的是label为TMPOS的安装介质，使用LABEL关键字的好处是可以精确指定安装介质，为什么label是TMPOS，是因为我在制作光盘镜像的时候指定的，方法在后面有介绍。
 ```
 
 `isolinux.cfg`
@@ -333,13 +338,13 @@ menu end
 
 ## 10、安装相关软件。
 
-```
+```bash
 yum -y install xorriso syslinux isomd5sum squashfs-tools createrepo
 ```
 
 ## 11、准备efi启动。
 
-```
+```bash
 mkdir -p /root/TMPOS/efi_image
 dd bs=1M count=100 if=/dev/zero of=/root/TMPOS/efiboot.img
 mkfs.vfat -n EFI /root/TMPOS/efiboot.img
@@ -353,13 +358,12 @@ echo "title Install TMPOS" >> /root/TMPOS/EFI/BOOT/BOOTX64.conf
 echo "  kernel /vmlinuz biosdevname=0 showmenu=yes inst.stage2=hd:LABEL=TMPOS quiet inst.ks=hd:LABEL=TMPOS:/isolinux/ks.cfg" >> /root/TMPOS/EFI/BOOT/BOOTX64.conf
 echo "  initrd /initrd.img" >> /root/TMPOS/EFI/BOOT/BOOTX64.conf
 
-修改 /root/TMPOS/EFI/BOOT/grub.cfg
-添加
-...
-menuentry 'Install TMPOS' --class fedora --class gnu-linux --class gnu --class os {
-        linuxefi /images/pxeboot/vmlinuz inst.stage2=hd:LABEL=TMPOS quiet net.ifnames=0 biosdevname=0 inst.ks=hd:LABEL=TMPOS:/isolinux/ks.cfg
-        initrdefi /images/pxeboot/initrd.img
-...
+# 修改 /root/TMPOS/EFI/BOOT/grub.cfg，添加：
+# ...
+# menuentry 'Install TMPOS' --class fedora --class gnu-linux --class gnu --class os {
+#         linuxefi /images/pxeboot/vmlinuz inst.stage2=hd:LABEL=TMPOS quiet net.ifnames=0 biosdevname=0 inst.ks=hd:LABEL=TMPOS:/isolinux/ks.cfg
+#         initrdefi /images/pxeboot/initrd.img
+# ...
 
 cp -r /root/TMPOS/isolinux/vmlinuz /root/TMPOS/efi_image/
 cp -r /root/TMPOS/isolinux/initrd.img /root/TMPOS/efi_image/
@@ -372,7 +376,7 @@ rm -rf /root/TMPOS/efi_image/
 
 ## 12、准备安装源。
 
-```
+```text
  1）将需要的源追加复制到/root/TMPOS/Packages中。
  2) 清除/root/TMPOS/repodata 中除了*.comps.xml外的其他文件，并将新加的包名写入*.comps.xml里
       <packagereq type="default">ntp</packagereq>
@@ -383,7 +387,6 @@ rm -rf /root/TMPOS/efi_image/
       <packagereq type="default">mlocate</packagereq>
       <packagereq type="default">net-tools</packagereq>
       <packagereq type="default">atop</packagereq>
-      <packagereq type="default">iftop</packagereq>
       <packagereq type="default">vim</packagereq>
       <packagereq type="default">wget</packagereq>
       <packagereq type="default">tmux</packagereq>
@@ -422,7 +425,7 @@ rm -rf /root/TMPOS/efi_image/
  cd /root/TMPOS
  createrepo -g repodata/*comps.xml .
  
- 4) 在/root/TMPOS/isolinux/ks.cf中添加相应组名
+ 4) 在/root/TMPOS/isolinux/ks.cfg中添加相应组名
  %packages
  @core
  @kolla
@@ -431,7 +434,7 @@ rm -rf /root/TMPOS/efi_image/
 
 ## 13、构建TMPOS。
 
-```
+```text
 mkisofs参数简介
 -o 指定映像文件的名称。
 -o /root/boot.iso ：创建完后放在哪
@@ -440,16 +443,16 @@ mkisofs参数简介
 -c isolinux/boot.cat ：指明引导时显示菜单的文件
 -no-emul-boot 非模拟模式启动。
 -boot-load-size 4 设置载入部分的数量。
--boot-info-table 在启动的图像中现实信息。
+-boot-info-table 在启动的图像中显示信息。
 -joliet-long 使用 joliet 格式的目录与文件名称，长文件名支持。
 -R 或 -rock 使用 Rock RidgeExtensions 。
 -J 或 -joliet 使用 Joliet 格式的目录与文件名称。
 -v 或 -verbose 执行时显示详细的信息。
--T 或-translation-table 建立文件名的转换表，适用于不支持 Rock Ridge Extensions 的系统上。
+-T 或 -translation-table 建立文件名的转换表，适用于不支持 Rock Ridge Extensions 的系统上。
 -V “CentOS 6.6 X86_64 boot disk”：指明光盘标签为”CentOS 6.6 X86_64 boot disk“
 ```
 
-```
+```bash
 xorriso -as mkisofs \
 	-V "TMPOS" -p "tmp" \
 	-J -R \

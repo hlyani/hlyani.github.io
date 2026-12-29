@@ -151,14 +151,14 @@ function checkSite() {
     dockercompose: 'docker/docker_compose.html', 'doker compose': 'docker/docker_compose.html',
     kubctl: 'docker/k8s_use.html', ngnix: 'linux/nginx.html',
     'K8s OOMKiled': 'docker/k8s_troubleshooting.html#oomkilled',
-    'docker磁盘': 'docker/docker.html#磁盘空间不足',
-    '磁盘不足': 'docker/docker.html#磁盘空间不足',
+    'docker磁盘': 'docker/docker.html#40磁盘空间不足',
+    '磁盘不足': 'docker/docker.html#40磁盘空间不足',
     git: 'git.html', k8s: 'docker/k8s.html', kubectl: 'docker/k8s_use.html',
     'git reset': 'git.html#9reset', 'k8s yaml': 'docker/k8s_yaml.html',
     'k8s OOMKilled': 'docker/k8s_troubleshooting.html#oomkilled',
     CrashLoopBackOff: 'docker/k8s_troubleshooting.html#crashloopbackoff',
     ImagePullBackOff: 'docker/k8s_troubleshooting.html#imagepullbackoff',
-    '磁盘空间不足': 'docker/docker.html#磁盘空间不足'
+    '磁盘空间不足': 'docker/docker.html#40磁盘空间不足'
   })) {
     const first = rank(index, query)[0];
     if (!first || decodeURIComponent(first.url) !== 'notes/' + expected)

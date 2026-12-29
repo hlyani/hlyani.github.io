@@ -9,7 +9,8 @@
 设备进入adb模式
 
 ```bash
-adb connect 192.168.1.27:5555
+# 设备需先开启网络 adb（如先执行 adb tcpip 5555）；192.0.2.x 为示例地址
+adb connect 192.0.2.27:5555
 adb install app.apk
 ```
 

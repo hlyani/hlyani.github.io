@@ -1,5 +1,7 @@
 # Python 网页请求与 urllib2 旧例
 
+> 历史示例仅适用于 Python 2：`urllib2` 在 Python 3 中已拆分为 `urllib.request`、`urllib.error` 等模块，新代码请使用下面的 Python 3 写法（`urllib.request`）。
+
 ## Python 3 请求及解码
 
 ```python
@@ -18,7 +20,7 @@ with urlopen(req, timeout=10) as response:
 
 下列程序依赖当时的网站结构和 `urllib2`。页面结构或返回数量变化时，固定位置索引可能失效。
 
-```
+```python
 import urllib2
 import re
 import os
@@ -76,15 +78,17 @@ print(rates)
 def get_avarage(num_list):
     nsum = 0
     for i in range(len(num_list)):
-        nsum += i
+        nsum += num_list[i]
     return nsum/len(num_list)
 
 
 film_num = len(names)
-max_rate = max(rates
+max_rate = max(rates)
 index_max_rate = rates.index(max_rate)
 avarage_rate = get_avarage(rates)
 print("film sum: %d" % film_num)
 print("max rate: %f,film name is: %s" % (max_rate, names[index_max_rate]))
 print("avarage rate: %.2f" % avarage_rate)
 ```
+
+旧例中两处笔误已修正：`max(rates` 补全右括号；`get_avarage` 原误将下标 `i` 累加，改为累加列表元素 `num_list[i]`。

@@ -10,20 +10,20 @@
 
 ### 1、安装
 
-```
+```bash
 pip install Flask
 ```
 
 ### 2、测试
 
-```
+```bash
 python -c "import flask"
 flask --version
 ```
 
 ### 3、一般flask项目的目录结构
 
-```
+```text
 flask-demo/
   ├ run.py           # 应用启动程序
   ├ config.py        # 环境配置
@@ -63,7 +63,7 @@ if __name__ == '__main__':
 
 ### 2、运行
 
-```
+```text
 python hello.py
 
  * Running on http://0.0.0.0:5000/
@@ -84,7 +84,7 @@ flask基于jinja2模板引擎实现
 > 编辑 hello.html
 
 {% raw %}
-```
+```html
 <!doctype html>
 <title>Hello Sample</title>
 
@@ -98,7 +98,7 @@ flask基于jinja2模板引擎实现
 
 > 编辑 hello.py
 
-```
+```python
 from  flask import  Flask
 from  flask import  render_template
 
@@ -120,7 +120,7 @@ if  __name__  ==  '__main__':
 > 新建，并编辑 layout.html 的模板
 
 {% raw %}
-```
+```html
 <!doctype html>
 
 <title>Hello Sample</title>
@@ -137,7 +137,7 @@ if  __name__  ==  '__main__':
 > 修改之前的 hello.html
 
 {% raw %}
-```
+```html
 {%  extends  "layout.html" %}
 {%  block  body  %}
 {%  if  name  %}
@@ -155,8 +155,9 @@ if  __name__  ==  '__main__':
 
 > 打开页面，你会看到”Hello Flask”字样，而且”Flask”是斜体的，因为我们加了”em”标签。但有时我们并不想让这些HTML标签自动转义，特别是传递表单参数时，很容易导致HTML注入的漏洞。我们把上面的代码改下，引入”Markup”类：
 
-```
-from  flask import  Flask,  Markup
+```python
+from flask import Flask
+from markupsafe import Markup
 
 app  =  Flask(__name__)
 
@@ -166,6 +167,8 @@ def  index():
     return  Markup('<div>Hello %s</div>')  %  '<em>Flask</em>'
 ```
 
+> Flask 2.2 起弃用 `from flask import Markup`，2.3 起移除（2.3.1 曾短暂恢复）；新代码应像上例一样从 markupsafe 导入。Markup 只用于包装可信的 HTML 片段，用户输入仍应走自动转义。
+
 ### 6、request 对象
 
 沿用第 4 节的 `layout.html`，把下面的登录表单放在同一个 `templates` 目录中。
@@ -173,7 +176,7 @@ def  index():
 #### login.html
 
 {% raw %}
-```
+```html
 {% extends "layout.html" %}
 {% block body %}
 <form name="login" action="/login" method="post">
@@ -297,7 +300,7 @@ if __name__ == "__main__":
 ```
 
 ```python
-from flask import Flask,abort
+from flask import Flask, abort, render_template
 
 app = Flask(__name__)
 
@@ -310,7 +313,7 @@ if __name__ == "__main__":
 
 > 在实际开发过程中，并不会经常使用”abort()”来退出，常用的错误处理方法一般都是异常的抛出或捕获。装饰器”@app.errorhandler()”除了可以注册错误代码外，还可以注册指定的异常类型。让我们来自定义一个异常：
 
-```
+```python
 class InvalidUsage(Exception):
     status_code = 400
 
@@ -338,7 +341,7 @@ if __name__ == "__main__":
 
 >  Flask的URL规则是基于Werkzeug的路由模块。模块背后的思想是基于 Apache 以及更早的 HTTP 服务器主张的先例，保证优雅且唯一的 URL。 
 
-```
+```python
 @app.route('/projects/')
 def projects():
     return 'The project page'
@@ -368,10 +371,13 @@ def index():
 
 1. watchdog
 
-```
+```bash
 pip install watchdog
+```
 
+```python
 import json
+import time
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
@@ -397,7 +403,7 @@ observer.start()
 
 try:
     while True:
-        pass
+        time.sleep(1)  # 避免空转占满 CPU
 except KeyboardInterrupt:
     observer.stop()
 observer.join()
@@ -405,7 +411,7 @@ observer.join()
 
 2. importlib.reload()
 
-```
+```python
 import importlib
 import config  # 假设配置在 config.py 中
 
@@ -419,7 +425,7 @@ def reload_config():
 
 3. inotify-tools
 
-```
+```bash
 apk add inotify-tools  # Alpine
 apt-get update && apt-get install -y inotify-tools  # Debian/Ubuntu
 
@@ -452,14 +458,16 @@ spec:
   volumes:
   - name: config-volume
     configMap:
-      name: my-config	
+      name: my-config
 ```
+
+> 注意：busybox 镜像默认不带 inotifywait，sidecar 需使用安装了 inotify-tools 的自定义镜像；`kill -HUP 1` 只作用于本容器的 PID 1，默认不共享进程命名空间时通知不到应用容器，可设置 `shareProcessNamespace: true` 或改用其他重载机制。
 
 ### 13、gunicorn
 
 > gunicorn_config.py
 
-```
+```python
 from gevent import monkey
 monkey.patch_all()
 
@@ -581,7 +589,7 @@ def post_fork(server, worker):
 
 > apps.py
 
-```
+```python
 from pathlib import Path
 from flask import Blueprint, Flask
 
@@ -602,13 +610,13 @@ client_urls_prefix = [
 
 > 包安装
 
-```
+```bash
 pip install gunicorn==23.0.0 gevent==24.2.1
 ```
 
 > entrypoint.sh
 
-```
+```bash
 host=0.0.0.0
 port=9380
 
@@ -627,7 +635,7 @@ wait;
 | `post_fork(server, worker)` | **Worker 进程 fork 之后** | 适合 Worker 进程的初始化操作                                 |
 | `pre_fork(server, worker)`  | **Worker 进程 fork 之前** | 在主进程里执行，适用于日志初始化、环境变量设置               |
 | `pre_exec(server)`          | **执行 exec 之前**        | 在 Gunicorn 重新执行（restart）前触发                        |
-| `when_ready(server)`        | **主进程完成启动**        | 适用于 Gunicorn **完成所有 worker 进程初始化后**，可以用来发送通知 |
+| `when_ready(server)`        | **主进程完成启动**        | 主进程初始化完成、fork worker 之前触发，可用来发送通知 |
 | `on_exit(server)`           | **主进程退出前**          | 适合做清理工作，如释放资源、发送日志等进程生命周期钩子       |
 
 **Worker 进程相关钩子**
@@ -636,17 +644,17 @@ wait;
 | ------------------------------------------ | ---------------------------- | -------------------------------------------- |
 | `pre_request(worker, req)`                 | **收到请求之前**             | 适用于日志记录、限流等操作                   |
 | `post_request(worker, req, environ, resp)` | **请求处理完毕**             | 适用于记录访问日志、统计请求数等             |
-| `worker_int(worker)`                       | **Worker 进程收到 `SIGINT`** | 适合做 Worker 进程内的清理，如关闭数据库连接 |
+| `worker_int(worker)`                       | **Worker 进程收到 `SIGINT`/`SIGQUIT` 退出后** | 适合做 Worker 进程内的清理，如关闭数据库连接 |
 | `worker_abort(worker)`                     | **Worker 进程因超时被杀死**  | 可以用于记录异常日志                         |
 | `worker_exit(server, worker)`              | **Worker 进程退出**          | 可以用于释放资源，比如关闭数据库连接、缓存等 |
-| `worker_ready(server, worker)`             | **Worker 进程初始化完成**    | Worker 完成启动后触发                        |
-| `nanny_callback(server, worker)`           | **Worker 进程异常时触发**    | 适用于健康检查、异常恢复                     |
+| `post_worker_init(worker)`                 | **Worker 初始化应用完成**    | Worker 加载完应用后触发（Gunicorn 没有 worker_ready 钩子） |
+| `child_exit(server, worker)`               | **Worker 子进程退出后**      | 在主进程触发，适合统计与清理（Gunicorn 没有 nanny_callback 钩子） |
 
 ### 14、uv
 
-> `uv` 是一个比 `pip` 更快的 Python 依赖管理工具的命令
+> `uv` 是用 Rust 编写的 Python 包与项目管理工具，命令用法类似 pip，但解析和安装更快。镜像源与 `uv pip` 接口另见 [pip 与 uv 镜像源](../pip.md)。
 
-```
+```bash
 pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
 pip3 config set global.trusted-host mirrors.aliyun.com; \
 mkdir -p /etc/uv && \
@@ -658,13 +666,13 @@ pipx install uv
 
 **pyproject.toml**
 
-```
+```bash
 uv init
 ```
 
 > `pyproject.toml` 取代了 `setup.py` 和 `requirements.txt`，让 Python 项目更加标准化。
 
-```
+```bash
 uv add requests
 ```
 
@@ -672,24 +680,24 @@ uv add requests
 
 >  重新解析 `pyproject.toml` 并更新 `uv.lock`
 
-```
-uv resolve
+```bash
+uv lock
 ```
 
 > 遇到依赖冲突，可以删除 uv.lock 并重新解析：
 
-```
+```bash
 rm uv.lock
-uv resolve
+uv lock
 ```
 
 > 用于**在 Python 3.10 环境下，根据 `uv.lock` 严格安装锁定版本的依赖**，不会重新解析 `pyproject.toml`
 
-```
+```bash
 uv sync --python 3.10 --frozen
 ```
 
-> `--frozen`：严格按照锁定文件（如 `requirements.txt` 或 `poetry.lock` / `pipenv.lock` / `uv.lock`）中的版本安装，**不做版本解析**（类似于 `pip install --require-hashes`）。
+> `--frozen`：不检查 `uv.lock` 是否与 `pyproject.toml` 一致，直接按 `uv.lock` 中的锁定版本安装，**不做版本解析**。uv 只读取 `uv.lock`，不识别 poetry.lock / pipenv.lock；`pip install --require-hashes` 是校验哈希，两者并不等价。
 
 | 命令                                               | 速度 | 依赖解析 | 严格版本         |
 | -------------------------------------------------- | ---- | -------- | ---------------- |
@@ -727,40 +735,40 @@ uv sync --python 3.10 --frozen
 
 sync
 
-```
+```bash
 # 同步所有依赖（包括dev）
 uv sync
 
-# 仅同步生产依赖
-uv sync --production
+# 排除 dev 组（仅生产依赖）
+uv sync --no-dev
 
-# 同步并清理多余包
-uv sync --clean
+# uv sync 默认精确同步，会自动移除多余包；要保留多余包用 --inexact
+uv sync
 ```
 
 lock
 
-```
+```bash
 # 生成新锁定文件
 uv lock
 
-# 检查更新但不写入（dry-run）
+# 检查锁文件是否与 pyproject.toml 一致（不写入）
 uv lock --check
 
-# 强制重新解析
-uv lock --update
+# 在约束范围内升级到最新版本（也可 --upgrade-package 指定单个包）
+uv lock --upgrade
 ```
 
 tree
 
-```
+```bash
 # 显示完整依赖树
 uv tree
 
 # 仅显示指定包的依赖路径
 uv tree flask
 
-# 反向追溯依赖（谁依赖了这个包）
+# 反向追溯依赖（谁依赖了这个包；--reverse 是 --invert 的别名）
 uv tree --reverse sqlalchemy
 
 # 输出为JSON格式
@@ -769,7 +777,7 @@ uv tree --format json
 
 创建虚拟环境
 
-```
+```bash
 uv venv -p 3.12
 
 uv pip install -e .
@@ -788,11 +796,11 @@ uv python
 
 ### 15、skywalking
 
-```
+```bash
 uv pip install apache-skywalking==1.1.0
 ```
 
-```
+```python
 def register_skywalking_server():
     services = os.environ.get('SW_AGENT_COLLECTOR_BACKEND_SERVICES')
     if services:
@@ -807,10 +815,12 @@ def register_skywalking_server():
 
 ### 16、logging
 
-```
+```python
 logging.getLogger("nacos").setLevel(logging.WARNING)
 
 logging.getLogger("nacos").disabled = True
 
 logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
 ```
+
+这里只是压低第三方库的日志噪音。logging 的级别、处理器与配置文件用法见 [Python logging](python_logging.md)。

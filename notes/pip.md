@@ -8,9 +8,11 @@
 | ------------ | ----------------------------------------------------- |
 | 清华 TUNA    | `https://pypi.tuna.tsinghua.edu.cn/simple`            |
 | 阿里云       | `https://mirrors.aliyun.com/pypi/simple`              |
-| 中国科技大学 | `https://pypi.mirrors.ustc.edu.cn/simple`             |
+| 中国科学技术大学 | `https://mirrors.ustc.edu.cn/pypi/simple`         |
 | 华为云       | `https://repo.huaweicloud.com/repository/pypi/simple` |
 | 腾讯云       | `https://mirrors.cloud.tencent.com/pypi/simple`       |
+
+中科大 PyPI 镜像已迁移到 `mirrors.ustc.edu.cn/pypi/simple`，旧地址 `pypi.mirrors.ustc.edu.cn/simple` 不再作为推荐入口，参见[官方帮助](https://mirrors.ustc.edu.cn/help/pypi.html)。
 
 ## pip 临时使用和默认设置
 
@@ -50,7 +52,7 @@ python -m pip check
 
 ## uv
 
-先创建虚拟环境，在项目目录运行下列命令。临时参数只影响当前命令。
+先创建虚拟环境，在项目目录运行下列命令。临时参数只影响当前命令。Flask 部署中的 uv lock/sync 实践见 [Flask 路由、模板与请求处理](python/flask.md)。
 
 ```bash
 uv venv

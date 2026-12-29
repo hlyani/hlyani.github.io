@@ -4,21 +4,23 @@
 
 ## 一、编译
 
-### 1、安装  golang
+### 1、安装 golang
 
-```
+```bash
 wget https://golang.google.cn/dl/go1.15.2.linux-amd64.tar.gz
 tar -C /usr/local -xzf go1.15.2.linux-amd64.tar.gz
 ```
 
-```
+```bash
 vim /etc/profile
 export PATH=$PATH:/usr/local/go/bin
 ```
 
 ### 2、获取源码（v1.19.2+k3s1）
 
-```
+> 仓库已迁移至 [k3s-io/k3s](https://github.com/k3s-io/k3s)，rancher/k3s 地址会重定向。
+
+```bash
 git clone -b v1.19.2+k3s1 --depth=1 https://github.com/rancher/k3s.git
 ```
 
@@ -30,34 +32,34 @@ git clone -b v1.19.2+k3s1 --depth=1 https://github.com/rancher/k3s.git
 
 ### 3、修改代理
 
-```
+```bash
 cd ./k3s/
 ```
 
-```
+```bash
 vim ./Dockerfile.dapper
-ARG http_proxy=http://192.168.0.110:1080
-ARG https_proxy=http://192.168.0.110:1080
+ARG http_proxy=http://<PROXY_IP>:1080
+ARG https_proxy=http://<PROXY_IP>:1080
 ...
 trivy --download-db-only --severity HIGH
 ...
-curl -x 192.168.0.110:1080 ...
+curl -x <PROXY_IP>:1080 ...
 ```
 
-```
+```bash
 vim ./scripts/download
-curl -x 192.168.0.110:1080
+curl -x <PROXY_IP>:1080
 ```
 
 ### 4、下载生成依赖
 
-```
+```bash
 mkdir -p build/data && ./scripts/download && go generate
 ```
 
 ### 5、编译
 
-```
+```bash
 SKIP_VALIDATE=true make
 ```
 
@@ -75,13 +77,19 @@ SKIP_VALIDATE=true make
 >
 > k3s-images.txt 为k3s相关镜像列表
 
-```
+```bash
 ls ./dist/artifacts/
+```
+
+```text
 k3s  k3s-airgap-images-amd64.tar  k3s-images.txt
 ```
 
-```
+```bash
 cat k3s-images.txt
+```
+
+```text
 docker.io/rancher/coredns-coredns:1.6.9
 docker.io/rancher/klipper-helm:v0.3.0
 docker.io/rancher/klipper-lb:v0.1.2
@@ -98,23 +106,23 @@ docker.io/rancher/pause:3.1
 
 ### 1、运行 k3s 控制节点（控制节点执行）
 
-```
+```bash
 cd dist/artifacts/
 ```
 
-```
+```bash
 ./k3s server &
 ```
 
 ### 2、查看集群状态（控制节点执行）
 
-```
+```bash
 ./k3s kubectl get nodes
 ```
 
 ### 3、运行 k3s 计算节点（计算节点执行）
 
-```
+```bash
 k3s agent --server https://myserver:6443 --token ${NODE_TOKEN}
 ```
 
@@ -124,13 +132,13 @@ k3s agent --server https://myserver:6443 --token ${NODE_TOKEN}
 
 ### 4、再次查看集群状态（控制节点执行）
 
-```
+```bash
 ./k3s kubectl get nodes
 ```
 
 ### 5、将 k3s 二进制执行文件放入环境变量中
 
-```
+```bash
 cp dist/artifacts/k3s /usr/bin/
 ```
 
@@ -142,13 +150,13 @@ cp dist/artifacts/k3s /usr/bin/
 
 ### 1、拷贝 k3s 二进制文件到系统命令中
 
-```
+```bash
 cp ./dist/artifacts/k3s-arm64 /usr/local/bin/k3s   
 ```
 
 ### 2、拷贝镜像到相应文件夹，使用离线镜像
 
-```
+```bash
 mkdir -p /var/lib/rancher/k3s/agent/images/
 cp dist/artifacts/k3s-airgap-images-arm64.tar /var/lib/rancher/k3s/agent/images/
 ```
@@ -157,26 +165,26 @@ cp dist/artifacts/k3s-airgap-images-arm64.tar /var/lib/rancher/k3s/agent/images/
 
 > https://github.com/rancher/k3s.git
 
-```
+```bash
 INSTALL_K3S_SKIP_DOWNLOAD=true ./install.sh
 ```
 
 ### 4、node 节点安装
 
-```
+```bash
 cat /var/lib/rancher/k3s/server/node-token
 K3S_TOKEN=${k3s_token} K3S_URL=https://serverIP:6443 ./install.sh
 ```
 
 ### 5、验证
 
-```
+```bash
 kubectl get nodes
 ```
 
 ### 6、卸载
 
-```
+```bash
 k3s-uninstall.sh
 k3s-agent-uninstall.sh
 ```

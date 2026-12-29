@@ -8,40 +8,40 @@
 
 [https://hub.docker.com/r/x11vnc/desktop](https://hub.docker.com/r/x11vnc/desktop)
 
-```
+```bash
 git clone https://github.com/hlyani/docker-ubuntu-vnc-desktop.git
 ```
 
-```
+```bash
 git clone https://github.com/hlyani/x11vnc-desktop.git
 ```
 
-```
+```bash
 docker pull x11vnc/desktop
 ```
 
-```
+```bash
 docker pull centminmod/docker-ubuntu-vnc-desktop
 ```
 
-### 3、查看主机 usb 设备
+### 2、查看主机 usb 设备
 
-```
+```bash
 apt -y install usbutils
 ```
 
-```
+```bash
 lsusb  -D /dev/bus/usb/001/001
 lsusb -s 001:001
 ```
 
-### 4、查看视频设备
+### 3、查看视频设备
 
-```
+```bash
 ls /dev/video*
 ```
 
-### 5、按设备映射
+### 4、按设备映射
 
 摄像头一般映射 `/dev/video0`，串口设备映射实际的 `/dev/ttyUSB0`。先用一次性容器确认节点可见，再配置图形环境。无需为单个设备开启特权模式或共享宿主机网络。
 
@@ -51,15 +51,15 @@ docker run --rm --device=/dev/video0 ubuntu ls -l /dev/video0
 
 以下图形环境示例还涉及 X11 和 GPU 访问。只在可信的本机测试环境中按需使用。
 
-```
+```bash
 docker run -it --rm --device=/dev/video0 -e DISPLAY=unix$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix whynot0/opencamrea:v1
 ```
 
-```
+```bash
 docker run -it --rm --runtime=nvidia -v /dev/bus/usb:/dev/bus/usb -e NVIDIA_VISIBLE_DEVICES=0 -v /tmp/.X11-unix:/tmp/.X11-unix -e DISPLAY=unix$DISPLAY cwaffles/openpose-python
 ```
 
-```
+```bash
 docker run -t -i --device=/dev/ttyUSB0 ubuntu bash
 ```
 
@@ -71,25 +71,25 @@ docker run -t -i --device=/dev/ttyUSB0 ubuntu bash
 
 ### 1、安装摄像头第三方软件
 
-```
+```bash
 apt install -y camorama
 ```
 
-```
+```bash
 apt install -y cheese
 ```
 
 ### 2、运行
 
-```
+```bash
 camorama
 ```
 
-```
+```bash
 cheese
 ```
 
-```
+```bash
 apt-get install guvcview
-guvcview -d /dev/video
+guvcview -d /dev/video0
 ```

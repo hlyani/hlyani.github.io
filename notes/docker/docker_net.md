@@ -4,13 +4,13 @@
 
 ## 一、docker 五种网络模式
 
-在docker run --net选项指定容器网络模式，docker有以下4种网络模式：
+在docker run --net选项指定容器网络模式，docker有以下5种网络模式：
 
 > docker使用linux的namespace技术来进行资源隔离，如pid namespace隔离进程，mount namespace隔离文件系统，network namespace提供一份独立的网络环境，包括网卡、路由、iptable规则等都与其他的network namespace隔离。一个docker容器一般会分配一个独立的network namespace。
 
 ### 1、host模式，--net=host
 
-> 但如果启动容器的时候使用host模式，那么这个容器将不会获得一个独立的network namespace，而是贺宿主机共用一个network namespace。容器将不会虚拟出自己的网卡、配置自己的ip等，而是使用宿主机的ip和端口。容器进程可以跟主机其它 root 进程一样可以打开低范围的端口，可以访问本地网络服务比如 D-bus，还可以让容器做一些影响整个主机系统的事情，比如重启主机。因此使用这个选项的时候要非常小心。如果进一步的使用 `--privileged=true`，容器会被允许直接配置主机的网络堆栈。
+> 但如果启动容器的时候使用host模式，那么这个容器将不会获得一个独立的network namespace，而是和宿主机共用一个network namespace。容器将不会虚拟出自己的网卡、配置自己的ip等，而是使用宿主机的ip和端口。容器进程可以跟主机其它 root 进程一样可以打开低范围的端口，可以访问本地网络服务比如 D-bus，还可以让容器做一些影响整个主机系统的事情，比如重启主机。因此使用这个选项的时候要非常小心。如果进一步的使用 `--privileged=true`，容器会被允许直接配置主机的网络堆栈。
 
 > 例如，我们在10.10.101.105/24的机器上用host模式启动一个含有web应用的docker容器，监听tcp 80端口。在容器中执行任何类似ifconfig命令查看网络环境时，看到的都是宿主机上的信息。而外界访问容器中的应用，则直接使用10.10.101.105:80即可，不用任何nat转换，就如直接跑在宿主机中一样。但是，容器的其他方面，如文件系统、进程列表等还是和宿主机隔离的。
 
@@ -46,7 +46,7 @@
 
 ## 二、跨主机通讯模式
 
-docker在垮主机通信方面一直比较弱。目前主要有容器网络模型（CNM）和容器网络接口（CNI）。k8s和docker之间通信采纳的是CNI。
+docker在跨主机通信方面一直比较弱。目前主要有容器网络模型（CNM）和容器网络接口（CNI）。Kubernetes 采用 CNI，Docker 原生网络基于 CNM（libnetwork）。
 
 ### 1、CNM模式（container network model）
 
@@ -56,11 +56,13 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 ### 2、CNI模式（container network interface）
 
-> CNI是google和coreos主导制定的容器网络标准，可以理解成一个协议。这个标准是在rkt网络提议基础上发展去来的，综合考虑了灵活性、扩展性、ip分配、多网卡等因素。
+> CNI是由CoreOS主导制定的容器网络标准，可以理解成一个协议。这个标准是在rkt网络提议基础上发展出来的，综合考虑了灵活性、扩展性、ip分配、多网卡等因素。
 
 > CNI本身实现了一些基本插件，比如bridge、ipvlan、macvlan、loopback、vlan等网络接口管理插件，还有dhcp、host-local等ip管理插件，并且主流的container网络解决方案都有对应CNI的支持能力，比如Flannel、Calico、Weave、Contiv、SR-IOV、Amazon ECS CNI Plugins等。
 
 ## 三、docker swarm 网络
+
+> 术语说明：下面 q*、qvb/qvo、br-int/br-tun/br-ex 等条目来自 OpenStack Neutron（OVS）网络环境，不是 Docker Swarm 的组件；k8s ingress 条目属于 Kubernetes。Swarm 自身的网络概念见 overlay networks、ingress network 和 docker_gwbridge。集群操作见 [Docker Swarm 集群管理](docker_swarm.md)。
 
 * q: quantum
 
@@ -70,9 +72,9 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 * o: openvswitch
 
-* qvb: quamtum veth bridge
+* qvb: quantum veth bridge
 
-* qvo: quamtum veth openvswitch
+* qvo: quantum veth openvswitch
 
 * br-int(集成网桥)
 
@@ -80,7 +82,7 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 * br-tun(通道网桥)
 
-  > br-tun同样也是是OpenvSwitch虚拟化出来的网桥，但是它不是用来充当虚拟交换机的，它的存在只是用来充当一个通道层，通过它上面的设备G与其他物理机上的br-tun通信，构成一个统一的通信层。这样的话，网络节点和计算节点、计算节点和计算节点这样就会点对点的形成一个以GRE为基础的通信网络，互相之间通过这个网络进行大量的数据交换。这样，网络节点和计算节点之间的通信就此打通了
+  > br-tun同样也是OpenvSwitch虚拟化出来的网桥，但是它不是用来充当虚拟交换机的，它的存在只是用来充当一个通道层，通过它上面的设备G与其他物理机上的br-tun通信，构成一个统一的通信层。这样的话，网络节点和计算节点、计算节点和计算节点这样就会点对点的形成一个以GRE为基础的通信网络，互相之间通过这个网络进行大量的数据交换。这样，网络节点和计算节点之间的通信就此打通了
 
 * br-ex(外部网桥)
 
@@ -92,13 +94,13 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 * ingress network
 
-  > 是一个特殊的overlay网络，用于服务节点间的负载均衡。但任何swarm节点在发布的端口上接受到请求时，它将该请求交给一个名为IPVS的模块。IPVS跟踪参与该服务的所有IP地址，选择其中一个，并通过ingress网络将请求路由到它。
+  > 是一个特殊的overlay网络，用于服务节点间的负载均衡。当任何swarm节点在发布的端口上接收到请求时，它将该请求交给一个名为IPVS的模块。IPVS跟踪参与该服务的所有IP地址，选择其中一个，并通过ingress网络将请求路由到它。
   >
   > 初始化或加入swarm集群时会自动创建ingress网络，大多数情况下，用户不需要自定义配置。
 
 * ingress
 
-  > ingress就是为了进入集群的请求提供路由规则的集合，ingress可以给k8s service提供集群外部访问的URL、负载均衡、SSL终止、HTTP路由等。为了配置这些ingress规则，集群管理员需要部署一个ingress controller，它监听ingress和service的变化，并根据规则配置负载均衡并提供访问入口。每个ingress都需要配置rules，目前k8s仅支持http规则。
+  > ingress就是为了进入集群的请求提供路由规则的集合，ingress可以给k8s service提供集群外部访问的URL、负载均衡、SSL终止、HTTP路由等。为了配置这些ingress规则，集群管理员需要部署一个ingress controller，它监听ingress和service的变化，并根据规则配置负载均衡并提供访问入口。每个ingress都需要配置rules，规则以 HTTP/HTTPS 路由为主。
   
 * docker_gwbridge
 
@@ -108,9 +110,9 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 ![docker_swarm_overlay](../../imgs/docker_swarm_overlay.jpg)
 
-（一）查看容器网络有三张网卡
+### （一）查看容器网络：三张网卡
 
-```
+```text
 # docker exec 4b805190a52b ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -133,16 +135,16 @@ docker在垮主机通信方面一直比较弱。目前主要有容器网络模�
 
 ### （二）网卡eth2@if85，172.18.0.9/16
 
-#### 1、查看宿主机网络，启动有一个网桥docker_gwbridge
+#### 1、查看宿主机网络，可以看到网桥docker_gwbridge
 
-```
+```text
 # docker network ls
 NETWORK ID          NAME                                              DRIVER              SCOPE
 b7d628709937        docker_gwbridge                                   bridge              local
 ```
 #### 2、查看docker_gwbridge详情，能看到容器4b805190a5的网络挂载在该网桥上
 
-```
+```text
 # docker inspect docker_gwbridge
 [
     {
@@ -196,7 +198,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 ```
 #### 3、查看宿主机iptables规则，发往172.18.0.0/16的包都转到docker_gwbridge网桥上
 
-```
+```text
 # iptables -t nat -S
 
 -A POSTROUTING -o docker_gwbridge -m addrtype --src-type LOCAL -j MASQUERADE
@@ -205,7 +207,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 ```
 #### 4、分别查看宿主机和容器内地址情况，可以看到宿主机的 vethc0a30fb@if84 对应容器内的 eth2@if85，设备号相连
 
-```
+```text
 # ip ad
 8: docker_gwbridge: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default 
     link/ether 02:42:e5:6e:d4:18 brd ff:ff:ff:ff:ff:ff
@@ -220,7 +222,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 
 ```
 
-```
+```text
 # docker exec 4b805190a52b ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -236,7 +238,7 @@ b7d628709937        docker_gwbridge                                   bridge    
 
 #### 1、查看网络信息，overlay的网络 ingress
 
-```
+```text
 # docker network ls
 NETWORK ID          NAME                                              DRIVER              SCOPE
 b7d628709937        docker_gwbridge                                   bridge              local
@@ -245,8 +247,8 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 2、查看ingress详情，子网10.255.0.0/16，同一个命名空间的容器有10.255.0.33/16
 
-```
-]# docker inspect ingress
+```text
+# docker inspect ingress
 [
     {
         "Name": "ingress",
@@ -295,11 +297,11 @@ mp3mrjuxu0et        ingress                                           overlay   
         "Peers": [
             {
                 "Name": "803317bab0a7",
-                "IP": "20.1.1.11"
+                "IP": "<节点IP1>"
             },
             {
                 "Name": "48c5f2b4c862",
-                "IP": "20.1.1.13"
+                "IP": "<节点IP2>"
             }
         ]
     }
@@ -308,7 +310,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 3、查看命名空间ingress-sbox的iptables规则
 
-```
+```text
 # nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t nat -S
 -P PREROUTING ACCEPT
 -P INPUT ACCEPT
@@ -321,7 +323,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 4、查看命名空间ingress-sbox的地址情况
 
-```
+```text
 # nsenter --net=/var/run/docker/netns/ingress_sbox ip ad
 
 6: eth0@if7: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue state UP group default 
@@ -332,7 +334,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 5、查看命名空间ingress，mp3mrjuxu0et
 
-```
+```text
 # nsenter --net=/var/run/docker/netns/1-mp3mrjuxu0 ip a
 
 5: vxlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc noqueue master br0 state UNKNOWN group default 
@@ -343,13 +345,13 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 6、查看容器端口，有一个20229
 
-```
+```text
 # docker inspect 4b805190a52b
 [
     {
         "Config": {
             "Env": [
-                "KAFKA_ADVERTISED_HOST_NAME=192.168.21.192",
+                "KAFKA_ADVERTISED_HOST_NAME=<宿主机IP>",
                 "KAFKA_ADVERTISED_PORT=20229",
                 "KAFKA_BROKER_ID=1",
               "KAFKA_ZOOKEEPER_CONNECT=my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181,"]
@@ -360,7 +362,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 7、查看ingress mangle表，找到目的端口到20229的规则
 
-```
+```text
 # nsenter --net=/var/run/docker/netns/ingress_sbox iptables -t mangle -S
 
 -A PREROUTING -p tcp -m tcp --dport 20229 -j MARK --set-xmark 0x11e/0xffffffff
@@ -368,7 +370,7 @@ mp3mrjuxu0et        ingress                                           overlay   
 
 #### 8、查看对应规则的 0x11e 对应10进制值
 
-```
+```text
 (venv36) [root@hl ~]# python
 Python 3.6.6 (default, Aug 13 2018, 18:24:23) 
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-28)] on linux
@@ -380,7 +382,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 #### 9、查看ipvsadm信息，找到端口转发到10.255.0.33
 
-```
+```text
 # yum -y install ipvsadm
 
 # nsenter --net=/var/run/docker/netns/ingress_sbox ipvsadm -ln
@@ -397,16 +399,18 @@ FWM  286 rr
 
 ### 1、查看容器网络
 
-```
+```bash
 docker network ls
 ```
 
 ### 2、使用命名空间进入虚拟机
 
-```
+> qdhcp-* 为 OpenStack Neutron 的 DHCP 命名空间。
+
+```bash
 ip netns ls
 
 ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ip a
 
-ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ssh root@20.1.1.11
+ip netns exec qdhcp-2e6ff4d6-b5ee-4390-892c-568ab5d71107 ssh root@<节点IP1>
 ```

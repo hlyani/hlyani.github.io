@@ -1,10 +1,10 @@
 # Hadoop 集群搭建
 
-示例沿用 Hadoop 2.x。若只有一台机器，按[单机伪分布式部署](hadoop_single.md)操作。这里的副本数 `1` 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。
+示例沿用 Hadoop 2.x（非 HA）。若只有一台机器，按[单机伪分布式部署](hadoop_single.md)操作。这里的副本数 `1` 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。需要 NameNode/ResourceManager 高可用及 Hive 时，参见[大数据环境部署](bigdata_deploy.md)（另一套版本与目录，勿混用）。
 
 ## 1、解压相关软件包
 
-```
+```bash
 tar -zxvf jdk1.8.0_111.tar.gz
 tar -zxvf hadoop-2.7.3.tar.gz
 tar -zxvf zookeeper-3.4.9.tar.gz
@@ -13,8 +13,11 @@ tar -zxvf hbase-1.2.3.tar.gz
 
 ## 2、增加环境变量
 
-```
+```bash
 vim /etc/profile
+```
+
+```bash
 export JAVA_HOME=/opt/jdk1.8.0_111
 export HADOOP_HOME=/opt/hadoop-2.7.3
 export ZOOKEEPER_HOME=/opt/zookeeper-3.4.9
@@ -24,14 +27,17 @@ export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_H
 
 ## 3、编辑hosts
 
-```
+```bash
 vim /etc/hosts
-192.168.1.1 hadoop1
+```
+
+```text
+<hadoop1 的 IP> hadoop1
 ```
 
 ## 4、配置hadoop
 
-```
+```bash
 cd hadoop-2.7.3/etc/hadoop
 ```
 
@@ -46,17 +52,22 @@ cd hadoop-2.7.3/etc/hadoop
 
 ## 6、将 slave 的主机名写入到该文件
 
-```
+```bash
 vim slaves
+```
+
+```text
 hadoop2
 hadoop3
 ```
 
 ## 7、编辑core-site.xml
 
-```
+```bash
 vim core-site.xml
+```
 
+```xml
 <configuration>
   <property>
     <name>fs.defaultFS</name>
@@ -72,8 +83,11 @@ vim core-site.xml
 
 ## 8、编辑hdfs-site.xml
 
-```
+```bash
 vim hdfs-site.xml
+```
+
+```xml
 <configuration>
   <property>
     <name>dfs.namenode.http-address</name>
@@ -100,9 +114,11 @@ vim hdfs-site.xml
 
 ## 9、编辑mapred-site.xml
 
-```
+```bash
 vim mapred-site.xml
+```
 
+```xml
 <configuration>
   <property>
     <name>mapreduce.framework.name</name>
@@ -121,12 +137,14 @@ vim mapred-site.xml
 
 ## 10、编辑yarn-site.xml
 
-```
+```bash
 vim yarn-site.xml
+```
 
+```xml
 <configuration>
   <property>
-    <name>yarn.resoursemanager.hostname</name>
+    <name>yarn.resourcemanager.hostname</name>
     <value>hadoop1</value>
   </property>
   <property>
@@ -142,7 +160,7 @@ vim yarn-site.xml
 
 > 首次启动需要先在 master 节点上执行 namenode 的格式化操作
 
-```
+```bash
 hdfs namenode -format
 ```
 
@@ -150,18 +168,24 @@ hdfs namenode -format
 
 > 完成 Hadoop 格式化后，在 namenode 节点上启动 Hadoop 各个服务
 
-```
+```bash
 start-dfs.sh
---------------
+```
+
+```text
+jps 输出示例：
 58993 NameNode
 59601 Jps
 59459 SecondaryNameNode
 59304 DataNode
 ```
 
-```
+```bash
 start-yarn.sh
---------------
+```
+
+```text
+jps 输出示例：
 58993 NameNode
 59649 ResourceManager
 59459 SecondaryNameNode
@@ -170,9 +194,12 @@ start-yarn.sh
 59304 DataNode
 ```
 
-```
+```bash
 mr-jobhistory-daemon.sh start historyserver
---------------------
+```
+
+```text
+jps 输出示例：
 58993 NameNode
 59649 ResourceManager
 60147 Jps
@@ -194,28 +221,33 @@ mr-jobhistory-daemon.sh start historyserver
 
 ## 13、系统启动正常后，跑个程序试试
 
+```bash
+mkdir input
+cd input
+echo "hello world">test1.txt
+echo "hello hadoop">test2.txt
+cd ..
+hdfs dfs -put input in
+hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar wordcount in out
+hdfs dfs -cat out/*
 ```
-$mkdir input
-$cd input
-$echo "hello world">test1.txt
-$echo "hello hadoop">test2.txt
-$cd ..
-$bin/hadoop dfs -put input in
-$bin/hadoop jar build/hadoop-0.20.2-examples.jar wordcount in out
-$bin/hadoop dfs -cat out/*
-```
+
+原文此处使用 Hadoop 0.20.2 的示例 jar 和已废弃的 `hadoop dfs` 命令，已按本文 2.7.3 环境更正。更多 HDFS 操作见[单机伪分布式部署](hadoop_single.md)第 18 节。
 
 ## 14、Hadoop配置文件说明
 
-> Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取配置文件），因此如果需要从伪分布式模式切换回非分布式模式，需要删除 core-site.xml 中的配置项。
-
-> 此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。
+运行方式由配置文件决定；`hadoop.tmp.dir` 未配置时默认落在 /tmp 下，重启可能被清理导致需要重新 format。完整说明见[单机伪分布式部署](hadoop_single.md)第 16 节的“Hadoop配置文件说明”。
 
 ## 15、配置zookeeper
 
-```
+```bash
 cd zookeeper-3.4.9/conf
 mv zoo_sample.cfg zoo.cfg
+```
+
+编辑 `zoo.cfg`（vim zoo.cfg），设置数据目录并登记集群成员：
+
+```properties
 dataDir=/opt/zookeeper-3.4.9/data
 
 server.0=hadoop1:2888:3888
@@ -227,7 +259,7 @@ server.2=hadoop3:2888:3888
 > 个名为 myid 的文件，并在hadoop1节点上的 myid 文件里输入 0，在hadoop2节点上的myid输入
 > 1，在hadoop3节点上的 myid 文件里输入 2
 
-```
+```bash
 mkdir /opt/zookeeper-3.4.9/data
 echo 0 >> /opt/zookeeper-3.4.9/data/myid
 ```
@@ -236,9 +268,12 @@ echo 0 >> /opt/zookeeper-3.4.9/data/myid
 
 > 每个节点启动zkserver
 
-```
+```bash
 zkServer.sh start
----------------------
+```
+
+```text
+jps 输出示例：
 5089 QuorumPeerMain
 5107 Jps
 4468 SecondaryNameNode
@@ -249,24 +284,32 @@ zkServer.sh start
 
 > 验证 ZooKeeper 服务，三台节点必须是 1 个 leader 2 个 follower 的状态才算配置正确
 
-```
+```bash
 zkServer.sh status 
 ```
 
 ## 16、配置hbase
 
-```
+> 本节为非 HA 环境下的 HBase 1.2.3 配置；HA 环境（HBase 1.2.0）见[大数据环境部署](bigdata_deploy.md)。HBase shell 常用命令见[HBase 数据模型与部署](hbase.md)。
+
+```bash
 cd hbase-1.2.3/conf
 ```
 
-```
+```bash
 vim hbase-env.sh
+```
+
+```bash
 export JAVA_HOME=/opt/jdk1.8.0_111
 export HBASE_MANAGES_ZK=false
 ```
 
-```
+```bash
 vim hbase-site.xml
+```
+
+```xml
 <configuration>
   <property>
     <name>hbase.rootdir</name>
@@ -287,8 +330,11 @@ vim hbase-site.xml
 </configuration>
 ```
 
-```
+```bash
 vim regionservers
+```
+
+```text
 hadoop1
 hadoop2
 hadoop3
@@ -299,9 +345,12 @@ hadoop3
 > 启动 HBase 时需要确保 hdfs 已经启动，使用命令 hdfs dfsadmin -report 查看以下 HDFS
 > 集群是否正常，如果正常，在 master 节点上执行以下命令启动 HBase 集群:
 
-```
+```bash
 start-hbase.sh 
------------------------------
+```
+
+```text
+jps 输出示例：
 5089 QuorumPeerMain
 4468 SecondaryNameNode
 4932 JobHistoryServer
@@ -312,6 +361,6 @@ start-hbase.sh
 4254 NameNode
 ```
 
-```
+```text
 http://hadoop1:16010
 ```

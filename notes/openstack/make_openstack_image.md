@@ -22,32 +22,34 @@
 
 ### 2、封装系统sysprep
 
-```
+在该目录运行 `sysprep.exe`，选择“进入系统全新体验(OOBE)”并勾选“通用”，完成后关机再捕获镜像。
+
+```text
 C:\Windows\System32\Sysprep
 ```
 
-### 3、# 压缩镜像的稀疏文件。
+### 3、压缩镜像的稀疏文件
 
-```
+```bash
 bsdtar -zcvf win10.qcow2.tar.gz win10.qcow2
 ```
 
-### 4、# 解压镜像。
+### 4、解压镜像
 
-```
+```bash
 tar -xvSf win10.qcow2.tar.gz
 ```
 
 ### 5、压缩镜像
 
-```
+```bash
 qemu-img convert -c -O qcow2 source.qcow2 shrunk.qcow2
 virt-sparsify /path/to/source.qcow2 --compress /path/to/output.qcow2
 ```
 
 ### 6、转换镜像格式为raw。
 
-```
+```bash
 qemu-img convert  -O raw win10.qcow2 win10.raw
 ```
 
@@ -74,7 +76,7 @@ openstack image create --container-format bare --disk-format raw --private --pro
 
 ### 1、安装 python 虚拟环境并进入。
 
-```
+```bash
 apt install python3-virtualenv squashfs-tools libguestfs-tools
 
 python3 -m venv venv3
@@ -85,7 +87,7 @@ source venv3/bin/activate
 
 [diskimage-builder](https://docs.openstack.org/diskimage-builder/latest/)
 
-```
+```bash
 pip install diskimage-builder
 ```
 
@@ -93,9 +95,9 @@ pip install diskimage-builder
 
 > build-ubuntu.sh
 
-```
+```bash
 #!/usr/bin/env bash
-  
+
 set -eux
 
 echo "deb http://mirrors.aliyun.com/ubuntu/ DIB_RELEASE main restricted universe multiverse
@@ -124,7 +126,7 @@ export DIB_APT_SOURCES="$(pwd)/sources.list"
 export DIB_CLOUD_INIT_DATASOURCES="ConfigDrive, OpenStack" # cloud-init datasource is ConfigDrive, OpenStack
 #export DIB_CLOUD_INIT_ALLOW_SSH_PWAUTH="yes"
 export DIB_DEV_USER_USERNAME="ubuntu"
-export DIB_DEV_USER_PASSWORD="qwe"
+export DIB_DEV_USER_PASSWORD="<口令>"
 export DIB_DEV_USER_PWDLESS_SUDO="yes"
 export DIB_DEV_USER_SHELL="/bin/bash"
 
@@ -134,15 +136,14 @@ DATE=$(date +%Y%m%d)
 
 disk-image-create -x ubuntu vm apt-sources cloud-init-datasources cloud-init selinux-permissive devuser -o ubuntu-server-${DIB_RELEASE}-x86_64-${DATE}.raw -t raw --checksum -x --logfile /tmp/image.log
 
-virt-sysprep --root-password password:qwe -a ubuntu-server-${DIB_RELEASE}-x86_64-${DATE}.raw
+virt-sysprep --root-password password:<口令> -a ubuntu-server-${DIB_RELEASE}-x86_64-${DATE}.raw
 
 # openstack image create --disk-format qcow2 --container-format bare --public --property os_type=linux --file cirros-0.5.2-x86_64-disk.img cirros
 
-# glance image-create --visibility public --property os_type=linux--file build-ubuntu-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name ubuntu-server-7.5-x8
-6_64-20180920 --progress   
+# glance image-create --visibility public --property os_type=linux --file build-ubuntu-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name ubuntu-server-7.5-x86_64-20180920 --progress
 ```
 
-```
+```bash
 bash build-ubuntu.sh
 ```
 
@@ -154,26 +155,26 @@ bash build-ubuntu.sh
 
 [centos-7-1808](https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-1808.qcow2.xz)
 
-```
+```bash
 wget https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
 xz -d CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
 ```
 
 > build-centos.sh
 
-```
+```bash
 #!/usr/bin/env bash
 
 set -eux
 
 #export ELEMENTS_PATH=tripleo-image-elements/elements:heat-agents:appcenter-config/elements
 #export DIB_RELEASE=xenial
-export DIB_LOCAL_IMAGE="CentOS-7-x86_64-GenericCloud-1808.qcow2" 
+export DIB_LOCAL_IMAGE="CentOS-7-x86_64-GenericCloud-1808.qcow2"
 export DIB_CLOUD_INIT_DATASOURCES="OpenStack"  # FIXME: we have not use config drive?
 export DIB_DISTRIBUTION_MIRROR=http://mirrors.163.com/centos
 #export DIB_CLOUD_INIT_ALLOW_SSH_PWAUTH="yes"
 #export DIB_DEV_USER_USERNAME="centos"
-#export DIB_DEV_USER_PASSWORD="123456"  # FIXME: weak password
+#export DIB_DEV_USER_PASSWORD="<口令>"
 #export DIB_DEV_USER_PWDLESS_SUDO="yes"
 #export DIB_DEV_USER_SHELL="/bin/bash"
 
@@ -181,10 +182,10 @@ rm -f /tmp/image.log
 
 disk-image-create -x centos7 vm cloud-init-datasources cloud-init selinux-permissive -o centos-server-7.5-x86_64-$(date +%Y%m%d).raw -t raw --checksum -x --logfile /tmp/image.log
 
-#glance image-create --visibility public --property os_type=linux--file build-centos-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name centos-server-7.5-x86_64-20180920 --progress
+#glance image-create --visibility public --property os_type=linux --file build-centos-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name centos-server-7.5-x86_64-20180920 --progress
 ```
 
-```
+```bash
 bash build-centos.sh
 ```
 
@@ -194,7 +195,7 @@ bash build-centos.sh
 
 #### 1、创建磁盘等
 
-```
+```bash
 # qemu-img create -f qcow2 /tmp/centos.qcow2 10G
 # virt-install --virt-type kvm --name centos --ram 1024 \
   --disk /tmp/centos.qcow2,format=qcow2 \
@@ -206,20 +207,22 @@ bash build-centos.sh
 
 #### 2、安装ACPI、让hypervisor可以重启和关闭虚拟机
 
-```
+```bash
 # yum install -y acpid
 # systemctl enable acpid
 ```
 
 #### 3、安装cloud-init
 
-```
+```bash
 yum install -y cloud-init
 ```
 
 `/etc/cloud/cloud.cfg`
 
-```text
+> 以下为 Ubuntu 的 cloud.cfg 示例（default_user 为 ubuntu）；CentOS 下默认用户与模块列表不同，按发行版调整。示例口令已替换为占位符。
+
+```yaml
 # The top level settings are used as module
 # and system configuration.
 
@@ -229,7 +232,7 @@ yum install -y cloud-init
 users:
    - default
 
-# If this is set, 'root' will not be able to ssh in and they 
+# If this is set, 'root' will not be able to ssh in and they
 # will get a message to login instead as the above $user (ubuntu)
 disable_root: true
 
@@ -237,8 +240,8 @@ disable_root: true
 preserve_hostname: false
 
 # Example datasource config
-# datasource: 
-#    Ec2: 
+# datasource:
+#    Ec2:
 #      metadata_urls: [ 'blah.com' ]
 #      timeout: 5 # (defaults to 50 seconds)
 #      max_wait: 10 # (defaults to 120 seconds)
@@ -286,7 +289,6 @@ cloud_final_modules:
  - rightscale_userdata
  - scripts-per-once
  - scripts-vendor
- - scripts-per-once
  - scripts-per-boot
  - scripts-per-instance
  - scripts-user
@@ -303,7 +305,7 @@ system_info:
    default_user:
      name: ubuntu
      lock_passwd: false
-     plain_text_passwd: '123456'
+     plain_text_passwd: '<口令>'
      gecos: Ubuntu
      groups: [adm, audio, cdrom, dialout, dip, floppy, netdev, plugdev, sudo, video]
      sudo: ["ALL=(ALL) NOPASSWD:ALL"]
@@ -311,55 +313,57 @@ system_info:
    ssh_svcname: ssh
 ```
 
-#### 3、安装cloud-utils-growpart来允许分区来调整大小
+#### 4、安装cloud-utils-growpart来允许分区来调整大小
 
-```
+```bash
 yum install -y cloud-utils-growpart
 ```
 
-#### 4、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route
+#### 5、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route
 
-```
+```bash
 # echo "NOZEROCONF=yes" >> /etc/sysconfig/network
 ```
 
-#### 5、配置控制台，编辑/etc/default/grub中的GRUB_CMDLIME_LINUX选择。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8
+#### 6、配置控制台，编辑/etc/default/grub中的GRUB_CMDLINE_LINUX。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8
 
-```
+```text
 ...
 GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=cl/root rd.lvm.lv=cl/swap console=tty0 console=ttyS0,115200n8"
 ```
 
-```
+```bash
 grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
-#### 6、关机
+#### 7、关机
 
-```
+```bash
 poweroff
 ```
 
-#### 7、清除MAC地址等详细信息
+#### 8、清除MAC地址等详细信息
 
-```
+```bash
 yum -y install libguestfs-tools
 ```
 
-```
+```bash
 virt-sysprep -d centos
 ```
 
-#### 8、取消libvirt domain 的定义
+#### 9、取消libvirt domain 的定义
 
-```
+```bash
 virsh undefine centos
 ```
 
 ### 2）、其他
 
-```
-apt-get install kvm
+> `kvm` 是旧过渡包名，现安装 `qemu-kvm`。新版 virt-install 用 `--osinfo` 取代 `--os-type/--os-variant`，旧参数仍兼容但会告警。
+
+```bash
+apt-get install qemu-kvm
 
 qemu-img create -f raw /root/ubuntu16.04.1.raw 20G
 
@@ -368,13 +372,13 @@ virt-install --virt-type kvm --name ubuntu16.04.1 --ram 10240 \
   --disk /root/ubuntu16.04.1.raw,format=raw \
   --network network=default \
   --graphics vnc,listen=0.0.0.0 --noautoconsole \
-  --os-type=linux --os-variant=ubuntutrusty
+  --os-type=linux --os-variant=ubuntu16.04
 
 virsh list --all
 
 virsh vncdisplay ubuntu16.04.1
 
-virsh start trusty --paused
+virsh start ubuntu16.04.1 --paused
 
 virsh attach-disk --type cdrom --mode readonly ubuntu16.04.1 "" hdc
 
@@ -390,6 +394,7 @@ virt-sysprep -d ubuntu16.04.1
 
 # rm -rf /etc/udev/rules.d/70-persistent-net.rules
 
+# /etc/default/grub 中设置：
 GRUB_CMDLINE_LINUX_DEFAULT="text console=tty0 console=ttyS0,115200n8"
 
 update-grub
@@ -415,20 +420,22 @@ virt-install --connect qemu:///system \
   --disk path=/root/win7/win7.qcow2,format=qcow2,device=disk,bus=virtio \
   --cdrom /root/win7/cn_windows_7_ultimate_x64_dvd_x15-66043.iso \
   --disk path=/root/win7/virtio-win-0.1.126.iso,device=cdrom \
-  --vnc --os-type windows --os-variant win2k8
+  --vnc --os-type windows --os-variant win7
 ```
 
-## 三、FAQ
+## 四、FAQ
 
-### 1、禁用cloud-init网络
+### 1、禁用cloud-init网络配置
 
+写入配置：
+
+```bash
+echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 ```
-cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
+
+核对内容：
+
+```text
+cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 network: {config: disabled}
-```
-
-### 2、disable cloud init networking
-
-```
-echo "network: {config: disabled}" > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
 ```

@@ -15,7 +15,7 @@
 
 ## 二、柱状图
 
-```
+```python
 plt.bar(X, +Y1, facecolor='#9999ff', edgecolor='white')
 ```
 
@@ -25,7 +25,7 @@ plt.bar(X, +Y1, facecolor='#9999ff', edgecolor='white')
 
 ### 1、line chart
 
-```
+```python
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -42,9 +42,11 @@ plt.ylabel('y')
 plt.show()
 ```
 
-### 2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：
+### 2、图例
 
-```
+在plot的时候指定label，然后调用legend方法可以绘制图例。例如：
+
+```python
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -57,7 +59,7 @@ plt.legend()
 plt.show()
 ```
 
-```
+```text
 legend方法可接受一个loc关键字参数来设定图例的位置，可取值为数字或字符串：
      0: ‘best'
      1: ‘upper right'
@@ -77,7 +79,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 * 颜色
   plot方法的关键字参数color(或c)用来设置线的颜色。可取值为：
 
-  ```
+  ```text
   1、颜色名称或简写
     b: blue
     g: green
@@ -95,7 +97,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 * 样式
   plot方法的关键字参数linestyle(或ls)用来设置线的样式。可取值为：
 
-  ```
+  ```text
   -, solid
   --, dashed
   -., dashdot
@@ -106,7 +108,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 * 粗细
   设置plot方法的关键字参数linewidth(或lw)可以改变线的粗细，其值为浮点数。
 
-  ```
+  ```python
   import numpy as np
   import matplotlib.pyplot as plt
   
@@ -121,7 +123,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 * marker
   以下关键字参数可以用来设置marker的样式：
 
-  ```
+  ```text
   marker
   markeredgecolor 或 mec
   markeredgewidth 或 mew
@@ -155,7 +157,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 
   例如：
 
-  ```
+  ```python
   import numpy as np
   import matplotlib.pyplot as plt
   
@@ -169,7 +171,7 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 
   另外，marker关键字参数可以和color以及linestyle这两个关键字参数合并为一个字符串。例如：
 
-  ```
+  ```python
   import numpy as np
   import matplotlib.pyplot as plt
   
@@ -183,17 +185,19 @@ legend方法可接受一个loc关键字参数来设定图例的位置，可取�
 
 
 ### 4、创建图表
-```
+```python
 plt.figure(1)
 ```
+
+> 版本注意：`left`/`height` 是旧版 Matplotlib（1.x）的关键字参数，2.0 起改名为 `x`/`height`，新版请写 `plt.bar(x=..., height=...)`。
 
 * left(表示直方图开始位置)
 * height(直方图的高度)
 * width(直方图宽度)
-* yerr(防止直方图触顶)
+* yerr(误差线，不是防止触顶的参数)
 * color(直方图颜色)
 
-```
+```python
 rects =plt.bar(left = (1,2,3),height = (1,2,3),color=('r','g','b'),width = 0.5,align="center",yerr=0.000001)
 
 #x1=[0,2,4]
@@ -208,7 +212,7 @@ rects1 =plt.bar(left = x1,height = y1,color=('g'),label=(('no1')),width = 0.5,al
 
 ### 5、直方图上显示具体数字（自动编号）
 
-```
+```python
 def autolabel(rects):
     for rect in rects:
         height = rect.get_height()
@@ -219,7 +223,9 @@ autolabel(rects1)
 
 ### 6、直方图脚注
 
-```
+> Python 2 旧例：`.decode('utf-8')` 只适用于 Python 2 的字节串；Python 3 中直接写中文字符串即可，如 `plt.title('周平均票房')`。
+
+```python
 plt.xticks(x1,('a','b','c'))
 
 plt.title('周平均票房'.decode('utf-8'))
@@ -234,7 +240,7 @@ plt.show()
 
 ### 7、实例
 
-```
+```python
 # -*- coding: UTF-8 -*-
 import matplotlib.pyplot as plt
 

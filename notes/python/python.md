@@ -4,27 +4,33 @@
 
 ## 一、安装
 
-```
+```bash
 wget https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tgz
+tar -xzf Python-3.13.0.tgz
+cd Python-3.13.0
 ./configure --enable-optimizations --with-ensurepip=install --with-openssl=/usr/local/openssl-1.1.1 --with-openssl-rpath=auto
 make altinstall -j 20
 ```
 
 ## 二、查看 gpu 是否可用
 
-```
+```bash
 python -c  "import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"
 python -c "import torch.distributed as dist; print(dist.is_nccl_available())"
 ```
 
-## 三、代码片断
+分布式训练与显存、IB 相关的进一步检查见 [机器学习与分布式训练](../ai/ML.md)。
+
+## 三、代码片段
 
 ### 1、enumerate， zip
 
-```
+```python
 for i, v in enumerate(['tic', 'tac', 'toe']):
+    print(i, v)
 
 for q, a in zip(questions, answers):
+    print(q, a)
 
 >>> for x in range(1, 11):
 ...     print(repr(x).rjust(2), repr(x*x).rjust(3), end=' ')
@@ -38,7 +44,9 @@ for x in range(1, 11):
 
 ### 2、remove_all_whitespace
 
-```
+```python
+import re
+
 def remove_all_whitespace(text: str) -> str:
     """
     移除字符串中的所有空白字符（包括空格、换行、制表符等）
@@ -54,7 +62,7 @@ def remove_all_whitespace(text: str) -> str:
 
 ### 3、collect_tools_from_modules
 
-```
+```python
 def collect_tools_from_modules(module_paths):
     from langchain_core.tools import BaseTool
     import importlib
@@ -71,8 +79,11 @@ def collect_tools_from_modules(module_paths):
 
 ### 4、load_modules
 
-```
+```python
 def load_modules(package="src.agents"):
+    import importlib
+    import pkgutil
+
     for _, module_name, _ in pkgutil.iter_modules([package.replace(".", "/")]):
         # 排除 agents.py
         if module_name in ["agents"]:
@@ -95,13 +106,15 @@ def load_modules(package="src.agents"):
 
 ### 5、exc_info=True
 
-```
+```python
 logger.error(f"Failed to connect to Redis: {e}", exc_info=True)
 ```
 
+`exc_info=True` 会把当前异常栈写入日志。日志级别、处理器与轮转配置见 [Python logging](python_logging.md)。
+
 ### 6、列表推导式、生成器表达式
 
-```
+```python
 # 列表推导式
 lst = [x * 2 for x in range(5)]  # [0, 2, 4, 6, 8]
 

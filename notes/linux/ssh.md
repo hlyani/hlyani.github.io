@@ -18,23 +18,26 @@ ssh -o ServerAliveInterval=30 -o ServerAliveCountMax=3 user@example.com
 
 ![ssh](../../imgs/ssh.PNG)
 
-```
+```bash
 ssh-keygen
-
 ssh-copy-id root@IP
+```
 
+`~/.ssh/config` 示例（主机名为占位符）：
+
+```text
 PreferredAuthentications publickey,password
 #PreferredAuthentications password
 StrictHostKeyChecking no
 ServerAliveInterval 15
 ServerAliveCountMax 3
 
-Host bosh 
-    hostname bosh
+Host bosh
+    hostname <bosh-host>
     user ubuntu
 
 Host hl
-    hostname hl
+    hostname <hl-host>
     user centos
 
 Host ep
@@ -43,23 +46,30 @@ Host ep
     port 50010
 ```
 
-## 二、使用pptpd
+> 注意：`StrictHostKeyChecking no` 会自动接受未知主机指纹，有中间人风险；OpenSSH 7.6+ 建议改用 `accept-new`，仅首次自动接受。
 
-```
-apt-get install pptpd
-pptpsetup -create pptpd -server 222.209.209.209 -username node2 -password 123456  -encrypt -start
-如果断开了在机器上执行pon pptpd
+## 二、使用 pptpd
+
+PPTP 客户端工具由 `pptp-linux` 提供（`pptpd` 是服务端）；`pon`/`poff` 来自 ppp 包。PPTP 加密已被认为不安全，仅限遗留环境，优先改用 SSH 隧道或 WireGuard。
+
+```bash
+apt-get install pptp-linux ppp
+pptpsetup --create pptpd --server '<PPTP服务器IP>' --username '<用户名>' --password '<密码>' --encrypt --start
+# 如果断开了在机器上执行
+pon pptpd
 ```
 
 ## 三、sshpass
 
-```
+```bash
 yum install -y sshpass
 # apt install -y sshpass
 
-sshpass -p 123456 ssh -p 1000 root@192.168.11.11
-sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24:/tmp/
+sshpass -p '<密码>' ssh -p 1000 root@192.168.11.11
+sshpass -p '<密码>' scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24:/tmp/
 ```
+
+> 注意：`-p` 会把密码暴露在命令行和进程列表里，脚本中建议改用 `-f 密码文件` 或 `SSHPASS` 环境变量加 `-e`。
 
 ## 四、常见问题
 
@@ -73,54 +83,37 @@ sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24
 >
 > 只能重新用 ssh 命令进行连接。
 
-> 解决方法
->
-> 方法一：如果您有多台服务器，不想在每台服务器上设置，只需在客户端的 ~/.ssh/ 文件夹中添加 config 文件，并添加下面的配置：
->
-> ServerAliveInterval 60
->
-> 方法二：如果您有多个人管理服务器，不想在每个客户端进行设置，只需在服务器的 /etc/ssh/sshd_config 中添加如下的配置：
->
-> ClientAliveInterval 60
->
-> 方法三：如果您只想让当前的 ssh 保持连接，可以使用以下的命令：
->
-> $ ssh -o ServerAliveInterval=60 user@sshserver
->
-> ssh连接超时问题解决方案：
-> 1.修改server端的etc/ssh/sshd_config
-> ClientAliveInterval 60 ＃server每隔60秒发送一次请求给client，然后client响应，从而保持连接
-> ClientAliveCountMax 3 ＃server发出请求后，客户端没有响应得次数达到3，就自动断开连接，正常情况下，client不会不响应
->
-> 2.修改client端的etc/ssh/ssh_config添加以下：（在没有权限改server配置的情形下）
-> ServerAliveInterval 60 ＃client每隔60秒发送一次请求给server，然后server响应，从而保持连接
-> ServerAliveCountMax 3  ＃client发出请求后，服务器端没有响应得次数达到3，就自动断开连接，正常情况下，server不会不响应
+处理方法即开头「连接保活」一节的三种方式：
+
+1. 客户端 `~/.ssh/config` 加 `ServerAliveInterval 60`（客户端每隔 60 秒向服务端发探测，服务端响应从而保持连接）。
+2. 服务端 `/etc/ssh/sshd_config` 加 `ClientAliveInterval 60` 与 `ClientAliveCountMax 3`（服务端每隔 60 秒探测客户端，连续 3 次无响应才断开；正常情况下客户端都会响应）。无权限改服务端时，也可改客户端全局 `/etc/ssh/ssh_config`。
+3. 仅当前会话：`ssh -o ServerAliveInterval=60 user@sshserver`。
 
 ## 五、ssh 权限限制
 
-cat /etc/security/access.conf
+`cat /etc/security/access.conf`（主机名为占位符）：
 
-```
+```text
 #允许所有用户配置atd和cron服务
 + : ALL : atd cron
 #允许本地root用户通过ssh访问自己
-+ : root : 127.0.0.1 localhost imgr7 hostname
++ : root : 127.0.0.1 localhost <本机主机名>
 
 + : root : test01 test02
-+ : root : 192.168.0.1 192.168.0.2 
++ : root : 192.168.0.1 192.168.0.2
 
 # All other users should be denied to get access from all sources.
 #-:ALL:ALL
-- : root : ALL    
+- : root : ALL
 ```
 
-```
+```bash
 systemctl restart sshd
 ```
 
-cat /etc/pam.d/sshd
+`cat /etc/pam.d/sshd`：
 
-```
+```text
 #%PAM-1.0
 auth       required     pam_sepermit.so
 auth       include      password-auth
@@ -151,6 +144,8 @@ session    required     pam_mkhomedir.so
 #account required pam_access.so
 ```
 
-```
+```bash
 systemctl restart sshd
 ```
+
+> 注意：access.conf 依赖 PAM 的 `pam_access.so`（见上面 account 行），且 sshd 需 `UsePAM yes`；规则按先后顺序匹配，`- : root : ALL` 放在最后兜底。

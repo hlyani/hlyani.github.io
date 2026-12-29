@@ -10,50 +10,49 @@ ISO 中可能同时含安装程序、内核和压缩根文件系统。导入前�
 
 ### 2、安装工具 squashfs-tools
 
-```
+```bash
 yum install -y squashfs-tools
 ```
 
 ### 3、创建两个目录
 
-```
-mkdir rootfs unquashfs
+```bash
+mkdir rootfs unsquashfs
 ```
 
 ### 4、挂载 iso
 
-```
+```bash
 mount -o loop ubuntu-16.04.6-desktop-amd64.iso rootfs
 ```
 
-### 5、找到 filesystem.squashfs.file 文件路径
+### 5、找到 filesystem.squashfs 文件路径
 
-```
+```bash
 find . -type f | grep filesystem.squashfs
 ```
 
-```
-find . -type f | grep filesystem.squashfs
+```text
 ./rootfs/casper/filesystem.squashfs
 ./rootfs/casper/filesystem.squashfs.gpg
 ```
 
 ### 6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹
 
-```
+```bash
 unsquashfs -f -d unsquashfs/ rootfs/casper/filesystem.squashfs
 ```
 
 ### 7、压缩并导入到 docker
 
-```
+```bash
 tar -C unsquashfs -c . | docker import - ubuntu/myimg
 ```
 
 ### 8、查看
 
-```
-docker images|grep "ubuntu/mying"
+```bash
+docker images | grep "ubuntu/myimg"
 ```
 
 ## 二、安装桌面
@@ -62,7 +61,7 @@ docker images|grep "ubuntu/mying"
 
 [https://github.com/hlyani/docker-ubuntu-desktop.git](https://github.com/hlyani/docker-ubuntu-desktop.git)
 
-```
+```bash
 git clone https://github.com/hlyani/docker-ubuntu-desktop.git
 ```
 
@@ -98,6 +97,13 @@ EXPOSE 5901
 >
 > password: password
 
+```bash
+docker build -t my-ubuntu-desktop .
+docker run -dp 5901:5901 my-ubuntu-desktop
 ```
+
+上游预构建镜像也可直接运行：
+
+```bash
 docker run -dp 5901:5901 queeno/ubuntu-desktop
 ```

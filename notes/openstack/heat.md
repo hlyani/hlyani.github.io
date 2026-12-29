@@ -55,7 +55,7 @@ resources:
 
 这是旧版 HOT 模板的存档。先看 `parameters` 中的网络和规格，再从 `resources` 跟踪子网、路由器、端口和实例。`outputs` 只列地址，内网地址与浮动 IP 分开。
 
-旧脚本通过 `user_data` 传递登录信息，隐藏参数仍无法防止信息进入客户机。请勿填入真实口令或直接部署。批量创建前，应改用密钥或受管凭据，并逐组核对网络名、地址池、实例及浮动 IP 配额。原批量命名规则为 `hadoop_序号`，每组对应一个独立私网。
+旧脚本通过 `user_data` 传递登录信息，隐藏参数仍无法防止信息进入客户机。请勿填入真实口令或直接部署。批量创建前，应改用密钥或受管凭据，并逐组核对网络名、地址池、实例及浮动 IP 配额。原批量命名规则为 `hadoop_序号`，每组对应一个独立私网。存档中的 SCP 服务器地址、口令与 DNS 地址已替换为占位符。
 
 [Heat 模板规范](https://docs.openstack.org/heat/latest/template_guide/hot_spec.html)
 
@@ -127,7 +127,7 @@ parameters:
   dns_nameservers:
     type: string
     description: A specified set of DNS name servers to be used
-    default: 192.168.90.127
+    default: <DNS服务器IP>
 
 resources:
   private_net:
@@ -202,8 +202,8 @@ resources:
             EOF
     
             #pull packages
-            scp_ip=192.168.65.241
-            scp_passwd=handgecloud
+            scp_ip=<包服务器IP>
+            scp_passwd=<SCP口令>
     
             /usr/bin/expect << EOF
             spawn scp -r root@$scp_ip:/mnt/ramdisk/opt.tgz /
@@ -517,8 +517,8 @@ resources:
             EOF
     
             #pull packages
-            scp_ip=192.168.65.241
-            scp_passwd=handgecloud
+            scp_ip=<包服务器IP>
+            scp_passwd=<SCP口令>
     
             /usr/bin/expect << EOF
             spawn scp -r root@$scp_ip:/mnt/ramdisk/opt.tgz /
@@ -709,8 +709,8 @@ resources:
             EOF
     
             #pull packages
-            scp_ip=192.168.65.241
-            scp_passwd=handgecloud
+            scp_ip=<包服务器IP>
+            scp_passwd=<SCP口令>
     
             /usr/bin/expect << EOF
             spawn scp -r root@$scp_ip:/mnt/ramdisk/opt.tgz /

@@ -4,8 +4,8 @@
 
 ## 从 top 查看 CPU 占用
 
-```
-[root@hl tmp]# top
+```text
+[root@host tmp]# top
 top - 09:56:29 up 29 days, 20:47,  4 users,  load average: 96.61, 96.79, 96.79
 Tasks: 530 total,   1 running, 529 sleeping,   0 stopped,   0 zombie
 %Cpu(s): 99.3 us,  0.7 sy,  0.0 ni,  0.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
@@ -23,8 +23,8 @@ KiB Swap:        0 total,        0 free,        0 used. 81065032 avail Mem
 
 ## 核对高占用进程
 
-```
-[root@hl tmp]# ps -ef|grep cnrig
+```text
+[root@host tmp]# ps -ef|grep cnrig
 HwHiAiU+   770     1 99 Nov08 ?        131-17:08:04 ./cnrig -o 94.130.12.27:80 -u 84kGKA9ehor2p2EeEogxnTeBm2kJi9DUP6uMHnohQmhqDZN3LNQxSVv2cZ5fLaFVaJK1c9rEnBuEbCWhN2kQVnFJ9KSk2wk -p voltage -B
 HwHiAiU+  9375     1 99 Nov25 ?        15-16:20:23 ./cnrig -o 94.130.12.27:80 -u 84kGKA9ehor2p2EeEogxnTeBm2kJi9DUP6uMHnohQmhqDZN3LNQxSVv2cZ5fLaFVaJK1c9rEnBuEbCWhN2kQVnFJ9KSk2wk -p voltage -B
 HwHiAiU+ 15413     1 99 Nov25 ?        15-15:46:49 ./cnrig -o 94.130.12.27:80 -u 84kGKA9ehor2p2EeEogxnTeBm2kJi9DUP6uMHnohQmhqDZN3LNQxSVv2cZ5fLaFVaJK1c9rEnBuEbCWhN2kQVnFJ9KSk2wk -p voltage -B
@@ -36,7 +36,13 @@ HwHiAiU+ 26479     1 99 Nov19 ?        47-11:45:08 ./cnrig -o 94.130.12.27:80 -u
 
 ## 对比系统平均负载
 
-```
-[root@hl tmp]# uptime
+```text
+[root@host tmp]# uptime
  09:56:43 up 29 days, 20:47,  4 users,  load average: 96.83, 96.83, 96.81
 ```
+
+## 小结
+
+`cnrig` 是一种 CryptoNight 类 CPU 挖矿程序。命令行中 `-o` 指向矿池地址，`-u` 是攻击者的钱包地址，`-B` 表示后台运行。多个 `cnrig` 进程各占满数个核心，与 `uptime` 看到的接近百的负载一致，可确认 CPU 异常由挖矿进程导致。
+
+处置时不要只 kill 进程：先隔离主机，再排查持久化入口（cron、systemd 服务、rc.local、SSH authorized_keys、被替换的二进制），确认入侵路径后重装或从可信备份恢复，并轮换该主机上使用过的凭据。上面的矿池地址与钱包地址可作为 IoC 留存。

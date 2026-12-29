@@ -1,4 +1,4 @@
-# Darknet to Caffe
+# Darknet 转 Caffe 与 Ascend OM 模型转换
 
 ## 一、Darknet to Caffe（X86_64）
 
@@ -18,7 +18,7 @@
 
 [git](https://github.com/hlyani/caffe)
 
-```
+```bash
 docker pull bvlc/caffe:cpu
 ```
 
@@ -26,15 +26,15 @@ docker pull bvlc/caffe:cpu
 
 [hlyani/darknet2caffe](https://github.com/hlyani/darknet2caffe)
 
-```
+```bash
 git clone https://github.com/hlyani/darknet2caffe
 ```
 
-```
+```bash
 docker run -it -v /root/yolov3:/srv/ -w /srv --name yolov3 bvlc/caffe:cpu bash
 ```
 
-```
+```bash
 apt update && apt install vim
 
 pip install torch future -i https://pypi.tuna.tsinghua.edu.cn/simple
@@ -42,7 +42,7 @@ pip install torch future -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 ### 3、修改caffe环境
 
-```
+```text
 cp upsample_layer.hpp /opt/caffe/include/caffe/layers/
 cp upsample_layer.cpp upsample_layer.cu /opt/caffe/src/caffe/layers/
 
@@ -68,7 +68,17 @@ message UpsampleParameter{
 
 [参考Dockerfile](https://github.com/hlyani/caffe/blob/master/docker/gpu/Dockerfile)
 
+`bvlc/caffe:cpu` 是 CPU 镜像，不含 CUDA/cuDNN；`-DUSE_CUDNN=1` 只适用于 GPU 环境（如上面的 GPU Dockerfile）。在 CPU 镜像内编译应改用：
+
+```bash
+cd /opt/caffe/build
+cmake -DCPU_ONLY=1 ..
+make -j"$(nproc)"
 ```
+
+GPU 环境下的原记录：
+
+```bash
 cd /opt/caffe/build
 cmake -DUSE_CUDNN=1 -DUSE_NCCL=0 ..
 make -j"$(nproc)"
@@ -78,11 +88,11 @@ make -j"$(nproc)"
 
 [darknet2caffe](https://github.com/ChenYingpeng/darknet2caffe)
 
-```
+```bash
 python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-tiny.caffemodel
 ```
 
-### 转换边界与结果核对
+### 6、转换边界与结果核对
 
 原记录未完成 YOLO 检测层转换。先固定一张输入图和预处理参数，对比转换前后相同中间层的形状与数值。若检测头未导出，需另外实现解码和非极大值抑制，不能仅凭模型文件生成就判定转换成功。
 
@@ -90,7 +100,7 @@ python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-
 
 ### 1、安装环境
 
-```
+```text
 参考：Atlas 300 编译、部署、使用手册-20210826.docx
 ```
 
@@ -102,7 +112,7 @@ python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-
 
 > 使用上面转换的.caffemodel
 
-```
+```bash
 atc --model=yolov3-tiny.prototxt --weight=yolov3-tiny.caffemodel --framework=0 --output=yolov3-tiny.om --soc_version=Ascend310
 ```
 
@@ -110,13 +120,12 @@ atc --model=yolov3-tiny.prototxt --weight=yolov3-tiny.caffemodel --framework=0 -
 
 旧示例地址为 `git@github.com:hlyani/darknet2caffe_sample.git`，需要确认仓库权限。
 
-```
+```bash
 git clone git@github.com:hlyani/darknet2caffe_sample.git
-
 ```
 
 > 拷贝转换的模型，再执行
 
-```
+```bash
 python yolov3_read_avi.py
 ```

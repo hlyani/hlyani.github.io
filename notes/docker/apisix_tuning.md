@@ -47,7 +47,7 @@ function _M.access(conf,ctx)
     --return 203, conf.limit_rate_after
 end
 
-function _M.header_filter(ctx)
+function _M.header_filter(conf, ctx)
     core.response.add_header("X-Custom-Header", "hlyani")
 end
 
@@ -203,7 +203,7 @@ helm template apisix ./apisix --show-only templates/limit-rate.yaml
 
 [https://github.com/wg/wrk/tree/master/scripts](https://github.com/wg/wrk/tree/master/scripts)
 
-```
+```bash
 yum -y install gcc openssl-devel git
 git clone https://github.com/wg/wrk.git wrk
 cd wrk
@@ -221,7 +221,7 @@ cp wrk /usr/bin/
 
 以下为原实验参数，存在大量超时，不能据此认定系统可以稳定承受该吞吐量。复测时先降低并发和时长，观察错误率、延迟与资源占用。
 
-```text
+```bash
 wrk -t10 -c1000 -d1h --latency http://apisix.ingress.org:30962/index.html
 ```
 
@@ -241,7 +241,7 @@ wrk -t10 -c1000 -d1h --latency http://apisix.ingress.org:30962/index.html
 >
 > Transfer/sec 平均每秒读取数据量
 
-```
+```text
 Running 60m test @ http://apisix.ingress.org:30962/index.html
   10 threads and 1000 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
@@ -273,7 +273,9 @@ Transfer/sec:  63.24MB
 
 [https://nginx.org/en/docs/](https://nginx.org/en/docs/)
 
-```
+原生 nginx.conf 示例：
+
+```nginx
 events {
         use epoll;
         worker_connections 6000;
@@ -322,21 +324,25 @@ http {
 }
 ```
 
+ingress-nginx ConfigMap 示例：
+
 ```json
 {
     "client-max-body-size": "500m",
-    "default-server-return": "https://192.168.0.127/error",
+    "default-server-return": "https://<ERROR_PAGE_HOST>/error",
     "keepalive-requests": "3000",
     "keepalive-timeout": "65s",
     "location-snippets": "proxy_set_header Origin \"\";\ngzip_static on;\nproxy_set_header Accept-Encoding gzip;\n",
     "proxy-connect-timeout": "900s",
     "proxy-read-timeout": "900s",
-    "proxy_send_timeout": "900s",
+    "proxy-send-timeout": "900s",
     "worker-connections": "3000"
 }
 ```
 
-```
+ingress-nginx Helm values 示例：
+
+```yaml
   nginx:
     workerRlimitNofile: "204800"
     workerConnections: "204800"
@@ -388,9 +394,9 @@ http {
         proxy_set_header Connection "upgrade";
 ```
 
-final
+APISIX 完整 config.yaml 示例：
 
-```
+```yaml
   config.yaml: |-
     #
     # Licensed to the Apache Software Foundation (ASF) under one or more
@@ -526,7 +532,6 @@ final
           keepalive_requests: 1000
           keepalive_timeout: 60s
       http_configuration_snippet:      |
-        access_log on;
         proxy_connect_timeout 900;
         proxy_read_timeout 900;
         proxy_send_timeout 900;
@@ -553,7 +558,7 @@ final
           text/plain
           text/x-component
           application/javascript
-          pplication/x-javascript
+          application/x-javascript
           application/json
           application/xml
           application/rss+xml
@@ -577,7 +582,7 @@ final
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_intercept_errors on;
-        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://10.15.200.50:58043/notebook/error;
+        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://<ERROR_PAGE_HOST>/notebook/error;
     plugins:    # plugin list
       - cors
       - proxy-rewrite
@@ -589,7 +594,6 @@ final
       - redirect
       - response-rewrite
       - prometheus
-      - limit-rate
     plugin_attr:
       prometheus:
         export_addr:
@@ -605,7 +609,7 @@ final
       admin:
         allow_admin:    # http://nginx.org/en/docs/http/ngx_http_access_module.html#allow
           - 127.0.0.1/24
-          - 0.0.0.0/0
+          - 0.0.0.0/0    # 测试记录放开了所有来源，生产必须收紧
         #   - "::/64"
         admin_listen:
           ip: 0.0.0.0
@@ -625,26 +629,25 @@ final
             role: viewer
       etcd:
         host:                          # it's possible to define multiple etcd hosts addresses of the same etcd cluster.
-          - "http://192.168.0.127:2379"             # multiple etcd address
+          - "http://<ETCD_IP>:2379"             # multiple etcd address
         timeout: 30
         watch_timeout: 50
         resync_delay: 5
         health_check_timeout: 10
         startup_retry: 2
         prefix: "/apisix"    # configuration prefix in etcd
-        timeout: 30    # 30 seconds
 ```
 
 ## 默认错误响应
 
-```
+```yaml
       httpSrv: |
         location = /default-server-return {
-           proxy_pass https://192.168.0.127/error;
+           proxy_pass https://<ERROR_PAGE_HOST>/error;
         }
 
         location /error-forward/ {
-          proxy_pass https://10.15.200.50:58043;
+          proxy_pass https://<ERROR_PAGE_HOST>;
         }
 
       httpSrvLocation: |
@@ -655,7 +658,7 @@ final
 
 [https://github.com/apache/apisix/issues/7987](https://github.com/apache/apisix/issues/7987)
 
-```
+```yaml
   configurationSnippet:
     # Based on
     # - https://blog.adriaan.io/one-nginx-error-page-to-rule-them-all.html
@@ -723,8 +726,8 @@ final
       }
 ```
 
-```
+```yaml
       httpSrvLocation: |
         proxy_intercept_errors on;
-        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://192.168.0.127/error;
+        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://<ERROR_PAGE_HOST>/error;
 ```

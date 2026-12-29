@@ -6,21 +6,21 @@
 
 ### 1、容器环境
 
-```
+```bash
 docker run -itd --name go_dev -w /go/src -v /go_src:/go/src/ golang:1.17.6 bash
 docker exec -it go_dev bash
 ```
 
 ### 2、安装kubebuilder
 
-```
+```bash
 curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH)
 chmod +x kubebuilder && mv kubebuilder /usr/local/bin/
 ```
 
 ### 3、设置 goproxy
 
-```
+```bash
 go env -w GO111MODULE=on && go env -w GOPROXY=https://goproxy.cn,direct
 ```
 
@@ -29,7 +29,7 @@ go env -w GO111MODULE=on && go env -w GOPROXY=https://goproxy.cn,direct
 ```dockerfile
 FROM golang:1.17.6
 
-ARG http_proxy=http://192.168.0.1:1080
+ARG http_proxy=http://<PROXY_IP>:1080
 ENV http_proxy=$http_proxy
 ENV https_proxy=$http_proxy
 
@@ -40,13 +40,13 @@ RUN curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(
     go env -w GO111MODULE=on && go env -w GOPROXY=https://goproxy.cn,direct
 ```
 
-```
+```bash
 docker build -t crd_dev_golang1.17.6:1.0.0 .
 ```
 
-```
+```bash
 ## 开发环境
-docker run -itd --name crd_dev -w /go/src -v /crd_rtc:/go/src/ 192.168.0.90:3000/amd64/crd_dev_golang1.17.6:1.0.0
+docker run -itd --name crd_dev -w /go/src -v /crd_rtc:/go/src/ <REGISTRY_IP>:3000/amd64/crd_dev_golang1.17.6:1.0.0
 docker exec -it crd_dev bash
 
 ## 运行
@@ -62,7 +62,7 @@ kubectl apply -f rt.yaml
 
 ### 1、初始化项目
 
-```
+```bash
 go mod init rtcontainer
 kubebuilder init --domain rtcontainer.io
 kubebuilder create api --group rt --version v1 --kind RTContainer
@@ -72,7 +72,7 @@ kubebuilder create api --group rt --version v1 --kind RTContainer
 
 > api/v1/rtcontainer_types.go
 
-```
+```go
 type RootAgent struct {
 	IP   string `json:"ip,omitempty"`
 	Port string `json:"port,omitempty"`
@@ -92,15 +92,17 @@ type RTContainerSpec struct {
 
 > delete ？
 
-```
-// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers/finalizers,verbs=update
+RBAC 标记的 group 与 resources 需与 CRD 一致（小写复数资源名）：
+
+```go
+// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers/status,verbs=get;update;patch
+// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers/finalizers,verbs=update
 ```
 
 > add
 
-```
+```go
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -204,9 +206,11 @@ func newContainers(app *rtv1.RTContainer) []corev1.Container {
 }
 ```
 
+> 示例在出错时返回 `ctrl.Result{}, nil`，不会触发重试；生产代码应返回 err，让控制器按退避策略重新入队。`pointer.BoolPtr` 为旧写法，新版 k8s.io/utils 用 `ptr.To`。
+
 ### 4、编译CRD，更新字段
 
-```
+```bash
 make manifests
 ```
 
@@ -214,17 +218,17 @@ make manifests
 
 ### 5、安装kustomize
 
-```
+```bash
 curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
 ```
 
-```
+```bash
 mv kustomize bin/
 ```
 
 ### 6、安装、运行
 
-```
+```bash
 make install
 make run
 ```
@@ -238,9 +242,9 @@ metadata:
   name: rt1
 spec:
   rootagent:
-  -  ip: "192.168.2.2"
+  -  ip: "192.0.2.2"
      port: "8888"
-     nfs: "/mount/fatfs_C/nfs_root"
+     nfs: "/data/nfs_root"
   action: "Create"
   image: vm1:1.0
   replicas: 1

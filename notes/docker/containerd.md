@@ -1,6 +1,6 @@
 # containerd、ctr 与 crictl
 
-## 先判断是哪一层出了问题
+## 一、先判断是哪一层出了问题
 
 容器运行时正常、镜像可见和 Pod 能启动是三个独立的检查点。先确认操作的是工作负载所在的节点。
 
@@ -27,7 +27,7 @@ crictl --runtime-endpoint unix:///run/containerd/containerd.sock images
 
 恢复后确认 Pod 为 Ready 且没有新的拉取错误。下面的配置片段有不同版本，先用 `containerd config dump` 核对生效的配置结构，输出可能包含凭据，请勿直接公开。
 
-[crictl 节点排查](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/) · [containerd 命名空间](https://github.com/containerd/containerd/blob/main/docs/namespaces.md) · [代理与镜像源](../proxy.md)
+[crictl 节点排查](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/) · [containerd 命名空间](https://github.com/containerd/containerd/blob/main/docs/namespaces.md) · [代理与镜像源](../proxy.md) · [BuildKit 与 nerdctl 构建镜像](buildkit.md)
 
 ## 二、ctr
 
@@ -36,8 +36,8 @@ crictl --runtime-endpoint unix:///run/containerd/containerd.sock images
 ```bash
 ctr i pull docker.io/library/ubuntu:latest
 
-ctr -n k8s.io i pull --plain-http=true 192.168.0.31:30002/library/ubuntu_armv8_edge:1.1 
-https_proxy=http://192.168.0.169:1080 http_proxy=http://192.168.0.169:1080 ctr -n k8s.io i pull registry.k8s.io/pause:3.2
+ctr -n k8s.io i pull --plain-http=true <registry-host>:30002/library/ubuntu_armv8_edge:1.1
+https_proxy=http://<proxy-host>:1080 http_proxy=http://<proxy-host>:1080 ctr -n k8s.io i pull registry.k8s.io/pause:3.2
 
 ```
 
@@ -63,7 +63,7 @@ ctr c rm test
 
 ### 5、导入导出镜像
 
-```
+```bash
 bzip2 -cd aaa_v1.0.0_image_amd64.tar.bz2 | k3s ctr -n k8s.io i import -
 ```
 
@@ -71,8 +71,12 @@ bzip2 -cd aaa_v1.0.0_image_amd64.tar.bz2 | k3s ctr -n k8s.io i import -
 docker save aaa:v1.0.0 | bzip2 > aaa_v1.0.0_image_amd64.tar.bz2
 ```
 
+`ctr` 没有 `containers export` 子命令（镜像导出用 `ctr images export`）。导出容器根文件系统可先挂载其快照再打包：
+
 ```bash
-ctr containers export <container_id> /path/to/exported-fs.tar
+ctr snapshots mounts /tmp/rootfs <container_id>
+# 执行上面输出的 mount 命令后打包
+tar -C /tmp/rootfs -cf exported-fs.tar .
 ```
 
 ```bash
@@ -82,14 +86,12 @@ ctr -n default i export /dev/stdout docker.io/library/myimage:latest |ctr -n k8s
 ### 6、推送镜像
 
 ```bash
-ctr -n k8s.io i push -k 192.168.0.127:5000/test:1.0.0
+ctr -n k8s.io i push -k <registry-host>:5000/test:1.0.0
 ```
 
 ## 三、crictl
 
-> 会默认使用containerd的配置文件
->
-> /etc/containerd/config.toml
+> crictl 通过 `/etc/crictl.yaml` 或 `--runtime-endpoint` 指定 CRI 端点，未配置时依次尝试常见运行时的默认 socket；它不读取 containerd 的 `/etc/containerd/config.toml`。
 
 ```bash
 crictl -D pull 127.0.0.1:5000/test:1.0.0
@@ -97,8 +99,13 @@ crictl -D pull 127.0.0.1:5000/test:1.0.0
 
 ## 四、仓库信任配置
 
-```
+> 下面两段是 containerd 1.x 的旧版 CRI 配置写法（`io.containerd.grpc.v1.cri`），containerd 2.x 已移除，改用 certs.d 的 hosts.toml（见第六节末尾）。
+
+```bash
 vim /etc/containerd/config.toml
+```
+
+```text
 ...
     [plugins."io.containerd.grpc.v1.cri".registry]
 
@@ -118,8 +125,11 @@ systemctl restart containerd
 
 ## 五、仓库用户名密码
 
-```
+```bash
 vim /etc/containerd/config.toml
+```
+
+```text
 ...
       [plugins."io.containerd.grpc.v1.cri".registry.mirrors]
         [plugins."io.containerd.grpc.v1.cri".registry.mirrors."easzlab.io.local:5000"]
@@ -133,7 +143,9 @@ vim /etc/containerd/config.toml
 
 ## 六、version = 3
 
-```
+> containerd 2.x 的配置结构（`version = 3`），与上面 1.x 片段不同。
+
+```toml
 version = 3
 root = "/var/lib/containerd"
 state = "/run/containerd"
@@ -395,17 +407,23 @@ imports = []
 
 ### 本地镜像源配置
 
-```
+带端口的目录名可用 `image.text.com_5000_` 或 `image.text.com:5000`（containerd 按此顺序查找），修改 hosts.toml 无需重启 containerd。
+
+```bash
 cd /etc/containerd/certs.d/
 mkdir image.text.com_5000_
+cd image.text.com_5000_
 vim hosts.toml
+```
+
+```toml
 [host."https://image.text.com:5000"]
     skip_verify = true
 ```
 
-## 其他
+## 七、其他
 
-1、解压OCI镜像
+### 1、解压 OCI 镜像
 
 ```bash
 ctr i export - docker.io/library/vm1:1.0.0 | tar xvf -

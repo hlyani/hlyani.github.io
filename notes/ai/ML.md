@@ -38,7 +38,7 @@
 
 **Epoch**： 所有的样本数据都输入到模型中，称为一个`epoch`
 **Iteration**： 一个Batch的样本输入到模型中，称为一个`Iteration`
-**Batchsize**： 一个批次的大小，一个`Epoch=Batchsize*Iteration`
+**Batchsize**： 一个批次的大小；每个 Epoch 内：样本总数 = `Batchsize × Iteration`（Iteration 即批次数）
 
 
 
@@ -46,10 +46,10 @@
 
 * torchrun作为PyTorch官方提供的分布式训练工具。torchrun通过简单的命令行接口，使得用户可以轻松地启动多进程训练，极大地降低了入门门槛。
 
-* accelerate则是Hugging Face推出的一款分布式训练工具，特别适合使用Hugging Face生态系统的用户。accelerate支持多种后端，包括PyTorch、TensorFlow等，具有很高的灵活性和可扩展性。
+* accelerate则是Hugging Face推出的一款分布式训练工具，特别适合使用Hugging Face生态系统的用户。accelerate基于PyTorch，支持DeepSpeed、FSDP、Megatron-LM等多种后端，具有很高的灵活性和可扩展性。
 * deepspeed是由微软开发的一款高性能分布式训练库，特别适合对性能和训练规模有更高要求的用户。它提供了丰富的优化功能，如混合精度训练、梯度累积、ZeRO优化等，能够显著提高训练速度和内存利用率。deepspeed在大规模模型训练中表现出色，被广泛应用于诸如BERT、GPT-3等大型语言模型的训练。
 * Megatron则是由NVIDIA开发的一款专为大规模模型训练设计的分布式训练框架。它通过模型并行和数据并行相结合的方式，实现了高效的分布式训练。Megatron在处理超大规模模型时表现出色，能够充分利用多GPU和多节点的计算资源，显著缩短训练时间。
-  * **ZeRO (Zero Redundancy Optimizer)** 零冗余优化器 (Zero Redundancy Optimizer，简称ZeRO，是微软DeepSpeed库的核心)。是一种用于大规模分布式深度学习模型训练的优化方法，由微软的 DeepSpeed 提出。其主要目标是通过**优化显存利用率**，实现超大规模模型（如数百亿或数万亿参数）的高效训练。ZeRO 通过减少冗余的数据存储和计算需求，使得在多 GPU 系统上高效训练成为可能。
+* **ZeRO (Zero Redundancy Optimizer)** 零冗余优化器 (Zero Redundancy Optimizer，简称ZeRO，是微软DeepSpeed库的核心)。是一种用于大规模分布式深度学习模型训练的优化方法，由微软的 DeepSpeed 提出。其主要目标是通过**优化显存利用率**，实现超大规模模型（如数百亿或数万亿参数）的高效训练。ZeRO 通过减少冗余的数据存储和计算需求，使得在多 GPU 系统上高效训练成为可能。
 
 
 
@@ -70,7 +70,7 @@
 
 **1.模型权重**
 
-模型权重是模型参数中的一部分，通常是指神经网络中连接权重（weights）。这些权重决定了输入特征与网络层之间的连接强度，以及在前向传播过程中特征的传递方式。所以模型
+模型权重是模型参数中的一部分，通常是指神经网络中连接权重（weights）。这些权重决定了输入特征与网络层之间的连接强度，以及在前向传播过程中特征的传递方式。
 
 **2.梯度**
 
@@ -104,9 +104,9 @@
 
 
 
-## IB
+## 三、IB（InfiniBand）
 
-```
+```bash
 ibstat
 ibstatus
 ibv_devinfo
@@ -114,11 +114,11 @@ ibv_devices
 rdma link
 ```
 
-```
+```bash
 mlnx_perf -i ib0 | grep rdma
 ```
 
-```
+```yaml
   resources:
     requests:
       rdma/rdma_shared_device_a: 1
@@ -132,13 +132,13 @@ mlnx_perf -i ib0 | grep rdma
 
 
 
-## GPU
+## 四、GPU
 
-```
+```bash
 nvidia-smi pmon
 ```
 
-```
+```bash
 nvidia-smi -r
 ```
 
@@ -146,9 +146,9 @@ nvidia-smi -r
 
 
 
-```
+```bash
 docker run -it --rm \
-  -v /hl/megatron-deepspeed-llama2/megatron-deepspeed-llama2:/root/megatron-deepspeed-llama2 \
+  -v /path/to/megatron-deepspeed-llama2:/root/megatron-deepspeed-llama2 \
   -w /root/megatron-deepspeed-llama2 \
   -v /opt/hyhal:/opt/hyhal \
   --device=/dev/kfd \
@@ -163,9 +163,9 @@ docker run -it --rm \
 
 
 
-## pytorch
+## 五、PyTorch
 
-```
+```bash
 python -c  "import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"
 ```
 
@@ -173,6 +173,6 @@ python -c  "import torch; print(torch.cuda.is_available()); print(torch.cuda.dev
 
 NCCL
 
-```
+```bash
 python -c "import torch.distributed as dist; print(dist.is_nccl_available())"
 ```

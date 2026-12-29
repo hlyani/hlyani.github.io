@@ -6,9 +6,9 @@
 
 ### 1、ovs-vsctl show
 
-```
+```text
 96a55a7e-f49c-4dbe-b359-bafdff2ccad7
-    Manager "ptcp:6640:92.0.0.12"
+    Manager "ptcp:6640:192.0.2.12"
     Bridge br-tun
         Controller "tcp:127.0.0.1:6633"
             is_connected: true
@@ -16,10 +16,10 @@
         Port br-tun
             Interface br-tun
                 type: internal
-        Port "vxlan-5c00000b"
-            Interface "vxlan-5c00000b"
+        Port "vxlan-c000020b"
+            Interface "vxlan-c000020b"
                 type: vxlan
-                options: {df_default="true", in_key=flow, local_ip="92.0.0.12", out_key=flow, remote_ip="92.0.0.11"}
+                options: {df_default="true", in_key=flow, local_ip="192.0.2.12", out_key=flow, remote_ip="192.0.2.11"}
         Port patch-int
             Interface patch-int
                 type: patch
@@ -59,7 +59,7 @@
 
 ### 2、网桥查询
 
-```
+```text
 ovs-vsctl list-br
 
 br-ex
@@ -69,39 +69,38 @@ br-tun
 
 ### 3、端口查询
 
-```
+```text
 ovs-vsctl list-ports br-tun
 
 patch-int
-vxlan-5c00000b
+vxlan-c000020b
 ```
 
 ### 4、接口查询
 
-```
+```text
 ovs-vsctl list-ifaces br-tun
 
 patch-int
-vxlan-5c00000b
+vxlan-c000020b
 ```
 
 ### 5、端口、接口归属查询
 
-```
-ovs-vsctl port-to-br vxlan-5c00000b
+```text
+ovs-vsctl port-to-br vxlan-c000020b
 
 br-tun
 
-ovs-vsctl iface-to-br vxlan-5c00000b
+ovs-vsctl iface-to-br vxlan-c000020b
 
 br-tun
-ovs-ofctl
 ```
 
 ### 6、查询网桥流表
 
 #### 样例
-```
+```text
 # ovs-ofctl dump-flows br-tun
 
 NXST_FLOW reply (xid=0x4):
@@ -153,7 +152,7 @@ NXST_FLOW reply (xid=0x4):
 
 ### 7、查询网桥信息
 
-```
+```text
 # ovs-ofctl show br-tun
 
 OFPT_FEATURES_REPLY (xid=0x2): dpid:000096d30367a84a
@@ -164,7 +163,7 @@ actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_d
      config:     0
      state:      0
      speed: 0 Mbps now, 0 Mbps max
- 6(vxlan-5c00000b): addr:ca:48:f4:a1:7e:cb
+ 6(vxlan-c000020b): addr:ca:48:f4:a1:7e:cb
      config:     0
      state:      0
      speed: 0 Mbps now, 0 Mbps max
@@ -173,11 +172,13 @@ actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_d
      state:      LINK_DOWN
      speed: 0 Mbps now, 0 Mbps max
 OFPT_GET_CONFIG_REPLY (xid=0x4): frags=normal miss_send_len=0
-ovs-dpctl
-Datapath统计信息查询：hit表示datapath命中数，missed未命中，lost表示没有传递到用户空间就丢弃了
 ```
 
-```
+### 8、ovs-dpctl 查询 datapath 统计
+
+hit表示datapath命中数，missed未命中，lost表示没有传递到用户空间就丢弃了。
+
+```text
 # ovs-dpctl show
 
 system@ovs-system:
@@ -191,8 +192,11 @@ system@ovs-system:
     port 4: br-tun (internal)
     port 5: qvo4fab3e51-fc
     port 6: vxlan_sys_4789 (vxlan)
-查询端口详细统计信息
+```
 
+查询端口详细统计信息：
+
+```text
 # ovs-dpctl show -s
 system@ovs-system:
     lookups: hit:99202 missed:37594 lost:1
@@ -233,55 +237,61 @@ system@ovs-system:
         TX packets:0 errors:? dropped:? aborted:? carrier:?
         collisions:?
         RX bytes:0  TX bytes:0
-查询指定端口统计信息
+```
 
+查询指定端口统计信息：
+
+```text
 # ovs-ofctl dump-ports br-tun 6
 OFPST_PORT reply (xid=0x2): 1 ports
   port  6: rx pkts=0, bytes=0, drop=?, errs=?, frame=?, over=?, crc=?
            tx pkts=0, bytes=0, drop=?, errs=?, coll=?
-ovs-appctl
-查询网桥转发规则
+```
 
+### 9、ovs-appctl 查询网桥转发规则
+
+```text
 # ovs-appctl fdb/show br-tun
  port  VLAN  MAC                Age
-调试
-日志查询
+```
 
-### 可使用 ps -ef|grep ovsdb-server 查询conf.db的具体路径
+## 二、调试
 
-# ovsdb-tool show-log -m /var/lib/openvswitch/conf.db
+### 1、日志查询
 
-端口抓包（方式一）
+可使用 `ps -ef|grep ovsdb-server` 查询 conf.db 的具体路径。
 
-### 通过进入设备OVS端口所在的网络空间进行监听，例如监听br-tun的patch-int端口
+```bash
+ovsdb-tool show-log -m /var/lib/openvswitch/conf.db
+```
 
-# ip netns list
+### 2、端口抓包（方式一：网络命名空间）
 
-# ip netns exec [NAME] bash
+通过进入设备 OVS 端口所在的网络空间进行监听，例如监听 br-tun 的 patch-int 端口。
 
-# ip addr show
+```bash
+ip netns list
+ip netns exec [NAME] bash
+ip addr show
+tcpdump -i [DEV]
+```
 
-# tcpdump -i [DEV]
+### 3、端口抓包（方式二：端口镜像）
 
-端口抓包(方式二)
+通过设置端口镜像来抓取没有具体设备的 OVS 端口，例如监听 br-tun 的 patch-int 端口。抓包结束后按最后三条命令清理镜像与 dummy 接口。
 
-### 通过设置端口镜像来抓取没有具体设备的OVS端口，例如监听br-tun的patch-int端口
+```bash
+ip link add name snooper0 type dummy
+ip link set dev snooper0 up
+ovs-vsctl add-port br-tun snooper0
+ovs-vsctl -- set Bridge br-tun mirrors=@m  -- --id=@snooper0   get Port snooper0  -- --id=@patch-int get Port patch-int   -- --id=@m create Mirror name=mymirror select-dst-port=@patch-int   select-src-port=@patch-int output-port=@snooper0 select_all=1
+ovs-vsctl clear Bridge br-tun mirrors
+ovs-vsctl del-port br-tun snooper0
+ip link delete dev snooper0
+```
 
-# ip link add name snooper0 type dummy
+### 4、流表匹配
 
-# ip link set dev snooper0 up
-
-# ovs-vsctl add-port br-tun snooper0
-
-# ovs-vsctl -- set Bridge br-tun mirrors=@m  -- --id=@snooper0   get Port snooper0  -- --id=@patch-int get Port patch-int   -- --id=@m create Mirror name=mymirror select-dst-port=@patch-int   select-src-port=@patch-int output-port=@snooper0 select_all=1
-
-# ovs-vsctl clear Bridge br-tun mirrors
-
-# ovs-vsctl del-port br-tun snooper0
-
-# ip link delete dev snooper0
-
-流表匹配
-
-# ovs-appctl ofproto/trace br-tun dl_vlan=1
+```bash
+ovs-appctl ofproto/trace br-tun dl_vlan=1
 ```

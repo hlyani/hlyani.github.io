@@ -2,38 +2,44 @@
 
 两台节点都宣告 VIP 时，检查 VRRP 接口、虚拟路由器 ID、对端可达性以及防火墙策略。演练切换时同时观察 VIP 所在节点与客户端请求，确认后端业务也能响应。
 
+> 下文 IP 均为示例地址（192.0.2.0/24 文档保留段），部署时替换为实际规划；`auth_pass` 为示例口令。
+
 ## 一、lvs+keepalived
 
-```
+### 1、安装
+
+```bash
 yum install -y ipvsadm keepalived
 ```
 
-```
+### 2、主节点（MASTER）配置
+
+```text
 ! Configuration File for keepalived
 global_defs {
    router_id lvs-keepalived01   #router_id 机器标识，通常为hostname，但不一定非得是hostname。故障发生时，邮件通知会用到。
 }
 vrrp_instance VI_1 {            #vrrp实例定义部分
-    state MASTER                #设置lvs的状态，MASTER和BACKUP两种，必须大写 
+    state MASTER                #设置lvs的状态，MASTER和BACKUP两种，必须大写
     interface ens192            #设置对外服务的接口
-    virtual_router_id 100       #设置虚拟路由标示，这个标示是一个数字，同一个vrrp实例使用唯一标示 
-    priority 100                #定义优先级，数字越大优先级越高，在一个vrrp——instance下，master的优先级必须大于backup
+    virtual_router_id 100       #设置虚拟路由标示，这个标示是一个数字，同一个vrrp实例使用唯一标示
+    priority 100                #定义优先级，数字越大优先级越高，在一个vrrp_instance下，master的优先级必须大于backup
     advert_int 1                #设定master与backup负载均衡器之间同步检查的时间间隔，单位是秒
     authentication {            #设置验证类型和密码
         auth_type PASS          #主要有PASS和AH两种
         auth_pass 1111          #验证密码，同一个vrrp_instance下MASTER和BACKUP密码必须相同
     }
     virtual_ipaddress {         #设置虚拟ip地址，可以设置多个，每行一个
-        10.11.1.10
+        192.0.2.10
     }
 }
-virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟ip和服务端口
+virtual_server 192.0.2.10 32600 {    #设置虚拟服务器，需要指定虚拟ip和服务端口
     delay_loop 6                     #健康检查时间间隔
     lb_algo wrr                      #负载均衡调度算法
     lb_kind DR                       #负载均衡转发规则
     #persistence_timeout 50          #设置会话保持时间，对动态网页非常有用
     protocol TCP                     #指定转发协议类型，有TCP和UDP两种
-    real_server 10.11.1.11 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.11 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -42,7 +48,7 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
        connect_port 32600            #连接端口为32600，要和上面的保持一致
        }
     }
-    real_server 10.11.1.12 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.12 32600 {   #配置服务器节点2，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -51,7 +57,7 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
        connect_port 32600            #连接端口为32600，要和上面的保持一致
        }
     }
-    real_server 10.11.1.13 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.13 32600 {   #配置服务器节点3，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -63,62 +69,36 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
 }
 ```
 
-```
+### 3、从节点（BACKUP）配置
+
+与主节点配置仅 router_id、state、priority 不同，其余保持一致（原文此处粘贴时嵌套重复了一份相同配置，已合并为一份）：
+
+```text
 ! Configuration File for keepalived
 global_defs {
    router_id lvs-keepalived02   #router_id 机器标识，通常为hostname，但不一定非得是hostname。故障发生时，邮件通知会用到。
 }
 vrrp_instance VI_1 {            #vrrp实例定义部分
-    state BACKUP                #设置lvs的状态，MASTER和BACKUP两种，必须大写 
+    state BACKUP                #设置lvs的状态，MASTER和BACKUP两种，必须大写
     interface ens192            #设置对外服务的接口
-    virtual_router_id 100       #设置虚拟路由标示，这个标示是一个数字，同一个vrrp实例使用唯一标示 
-    priority 90                 #定义优先级，数字越大优先级越高，在一个vrrp——instance下，master的优先级必须大于backup
+    virtual_router_id 100       #设置虚拟路由标示，这个标示是一个数字，同一个vrrp实例使用唯一标示
+    priority 90                 #定义优先级，数字越大优先级越高，在一个vrrp_instance下，master的优先级必须大于backup
     advert_int 1                #设定master与backup负载均衡器之间同步检查的时间间隔，单位是秒
     authentication {            #设置验证类型和密码
         auth_type PASS          #主要有PASS和AH两种
         auth_pass 1111          #验证密码，同一个vrrp_instance下MASTER和BACKUP密码必须相同
     }
     virtual_ipaddress {         #设置虚拟ip地址，可以设置多个，每行一个
-        10.11.1.10
+        192.0.2.10
     }
 }
-virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟ip和服务端口
+virtual_server 192.0.2.10 32600 {    #设置虚拟服务器，需要指定虚拟ip和服务端口
     delay_loop 6                     #健康检查时间间隔
     lb_algo wrr                      #负载均衡调度算法
     lb_kind DR                       #负载均衡转发规则
     #persistence_timeout 50          #设置会话保持时间，对动态网页非常有用
     protocol TCP                     #指定转发协议类型，有TCP和UDP两种
-    real_server 10.11.1.11 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
-    weight 10                        #设置权重，数字越大权重越高
-    TCP_CHECK {                      #realserver的状态监测设置部分单位秒
-       connect_timeout 10            #连接超时为10秒
-       retry 3                       #重连次数
-       delay_before_retry 3          #重试间隔
-       connect_port 32600            #! Configuration File for keepalived
-global_defs {
-   router_id lvs-keepalived02   #router_id 机器标识，通常为hostname，但不一定非得是hostname。故障发生时，邮件通知会用到。
-}
-vrrp_instance VI_1 {            #vrrp实例定义部分
-    state BACKUP                #设置lvs的状态，MASTER和BACKUP两种，必须大写 
-    interface ens192            #设置对外服务的接口
-    virtual_router_id 100       #设置虚拟路由标示，这个标示是一个数字，同一个vrrp实例使用唯一标示 
-    priority 90                 #定义优先级，数字越大优先级越高，在一个vrrp——instance下，master的优先级必须大于backup
-    advert_int 1                #设定master与backup负载均衡器之间同步检查的时间间隔，单位是秒
-    authentication {            #设置验证类型和密码
-        auth_type PASS          #主要有PASS和AH两种
-        auth_pass 1111          #验证密码，同一个vrrp_instance下MASTER和BACKUP密码必须相同
-    }
-    virtual_ipaddress {         #设置虚拟ip地址，可以设置多个，每行一个
-        10.11.1.10
-    }
-}
-virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟ip和服务端口
-    delay_loop 6                     #健康检查时间间隔
-    lb_algo wrr                      #负载均衡调度算法
-    lb_kind DR                       #负载均衡转发规则
-    #persistence_timeout 50          #设置会话保持时间，对动态网页非常有用
-    protocol TCP                     #指定转发协议类型，有TCP和UDP两种
-    real_server 10.11.1.11 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.11 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -127,7 +107,7 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
        connect_port 32600            #连接端口为32600，要和上面的保持一致
        }
     }
-    real_server 10.11.1.12 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.12 32600 {   #配置服务器节点2，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -136,28 +116,7 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
        connect_port 32600            #连接端口为32600，要和上面的保持一致
        }
     }
-    real_server 10.11.1.13 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
-    weight 10                        #设置权重，数字越大权重越高
-    TCP_CHECK {                      #realserver的状态监测设置部分单位秒
-       connect_timeout 10            #连接超时为10秒
-       retry 3                       #重连次数
-       delay_before_retry 3          #重试间隔
-       connect_port 32600            #连接端口为32600，要和上面的保持一致
-       }
-    }
-}，要和上面的保持一致
-       }
-    }
-    real_server 10.11.1.12 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
-    weight 10                        #设置权重，数字越大权重越高
-    TCP_CHECK {                      #realserver的状态监测设置部分单位秒
-       connect_timeout 10            #连接超时为10秒
-       retry 3                       #重连次数
-       delay_before_retry 3          #重试间隔
-       connect_port 32600            #连接端口为32600，要和上面的保持一致
-       }
-    }
-    real_server 10.11.1.13 32600 {   #配置服务器节点1，需要指定real server的真实IP地址和端口
+    real_server 192.0.2.13 32600 {   #配置服务器节点3，需要指定real server的真实IP地址和端口
     weight 10                        #设置权重，数字越大权重越高
     TCP_CHECK {                      #realserver的状态监测设置部分单位秒
        connect_timeout 10            #连接超时为10秒
@@ -168,24 +127,22 @@ virtual_server 10.11.1.10 32600 {    #设置虚拟服务器，需要指定虚拟
     }
 }
 ```
-
-
 
 ## 二、keepalived
 
 ### 1、安装
 
-```
+```bash
 yum install -y keepalived
 ```
 
 ### 2、主节点配置
 
-```
+```bash
 vim /etc/keepalived/keepalived.conf
 ```
 
-```
+```text
 ! Configuration File for keepalived
 
 global_defs {
@@ -200,26 +157,26 @@ vrrp_instance VI_1 {
     advert_int 1
     authentication {
         auth_type PASS
-        auth_pass 35f18af7190d51c9f7f78f37300a0cbd
+        auth_pass vrrp1234
     }
-    unicast_src_ip 10.11.1.11
+    unicast_src_ip 192.0.2.11
     unicast_peer {
-    10.11.1.12
-    10.11.1.13
+    192.0.2.12
+    192.0.2.13
     }
     virtual_ipaddress {
-        10.11.1.10/22 dev ens192
+        192.0.2.10/24 dev ens192
     }
 }
 ```
 
 ### 3、从节点配置
 
-```
+```bash
 vim /etc/keepalived/keepalived.conf
 ```
 
-```
+```text
 ! Configuration File for keepalived
 
 global_defs {
@@ -227,7 +184,7 @@ global_defs {
 }
 
 vrrp_instance VI_1 {
-    state SLAVE
+    state BACKUP
     interface ens192
     virtual_router_id 127
     nopreempt
@@ -235,22 +192,24 @@ vrrp_instance VI_1 {
     advert_int 1
     authentication {
         auth_type PASS
-        auth_pass 35f18af7190d51c9f7f78f37300a0cbd
+        auth_pass vrrp1234
     }
-    unicast_src_ip 10.11.1.12
+    unicast_src_ip 192.0.2.12
     unicast_peer {
-    10.11.1.11
-    10.11.1.13
+    192.0.2.11
+    192.0.2.13
     }
     virtual_ipaddress {
-        10.11.1.10/22 dev ens192
+        192.0.2.10/24 dev ens192
     }
 }
 ```
 
-### 4、重启服务
+> 注意：keepalived 的 state 只接受 MASTER 和 BACKUP（原记录写作 SLAVE，已更正）。`nopreempt` 只有配置在优先级较高的一方才能阻止抢占；本例 node1 优先级 250 高于 node2 的 240，若要非抢占模式，应把 nopreempt 配在 node1 上（且双方 state 均为 BACKUP）。另外 PASS 认证的 auth_pass 最长 8 字符，超出部分会被截断。
 
-```
+### 4、启动服务并设置开机自启
+
+```bash
 systemctl start keepalived
 systemctl enable keepalived
 ```

@@ -6,7 +6,7 @@
 
 ### 1、探针
 
-```
+```yaml
 livenessProbe:
   exec:
     command: ["cat", "/app/index.html"]
@@ -31,24 +31,26 @@ readinessProbe:
 * NotIn：label的值不在某个列表中
 * Exists：某个label存在
 * DoesNotExist：某个label不存在
-* Gt：label的值大于某个值（字符串比较）
-* Lt：label的值小于某个值（字符串比较）
+* Gt：label的值大于某个值（按整数比较，values 只能包含一个整数）
+* Lt：label的值小于某个值（按整数比较，values 只能包含一个整数）
 
-> 如果nodeAffinity中nodeSelector有多个选项，节点满足任何一个条件即可；
+> 如果nodeAffinity中nodeSelectorTerms有多个选项，节点满足任何一个条件即可；
 >
 > 如果matchExpressions有多个选项，则节点必须同时满足这些选项才能运行pod 。
 
 #### 1.节点亲和性/反亲和性
 
-```
-NodeAffinity:                                        节点亲和性
+节点没有独立的反亲和字段，节点反亲和用 NotIn/DoesNotExist 操作符表达。
+
+```text
+nodeAffinity:                                        节点亲和性
     requiredDuringSchedulingIgnoredDuringExecution:  硬亲和性，必须部署在指定的节点上，或必须不部署在指定节点上
     preferredDuringSchedulingIgnoredDuringExecution: 软亲和性，尽量部署在满足条件的节点上，或者尽量不部署在被匹配的节点上
 ```
 
 #### 2.Pod亲和性/反亲和性
 
-```
+```text
 podAffinity:                                      Pod 亲和性
 podAntiAffinity:                                  Pod 反亲和性
     requiredDuringSchedulingIgnoredDuringExecution:   将a应用和b应用部署在一起，或不部署在一起
@@ -63,32 +65,32 @@ podAntiAffinity:                                  Pod 反亲和性
 		weight                                         1-100
 ```
 
-```
+```yaml
 affinity:
-podAntiAffinity:
-  preferredDuringSchedulingIgnoredDuringExecution:
-  - weight: 1
-    podAffinityTerm:
-      labelSelector:
-        matchExpressions:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 1
+      podAffinityTerm:
+        labelSelector:
+          matchExpressions:
           - key: aaa
             operator: In
             values:
               - aaa
-      topologyKey: "kubernetes.io/hostname"
+        topologyKey: "kubernetes.io/hostname"
 ```
 
-```
+```yaml
 affinity:
-podAntiAffinity:
-  requiredDuringSchedulingIgnoredDuringExecution:
-    - labelSelector:
-        matchExpressions:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
           - key: aaa
             operator: In
             values:
               - bbb
-      topologyKey: kubernetes.io/hostname
+        topologyKey: kubernetes.io/hostname
 ```
 
 #### 3.亲和性
@@ -102,7 +104,7 @@ spec:
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:       # 必须满足
-        labelSelector:
+        nodeSelectorTerms:
         - matchExpressions:
           - key: disktype                                   # 标签 disktype
             operator: In                                    # 等于
@@ -122,7 +124,7 @@ spec:
     imagePullPolicy: IfNotPresent
 ```
 
-```
+```yaml
 spec:
   affinity:
     podAffinity:
@@ -133,14 +135,14 @@ spec:
             operator: In
             values:
             - bus  
-        namespaces:              #如果写了namespaces但是留空，匹配所有namespace下的指定label的pod
+        namespaces:              # namespaces 为空列表且 namespaceSelector 为 null 时，仅匹配 Pod 自身命名空间
           - kube-system
         topologyKey: kubernetes.io/hostname
 ```
 
 #### 4.反亲和性
 
-```
+```yaml
 spec:
   affinity:
     podAntiAffinity:                                      # 就这里加 Anti
@@ -156,7 +158,7 @@ spec:
 
 #### 5.示例
 
-```
+```yaml
 spec:
     template:
         metadata:
@@ -194,19 +196,21 @@ kubectl label node node2 role=worker
 
 ```bash
 kubectl label no node1 disktype=ssd
+```
 
+```yaml
 spec:
   nodeSelector:
-    disktype: ssd1
+    disktype: ssd
 ```
 
-```
+```yaml
 spec:
     nodeSelector:
         kubernetes.io/hostname: master.cluster.k8s
 ```
 
-```
+```yaml
 spec:
   affinity:
     nodeAffinity:
@@ -229,11 +233,12 @@ kubectl label no node3 testtag-
 ### 3、集群资源查询
 
 ```bash
-kubectl top
+kubectl top nodes
+kubectl top pods -A
 ```
 
 ```bash
-kubectl describe node <NODEMAME>
+kubectl describe node <NODE_NAME>
 ```
 
 > Capacity（容量）: 指的是节点上理论上的最大资源量，即节点上未做任何预留，全部可用于运行Pods的最大资源总量。这通常反映了硬件的极限或管理员设定的上限。
@@ -248,6 +253,9 @@ kubectl describe node <NODEMAME>
 
 ```bash
 kubectl proxy
+```
+
+```text
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/nodes
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/nodes/<node-name>
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/pods
@@ -273,12 +281,15 @@ kubectl config set-context kubernetes-admin@cluster.local --namespace=kube-syste
 kubectl config view | grep namespace:
 ```
 
-#### 2.namespace 一直 Teminating
+也可用 kubectx/kubens 切换，见 [上下文、命名空间与节点调试](k8s_advance.md)。
+
+#### 2.namespace 一直 Terminating
+
+先看 `kubectl get ns test -o yaml` 的 `status.conditions`，常见原因是残留资源或不可用的 APIService。确认无法常规清理时才强制移除 finalizers，否则可能留下孤儿资源。
 
 ```bash
 kubectl delete ns test
-kubectl edit ns test
-删除 finalizers
+kubectl edit ns test   # 最后手段：删除 spec.finalizers 中的 kubernetes
 ```
 
 #### 3.删除命名空间所有内容
@@ -295,14 +306,14 @@ kubectl api-resources --verbs=list --namespaced -o name|xargs -I {} kubectl dele
 
 #### 1.设置节点不可调度
 
-```
-kuberctl cordon node2
+```bash
+kubectl cordon node2
 ```
 
 #### 2.驱逐节点上的pod
 
 ```bash
-kubectl drain node2 --delete-local-data --ignore-daemonsets --force
+kubectl drain node2 --delete-emptydir-data --ignore-daemonsets --force
 ```
 
 #### 3.维护结束
@@ -315,19 +326,21 @@ kubectl uncordon node2
 
 ```bash
 kubectl cordon node2
-kubectl drain node2 --delete-local-data --ignore-daemonsets --forece
+kubectl drain node2 --delete-emptydir-data --ignore-daemonsets --force
 kubectl delete node node2
 ```
 
-> --delete-local-data  即使pod使用了emptyDir也删除
+> --delete-emptydir-data  即使pod使用了emptyDir也删除（1.20 起替代旧参数 --delete-local-data）
 > --ignore-daemonsets  忽略deamonset控制器的pod，如果不忽略，deamonset控制器控制的pod被删除后可能马上又在此节点上启动起来,会成为死循环；
 > --force  不加force参数只会删除该NODE上由ReplicationController, ReplicaSet, DaemonSet,StatefulSet or Job创建的Pod，加了后还会删除'裸奔的pod'(没有绑定到任何replication controller)
 
 #### 5.重新加入
 
-```
-[root@master] kubeadm token create --print-join-command
-[root@node2] kubeadm join 172.27.9.131:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}"     --discovery-token-ca-cert-hash sha256:5f656ae26b5e7d4641a979cbfdffeb7845cc5962bbfcd1d5435f00a25c02ea50
+```bash
+# 控制面节点
+kubeadm token create --print-join-command
+# 新节点，参数以上一条命令的输出为准
+kubeadm join <API_SERVER_IP>:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}" --discovery-token-ca-cert-hash sha256:<CA_CERT_SHA256>
 ```
 
 ### 6、annotation
@@ -349,22 +362,22 @@ kubectl annotate --overwrite pod test action=StopContainer
   这会影响已在节点上运行的 Pod，具体影响如下：
 
   * 如果 Pod 不能容忍这类污点，会马上被驱逐。
-  * 果 Pod 能够容忍这类污点，但是在容忍度定义中没有指定 tolerationSeconds， 则 Pod 还会一直在这个节点上运行。
+  * 如果 Pod 能够容忍这类污点，但是在容忍度定义中没有指定 tolerationSeconds， 则 Pod 还会一直在这个节点上运行。
   * 如果 Pod 能够容忍这类污点，而且指定了 `tolerationSeconds`， 则 Pod 还能在这个节点上继续运行这个指定的时间长度。 这段时间过去后，节点生命周期控制器从节点驱除这些 Pod。
 
 * NoSchedule
 
   除非具有匹配的容忍度规约，否则新的 Pod 不会被调度到带有污点的节点上。 当前正在节点上运行的 Pod 不会被驱逐。
 
-* PreferNoScheduler
+* PreferNoSchedule
 
-​	控制平面将尝试避免将不能容忍污点的 Pod 调度到的节点上，但不能保证完全避免。
+  控制平面将尝试避免将不能容忍污点的 Pod 调度到带有污点的节点上，但不能保证完全避免。
 
 ```bash
-kubectl taint nodes 192.168.0.127 key1=value1:NoExecute --overwrite
+kubectl taint nodes node1 key1=value1:NoExecute --overwrite
 ```
 
-```
+```yaml
 tolerations:
 - key: "key1"
   operator: "Equal"
@@ -382,12 +395,12 @@ tolerations:
 删除
 
 ```bash
-kubectl taint nodes 192.168.0.127 key1=value1:NoExecute-
+kubectl taint nodes node1 key1=value1:NoExecute-
 ```
 
 > 允许在污点上调度
 
-```
+```yaml
 tolerations:
 - key: "CriticalAddonsOnly"
   operator: "Exists"
@@ -402,7 +415,7 @@ tolerations:
 | **挂载模式**          | **描述**                                                     |
 | --------------------- | ------------------------------------------------------------ |
 | **DirectoryOrCreate** | 如果在给定路径上什么都不存在，将根据需要创建空目录，权限设置为0755，与Kubelet具有相同的组和属主信息。 |
-| **Directory**         | 在给定路径上必须存在目录。                                   |
+| **Directory**         | 在给定路径上必须存在目录。                                   |
 | **FileOrCreate**      | 如果在给定路径上什么都不存在，那么将在给定路径根据需要创建空文件，权限设置为0644，具有与Kubelet相同的组和所有权。 |
 | **File**              | 在给定路径上必须存在文件。                                   |
 
@@ -460,26 +473,20 @@ spec:
 
 ### 10、日志轮转
 
-```
-kubelet
---container-log-max-size=50Mi
---container-log-max-files=3
---container-log-dir=/path/to/custom/logs
+容器日志的轮转由 kubelet 负责。命令行参数方式：
+
+```bash
+kubelet --container-log-max-size=50Mi --container-log-max-files=3
 ```
 
-```
-/var/lib/kubelet/config.yaml
-containerLogMaxFiles: 3 
+配置文件 `/var/lib/kubelet/config.yaml`（推荐）：
+
+```yaml
+containerLogMaxFiles: 3
 containerLogMaxSize: 10Mi
 ```
 
-```
-containerd
-[plugins."io.containerd.grpc.v1.cri".containerd]
-  [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
-    log-driver = "json-file"
-    log-opts = ["max-size=50m", "max-file=3"]
-```
+> `log-driver`/`log-opts` 是 Docker daemon 的配置，不适用于 containerd CRI；kubelet 也没有 `--container-log-dir` 参数。
 
 ### 11、配置变化重启pod
 
@@ -513,7 +520,7 @@ spec:
 
 ### 12、会话粘滞
 
-```
+```yaml
 spec:
   sessionAffinity: ClientIP
   sessionAffinityConfig:
@@ -544,7 +551,7 @@ kubectl get pods -l job-name=实际的Job名称
 ```bash
 kubectl get deploy -l app.kubernetes.io/name=controller -o jsonpath={.items[0].status.availableReplicas}
 
-kubectl get nodes --namespace default -o jsonpath="{.items[0].status.addresses[0].address}"
+kubectl get nodes -o jsonpath="{.items[0].status.addresses[0].address}"
 ```
 
 ### 2.强制删除容器
@@ -563,7 +570,7 @@ helm uninstall --timeout 1s test & kubectl get po -o=name|grep test|xargs kubect
 kubectl get daemonset -n kube-system kube-flannel-ds -o yaml > kube-system-kube-flannel-ds.yaml
 ```
 
-### 4.测试 api sever
+### 4.测试 apiserver
 
 ```bash
 curl -kv https://10.96.0.1:443/version
@@ -590,7 +597,7 @@ kubectl get events
 kubectl get events --field-selector type=Warning
 kubectl get events --sort-by=.metadata.creationTimestamp
 kubectl get events --field-selector involvedObject.kind!=Pod
-kubectl get events --field-selector involvedObject.kind=Node, involvedObject.name=<node_name>
+kubectl get events --field-selector involvedObject.kind=Node,involvedObject.name=<node_name>
 kubectl get events --field-selector type!=Normal
 ```
 
@@ -608,10 +615,10 @@ kubectl proxy --address=127.0.0.1 --port=8080
 kubectl logs <pod_name>
 kubectl logs --since=6h <pod_name>
 kubectl logs --tail=50 <pod_name>
-kubectl logs -f <service_name> [-c <$container>]
+kubectl logs -f svc/<service_name> [-c <container_name>]
 kubectl logs -f <pod_name>
 kubectl logs -c <container_name> <pod_name>
-kubectl logs <pod_name> pod.log
+kubectl logs <pod_name> > pod.log
 kubectl logs --previous <pod_name>
 ```
 
@@ -630,10 +637,19 @@ docker inspect 5c3af3101afb -f "{{.HostConfig.Memory}}"
 docker stats --format 'table {{.CPUPerc}}\t{{.MemPerc}}' --no-stream d17 2>/dev/null | tail -1 | sed 's/ //g'| sed 's/%/,/g'
 ```
 
+旧版 kubectl（约 1.17 及以前）支持 `--limits`/`--requests`：
+
 ```bash
 kubectl run limit-test --image=busybox --limits "memory=100Mi" --command -- /bin/sh -c "while true; do sleep 2; done"
 
 kubectl run limit-test --image=busybox --requests "cpu=50m" --command -- /bin/sh -c "while true; do sleep 2; done"
+```
+
+新版 kubectl 已移除这两个参数，改用 `--overrides`：
+
+```bash
+kubectl run limit-test --image=busybox \
+  --overrides='{"spec":{"containers":[{"name":"limit-test","image":"busybox","command":["/bin/sh","-c","while true; do sleep 2; done"],"resources":{"limits":{"memory":"100Mi"},"requests":{"cpu":"50m"}}}]}}'
 ```
 
 ```bash
@@ -656,7 +672,7 @@ kubectl completion bash
 
 /root/.bashrc
 
-```
+```bash
 source <(crictl completion bash)
 source <(nerdctl completion bash)
 source <(kubectl completion bash)
@@ -669,26 +685,26 @@ kubectl describe nodes | grep -E "Name:|nvidia.com/gpu"
 ```
 
 ```bash
-kubectl get nodes -o custom-columns="NAME:.metadata.name,GPU_ALLOCATED:.status.allocatable.nvidia\.com/gpu,GPU_USED:.status.capacity.nvidia\.com/gpu"
+kubectl get nodes -o custom-columns="NAME:.metadata.name,GPU_CAPACITY:.status.capacity.nvidia\.com/gpu,GPU_ALLOCATABLE:.status.allocatable.nvidia\.com/gpu"
 ```
+
+> capacity 是节点 GPU 总数，allocatable 是可分配数；两者都不是实际用量，实际利用率需 DCGM 等监控指标。
 
 ### 13.pod 访问 svc
 
 服务的规则如下
 
-```
+```text
 <service_name>.<namespace>.svc.cluster.local
 ```
 
-```
+```text
 <service_name>.<namespace>.svc.<后缀>
 ```
 
-```
-vim /var/lib/kubelet/config.yaml
-...
+```yaml
+# /var/lib/kubelet/config.yaml
 clusterDomain: cluster.local
-...
 ```
 
 ### 14.设置默认命名空间
@@ -696,11 +712,11 @@ clusterDomain: cluster.local
 参见 [切换上下文和默认命名空间](k8s_advance.md)。
 
 ### 15.secret
-```
+```bash
 # 查看secret类型
 kubectl get secret ragflow-env-config -o yaml | grep type
 
-# 界面查看
+# 解码单个键
 kubectl get secret ragflow-env-config \
 -o jsonpath='{.data.MYSQL_PASSWORD}' | base64 -d
 
@@ -740,53 +756,44 @@ kubectl get nodes
 
 ### 1、k8s
 
-```
-cat /etc/systemd/system/kube-apiserver.service | grep node-port
+二进制 systemd 部署修改 unit 文件；kubeadm 部署修改静态 Pod 清单 `/etc/kubernetes/manifests/kube-apiserver.yaml` 中的同一参数。
 
+```bash
+cat /etc/systemd/system/kube-apiserver.service | grep node-port
+```
+
+```text
 --service-node-port-range=80-32767 \
 ```
 
 ### 2、k3s
 
-```
+```bash
 k3s server --kube-apiserver-arg --service-node-port-range=80-32767
 ```
 
-```
-cat /etc/systemd/system/k3s.service
+已安装的服务修改 `/etc/systemd/system/k3s.service`（`--kube-apiserver-arg service-node-port-range=80-32767` 与 `--kube-apiserver-arg="service-node-port-range=80-32767"` 两种写法等价）：
 
-ExecStart=/usr/local/bin/k3s \
-    server --kube-apiserver-arg service-node-port-range=80-32767
+```bash
+cat /etc/systemd/system/k3s.service
+# ExecStart=/usr/local/bin/k3s \
+#     server --kube-apiserver-arg="service-node-port-range=80-32767"
 
 systemctl daemon-reload
-systemctl restart docker
-```
-
-```
-cat /etc/systemd/system/k3s.service
-
-ExecStart=/usr/local/bin/k3s \
-    server --kube-apiserver-arg="service-node-port-range=80-32767"
-
-systemctl daemon-reload
-systemctl restart docker
+systemctl restart k3s
 ```
 
 ## 六、Pod Pid限制
 
-```
-vim /var/lib/kubelet/config.yaml
+```yaml
+# /var/lib/kubelet/config.yaml
 podPidsLimit: 1024
 ```
 
-```
-/proc/sys/kernel/pid_max # 定义了可以分配给进程的最大进程 ID（PID） 
-
+```bash
+# /proc/sys/kernel/pid_max 定义了可以分配给进程的最大进程 ID（PID）
 sysctl -w kernel.pid_max=65535
-
-/etc/sysctl.conf
-kernel.pid_max = 65535
-
+# 持久化：在 /etc/sysctl.conf 写入 kernel.pid_max = 65535 后执行
 sysctl -p
 ```
 
@@ -796,7 +803,7 @@ sysctl -p
 
 1. NetworkPlugin cni failed to set up pod "xxxxx" network: failed to set bridge addr: "cni0" already has an IP address different from10.x.x.x - Error
 
-```
+```bash
 ip link set cni0 down
 ip link set flannel.1 down 
 ip link delete cni0
@@ -806,6 +813,8 @@ systemctl restart kubelet
 ```
 
 2. k8s cluster ping 10.96.0.1 no route
+
+> iptables 模式下 ClusterIP 不响应 ICMP，ping 不通不代表故障，应以 `curl -k https://10.96.0.1:443/version` 验证；ipvs 模式会把 ClusterIP 绑定到 kube-ipvs0，因此可以 ping 通。
 
 ```bash
 kubectl edit cm kube-proxy -n kube-system
@@ -826,13 +835,18 @@ kubectl edit cm kube-proxy -n kube-system
 kubectl delete secret -n kube-system kube-proxy-token-kgrw7
 ```
 
+完整排查过程见本页 FAQ 3。
+
 4. k8s 修改 pod-network-cidr 地址范围
 
 > --pod-network-cidr=10.244.0.0/16 -> --pod-network-cidr=192.168.0.0/16
 
+仅改 kubeadm-config 不会改变运行中的组件。需要同步修改：`/etc/kubernetes/manifests/kube-controller-manager.yaml` 的 `--cluster-cidr`、kube-proxy ConfigMap 的 `clusterCIDR`，以及 CNI 自身的网段配置（如 flannel 的 `net-conf.json`），再重建相关 Pod。
+
 ```bash
 kubectl -n kube-system edit cm kubeadm-config
-vim /etc/kubernetes/manifests/kube-scheduler.yaml
+vim /etc/kubernetes/manifests/kube-controller-manager.yaml
+kubectl -n kube-system edit cm kube-proxy
 ```
 
 ```bash
@@ -841,9 +855,11 @@ kubectl cluster-info dump | grep -m 1 cluster-cidr
 
 ### 2、k8s证书过期，重新部署出问题，恢复数据和集群
 
+> 本案例基于旧版 in-tree RBD 卷插件（`kubernetes.io/rbd`）与 `kubernetes-dynamic-pvc-*` 命名。该插件已废弃并在新版本移除，新集群应使用 Ceph CSI（`rbd.csi.ceph.com`），镜像名为 `csi-vol-*`。操作前确认存储类型与备份。
+
 1. 查看源pvc关系
 
-```
+```text
 [root@node1]# kubectl get pvc
 NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 data-mariadb-master-0                    Bound    pvc-16840bfc-4a3b-45de-8250-3c71044c00ce   1000Gi     RWO            ceph-rbd       359d
@@ -854,7 +870,7 @@ data-mariadb-slave-2                     Bound    pvc-be01ef0f-51f9-4654-964b-28
 
 2. 查看每个节点的rbd挂载关系
 
-```
+```text
 [root@node1]# mount|grep rbd
 /dev/rbd0 on /var/lib/kubelet/plugins/kubernetes.io/rbd/mounts/k8s-image-kubernetes-dynamic-pvc-d83535a2-774d-11ea-96f9-4a11faeddc0e type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
 /dev/rbd0 on /var/lib/kubelet/pods/6f364828-81bf-4bdc-9145-3d105f140932/volumes/kubernetes.io~rbd/pvc-c9b4b571-4c3c-46bf-8c67-1f1fc204dd6b type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
@@ -866,12 +882,15 @@ data-mariadb-slave-2                     Bound    pvc-be01ef0f-51f9-4654-964b-28
 
 ```bash
 kubectl get pv pvc-XXXXXXXXXXXXXXXXXXXXXXXXX -o yaml
+```
+
+```text
 imageName: csi-vol-YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 ```
 
 3. 查看pv pool 里面的rbd
 
-```
+```text
 rbd ls k8s
 kubernetes-dynamic-pvc-045ec64a-2092-11ea-8d64-8e19e7bc2052
 kubernetes-dynamic-pvc-0eef530b-206b-11ea-8d64-8e19e7bc2052
@@ -883,18 +902,20 @@ kubernetes-dynamic-pvc-0eef530b-206b-11ea-8d64-8e19e7bc2052
 - rename (mv)
 - copy (cp)
 
-```
+```bash
 rbd rm k8s/kubernetes-dynamic-pvc-d95e5e92-3c7e-11eb-9d5a-6a0e4650a17b
 rbd mv k8s/kubernetes-dynamic-pvc-fc5a0ab3-220b-11ea-8d64-8e19e7bc2052 k8s/kubernetes-dynamic-pvc-d95e5e92-3c7e-11eb-9d5a-6a0e4650a17b
 ```
 
 5. 其他
 
-```
+```bash
 ceph osd dump | grep full_ratio
 ceph osd set-full-ratio 0.98
 ceph osd set-backfillfull-ratio 0.95
 ```
+
+> 0.98 的 full ratio 风险很高，仅作当时应急记录，常规集群保持默认值。
 
 ### 3、记一次 kube-flannel pod启动异常
 
@@ -910,7 +931,7 @@ kubectl get po -A
 kubectl logs -n kube-flannel kube-flannel-ds-7bcbn
 ```
 
-```
+```text
 kubectl get svc -A
 
 NAMESPACE     NAME            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                  AGE
@@ -949,17 +970,8 @@ kubectl delete secret -n kube-system kube-proxy-token-kgrw7
 
 > 重新部署kube-flannel，查看flannel日志
 
-```
+```text
 NetworkPlugin cni failed to set up pod "xxxxx" network: failed to set bridge addr: "cni0" already has an IP address different from10.x.x.x - Error
 ```
 
-> 删除之前已有网卡，重新服务，等待自动重新创建
-
-```
-ip link set cni0 down
-ip link set flannel.1 down  
-ip link delete cni0
-ip link delete flannel.1
-systemctl restart containerd / systemctl restart docker
-systemctl restart kubelet
-```
+> 删除之前已有网卡，重启服务，等待自动重新创建。清理 cni0/flannel.1 的命令见本页 FAQ 1 第 1 条（运行时为 Docker 时重启 docker，containerd 时重启 containerd）。

@@ -2,9 +2,11 @@
 
 [官网地址](https://docs.openstack.org/kolla/latest/admin/image-building.html)
 
+> 下文以 Queens（已停止维护）+ CentOS 7 为例，仅供旧环境维护。构建产物供 [Kolla Ansible 部署](kolla_deploy.md) 使用，`tag` 与部署侧 `openstack_release` 对应。
+
 ## 1、环境准备
 
-```
+```bash
 git clone https://github.com/openstack/kolla.git
 cd kolla
 git checkout -b queens origin/stable/queens
@@ -24,9 +26,9 @@ base = centos
 base_tag = 7.4.1708
 
 #tarballs_base = http://tarballs.openstack.org
-install_type = sourc
+install_type = source
 tag = queens
-logs_dir = /home/hl/kolla_build/kolla/log
+logs_dir = <构建目录>/kolla/log
 
 [ceilometer-base]
 location = http://127.0.0.1/tars/ceilometer-10.0.0.tar.gz
@@ -42,22 +44,22 @@ location = http://127.0.0.1/tars/horizon-13.0.0.tar.gz
 location = http://127.0.0.1/tars/neutron-fwaas-dashboard-1.3.0.tar.gz
 
 [horizon-plugin-neutron-lbaas-dashboard]
-location = http://192.168.110.12/tars/neutron-lbaas-dashboard-4.0.0.tar.gz
+location = http://<包服务器IP>/tars/neutron-lbaas-dashboard-4.0.0.tar.gz
 
 [horizon-plugin-trove-dashboard]
-location = http://192.168.110.12/tars/trove-dashboard-10.0.0.tar.gz
+location = http://<包服务器IP>/tars/trove-dashboard-10.0.0.tar.gz
 
 [neutron-base]
-location = http://192.168.110.12/tars/neutron-12.0.4.tar.gz
+location = http://<包服务器IP>/tars/neutron-12.0.4.tar.gz
 
 [nova-base]
-location = http://192.168.110.12/tars/nova-17.0.2.tar.gz
+location = http://<包服务器IP>/tars/nova-17.0.2.tar.gz
 
 ```
 
 > 自定义编译某个组件tar包，将http://tarballs.openstack.org中的相应包，下载，解压，上传到自己git仓库
 
-```
+```bash
 cd /var/www/html/git/nova/
 git pull origin master
 rm -rf nova-17.0.2.tar.gz
@@ -87,14 +89,16 @@ nova neutron keystone glance cinder ceph magnum horizon toolbox fluentd openvswi
 
 ## 4、编译
 
-```
+```bash
 cd kolla
 cat ~/kp.list | xargs ./tools/build.py --config-file ./etc/kolla/kolla-build.conf
 ```
 
 ## 5、kolla image
 
-```
+构建产物示例（`kolla/centos-source-*` 与 `base = centos`、`install_type = source` 对应）：
+
+```text
 kolla/centos-source-elasticsearch
 kolla/centos-source-kibana
 kolla/centos-source-ceilometer-compute

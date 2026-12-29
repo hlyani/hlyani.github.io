@@ -4,19 +4,19 @@
 
 >  jinja2 是 Flask 作者开发的一个模板系统 
 
-[jinja2 官网](https://jinja.palletsprojects.com/en/2.10.x/)
+[jinja2 官网（当前版本文档）](https://jinja.palletsprojects.com/) · [旧版 2.10.x 文档](https://jinja.palletsprojects.com/en/2.10.x/)
 
 ## 一、安装
 
 ### 1、安装jinja2
 
-```
+```bash
 pip install jinja2
 ```
 
 ### 2、测试是否安装成功
 
-```
+```bash
 python -c "import jinja2"
 ```
 
@@ -48,7 +48,7 @@ python -c "import jinja2"
 
 例子：
 
-```
+```jinja
 {# This is jinja code
     {% for file in filenames %}
     ...
@@ -56,11 +56,11 @@ python -c "import jinja2"
 #}
 ```
 
->  可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor最为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。 
+>  可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor作为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。
 
 ### 1、变量
 
-```
+```jinja
 <p>this is a dicectory:{{ mydict['key'] }} </p>
 <p>this is a list:{{ mylist[3] }} </p>
 <p>this is a object:{{ myobject.something() }} </p>
@@ -73,7 +73,7 @@ python -c "import jinja2"
 | 常用过滤器  | 说明                                         |
 | ----------- | -------------------------------------------- |
 | safe        | 渲染时值不转义                               |
-| capitialize | 把值的首字母转换成大写，其他子母转换为小写   |
+| capitalize  | 把值的首字母转换成大写，其他字母转换为小写   |
 | lower       | 把值转换成小写形式                           |
 | upper       | 把值转换成大写形式                           |
 | title       | 把值中每个单词的首字母都转换成大写           |
@@ -84,8 +84,8 @@ python -c "import jinja2"
 | round       | 默认对数字进行四舍五入，也可以用参数进行控制 |
 | int         | 把值转换成整型                               |
 
-```
-{{ 'abc' | captialize  }}
+```jinja
+{{ 'abc' | capitalize  }}
 # Abc
  
 {{ 'abc' | upper  }}
@@ -103,7 +103,7 @@ python -c "import jinja2"
 
 ### 3、控制结构
 
-```
+```jinja
 {% if daxin.safe %}
 daxin is safe.
 {% elif daxin.dead %}
@@ -115,7 +115,7 @@ daxin is okay
 
 ### 4、for 循环
 
-```
+```html
 <title>{% block title %}{% endblock %}</title>
 <ul>
 {% for user in users %}
@@ -126,7 +126,7 @@ daxin is okay
 
 > 循环生成<li></li>
 
-```
+```html
 <ul>
     {% for user in users %}
     <li>{{ user.username|title }}</li>
@@ -136,14 +136,16 @@ daxin is okay
 
 > 迭代字典
 
-```
+```html
 <dl>
-    {% for key, value in my_dict.iteritems() %}
+    {% for key, value in my_dict.items() %}
     <dt>{{ key }}</dt>
     <dd>{{ value}}</dd>
     {% endfor %}
 </dl>
 ```
+
+> Python 3 的字典使用 `items()`；旧例中的 `iteritems()` 是 Python 2 方法，Python 3 下会报错。
 
 >  在for循环中，jinja2还提供了一些特殊的变量，用以来获取当前的遍历状态 
 
@@ -161,7 +163,7 @@ daxin is okay
 
 >  base.html 
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -183,37 +185,37 @@ daxin is okay
 
 > 使用继承， 这里定义了四处 block，即：head，title，content，footer。那怎么进行继承和变量替换呢？注意看下面的文件 
 
-```
-{% extend "base.html" %}       # 继承base.html文件
- 
-{% block title %} Dachenzi {% endblock %}   # 定制title部分的内容
- 
+```jinja
+{% extends "base.html" %}       {# 继承base.html文件，标签是 extends 不是 extend #}
+
+{% block title %} Dachenzi {% endblock %}   {# 定制title部分的内容 #}
+
 {% block head %}
-    {{  super()  }}        # 用于获取原有的信息
+    {{  super()  }}        {# 用于获取原有的信息 #}
     <style type='text/css'>
     .important { color: #FFFFFF }
     </style>
 {% endblock %}   
- 
-# 其他不修改的原封不动的继承
+
+{# 其他不修改的原封不动的继承 #}
 ```
 
 ## 三、基本使用方法
 
-```
+```python
 >>> from jinja2 import Template
 >>> template = Template('Hello {{ name }}!')
 >>> template.render(name='John Doe')
-u'Hello John Doe!'
+'Hello John Doe!'
 ```
 
-大多数应用都在初始化的时候撞见一个Environment对象，并用它加载模板。Environment支持两种加载方式：
+大多数应用都在初始化的时候创建一个Environment对象，并用它加载模板。Environment 通过加载器读取模板，常用的有：
 
 * PackageLoader：包加载器
 
 - FileSystemLoader：文件系统加载器
 
-```
+```python
 from jinja2 import PackageLoader,Environment
 env = Environment(loader=PackageLoader('python_project','templates')) # 创建一个包加载器对象
  

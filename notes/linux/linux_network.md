@@ -1,12 +1,12 @@
 # Linux 网卡与路由配置
 
-修改地址前用 `ip -br addr`、`ip route` 和 `ip route get 目标地址` 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。
+修改地址前用 `ip -br addr`、`ip route` 和 `ip route get 目标地址` 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。网桥与绑定的完整示例见 [Linux 网桥配置](net_bridge.md)、[网卡绑定与链路聚合](nic_bond.md)。
 
 ## 一、netplan
 
-```
-vim /etc/netplan/01-netcfg.yaml 
+`vim /etc/netplan/01-netcfg.yaml`
 
+```yaml
 network:
   ethernets:
     enp1s0:
@@ -19,15 +19,16 @@ network:
         via: 192.168.0.1
 ```
 
-```
+```bash
 netplan try
 netplan apply
 netplan --debug apply
-netplan -d apply
 networkctl status
 ```
 
-```
+指定渲染器：
+
+```yaml
 network:
     version: 2
     renderer: networkd
@@ -40,7 +41,9 @@ network:
             dhcp4: true
 ```
 
-```
+绑定（完整示例见 [nic_bond](nic_bond.md)）：
+
+```yaml
 bonds:
     bond0:
         dhcp4: yes
@@ -52,15 +55,19 @@ bonds:
             primary: enp3s0
 ```
 
-```
+网桥（完整示例见 [net_bridge](net_bridge.md)）：
+
+```yaml
 bridges:
     br0:
         dhcp4: yes
         interfaces:
-            - enp3s0         
+            - enp3s0
 ```
 
-```
+VLAN：
+
+```yaml
 vlans:
     vdev:
         id: 101
@@ -86,22 +93,28 @@ vlans:
 
 ## 二、network
 
-```
-vim /etc/network/interfaces
+Debian/Ubuntu 传统 interfaces（dns-nameservers 多个地址用空格分隔）：
 
+`vim /etc/network/interfaces`
+
+```text
 auto enp10s0
 iface enp10s0 inet static
 address 192.168.1.162
 netmask 255.255.255.0
 gateway 192.168.1.100
-dns-nameservers 1.0.0.1,1.1.1.1
+dns-nameservers 1.0.0.1 1.1.1.1
+```
 
+```bash
 systemctl restart networking
 ```
 
-```
-vim /etc/sysconfig/network-scripts/ifcfg-ens33
+RHEL/CentOS network-scripts：
 
+`vim /etc/sysconfig/network-scripts/ifcfg-ens33`
+
+```text
 TYPE=Ethernet
 PROXY_METHOD=none
 BROWSER_ONLY=no
@@ -120,20 +133,22 @@ IPADDR=192.168.1.22
 NETMASK=255.255.255.0
 GATEWAY=192.168.1.1
 DNS1=114.114.114.114
+```
 
+```bash
 systemctl restart network
 ```
 
 ## 三、NetworkManager
 
-```
+```bash
 nmcli
 nmtui
 ```
 
-```
-cat /etc/NetworkManager/system-connections/eth1
+`cat /etc/NetworkManager/system-connections/eth1`（旧版无扩展名，新版文件名为 `eth1.nmconnection`）
 
+```ini
 [connection]
 id=eth1
 uuid=31b84fda-dc81-4871-a5e3-da34a74d8cc3
@@ -164,28 +179,35 @@ method=auto
 > .netdev 文件，为匹配的环境创建一个虚拟网络设备
 > .link 文件，当网络设备出现时，udev 将查找第一个匹配的.link文件
 
-> [Match] 
+> [Match]
 > Host= 主机名
 > Virtualization= 检查是否运行于虚拟机中
 >
-> [NetDev] 
+> [NetDev]
 > Name= 接口名称。必须提供
 > Kind= 例如：bridge, bond, vlan, veth, sit，等等。必须提供
 
-```
-cat 100-bind.network
+`100-bind.network`
+
+```ini
 [Match]
 Name=eth0
 
 [Network]
 Bridge=br0
+```
 
-cat 100-br0.netdev
+`100-br0.netdev`
+
+```ini
 [NetDev]
 Name=br0
 Kind=bridge
+```
 
-cat 100-br0.network
+`100-br0.network`
+
+```ini
 [Match]
 Name=br0
 
@@ -195,50 +217,58 @@ Gateway=192.168.0.1
 DNS=114.114.114.114
 ```
 
-```
-/etc/systemd/network/MyDhcp.network
-[DHCPv4]
-UseHostname=false
-```
+`/etc/systemd/network/MyDhcp.network`
 
-```
-/etc/systemd/network/MyDhcp.network
+```ini
 [Match]
 Name=en*
 
 [Network]
 DHCP=ipv4
+
+[DHCPv4]
+UseHostname=false
 ```
 
-```
-/etc/systemd/network/10-dhcp.network
+`/etc/systemd/network/10-dhcp.network`
+
+```ini
 [Match]
 Name=enp*
+
 [Network]
 DHCP=yes
+```
 
-静态网络可以配置成
-/etc/systemd/network/20-static.network
+静态网络可以配置成 `/etc/systemd/network/20-static.network`：
+
+```ini
 [Match]
 Name=enp0s3
+
 [Network]
 Address=192.168.0.22/24
 Gateway=192.168.0.1
 DNS=192.168.0.1
 ```
 
-```
+```bash
 systemctl restart systemd-networkd
 ```
 
-### mac地址冲突
+### mac 地址策略与冲突
+
+MACAddressPolicy 可选：
 
 > persistent
 > random
 > none
 
-```
-vim /lib/systemd/network/99-default.link
+persistent 由 machine-id 等派生稳定 MAC；克隆虚拟机因 machine-id 相同会得到相同 MAC，可改用 random 或重新生成 machine-id。
+
+`vim /lib/systemd/network/99-default.link`
+
+```ini
 [Match]
 OriginalName=*
 
@@ -250,18 +280,19 @@ MACAddressPolicy=persistent
 
 ## 五、网络扫描
 
-```
+```bash
 apt install -y nmap
 ```
 
-```
- nmap -sP 192.168.0.0/24
- nmap -sS 192.168.0.0/24
+```bash
+# -sP 为旧写法，新版用 -sn（ping 扫描）
+nmap -sn 192.168.0.0/24
+nmap -sS 192.168.0.0/24
 ```
 
 ## 六、ip命令
 
-```
+```bash
 ip link add eth0 type dummy
 ip link add eth1 type dummy
 
@@ -275,9 +306,11 @@ brctl addbr br0
 
 ip link set br0 up
 
-brctl addif br0 eth0 eth1
+# brctl addif 一次只能加一个接口
+brctl addif br0 eth0
+brctl addif br0 eth1
 
-ip addr add 192.168.100.100 dev br0
+ip addr add 192.168.100.100/24 dev br0
 
 ip route add default via 192.168.0.10 dev eth0
 

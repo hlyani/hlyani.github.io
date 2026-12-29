@@ -48,13 +48,13 @@ helm repo add local https://registry.example.org/chartrepo/k8s --ca-file /path/t
 ### 4、核对安装条件
 
 例如旧命令 `helm search repo tomcat` 只会查已加入的索引。查到结果后用 `helm show values 仓库名/Chart名` 核对镜像、存储和服务类型，再选择版本。以下旧版安装片段沿用当时的仓库名称。
-### 5、直接从 Chart 在线安装，需要实现创建动态存储卷等。
+### 5、直接从 Chart 在线安装，需要预先创建动态存储卷等。
 
-```
+```bash
 helm install my-tomcat aliyuncs/tomcat
 ```
 
-```
+```text
 NAME: my-tomcat
 LAST DEPLOYED: Thu Dec  5 13:56:04 2019
 NAMESPACE: default
@@ -81,15 +81,17 @@ NOTES:
 
 ### 6、离线安装
 
-```
+```bash
 helm pull aliyuncs/tomcat
 ```
 
 解压
 
-```
+```bash
 tar -zxvf tomcat-6.0.5.tgz 
+```
 
+```text
 tomcat/Chart.yaml
 tomcat/values.yaml
 tomcat/templates/NOTES.txt
@@ -104,36 +106,33 @@ tomcat/.helmignore
 
 修改 tomcat/values.yaml，改为 NodePort 方式，并取消动态存储卷配置。
 
-```
+```bash
 vim tomcat/values.yaml
- 
-service:
-  type: LoadBalancer
-  # HTTP Port
-  port: 80
- 
-改为
- 
+```
+
+service 由 LoadBalancer 改为 NodePort：
+
+```yaml
 service:
   type: NodePort
   # HTTP Port
   port: 80
- 
-##########################
-persistence:
-  enabled: true
- 
-改为
- 
+```
+
+persistence 由 enabled: true 改为 false：
+
+```yaml
 persistence:
   enabled: false
 ```
 
 离线安装 tomcat
 
-```
+```bash
 helm install my-tomcat tomcat
+```
 
+```text
 NAME: my-tomcat
 LAST DEPLOYED: Thu Dec  5 14:06:40 2019
 NAMESPACE: default
@@ -159,19 +158,19 @@ NOTES:
 
 ### 1、创建一个 Chart 模板
 
-```
+```bash
 helm create test
 ```
 
 ### 2、打包 Chart 模板
 
-```
+```bash
 helm package test
 ```
 
 ### 3、查看 Chart 信息
 
-```
+```bash
 helm show chart test-0.1.0.tgz
 ```
 
@@ -189,19 +188,19 @@ helm show chart test-0.1.0.tgz
 
 ### 2、创建命名空间 test（可以跳过）
 
-```
+```bash
 kubectl create namespace test
 ```
 
 ### 3、查看当前context（可以跳过）
 
-```
+```bash
 kubectl config current-context
 ```
 
 ### 4、设置 context 指定对应的 namespace，不指定使用的是 default（可以跳过）
 
-```
+```bash
 kubectl config set-context <current-context> --namespace test
 ```
 
@@ -209,7 +208,7 @@ kubectl config set-context <current-context> --namespace test
 
 ### 5、可以提前拉取以下镜像（harbor-1.2.3）
 
-```
+```bash
 docker pull goharbor/chartmuseum-photon:v0.9.0-v1.9.3
 docker pull goharbor/redis-photon:v1.9.3
 docker pull goharbor/clair-photon:v2.1.0-v1.9.3
@@ -225,12 +224,12 @@ docker pull goharbor/harbor-portal:v1.9.3
 
 ### 6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。
 
-```
+```bash
 helm -n test install harbor goharbor/harbor \
 --set persistence.enabled=false \
 --set expose.type=nodePort \
 --set expose.tls.enabled=false \
---set externalURL=http://192.168.0.11:30002
+--set externalURL=http://<HARBOR_IP>:30002
 ```
 
 参数说明：
@@ -238,48 +237,51 @@ helm -n test install harbor goharbor/harbor \
 - persistence.enabled=false 关闭存储，为了方便操作，真实使用时需要挂在存储
 - expose.type=nodePort 使用 NodePort 访问
 - expose.tls.enabled=false 关闭tls
-- externalURL=http://192.168.0.11:30002 设置登录 harbor 的外部链接
+- externalURL=http://<HARBOR_IP>:30002 设置登录 harbor 的外部链接
 
 ### 6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）
 
 #### 查看已有的 storageclasses
 
-```
+```bash
 kubectl get sc
+```
+
+```text
 NAME       PROVISIONER    AGE
 ceph-rbd   ceph.com/rbd   8h
 ```
 
 #### 下载 harbor
 
-```
+```bash
 helm pull goharbor/harbor
 ```
 
 #### 解压
 
-```
+```bash
 tar -zxvf harbor-1.2.3.tgz
 ```
 
 #### vim harbor/values.yaml
 
-```
+```yaml
 expose:
-	type: nodePort
-	tls:
-		enabled: false
-externalURL: http://192.168.0.11:30002
+  type: nodePort
+  tls:
+    enabled: false
+externalURL: http://<HARBOR_IP>:30002
 persistence:
-	persistentVolumeClaim:
-		registry:
-			# 所有 storageClass 都修改为以下内容
-			storageClass: "ceph-rbd"
+  persistentVolumeClaim:
+    registry:
+      # 所有 storageClass 都修改为以下内容
+      storageClass: "ceph-rbd"
 ```
 
 #### 部署
 
-```
+```bash
 helm install harbor harbor/
 ```
 
@@ -289,8 +291,8 @@ helm install harbor harbor/
 
 ### 8.1、添加 repo 到 helm
 
-```
-helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
+```bash
+helm repo add hl http://<HARBOR_IP>:30002/chartrepo/chart_repo
 ```
 
 ### 8.2、访问私有仓库
@@ -309,42 +311,42 @@ helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
 
 ### 3、通过 curl 创建仓库
 
-```
-curl -u "user:password" -H "Content-Type: application/json" -X POST -d '{"project_name": "test", "public": true}' https://192.168.0.127:5000/api/v2.0/projects -k
+```bash
+curl -u "user:password" -H "Content-Type: application/json" -X POST -d '{"project_name": "test", "public": true}' https://<HARBOR_IP>:5000/api/v2.0/projects -k
 ```
 
 ### 4、registry相关操作
 
 1.登录
 
-```
+```bash
 helm registry login my.harbor.com:5000 --username user --password password --insecure
 ```
 
 2.打包、推送
 
-```
+```bash
 helm package template
 ```
 
-```
+```bash
 helm push template-1.0.0.tgz oci://my.harbor.com:5000/test --insecure-skip-tls-verify
 ```
 
 3.拉取
 
-```
+```bash
 helm pull oci://my.harbor.com:5000/test/template --version 1.0.0
 ```
 
 ### 5、部署
 
-```
+```bash
 helm upgrade --install --create-namespace \
 -n hl \
 --set-json 'image={"repository":"gradiant/jupyter","tag":"6.0.3"}' \
 --set replicaCount=1 \
---set-json 'resource={"requests":{"cpu":"100m","memory":"128Mi"},"limits":{"cpu":"100m","memory":"128Mi"}}' \
+--set-json 'resources={"requests":{"cpu":"100m","memory":"128Mi"},"limits":{"cpu":"100m","memory":"128Mi"}}' \
 --set-json 'containerPorts=[{"name":"http","port":80}]' \
 --set-json 'service={"type":"ClusterIP","ports":[{"name":"http","port":80,"targetPort":"http"}]}' \
 --set-json 'ingress={"enabled":true,"hosts":[{"host":"hl.test.ingress","paths":[{"path":"/","port":80}]}]}' \
@@ -352,8 +354,8 @@ hl \
 oci://my.harbor.com:5000/test/template --version 1.0.0
 ```
 
-```
+```bash
 helm pull oci://my.harbor.com:5000/test/gradiant/jupyter --version 6.0.3
-helm upgrade --install -n {NAMESPACE} sagflow .
-helm install -n {NAMESPACE} -f values.yaml jupyter jupyter-6.0.3.tgz
+helm upgrade --install -n <NAMESPACE> sagflow .
+helm install -n <NAMESPACE> -f values.yaml jupyter jupyter-6.0.3.tgz
 ```

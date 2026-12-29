@@ -8,16 +8,18 @@ https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubectx_v0.11.0_linu
 
 > /hl/config
 
+下面的 kubeconfig 为示例，证书与私钥字段已截断，实际值来自集群签发的完整 base64 内容。
+
 ```yaml
 apiVersion: v1
 clusters:
 - cluster:
     certificate-authority-data: LS0tLS1CRUdxxxx
-    server: https://10.0.0.1:6443
+    server: https://<APISERVER_A_IP>:6443
   name: aa
 - cluster:
     certificate-authority-data: LS0tLS1CRUdJTiBDxxx
-    server: https://10.0.1.1:6443
+    server: https://<APISERVER_B_IP>:6443
   name: bb
 contexts:
 - context:
@@ -46,7 +48,7 @@ users:
 export KUBECONFIG=/hl/config
 ```
 
-```
+```bash
 kubectx ctx-bb
 ```
 
@@ -58,7 +60,7 @@ https://github.com/ahmetb/kubectx/releases/download/v0.11.0/kubens_v0.11.0_linux
 kubectl config set-context --current --namespace=hl
 ```
 
-```
+```bash
 kubens hl
 ```
 
@@ -75,9 +77,9 @@ sudo mv ./kubectl-node_shell /usr/local/bin/kubectl-node_shell
 2. 使用
 
 ```bash
-kubectl node-shell 10.0.0.127 --image nicolaka/netshoot
+kubectl node-shell <node-name> --image nicolaka/netshoot
 ```
 
-> 10.0.0.127 为k8s的节点
+> 参数为 k8s 节点名，用 `kubectl get nodes` 查看
 >
 > https://hub.docker.com/r/nicolaka/netshoot

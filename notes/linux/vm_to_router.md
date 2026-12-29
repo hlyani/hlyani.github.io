@@ -4,24 +4,26 @@
 
 ## 1、开启 ipv4 转发
 
-```
+```bash
 echo 1 > /proc/sys/net/ipv4/ip_forward
 ```
 
 ## 2、配置 iptables
 
-```
+```bash
 iptables -A FORWARD -o tun0 -i eth0 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT
 
 iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-iptables -A POSTROUTING -t nat -j MASQUERADE
+iptables -A POSTROUTING -t nat -o tun0 -j MASQUERADE
 ```
 
 ## 3、将 iptables 保存
 
-```
-iptables-save |tee /etc/iptables.sav
+```bash
+iptables-save | tee /etc/iptables.sav
 ```
 
-## 4、配置该虚拟机的网关就可以使用
+## 4、配置客户机网关
+
+将测试内网中其他虚拟机的默认网关指向本路由虚拟机的内网地址即可使用。

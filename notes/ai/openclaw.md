@@ -4,26 +4,30 @@
 
 ## 一、安装
 
-nodejs > 22
+Node.js ≥ 22（本次记录时的要求）。
 
-```
+> 版本提示：当前官方文档要求 Node 24.16.0+（24.x）或 26.1.0+，Node 22/23/25 已不再支持；下文 `nvm install 25` 与 node:25 镜像为当时记录，新装请改用受支持版本。见 [Node.js 要求](https://docs.openclaw.ai/install/node)。
+
+```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 nvm install 25
 nvm -v
 ```
 
-```
+```bash
 docker pull node:25.5.0-alpine3.23
 ```
 
-```
+```bash
 npm install -g openclaw@latest
 ```
 
 ## 二、初始化
 
-```
-moltbot onboard
+项目曾名 Clawdbot / Moltbot，CLI 与 npm 包现已统一为 openclaw；`moltbot`、`clawdbot` 命令对应旧版本。
+
+```bash
+openclaw onboard
 ```
 
 配置
@@ -78,7 +82,7 @@ moltbot onboard
       "models": {
         "local/Qwen3-30B-A3B": {}
       },
-      "workspace": "C:\\Users\\Admin\\openclaw",
+      "workspace": "C:\\Users\\<用户名>\\openclaw",
       "compaction": {
         "mode": "safeguard"
       },
@@ -108,25 +112,27 @@ moltbot onboard
     },
     "remote": {
       "url": "ws://0.0.0.0:18789",
-      "token": "aaa"
+      "token": "YOUR_GATEWAY_TOKEN"
     }
   }
 }
 ```
 
+配置中的 `0.0.0.0` 是监听地址写法；客户端连接 `gateway.remote.url` 时应使用实际主机 IP 或域名。
+
 ## 三、启动
 
-```
-openclaw gateway --token aaa
+```bash
+openclaw gateway --token YOUR_GATEWAY_TOKEN
 ```
 
-```
-http://localhost:18789/?token=aaa
+```text
+http://localhost:18789/?token=YOUR_GATEWAY_TOKEN
 ```
 
 ## 四、其他
 
-```
+```bash
 export http_proxy=http://127.0.0.1:7890
 export https_proxy=http://127.0.0.1:7890
 export HTTP_PROXY=http://127.0.0.1:7890
@@ -134,30 +140,31 @@ export HTTPS_PROXY=http://127.0.0.1:7890
 export NODE_OPTIONS="--use-env-proxy"
 ```
 
-```
+```bash
 npm config set proxy http://127.0.0.1:7890
 npm config set https-proxy http://127.0.0.1:7890
 ```
 
-```
+```bash
 npm config set registry https://registry.npmmirror.com
 ```
 
-```
+```bash
+# 历史包名迁移记录；新装直接使用 openclaw
 npm uninstall -g moltbot
 npm install -g moltbot@latest
 npm list -g --depth=0
 ```
 
-```
-openclaw config set models.providers.local.apiKey "aa"
+```bash
+openclaw config set models.providers.local.apiKey "YOUR_API_KEY"
 ```
 
-```
+```bash
 openclaw reset --scope full --yes
 ```
 
-```
+```bash
 ssh -R 9999:localhost:8888 user@你的本机IP
 ```
 
@@ -170,19 +177,21 @@ ENV https_proxy=$http_proxy
 ENV HTTP_PROXY=$http_proxy
 ENV HTTPS_PROXY=$http_proxy
 
-RUN apk update && apk add git && npm config set registry https://registry.npmmirror.com && npm i -g clawdbot
+RUN apk update && apk add git && npm config set registry https://registry.npmmirror.com && npm i -g openclaw
 ```
 
-```
+```bash
 docker run -it --rm \
 -e HTTP_PROXY=http://127.0.0.1:7890 \
 -e HTTPS_PROXY=http://127.0.0.1:7890 \
 -e NODE_OPTIONS="--use-env-proxy" \
--v /hl/openclaw/openclaw_conf:/root/.openclaw \
+-v /path/to/openclaw_conf:/root/.openclaw \
 -p 18789:18789 \
 openclaw_base:1.0.0 sh
 ```
 
-```
-帮我安装插件，指令是：openclaw plugins install @m1heng-clawd/feishu
+安装飞书插件示例（可直接发给助手执行）：
+
+```bash
+openclaw plugins install @m1heng-clawd/feishu
 ```

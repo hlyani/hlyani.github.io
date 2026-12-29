@@ -6,7 +6,9 @@
 
 ## 1、创建pool
 
-```
+> 新版 Ceph 可省略 PG 数交由 autoscaler 分配，旧版需显式指定，如 `ceph osd pool create k8s 32 32`。
+
+```bash
 ceph osd pool create k8s
 rbd pool init k8s
 ```
@@ -15,7 +17,7 @@ rbd pool init k8s
 
 ### 1、生成 ceph client 认证
 
-```
+```bash
 ceph auth get-or-create client.k8s mon 'profile rbd' osd 'profile rbd pool=k8s' mgr 'profile rbd pool=k8s'
 [client.k8s]
     key = <CEPH_CLIENT_KEY>
@@ -23,17 +25,20 @@ ceph auth get-or-create client.k8s mon 'profile rbd' osd 'profile rbd pool=k8s' 
 
 ### 2、生成 ceph-csi configmap
 
-```
+```bash
 ceph mon dump
+```
+
+```text
 <...>
 fsid b9127830-b0cc-4e34-aa47-9d1a2e9949a8
 <...>
-0: [v2:192.168.1.1:3300/0,v1:192.168.1.1:6789/0] mon.a
-1: [v2:192.168.1.2:3300/0,v1:192.168.1.2:6789/0] mon.b
-2: [v2:192.168.1.3:3300/0,v1:192.168.1.3:6789/0] mon.c
+0: [v2:<MON_IP_1>:3300/0,v1:<MON_IP_1>:6789/0] mon.a
+1: [v2:<MON_IP_2>:3300/0,v1:<MON_IP_2>:6789/0] mon.b
+2: [v2:<MON_IP_3>:3300/0,v1:<MON_IP_3>:6789/0] mon.c
 ```
 
-```
+```bash
 cat <<EOF > csi-config-map.yaml
 ---
 apiVersion: v1
@@ -44,9 +49,9 @@ data:
       {
         "clusterID": "b9127830-b0cc-4e34-aa47-9d1a2e9949a8",
         "monitors": [
-          "192.168.1.1:6789",
-          "192.168.1.2:6789",
-          "192.168.1.3:6789"
+          "<MON_IP_1>:6789",
+          "<MON_IP_2>:6789",
+          "<MON_IP_3>:6789"
         ]
       }
     ]
@@ -55,11 +60,11 @@ metadata:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f csi-config-map.yaml
 ```
 
-```
+```bash
 cat <<EOF > csi-kms-config-map.yaml
 ---
 apiVersion: v1
@@ -72,11 +77,11 @@ metadata:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f csi-kms-config-map.yaml
 ```
 
-```
+```bash
 cat <<EOF > ceph-config-map.yaml
 ---
 apiVersion: v1
@@ -94,13 +99,13 @@ metadata:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f ceph-config-map.yaml
 ```
 
 ### 3、生成 ceph-csi cephx secret
 
-```
+```bash
 cat <<EOF > csi-rbd-secret.yaml
 ---
 apiVersion: v1
@@ -114,13 +119,13 @@ stringData:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f csi-rbd-secret.yaml
 ```
 
 ### 4、配置 ceph-csi 插件
 
-```
+```bash
 cat <<EOF > csi-provisioner-rbac.yaml
 ---
 apiVersion: v1
@@ -236,7 +241,7 @@ roleRef:
 EOF
 ```
 
-```
+```bash
 cat <<EOF > csi-nodeplugin-rbac.yaml
 ---
 apiVersion: v1
@@ -287,12 +292,12 @@ roleRef:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-provisioner-rbac.yaml
 kubectl apply -f https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-nodeplugin-rbac.yaml
 ```
 
-```
+```bash
 cat <<EOF > csi-rbdplugin-provisioner.yaml
 ---
 kind: Service
@@ -530,7 +535,7 @@ spec:
 EOF
 ```
 
-```
+```bash
 cat <<EOF > csi-rbdplugin.yaml
 ---
 kind: DaemonSet
@@ -744,7 +749,7 @@ spec:
 EOF
 ```
 
-```
+```bash
 wget https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-rbdplugin-provisioner.yaml
 kubectl apply -f csi-rbdplugin-provisioner.yaml
 wget https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-rbdplugin.yaml
@@ -755,7 +760,7 @@ kubectl apply -f csi-rbdplugin.yaml
 
 ### 1、创建 storageclass
 
-```
+```bash
 cat <<EOF > csi-rbd-sc.yaml
 ---
 apiVersion: storage.k8s.io/v1
@@ -780,13 +785,13 @@ mountOptions:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f csi-rbd-sc.yaml
 ```
 
-### 2、创建 PesistentVolumeClaim
+### 2、创建 PersistentVolumeClaim
 
-```
+```bash
 cat <<EOF > raw-block-pvc.yaml
 ---
 apiVersion: v1
@@ -804,11 +809,11 @@ spec:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f raw-block-pvc.yaml
 ```
 
-```
+```bash
 cat <<EOF > raw-block-pod.yaml
 ---
 apiVersion: v1
@@ -831,11 +836,11 @@ spec:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f raw-block-pod.yaml
 ```
 
-```
+```bash
 cat <<EOF > pvc.yaml
 ---
 apiVersion: v1
@@ -853,13 +858,13 @@ spec:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f pvc.yaml
 ```
 
 ## 4、使用 demo
 
-```
+```bash
 cat <<EOF > pod.yaml
 ---
 apiVersion: v1
@@ -881,6 +886,6 @@ spec:
 EOF
 ```
 
-```
+```bash
 kubectl apply -f pod.yaml
 ```

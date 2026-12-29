@@ -64,7 +64,7 @@ npm view <包名>          # 查看包信息
 
 ## 前端打包工具
 
-```
+```text
 Vite、Webpack、Next.js、Nuxt
 
 React → Next.js
@@ -87,7 +87,7 @@ Vue   → Nuxt
 
 > 创建前端项目
 
-```
+```bash
 cd /private/tmp
 npm create vite@latest frontend-demo -- --template vanilla
 # npm create vite@latest frontend-demo -- --template react
@@ -110,7 +110,7 @@ npm run preview
 
 > 配置nginx
 
-```
+```nginx
 server {
     listen 80;
     server_name example.com;
@@ -160,7 +160,7 @@ npm install ./test-1.0.0.tgz
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "lodash": "^4.18.1"
+    "lodash": "^4.17.21"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

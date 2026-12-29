@@ -13,15 +13,17 @@
 
 ### 1、获取主机相关信息
 
-```
-export password='qwe'
+```bash
+export password='<数据库密码>'
 export your_ip=$(ip ad|grep inet|grep -v inet6|grep -v 127.0.0.1|awk '{print $2}'|cut -d/ -f1)
 export your_hosts=$(cat /etc/hosts |grep $(echo $your_ip)|awk '{print $2}')
 ```
 
 ### 2、安装mysql
 
-```
+> 注意：下面两行 debconf 预置针对 mysql-server-5.5，而实际安装的是 mariadb-server，预置对 MariaDB 不生效（原文如此，待核实）；MariaDB 的 root 密码需另行初始化。
+
+```bash
 echo "mysql-server-5.5 mysql-server/root_password password $password" | debconf-set-selections
 echo "mysql-server-5.5 mysql-server/root_password_again password $password" | debconf-set-selections
 
@@ -42,7 +44,7 @@ service mysql restart
 
 ### 3、创建hive用户和赋予权限
 
-```
+```bash
 mysql -uroot -p$password <<EOF 
 CREATE DATABASE hive;
 CREATE USER 'hive' IDENTIFIED BY "$password";
@@ -53,7 +55,7 @@ EOF
 
 ### 4、增加hive环境变量
 
-```
+```bash
 hive_flag=$(grep "hive" /etc/profile)
 if [ ! -n "$hive_flag" ]; then
     sed -i "s/\$PATH:/\$PATH:\/opt\/apache-hive-2.3.2-bin\/bin:/g" /etc/profile
@@ -64,13 +66,13 @@ fi
 
 ### 5、使脚本中环境变量生效
 
-```
+```bash
 source /etc/profile
 ```
 
 ### 6、修改hive配置
 
-```
+```bash
 echo "$(grep "JAVA_HOME=" /etc/profile)
 $(grep "HADOOP_HOME=" /etc/profile)
 export HIVE_HOME=/opt/apache-hive-2.3.2-bin
@@ -79,9 +81,11 @@ export HIVE_CONF_DIR=/opt/apache-hive-2.3.2-bin/conf" |tee >> /opt/apache-hive-2
 sed -i "s/hadoop3/$your_hosts/g" /opt/apache-hive-2.3.2-bin/conf/hive-site.xml
 ```
 
+> 本节假定已有 hive-site.xml 模板；其中元数据库连接（javax.jdo.option.*）的配置示例见[大数据环境部署](bigdata_deploy.md)的“配置 hive”一节。
+
 ### 7、在hdfs 中创建下面的目录 ，并赋予所有权限
 
-```
+```bash
 hdfs dfs -mkdir -p /user/hive/warehouse
 hdfs dfs -mkdir -p /user/hive/tmp
 hdfs dfs -mkdir -p /user/hive/log
@@ -94,26 +98,26 @@ mkdir -p /user/hive/tmp
 
 ### 8、初始化hive
 
-```
+```bash
 schematool -dbType mysql -initSchema
 ```
 
 ## 三、使用
 
-```
+```bash
 hive
 ```
 
 ### 1、查看数据库，使用数据库
 
-```
+```sql
 show databases;
 use default;
 ```
 
 ### 2、查看表
 
-```
+```sql
 show tables;
 ```
 
@@ -127,7 +131,7 @@ show tables;
 >
 > STORED AS TEXTFILE 保存为文本文件
 
-```
+```sql
 create table film
 (name string,
 startTime date,
@@ -151,7 +155,9 @@ STORED AS TEXTFILE;
 >
 >  https://github.com/hlyani/demo/blob/master/film.csv 
 
-```
+> 注意：date 列要求 yyyy-MM-dd 格式，示例中的 2014.1.17 这类点分日期会解析为 NULL；首行示例字段不全，缺失列同样为 NULL。
+
+```bash
 echo "电影名称;上映时间;闭映时间;出品公司;导演;主角;影片类型;票房/万;评分;
 《熊出没之夺宝熊兵》;2014.1.17;2014.2.23;深圳华强数字动漫有限公司;丁亮;熊大，熊二，;
 《菜鸟》;2015.3.27;2015.4.12;麒麟影业公司;项华祥;柯有伦，崔允素，张艾青，刘亚鹏，张星宇;爱情/动作/喜剧;192.0 ;4.5 ;
@@ -162,33 +168,36 @@ echo "电影名称;上映时间;闭映时间;出品公司;导演;主角;影片�
 
 > overwrite 覆盖之前数据
 
-```
+```sql
 load data local inpath '/root/film.csv' overwrite into table film; 
 ```
 
 ### 5、将hdfs中数据导入hive
 
-```
+```bash
 hdfs dfs -put /root/film.csv /home
 hdfs dfs -cat /home/film.csv
+```
+
+```sql
 load data inpath '/home/film.csv'into table film;
 ```
 
 ### 6、从 hive 导出到本地文件系统
 
-```
+```sql
 insert overwrite local directory '/root/hl' select * from film;
 ```
 
 > 或直接在shell中执行
 
-```
+```bash
 hive -e "select * from film" >> film1.csv  
 ```
 
 > 或者是以下命令， 其中文件sql.q写入你想要执行的查询语句
 
-```
+```bash
 hive -f sql.q >> film1.csv  
 ```
 
@@ -196,13 +205,13 @@ hive -f sql.q >> film1.csv
 
 > 注意，和导出文件到本地文件系统的HQL少一个local，数据的存放路径就不一样了。
 
-```
+```sql
 insert overwrite directory '/root/hl' select * from film;
 ```
 
 ### 8、hive 中使用dfs命令
 
-```
+```text
 hive> dfs -ls /user;
 ```
 
@@ -210,26 +219,26 @@ hive> dfs -ls /user;
 
 - 格式化查看表结构
 
-```
+```sql
 desc formatted film;
 ```
 
 - 查看表详细信息
 
-```
+```sql
 desc film;
 ```
 
 ### 10、查看表信息
 
-```
+```sql
 select * from film;
 
-# 查看前十项
+-- 查看前十项
 select * from film limit 10;
 
 select count(price) from film;
-# distinct 去重
+-- distinct 去重
 select count(distinct  price) from film;
 select sum(price) from film;
 select avg(price) from film;
@@ -237,16 +246,16 @@ select avg(price) from film;
 
 ### 11、将提取到的数据保存到临时表中
 
-```
+```sql
+-- 后接 SELECT 查询，把查询结果写入 movies
 insert overwrite table movies
-
-本地加载  load data local inpath '/Users/tifa/Desktop/1.txt' into table test;
-
-从hdfs上加载数据  load data inpath '/user/hadoop/1.txt' into table test_external;  
- 抹掉之前的数据重写  load data inpath '/user/hadoop/1.txt' overwrite into table test_external; 
 ```
 
-```
+- 本地加载：`load data local inpath '/path/to/1.txt' into table test;`
+- 从hdfs上加载数据：`load data inpath '/user/hadoop/1.txt' into table test_external;`
+- 抹掉之前的数据重写：`load data inpath '/user/hadoop/1.txt' overwrite into table test_external;`
+
+```sql
 CREATE TABLE movies(
     name string,
     data string,
@@ -258,6 +267,6 @@ load data local inpath 'dat0204.log' into table movies;
 
 ### 12、删除表
 
-```
+```sql
 DROP TABLE if exists film;
 ```

@@ -2,7 +2,7 @@
 
 `//li[1]` 选择各自父节点下第一个 li，`(//li)[1]` 选择整个结果中的第一个。遍历局部节点时使用 `.//a/@href`，避免每轮都从文档根节点重复提取。
 
-> XPath，全称 XML Path Language，既 XML  路径语言，它是一门在 XML 文档中查找信息的语言。同样适用于 HTML 文档内容的搜索。
+> XPath，全称 XML Path Language，即 XML 路径语言，它是一门在 XML 文档中查找信息的语言。同样适用于 HTML 文档内容的搜索。
 
 [官方文档](https://www.w3.org/TR/xpath/)
 
@@ -70,7 +70,7 @@
 
 ### 1、安装
 
-```
+```bash
 pip install lxml
 ```
 

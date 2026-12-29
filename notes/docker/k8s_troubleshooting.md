@@ -109,6 +109,6 @@ node=example-node
 kubectl describe node "$node"
 ```
 
-先看 `Conditions` 的更新时间。`Ready=Unknown` 时核对心跳和控制平面连通性，`Ready=False` 时阅读对应的 Reason 和 Message。若有 `DiskPressure`，先看[磁盘空间与 inode](docker.md#磁盘空间不足)，再检查 kubelet 与运行时的日志。恢复后确认 `Ready=True`，同节点工作负载能够重新就绪。
+先看 `Conditions` 的更新时间。`Ready=Unknown` 时核对心跳和控制平面连通性，`Ready=False` 时阅读对应的 Reason 和 Message。若有 `DiskPressure`，先看[磁盘空间与 inode](docker.md#40磁盘空间不足)，再检查 kubelet 与运行时的日志。恢复后确认 `Ready=True`，同节点工作负载能够重新就绪。
 
 进一步阅读 [Pod 调试](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)、[镜像拉取](https://kubernetes.io/docs/concepts/containers/images/)、[容器内存限制](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/) 和 [集群排查](https://kubernetes.io/docs/tasks/debug/debug-cluster/)。

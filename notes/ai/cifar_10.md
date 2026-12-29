@@ -13,16 +13,16 @@ CIFAR-10 共 60,000 张 32 × 32 的 RGB 图像，分为 10 类，每类 6,000 �
 [keras离线下载cifar数据集](https://blog.csdn.net/nima1994/article/details/79910597)
 
 ## 1、下载cifar-10
-```
+```bash
 wget https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
-
-通过源码keras\utils\data_utils.py可以看到下载后的文件保存至~/.keras/datasets/"fname".tar.gz。
-
-可以借助第三方工具下载数据集，然后（对于Windows）移动到C:\Users\你的用户名\.keras\datasets目录下，并改名（包括后缀名）为cifar-10-batches-py.tar.gz。
-
 ```
+
+通过源码 `keras/utils/data_utils.py` 可以看到下载后的文件保存至 `~/.keras/datasets/"fname".tar.gz`。
+
+可以借助第三方工具下载数据集，然后（对于 Windows）移动到 `C:\Users\<用户名>\.keras\datasets` 目录下，并改名（包括后缀名）为 `cifar-10-batches-py.tar.gz`。
+
 ## 2、相关代码
-```
+```python
 from keras.datasets import cifar10
 
 (x_train, y_train), (x_test, y_test) = cifar10.load_data()
@@ -48,8 +48,8 @@ with open(os.path.join(CIFAR_DIR,"data_batch_1"),'rb') as f:
 #    print(type(data['data']))
 #    print(type(data['batch_label']))
 #    print(type(data['labels']))
-#    print(type(data['filenames'])
-# 32 * 32 = 1024 * 3 = 3072
+#    print(type(data['filenames']))
+# 32 * 32 = 1024，1024 * 3 = 3072
 #    print(data['data'].shape)
 #    print(data['data'][0:2])
 #    print(data['labels'][0:2])

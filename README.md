@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 安装依赖慢、镜像拉不下来 | [终端和服务代理](notes/proxy.md) | [pip 与 uv](notes/pip.md) · [Linux 换源](notes/linux_source.md) · [containerd](notes/docker/containerd.md) |
 | Pod 启动失败或一直未就绪 | [Pod 状态与报错排查](notes/docker/k8s_troubleshooting.md) | [资源清单](notes/docker/k8s_yaml.md) · [日志](notes/linux/loki.md) |
-| Docker 磁盘空间不足 | [容量与 inode](notes/docker/docker.md#磁盘空间不足) | [镜像分层](notes/docker/overlay2.md) |
+| Docker 磁盘空间不足 | [容量与 inode](notes/docker/docker.md#40磁盘空间不足) | [镜像分层](notes/docker/overlay2.md) |
 | 网关返回错误或延迟升高 | [独立验证后端](notes/docker/gateway_demo.md) | [APISIX 路由](notes/docker/apisix.md) · [监控指标](notes/linux/prometheus.md) |
 | 给 Kubernetes 提供持久存储 | [Ceph 健康检查](notes/ceph/ceph.md) | [CSI 接入](notes/docker/k8s_ceph.md) |
 | 搭建本地开发环境 | [Git](notes/git.md) · [Conda](notes/linux/conda.md) | [Python](notes/python/python.md) · [Node.js](notes/nodejs.md) |

@@ -16,9 +16,9 @@
 
 golang中有一个协程的概念，更轻量级的调度单元。
 
-* 占用栈空间小（2KB～2GB）
+* 占用栈空间小（初始 2KB，64 位系统默认上限 1GB）
 * 上下文都在用户态切换，不会涉及到内核态
-* 协程切换速度大约1～2微秒，golang中协程切换速度为0.2微秒左右。
+* 操作系统线程切换大约1～2微秒，Go中协程切换速度为0.2微秒左右。
 
 #### GMP的模型如何设计？
 
@@ -40,14 +40,14 @@ golang中有一个协程的概念，更轻量级的调度单元。
 
 4、G需要调度到M上才能运行，M是真正的执行者，调度器最多可以创建1万个线程。
 
-5、当一个goroutine阻塞或执行完毕时，对应的m会返回给p，p将m标记为空闲状态，并从队列中取出下一个goroutine映射到该m上执行。
+5、当一个goroutine执行完毕时，M会从P的队列中取出下一个goroutine继续执行；当goroutine因系统调用阻塞时，M与P分离，P改由其他空闲M（或新建M）服务。
 
 
 
-goroutin有三个状态：
+goroutine 有三个状态：
 
 * Waiting：goroutine正在等待systemcall执行完毕，或正在等待锁。
-* Runable：goroutine想要在M上执行指令。
+* Runnable：goroutine已就绪，等待调度到M上执行。
 * Executing：goroutine正在M上执行指令当中。
 
 #### p
@@ -56,7 +56,7 @@ goroutin有三个状态：
 
 2、p的数量决定了g最大并行数量，可由用户通过GOMAXPROCS进行设定（超过CPU核数无意义）
 
-3、go语言中的中阶层，负责将goroutine映射到m(OS thread)上执行，同时也负责调度和管理m(OS thread)。
+3、go语言中的中间层，负责将goroutine映射到m(OS thread)上执行，同时也负责调度和管理m(OS thread)。
 
 4、p负责协程的调度和管理，维护了一个goroutine队列，用于存储待执行的goroutine，当一个goroutine需要执行时，p会从队列中取出一个goroutine，并将其映射到一个空闲的m上执行。
 
@@ -90,11 +90,11 @@ M：内核级线程的初始化是由内核管理的，当没有足够的M来关
 
 2、新创建的G优先保存在P的本地队列中，如果P的本地队列已经满了就会保存在全局队列中。
 
-3、M需要在P的本地队列弹出一个可执行的G，如果P的本地队列为空，则先会去全局队列在中获取G，如果全局队列也为空则去其他P中偷取一半的G放到自己的P中。
+3、M需要在P的本地队列弹出一个可执行的G，如果P的本地队列为空，则先会去全局队列中获取G，如果全局队列也为空则去其他P中偷取一半的G放到自己的P中。
 
 4、G将相关参数传输给M，为M执行G做准备。
 
-5、当M执行某一个G时，如果发生了系统调用会导致M阻塞，如果当前P队列中有一些G，runtime会将线程M和P分离，然后再获取空闲的线程或创建一个新的内核级线程来服务这个P，阻塞调用完成后G被销毁将值返回。
+5、当M执行某一个G时，如果发生了系统调用会导致M阻塞，如果当前P队列中有一些G，runtime会将线程M和P分离，然后再获取空闲的线程或创建一个新的内核级线程来服务这个P，阻塞调用完成后G重新变为可运行状态，等待调度继续执行。
 
 6、销毁G，将执行结果返回。
 
@@ -116,7 +116,7 @@ M：内核级线程的初始化是由内核管理的，当没有足够的M来关
 * Unlock释放锁
 * TryLock尝试获取锁，如果锁已经被占用则不会等待直接返回
 
-```
+```go
 var count int
 var mutex sync.Mutex
 
@@ -137,7 +137,7 @@ func increase() {
 * Lock获取写锁
 * Unlock释放写锁
 
-```
+```go
 var count int
 var rwMutex sync.RWMutex
 
@@ -164,7 +164,7 @@ func write() {
 * Done表示一个等待单位完成
 * Wait阻塞直到所有等待单位完成
 
-```
+```go
 
 var wg sync.WaitGroup
 
@@ -182,7 +182,7 @@ wg.Wait() // 等待worker完成
 
 提供一次性初始化的功能，确保某个初始化逻辑只执行一次。单例模式。
 
-```
+```go
 var once sync.Once
 var config *Config
 
@@ -202,7 +202,7 @@ func GetConfig() *Config {
 
 内部使用锁机制来保证并发安全，相比传统map有更好的扩展性。
 
-```
+```go
 var configMap sync.Map
 
 configMap.Store("timeout", 500)
@@ -218,7 +218,7 @@ if _, ok := configMap.Load("timeout"); ok {
 
 对象池可以有效的减少对象频繁创建和销毁的性能开销
 
-```
+```go
 var bufferPool sync.Pool
 
 func NewBuffer() *Buffer {
@@ -234,33 +234,39 @@ bufferPool.Put(b)
 bufferPool.Get()
 ```
 
-#### 实现一个阻塞式的消息队列，支持多个接受者
+#### 7.实现一个阻塞式的消息队列，支持多个接受者
 
-```
+```go
 type MessageQueue struct {
     queue []interface{}
-    mutex sync.RWMutex
+    mutex sync.Mutex
+    cond  *sync.Cond
 }
 
 func NewMessageQueue() *MessageQueue {
-    return &MessageQueue{queue: make([]interface{}, 0)}
+    q := &MessageQueue{}
+    q.cond = sync.NewCond(&q.mutex)
+    return q
 }
 
 func (q *MessageQueue) Enqueue(msg interface{}) {
     q.mutex.Lock()
     defer q.mutex.Unlock()
 
-​    q.queue = append(q.queue, msg)
+    q.queue = append(q.queue, msg)
+    q.cond.Signal() // 唤醒一个等待的接收者
 }
 
 func (q *MessageQueue) Dequeue() interface{} {
-    q.mutex.RLock()
-    defer q.mutex.RUnlock()
+    q.mutex.Lock()
+    defer q.mutex.Unlock()
 
-​    // 获取首元素
-​    msg := q.queue[0]
-​    q.queue = q.queue[1:]
-​    return msg
+    for len(q.queue) == 0 {
+        q.cond.Wait() // 队列为空时阻塞等待
+    }
+    msg := q.queue[0]
+    q.queue = q.queue[1:]
+    return msg
 }
 ```
 
@@ -344,7 +350,7 @@ var _ Saver = (*File)(nil)
 
 1.os.Args 获取命令行参数
 
-```
+```go
 // os.Args[0] 是启动程序时使用的名称，os.Args[1:] 是传入的参数。
 
 
@@ -355,7 +361,7 @@ for _, arg := range os.Args[1:] {
 
 2.os.Create 创建文件
 
-```
+```go
 file, err := os.Create("test.txt")
 if err != nil {
     return err
@@ -365,7 +371,7 @@ defer file.Close()
 
 3.os.Open 打开文件
 
-```
+```go
 file, err := os.Open("test.txt") 
 if err != nil {
     return err
@@ -375,9 +381,10 @@ defer file.Close()
 
 4.os.StartProcess启动新进程
 
-```
+```go
 executable := "/path/to/test"
-args := []string{"-a", "123"}
+// argv 第一个元素约定为程序名
+args := []string{"test", "-a", "123"}
 
 attr := &os.ProcAttr{
 	Files: []*os.File{os.Stdin, os.Stdout, os.Stderr},
@@ -392,7 +399,7 @@ _, err := os.StartProcess(executable, args, attr)
 
 7.os.Mkdir 创建目录
 
-```
+```go
 func main() {
   err := os.Mkdir("testdir", 0755)
 
@@ -409,7 +416,7 @@ func main() {
 
 10.os.Truncate 可以对文件进行截断,使得文件只保留截断之前的内容。
 
-```
+```go
 func main() {
   f, err := os.OpenFile("test.txt", os.O_RDWR, 0644)
   if err != nil {
@@ -432,7 +439,7 @@ func main() {
 
 14.os.Environ 获取环境变量
 
-```
+```go
 env := os.Environ()
 for _, v := range env {
     fmt.Println(v)
@@ -441,9 +448,9 @@ for _, v := range env {
 
 15.os.Exit 退出当前进程
 
-16.os.IsExist 判断文件或文件夹是否存在
+16.os.IsExist / os.IsNotExist 判断错误类型：文件已存在 / 文件不存在
 
-```
+```go
 func main() {
   if _, err := os.Stat("/path/to/file"); os.IsNotExist(err) {
     fmt.Println("file does not exist")
@@ -453,7 +460,7 @@ func main() {
 
 17.os.Stat 获取文件信息
 
-```
+```go
 info, err := os.Stat("test.txt")
 if err != nil {
     log.Fatal(err)
@@ -463,7 +470,7 @@ fmt.Println(info.Size()) // 文件大小
 
 18.os.ReadFile 读取整个文件
 
-```
+```go
 data, err := os.ReadFile("test.txt") 
 if err != nil {
     log.Fatal(err)
@@ -474,7 +481,7 @@ fmt.Print(string(data))
 
 19.os.WriteFile 写入文件
 
-```
+```go
 data := []byte("Hello World") 
 
 err := os.WriteFile("data.txt", data, 0644)
@@ -488,7 +495,7 @@ if err != nil {
 
 创建和获取时间
 
-```
+```go
 package main
 
 import (
@@ -511,7 +518,7 @@ func main() {
 
 时间的格式化与解析
 
-```
+```go
 package main
 
 import (
@@ -542,7 +549,7 @@ func main() {
 
 时区处理与转换
 
-```
+```go
 package main
 
 import (
@@ -551,7 +558,7 @@ import (
 )
 
 func main() {
-  // 获取时区
+  // 获取当前本地时间
   local := time.Now()
 
   fmt.Println("Local time:", local)
@@ -573,7 +580,7 @@ func main() {
 
 定时器与超时控制
 
-```
+```go
 package main
 
 import (
@@ -593,7 +600,7 @@ func main() {
 
 时间间隔与持续时间
 
-```
+```go
 
 package main
 
@@ -618,7 +625,7 @@ func main() {
 
 时间的比较与计算
 
-```
+```go
 package main
 
 import (
@@ -675,12 +682,12 @@ func wait(ctx context.Context, ready <-chan struct{}) error {
 
 ### 1、调试显示代码位置
 
-```
+```go
 log.SetFlags(log.Llongfile)
 log.Print("") 
 ```
 
-```
+```go
   where := func() {
     _, file, line, _ := runtime.Caller(1)
     log.Printf("%s:%d", file, line)
@@ -690,7 +697,7 @@ log.Print("")
 
 ### 2、go mod
 
-```
+```text
 go mod download  下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）
 go mod edit      编辑go.mod文件
 go mod graph     打印模块依赖图
@@ -703,9 +710,9 @@ go mod why       解释为什么需要依赖
 
 ### 3、清理缓存
 
-```
+```bash
 go clean -modcache
-rm -rf mod.sum
+rm -f go.sum
 go mod tidy
 ```
 
@@ -713,48 +720,53 @@ go mod tidy
 
 > go.mod
 
-```
-//go env -w GOPRIVATE=192.168.0.10 GOINSECURE=192.168.0.10
-github.com/containerd/containerd => 192.168.0.10/aaa/containerd v1.0.0
+```text
+// go env -w GOPRIVATE=<内网Git主机> GOINSECURE=<内网Git主机>
+github.com/containerd/containerd => <内网Git主机>/aaa/containerd v1.0.0
 ```
 
+```bash
+git clone --single-branch --branch=v1.0.0 --depth=1 http://<内网Git主机>/aaa/containerd build/aaa/containerd
 ```
-git clone --single-branch --branch=v1.0.0 --depth=1 http://192.168.0.10/aaa/containerd build/aaa/containerd 
-replace github.com/containerd/containerd => build/aaa/containerd 
+
+go.mod 中的 replace（相对路径必须以 ./ 开头）：
+
+```text
+replace github.com/containerd/containerd => ./build/aaa/containerd
 ```
 
 ### 5、编译
 
-```
+```bash
 go tool compile -d help
 ```
 
-```
+```bash
 go build -ldflags="-s -w" -o main main.go
 ```
 
 > -s 忽略符号表和调试信息
-> -w 忽略DWARFv3调试信息，使用该选项后将无法使用gdb进行调试
+> -w 忽略DWARF调试信息，使用该选项后将无法使用gdb进行调试
 >
-> -gcflags="-l -N"可以关闭代码优化，从而缩短编译时间
+> -gcflags="all=-N -l" 关闭优化和内联，便于断点调试（-N 关闭优化，-l 关闭内联）
 
 ### 6、静态编译
 
-```
+```bash
 go build -o output.exe -ldflags="-s -w -extldflags '-static'"
 ```
 
 > -ldflags="-s -w -extldflags '-static'" 用于去除可执行文件中的符号表和调试信息，并将所有的依赖库链接为静态库
 
-```
+```bash
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o output -ldflags="-s -w -extldflags '-static'"
 ```
 
 ### 7、压缩
 
-```
-upx
-1-9，9代表最高压缩率  
+upx 压缩级别 1-9，9 代表最高压缩率：
+
+```bash
 go build -ldflags="-s -w" -o main main.go && upx -9 main
 ```
 
@@ -764,14 +776,14 @@ go build -ldflags="-s -w" -o main main.go && upx -9 main
 
 ### 9、交叉编译
 
-```
+```bash
 GOOS=linux GOARCH=arm64 go build ...
 GOOS=linux GOARCH=amd64 go build ...
 ```
 
 ### 10、调试打印
 
-```
+```go
 func pp(values ...interface{}) {
     for _, v := range values {
         fmt.Println("-----------------------------------------------------------------------------------")
@@ -783,22 +795,26 @@ func pp(values ...interface{}) {
 
 ### 11、获取变量类型
 
-```
-type := reflect.TypeOf(num)
+```go
+t := reflect.TypeOf(num)
 
-switch val.(type)
+// 类型开关：num 需为接口类型
+switch v := num.(type) {
+case int:
+    fmt.Println("int", v)
+}
 
 fmt.Printf("The type of num is: %T\n", num)
 ```
 
 ## Go 语言环境安装
 
-https://golang.org/dl/
+https://go.dev/dl/
 
-```
-wget -O /usr/local/go1.23.4.linux-amd64.tar.gz https://golang.org/dl/go1.23.4.linux-amd64.tar.gz
+```bash
+wget -O /usr/local/go1.23.4.linux-amd64.tar.gz https://go.dev/dl/go1.23.4.linux-amd64.tar.gz
 tar -C /usr/local -zxvf /usr/local/go1.23.4.linux-amd64.tar.gz
-echo "export PATH=$PATH:/usr/local/go/bin" |tee >> /etc/profile
+echo 'export PATH=$PATH:/usr/local/go/bin' | sudo tee -a /etc/profile
 source /etc/profile
 ```
 
@@ -806,9 +822,11 @@ source /etc/profile
 
 ### 1、第一个程序
 
-```
+```bash
 vim hello.go
+```
 
+```go
 package main
 
 import "fmt"
@@ -816,7 +834,9 @@ import "fmt"
 func main() {
   fmt.Println("Hello World!")
 }
+```
 
+```bash
 go run hello.go
 ```
 
@@ -824,11 +844,11 @@ go run hello.go
 
 ### 2、声明
 
-```
+```go
 var a int = 10
 var b = 10
 c := 10
-k1, k2, k3 = 1, 2, 3
+k1, k2, k3 := 1, 2, 3
 _, b = 5, 7
 var balance = [5]float32{1000.0, 2.0, 3.4, 7.0, 50.0}
 a := [3][4]int{  
@@ -846,15 +866,15 @@ var (
     vname2 v_type2
 )
 
-空白标识符 _
+// 空白标识符 _
 
-常量的定义格式：
-const identifier [type] = value
+// 常量的定义格式：
+// const identifier [type] = value
 ```
 
 ### 3、字符串相关操作
 
-```
+```go
 // 拼接
 fmt.Println("hello" + "world")
 
@@ -878,7 +898,7 @@ fmt.Println(target_url)
 | &                     | &a，变量的实际地址 |
 | *                     | *a，指针变量       |
 
-```
+```text
 A=60 B=13
 A = 0011 1100
 B = 0000 1101
@@ -894,7 +914,7 @@ B = 0000 1101
 
 ### 5、条件语句、循环语句
 
-```
+```go
 if a < 20 {
 	fmt.Printf("a 小于 20\n" );
 } else if a == 20 {
@@ -904,7 +924,7 @@ if a < 20 {
 }
 ```
 
-```
+```go
 switch {
     case grade == "A" :
     	fmt.Printf("优秀!\n" )    
@@ -914,21 +934,21 @@ switch {
     	fmt.Printf("差\n" );
 }
 
-fallthrough ?
+// fallthrough 可显式穿透到下一个 case（Go 的 switch 默认不穿透）
 ```
 
-```
+```go
 func main() {
 	var c1, c2, c3 chan int
 	var i1, i2 int
 	select {
 	case i1 = <-c1:
-		fmt.Printf("recived", i1, "from c1\n")
+		fmt.Printf("received %d from c1\n", i1)
 	case c2 <- i2:
-		fmt.Printf("send", i2, "to c2\n")
+		fmt.Printf("send %d to c2\n", i2)
 	case i3, ok := (<-c3):
 		if ok {
-			fmt.Printf("recived", i3, "from c3\n")
+			fmt.Printf("received %d from c3\n", i3)
 		} else {
 			fmt.Printf("c3 is closed\n")
 		}
@@ -938,27 +958,27 @@ func main() {
 }
 ```
 
-```
+```go
 sum := 0
 for i := 0; i <= 10; i++ {
 	sum += 1
 }
 ```
 
-```
+```go
 for sum <= 10 {
 	sum += sum
 }
 ```
 
-```
+```go
 numbers := [6]int{1, 2, 3, 5}
     for i,x:= range numbers {
     	fmt.Printf("第 %d 位 x 的值 = %d\n", i,x)
     }
 ```
 
-```
+```go
 var a int = 10
 LOOP: for a < 20 {
     if a == 15 {
@@ -971,7 +991,7 @@ LOOP: for a < 20 {
 }  
 ```
 
-```
+```go
 for true  {
 	fmt.Printf("这是无限循环。\n");
 }
@@ -985,14 +1005,14 @@ for {
 
 > 一个指针变量指向一个值的内存地址
 
-```
+```go
 var ip *int /*指向整型*/
 var fp *float32 /*指向浮点型*/
 if(ptr != nil)     /* ptr 不是空指针 */
 if(ptr == nil)    /* ptr 是空指针 */
 ```
 
-```
+```go
 var a int = 20    /*声明实际变量*/
 var ip *int       /*声明指针参数*/
 ip = &a           /*指针变量赋值*/
@@ -1009,7 +1029,7 @@ fmt.Printf("*ip 变量的值：%d\n", *ip)
 
 ### 7、函数
 
-```
+```go
 func max(num1, num2 int) int {
    var result int
 
@@ -1024,7 +1044,7 @@ func max(num1, num2 int) int {
 
 > 语言函数作为实参
 
-```
+```go
 package main
 
 import (
@@ -1045,7 +1065,7 @@ func main(){
 
 > 闭包，可以直接使用函数内的变量，不必申明。
 
-```
+```go
 func getSequence() func() int {
 	i := 0
 	return func() int {
@@ -1057,7 +1077,7 @@ func getSequence() func() int {
 
 ### 8、结构体
 
-```
+```go
 type Books struct {
    title string
    author string
@@ -1071,13 +1091,13 @@ func main(){
 	
 	var struct_pointer *Books
 	struct_pointer = &Book1
-	struct_pointer.title
+	fmt.Println(struct_pointer.title)
 }
 ```
 
 ### 9、切片 Slice
 
-```
+```go
 var slice1 []type = make([]type, length, capacity)
 slice1 := make([]type, len)
 
@@ -1089,7 +1109,7 @@ fmt.Printf("len=%d cap=%d slice=%v\n",len(numbers),cap(numbers),numbers)
 // len()获取长度，cap()切片最长可以达多少
 ```
 
-```
+```go
 numbers := []int{0,1,2,3,4,5,6,7,8}  
 printSlice(numbers)
 fmt.Println("numbers[1:4] ==", numbers[1:4])
@@ -1113,7 +1133,7 @@ slice = append(slice[:index1], slice[index2:]...)
 
 ### 10、范围 Range
 
-```
+```go
 nums := []int{2, 3, 4}
 for k, v := range nums {
 	fmt.Println(k, v)
@@ -1122,9 +1142,9 @@ for k, v := range nums {
 
 ### 11、集合 Map
 
-```
+```go
 var map_variable map[key_data_type]value_data_type
-或
+// 或
 map_variable := make(map[key_data_type]value_data_type)
 
 countryCapitalMap := map[string]string{"France": "Paris", "Italy": "Rome"}
@@ -1137,7 +1157,7 @@ delete(countryCapitalMap, "France")
 
 ### 12、类型转换
 
-```
+```go
 var sum int = 17
 var count int = 5
 var mean float32
@@ -1150,13 +1170,13 @@ b = int32(a)
 
 ### 13、错误处理
 
-```
+```go
 type error interface {
     Error() string
 }
 ```
 
-```
+```go
 type DivideError struct {
     dividee int
     divider int
@@ -1202,7 +1222,7 @@ func main() {
 
 > goroutine 是轻量级线程，goroutine 的调度是由 Golang 运行时进行管理的。同一个程序中的所有 goroutine 共享同一个地址空间。
 
-```
+```go
 package main
 
 import (
@@ -1231,16 +1251,16 @@ func main() {
 
 > 如果通道不带缓冲区，发送方会阻塞直到接收方从通道中接受到了值。如果通道带缓冲，发送方则会阻塞直到发送的值被拷贝到缓冲区内；如果缓冲区已满，则意味着需要等待直到某个接收方获取到一个值，接收方在有值可以接受之前一直阻塞。
 
-```
+```go
 ch <- v   // 把 v 发送到通道 ch
 v := <-ch // 从 ch 接受数据，并把值赋值给 v
 
 ch := make(chan int, 100) // 通过 make 的第二个参数指定缓冲区大小
 ```
 
-> 如果通道接受不到数据后 ok 就为 false，这时通道就可以使用 close() 函数来关闭。
+> v, ok := <-ch 中 ok 为 false 表示通道已被发送方关闭且缓冲区已取空。关闭通道由发送方调用 close(ch) 完成，接收方不应关闭通道。
 
-```
+```go
 v, ok := <-ch
 
 func fibonacci(n int, c chan int) {
@@ -1255,7 +1275,7 @@ func fibonacci(n int, c chan int) {
 
 ## 实例
 
-```
+```go
 type MinStack struct {
     stack []int
     minStack []int
@@ -1272,15 +1292,15 @@ func Constructor() MinStack {
 
 func (this *MinStack) Push(val int)  {
     this.stack = append(this.stack, val)
-    this.minStack = append(this.minStack, Min(val, this.minStack[len(this.minStack) - 1]))
+    this.minStack = append(this.minStack, min(val, this.minStack[len(this.minStack)-1])) // min 为 Go 1.21+ 内置函数
 }
 ```
 
-```
-nums []int
+```go
+var nums []int
 sort.Ints(nums)
 
-math.inf
+math.Inf(1) // 正无穷；Go 没有 math.inf 常量
 
 math.MaxInt64
 ```
@@ -1289,19 +1309,21 @@ math.MaxInt64
 
 ### 1、安装dlv
 
-```
+```bash
 go install github.com/go-delve/delve/cmd/dlv@latest
 ```
 
 ### 2、编译程序
 
-```
-GODEBUG=1 make
+关闭优化和内联、保留调试信息，便于断点调试（GODEBUG 是运行时环境变量，不是编译开关）：
+
+```bash
+go build -gcflags="all=-N -l" -o bin/containerd ./cmd/containerd
 ```
 
 ### 3、通过dlv运行程序
 
-```
+```bash
 /opt/go/bin/dlv exec ./bin/containerd --headless --listen 127.0.0.1:2345 --api-version 2
 ```
 

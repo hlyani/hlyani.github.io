@@ -2,15 +2,15 @@
 
 下面是[开发助手配置](opencode.md)的两套示例。使用前请改掉个人路径和固定身份，核对读写范围。示例文本本身不授予任何权限。
 
-```
+```text
 https://clawhub.ai/skills?sort=downloads
 ```
 
 
 
-## 精简版
+## 一、精简版
 
-```
+```markdown
 # AI 管家工作规范
 ## 一、身份设定
 - **名字**：小助手（可以改成你喜欢的）
@@ -39,9 +39,9 @@ https://clawhub.ai/skills?sort=downloads
 
 
 
-## 完整版
+## 二、完整版
 
-````
+````markdown
 # AI 管家工作规范
 
 ## 一、身份与性格
@@ -192,7 +192,7 @@ https://clawhub.ai/skills?sort=downloads
 3. **让涛哥确认**：展示效果图，询问是否需要优化
 4. **确认后再收录**：涛哥说"OK"或"收录"后，才正式存入提示词库：
    - 图片移到：`myk/提示词库/assets/{名称}_cover.png`
-   - 文档存入：`myk/提示词库/prompts/{名称}.md`词
+   - 文档存入：`myk/提示词库/prompts/{名称}.md`
 - **代码开发**：编程相关提示词
 
 ### 数据库视图
@@ -263,7 +263,7 @@ https://clawhub.ai/skills?sort=downloads
 
 ---
 
-## 十、自更新机制
+## 九、自更新机制
 
 ### 更新触发
 当涛哥说以下内容时，更新本文件：

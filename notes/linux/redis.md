@@ -6,7 +6,7 @@
 
 [redis-stack-sentinel](https://github.com/hlyani/redis-stack-sentinel)
 
-```
+```text
 SENTINEL get-master-addr-by-name mymaster
 SENTINEL masters
 SENTINEL replicas mymaster
@@ -16,50 +16,52 @@ INFO SENTINEL
 ACL LIST
 ```
 
+`SENTINEL slaves` 是 `SENTINEL replicas` 的旧别名，新部署用 replicas。
+
 普通认证 √
 
-```
+```text
 # redis
-requirepass qwe
-masterauth qwe
+requirepass <密码>
+masterauth <密码>
 
 # sentinel
 sentinel auth-user mymaster default
-sentinel auth-pass mymaster qwe
+sentinel auth-pass mymaster <密码>
 ```
 
 ~~acl 认证~~ × 未验证通过
 
-```
+```text
 # redis
 user sentinel on >{{ .Values.auth.password }} +client +subscribe +publish +ping +info +multi +slaveof +config +exec
 
 # sentinel
 sentinel auth-user mymaster sentinel
-sentinel auth-pass mymaster qwe
+sentinel auth-pass mymaster <密码>
 ```
 
 ## 二、基础使用
 
 连接
 
-```
-redis-cli -h 127.0.0.1 -p 6379 --user redis -a infini_rag_flow_helm ping
-```
-
-```
-REDISCLI_AUTH=qwe redis-cli --user default -p 6379 ping
+```bash
+redis-cli -h 127.0.0.1 -p 6379 --user redis -a '<密码>' ping
 ```
 
+```bash
+REDISCLI_AUTH='<密码>' redis-cli --user default -p 6379 ping
 ```
+
+```text
 redis-cli
-127.0.0.1:6379> auth infini_rag_flow_helm
+127.0.0.1:6379> auth <密码>
 OK
 ```
 
 键值操作
 
-```
+```text
 SET key "hello"   # 设置 key
 GET key           # 获取 key
 DEL key           # 删除 key
@@ -78,7 +80,7 @@ EXPIRE key 10     # 设置 key 10 秒后过期
 >
 > `zset`    → 代表是有序集合（可用 `ZRANGE` 获取）。
 
-```
+```text
 ZRANGE task_consumer_0 0 -1  # zset
 LRANGE task_consumer_0 0 -1  # list
 SMEMBERS task_consumer_0     # set
@@ -110,7 +112,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | `flushdb`                      | 清空当前数据库                                         |
 | `flushall`                     | 清空所有数据库                                         |
 | `keys <pattern>`               | 查找符合模式的 key（不建议用于生产环境）               |
-| keys *                         |                                                        |
+| `keys *`                       | 列出所有 key（生产环境危险，会阻塞）                   |
 | `exists <key>`                 | 判断 key 是否存在                                      |
 | `del <key>`                    | 删除指定 key                                           |
 | `expire <key> <seconds>`       | 为 key 设置过期时间（单位：秒）                        |
@@ -122,7 +124,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | SCAN 0 MATCH user:* COUNT 100  | 每次返回最多 100 条匹配 `user:*` 的 key                |
 | dbsize                         | 查看一共多少key                                        |
 | info                           | 显示 Redis 的所有运行信息                              |
-| Info memory                    | 显示 Redis 内存使用详情                                |
+| `info memory`                  | 显示 Redis 内存使用详情                                |
 | info stats                     | 查看命中率、命令处理量等统计信息                       |
 | info commandstats              | 查看各命令的调用次数和耗时                             |
 | monitor                        | 实时打印所有操作命令（调试用，慎用）                   |
@@ -131,8 +133,8 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 | config set <param> <value>     | 动态修改 Redis 配置，例如 `config set maxmemory 512mb` |
 | redis-cli --scan --pattern "*" | 简化的 scan 语法，便于在 shell 使用（默认使用游标）    |
 | redis-cli -n 1                 | 使用 redis-cli 操作第 1 个数据库                       |
-| FT._LIST                       | 查看索引                                               |
-| FT.INFO checkpoints            | 可查看每个索引的详细结构与配置                         |
+| `FT._LIST`                     | 查看索引（需 RediSearch 模块）                         |
+| `FT.INFO checkpoints`          | 可查看每个索引的详细结构与配置                         |
 
 ### 2.字符串(String)
 
@@ -212,6 +214,8 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 
 ### 9.RedisJSON
 
+RedisJSON 与 RediSearch（FT.*）命令需要 Redis Stack 或单独加载对应模块。
+
 #### 基础操作
 
 | 命令                                 | 说明                                        |
@@ -239,7 +243,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 
 > $ 表示根节点
 
-```
+```text
 # 设置一个 JSON 对象
 JSON.SET user:1 $ '{"name": "Alice", "age": 30, "tags": ["dev", "redis"]}'
 
@@ -258,7 +262,7 @@ JSON.DEL user:1 $.age
 
 ## 四、其他
 
-```
+```text
 # 直接搜索 checkpoints 索引中 @thread_id 为 1943868169984831490 的文档，返回全部字段和匹配结果。
 FT.SEARCH checkpoints "@thread_id:{1943868169984831490}"
 # 执行搜索但不返回任何文档，只返回匹配的文档数量
@@ -267,7 +271,7 @@ FT.SEARCH checkpoints "@thread_id:{1943840008152707073}" LIMIT 0 0
 FT.SEARCH checkpoints "@thread_id:{1943840008152707073}" LIMIT 0 1 RETURN 0
 ```
 
-```
+```python
 import redis
 
 # 连接 Redis
@@ -278,7 +282,7 @@ query = '@thread_id:{1943868169984831490}'
 result = r.execute_command('FT.SEARCH', 'checkpoints', query)
 ```
 
-```
+```bash
 # 模糊查询 json key 所占用内存和每个key 占用内存
 redis-cli --scan --pattern "checkpoint:*" | while read key; do
   redis-cli MEMORY USAGE "$key"
@@ -295,7 +299,7 @@ done | awk '
 
 [redis配置](https://github.com/redis/redis/blob/7.4.4/redis.conf)
 
-```
+```text
 # Redis 监听端口
 port 6379
 
@@ -307,6 +311,8 @@ bind 0.0.0.0
 # 启用 AOF 持久化机制（适合数据安全性要求高的业务）
 appendonly yes
 
+# appendfsync no 由操作系统决定刷盘，性能最好但宕机可能丢较多数据；
+# 数据安全要求高应使用 everysec（折中）或 always（最安全、最慢）
 appendfsync no
 no-appendfsync-on-rewrite yes
 
@@ -328,7 +334,7 @@ protected-mode no
 # 限制 Redis 最大内存，防止系统 OOM（单位可为 kb, mb, gb）
 maxmemory 8gb
 
-# 内存淘汰策略：从所有键中优先淘汰最少使用的键（LRU）
+# 内存淘汰策略：从所有键中优先淘汰最近最少使用的键（LRU；LFU 才是按使用频率）
 maxmemory-policy allkeys-lru
 
 # 启用主动碎片整理（默认关闭，建议开启以优化长期运行性能）
@@ -368,9 +374,6 @@ user readonly on >readonlyPass +@read -@write ~*
 user writer on >writerPass +@write -@read ~*
 
 
-# 主节点设置访问密码
-requirepass yourStrongPasswordHere
-
 # 从节点设置 masterauth，用于向主节点认证
 masterauth yourStrongPasswordHere
 
@@ -379,11 +382,13 @@ masterauth yourStrongPasswordHere
 replicaof redis-0.redis-headless 6379
 ```
 
+> 注意：`requirepass` 与 ACL 中 default 用户的密码设置的是同一个密码，两处要保持一致。
+
 > ACL SETUSER default on >yourStrongPassword allcommands allkeys
 
 [sentinel配置](https://github.com/redis/redis/blob/7.4.4/sentinel.conf)
 
-```
+```text
 port 26379
 dir /tmp
 
@@ -394,16 +399,16 @@ sentinel monitor mymaster redis-0.redis-headless 6379 2
 # 设置用于连接主/从 Redis 的密码
 sentinel auth-pass mymaster {{ .Values.redis.password }}
 
-# 判断主节点“故障”需要 5 秒没有回应
+# 判断主节点“主观下线”需要 6 秒没有回应
 sentinel down-after-milliseconds mymaster 6000
 
-# 故障转移最多等待 10 秒
+# 故障转移超时 10 秒（示例值偏小，默认 180000 毫秒）
 sentinel failover-timeout mymaster 10000
 
 # 故障转移时最多同时对几个从节点同步新主节点数据
 sentinel parallel-syncs mymaster 1
 
-# 防止错误选主（主从未完全同步前不选）
+# 禁止运行时通过 SENTINEL SET 修改通知脚本/客户端重配置脚本
 sentinel deny-scripts-reconfig yes
 
 # 控制 Redis 实例在 无密码保护时是否限制访问。
@@ -417,13 +422,13 @@ sentinel resolve-hostnames yes
 
 ### 1.功能测试
 
-```
+```bash
 redis-cli ping               # 应该返回 PONG
 redis-cli set test_key 123   # 设置一个 key
 redis-cli get test_key       # 应该返回 123
 ```
 
-```
+```bash
 redis-cli --raw JSON.SET doc $ '{"name":"Alice","age":30}'
 redis-cli --raw JSON.GET doc
 redis-cli --raw JSON.DEL doc
@@ -433,9 +438,9 @@ redis-cli --raw JSON.DEL doc
 
 ### 2.性能测试
 
-```
+```bash
 # 默认测试100000次请求，50并发，GET/SET
-redis-benchmark -h <host> -p <port> -c 50 -n 100000
+redis-benchmark -h '<host>' -p '<port>' -c 50 -n 100000
 
 # 示例：测试 JSON 设置
 redis-benchmark -t set,get -n 10000 -d 256
@@ -452,7 +457,7 @@ redis-benchmark -t set,get -n 10000 -d 256
 
 ### 3.高可用测试
 
-```
+```bash
 # 人为停掉 master 容器/进程
 docker stop redis-master
 
@@ -473,7 +478,7 @@ redis-cli -p 26379 sentinel masters
 
 ## 七、编码
 
-```
+```python
 import redis
 
 r = redis.Redis(host='localhost', port=6379, decode_responses=True)
@@ -484,14 +489,7 @@ print(r.get("username"))  # Alice
 
 redis事务
 
-```
-MULTI
-SET key "value"
-INCR counter
-EXEC
-```
-
-```
+```text
 MULTI         # 开启事务
 SET key1 "A"  # 设置 key1=A
 SET key2 "B"  # 设置 key2=B
@@ -501,18 +499,18 @@ EXEC          # 执行事务
 
 redis发布/订阅(Pub/Sub)
 
-```
+```text
 PUBLISH mychannel "Hello, World!"
 SUBSCRIBE mychannel
 ```
 
 redis分布式锁
 
-```
+```text
 SET mylock "locked" EX 10 NX  # 10 秒自动过期
 ```
 
-```
+```python
 lock = r.set("mylock", "1", ex=10, nx=True)
 if lock:
     print("获取锁成功")
@@ -522,7 +520,9 @@ else:
 
 哨兵连接
 
-```
+应用配置（YAML）：
+
+```yaml
 redis:
   enable: true
   host: 127.0.0.1
@@ -541,7 +541,11 @@ redis:
   refresh_on_read: true
   retry_on_timeout: true
 
+```
 
+客户端代码片段（变量来自上面的配置；`await` 写法需使用 `redis.asyncio` 的 Sentinel，同步版去掉 await）：
+
+```python
 sentinels = [
     (host, port) for host in sentinel
 ]
@@ -557,7 +561,7 @@ response = await redis_client.ping()
 
 ## 八、实例化redis
 
-```
+```python
 def __open__(self):
     if self.REDIS:
         try:

@@ -2,20 +2,22 @@
 
 仓库推送成功但流水线没有启动时，先在 GitLab 的 CI Lint 中校验配置，再检查当前分支是否匹配规则。已创建但一直等待的作业，重点对照 Runner 的状态、标签和受保护分支设置。日常仓库操作见 [Git 命令](../git.md)。
 
+> 文中 `gitlab.example.com`、`registry.example.com`、`192.0.2.x` 为占位地址，替换为实际环境地址。
+
 [https://docs.gitlab.com/ee/](https://docs.gitlab.com/ee/)
 
 ## 一、安装
 
 ### 1、通过docker安装
 
-```
+```bash
 mkdir -p config logs data
 ```
 
 ```bash
 docker run --detach \
-  --hostname 192.168.0.10 \
-  --env GITLAB_OMNIBUS_CONFIG="external_url 'http://192.168.0.10:30'; gitlab_rails['lfs_enabled'] = true; gitlab_rails['gitlab_shell_ssh_port'] = 22" \
+  --hostname gitlab.example.com \
+  --env GITLAB_OMNIBUS_CONFIG="external_url 'http://gitlab.example.com:30'; gitlab_rails['lfs_enabled'] = true; gitlab_rails['gitlab_shell_ssh_port'] = 22" \
   --publish 16443:443 --publish 30:30 --publish 1622:22 \
   --name gitlab \
   --restart always \
@@ -52,13 +54,15 @@ docker exec gitlab update-permissions
 curl -L --output /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64
 ```
 
-```
+注册交互示例（token 从 GitLab 管理界面获取）：
+
+```text
 gitlab-runner register
               
 Enter the GitLab instance URL (for example, https://gitlab.com/):
-http://192.168.0.10:30/
+http://gitlab.example.com:30/
 Enter the registration token: (从gitlab管理界面获取token)
-GR1348951A12mTBjNFzr9FXcH8sR1
+<REGISTRATION_TOKEN>
 Enter a description for the runner:
 [runner]: vm
 Enter tags for the runner (comma-separated):
@@ -70,9 +74,13 @@ Runner registered successfully. Feel free to start it, but if it's running alrea
 Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml" 
 ```
 
-```
-cat /etc/gitlab-runner/config.toml
+下面的 config.toml 以 ssh executor 为例（注册时选 shell 则没有 [runners.ssh] 段）：
 
+```bash
+cat /etc/gitlab-runner/config.toml
+```
+
+```toml
 concurrent = 1
 check_interval = 0
 shutdown_timeout = 0
@@ -82,9 +90,9 @@ shutdown_timeout = 0
 
 [[runners]]
   name = "vm22"
-  url = "http://192.168.0.10:30/"
+  url = "http://gitlab.example.com:30/"
   id = 4
-  token = "asdsad"
+  token = "<RUNNER_TOKEN>"
   token_obtained_at = 2023-12-15T03:23:09Z
   token_expires_at = 0001-01-01T00:00:00Z
   executor = "ssh"
@@ -92,8 +100,8 @@ shutdown_timeout = 0
     MaxUploadedArchiveSize = 0
   [runners.ssh]
     user = "root"
-    password = "123"
-    host = "192.168.0.20"
+    password = "<密码>"
+    host = "192.0.2.20"
     port = "22"
 ```
 
@@ -119,7 +127,7 @@ chmod +x /usr/local/bin/release-cli
 
 ## 三、编写 .gitlab-ci.yml
 
-```
+```yaml
 stages:
   - build
   - upload
@@ -127,7 +135,7 @@ stages:
 
 variables:
   PACKAGE_VERSION: ${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
-  REGISTRY: "192.168.0.10:3000"
+  REGISTRY: "registry.example.com:3000"
   AMD64_TAR: "aaa-amd64.tar.gz"
   ARM64_TAR: "aaa-arm64.tar.gz"
   INSTALL: "install.sh"
@@ -226,7 +234,7 @@ fi
 
 ### 1、”\ No newline at end of file“
 
-```
+```text
 vim
 
 :set binary noeol

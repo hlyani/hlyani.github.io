@@ -10,45 +10,49 @@
 
 ### 1、安装 ninja
 
-```
-git clone git://github.com/ninja-build/ninja.git && cd ninja
+```bash
+git clone https://github.com/ninja-build/ninja.git && cd ninja
  ./configure.py --bootstrap
 cp ninja /usr/bin/
 ninja --version
 ```
 
+> GitHub 已停用 `git://` 协议，旧地址需换成 `https://`。
+
 ### 2、安装其他依赖
 
-```
+```bash
 dnf install -y glib2 glib2-devel gtk2-devel
 ```
+
+> 这是原环境补装的依赖；编译还需 gcc、make、python3 等基础工具，完整依赖以 QEMU 文档为准。
 
 ## 二、编译 QEMU
 
 ### 1、拉取源码
 
-```
-git clome https://github.com/qemu/qemu.git
+```bash
+git clone https://github.com/qemu/qemu.git
 ```
 
 ### 2、开始构建
 
-```
+```bash
 cd qemu/
 mkdir build
 cd build
 ../configure --target-list=aarch64-softmmu,aarch64-linux-user
 ```
 
-```
+```bash
 ../configure --target-list=aarch64-softmmu,aarch64-linux-user --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
 ```
 
-```
+```bash
 ../configure --target-list=x86_64-softmmu,x86_64-linux-user --enable-kvm --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
 ```
 
-```
+```bash
 ../configure --target-list=aarch64-softmmu,aarch64-linux-user,x86_64-softmmu,x86_64-linux-user --enable-kvm --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
 ```
 
@@ -60,19 +64,19 @@ cd build
 
 ### 3、编译
 
-```
+```bash
 make -j10
 ```
 
 ### 4、安装
 
-```
+```bash
 make install
 ```
 
 ### 5、验证
 
-```
+```bash
 qemu-system-aarch64 --version
 qemu-aarch64 --version
 ```
@@ -89,28 +93,32 @@ qemu-aarch64 --version
 
 ### 1、安装 edk2.git-aarch64
 
-```
+```bash
 wget https://www.kraxel.org/repos/firmware.repo -O /etc/yum.repos.d/firmware.repo
 yum install edk2.git-aarch64
 ```
 
 ### 2、配置 qemu
 
-```
+```bash
 vim /etc/libvirt/qemu.conf
+```
 
+```ini
 nvram = ["/usr/share/edk2.git/aarch64/QEMU_EFI-pflash.raw:/usr/share/edk2.git/aarch64/vars-template-pflash.raw"]
 ```
 
 ### 3、重启 libvirt
 
-```
+```bash
 systemctl restart libvirtd
 ```
 
 ## 四、configure 可选参数
 
-```
+> 以下为 QEMU 5.x 时期 `../configure --help` 的输出存档，可选参数随版本有增删，以当前源码的 `--help` 为准。
+
+```text
 [root@centos8 build]# ../configure --help
 
 Usage: configure [options]

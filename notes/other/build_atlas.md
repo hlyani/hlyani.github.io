@@ -6,7 +6,7 @@
 
 ## 二、安装编译环境
 
-```
+```bash
 DEBIAN_FRONTEND=noninteractive apt install -y gcc dracut git make libncurses-dev libelf-dev bison flex libssl-dev bc u-boot-tools vim
 ```
 
@@ -16,7 +16,7 @@ DEBIAN_FRONTEND=noninteractive apt install -y gcc dracut git make libncurses-dev
 
 ### 1、下载解压 makeself
 
-```
+```bash
 mkdir rebuild
 cd rebuild
 wget https://github.com/megastep/makeself/archive/release-2.4.0.tar.gz
@@ -25,18 +25,18 @@ tar -zxvf release-2.4.0.tar.gz
 
 ### 2、解压driver驱动包
 
-```
+```bash
 ./A300-3000-3010-npu-driver_20.2.0_linux-aarch64.run --noexec --extract=./tmp
 ```
 
 ### 3、解压repack包
 
-```
+```bash
 tar -zxvf A300-3000-npu-driver-repack-tools_20.2.0.tar.gz --strip-components 1
 ```
 
 ### 4、重构
 
-```
+```bash
 bash build.sh ./makeself-release-2.4.0/makeself.sh tmp/ A300-3000-3010-npu-driver_20.2.0_linux_XXX-aarch64.run
 ```

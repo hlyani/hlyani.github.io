@@ -8,7 +8,7 @@
 
 ### 1.下载工具ezdown
 
-```
+```bash
 export release=3.6.4
 wget https://github.com/easzlab/kubeasz/releases/download/${release}/ezdown
 chmod +x ./ezdown
@@ -16,7 +16,7 @@ chmod +x ./ezdown
 
 ### 2.下载kubeasz代码、二进制、默认容器镜像
 
-```
+```bash
 # inside
 ./ezdown -D
 
@@ -26,7 +26,7 @@ chmod +x ./ezdown
 
 ### 2.1下载额外容器镜像（可选）
 
-```
+```bash
 ./ezdown -X flannel
 ./ezdown -X prometheus
 ./ezdown -X cilium
@@ -34,7 +34,7 @@ chmod +x ./ezdown
 
 ### 2.2下载离线系统包（yum/apt）（可选）
 
-```
+```bash
 ./ezdown -P
 ```
 
@@ -49,25 +49,25 @@ chmod +x ./ezdown
 
 > 容器化运行kubeasz
 
-```
+```bash
 ./ezdown -S
 ```
 
 > 使用默认配置安装aio集群
 
-```
+```bash
 docker exec -it kubeasz ezctl start-aio
 ```
 
 >  如果安装失败，查看日志排查后，重装
 
-```
+```bash
 docker exec -it kubeasz ezctl setup default all
 ```
 
 ## 三、验证
 
-```
+```bash
 source ~/.bashrc
 kubectl version
 kubectl get node
@@ -79,7 +79,7 @@ kubectl get svc -A
 
 ### 1.部署
 
-```
+```bash
 # ezctl 集成部署组件，xxxx 代表集群部署名
 # dashboard 部署文件位于 /etc/kubeasz/clusters/xxxx/yml/dashboard/ 目录
 ./ezctl setup xxxx 07
@@ -87,16 +87,26 @@ kubectl get svc -A
 
 ### 2.验证
 
-```
+```bash
 # 查看pod 运行状态
 kubectl get pod -n kube-system | grep dashboard
+```
+
+```text
 dashboard-metrics-scraper-856586f554-l6bf4   1/1     Running   0          35m
 kubernetes-dashboard-698d4c759b-67gzg        1/1     Running   0          35m
+```
 
+```bash
 # 查看dashboard service
 kubectl get svc -n kube-system|grep dashboard
-kubernetes-dashboard   NodePort    10.68.219.38   <none>        443:24108/TCP                   53s
+```
 
+```text
+kubernetes-dashboard   NodePort    10.68.219.38   <none>        443:24108/TCP                   53s
+```
+
+```bash
 # 查看pod 运行日志
 kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
 ```
@@ -105,21 +115,21 @@ kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
 
 > 因为dashboard 作为k8s 原生UI，能够展示各种资源信息，甚至可以有修改、增加、删除权限，所以有必要对访问进行认证和控制，为演示方便这里使用 `https://NodeIP:NodePort` 方式访问 dashboard，支持两种登录方式：Kubeconfig、令牌(Token)
 
-### Token令牌登录（admin）
+#### Token令牌登录（admin）
 
-```
+```bash
 # 获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分
 $ kubectl describe -n kube-system secrets admin-user 
 ```
 
-### Token令牌登录（只读）
+#### Token令牌登录（只读）
 
-```
+```bash
 # 获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分
 $ kubectl describe -n kube-system secrets dashboard-read-user 
 ```
 
-### Kubeconfig登录（admin）
+#### Kubeconfig登录（admin）
 
 > Admin kubeconfig文件默认位置：`/root/.kube/config`，该文件中默认没有token字段，使用Kubeconfig方式登录，还需要将token追加到该文件中，完整的文件格式如下：
 
@@ -128,7 +138,7 @@ apiVersion: v1
 clusters:
 - cluster:
     certificate-authority-data: "<REPLACE_ME>"
-    server: https://192.168.0.127:6443
+    server: https://<APISERVER_IP>:6443
   name: kubernetes
 contexts:
 - context:
@@ -148,6 +158,6 @@ users:
 
 ## 五、清理
 
-```
+```bash
 docker exec -it kubeasz ezctl destroy default
 ```

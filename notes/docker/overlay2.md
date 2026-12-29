@@ -4,15 +4,15 @@
 
 ## 一、查看镜像 id
 
-```
- docker images |grep 3.9-alpine3.12
- 
- python         3.9-alpine3.12        7254f7459375        3 months ago        44.2MB
+```text
+docker images | grep 3.9-alpine3.12
+
+python         3.9-alpine3.12        7254f7459375        3 months ago        44.2MB
 ```
 
 ## 二、查看镜像层
 
-```
+```text
 cat /var/lib/docker/image/overlay2/imagedb/content/sha256/7254f7459375ca357ad951c2a97d548455dc9bcc0064589c519ff7dc37708d7d|python3 -m json.tool
 ...
     "rootfs": {
@@ -28,7 +28,7 @@ cat /var/lib/docker/image/overlay2/imagedb/content/sha256/7254f7459375ca357ad951
 ...
 ```
 
-```
+```text
 docker inspect python:3.9-alpine3.12
 ...
         "RootFS": {
@@ -48,7 +48,7 @@ docker inspect python:3.9-alpine3.12
 
 ### 1、第一层
 
-```
+```text
 ls /var/lib/docker/image/overlay2/layerdb/sha256/f4666769fca7a1db532e3de298ca87f7e3124f74d17e1937d1127cb17058fead/
 cache-id  diff  size  tar-split.json.gz
 
@@ -70,7 +70,7 @@ bin  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys  tmp 
 
 ### 2、第二层
 
-```
+```text
 echo -n "sha256:f4666769fca7a1db532e3de298ca87f7e3124f74d17e1937d1127cb17058fead sha256:f2bc6754fc86dfbd965dfb93127dc473c36bc44cf21f87a779dcd0f94d924f3d"|sha256sum
 
 25370907defafe1eacf55dd1df121dd16890773e4a3d0637629de56ed6c69198
@@ -81,7 +81,7 @@ cache-id  diff  parent  size  tar-split.json.gz
 
 ### 3、第三层
 
-```
+```text
 echo -n "sha256:25370907defafe1eacf55dd1df121dd16890773e4a3d0637629de56ed6c69198 sha256:e25ee6f7192be198a37c00741fce057aaa0eef58b0fb77a9fc2a23dcd84a5302"|sha256sum
 
 2d87c3c42dcce905c4f0aafd9657cc0247a9a79c461f0e8abf81a2c8523dacfb
@@ -89,7 +89,7 @@ echo -n "sha256:25370907defafe1eacf55dd1df121dd16890773e4a3d0637629de56ed6c69198
 
 ### 4、第四层
 
-```
+```text
 echo -n "sha256:2d87c3c42dcce905c4f0aafd9657cc0247a9a79c461f0e8abf81a2c8523dacfb sha256:0d2c65b855c43c1c83cf24e866e70e232f3ba451aa6aa159adc1e4dc3d51f96a"|sha256sum
 
 49c9ddedef77ac89647c786c3bd53c7c6bb9db897a0465087e1847afeb5c9eba
@@ -97,15 +97,15 @@ echo -n "sha256:2d87c3c42dcce905c4f0aafd9657cc0247a9a79c461f0e8abf81a2c8523dacfb
 
 ### 5、第五层
 
-```
+```text
 echo -n "sha256:49c9ddedef77ac89647c786c3bd53c7c6bb9db897a0465087e1847afeb5c9eba sha256:debde983e4fe3ad328c6aa3f37cf9ee30d268b8266e37da87417133d0cc252ad"|sha256sum
 
 66604bb690d7ccdba67800376f20617e4821baf9c716534a399288bd9845be12
 ```
 
-## 三、查看挂载信息
+## 四、查看挂载信息
 
-```
+```text
 docker run -it --rm python:3.9-alpine3.12 sh
 
 mount

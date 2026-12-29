@@ -18,18 +18,18 @@ https://docs.redhat.com/zh-cn/documentation/red_hat_enterprise_linux/8/html-sing
 
 #### 确认 IB  网卡硬件设备是否正常识别
 
-```
+```text
 ip a|grep ib
 
 6: ib0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 2044 qdisc mq state UP group default qlen 256
     link/infiniband 00:00:10:29:fe:80:00:00:00:00:00:00:04:3f:72:03:00:da:21:30 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
-    inet 192.168.1.11/8 brd 11.255.255.255 scope global ib0
+    inet 192.168.1.11/24 brd 192.168.1.255 scope global ib0
 
 ```
 
 #### 查看 IB 网卡状态
 
-```
+```text
 ibstat
 
 CA 'mlx5_0'
@@ -71,7 +71,7 @@ CA 'mlx5_0'
 
 #### 查看所有 InfiniBand 设备
 
-```
+```text
 ibv_devices
 
     device          	   node GUID
@@ -81,7 +81,7 @@ ibv_devices
 
 #### 详细检查设备信息
 
-```
+```text
 ibv_devinfo
 
 hca_id:	mlx5_0
@@ -106,7 +106,7 @@ hca_id:	mlx5_0
 
 #### 查看 PCI 设备
 
-```
+```text
 lspci | grep -i mellanox
 
 61:00.0 Infiniband controller: Mellanox Technologies MT27800 Family [ConnectX-5]
@@ -114,7 +114,7 @@ lspci | grep -i mellanox
 
 #### 检测内核驱动
 
-```
+```text
 lsmod | grep mlx
 
 mlx5_ib               375821  0 
@@ -132,28 +132,28 @@ ptp                    19231  3 igb,i40e,mlx5_core
 
 > iperf3 可以用于测试 InfiniBand 组网的性能和带宽。为此，需要在 InfiniBand 网络中确认 InfiniBand 适配器已启用 `IPoIB` 功能。`IPoIB`是一种在`InfiniBand`网络上传输`IP数据`的方法，它允许使用标准的`TCP/IP`协议栈和网络应用程序。
 
-#### 1 在启用`IPoIB`之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。
+#### 1、在启用`IPoIB`之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。
 
-```
+```bash
 lsmod | grep ib_ipoib
 modprobe  ib_ipoib
 ```
 
-#### 2 给IB卡配置IP
+#### 2、给IB卡配置IP
 
-```
-ip a add 192.168.1.11/8 dev ib0
+```bash
+ip a add 192.168.1.11/24 dev ib0
 ip l set ib0 up
 ```
 
-```
+```bash
  ping 192.168.1.11
  ping 192.168.1.11 -I ib0
 ```
 
-#### 3 使用 iperf3 测试
+#### 3、使用 iperf3 测试
 
-```
+```text
 iperf3 -s
 
 ------------------------------------------------------------
@@ -165,9 +165,9 @@ TCP window size: 85.3 KByte (default)
 [  4]  0.0-10.0 sec  14.7 GBytes  12.6 Gbits/sec
 ```
 
-> 5201
+> 注意：上面记录的是 iperf2 格式输出（端口 5001）；iperf3 默认端口为 5201，输出含 sender/receiver 汇总行。
 
-```
+```text
 iperf3 -c 192.168.1.11
 
 ------------------------------------------------------------
@@ -195,11 +195,11 @@ FROM ubuntu:22.04
 RUN apt update && apt install -y perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 && apt clean
 ```
 
-```
+```bash
 docker build -t test.com:5000/k8s/perftest .
 ```
 
-```
+```bash
 cat <<EOF |kubectl apply -f -  
 apiVersion: v1
 kind: Pod
@@ -297,7 +297,7 @@ EOF
 
 #### 带宽测试 `ib_send_bw`  ,在server端执行
 
-```
+```text
 ib_send_bw -a -c UD -d mlx5_0 -i 1
 
 ************************************
@@ -339,14 +339,14 @@ ib_send_bw -a -c UD -d mlx5_0 -i 1
 ---------------------------------------------------------------------------------------
 ```
 
-> - `-a`：这个选项通常用于自动选择最佳的包大小来进行测试。
+> - `-a`：遍历所有消息大小（2 字节到 2^23）逐一测试。
 > - `-c UD`：指定使用 Unreliable Datagram (UD) 传输类型进行测试。UD 是一种无连接、不可靠的数据报服务，它适用于那些不需要保证数据可靠传输的场景，例如一些高性能计算或大数据处理任务。
 > - `-d mlx5_0`：指定使用 mlx5_0这个 InfiniBand 设备来进行测试。mlx5_0是 InfiniBand 设备的名称，通常与特定的硬件适配器相关联。
-> - `-i `1：这个选项指定了迭代次数，即测试会运行 1 次。
+> - `-i 1`：指定使用设备的 1 号端口（迭代次数用 `-n`，默认 1000）。
 
 #### 在client端执行
 
-```
+```text
 ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
@@ -389,7 +389,7 @@ ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
 #### 延时测试 `ib_send_lat`, 在server端执行
 
-```
+```text
 ib_send_lat -a -c UD -d mlx5_0 -i 1
 
 ************************************
@@ -432,7 +432,7 @@ ib_send_lat -a -c UD -d mlx5_0 -i 1
 
 #### 在client端执行
 
-```
+```text
 ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
@@ -474,7 +474,7 @@ ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
 > Conflicting CPU frequency values detected: 1200.000000 != 2000.000000. CPU Frequency is not max.
 
-```
+```bash
 cat /proc/cpuinfo | grep "cpu MHz"
 lscpu | grep "CPU MHz"
 ```
@@ -487,45 +487,46 @@ Linux 内核提供了多种调度器（governors）来动态调整 CPU 频率，
 - **conservative**：类似于 `ondemand`，但调整频率的步骤更小。
 - **userspace**：允许用户手动设置频率。
 
-```
+```bash
 # 查看
 cpupower frequency-info
 cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
-```
+```bash
 cpupower frequency-set --governor performance
 ```
 
-```
+```bash
 # 检查 CPU 频率调节驱动
 lsmod | grep acpi_cpufreq
 modprobe acpi_cpufreq
 ```
 
-```
+```bash
 # 调整 CPU 频率在多核系统上的影响
 echo "performance" | tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 ```
 
 ### 6、其他命令
 
-```
+```bash
 ibstat
 ibstatus
 ibv_devinfo
 ibv_devices
 rdma link
 mlnx_perf -i ib0 | grep rdma
-ibstat: 查询 InfiniBand 设备的基本状态
-ibstatus： 网卡信息
-ibv_devinfo：网卡设备信息（ibv_devinfo -d mlx5_0 -v）
-ibv_devices：查看本主机的 infiniband 设备
-ibnodes：查看网络中的 infiniband 设备
-show_gids：看看网卡支持的 roce 版本
-show_counters: 网卡端口统计数据，比如发送接受数据大小
-mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 ```
+
+* ibstat: 查询 InfiniBand 设备的基本状态
+* ibstatus： 网卡信息
+* ibv_devinfo：网卡设备信息（ibv_devinfo -d mlx5_0 -v）
+* ibv_devices：查看本主机的 infiniband 设备
+* ibnodes：查看网络中的 infiniband 设备
+* show_gids：看看网卡支持的 roce 版本
+* show_counters: 网卡端口统计数据，比如发送接受数据大小
+* mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 
 **perftest 工具集**：
 
@@ -535,29 +536,33 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 >
 > - `-d <dev_name>`：指定 RDMA 设备（如 `mlx5_0`）。
 > - `-i <port>`：指定设备端口号（如 1）。
-> - `-R`：使用 RDMA 读写模式。
-> - `-F`：强制使用 TCP 连接的 IB 地址。
+> - `-R`：使用 rdma_cm 建立连接。
+> - `-F`：忽略 CPU 频率检查警告（cpufreq 不在最高频时不告警）。
 >
 > ### **消息大小**
 >
-> - `-s <size>`：设置数据包大小（默认 2KB）。可以测试特定消息大小的带宽性能。
-> - `--range <min>:<max>`：设置消息大小的范围，测试多种消息大小的性能。
+> - `-s <size>`：设置消息大小（带宽测试默认 65536 字节，时延测试默认 2 字节）。
+> - `-a`：遍历所有消息大小（2 到 2^23）逐一测试。
 >
 > ### **测试控制**
 >
-> - `-n <iters>`：设置发送消息的迭代次数（默认 1000）。
-> - `-t <duration>`：设置测试时长（秒），可以让测试持续更长时间。
-> - `-x <sl>`：设置服务等级（Service Level）。
+> - `-n <iters>`：设置发送消息的迭代次数（write 默认 5000，其余默认 1000）。
+> - `-D <duration>`：按测试时长（秒）运行。
+> - `-t <depth>`：发送队列深度 tx-depth（带宽默认 128）。
+> - `-S <sl>`：设置服务等级（Service Level）。
+> - `-x <index>`：指定 GID index（RoCE 场景常用）。
 >
 > ### **性能优化**
 >
-> - `--cpu_util`：启用 CPU 使用率统计。
-> - `--report_gbps`：结果以 Gbps 为单位报告。
+> - `--cpu_util`：启用 CPU 使用率统计（仅 Duration 模式有效）。
+> - `--report_gbits`：结果以 Gbit/sec 为单位报告（默认 MiB/sec）。
 >
 > ### **结果输出**
 >
-> - `-o <file>`：将测试结果保存到指定文件。
-> - `--report_format <format>`：指定输出格式，例如 CSV。
+> - `--out_json` / `--out_json_file=<file>`：将结果保存为 JSON 文件。
+> - `--output=<units>`：设置输出内容（bandwidth、message_rate、latency）。
+
+参数对照 [perftest man 页](https://manpages.debian.org/testing/perftest/ib_send_bw.1.en.html)。
 
 ### 7、pod中使用
 
@@ -565,49 +570,30 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 
 在物理机上安装InfiniBand网卡，并安装相应的驱动程序。
 
-#### 步骤二：部署InfiniBand CNI插件
+#### 步骤二：部署 RDMA 共享设备插件
 
-首先，在Kubernetes集群中安装InfiniBand CNI插件，例如`rdma-cni`插件。
+在 Kubernetes 集群中部署 [k8s-rdma-shared-dev-plugin](https://github.com/Mellanox/k8s-rdma-shared-dev-plugin)（ConfigMap + DaemonSet，清单以仓库为准）。插件配置中的 `resourcePrefix`/`resourceName` 决定资源名，例如 `rdma/rdma_shared_device_a`（与上文带宽测试 Pod 一致），`selectors.ifNames` 指定共享的 IB 网卡（如 ib0）。需要把 RDMA 设备独占移入 Pod 网络命名空间时，再配合 [rdma-cni](https://github.com/Mellanox/rdma-cni)。
 
-```bash
-kubectl apply -f https://raw.githubusercontent.com/Mellanox/rdma-cni/master/k8s-rdma-cni.yaml
-```
+#### 步骤三：部署Pod并申请RDMA资源
 
-#### 步骤三：创建IB网络资源
-
-创建一个IB网络资源，例如名为`ib-network`的网络。
-
-```yaml
-apiVersion: "rdma.cni.k8s.io/v1"
-kind: RDMAConfiguration
-metadata:
-name: ib-network
-spec:
-ibDevices: ["mlx5_1"]
-```
-
-保存为`ib-network.yaml`文件，并执行以下命令：
-
-```bash
-kubectl apply -f ib-network.yaml
-```
-
-#### 步骤四：部署Pod并指定使用IB网络
-
-创建一个Pod，并在Pod的配置中指定使用`ib-network`网络资源。
+创建一个Pod，申请插件暴露的 RDMA 资源，并加 `IPC_LOCK` 能力（注册内存需要）：
 
 ```yaml
 apiVersion: v1
 kind: Pod
 metadata:
-name: ib-pod
+  name: ib-pod
 spec:
-containers:
-- name: ib-container
-image: nginx
-resources:
-limits:
-rdma/ib-network: 1
+  containers:
+  - name: ib-container
+    image: nginx
+    resources:
+      limits:
+        rdma/rdma_shared_device_a: 1
+    securityContext:
+      capabilities:
+        add:
+        - IPC_LOCK
 ```
 
 保存为`ib-pod.yaml`文件，并执行以下命令：
@@ -616,11 +602,13 @@ rdma/ib-network: 1
 kubectl apply -f ib-pod.yaml
 ```
 
+> 原文的 `rdma-cni` 一键清单与 `RDMAConfiguration` CRD 写法与主流部署不符，已按共享设备插件方式改写；具体资源名以插件 ConfigMap 为准。
+
 ### 8、修改设备名
 
 临时修改
 
-```
+```bash
 ip link property del dev ibp178s0 altname ibs4
 ip link set ibp178s0 down
 ip link set ibp178s0 name ib0
@@ -631,7 +619,7 @@ ip link set ibp178s0 up
 
 > 查看ib卡信息
 
-```
+```text
 udevadm info -a -p /sys/class/net/ibp178s0
 ...
   looking at device '/devices/pci0000:a3/0000:a3:01.0/0000:a4:00.0/0000:a5:0c.0/0000:af:00.0/0000:b0:10.0/0000:b2:00.0/net/ibp178s0':
@@ -655,7 +643,7 @@ udevadm info -a -p /sys/class/net/ibp178s0
 ...
 ```
 
-```
+```text
 ip l|grep ib
 
 8: ibp178s0: <BROADCAST,MULTICAST> mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 256
@@ -664,15 +652,17 @@ ip l|grep ib
 
 > 创建 udev 规则
 
-```
-vim /etc/udev/rules.d/70-persistent-net.rules
+`vim /etc/udev/rules.d/70-persistent-net.rules`
+
+```text
 ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="32", ATTR{address}=="?*00:94:6d:ae:03:00:9c:e3:f8", NAME="ib0"
 ```
 
 > 配置网络
 
-```
-vim /etc/netplan/01-network-manager-all.yaml
+`vim /etc/netplan/01-network-manager-all.yaml`（地址为占位符；ib0 合并进同一个 ethernets 键，YAML 不允许重复键。bond 参数与交换机配置详解见 [网卡绑定与链路聚合](nic_bond.md)）
+
+```yaml
 network:
   version: 2
   ethernets:
@@ -682,11 +672,13 @@ network:
     ens8f0np1:
       dhcp4: no
       optional: true
+    ib0:
+      addresses: [<ib0-ip>/16]
   bonds:
     bond0:
       dhcp4: no
       addresses:
-        - 10.1.6.27/24
+        - <bond0-ip>/24
       nameservers:
         addresses:
           - 114.114.114.114
@@ -700,16 +692,13 @@ network:
         transmit-hash-policy: layer3+4
       routes:
         - to: 0.0.0.0/0
-          via: 10.1.6.254
+          via: <网关IP>
           on-link: true
-  ethernets:
-    ib0:
-      addresses: [12.1.6.27/16]
 ```
 
 > 重启
 
-```
+```bash
 #udevadm control --reload-rules
 #udevadm trigger
 

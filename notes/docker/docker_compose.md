@@ -6,7 +6,7 @@
 
 https://github.com/docker/compose/releases
 
-```
+```bash
 mkdir -p ~/.docker/cli-plugins/
 curl -SL https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m) \
     -o ~/.docker/cli-plugins/docker-compose
@@ -17,11 +17,11 @@ chmod +x ~/.docker/cli-plugins/docker-compose
 docker compose version
 ```
 
-### Compose 命令对照
+## 二、Compose 命令对照
 
 新项目按 [Compose 插件安装说明](https://docs.docker.com/compose/install/) 配置，使用 `docker compose --help` 查看可用命令。下面保留独立版 `docker-compose` 的旧帮助输出。
 
-```
+```text
 build    Build or rebuild services
 bundle   Generate a Docker bundle from the Compose file
 config   Validate and view the Compose file
@@ -50,7 +50,7 @@ up       Create and start containers
 version  Show the Docker-Compose version information
 ```
 
-### 常用命令
+## 三、常用命令
 
 在 Compose 文件所在目录运行，示例服务名为 `nginx`。按需单独执行各行。
 

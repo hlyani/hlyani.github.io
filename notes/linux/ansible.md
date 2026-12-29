@@ -27,9 +27,9 @@
 
 ### 2、ansible-doc命令：获取模块列表，及模块使用格式；
 
-```
-ansible-doc -l ：获取列表
-ansible-doc -s  module_name ：获取指定模块的使用信息
+```bash
+ansible-doc -l              # 获取列表
+ansible-doc -s module_name  # 获取指定模块的使用信息
 ```
 
 ### 3、模块
@@ -45,43 +45,45 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 - user
 - group 模块用于在受控机上添加或删除组
 - service
-- script
 
 常用文件模块
 
 | 模块名称    | 模块说明                                                     |
 | ----------- | ------------------------------------------------------------ |
 | blockinfile | 插入、更新或删除由可自定义标记线包围的多行文本块             |
-| copy        | 将文件从本地或远程计算机复制到受管主机上的某个位置。 类似于file模块，copy模块还可以设置文件属性，包括SELinux上下文件。 |
+| copy        | 将文件从本地或远程计算机复制到受管主机上的某个位置。 类似于file模块，copy模块还可以设置文件属性，包括SELinux上下文。 |
 | fetch       | 此模块的作用和copy模块类似，但以相反方式工作。此模块用于从远程计算机获取文件到控制节点， 并将它们存储在按主机名组织的文件树中。 |
 | file        | 设置权限、所有权、SELinux上下文以及常规文件、符号链接、硬链接和目录的时间戳等属性。 此模块还可以创建或删除常规文件、符号链接、硬链接和目录。其他多个与文件相关的 模块支持与file模块相同的属性设置选项，包括copy模块。 |
 | lineinfile  | 确保特定行位于某文件中，或使用反向引用正则表达式来替换现有行。 此模块主要在用户想要更改文件的某一行时使用。 |
 | stat        | 检索文件的状态信息，类似于Linux中的stat命令。                |
-| synchronize | 围绕rsync命令的一个打包程序，可加快和简化常见任务。 synchronize模块无法提供对rsync命令的完整功能的访问权限，但确实最常见的调用更容易实施。 用户可能仍需通过run command模块直接调用rsync命令。 |
+| synchronize | 围绕rsync命令的一个打包程序，可加快和简化常见任务。 synchronize模块无法提供对rsync命令的完整功能的访问权限，但确实让最常见的调用更容易实施。 用户可能仍需通过run command模块直接调用rsync命令。 |
 
 ### 4、变量使用示例：
 
 Tasks 任务、 Variables 变量、 Templates 模板、 Handlers 处理器、 Roles 角色
 
+```bash
+vim useradd.yml
 ```
-[root@localhost~]# vim useradd.yml
--hosts: websrvs
-    remote_user: root
-    vars:
+
+```yaml
+- hosts: websrvs
+  remote_user: root
+  vars:
     username: testuser
-    password: xuding
-    tasks:
--name: add user
-    user: name={{ username }} state=present
-    -name: set password
-    shell: /bin/echo {{ password }} |/usr/bin/passwd --stdin {{ username }}
+    password: <PASSWORD>
+  tasks:
+    - name: add user
+      user: name={{ username }} state=present
+    - name: set password
+      shell: /bin/echo {{ password }} | /usr/bin/passwd --stdin {{ username }}
 ```
 
 - 调用变量`\{\{ \}\}`
 
 - ansible-playbook /PATH/TO/SOME_YAML_FILE  { -eVARS|--extra-vars=VARS}  变量的重新赋值调用方法
 
-```
+```text
 [root@localhost ~]# ansible-playbook useradd.yml --extra-vars "username=ubuntu"
 playbook--- tasks
 ```
@@ -92,9 +94,9 @@ playbook--- tasks
 
 实例：当时 RedHat 系列系统时候调用 yum 安装
 
-```
+```yaml
 tasks:
-    -name: install web server package
+  - name: install web server package
     yum: name=httpd state=present
     when: ansible_os_family == "RedHat"
 ```
@@ -103,27 +105,28 @@ tasks:
 
 在task中调用内置的item变量；在某task后面使用with_items语句来定义元素列表；
 
-```
+```yaml
 tasks:
-    -name: add four users
-with_items:
-    -testuser1
-    -testuser2
-    -testuser3
-    -testuser4
+  - name: add four users
+    user: name={{ item }} state=present
+    with_items:
+      - testuser1
+      - testuser2
+      - testuser3
+      - testuser4
 ```
 
 注意：迭代中，列表中的每个元素可以为字典格式；
 
 实例：
 
-- ```
-  -name: add two users
-  user: name={{ item.name }}  state=present groups={{ item.groups }}
+```yaml
+- name: add two users
+  user: name={{ item.name }} state=present groups={{ item.groups }}
   with_items:
-      - { name: 'testuser5', groups: 'wheel' }
-      - { name: 'testuser6', groups: 'root' }
-  ```
+    - { name: 'testuser5', groups: 'wheel' }
+    - { name: 'testuser6', groups: 'root' }
+```
 
 
 playbook--- handlers： 处理器；触发器
@@ -162,26 +165,26 @@ playbook--- handlers： 处理器；触发器
 
   meta/：此角色的特殊设定及依赖关系；
 
-  ```
-  ---
-  - hosts: webservers
+```yaml
+---
+- hosts: webservers
   vars:
-  http_port: 80
-  max_clients: 200
+    http_port: 80
+    max_clients: 200
   remote_user: root
   tasks:
-  - name: ensure apache is at the latest version
-  yum: pkg=httpd state=latest
-  - name: write the apache config file
-  template: src=/srv/httpd.j2 dest=/etc/httpd.conf
-  notify:
-  - restart apache
-  - name: ensure apache is running
-  service: name=httpd state=started
+    - name: ensure apache is at the latest version
+      yum: pkg=httpd state=latest
+    - name: write the apache config file
+      template: src=/srv/httpd.j2 dest=/etc/httpd.conf
+      notify:
+        - restart apache
+    - name: ensure apache is running
+      service: name=httpd state=started
   handlers:
-  - name: restart apache
-  service: name=httpd state=restarted
-  ```
+    - name: restart apache
+      service: name=httpd state=restarted
+```
 
 ### 8、debug
 
@@ -194,7 +197,7 @@ playbook--- handlers： 处理器；触发器
 
 ### 9、语法验证
 
-```
+```bash
 ansible-playbook --syntax-check webserver.yml
 ```
 
@@ -202,13 +205,13 @@ ansible-playbook --syntax-check webserver.yml
 
 > -C选项对playbook执行空运行。使Ansible报告在执行该playbook时将会发生什么更改，但不会对受管主机进行任何实际的更改。
 
-```
+```bash
 ansible-playbook -C webserver.yml 
 ```
 
 ### 11、实施处理程序
 
-```
+```yaml
 tasks:
   - name: copy demo.example.conf configuratioon template      # 通知处理程序的任务
     template:
@@ -239,9 +242,9 @@ handlers:       # handlers关键字表示处理程序任务列表的开头
 
 ### 13、导入 task
 
-task.yaml
+task.yml
 
-```
+```yaml
 ---
 - name: Install the {{ package }} package
   yum:
@@ -254,18 +257,18 @@ task.yaml
     state: started
 ```
 
-```
+```yaml
   tasks:
     - name: Import task file and set variables
       import_tasks: task.yml
       vars:
         package: httpd
-        service: service
+        service: httpd
 ```
 
 ### 14、只执行指定 tag 并且有 tag 时执行
 
-```
+```yaml
 - name: clean
   import_tasks: clean.yml
   when: "'clean' in ansible_run_tags"
@@ -275,7 +278,7 @@ task.yaml
 
 ### 15、delegate_to
 
-```
+```yaml
 - name: 创建 local storage 本地目录
   shell:
     cmd: |
@@ -287,24 +290,24 @@ task.yaml
 
 ### 16、when
 
-```
+```yaml
 - hosts: localhost
   roles:
   - cluster-addon
   - { role: tmp, when: enable_tmp=='yes' }
 ```
 
-```
+```yaml
 when: label is defined and label != ""
 ```
 
-```
+```yaml
 when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined and enable_all == 'yes')
 ```
 
 ### 17、ignore_unreachable | ignore_errors: true
 
-```
+```yaml
 - name: 清理 /etc/hosts
   shell:
     cmd: |
@@ -319,7 +322,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
 
 ### 18、copy
 
-```
+```yaml
 - name: 分发 resolv.conf
   copy: src={{ dir }}/yml/{{ name }}/resolv.conf dest=/etc/resolv.conf
   delegate_to: "{{ item }}"
@@ -331,7 +334,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
 
 ### 19、restart
 
-```
+```yaml
 - name: 重启服务端 dnsmasq
   service:
     name: dnsmasq
@@ -346,7 +349,7 @@ when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined 
 
 ## 二、常用命令
 
-```
+```bash
 # 拷贝文件
 ansible all -m copy -a "src=/etc/profile dest=/etc force=yes"
 
@@ -355,10 +358,10 @@ ansible all -m ping
 ansible  all  -m  ping  -u  root  --ask-pass
 
 # 启动服务
-ansible webservs -m service -a 'enabled=true name=httpd state=started'
+ansible webservers -m service -a 'enabled=true name=httpd state=started'
 
 # 管道符
-ansible all -m shell -a 'echo 123..com | passwd --stdin user1'
+ansible all -m shell -a 'echo <密码> | passwd --stdin user1'
 
 # 执行脚本
 ansible all -m script -a "/tmp/a.sh"
@@ -396,7 +399,7 @@ ansible all -m setup --tree /tmp/facts
 
 ### 1、创建目录
 
-```
+```yaml
 - name: 创建目录
   file: name={{ tmp_dir }} state=directory
   connection: local
@@ -405,7 +408,7 @@ ansible all -m setup --tree /tmp/facts
 
 ### 2、执行 shell
 
-```
+```yaml
 - name: shell
   shell:
     cmd: |
@@ -416,7 +419,7 @@ ansible all -m setup --tree /tmp/facts
 
 ### 3、渲染 value.yml.j2
 
-```
+```yaml
 - name: render value.yaml
   template: src={{ item }}.j2 dest={{ tmp_dir }}/{{ item }}
   with_items:
@@ -427,7 +430,7 @@ ansible all -m setup --tree /tmp/facts
 
 ### 4、循环 group
 
-```
+```yaml
 - name: loop group
   shell: echo {{ item }}
   with_items: "{{ groups['tmp'] }}"
@@ -435,14 +438,17 @@ ansible all -m setup --tree /tmp/facts
   run_once: true
 ```
 
-```
+```bash
 vim label-config.yml
+```
+
+```yaml
 labels:
   a: b
   c: d
 ```
 
-```
+```yaml
 - include_vars: "{{ cluster_dir }}/label-config.yml"
 - name: label
   shell:
@@ -462,25 +468,25 @@ labels:
 
 [https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters)
 
-```
+```text
 {{ affinity | to_yaml | indent(2) }}
 ```
 
-```
+```text
 {{ nodeSelector | to_nice_yaml }}
 ```
 
-```
+```text
 {{ nginx.configurationSnippet.httpStart | to_nice_yaml | from_yaml | indent(8) }}
 ```
 
 ### 6、引用变量
 
-```
-ansible-playbook -i clusters/test/hosts -e @clusters/test/config.yml -e @clusters/test/lable-config.yml playbooks/106.test.yaml -vvv
+```bash
+ansible-playbook -i clusters/test/hosts -e @clusters/test/config.yml -e @clusters/test/label-config.yml playbooks/106.test.yaml -vvv
 ```
 
-```
+```yaml
 - hosts: localhost
   tasks:
     - include_vars: "{{ cluster_dir }}/label-config.yml"
@@ -488,13 +494,13 @@ ansible-playbook -i clusters/test/hosts -e @clusters/test/config.yml -e @cluster
 
 ### 7、过滤所有注释行
 
-```
+```bash
 grep -v '^[[:blank:]]*#' values.yaml.j2
 ```
 
 ### 8、重试循环
 
-```
+```yaml
 - action: shell /usr/bin/foo
   register: result
   until: result.stdout.find("all systems go") != -1
@@ -502,13 +508,13 @@ grep -v '^[[:blank:]]*#' values.yaml.j2
   delay: 10
 ```
 
-###
+### 9、etcd 部署示例
 
-```
+```yaml
 - name: 下载etcd二进制文件
   copy: src={{ base_dir }}/bin/{{ item.1 }} dest={{ etcd.data_dir }}/{{ item.1 }} mode=0755
   delegate_to: "{{ item.0 }}"
-  loop: "{{ groups['ingress'] | product([etcd, etcdctl]) | list }}"
+  loop: "{{ groups['ingress'] | product(['etcd', 'etcdctl']) | list }}"
 
 - name: Set etcd nodes string
   set_fact:

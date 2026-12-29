@@ -76,10 +76,10 @@ spec:
       - hostnames:
         - test.aa.com
         - test.bb.com
-        ip: 192.168.0.127
+        ip: 192.0.2.10
       - hostnames:
         - test.cc.com
-        ip: 192.168.0.128
+        ip: 192.0.2.11
       tolerations:
       - key: "CriticalAddonsOnly"
         operator: "Exists"
@@ -298,8 +298,6 @@ spec:
 
 保存为 `cronjob.yaml`，在测试命名空间先运行 `kubectl apply --dry-run=server -f cronjob.yaml`。实际创建后用 `kubectl get cronjob,jobs` 检查调度结果，测试完删除本例 CronJob。参见 [CronJob 调度语法](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)。
 
-下面是旧环境下挂载 kubeconfig 的例子，需要自备镜像和 Secret。实际应用优先使用最小权限的 ServiceAccount。
-
 ### 调度和保留策略
 
 - `0 8-9 * * *` 在调度时区的每天 8 点、9 点执行。`0,59 8-10 * * *` 在 8、9、10 点的第 0 和 59 分钟触发。
@@ -348,7 +346,7 @@ data:
     {{- .Values.script | nindent 4 }}
 ```
 
-```
+```yaml
 script: |
   #!/bin/sh
   echo "hl" > /tmp/yani
@@ -451,6 +449,8 @@ spec:
 
 ## Service
 
+下面是从集群导出的 Service 示例。新建 Service 时通常省略 `clusterIP`/`clusterIPs`，由集群自动分配。
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -468,9 +468,6 @@ metadata:
   name: apisix-etcd
   namespace: ingress-apisix
 spec:
-  clusterIP: 10.127.15.211
-  clusterIPs:
-  - 10.127.15.211
   internalTrafficPolicy: Cluster
   ipFamilies:
   - IPv4
@@ -492,7 +489,9 @@ spec:
   type: ClusterIP
 ```
 
-```
+下面是 Helm 模板片段，需要在对应 Chart 中用 `helm template` 渲染后检查。
+
+```text
 {{- $serviceType := .Values.service.type -}}
 apiVersion: v1
 kind: Service
@@ -533,7 +532,9 @@ spec:
   selector: {{- include "common.labels.matchLabels" . | nindent 4 }}
 ```
 
-```
+对应的 values 片段：
+
+```yaml
 service:
   type: ClusterIP # clusterIP LoadBalancer NodePort
   ports:
@@ -570,7 +571,9 @@ spec:
         pathType: Prefix
 ```
 
-```
+下面是 Helm 模板片段，需要在对应 Chart 中用 `helm template` 渲染后检查。
+
+```text
 {{- if .Values.ingress.enabled -}}
 {{- $fullName := include "common.names.fullname" . -}}
 {{- $httpPort := .Values.service.port -}}
@@ -606,7 +609,9 @@ spec:
 {{- end }}
 ```
 
-```
+对应的 values 片段：
+
+```yaml
 ingress:
   enabled: true
   ingressClassName: nginx
@@ -619,7 +624,7 @@ ingress:
       port: 80
 ```
 
-## pod
+## Pod
 
 ```yaml
 apiVersion: v1
@@ -727,7 +732,7 @@ metadata:
 
 ## api-resources
 
-```
+```text
 NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
 bindings                                       v1                                     true         Binding
 componentstatuses                 cs           v1                                     false        ComponentStatus
@@ -807,7 +812,7 @@ volumeattachments                              storage.k8s.io/v1                
 
 ## hostAliases
 
-```
+```bash
 cat <<EOF| kubectl apply -f -
 apiVersion: v1
 kind: Pod
@@ -817,11 +822,11 @@ spec:
   hostAliases:
   - hostnames:
     - test.aa.com
-    ip: 10.0.0.1
+    ip: 192.0.2.1
   - hostnames:
     - test1.aa.com
     - test2.aa.com
-    ip: 10.0.0.2
+    ip: 192.0.2.2
   containers:
   - name: test
     image: busybox:1.28
@@ -830,7 +835,9 @@ spec:
 EOF
 ```
 
-## Demo
+## APISIX etcd 监控示例
+
+两种等价方案：直接用 PodMonitor 抓取 Pod 指标，或经 Service 用 ServiceMonitor 抓取。镜像地址为离线仓库示例，按现场替换。
 
 ```yaml
 apiVersion: apps/v1
@@ -951,12 +958,14 @@ spec:
       app: apisix-etcd-monitor-svc
 ```
 
-## j2
+## Jinja2 模板片段
+
+以下 dnsmasq 部署片段与 [dnsmasq 本地 DNS 服务配置](../linux/dns.md) 互补。
 
 > indent=0 指定转换时不增加额外的缩进。
 > indent(2)：在生成的 YAML 内容前面添加 2 个空格的缩进，以便在嵌套上下文中正确对齐。
 
-```
+```text
 # vars/main.yaml
 dnsmasq_replica_count: "{{ groups['dnsmasq'] | length }}"
 resources:
@@ -1033,15 +1042,19 @@ options timeout:1 attempts:3 rotate
 
 ```
 
-```
+```yaml
 nodeSelector:
   ingress: "true"
-  
-  nodeSelector:
-    {{ ingress_label }}: "true"
 ```
 
+模板化写法（在 Ansible/Jinja2 中渲染）：
+
+```text
+nodeSelector:
+  {{ ingress_label }}: "true"
 ```
+
+```text
   tolerations:
   - key: CriticalAddonsOnly
     operator: Exists
@@ -1056,9 +1069,9 @@ nodeSelector:
   {{ tolerations | to_nice_yaml(indent=0) | indent(2) }}
 ```
 
-## ansible
+## Ansible 部署片段
 
-```
+```text
 # file/chart/templates/test.yaml
 ...
         resources:

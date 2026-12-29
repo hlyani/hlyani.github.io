@@ -4,33 +4,35 @@
 
 ## 一、获取与使用 crushmap
 
-### 1、获得 crush map，获得默认 crushmap (加密)
+### 1、获得 crush map，获得默认 crushmap (二进制)
 
-```
+```bash
 ceph osd getcrushmap -o crushmap.dump
 ```
 
-### 2、转换 crushmap 格式 (加密 -> 明文格式)
+### 2、转换 crushmap 格式 (二进制 -> 文本格式)
 
-```
+```bash
 crushtool -d crushmap.dump -o crushmap.txt
 ```
 
-### 3、转换 crushmap 格式(明文 -> 加密格式)
+### 3、转换 crushmap 格式(文本 -> 二进制格式)
 
-```
+```bash
 crushtool -c crushmap.txt -o crushmap.done
 ```
 
 ### 4、重新使用新 crushmap
 
-```
+```bash
 ceph osd setcrushmap -i crushmap.done
 ```
 
 ## 二、crushmap
 
-```
+> 示例为旧版 straw 算法的导出结果，新集群默认 straw2。
+
+```text
 # begin crush map
 tunable choose_local_tries 0
 tunable choose_local_fallback_tries 0

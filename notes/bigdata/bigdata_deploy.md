@@ -2,13 +2,15 @@
 
 > 2019 年的实验环境记录，包含早期组件和安全设置。新环境请重新核对版本，避免在生产主机照搬关闭防火墙等操作。
 
+本文是 NameNode HA + ResourceManager HA 的三节点部署（Hadoop 2.6.0、ZooKeeper 3.4.5、HBase 1.2.0、Hive 1.1.0）。非 HA 的集群搭建见[Hadoop 集群搭建](hadoop_cluster.md)，单机练习见[单机伪分布式部署](hadoop_single.md)；两套记录的版本与目录不同，勿混用。
+
 ## 一、基础准备
 
 ### 1、关闭防火墙等（所有虚拟机都执行）
 
 #### 1）、关闭 firewalld
 
-```
+```bash
 systemctl stop firewalld
 systemctl disable firewalld
 systemctl status firewalld
@@ -16,13 +18,18 @@ systemctl status firewalld
 
 #### 2)、关闭 selinux
 
-```
+```bash
 getenforce
 setenforce 0
 
 vim /etc/selinux/config
-SELINUX=disabled
+```
 
+```text
+SELINUX=disabled
+```
+
+```bash
 # 重启虚拟机
 reboot
 ```
@@ -31,7 +38,7 @@ reboot
 
 #### 1）、vim /etc/hostname
 
-```
+```text
 hp1
 ```
 
@@ -39,22 +46,22 @@ hp1
 
 - 重启虚拟机
 
-  ```
+  ```bash
   reboot
   ```
 
 - 或执行以下命令，然后重新登录
 
-  ```
+  ```bash
   hostnamectl set-hostname hp1
   ```
 
 #### 3）、vim /etc/hosts
 
-```
-192.168.1.11 hp1
-192.168.1.12 hp2
-192.168.1.13 hp3
+```text
+<hp1 的 IP> hp1
+<hp2 的 IP> hp2
+<hp3 的 IP> hp3
 ```
 
 
@@ -62,13 +69,13 @@ hp1
 
 #### 1）、生成秘钥对
 
-```
+```bash
 ssh-keygen
 ```
 
 #### 2）、将公钥拷贝到其他节点实现免密
 
-```
+```bash
 ssh-copy-id hp1
 ssh-copy-id hp2
 ssh-copy-id hp3
@@ -78,13 +85,13 @@ ssh-copy-id hp3
 
 #### 1）、安装 mariadb-server
 
-```
+```bash
 yum install -y mariadb-server
 ```
 
 #### 2）、开机启用、启动 mariadb、查看状态
 
-```
+```bash
 systemctl enable mariadb
 systemctl start mariadb
 systemctl status mariadb
@@ -92,13 +99,13 @@ systemctl status mariadb
 
 #### 3）、初始化 mysql 数据库
 
-```
+```text
 mysql_secure_installation
 
 Enter current password for root (enter for none): (enter)
 Change the root password? [Y/n] (y)
-New password:  (qwe)
-Re-enter new password: (qwe)
+New password  (输入<新密码>)
+Re-enter new password  (再次输入<新密码>)
 Remove anonymous users? [Y/n] (n)
 Disallow root login remotely? [Y/n] (n)
 Remove test database and access to it? [Y/n] (y)
@@ -107,15 +114,15 @@ Reload privilege tables now? [Y/n] (y)
 
 #### 4）、连接测试
 
-```
-mysql -uroot -pqwe
+```bash
+mysql -uroot -p   # 回车后交互输入密码
 ```
 
 ## 二、开始安装
 
 ### 1、解压相关软件包
 
-```
+```bash
 mkdir -p /usr/local/src
 tar -zxvf hadoop-2.6.0.tar.gz -C /usr/local/src
 mv /usr/local/src/hadoop-2.6.0 /usr/local/src/hadoop
@@ -137,7 +144,7 @@ mv /usr/local/src/zookeeper-3.4.5 /usr/local/src/zookeeper
 
 #### 1)、vim /etc/profile （在文件后面追加）
 
-```
+```bash
 export JAVA_HOME=/usr/local/src/jdk
 export HADOOP_HOME=/usr/local/src/hadoop
 export ZOOKEEPER_HOME=/usr/local/src/zookeeper
@@ -149,13 +156,13 @@ export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$ZOOKEEPER_H
 
 > 使环境变量生效
 
-```
+```bash
 source /etc/profile
 ```
 
 > 注意：别漏掉PATH=$PATH，否则 linux 环境会出问题
 
-```
+```bash
 scp -r /etc/profile hp2:/etc
 scp -r /etc/profile hp3:/etc
 
@@ -167,13 +174,13 @@ source /etc/profile
 
 #### 1）、进入配置文件目录
 
-```
+```bash
 cd /usr/local/src/zookeeper/conf
 ```
 
 #### 2）、复制配置文件
 
-```
+```bash
 cp zoo_sample.cfg zoo.cfg
 ```
 
@@ -181,12 +188,12 @@ cp zoo_sample.cfg zoo.cfg
 
 > dataDir 数据存放路径
 
-```
+```properties
 tickTime=2000
 clientPort=2181
 initLimit=5
 syncLimit=2
-<!-- 以上可选 -->
+# 以上可选
 
 dataDir=/usr/local/src/zookeeper/data
 
@@ -199,14 +206,14 @@ server.2=hp3:2888:3888
 > 个名为 myid 的文件，并在hp1节点上的 myid 文件里输入 0，在hp2节点上的myid输入
 > 1，在hp3节点上的 myid 文件里输入 2
 
-```
+```bash
 mkdir /usr/local/src/zookeeper/data
 echo 0 >> /usr/local/src/zookeeper/data/myid
 ```
 
 #### 4)、拷贝jdk、 zookeeper 配置到所有其他节点
 
-```
+```bash
 scp -r /usr/local/src/jdk hp2:/usr/local/src/
 scp -r /usr/local/src/jdk hp3:/usr/local/src/
 
@@ -216,11 +223,11 @@ scp -r /usr/local/src/zookeeper hp3:/usr/local/src/
 
 #### 5）、每个节点启动zkserver
 
-```
+```bash
 zkServer.sh start
 ```
 
-```
+```text
 [root@hp1 ~]# jps
 12427 Jps
 12380 QuorumPeerMain
@@ -228,25 +235,25 @@ zkServer.sh start
 
 > 验证 ZooKeeper 服务，三台节点必须是 1 个 leader 2 个 follower 的状态才算配置正确
 
-```
+```bash
 zkServer.sh status
 ```
 
-```
+```text
 [root@hp2 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
 Mode: leader
 ```
 
-```
+```text
 [root@hp1 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
 Mode: follower
 ```
 
-```
+```text
 [root@hp3 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
@@ -257,20 +264,20 @@ Mode: follower
 
 #### 1）、进入配置文件目录
 
-```
+```bash
 cd /usr/local/src/hadoop/etc/hadoop
 ```
 
 #### 2）、编辑  hadoop-env.sh，添加以下内容。（vim hadoop-env.sh）
 
-```
+```bash
 export JAVA_HOME=/usr/local/src/jdk
 export HADOOP_HOME=/usr/local/src/hadoop
 ```
 
 #### 3）、编辑 slaves，将 slave 的主机名写入到该文件中。（vim slaves）
 
-```
+```text
 hp3
 ```
 
@@ -369,7 +376,7 @@ hp3
         <value>file:/usr/local/src/hadoop/dfs/name</value>
     </property>
     <property>
-        <name>dfs.datanode.name.dir</name>
+        <name>dfs.datanode.data.dir</name>
         <value>file:/usr/local/src/hadoop/dfs/data</value>
     </property>
 </configuration>
@@ -377,11 +384,11 @@ hp3
 
 #### 6）、复制一份 mapred-site.xml 配置文件.
 
-```
+```bash
 cp mapred-site.xml.template mapred-site.xml
 ```
 
-#### 编辑配置文件 mapred-site.xml，（vim mapred-site.xml）
+编辑配置文件 mapred-site.xml（vim mapred-site.xml）：
 
 ```xml
 <configuration>
@@ -392,7 +399,7 @@ cp mapred-site.xml.template mapred-site.xml
 </configuration>
 ```
 
-#### 7、）编辑 yarn-site 配置文件，（vim yarn-site.xml）
+#### 7）、编辑 yarn-site 配置文件，（vim yarn-site.xml）
 
 ```xml
 <configuration>
@@ -432,9 +439,9 @@ cp mapred-site.xml.template mapred-site.xml
 </configuration>
 ```
 
-#### 8、）拷贝配置到所有其他节点
+#### 8）、拷贝配置到所有其他节点
 
-```
+```bash
 scp -r /usr/local/src/hadoop hp2:/usr/local/src/
 scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 ```
@@ -445,11 +452,11 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 1、首先启动各个节点的 Zookeeper，在各个节点执行以下命令
 
-  ```
+  ```bash
   zkServer.sh start
   ```
 
-  ```
+  ```text
   [root@hp1 ~]# jps
   2147 QuorumPeerMain
   2277 Jps
@@ -457,24 +464,24 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 2、在各个节点启动 journalnode 服务，在各个节点执行以下命令
 
-  ```
+  ```bash
   hadoop-daemon.sh start journalnode
   ```
 
-  ```
+  ```text
   [root@hp1 ~]# jps
   2336 Jps
   2147 QuorumPeerMain
   2301 JournalNode
   ```
 
-- 3、在主 namenode 节点（hp1）格式化 namenode 和 journalnode 目录
+- 3、在主 namenode 节点（hp1）格式化 namenode
 
-  ```
+  ```bash
   hdfs namenode -format
   ```
   
-  ```
+  ```text
   19/11/05 09:30:11 INFO common.Storage: Storage directory /usr/local/src/hadoop/dfs/name has been successfully formatted.
   19/11/05 09:30:13 INFO namenode.NNStorageRetentionManager: Going to retain 1 images with txid >= 0
   19/11/05 09:30:13 INFO util.ExitUtil: Exiting with status 0
@@ -485,11 +492,11 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 4、在某一个 namenode 节点（hp1）执行如下命令，创建命名空间
 
-  ```
+  ```bash
   hdfs zkfc -formatZK
   ```
 
-  ```
+  ```text
   Proceed formatting /hadoop-ha/ns? (Y or N) 19/11/05 09:31:16 INFO ha.ActiveStandbyElector: Session connected.
   y
   19/11/05 09:31:46 INFO ha.ActiveStandbyElector: Recursively deleting /hadoop-ha/ns from ZK...
@@ -499,11 +506,11 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 5、在主 namenode 节点（hp1）启动 namenode 进程
 
-  ```
+  ```bash
   hadoop-daemon.sh start namenode
   ```
 
-  ```
+  ```text
   [root@hp1 ~]# hadoop-daemon.sh start namenode
   starting namenode, logging to /usr/local/src/hadoop/logs/hadoop-root-namenode-hp1.out
   [root@hp1 ~]# jps
@@ -515,19 +522,19 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 6、在备 namenode 节点 （hp2）执行第一行命令，这个是把备 namenode 节点的目录格式化并把元数据从主 namenode 节点 copy 过来，并且这个命令不会把 journalnode 目录再格式化了！然后用第二个命令启动备 namenode 进程！
 
-  ```
+  ```bash
   hdfs namenode -bootstrapStandby
   ```
 
-  ```
+  ```text
   # 19/11/05 09:34:46 INFO util.ExitUtil: Exiting with status 0
   ```
 
-  ```
+  ```bash
   hadoop-daemon.sh start namenode
   ```
 
-  ```
+  ```text
   [root@hp2 ~]# jps
   1619 JournalNode
   1749 NameNode
@@ -537,11 +544,11 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 7、在两个 namenode 节点（hp1,hp2）都执行以下命令
 
-  ```
+  ```bash
   hadoop-daemon.sh start zkfc
   ```
 
-  ```
+  ```text
   2147 QuorumPeerMain
   2500 NameNode
   2596 JournalNode
@@ -551,11 +558,11 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 - 8、在所有 datanode 节点都执行以下命令启动 datanode
 
-  ```
+  ```bash
   hadoop-daemon.sh start datanode
   ```
   
-  ```
+  ```text
   1665 DataNode
   1733 Jps
   1514 QuorumPeerMain
@@ -564,13 +571,15 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
   
 - 9、启动 yarn (hp1)
 
-  ```
+  ```bash
   start-yarn.sh
   ```
 
+  > 开启了 RM HA 时，start-yarn.sh 只会启动本机的 ResourceManager；还需在 hp2 上执行 `yarn-daemon.sh start resourcemanager` 启动 rm2。
+
 - 10、查看 namenode 状态
 
-  ```
+  ```bash
   hdfs haadmin -getServiceState nn1
   hdfs haadmin -getServiceState nn2
   ```
@@ -579,7 +588,7 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
   > 如果 Live datanode 不为 0，则说明集群启动成功
 
-  ```
+  ```bash
   hdfs dfsadmin -report
   ```
 
@@ -601,7 +610,7 @@ scp -r /usr/local/src/hadoop hp3:/usr/local/src/
 
 ### 5、hadoop 使用测试
 
-```
+```bash
 mkdir input
 
 echo "hello world">./input/test1.txt
@@ -620,13 +629,13 @@ hdfs dfs -cat /out/*
 
 #### 1）、进入配置文件目录
 
-```
+```bash
 cd /usr/local/src/hbase/conf
 ```
 
 #### 2）、编辑（vim hbase-env.sh）
 
-```
+```bash
 export JAVA_HOME=/usr/local/src/jdk
 ```
 
@@ -655,7 +664,7 @@ export JAVA_HOME=/usr/local/src/jdk
 
 #### 4）、编辑 （vim regionservers）
 
-```
+```text
 hp1
 hp2
 hp3
@@ -663,7 +672,7 @@ hp3
 
 #### 5）、将hbase所有配置拷贝到其他所有节点
 
-```
+```bash
 scp -r /usr/local/src/hbase/ hp2:/usr/local/src/
 scp -r /usr/local/src/hbase/ hp3:/usr/local/src/
 ```
@@ -675,36 +684,39 @@ scp -r /usr/local/src/hbase/ hp3:/usr/local/src/
 
 > 如果正常，在 master 节点上执行以下命令启动 HBase 集群:
 
-```
+```bash
 start-hbase.sh
- 	
+```
+
+```text
+jps 输出示例：
 3924 HMaster
 4038 HRegionServer
 ```
 
 #### 7）、测试
 
-```
+```bash
 hbase shell
 ```
 
 #### 8）、web 访问 hbase
 
-```
+```text
 http://hp1:16010
 ```
 
-### 8、配置 hive
+### 7、配置 hive
 
 #### 1）、进入配置文件目录
 
-```
+```bash
 cd /usr/local/src/hive/conf
 ```
 
 #### 2）、复制配置文件
 
-```
+```bash
 cp hive-env.sh.template hive-env.sh
 cp hive-default.xml.template hive-site.xml
 
@@ -714,7 +726,7 @@ mkdir -p /usr/local/src/hive/tmp
 
 #### 3）、编辑 （vim hive-env.sh）
 
-```
+```bash
 export JAVA_HOME=/usr/local/src/jdk
 export HADOOP_HOME=/usr/local/src/hadoop
 export HIVE_HOME=/usr/local/src/hive
@@ -723,7 +735,7 @@ export HIVE_CONF_DIR=/usr/local/src/hive/conf
 
 #### 4)、编辑 （vim hive-site.xml）
 
-> 注意修改数据库连接密码 qwe
+> 注意修改数据库连接密码（下面用占位符表示）
 >
 > 没有的 property 则添加，有的则根据需求修改
 
@@ -747,24 +759,24 @@ export HIVE_CONF_DIR=/usr/local/src/hive/conf
 	</property>
 	<property>
 		<name>javax.jdo.option.ConnectionPassword</name>
-		<value>qwe</value>
+		<value>DB_PASSWORD</value>
 	</property>
 </configuration>
 ```
 
-```
+```bash
 sed -i "s#\${system:java.io.tmpdir}/\${system:user.name}#/usr/local/src/hive/iotmp#g" /usr/local/src/hive/conf/hive-site.xml
 ```
 
 #### 5）、 复制 mysql 数据库驱动包到指定文件路径
 
-```
+```bash
 cp mysql-connector-java-5.1.46-bin.jar /usr/local/src/hive/lib/
 ```
 
 #### 6）、在 hdfs 中创建下面的目录 ，并赋予所有权限
 
-```
+```bash
 hdfs dfs -mkdir -p /usr/local/src/hive/warehouse
 hdfs dfs -mkdir -p /usr/local/src/hive/tmp
 hdfs dfs -mkdir -p /usr/local/src/hive/log
@@ -775,10 +787,12 @@ hdfs dfs -chmod -R 777 /usr/local/src/hive/log
 
 #### 7）、初始化 hive
 
-```
+```bash
 schematool -dbType mysql -initSchema
+```
 
-Metastore connection URL:	 jdbc:mysql://hp:3306/hive?createDatabaseIfNotExist=true
+```text
+Metastore connection URL:	 jdbc:mysql://hp1:3306/hive?createDatabaseIfNotExist=true
 Metastore Connection Driver :	 com.mysql.jdbc.Driver
 Metastore connection User:	 root
 Starting metastore schema initialization to 1.1.0
@@ -791,7 +805,7 @@ schemaTool completed
 
 #### 8）、安装hive到此结束，进入hive命令行
 
-```
+```bash
 hive
 ```
 
@@ -801,7 +815,7 @@ hive
 
 > 因为版本原因，需要重新拷贝一个 jar 包
 
-```
+```bash
 rm -rf /usr/local/src/hadoop/share/hadoop/yarn/lib/jline-0.9.94.jar
 
 cp /usr/local/src/hive/lib/jline-2.12.jar /usr/local/src/hadoop/share/hadoop/yarn/lib/
@@ -809,68 +823,65 @@ cp /usr/local/src/hive/lib/jline-2.12.jar /usr/local/src/hadoop/share/hadoop/yar
 
 > 初始化后如果想要再重启服务
 
-```
+```bash
 hive --service metastore &
 hive --service hiveserver2 &
 ```
 
-> 这个在1.4.7中需要配置，否则在执行数据导入到hive时会报错
+> 旧版 Hive 需要配置 HIVE_CONF_DIR（原文记为 1.4.7，该版本号待核实），否则在执行数据导入到hive时会报错
 >
-> ```
+> ```text
 > Could not load org.apache.hadoop.hive.conf.HiveConf. Make sure HIVE_CONF_DIR is set correctly.
 > ```
 
-```
-```
+### 8、重启 hadoop 相关环境
 
-### 9、重启 hadoop 相关环境
+#### 1、启动各个节点（hp1、hp2、hp3）的zookeeper服务
 
-#### 1、启动各个节点（hp1、hp2、hp3）的zookeper服务
-
-```
+```bash
 zkServer.sh start
 ```
 
-```
+```bash
 zkServer.sh status
 ```
 
 #### 2、启动各个节点（hp1、hp2、hp3）的 journalnode 服务
 
-```
+```bash
 hadoop-daemon.sh start journalnode
 ```
 
 #### 3、启动主节点（hp1）的 namenode 服务
 
-```
+```bash
 hadoop-daemon.sh start namenode
 ```
 
 #### 4、启动备用节点（hp2）的 namenode 服务
 
-```
-hdfs namenode -bootstrapStandby
-```
+> `hdfs namenode -bootstrapStandby` 只在首次搭建备 NameNode 时执行；日常重启直接启动 namenode 即可。
 
-```
+```bash
 hadoop-daemon.sh start namenode
 ```
 
 #### 5、启动各个节点（hp1、hp2、hp3）的 datanode 服务
 
-```
+```bash
 hadoop-daemon.sh start datanode
 ```
 
 #### 6、在两个 namenode 节点（hp1、hp2）分别启动zkfc服务
 
-```
+```bash
 hadoop-daemon.sh start zkfc
 ```
 
 #### 7、启动 yarn 服务
 
-```
+```bash
 start-yarn.sh
 ```
+
+> 同前：hp2 上的 rm2 需另行执行 `yarn-daemon.sh start resourcemanager`。

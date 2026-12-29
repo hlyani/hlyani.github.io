@@ -10,12 +10,12 @@
 
 ### 2、行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？
 
-```
+```text
 行内元素：a、b、span、img、input、strong、select、label、em、button、textarea
 
 块级元素：div、ul、li、dl、dt、dd、p、h1-h6、blockquote
 
-空元素：即系没有内容的HTML元素，例如：br、meta、hr、link、input、img
+空元素：即没有内容的HTML元素，例如：br、meta、hr、link、input、img
 ```
 
 ### 3、CSS实现垂直水平居中
@@ -23,26 +23,29 @@
 一道经典的问题，实现方法有很多种，以下是其中一种实现：
 
 HTML结构：
-```
+
+```html
 <div class="wrapper">
      <div class="content"></div>
 </div>
 ```
-CSS：
 
-```
+CSS（wrapper 需有确定高度）：
+
+```css
 .wrapper{position:relative;}
 .content{
 	background-color:#6699FF;
 	width:200px;
 	height:200px;
-	position: absolute;        //父元素需要相对定位
+	position: absolute;        /* 父元素需要相对定位 */
 	top: 50%;
 	left: 50%;
-	margin-top:-100px ;   //二分之一的height，width
+	margin-top:-100px ;   /* 二分之一的height，width */
 	margin-left: -100px;
 }
 ```
+
 ### 4、简述一下src与href的区别
 
 > href 是指向网络资源所在位置，建立和当前元素（锚点）或当前文档（链接）之间的链接，用于超链接。
@@ -53,26 +56,33 @@ CSS：
 
 一般来说是针对不同的浏览器写不同的CSS,就是 CSS Hack。
 
-IE浏览器Hack一般又分为三种，条件Hack、属性级Hack、选择符Hack（详细参考CSS文档：css文档）。例如：
-```
-1、条件Hack
-<!--[if IE]>
+IE浏览器Hack一般又分为三种，条件Hack、属性级Hack、选择符Hack。例如：
 
+1、条件Hack：
+
+```html
+<!--[if IE]>
 <style>
 .test{color:red;}
 </style>
-
 <![endif]-->
-2、属性Hack
+```
+
+2、属性Hack：
+
+```css
 .test{
 color:#090\9; /* For IE8+ */
 *color:#f00;  /* For IE7 and earlier */
 _color:#ff0;  /* For IE6 and earlier */
 }
-3、选择符Hack
+```
 
-- html .test{color:#090;}       /* For IE6 and earlier */
-- - html .test{color:#ff0;}     /* For IE7 */  
+3、选择符Hack：
+
+```css
+* html .test{color:#090;}       /* For IE6 and earlier */
+*+html .test{color:#ff0;}       /* For IE7 */
 ```
 
 ### 6、简述同步和异步的区别
@@ -91,7 +101,7 @@ _color:#ff0;  /* For IE6 and earlier */
 
 ### 8、什么叫优雅降级和渐进增强？
 
-```
+```text
 渐进增强 progressive enhancement：
 针对低版本浏览器进行构建页面，保证最基本的功能，然后再针对高级浏览器进行效果、交互等改进和追加功能达到更好的用户体验。
 
@@ -107,7 +117,7 @@ c. 降级（功能衰减）意味着往回看；而渐进增强则意味着朝�
 
 ### 9、浏览器的内核分别是什么?
 
-```
+```text
 IE: trident内核
 
 Firefox：gecko内核
@@ -123,7 +133,7 @@ Chrome：Blink(基于webkit，Google与Opera Software共同开发)
 
 ### 1、怎样添加、移除、移动、复制、创建和查找节点？
 
-```
+```text
 1）创建新节点
 
 createDocumentFragment() //创建一个DOM片段
@@ -146,10 +156,9 @@ getElementById() //通过元素Id，唯一性
 
 ### 2、实现一个函数clone，可以对JavaScript中的5种主要的数据类型（包括Number、String、Object、Array、Boolean）进行值复制。
 
-```
-- 对象克隆
-- 支持基本数据类型及对象
-- 递归方法
+对象克隆，支持基本数据类型及对象，递归方法：
+
+```javascript
 function clone(obj) {
     var o;
     switch (typeof obj) {
@@ -191,7 +200,7 @@ function clone(obj) {
 
 ### 3、如何消除一个数组里面重复的元素？
 
-```
+```javascript
 // 方法一：
 var arr1 =[1,2,2,2,3,3,3,4,5,6],
     arr2 = [];
@@ -205,14 +214,35 @@ document.write(arr2); // 1,2,3,4,5,6
 
 ### 4、想实现一个对页面某个节点的拖曳？如何做？（使用原生JS）。
 
+核心是 mousedown 记录起点，document 上监听 mousemove 更新位置，mouseup 结束拖拽：
+
+```javascript
+function drag(el) {
+    el.style.position = "absolute";
+    el.onmousedown = function (e) {
+        var offsetX = e.clientX - el.offsetLeft;
+        var offsetY = e.clientY - el.offsetTop;
+        document.onmousemove = function (e) {
+            el.style.left = e.clientX - offsetX + "px";
+            el.style.top = e.clientY - offsetY + "px";
+        };
+        document.onmouseup = function () {
+            document.onmousemove = null;
+            document.onmouseup = null;
+        };
+        return false; // 阻止默认选中/拖拽行为
+    };
+}
+```
+
 ### 5、在Javascript中什么是伪数组？如何将伪数组转化为标准数组？
 
-> 伪数组（类数组）：无法直接调用数组方法或期望length属性有什么特殊的行为，但仍可以对真正数组遍历方法来遍历它们。典型的是函数的argument参数，还有像调用getElementsByTagName,document.childNodes之类的,它们都返回NodeList对象都属于伪数组。可以使用Array.prototype.slice.call(fakeArray)将数组转化为真正的Array对象。
+> 伪数组（类数组）：无法直接调用数组方法或期望length属性有什么特殊的行为，但仍可以对真正数组遍历方法来遍历它们。典型的是函数的arguments参数，还有像调用getElementsByTagName,document.childNodes之类的,它们都返回NodeList对象都属于伪数组。可以使用Array.prototype.slice.call(fakeArray)将数组转化为真正的Array对象。
 
-```
+```javascript
 function log(){
-      var args = Array.prototype.slice.call(arguments);  
-//为了使用unshift数组方法，将argument转化为真正的数组
+      var args = Array.prototype.slice.call(arguments);
+//为了使用unshift数组方法，将arguments转化为真正的数组
       args.unshift('(app)');
       console.log.apply(console, args);
 };
@@ -223,6 +253,8 @@ function log(){
 > caller是返回一个对函数的引用，该函数调用了当前函数；
 
 > callee是返回正在被执行的function函数，也就是所指定的function对象的正文。
+
+注意：严格模式下 arguments.callee 与 Function.caller 均被禁用，新代码不建议使用。
 
 ### 7、请描述一下cookies，sessionStorage和localStorage的区别
 
@@ -236,7 +268,7 @@ web storage和cookie的区别
 
 ### 8、手写数组快速排序
 
-> 关于快排算法的详细说明，可以参考阮一峰老师的文章快速排序
+> 关于快排算法的详细说明，可以参考阮一峰老师的文章[快速排序（QuickSort）的JavaScript实现](https://www.ruanyifeng.com/blog/2011/04/quicksort_in_javascript.html)。
 
 > “快速排序”的思想很简单，整个排序过程只需要三步：
 
@@ -246,7 +278,7 @@ web storage和cookie的区别
 
 ### 9、统计字符串”aaaabbbccccddfgh”中字母个数或统计最多字母数。
 
-```
+```javascript
 var str = "aaaabbbccccddfgh";
 var obj  = {};
 for(var i=0;i<str.length;i++){
@@ -260,13 +292,13 @@ for(var i=0;i<str.length;i++){
     }
 }
 for(key in obj){
-    document.write(obj[key].value +'='+obj[key].count+' '); // a=4  b=3  c=4  d=2  f=1  g=1  h=1 
+    document.write(obj[key].value +'='+obj[key].count+' '); // a=4  b=3  c=4  d=2  f=1  g=1  h=1
 }
 ```
 
 ### 10、写一个function，清除字符串前后的空格。（兼容所有浏览器）
 
-```
+```javascript
 function trim(str) {
     if (str && typeof str === "string") {
         return str.replace(/(^\s*)|(\s*)$/g,""); //去除前后空白符
@@ -278,9 +310,9 @@ function trim(str) {
 
 ### 1、一次完整的HTTP事务是怎样的一个过程？
 
-基本流程：
+基本流程（各层细节见[计算机网络基础](computer_network_foundation.md)）：
 
-```
+```text
 a. 域名解析
 
 b. 发起TCP的3次握手
@@ -292,9 +324,11 @@ d. 服务器端响应http请求，浏览器得到html代码
 e. 浏览器解析html代码，并请求html代码中的资源
 
 f. 浏览器对页面进行渲染呈现给用户
+```
 
-2、对前端工程师这个职位你是怎么样理解的？
+### 2、对前端工程师这个职位你是怎么样理解的？
 
+```text
 a. 前端是最贴近用户的程序员，前端的能力就是能让产品从 90分进化到 100 分，甚至更好
 
 b. 参与项目，快速高质量完成实现效果图，精确到1px；
@@ -340,13 +374,11 @@ f. 针对服务器的优化、拥抱最新前端技术。
 
 ajax的get和post方法：
 
-只要是浏览器的get请求，浏览器都会使用缓存，对于同一地址的请求，服务器会发送304状态码到浏览器，浏览器就会使用缓存中的数据
-
-post的请求每次都会被执行，浏览器不会缓存
+GET 请求可以被浏览器缓存（需响应头允许，如 Cache-Control/ETag/Last-Modified），命中缓存时服务器返回304状态码，浏览器使用缓存中的数据；POST 请求默认不会被缓存，每次都会被执行。
 
 9、使用Gzip压缩
 
-10、使用CDN(内容分发网络
+10、使用CDN（内容分发网络）
 
 ## 五、数据库调优
 
@@ -356,7 +388,7 @@ post的请求每次都会被执行，浏览器不会缓存
 
 ### 2、数据库端架构设计优化：
 
-通过读写分离调整对数据库的写操作，通过垂直拆分以及水平拆分(分库分表)来解决数据库端连接池瓶颈等问题。
+通过读写分离分担读压力，通过垂直拆分以及水平拆分(分库分表)来解决数据库端连接池瓶颈等问题。
 
 ### 3、连接池调优
 
@@ -368,7 +400,7 @@ post的请求每次都会被执行，浏览器不会缓存
 
 选型考虑
 
-如果数据量小，并且不会频繁地增长又清空（这会导致频繁地垃圾回收），那么可以选择本地缓存。具体的话，如果需要一些策略的支持（比如缓存满的逐出策略），可以考虑Ehcache；如不需要，可以考虑HashMap；如需要考虑多线程并发的场景，可以考虑ConcurentHashMap。
+如果数据量小，并且不会频繁地增长又清空（这会导致频繁地垃圾回收），那么可以选择本地缓存。具体的话，如果需要一些策略的支持（比如缓存满的逐出策略），可以考虑Ehcache；如不需要，可以考虑HashMap；如需要考虑多线程并发的场景，可以考虑ConcurrentHashMap。
 
 缓存是否会满，缓存满了怎么办？
 
@@ -390,20 +422,20 @@ post的请求每次都会被执行，浏览器不会缓存
 
 一种做法，是额外开辟线程，这里可以采用额外开辟一个线程或者使用线程池的做法，在IO线程（处理请求响应）之外的线程来处理相应的任务，在IO线程中让response先返回。
 
-如果异步线程处理的任务设计的数据量非常巨大，那么可以引入阻塞队列BlockingQueue作进一步的优化。具体做法是让一批异步线程不断地往阻塞队列里扔数据，然后额外起一个处理线程，循环批量从队列里拿预设大小的一批数据，来进行批处理（比如发一个批量的远程服务请求），这样进一步提高了性能。
+如果异步线程处理的任务涉及的数据量非常巨大，那么可以引入阻塞队列BlockingQueue作进一步的优化。具体做法是让一批异步线程不断地往阻塞队列里扔数据，然后额外起一个处理线程，循环批量从队列里拿预设大小的一批数据，来进行批处理（比如发一个批量的远程服务请求），这样进一步提高了性能。
 
 另一种做法，是使用消息队列（MQ）中间件服务，MQ天生就是异步的。
 
-## 八、性能调优总结：
+## 八、性能调优总结
 
-大型网站的性能瓶颈大部分瓶颈都在数据库端，所以性能调优总是沿着如何减少对后端的压力来操作，数据库端的瓶颈经常会造成应用端的雪崩(比如：sql查询过长，长事务)等，所以需要及时解决后端性能。
+大型网站的性能瓶颈大部分瓶颈都在数据库端，所以性能调优总是沿着如何减少对后端的压力来操作，数据库端的瓶颈经常会造成应用端的雪崩(比如：sql查询时间过长，长事务)等，所以需要及时解决后端性能。
 
 1.通过读写分离、垂直拆分、水平拆分降低对数据库后端的压力。
 
 2.通过优化sql语句，索引等，缩短对sql的查询时间。
 
-2.通过缓存以及CDN来解决对图片、文件等的读操作，避免对数据库产生压力。
+3.通过缓存以及CDN来解决对图片、文件等的读操作，避免对数据库产生压力。
 
-3.通过对web端的优化，js、css等压缩，提高大文件读取时间，尽量依赖CDN。
+4.通过对web端的优化，js、css等压缩，缩短大文件加载时间，尽量依赖CDN。
 
-4.还有一个重点就是监控：对JVM、线程、sql查询时间等健康指标就行及时监控，通过监控及时发现瓶颈，及时优化。
+5.还有一个重点就是监控：对JVM、线程、sql查询时间等健康指标进行及时监控，通过监控及时发现瓶颈，及时优化。

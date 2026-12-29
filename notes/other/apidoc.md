@@ -8,20 +8,23 @@
 
 ## 2、安装 apidoc
 
-```
+```bash
 npm install apidoc -g
 ```
 
 ## 3、将 npm bin 目录，写入环境变量
 
-```
+```bash
 echo -e "export PATH=$(npm prefix -g)/bin:$PATH" >> ~/.bashrc && source ~/.bashrc
 ```
 
-## 4、在项目目录创建 apidoc.api
+## 4、在项目目录创建 apidoc.json
 
+```bash
+cat apidoc.json
 ```
-cat apidoc.json 
+
+```json
 {
   "name": "libvirtapi",
   "version": "1.0.0",
@@ -33,7 +36,7 @@ cat apidoc.json
 
 ## 5、请求方法后面写上注释
 
-```
+```python
 def get(self, scene=None, cluster=None, path=None):
     """
     @api {get} /daovoid_api/{scene}/{cluster}/{resource} 请求资源列表
@@ -48,7 +51,7 @@ def get(self, scene=None, cluster=None, path=None):
     {
         "inventories": [
             {
-                "cluster": "http://192.168.0.244:8080",
+                "cluster": "http://CLUSTER_HOST:8080",
                 "createDate": "Jan 9, 2020 3:21:11 PM",
                 "description": "this is a vm",
                 "id": "1a72c328acfe4d5f86d630c1832b085c",
@@ -75,6 +78,6 @@ def get(self, scene=None, cluster=None, path=None):
 
 ## 6、在项目目录执行以下命令，生成文档
 
-```
+```bash
 apidoc -i ./ -o apidoc
 ```

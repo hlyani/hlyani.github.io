@@ -2,43 +2,43 @@
 
 ## 网络地址、主机记录与证书
 
-```
+```bash
 ip addr add 192.168.1.100/24 dev eth0
 ip addr del 192.168.1.100/24 dev eth0
 ```
 
-```
+```bash
 ssh-keygen -R 192.168.1.100
 ```
 
-```
-echo "root:123" | chpasswd
+```bash
+echo "root:<新密码>" | chpasswd
 ```
 
-```
+```bash
 kubectl completion bash
 ```
 
 证书有效期和远端证书的查询命令见[查看证书是否过期](#查看证书是否过期)。
 
-```
+```bash
 pgrep -a python
 ps -efww|grep python
 ```
 
-```
+```bash
 ss -tunl
 netstat -ntlp
 ```
 
-```
-base64 -d /hl/ca.base64 > /hl/ca.crt
-cat /hl/token|tr -d '\n'  > token1
+```bash
+base64 -d ./ca.base64 > ./ca.crt
+cat ./token|tr -d '\n' > token1
 ```
 
 ## 操作技巧
 
-```
+```text
 # 清空文件
 > access.log
 
@@ -63,7 +63,7 @@ date +%s
 
 # 删除乱码文件
 $ ls  -i
-138957 a.txt  138959 T.txt  132395 ڹ��.txt
+138957 a.txt  138959 T.txt  132395 ڹۿ۾.txt
 
 $ find . -inum 132395 -exec rm {} \;
 
@@ -76,13 +76,13 @@ wget -r -nd -np --accept=pdf http://fast.dpdk.org/doc/pdf-guides/
 wget -r -np -nH -R index.html http://url/including/files/you/want/to/download/
 	-r 遍历所有子目录
 	-np 不到上一层子目录去
-	-nH 不要讲文件保存到主机名文件
+	-nH 不要将文件保存到主机名目录
 	-R index.html 不下载index.html文件
-	
+
 # 开机启动
 1.
 /etc/rc.local
-chmod +xxx /etc/rc.local
+chmod +x /etc/rc.local
 
 2.
 # Crontab 可以使用 @reboot 来执行主机启动之后的命令。
@@ -108,115 +108,115 @@ WantedBy=default.target
 
 #### 1、安装
 
-```
+```bash
 apt-get -y install pigz
 ```
 
 #### 2、压缩
 
-```
+```bash
 tar cvf - 目录名 | pigz -9 -p 24 > file.tgz
 #pigz：用法-9是压缩比率比较大，-p是指定cpu的核数。
-tar cvf - /opt/hadoop-2.7.3.tar.gz | pigz -9 -p 4 >hadoop-2.7.3.tgz
+tar cvf - /opt/hadoop-2.7.3 | pigz -9 -p 4 > hadoop-2.7.3.tgz
 ```
 
 #### 3、解压
 
-```
+```bash
 pigz -d file.tgz
-tar -xf file
-#tar -xf --format=posix file
+tar -xf file.tar
+# 也可以直接用 tar 解 gzip 归档：tar -xzf file.tgz
 ```
 
 ### sed
 
 #### 1、ip地址匹配替换
 
-```
+```bash
 sed -i "s/presenter_server_ip=[0-9.]*/presenter_server_ip=${presenter_connect_ip}/g" ${cur_path}/presenterserver/${app_name}/config/config.conf
 ```
 
 #### 2、多段替换
 
-```
+```bash
 sed -i -e "s#apk -U#sed -i 's+https://dl-cdn.alpinelinux.org+${NGINX}/alpine+g' /etc/apk/repositories \&\& apk -U#g" \
     -e "s#https://github.com/aquasecurity/trivy/releases/download#${NGINX}/kymoc_build/trivy#g" Dockerfile.dapper
 ```
 
 #### 3、匹配行前插入
 
-```
-sed -i '/# Usage:/i\\\cp -rf kymoc /usr/local/bin/kymoc' test
+```bash
+sed -i '/# Usage:/i\cp -rf kymoc /usr/local/bin/kymoc' test
 ```
 
 #### 4、匹配行后追加
 
-```
+```bash
 sed -i '/# Usage:/a\INSTALL_KYMOC_SKIP_DOWNLOAD=true' test
 ```
 
 #### 5、最后一行后添加
 
-```
-sed  '$ahello'  1.txt
+```bash
+sed '$ahello' 1.txt
 ```
 
 #### 6、最后一行前插入
 
-```
-sed '$ihello'  1.txt
+```bash
+sed '$ihello' 1.txt
 ```
 
 #### 7、删除文中行
 
-```
-sed  '4d'  1.txt    #删除第四行
+```bash
+sed '4d' 1.txt    #删除第四行
 ```
 
 #### 8、删除匹配行
 
-```
-sed  '/123/d'   1.txt   #删除匹配123的行
+```bash
+sed '/123/d' 1.txt   #删除匹配123的行
 ```
 
 #### 9、删除空行
 
-```
-sed  '/^$/d'    1.txt    #删除空行
+```bash
+sed '/^$/d' 1.txt    #删除空行
 ```
 
 #### 10、获取磁盘大小
 
-```
+```bash
 lsblk -ndb -o SIZE /dev/sda
 blockdev --getsize64 /dev/sda
 ```
 
 #### 11、shell 编译成二进制
 
-```
- apt install -y shc gcc
- shc -f a.sh
- gcc -static a.sh.x.c
+```bash
+apt install -y shc gcc
+shc -f a.sh
+gcc -static a.sh.x.c
 ```
 
 #### 12、sshpass
 
-```
+```bash
 apk add openssh sshpass
-sshpass -p qwe ssh -l root 192.168.0.33 "cat /etc/hosts"
+sshpass -p '<密码>' ssh -l root 192.0.2.33 "cat /etc/hosts"
 ```
 
 #### 13、gcc 打包静态库，去除静态库中符号、调试和debug信息
 
-```
+```bash
 gcc hello.c -o hello -static
 strip hello
 ```
 
 #### 14、每三小时执行一次定时任务
 
-```
+```text
 crontab -l
 crontab -e
 0 */3 * * * docker restart samba
@@ -228,14 +228,14 @@ crontab -e
 
 ### 别名
 
-```
+```bash
 alias aming='pwd'
 unalias aming
 ```
 
 ### ";","&&","||"
 
-```
+```text
 使用 ”;” 时，不管command1是否执行成功都会执行command2；
 
 使用 “&&” 时，只有command1执行成功后，command2才会执行，否则command2不执行；
@@ -289,11 +289,11 @@ unalias aming
 
 10. **/proc/ksyms**
 
-    核心符号表。
+    核心符号表（旧内核接口，2.6 起由 /proc/kallsyms 取代）。
 
 11. **/proc/loadavg**
 
-    系统“平均负载”； 3个没有意义的指示器指出系统当前的工作量。
+    系统“平均负载”，前 3 个数值分别是 1、5、15 分钟的平均负载。
 
 12. **/proc/meminfo**
 
@@ -349,19 +349,19 @@ unalias aming
 
 #### 1、-A 显示匹配到的字符串所在的行及其后n行，after
 
-```
+```bash
 grep -A 2 "core id" /proc/cpuinfo
 ```
 
 #### 2、-B 显示匹配到的字符串所在的行及其前n行，before
 
-```
+```bash
 grep -B 2 "core id" /proc/cpuinfo
 ```
 
 #### 3、-C 显示匹配到的字符串所在的行及其前后n行，context
 
-```
+```bash
 grep -C 2 "core id" /proc/cpuinfo
 ```
 
@@ -392,7 +392,17 @@ tar -czf - yolov3.om | split -b 100M - yolov3.om_
 
 ### 修改用户名、密码
 
+推荐用专用命令修改，避免手改 `/etc/passwd`、`/etc/shadow` 出错：
+
+```bash
+hostnamectl set-hostname 新主机名
+usermod -l 新用户名 旧用户名
+passwd 新用户名
 ```
+
+手动方式（需同步修改相关文件）：
+
+```text
 vim /etc/hostname
 vim /etc/hosts
 
@@ -404,7 +414,7 @@ passwd {your_name}
 
 ### linux快捷键
 
-```
+```text
 ctrl + a  光标跳到行首
 ctrl + e  光标跳到行尾
 ctrl + b  光标左移一个字母
@@ -424,13 +434,13 @@ esc + b   往左跳一个单词
 
 #### 1、安装
 
-```
+```bash
 yum -y install iperf3
 ```
 
-#### 2、Server执行(192.168.21.2)
+#### 2、Server执行(192.0.2.2)
 
-> 持续测试1个小时，每10秒打印一次输出结果   
+> 每10秒打印一次输出结果
 >
 > -J 以Json格式输出测试结果
 >
@@ -441,15 +451,17 @@ yum -y install iperf3
 > --sctp 使用SCTP
 >
 > 缺省iperf3使用上传模式：Client负责发送数据，Server负责接收；如果需要测试下载速度，则在Client侧使用-R参数即可
+>
+> 测试时长由 Client 侧 `-t` 控制（如 `-t 3600` 持续 1 小时），Server 侧 `-t` 不生效
 
-```
-iperf3 -s -p 5201 -i 10 -t 3600
+```bash
+iperf3 -s -p 5201 -i 10
 ```
 
 #### 3、Client执行
 
-```
-iperf3 -c 192.168.21.2 -p 5201
+```bash
+iperf3 -c 192.0.2.2 -p 5201 -t 3600
 ```
 
 ### Python 环境切换
@@ -458,24 +470,31 @@ iperf3 -c 192.168.21.2 -p 5201
 
 ### 永久修改 DNS
 
-```
+```bash
 vim /etc/systemd/resolved.conf
+```
+
+```ini
 [Resolve]
 DNS=119.29.29.29
+```
 
+```bash
 systemctl restart systemd-resolved
 ```
 
 ### 内核模块自动加载
 
-```
+```bash
 echo "test" > /etc/modules-load.d/test.conf
 cp test.ko /lib/modules/4.19.37-rt19/kernel/
+# 更新模块依赖关系
+depmod -a 4.19.37-rt19
 ```
 
 ### 缺少stdio.h头文件
 
-```
+```bash
 apt install -y build-essential
 ```
 
@@ -483,12 +502,10 @@ apt install -y build-essential
 
 > -g gdb 调试
 
-```
+```bash
 gcc server.c -g -o server -lpthread
 gdb ./server
 ```
-
-
 
 ### 获取当前时间
 
@@ -498,7 +515,7 @@ date '+%Y%m%d%H%M%S'
 
 ### tmux
 
-```
+```text
 tmux ls
 tmux attach -t 0
 
@@ -510,9 +527,9 @@ Ctrl+b s
 tmux split-window
 Ctrl+b "
 # 垂直拆分
-"tmux split-window -h
+tmux split-window -h
 Ctrl+b %
-#切换窗口 
+#切换窗口
 Ctrl+b 上下左右
 # 关闭窗口
 Ctrl+b x
@@ -522,25 +539,25 @@ Ctrl+b z
 
 ### shell set
 
-```
-set -o errexit/set -e
+```bash
+set -o errexit   # 等价 set -e
 ```
 
 >  脚本在遇到任何非零退出状态的命令时立即退出。有助于快速检测到错误，并且能够避免严重的错误导致脚本继续执行下去。
 
-```
-set -o nounset/set -u
+```bash
+set -o nounset   # 等价 set -u
 ```
 
 > 脚本在使用未设置的变量时立即退出。
 
-```
+```bash
 set -o pipefail
 ```
 
-> 使整个管道命令的退出状态与其中的最后一个命令的退出状态保持一致。
+> 管道中任一命令失败（非零退出）时，整个管道返回非零退出状态；默认只取最后一个命令的退出状态。
 
-```
+```bash
 set -o noglob
 ```
 
@@ -548,68 +565,68 @@ set -o noglob
 
 ### 卸载硬盘
 
-遇到 `target is busy`，先检查 [U 盘与挂载点占用](linux_u.md)。例子中的 `/hl` 需要替换为实际挂载点。退出占用目录并正常停止写入后执行 `umount /hl`，用 `findmnt --mountpoint /hl` 复查。
+遇到 `target is busy`，先检查 [U 盘与挂载点占用](linux_u.md)。例子中的 `/mnt/data` 需要替换为实际挂载点。退出占用目录并正常停止写入后执行 `umount /mnt/data`，用 `findmnt --mountpoint /mnt/data` 复查。
 
 ### 指定目录压缩，并删除源文件
 
-```
+```bash
 tar --remove-files -zcf dist/aaa-${arch}.tar.gz -C bbb/ .
 ```
 
 ### curl
 
-```
-curl -LO http://xx.tar --progress-bar
+```bash
+curl -LO https://example.com/file.tar --progress-bar
 ```
 
 ### bzip2
 
-```
-docker save aaa:v1.0.0 aaa_v1.0.0_image_arm64.tar  
-bzip2 -z aaa_v1.0.0_image_arm64.tar.bz2
+```bash
+docker save -o aaa_v1.0.0_image_arm64.tar aaa:v1.0.0
+bzip2 -z aaa_v1.0.0_image_arm64.tar
 
 ls aaa_v1.0.0_image_arm64.tar.bz2|xargs bzip2 -cd|docker load
 ```
 
 ### 获取窗口大小
 
-```
+```bash
 stty size
 ```
 
 ### jq
 
-```
+```bash
 wget https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
 ```
 
-```
+```bash
 chmod +x jq-linux-amd64
 mv jq-linux-amd64 /usr/bin/jq
 ```
 
-```
+```bash
 # 仅格式化 JSON 时，也可以用 Python
 python3 -m json.tool data.json
 ```
 
 ### 查看端口
 
-```
+```bash
 ss -tuln
 ```
 
-```
+```bash
 iptables -t nat -L -n -v
 ```
 
-```
+```bash
 netstat -tuln
 ```
 
 ### 查看证书是否过期
 
-```
+```bash
 openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
 ```
 
@@ -617,19 +634,19 @@ openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
 >
 > `notAfter` 表示证书的过期时间。
 
-```
+```bash
 openssl s_client -connect your-domain.com:443 -servername your-domain.com </dev/null 2>/dev/null | openssl x509 -noout -dates
 ```
 
 ### 进程 ID 及其启动命令
 
-```
+```bash
 pgrep -a python
 ```
 
 > `-a` 参数会显示完整的命令行。
 
-```
+```bash
 ps -efww
 ```
 
@@ -641,7 +658,7 @@ ps -efww
 >
 > `-w`：宽格式显示，确保显示完整的命令行。
 
-```
+```text
 UID         PID   PPID  C STIME TTY          TIME CMD
 root          1      0  0 08:00 ?        00:00:01 /sbin/init
 user      12345      1  0 08:01 ?        00:00:05 python3 my_script.py --arg1 value1
@@ -664,13 +681,13 @@ user      67890  12345  1 08:02 ?        00:00:10 python3 another_script.py
 >
 > `CMD`：启动命令及其参数。
 
-```
+```bash
 htop
 ```
 
 > 在界面中按 `F4`，然后输入 `python`，即可筛选出与 Python 相关的进程
 
-```
+```bash
 top -c
 ```
 
@@ -678,7 +695,7 @@ top -c
 
 ### sublime 替换重复行
 
-```
+```text
 Ctrl+H
 
 ^(.+)$[\r\n](^\1$[\r\n]{0, 1})+
@@ -688,7 +705,7 @@ Ctrl+H
 
 ### 清理内存缓存
 
-```
+```bash
 sync
 echo 3 > /proc/sys/vm/drop_caches
 ```
@@ -703,7 +720,7 @@ echo 3 > /proc/sys/vm/drop_caches
 
 ### nohup
 
-```
+```bash
 local cmd="docker exec -t kubeasz ezctl add-node ${CLUSTER} ${ip}"
 local log="/tmp/add-node.log"
 
@@ -716,46 +733,51 @@ tail -n +1 -f $log
 
 > LF 或 CRLF
 
-```
+```bash
 dos2unix filename
 ```
 
 ### kill
 
-```
+```bash
 kill -HUP $(pgrep -f gunicorn)
 kill -USR2 1
 pkill -f gunicorn
 kill -9 $(pgrep python)
 ```
 
+gunicorn 钩子与重载时机见 [Flask 路由、模板与请求处理](../python/flask.md)。
+
 ### base64
 
-```
+```bash
+# OpenSSL 3.0 起 rsautl 已弃用，可改用 openssl pkeyutl -encrypt -pubin -inkey public.pem
 echo -n 'qwe'|base64 -w0|openssl rsautl -encrypt -pubin -inkey public.pem|base64 -w0
 ```
 
 ### Linux系统启动过程
 
 > Linux系统的启动过程：内核引导、运行init、系统初始化、建立终端、用户登录系统
+>
+> 以下为传统 SysV init 的流程；systemd 发行版用 target 取代运行级别。
 
 #### 1、内核引导
 
 > 当计算机打开电源后，首先是BIOS开机自检，按照BIOS中设置的设备的启动设备（通常是硬盘）来启动。操作系统接管软件后，首先读入/boot目录下的内核文件。
 
-```
+```text
 操作系统 -> /boot
 ```
 
 #### 2、运行 init
 
-> init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inintab。
+> init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inittab。
 
-```
+```text
 操作系统 -> /boot -> init进程
 ```
 
-#### 运行级别
+#### 3、运行级别
 
 > 许多程序需要开机启动。windows叫做“服务”（service）在linux叫做“守护进程”（daemon）。
 >
@@ -765,7 +787,7 @@ echo -n 'qwe'|base64 -w0|openssl rsautl -encrypt -pubin -inkey public.pem|base64
 >
 > linux允许为不同的场合，分配不同的开机启动程序，这叫做“运行级别”（runlevel）。也就是，启动时根据“运行级别”，确定要运行哪些程序。
 
-```
+```text
 操作系统 -> /boot -> init进程 -> 运行级别
 ```
 
@@ -779,27 +801,27 @@ linux系统有7个运行级别（runlevel）：
 * 运行级别5：x11控制台，登录后进入图形GUI模式
 * 运行级别6：系统正常关闭并重启，默认运行级别不能设为6，否则不能正常启动
 
-#### 3、系统初始化
+#### 4、系统初始化
 
-> 在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的终于脚本。
+> 在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的重要脚本。
 >
 > 它主要完成的工作有：激活交换分区，检查磁盘，加载硬件模块以及其它一些需要优先执行的任务。
 
-```
+```text
 15:5:wait:/etc/rc.d/rc 5
 ```
 
-> 这一行表示以5为参数运行/etc/rc.d/rc,/etc/rc.d/rc是一个shell脚本，它接受5作为参数，去执行/etc/rc.d/rc5.d/目录下的所有的rc启动脚本，/etc/rc.d/rc5.d/目录中的这些启动脚本实际上都是一些连接文件，而不是真正的rc启动脚本，真正的rc启动脚本实际上都是放在/etc/rc.d/init.d/目录下。而这些rc启动搅拌有着类似的用法，它们接受start、stop、restart、status等参数。
+> 这一行表示以5为参数运行/etc/rc.d/rc,/etc/rc.d/rc是一个shell脚本，它接受5作为参数，去执行/etc/rc.d/rc5.d/目录下的所有的rc启动脚本，/etc/rc.d/rc5.d/目录中的这些启动脚本实际上都是一些连接文件，而不是真正的rc启动脚本，真正的rc启动脚本实际上都是放在/etc/rc.d/init.d/目录下。而这些rc启动脚本有着类似的用法，它们接受start、stop、restart、status等参数。
 
-```
+```text
 操作系统 -> /boot -> init进程 -> 运行级别 ->/etc/init.d
 ```
 
-#### 4、建立终端
+#### 5、建立终端
 
 > rc执行完毕后，返回init。这时基本系统环境已经设置好了，各种守护进程也已经启动了。init接下来会打开6个终端，以便用户登录系统。
 
-#### 5、用户登录系统
+#### 6、用户登录系统
 
 > 一般来说，用户的登录方式有三种：
 
@@ -809,18 +831,28 @@ linux系统有7个运行级别（runlevel）：
 
 （3）图形界面登录
 
-```
+```text
 操作系统 -> /boot -> init进程 -> 运行级别 -> /etc/init.d -> 用户登录
 ```
 
-#### 6、图形模式与文字模式的切换方式
+#### 7、图形模式与文字模式的切换方式
 
+```bash
+# systemd 发行版
+systemctl isolate multi-user.target    # 文字模式
+systemctl isolate graphical.target     # 图形模式
+
+# 传统 SysV init
+init 3    # 文字模式
+init 5    # 图形模式
 ```
+
+```text
 操作系统 -> /boot -> init进程 -> 运行级别 -> /etc/init.d -> 用户登录 -> Login shell
 ```
 
-#### 7、Linux 关机
+#### 8、Linux 关机
 
-```
+```text
 正确的关机流程为：sync > shutdown > reboot > halt
 ```

@@ -3,7 +3,7 @@
 构建前用 `rpm --eval '%{_topdir}'` 确认工作目录。产物可用 `rpm -qpl 文件.rpm` 检查文件清单，用 `rpm -qpR 文件.rpm` 核对依赖，再在干净环境中试装。
 
 ## 1、编写程序，首先将实现python源代码,包括如下目录和文件：
-```
+```text
 Filebackup-1.0.0
 ├── Filebackup
 │   ├── backup.py
@@ -17,9 +17,12 @@ Filebackup-1.0.0
 └── setup.py
 ```
 ## 2、查看setup.py文件内容
-```
-cat setup.py
 
+```bash
+cat setup.py
+```
+
+```python
 from setuptools import setup, find_packages
 
 setup(name='Filebackup',  
@@ -36,14 +39,17 @@ setup(name='Filebackup',
        },) 
 ```
 ## 3、将文件打包：
-```
+```bash
 tar -zcvf Filebackup-1.0.0.tar.gz Filebackup-1.0.0
 ```
 
 ## 4、创建systemd service文件
-```
-cat Filebackup.service 
 
+```bash
+cat Filebackup.service
+```
+
+```ini
 [Unit]
 Description=File backup and synchronize application
 After=network-online.target docker.service
@@ -61,15 +67,18 @@ RestartSec=42s
 WantedBy=multi-user.target
 ```
 ## 5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：
-```
+```bash
 yum install -y rpm-build
 yum install -y rpmdevtools pcre-devel gcc make
 rpmdev-setuptree
 
-此时会生成rpmbuild目录
+# 此时会在用户家目录生成 rpmbuild 目录
 ```
 ## 6、编写*.spec文件：
-```
+
+> 该 spec 由 consul-template 的 spec 改写而来，changelog 仍保留模板原记录，实际打包时应替换为自己的记录。
+
+```text
 %define _unpackaged_files_terminate_build 0
 %if 0%{?_version:1}
 %define         _verstr      %{_version}
@@ -80,7 +89,7 @@ rpmdev-setuptree
 Name:           Filebackup
 Version:        %{_verstr}
 Release:        1%{?dist}
-Summary:        consul-template watches a series of templates on the file system, writing new changes when Consul is updated. It runs until an interrupt is received unless the -once flag is specified.
+Summary:        File backup and synchronize application for gitlab, redmine and wiki
 
 Group:          System Environment/Daemons
 License:        MPLv2.0
@@ -98,7 +107,7 @@ Requires:       systemd
 Requires(pre): docker
 
 %description
-Filebackup is a service that bakcup remove and sync gitlab,wiki and redmine data files.
+Filebackup is a service that backup remove and sync gitlab,wiki and redmine data files.
 
 %prep
 %setup -q
@@ -171,7 +180,7 @@ rm -rf %{buildroot}
 - Created new spec file to build Filebackup for rhel7
 ```
 ## 7、将文件放入rpmbuild打包目录：
-```
+```text
 [root@leon ~]# tree rpmbuild/
 rpmbuild/
 ├── BUILD
@@ -196,13 +205,13 @@ rpmbuild/
 └── SRPMS
 ```
 ## 8、进入SPECS目录，并执行打包命令：
-```
+```bash
 cd /root/rpmbuild/SPECS
 rpmbuild -bb Filebackup.spec
-执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。
+# 执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。
 ```
 ## 9、其他specs文件
-```
+```text
 [root@delta SPECS]# cat grafana.spec
 %global debug_package   %{nil}
 
@@ -319,7 +328,7 @@ exit 0
 * Wed May 23 2018 hl <helei@tmp.com> 5.1.3-5
 - Bump 5.1.3-4
 ```
-```
+```text
 [root@delta SPECS]# cat openstack-kolla.spec 
 %global milestone .0rc1
 %{!?upstream_version: %global upstream_version %{version}%{?milestone}}
@@ -402,7 +411,7 @@ rm -fr %{buildroot}%{_datadir}/kolla/etc_examples
 * Thu Mar 01 2018 RDO <dev@lists.rdoproject.org> 6.0.0-0.1.0rc1
 - Update to 6.0.0.0rc1
 ```
-```
+```text
 [root@delta SPECS]# cat deltaclient.spec 
 %define 	userpath /etc/deltaclient
 %define 	binpath /usr/bin
@@ -446,7 +455,7 @@ cp  %{name}-%{version}/bin/*   $RPM_BUILD_ROOT%{binpath}
 * Tue May 8  2018 hl <helei@tmp.com> -1.0.0
 - init
 ```
-```
+```text
 %define    	userpath /usr/share/
 
 Name:		tmp
@@ -486,7 +495,7 @@ rm -rf $RPM_BUILD_DIR/%{name}-%{version}
 
 %changelog
 ```
-```
+```text
 Name:           deltaclient
 Version:        1.1.1.0
 Release:        1%{?dist}

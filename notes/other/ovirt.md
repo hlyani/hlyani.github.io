@@ -4,23 +4,23 @@
 
 ## 一、介绍
 
-> oVirt是一个开源服务，是部署在操作系统（CentOS、Red Hat Enterprise Linux）上的桌面虚拟化平台。
+> oVirt 是一个开源的服务器虚拟化管理平台（Red Hat Virtualization 的上游社区项目），部署在操作系统（CentOS、Red Hat Enterprise Linux）之上。
 
 ### 1、oVirt-engine
 
-> 虚拟机允许你配置你的网络，存储，节点还有镜像，虚拟机也提供了命令行工具ovirt-engine-cli和很实用的API（ovirt-engine-api），包含了python包装器，这个wrapper可以允许开发者整合功能到第三方的shell脚本中管理。
+> Engine 允许你配置网络、存储、节点还有镜像，也提供了命令行工具 ovirt-engine-cli 和很实用的 API（ovirt-engine-api），包含 python 包装器，这个 wrapper 可以允许开发者整合功能到第三方的 shell 脚本中管理。
 
 ### 2、VDSM
 
-> 这个虚拟桌面和服务管理守护进程运行在oVirt的管理节点上，允许oVirt远程的部署，开始，停止monitor端的机器。
+> 虚拟桌面与服务器管理守护进程（Virtual Desktop and Server Manager）运行在各虚拟化主机（节点）上，允许 oVirt Engine 远程部署、启动、停止和监控主机上的虚拟机。
 
 ### 3、oVirt-node
 
-> 虚拟节点仅是一个运行在虚拟机上的操作系统，他也可以把一个标准发行版的linux转换成一个节点，这个节点可以通过 ovirt-engine管理，通过VDSM和其他依赖安装。
+> oVirt Node 是安装在物理服务器上的精简操作系统镜像，专门用作虚拟化主机；也可以给标准发行版的 Linux 安装 VDSM 和其他依赖，把它转换成一个节点，通过 ovirt-engine 管理。
 
 ### 4、dwh and reports
 
-> 对于ovirt-engine，报告和数据仓库的这个组件是可选择的，并且是分别分装和开发的。
+> 对于ovirt-engine，报告和数据仓库的这个组件是可选择的，并且是分别封装和开发的。
 
 ### 5、基本概念
 
@@ -42,7 +42,7 @@
 
 * 快照：快照是指某一个时间点虚拟机操作系统的所有内容的一个状态。快照有很多用途，比如在升级虚拟机或者修改虚拟机内容的时候，可以建立一个快照，当升级完系统出问题的时候，可以用快照恢复到之前的状态。
 
-* 用户类型：系统支持不同级别的管理员和用户权限。系统管理员管理物力资源，比如数据中心，主机，存储资源等。是系统管理员建立的虚拟机池和虚拟机，用户具有访问这些虚拟机的能力。
+* 用户类型：系统支持不同级别的管理员和用户权限。系统管理员管理物理资源，比如数据中心，主机，存储资源等。是系统管理员建立的虚拟机池和虚拟机，用户具有访问这些虚拟机的能力。
 
 * 事件和监控：报警，警告和其它关于系统的通知可以帮助系统管理员更好的了解整个系统的性能和资源的状态。
 
@@ -63,7 +63,7 @@
 
 ### 1、安装ovirt-engine相关软件
 
-```
+```bash
 yum -y install http://resources.ovirt.org/pub/yum-repo/ovirt-release43.rpm
 yum -y update
 yum -y install nfs-utils ovirt-engine
@@ -71,7 +71,7 @@ yum -y install nfs-utils ovirt-engine
 
 ### 2、配置ovirt-engine
 
-```
+```bash
 engine-setup
 ```
 
@@ -79,34 +79,42 @@ engine-setup
 
 > 在浏览器输入地址，https://your-manager-fqdn/ovirt-engine，第一次登陆用户名admin。
 
-```
-# vim /etc/ovirt-engine/engine.conf.d/99-custom-sso-setup.conf
-SSO_ALTERNATE_ENGINE_FQDNS="alias1.example.com alias2.example.com"
+登录用户名为 admin@internal，访问地址如 http://myovirt:80/ovirt-engine 或 https://myovirt:443/ovirt-engine。需要别名访问时配置备用 FQDN：
 
-admin@internal
-http://myovirt:80/ovirt-engine
-https://myovirt:443/ovirt-engine
+```bash
+vim /etc/ovirt-engine/engine.conf.d/99-custom-sso-setup.conf
+```
+
+```text
+SSO_ALTERNATE_ENGINE_FQDNS="alias1.example.com alias2.example.com"
 ```
 
 ### 4、添加存储
 
-```
+```bash
 systemctl start rpcbind
 systemctl enable rpcbind
 
 mkdir /iso /data /import_export
-chown -R vdsm:kvm /iso 
+chown -R vdsm:kvm /iso
 chown -R vdsm:kvm /data
 chown -R vdsm:kvm /import_export
+```
 
-在exports中添加相关内容
+在 exports 中添加相关内容（anonuid/anongid 36 对应 vdsm:kvm）：
+
+```bash
 vim /etc/exports
 vim /etc/exports.d/ovirt-engine-iso-domain.exports
+```
 
+```text
 /iso            *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
 /data           *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
 /import_export  *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
+```
 
+```bash
 systemctl restart rpcbind
 systemctl restart nfs
 
@@ -117,13 +125,13 @@ service ovirt-engine restart
 
 ### 5、上传iso镜像
 
-```
+```bash
 engine-iso-uploader -i iso upload /root/cirros-0.3.4-x86_64-disk.iso
 ```
 
 ### 6、查看ovirt-engine日志
 
-```
+```bash
 tailf /var/log/ovirt-engine/engine.log
 ```
 
@@ -135,12 +143,13 @@ tailf /var/log/ovirt-engine/engine.log
 
 ### 8、使用virsh list
 
-```
+```bash
 virsh list
+```
 
-vdsm@ovirt
-shibboleth
+virsh 连接 qemu:///system 时使用 SASL 认证，用户名 vdsm@ovirt，密码为安装时生成的默认值（见 [oVirt 运维](ovirt_admin.md) 的 NAT 网络一节）。
 
+```bash
 hosted-engine --help
 ```
 
@@ -148,40 +157,43 @@ hosted-engine --help
 
 ### （一）、使用rpm方式编译
 
-```
+```bash
 wget http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
-//axel -n 4 http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
+
+# axel -n 4 http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
+
 rpm -i ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
+
 vim ~/rpmbuild/SPECS/ovirt-engine.spec
- 
+
 rpm -ql ovirt-engine |grep jar
- 
+
 yum -y install rpm-build
- 
-rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //根据 spec 文件同时构建二进制 RPM 和源代码 RPM 
- 
-//rpm -U
+
+# 根据 spec 文件同时构建二进制 RPM 和源代码 RPM
+rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec
 ```
 
 > Building locales requires more than 10240 available file descriptors, currently 1024
 
-```
+```bash
 ulimit -n 10240
 ```
 
 > [ERROR] OutOfMemoryError: Increase heap size or lower gwt.jjs.maxThreads
 
-```
+```bash
 cd /root/rpmbuild/SOURCES
 
 tar -zxvf ovirt-engine-4.1.4.2.tar.gz
 
 vim frontend/webadmin/modules/pom.xml
+```
 
-<gwt.jvmArgs>-Xms8g -Xmx8g -XX:MaxDirectMemorySize=4096m</gwt.jvmArgs>  //Two JVM options are often used to tune JVM heap size: -Xmx for maximum heap size, and -Xms for initial heap size.
+修改 pom.xml 中的 GWT 编译参数（-Xmx 为最大堆，-Xms 为初始堆）：
+
+```xml
+<gwt.jvmArgs>-Xms8g -Xmx8g -XX:MaxDirectMemorySize=4096m</gwt.jvmArgs>
 
 <gwt-plugin.extraJvmArgs>
   -Dgwt.jjs.permutationWorkerFactory=com.google.gwt.dev.ThreadedPermutationWorkerFactory \
@@ -192,12 +204,15 @@ vim frontend/webadmin/modules/pom.xml
   -Djava.util.logging.config.class=org.ovirt.engine.ui.gwtextension.JavaLoggingConfig \
   ${gwt.jvmArgs}
 </gwt-plugin.extraJvmArgs>
+```
 
+```bash
 rm -rf ovirt-engine-4.1.4.2.tar.gz
 
 tar -zcvf ovirt-engine-4.1.4.2.tar.gz *
 
-rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //重新编译 
+# 重新编译
+rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec
 ```
 
 ### （二）、搭建环境并使用build方式编译
@@ -206,13 +221,13 @@ rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //重新编译
 
 ##### 1、安装snapshot库
 
-```
+```bash
 yum -y install http://resources.ovirt.org/pub/yum-repo/ovirt-release42.rpm
 ```
 
 ##### 2、安装编译依赖包
 
-```
+```bash
 yum -y install mailcap openssl m2crypto python-psycopg2 python-cheetah python-daemon libxml2-python unzip ovirt-host-deploy ovirt-setup-lib git maven postgresql-server java-1.8.0-openjdk-devel wget python-pip
 ```
 
@@ -220,21 +235,21 @@ yum -y install mailcap openssl m2crypto python-psycopg2 python-cheetah python-da
 
 使用“alternatives”命令验证javac是否已经指向已安装的Jdk1.8路径。
 
-```
+```bash
 alternatives --display javac
 ```
 
 如果javac没有指向正确的目录，那么可以使用以下命令进行设置。
 
-```
+```bash
 alternatives --set javac /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.141-1.b16.el7_3.x86_64/bin/javac
 ```
 
-##### 4.检查 maven
+##### 4、检查 maven
 
 验证Maven的环境变量已经设置成功
 
-```
+```bash
 mvn -version
 ```
 
@@ -244,7 +259,7 @@ Maven 设置
 
 将下列内容拷贝到配置settings文件中。
 
-```
+```bash
 cat > ~/.m2/settings.xml <<"EOT"
 
 <settings xmlns="http://maven.apache.org/POM/4.0.0"
@@ -274,14 +289,14 @@ EOT
 
 在环境变量中设置以上需要的环境变量方法为:在用户的家目录中将以下环境变量添加到/etc/profile文件中。
 
-```
+```bash
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.151-1.b12.el7_4.x86_64/
 export JBOSS_HOME=/usr/share/jboss-as
 ```
 
 #### 二、安装JBoss AS
 
-```
+```bash
 cd /usr/share
 wget http://download.jboss.org/jbossas/7.1/jboss-as-7.1.1.Final/jboss-as-7.1.1.Final.tar.gz
 tar -zxvf jboss-as-7.1.1.Final.tar.gz --no-same-owner
@@ -291,7 +306,7 @@ su - -c 'chmod -R 777 /usr/share/jboss-as'
 
 校验是否安装成功
 
-```
+```bash
 /usr/share/jboss-as/bin/standalone.sh
 ```
 
@@ -299,45 +314,37 @@ su - -c 'chmod -R 777 /usr/share/jboss-as'
 
 TroubleShooting
 
-##### 1.下面是一些有用的JAVA_OPTS的设置，可以添加到standalone.conf脚本中：
+##### 1、下面是一些有用的JAVA_OPTS的设置，可以添加到standalone.conf脚本中：
 
-```
-· -Xmx512m - maximum Java heap size of 512m
+- `-Xmx512m`：最大 Java 堆 512m
+- `-Xdebug`：开启调试
 
-· -Xdebug - include debugging
-```
+##### 2、在运行时添加-b 0.0.0.0用于绑定所有的IP
 
-##### 2.在运行时添加-b 0.0.0.0用于绑定所有的IP
+##### 3、确定8080或者8009端口未被占用。其他可能需要的端口号有:8443/8083/1090/4457
 
-##### 3.确定8080或者8009端口未被占用。其他可能需要的端口号有:8443/8083/1090/4457
+##### 4、JBoss会绑定主机名称，确认该主机名称已经被添加到/etc/hosts文件中。
 
-##### 4.JBoss会绑定主机名称，确认该主机名称已经被添加到/etc/hosts目录下。
+##### 5、如果部署后的文件并不是最新的代码，可以使用下面的语句移除已经先部署的代码。
 
-##### 5.如果部署后的文件并不是最新的代码，可以使用下面的语句移除已经先部署的代码。
+```bash
+cd $JBOSS_HOME/standalone
 
-```
-# > cd $JBOSS_HOME/standalone
+rm -rf deployments/engine.ear
+rm -rf deployments/engine.ear.deployed
+rm -rf tmp
+# 仅在开发环境执行
+rm -rf data
 
-# > rm -rf deployments/engine.ear 
-
-# > rm -rf deployments/engine.ear.deployed 
-
-# > rm -rf tmp
-
-# > rm -rf data (should be done only in development environment)    
-
-# > # Change the JBOSS_HOME environment variable to the new location
-
-# > su - -c 'chmod -R 777 /usr/share/jboss-as'
-
-# > # Change the Jboss home in ~/.m2/settings.xml file to point to the new location
+# 如更换了 JBOSS_HOME，同步修改环境变量、目录权限和 ~/.m2/settings.xml
+su - -c 'chmod -R 777 /usr/share/jboss-as'
 ```
 
 #### 三、安装PostgreSQL
 
 初始化数据库
 
-```
+```bash
 service postgresql initdb
 chkconfig postgresql on
 service postgresql restart
@@ -346,11 +353,11 @@ service postgresql restart
 
 修改数据库连接
 
-```
+```bash
 vim /var/lib/pgsql/data/pg_hba.conf
 ```
 
-```
+```text
 默认：
 # TYPE  DATABASE    USER        CIDR-ADDRESS          METHOD
 # "local" is for Unix domain socket connections only
@@ -372,17 +379,17 @@ host    all         all         ::1/128               password
 
 重启：
 
-```
+```bash
 service postgresql restart
 ```
 
 创建数据库
 
-```
+```bash
 su - postgres -c "psql -d template1 -c \"create user engine password 'engine';\""
 ```
 
-```
+```bash
 # CREATE ROLE
 
 su - postgres -c "psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""
@@ -394,65 +401,68 @@ su - postgres -c "psql -d template1 -c \"create database engine owner engine tem
 
 1. **获取源码**
 
-```
-git clone git://gerrit.ovirt.org/ovirt-engine
+```bash
+git clone https://gerrit.ovirt.org/ovirt-engine
 ```
 编译（必须在ovirt-engine目录下）
 
-```
+```bash
 make install-dev PREFIX="$HOME/ovirt-engine"
 ```
 
-#### 五、Setup安装（切换至普通用户模式
+#### 五、Setup安装（切换至普通用户模式）
 
-```
-HOME/ovirt-engine/bin/engine-setup
+```bash
+$HOME/ovirt-engine/bin/engine-setup
 ```
 
 #### 六、启动服务（切换至普通用户模式）
 
-```
-HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
+```bash
+$HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
 ```
 
 #### 七、修改代码后
 
 重新安装： 
 
-```
-make install-dev PREFIX="$HOME/ovirt-engine" 
+```bash
+make install-dev PREFIX="$HOME/ovirt-engine"
 ```
 
 重新编译： 
 
-```
-make clean install-dev PREFIX="$HOME/ovirt-engine" 
+```bash
+make clean install-dev PREFIX="$HOME/ovirt-engine"
 ```
 
 重新编译指定模块： 
 
-```
-make clean install-dev PREFIX=$HOME/ovirt-engine \ 
-EXTRA_BUILD_FLAGS="-pl org.ovirt.engine.core:webadmin" 
+```bash
+make clean install-dev PREFIX=$HOME/ovirt-engine \
+EXTRA_BUILD_FLAGS="-pl org.ovirt.engine.core:webadmin"
 ```
 
 
 GWT调试模式：
 
-```
-make install-dev PREFIX="$HOME/ovirt-engine" 
-make gwt-debug DEBUG_MODULE=<module> 
-While <module> is webadmin or userportal-gwtp. 
+```bash
+make install-dev PREFIX="$HOME/ovirt-engine"
+make gwt-debug DEBUG_MODULE=<module>
 ```
 
-#### (三)、编译开发
+其中 <module> 为 webadmin 或 userportal-gwtp。
 
-### 添加ovirt42源
+### （三）、编译开发
 
-```
+#### 添加ovirt42源
+
+```bash
 yum install http://resources.ovirt.org/pub/yum-repo/ovirt-release42.rpm
 touch /etc/yum.repos.d/ovirt-snapshots.repo
+```
 
+```text
 [ovirt-snapshots]
 name=local
 baseurl=http://resources.ovirt.org/pub/ovirt-master-snapshot/rpm/el$releasever
@@ -468,51 +478,54 @@ gpgcheck=0
 priority=10
 ```
 
-### 安装第三方包
+#### 安装第三方包
 
-```
+```bash
 yum -y install git java-devel maven openssl postgresql-server \
      m2crypto python-psycopg2 python-cheetah python-daemon libxml2-python \
      unzip pyflakes python-pep8 python-docker-py mailcap python-jinja2 \
      python-dateutil bind-utils
 ```
 
-### WildFly 8.2 for oVirt 3.6+ development
+#### WildFly 8.2 for oVirt 3.6+ development
 
-```
+```bash
 yum -y install ovirt-engine-wildfly ovirt-engine-wildfly-overlay
 ```
 
-### JBoss 7.1.1 for backporting changes to oVirt 3.5
+#### JBoss 7.1.1 for backporting changes to oVirt 3.5
 
-```
+```bash
 yum -y install ovirt-engine-jboss-as
 ```
 
-### 安装ovirt包
+#### 安装ovirt包
 
-```
+```bash
 yum install ovirt-host-deploy ovirt-setup-lib ovirt-js-dependencies
 ```
 
-### Make sure openjdk is the java preferred:
+#### Make sure openjdk is the java preferred:
 
-```
+```bash
 alternatives --config java
 alternatives --config javac
 ```
 
-### 数据库配置
+#### 数据库配置
 
-```
-#postgresql-setup -D /data/psql initdb
+```bash
+# postgresql-setup -D /data/psql initdb
 postgresql-setup initdb
 
 vim /var/lib/pgsql/data/pg_hba.conf
-...
-host    all             all             192.168.21.0/24            trust
-...
+```
 
+```text
+host    all             all             192.0.2.0/24            trust
+```
+
+```bash
 systemctl restart postgresql.service
 systemctl enable postgresql.service
 
@@ -520,31 +533,33 @@ su - postgres -c "psql -d template1 -c \"create user engine password 'engine';\"
 su - postgres -c "psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""
 ```
 
-### 编译
+#### 编译
 
-```
+```bash
 mkdir -p "$HOME"
 cd "$HOME"
-git clone git://gerrit.ovirt.org/ovirt-engine
+git clone https://gerrit.ovirt.org/ovirt-engine
 
 cd ovirt-engine
 make install-dev PREFIX="$HOME/ovirt-engine"
+```
 
-If WildFly 8.2 should be used, then it's required to manually setup ovirt-engine-wildfly-overlay using following command:
+如果要用 WildFly 8.2，需要手动配置 ovirt-engine-wildfly-overlay：
 
-echo "ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${ENGINE_JAVA_MODULEPATH}"" \
+```bash
+echo 'ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${ENGINE_JAVA_MODULEPATH}"' \
   > $PREFIX/etc/ovirt-engine/engine.conf.d/20-setup-jboss-overlay.conf
 ```
 
-### 运行
+#### 运行
 
-```
+```bash
 $HOME/ovirt-engine/bin/engine-setup
 ```
 
-### ovirt运行起来过后，开启ovirt-engine服务
+#### ovirt运行起来过后，开启ovirt-engine服务
 
-```
+```bash
 $HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
 ```
 
@@ -552,13 +567,13 @@ $HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py star
 
 ### 1、ovirt_top_logo.png
 
-```
+```text
 /usr/share/ovirt-engine/branding/ovirt.brand/images/ovirt_top_logo.png
 ```
 
 ### 2、/usr/share/ovirt-engine/branding/ovirt.brand/welcome_page.template
 
-```
+```html
 <script>
     //document.location = "webadmin/?locale={userLocale}";
     document.location = "webadmin/?locale=zh_CN";
@@ -567,7 +582,7 @@ $HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py star
 
 ### 3、vim backend/manager/modules/welcome/src/main/webapp/WEB-INF/ovirt-engine.jsp
 
-```
+```text
 <html class="obrand_background" style="display:none">
 
 //document.write('<span class="version-text"><fmt:message key="obrand.welcome.version"><fmt:param value="${requestScope[\'version\']}" /> </fmt:message></span>')
@@ -575,31 +590,25 @@ $HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py star
 
 ### 4、common.css
 
-```
-.obrand_loginPageLogoImage {
-    /background-image: url(images/ovirt_top_right_logo.png);/
-```
-
+```css
 .obrand_loginPageLogoImage {
     /*background-image: url(images/ovirt_top_right_logo.png);*/
+}
+```
 
 ### 5、branding/ovirt.brand/external_resources.properties
 
-```
-//注释所有
-```
+将该文件中的条目全部注释掉。
 
 ### 6、vim messages_zh_CN.properties
 
-```
-oVirt -> tmpCloud
-```
+把文案中的 oVirt 替换为 tmpCloud。
 
 ## 六、add license
 
 >  本地开发环境打包，打包结果如enginesso.war文件夹，将目录下所有文件拷贝至服务器engine部署目录，例如/usr/share/ovirt-engine/engine.ear/enginesso.war/，然后重启服务即可 
 
-```
+```java
 org.ovirt.engine.core.sso.servlets.InteractiveAuthServlet
 
 /**
@@ -657,6 +666,6 @@ org.ovirt.engine.core.sso.servlets.InteractiveAuthServlet
             }
 ```
 
-## 运维
+## 七、运维
 
 [Hosted Engine、身份集成、Cinder、备份与恢复](ovirt_admin.md)

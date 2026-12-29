@@ -6,7 +6,7 @@
 
 ### 1、安装
 
-```
+```bash
 curl -sfL https://get.k3s.io | sh -
 
 cat /var/lib/rancher/k3s/server/node-token
@@ -25,33 +25,32 @@ curl -sfL https://get.k3s.io | K3S_URL=https://myserver:6443 K3S_TOKEN=XXX sh -
 > curl -sfL http://rancher-mirror.cnrancher.com/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn K3S_URL=https://myserver:6443 K3S_TOKEN=mynodetoken sh -
 > ```
 
-### 2、 k3s 安装配置 helm
+### 2、k3s 安装配置 helm
 
-```
+```bash
 curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
 
 cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
-或
+# 或不复制文件，改用环境变量
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 
 helm ls
 helm repo add aliyuncs https://apphub.aliyuncs.com
 helm repo add bitnami https://charts.bitnami.com/bitnami
-
-# vim /root/.config/helm
 ```
 
 ### 3、修改k3s使用本地仓库
 
-```
+```bash
 vim /etc/hosts
-192.168.0.242 local.com
+# <REGISTRY_IP> local.com
 
-scp -r 192.168.0.242:/etc/docker/certs.d/local.com /etc/docker/certs.d/
+scp -r <REGISTRY_IP>:/etc/docker/certs.d/local.com /etc/docker/certs.d/
 ```
 
-```
-vim /etc/rancher/k3s/registries.yaml
+`/etc/rancher/k3s/registries.yaml`：
+
+```yaml
 mirrors:
   local.com:
     endpoint:
@@ -59,8 +58,8 @@ mirrors:
 configs:
   "local.com":
     auth:
-      username: admin
-      password: qwe
+      username: <REGISTRY_USER>
+      password: <REGISTRY_PASSWORD>
     tls:
       cert_file: /etc/docker/certs.d/local.com/local.com.cert
       key_file: /etc/docker/certs.d/local.com/local.com.key
@@ -89,7 +88,7 @@ configs:
 
 ### 1、下载 install 脚本
 
-```
+```bash
 curl -sfL https://get.k3s.io -o install.sh
 ```
 
@@ -99,33 +98,32 @@ curl -sfL https://get.k3s.io -o install.sh
 
 ### 3、server 安装
 
-```
+> `--docker` 为旧版选项（需预装 Docker），新版 k3s 已弃用，默认使用内置 containerd。
+
+```bash
 vim install.sh
-...
+# 在脚本中设置：
 INSTALL_K3S_SKIP_DOWNLOAD=true
 INSTALL_K3S_EXEC="--docker"
 cp k3s /usr/local/bin/
 mkdir -p /var/lib/rancher/k3s/agent/images/
 cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
-...
 ```
 
-```
+```bash
 ./install.sh
 ```
 
 ### 4、agent 安装
 
-```
-从 server 获取 token
-
+```bash
+# 从 server 获取 token
 cat /var/lib/rancher/k3s/server/node-token
-<K3S_NODE_TOKEN>
 ```
 
-```
+```bash
 vim install.sh
-...
+# 在脚本中设置：
 export K3S_URL="https://node1:6443"
 export K3S_TOKEN="${K3S_TOKEN:?请设置节点令牌}"
 INSTALL_K3S_SKIP_DOWNLOAD=true
@@ -133,10 +131,9 @@ INSTALL_K3S_EXEC="--docker"
 cp k3s /usr/local/bin/
 mkdir -p /var/lib/rancher/k3s/agent/images/
 cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
-...
 ```
 
-```
+```bash
 ./install.sh
 ```
 
@@ -144,7 +141,7 @@ cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
 
 ### 1、k3s 二进制文件启动
 
-```
+```bash
 k3s server &
 # Kubeconfig is written to /etc/rancher/k3s/k3s.yaml
 k3s kubectl get node
@@ -160,7 +157,7 @@ k3s agent --server https://myserver:6443 --token ${NODE_TOKEN}
 >
 > ctr: containerd 本身的 CLI 工具
 
-```
+```bash
 k3s kubectl get nodes
 k3s kubectl get all -A
 
@@ -176,19 +173,19 @@ ctr c ls
 ctr image import busybox.tar
 
 # 镜像标记tag
-ctr -n k8s.io i tag hub.dream.io/hello:latest hub.dream.io/hello:second
+ctr -n k8s.io i tag registry.example.com/hello:latest registry.example.com/hello:second
 
 # 删除镜像
-ctr -n k8s.io i rm hub.dream.io/hello:latest
+ctr -n k8s.io i rm registry.example.com/hello:latest
 
 # 拉取镜像
-ctr -n k8s.io i pull -k hub.dream.io/hello:latest
+ctr -n k8s.io i pull -k registry.example.com/hello:latest
 
 # 推送镜像
-ctr -n k8s.io i push -k hub.dream.io/hello:latest
+ctr -n k8s.io i push -k registry.example.com/hello:latest
 
 # 导出镜像
-ctr -n k8s.io i export hello.tar hub.dream.io/hello:latest
+ctr -n k8s.io i export hello.tar registry.example.com/hello:latest
 
 # 导入镜像
 ctr -n k8s.io i import hello.tar 
@@ -204,10 +201,11 @@ ctr c
     --mount type=bind,src=/etc,dst=/host-etc,options=rbind:rw \
     --mount type=bind,src=/root/.kube,dst=/root/.kube,options=rbind:rw \
     $image sysreport bash /sysreport/run.sh
-  1. --null-io: 将容器内标准输出重定向到/dev/null
-  2. --net-host: 主机网络
-  3. -d: 当task执行后就进行下一步shell命令,如没有选项,则会等待用户输入,并定向到容器内
-  
+```
+
+参数说明：`--null-io` 将容器内标准输出重定向到 /dev/null；`--net-host` 使用主机网络；`-d` 在 task 启动后立即返回 shell，不加则等待并接入容器输入输出。
+
+```bash
 # K3s worker 节点的角色默认为none
 kubectl label node ${node} node-role.kubernetes.io/worker=worker
 ```
@@ -216,31 +214,33 @@ kubectl label node ${node} node-role.kubernetes.io/worker=worker
 
 ### 1、ctr 访问 k3s crictl 资源
 
-```
+```bash
 ctr -a "/run/k3s/containerd/containerd.sock" -namespace k8s.io i ls
 ```
 
-#### 2、使用 kubectl / helm 从外部访问集群
+### 2、使用 kubectl / helm 从外部访问集群
 
 > 将 /etc/rancher/k3s/k3s.yaml 复制到集群外部的计算机上的~/.kube/config。然后用 K3s 服务器的 IP 或名称替换 "localhost"。
 
-```
+```bash
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 kubectl get pods --all-namespaces
 helm ls --all-namespaces
 ```
 
-```
+```bash
 kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get pods --all-namespaces
 helm --kubeconfig /etc/rancher/k3s/k3s.yaml ls --all-namespaces
 ```
 
 ### 3、curl 请求 kubernetes api
 
-```
+> 1.24 起不再自动为 ServiceAccount 生成 token Secret，可用 `kubectl create token <serviceaccount>` 获取短期令牌。
+
+```bash
 kubectl get secrets
 kubectl describe secrets default-token-l28jq
-curl --insecure https://192.168.163.121:6443/api --header "Authorization: bearer $token"
+curl --insecure https://<K3S_SERVER_IP>:6443/api --header "Authorization: bearer $token"
 ```
 
 ### 4、k3s-killall.sh
@@ -257,47 +257,56 @@ curl --insecure https://192.168.163.121:6443/api --header "Authorization: bearer
 
 #### 1）k3s
 
-```
+```bash
 cat >> /etc/rancher/k3s/registries.yaml <<EOF
 mirrors:
-  "192.168.0.10:3000":
+  "<REGISTRY_IP>:3000":
     endpoint:
-      - "http://192.168.0.10:3000"
+      - "http://<REGISTRY_IP>:3000"
 EOF
 systemctl restart k3s
+```
 
+生成的 containerd 配置（containerd 1.x 格式）：
+
+```text
 cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
 ...
 [plugins.cri.registry.mirrors]
 
-[plugins.cri.registry.mirrors."192.168.0.10:3000"]
-  endpoint = ["http://192.168.0.10:3000"]
+[plugins.cri.registry.mirrors."<REGISTRY_IP>:3000"]
+  endpoint = ["http://<REGISTRY_IP>:3000"]
 
-[plugins.cri.registry.mirrors."rancher.ksd.top:5000"]
-  endpoint = ["192.168.0.10:3000"]
+[plugins.cri.registry.mirrors."registry.example.com:5000"]
+  endpoint = ["http://<REGISTRY_IP>:3000"]
 ...
 ```
 
 #### 2)、docker
 
-```
-cat /etc/docker/daemon.json
+```json
 {
- "insecure-registries":  ["192.168.0.90:3000"]
+ "insecure-registries":  ["<REGISTRY_IP>:3000"]
 }
 ```
 
 #### 3)、containerd
 
-```
-containerd config default > /etc/containerd/config.toml 
+> 以下为 containerd 1.x 的配置格式；2.x 配置结构不同，mirrors 写法已弃用，可改用 `/etc/containerd/certs.d`  hosts 配置。
 
-cat /etc/containerd/config.toml 
+```bash
+containerd config default > /etc/containerd/config.toml 
+```
+
+```toml
+# /etc/containerd/config.toml
 [plugins.cri.registry.mirrors]
 
-[plugins.cri.registry.mirrors."192.168.0.10:3000"]
-  endpoint = ["http://192.168.0.10:3000"]
+[plugins.cri.registry.mirrors."<REGISTRY_IP>:3000"]
+  endpoint = ["http://<REGISTRY_IP>:3000"]
+```
 
+```bash
 systemctl restart containerd.service
 ```
 
@@ -307,7 +316,7 @@ systemctl restart containerd.service
 
 ### 1、创建100年有效期CA证书
 
-```
+```bash
 mkdir -p /var/lib/rancher/k3s/server/tls
 cd /var/lib/rancher/k3s/server/tls
 openssl genrsa -out client-ca.key 2048
@@ -324,16 +333,19 @@ openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -ou
 >
 > 直接安装k3s
 
-```
+```bash
 curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL=v1.21  sh -
 ```
 
 ### 3、查看证书有效期
 
-```
+```bash
 cd /var/lib/rancher/k3s/server/tls
 
 for i in `ls /var/lib/rancher/k3s/server/tls/*.crt`; do echo $i; openssl x509 -enddate -noout -in $i; done
+```
+
+```text
 /var/lib/rancher/k3s/server/tls/client-admin.crt
 notAfter=Apr  7 02:50:31 2023 GMT
 /var/lib/rancher/k3s/server/tls/client-auth-proxy.crt
@@ -360,8 +372,11 @@ notAfter=Mar 14 02:49:24 2122 GMT
 notAfter=Apr  7 02:50:31 2023 GMT
 ```
 
-```
+```bash
 kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -text | grep Not
+```
+
+```text
             Not Before: Apr  7 02:49:24 2022 GMT
             Not After : Apr  7 02:50:31 2023 GMT
 ```
@@ -372,9 +387,12 @@ kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | b
 
 > 将服务器时间调整为50年后
 
-```
+```bash
 ~# timedatectl set-ntp no
 ~# date -s 20720407
+```
+
+```text
 Thu Apr  7 00:00:00 CST 2072
 ~# date
 Thu Apr  7 00:00:00 CST 2072
@@ -382,15 +400,17 @@ Thu Apr  7 00:00:00 CST 2072
 
 > 重启k3s，触发证书轮换
 
-```
+```bash
 service k3s restart
 ```
 
 > 证书轮换后，再次 查询证书的有效期
 
-```
+```bash
 for i in `ls /var/lib/rancher/k3s/server/tls/*.crt`; do echo $i; openssl x509 -enddate -noout -in $i; done
+```
 
+```text
 /var/lib/rancher/k3s/server/tls/client-admin.crt
 notAfter=Apr  6 16:00:41 2073 GMT
 /var/lib/rancher/k3s/server/tls/client-auth-proxy.crt
@@ -417,14 +437,20 @@ notAfter=Mar 14 02:49:24 2122 GMT
 notAfter=Apr  6 16:00:41 2073 GMT
 ```
 
-```
+```bash
 kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -text | grep Not
+```
+
+```text
             Not Before: Apr  7 02:49:24 2022 GMT
             Not After : Apr  6 16:01:11 2073 GMT
 ```
 
-```
+```bash
 kubectl get nodes
+```
+
+```text
 NAME    STATUS   ROLES                  AGE   VERSION
 dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 ```
@@ -441,7 +467,9 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 
 >"Failed to run kubelet" err="failed to run Kubelet: misconfiguration: kubelet cgroup driver: \"cgroupfs\" is different from docker cgroup driver: \"systemd\""
 
-```
+推荐把两者统一为 systemd（kubelet 配置 `cgroupDriver: systemd`）。下面是当时把 Docker 改回 cgroupfs 以匹配 kubelet 的记录：
+
+```bash
 vim /etc/systemd/system/docker.service.d/docker-options.conf
 ...
 --exec-opt native.cgroupdriver=cgroupfs
@@ -450,8 +478,7 @@ vim /etc/systemd/system/docker.service.d/docker-options.conf
 
 或
 
-```
-vim /etc/docker/daemon.json 
+```json
 {
     "exec-opts": ["native.cgroupdriver=cgroupfs"]
 }

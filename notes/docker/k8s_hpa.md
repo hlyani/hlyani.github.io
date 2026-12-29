@@ -10,11 +10,11 @@ https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
 
 ### 1、扩缩比例算法
 
-```
+```text
 期望副本数 = ceil[当前副本数 * (当前指标 / 期望指标)]
 ```
 
-```
+```text
 currentUtilization = metricsTotal * 100 / requestedTotal
 
 usageRatio = currentUtilization / targetUtilization
@@ -24,7 +24,7 @@ if (1 - tolerance) <= usageRatio <= (1 + tolerance): keep current replica amount
 newReplicas = ceil(currentReplicas * usageRatio)
 ```
 
-```
+```text
 当前指标 = sum(所有 Pod 当前指标值) / Pod 数  # 当前指标或平均指标
 ```
 
@@ -50,8 +50,9 @@ newReplicas = ceil(currentReplicas * usageRatio)
  支持的目标类型：
 
 - `Utilization`：按百分比表示的指标利用率（默认目标为 Pod 请求的百分比）。
-- `Value`：指标的绝对值（例如，500m 表示 0.5 CPU 核心）。
 - `AverageValue`：所有 Pod 指标的平均值（例如，每个 Pod 的平均内存使用量）。
+
+`Value`（绝对值）目标用于 Pods、Object、External 类型的指标，资源指标不支持。
 
 ### 5、多指标联合策略
 
@@ -63,19 +64,17 @@ HPA 支持定义多个指标，并根据所有指标计算出最终的扩缩容�
 
 **联合规则**：
 
-- 如果多个指标有不同的扩缩容建议值
-  - **扩容**时会选择 **Pod 数量最多的值**。这是因为扩容是为了确保工作负载不会超载并保持服务的可用性。max
-  - **缩容**时会选择 **Pod 数量最少的值**。但必须满足 **`minReplicas`** 限制，确保副本数不会小于最小值。这是为了避免 Pod 数量过少，导致服务不稳定。min
-  - 为保证服务的可用性，**扩容优先于缩容**。
+- 对每个指标分别计算期望副本数，最终取其中的**最大值**（max）。
+- 因此只要有一个指标建议扩容就会扩容；只有**所有指标**都建议更少的副本时才会缩容，且不低于 `minReplicas`。
 
-### 6、kube-controller 中配置
+### 6、kube-controller-manager 参数
 
-```YAML
+```yaml
 spec:
   containers:
   - command:
     - kube-controller-manager
-    - --horizontal-pod-autoscaler-sync-period=15
+    - --horizontal-pod-autoscaler-sync-period=15s
       # HPA 的同步间隔时间（单位：秒）。
       # 表示 HPA 控制器多长时间检查一次指标并决定是否调整 Pod 数量。
       # 默认值为 15 秒，这里显式设置为 15。
@@ -83,28 +82,28 @@ spec:
       # HPA 的容差范围（默认值：0.1，即 10%）。
       # 当当前指标值与目标值的比率在 (1 ± 容差范围) 内（如 0.9 到 1.1）时，HPA 不会触发扩缩容。
       # 只有超出此范围时才会触发扩缩容操作。
-    - --horizontal-pod-autoscaler-initial-readiness-delay=30
+    - --horizontal-pod-autoscaler-initial-readiness-delay=30s
       # 初始化延迟时间（单位：秒）。
       # 在 Pod 创建时，HPA 会等待这么长时间后才检查 Pod 的就绪状态。
       # 避免刚启动的 Pod 被误判为负载不足或负载过高。
       # 默认值为 30 秒。
-    - --horizontal-pod-autoscaler-cpu-initialization-period=300
+    - --horizontal-pod-autoscaler-cpu-initialization-period=300s
       # CPU 初始化周期（单位：秒）。
       # 在 Pod 创建后的指定时间内，HPA 会忽略 CPU 使用率指标，以防止初始化期间的波动影响扩缩容决策。
       # 默认值为 300 秒（5 分钟）。
-    - --horizontal-pod-autoscaler-downscale-stabilization=300
+    - --horizontal-pod-autoscaler-downscale-stabilization=300s
       # 缩容稳定化时间（单位：秒）。
       # 表示在决定缩容之前，HPA 会等待指定时间，以确保指标值持续下降而不是短期波动。
       # 默认值为 300 秒（5 分钟），避免频繁缩容导致的不稳定。
 ```
 
-## 三、keda
+## 二、KEDA
 
 https://keda.sh/docs/2.16/
 
 ### 1、示例
 
-```
+```bash
 kubectl apply -f -<<EOF
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
@@ -114,30 +113,26 @@ metadata:
 spec:
   scaleTargetRef: # 必选，通常是 Deployment、StatefulSet、ReplicaSet、Job
     name: hpa-test
-  pollingInterval: 30  # 每隔 30 秒检查一次触发条件，默认 30s，可设置范围为 1-3600 秒
-  cooldownPeriod: 300  # 扩缩容后冷却时间，单位为秒，默认 300s，可设置范围为 1-3600 秒
+  pollingInterval: 30  # 每隔 30 秒检查一次触发条件，默认 30s
+  cooldownPeriod: 300  # 最后一个触发器失活后缩回 0 前的等待时间，单位秒，默认 300s
   minReplicaCount: 1   # 最小副本数
   maxReplicaCount: 10  # 最大副本数
-  idleReplicaCount: 1 # 在无负载情况下缩容至的副本数, 默认未启用
+  idleReplicaCount: 0  # 无负载时缩容到的副本数；受 HPA 限制仅支持 0 且须小于 minReplicaCount，默认不启用
   triggers: # 定义多个触发器来控制扩缩容逻辑
     - type: cpu
+      metricType: Utilization
       metadata:
-        value: "60" # CPU 使用率阈值，单位百分比
+        value: "60" # CPU 使用率阈值，单位百分比（相对 requests）
     - type: prometheus
       metadata:
         # 必选
         serverAddress: http://prometheus.monitoring.svc.cluster.local:9090 # Prometheus 服务器的地址。
-        query: sum(rate(nginx_ingress_controller_requests[1m])) # Prometheus 查询表达式，用于获取扩缩容指标值。
-        threshold: "50" # 触发扩容的指标阈值。
+        query: sum(rate(nginx_ingress_controller_requests[1m])) # Prometheus 查询表达式，须返回单个值。
+        threshold: "50" # 目标值，HPA 按 当前值/目标值 调整副本数。
         # 可选
-        activationThreshold: "10" # 缩容触发的指标下限（避免缩容到最小副本）。
-        metricName: custom_requests_metric # 自定义指标名称。默认会使用 Prometheus 查询返回的名称。
-        aggregationType: "Sum" # 指定聚合类型（如 Average、Sum、Max），默认是 Average。
-        queryOffset: "1m" # 设置 Prometheus 查询偏移时间。
-        mode: "Value" # 触发模式，支持 Value（直接数值对比）或 Rate（增量变化率）。
-        scalingBehavior: "ScaleUpOnly" # 配置扩容行为，如 ScaleUpOnly 或 ScaleDownOnly。
-        step: "30s" # Prometheus 查询时间步长
-        disableScaleToZero: "true" # 禁止缩容到 0 副本
+        activationThreshold: "10" # 激活阈值：低于该值视为无负载（配合缩容到 0），默认 0。
+        ignoreNullValues: "true" # 默认 true，忽略 Prometheus 返回的空值；设为 false 时空值报错。
+        unsafeSsl: "false" # 默认 false；自签证书场景可跳过证书校验。
   advanced: # 扩缩容行为高级配置
     horizontalPodAutoscalerConfig:
       behavior:
@@ -151,7 +146,7 @@ spec:
         scaleDown:
           stabilizationWindowSeconds: 60 # 缩容的稳定时间窗口（秒），避免频繁缩容。
           selectPolicy: Min # 缩容策略选择
-          policies: # 定义扩容策略及其步数规则。
+          policies: # 定义缩容策略及其步数规则。
             - type: Pods # 按副本数量缩容
               value: 2 # 每次缩容最多减少 2 个副本
               periodSeconds: 60 # 检查周期（秒）
@@ -161,18 +156,29 @@ spec:
 EOF
 ```
 
+> 注意：`fallback` 不支持 CPU/内存 scaler 及 `Value` 类型指标；`idleReplicaCount` 仅支持 0。prometheus 触发器的可用参数以 [KEDA 文档](https://keda.sh/docs/2.16/scalers/prometheus/) 为准（如 `namespace`、`customHeaders`、`queryParameters`）。
+
 ### 2、部署
 
-```
-git clone -b master --depth 1 http://gitlab.hpc.sugon.com/ai/ske-chart.git
+内部 Chart 仓库方式（地址按现场替换）：
+
+```bash
+git clone -b master --depth 1 <内部CHART仓库地址>/ske-chart.git
 helm install -n ske keda ske-chart/keda
+```
+
+也可使用官方 Chart：
+
+```bash
+helm repo add kedacore https://kedacore.github.io/charts
+helm install keda kedacore/keda -n keda --create-namespace
 ```
 
 ### 3、自动扩缩容
 
 #### 1.主要参数解释
 
-```
+```text
 1. 最小实例数
 spec.minReplicaCount
 2. 最大实例数
@@ -181,10 +187,10 @@ spec.maxReplicaCount
 advanced.horizontalPodAutoscalerConfig.behavior.scaleUp.stabilizationWindowSeconds
 4. 缩容生效时长
 advanced.horizontalPodAutoscalerConfig.behavior.scaleDown.stabilizationWindowSeconds
-5. 缩容触发值
-spec.triggers.type.activationThreshold
-6. 扩容触发值
-spec.triggers.type.threshold
+5. 激活阈值（低于则视为无负载）
+spec.triggers[].metadata.activationThreshold
+6. 扩缩目标值
+spec.triggers[].metadata.threshold
 
 特别注意： k8s 默认有10%的容差，设置扩缩容指标时序需考虑
   - --horizontal-pod-autoscaler-tolerance=0.1
@@ -274,7 +280,7 @@ spec:
             /
               sum(
                 label_replace(
-                  kube_pod_container_resource_limits{namespace="default",pod=~".*notebook-xxxx.*",resource="nvidia_com_gpu"},
+                  kube_pod_container_resource_limits{namespace="default",pod=~".*notebook-xxx.*",resource="nvidia_com_gpu"},
                   "exported_pod",
                   "$1",
                   "pod",
@@ -326,11 +332,11 @@ spec:
       activationThreshold: "66.666"
 ```
 
-## 四、示例
+## 三、示例
 
 ### 1、部署 deploy
 
-```Bash
+```bash
 kubectl apply -f -<<EOF
 apiVersion: v1
 kind: Namespace
@@ -353,7 +359,7 @@ spec:
     spec:
       containers:
       - name: hpa-test
-        image: hpa-example
+        image: hpa-example   # 官方示例镜像为 registry.k8s.io/hpa-example
         ports:
         - containerPort: 80
         resources:
@@ -379,13 +385,13 @@ EOF
 
 ### 2、配置 hpa
 
-```Bash
+```bash
 kubectl autoscale deployment -n hpa hpa-test --cpu-percent=50 --min=1 --max=10
 ```
 
 或
 
-```Bash
+```bash
 kubectl apply -f -<<EOF
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
@@ -411,24 +417,30 @@ EOF
 
 ### 3、查看 hpa
 
-```Bash
+```bash
 kubectl get hpa -n hpa
+```
+
+```text
 NAME       REFERENCE             TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
 hpa-test   Deployment/hpa-test   0%/50%    1         10        1          18s
 ```
 
 ### 4、增加负载
 
-```Bash
+```bash
 kubectl run -it load-generator --rm --image=busybox:1.28 --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://hpa-test.hpa.svc.cluster.local; done"
 ```
 
-### 5、查看 hpa
+### 5、观察扩缩过程
 
-```Bash
-kubectl get hpa -n hpa hpa-test --watch
+```bash
+kubectl get hpa -n hpa hpa-test --watch   # -w 为 --watch 缩写
+```
 
-kubectl get hpa -n hpa hpa-test -w
+输出示例：
+
+```text
 NAME       REFERENCE             TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
 hpa-test   Deployment/hpa-test   0%/50%    1         10        1          10m
 hpa-test   Deployment/hpa-test   92%/50%   1         10        1          10m
@@ -442,8 +454,13 @@ hpa-test   Deployment/hpa-test   58%/50%    1         10        6          12m
 hpa-test   Deployment/hpa-test   53%/50%    1         10        6          12m
 hpa-test   Deployment/hpa-test   47%/50%    1         10        6          13m
 hpa-test   Deployment/hpa-test   47%/50%    1         10        6          13m
+```
 
+```bash
 kubectl get po -n hpa -w
+```
+
+```text
 NAME                        READY   STATUS              RESTARTS   AGE
 hpa-test-6c7675c585-28dsd   0/1     ContainerCreating   0          7s
 hpa-test-6c7675c585-k8hx7   1/1     Running             0          15m
@@ -460,8 +477,13 @@ hpa-test-6c7675c585-gjc58   0/1     Pending             0          0s
 hpa-test-6c7675c585-gjc58   0/1     Pending             0          0s
 hpa-test-6c7675c585-gjc58   0/1     ContainerCreating   0          0s
 hpa-test-6c7675c585-gjc58   1/1     Running             0          5s
+```
 
-kubectl get po -n hpa 
+```bash
+kubectl get po -n hpa
+```
+
+```text
 NAME                        READY   STATUS    RESTARTS   AGE
 hpa-test-6c7675c585-28dsd   1/1     Running   0          2m
 hpa-test-6c7675c585-gjc58   1/1     Running   0          44s

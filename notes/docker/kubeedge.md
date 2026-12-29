@@ -2,7 +2,7 @@
 
 ## 一、要求
 
-```
+```text
 云端环境：
 
 OS: Ubuntu Server 20.04.1 LTS 64bit
@@ -23,46 +23,49 @@ cgroupDriver: systemd
 
 原实验依赖上表中的 Kubernetes 与 KubeEdge 版本组合。使用 `kubectl get nodes -o wide` 确认控制平面可用。边缘节点另行检查时间同步和到云端的网络连通性。
 
-## 三、安装golang
+## 三、安装 golang 与 keadm
 
-```
+```bash
 wget -O /usr/local/go1.16.4.linux-amd64.tar.gz https://golang.org/dl/go1.16.4.linux-amd64.tar.gz
 tar -C /usr/local -zxvf /usr/local/go1.16.4.linux-amd64.tar.gz
 echo "export PATH=$PATH:/usr/local/go/bin" |tee >> /etc/profile
 source /etc/profile
 ```
 
-```
-git clone -b v1.8.2 --deph 1 https://github.com/kubeedge/kubeedge.git
+```bash
+git clone -b v1.8.2 --depth 1 https://github.com/kubeedge/kubeedge.git
 ```
 
-```
+```bash
 curl -LO https://github.com/kubeedge/kubeedge/releases/download/v1.8.2/kubeedge-v1.8.2-linux-amd64.tar.gz
 ```
 
-```
+```bash
 curl -LO https://github.com/kubeedge/kubeedge/releases/download/v1.8.2/keadm-v1.8.2-linux-amd64.tar.gz
 ```
 
-```
+```bash
 curl -LO https://github.com/kubeedge/kubeedge/releases/download/v1.8.2/edgesite-v1.8.2-linux-amd64.tar.gz
 ```
 
-```
-keadm init --kube-config=$KUBECONFIG --advertise-address=10.0.0.19
-keadm init --kube-config=./config --advertise-address=10.0.0.19
-```
-
-```
-export https_proxy=http://192.168.0.184:1080
-export http_proxy=http://192.168.0.184:1080
-export HTTPS_PROXY=http://192.168.0.184:1080
-export HTTP_PROXY=http://192.168.0.184:1080
-keadm init --kube-config=/root/.kube/config --advertise-address=10.0.0.119 --kubeedge-version=1.8.2
+```bash
+keadm init --kube-config=$KUBECONFIG --advertise-address=<CLOUD_IP>
+keadm init --kube-config=./config --advertise-address=<CLOUD_IP>
 ```
 
+```bash
+export https_proxy=http://<PROXY_IP>:1080
+export http_proxy=http://<PROXY_IP>:1080
+export HTTPS_PROXY=http://<PROXY_IP>:1080
+export HTTP_PROXY=http://<PROXY_IP>:1080
+keadm init --kube-config=/root/.kube/config --advertise-address=<CLOUD_IP> --kubeedge-version=1.8.2
 ```
-./keadm init --advertise-address="10.0.0.119"
+
+```bash
+./keadm init --advertise-address="<CLOUD_IP>"
+```
+
+```text
 Kubernetes version verification passed, KubeEdge installation will start...
 W1109 10:42:45.450270  168278 warnings.go:70] apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; use apiextensions.k8s.io/v1 CustomResourceDefinition
 W1109 10:46:17.975017  168278 warnings.go:70] apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; use apiextensions.k8s.io/v1 CustomResourceDefinition
@@ -88,7 +91,7 @@ KubeEdge cloudcore is running, For logs visit:  /var/log/kubeedge/cloudcore.log
 CloudCore started
 ```
 
-```
+```bash
 cp ./kubeedge/build/tools/cloudcore.service /etc/systemd/system/cloudcore.service 
 cp ./kubeedge-v1.8.2-linux-amd64/cloud/cloudcore/cloudcore /etc/kubeedge/cloudcore
 systemctl daemon-reload 
@@ -96,11 +99,11 @@ systemctl enable cloudcore
 systemctl start cloudcore
 ```
 
-## cloudcore
+## 四、cloudcore
 
 按 [Docker 安装说明](docker.md) 准备容器运行环境。
 
-```
+```bash
 cp docker/* /usr/bin/
 cp containerd.service /lib/systemd/system/
 cp docker.service /lib/systemd/system/
@@ -112,7 +115,7 @@ systemctl enable docker
 systemctl start docker
 ```
 
-```
+```bash
 mkdir -p /etc/kubeedge
 cp -r cloudcore/crds /etc/kubeedge/
 cp cloudcore/cloudcore /etc/kubeedge/
@@ -120,48 +123,50 @@ cp cloudcore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
 cp cloudcore/keadm /usr/bin
 cp cloudcore/cloudcore.service /etc/systemd/system/
 
-mkdir/root/.kube/
+mkdir -p /root/.kube/
 cp /etc/rancher/k3s/k3s.yaml /root/.kube/config
-sed -i "s/127.0.0.1/10.0.0.122/g" /root/.kube/config
+sed -i "s/127.0.0.1/<CLOUD_IP>/g" /root/.kube/config
 
-keadm init --kube-config=/root/.kube/config --advertise-address=10.0.0.122 --kubeedge-version=1.8.2
+keadm init --kube-config=/root/.kube/config --advertise-address=<CLOUD_IP> --kubeedge-version=1.8.2
 
 systemctl daemon-reload 
 systemctl enable cloudcore 
 systemctl start cloudcore
 ```
 
-```
+```bash
 keadm gettoken
 ```
 
-## edge
+## 五、edge
 
 按 [Docker 安装说明](docker.md) 准备容器运行环境。
 
-```
+此处仅安装 edgecore 依赖的 mosquitto；MQTT 服务部署与消息订阅测试见 [MQTT 服务与消息订阅](../other/mqtt.md)。
+
+```bash
 #apt-add-repository ppa:mosquitto-dev/mosquitto-ppa && apt install -y mosquitto
 ```
 
-```
+```bash
 apt-get install -y --allow-change-held-packages --allow-downgrades mosquitto
 ```
 
-```
+```bash
 dpkg -i edgecore/mosquitto/*.deb
 ```
 
-```
+```bash
 mkdir -p /etc/kubeedge
 cp edgecore/keadm /usr/local/bin/
 cp edgecore/edgecore /etc/kubeedge/
 cp edgecore/edgecore.service /etc/kubeedge/
 cp edgecore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
 
-keadm join --cloudcore-ipport=10.0.0.122:10000 --edgenode-name=node2 --kubeedge-version=1.8.2 --token="${KUBEEDGE_TOKEN:?请设置入群令牌}"
+keadm join --cloudcore-ipport=<CLOUD_IP>:10000 --edgenode-name=node2 --kubeedge-version=1.8.2 --token="${KUBEEDGE_TOKEN:?请设置入群令牌}"
 ```
 
-```
+```text
 kubeedge-v1.8.2-linux-amd64.tar.gz checksum: 
 checksum_kubeedge-v1.8.2-linux-amd64.tar.gz.txt content: 
 [Run as service] start to download service file for edgecore
@@ -185,37 +190,41 @@ KubeEdge edgecore is running, For logs visit: journalctl -u edgecore.service -b
 
 master执行
 
-```
+```bash
 cp kubeedge/build/tools/certgen.sh /etc/kubeedge/ 
 cd /etc/kubeedge/ 
 /etc/kubeedge/certgen.sh stream 
 
-export CLOUDCOREIPS="10.0.0.119" 
+export CLOUDCOREIPS="<CLOUD_IP>"
 
 iptables -t nat -A OUTPUT -p tcp --dport 10350 -j DNAT --to $CLOUDCOREIPS:10003 
-
 ```
 
-```
+```bash
 vi /etc/kubeedge/config/edgecore.yaml
+```
 
+```yaml
 edgeStream:
   enable: true
   handshakeTimeout: 30
   readDeadline: 15
-  server: 10.0.0.119:10004
+  server: <CLOUD_IP>:10004
   tlsTunnelCAFile: /etc/kubeedge/ca/rootCA.crt
   tlsTunnelCertFile: /etc/kubeedge/certs/server.crt
   tlsTunnelPrivateKeyFile: /etc/kubeedge/certs/server.key
   writeDeadline: 15
 ```
 
-```
+```bash
 vi /etc/kubeedge/edgecore.service
+```
+
+```text
 Environment="CHECK_EDGECORE_ENVIRONMENT=false"
 ```
 
-## 四、example
+## 六、example
 
 > 云边协同计数器demo
 > 在中心云部署Web管理应用和控制后台应用。通过中心云部署应用到边缘计算节点，包含计数应用和伪计数设备。
@@ -224,7 +233,7 @@ Environment="CHECK_EDGECORE_ENVIRONMENT=false"
 >
 > Web管理应用也可点击停止计数，即将停止请求发送到边缘计算平台的计数应用中，计数应用停止调用伪计数设备，停止计数。
 
-```
+```bash
 vim /etc/sysctl.conf
 net.ipv4.ip_forward=1
 
@@ -232,7 +241,7 @@ systemctl restart network
 sysctl net.ipv4.ip_forward
 ```
 
-```
+```bash
 cd examples/kubeedge-counter-demo/crds
 
 #创建device model
@@ -247,7 +256,7 @@ vim kubeedge-counter-instance.yaml
 kubectl create -f examples/kubeedge-counter-demo/crds/kubeedge-counter-instance.yaml
 ```
 
-```
+```bash
 cloud
 
 cd samples/kubeedge-counter-demo/web-controller-app
@@ -264,7 +273,7 @@ nodeName: node1
 kubectl create -f examples/kubeedge-counter-demo/crds/kubeedge-web-controller-app.yaml
 ```
 
-```
+```bash
 edge
 
 cd examples/kubeedge-counter-demo/counter-mapper
@@ -282,18 +291,21 @@ docker load -i kubeedge-pi-counter_v1.0.0_images_amd64.tar
 docker logs -f counter-container-id
 ```
 
-```
-http://192.168.0.127:8089
+```text
+http://<WEB_IP>:8089
 ```
 
-```
+```bash
 ctr -n=k8s.io c ls
 ```
 
-## 五、重新编译，跳过校验检查
+## 七、重新编译，跳过校验检查
 
-```
+```bash
 vim kubeedge/keadm/cmd/keadm/app/cmd/util/common.go
+```
+
+```go
         if _, err = os.Stat(filePath); err == nil {
                 fmt.Printf("Expected or Default KubeEdge version %v is already downloaded and will checksum for it. \n", version)
         /*      if success, _ := checkSum(filename, checksumFilename, version, options.TarballPath); !success {
@@ -330,35 +342,45 @@ vim kubeedge/keadm/cmd/keadm/app/cmd/util/common.go
         }
 ```
 
-```
+```bash
 vim kubeedge/keadm/cmd/keadm/app/cmd/util/rpminstaller.go
+```
 
+```go
         //      "yum -y install epel-release",
         //      "yum -y install mosquitto",
 ```
 
-```
+```bash
 make all WHAT=keadm
 ```
 
-```
+```text
 go build -o /opt/_output/local/bin/edgesite-agent -gcflags= -ldflags
 ```
 
-```
+> 上一条为原记录的不完整片段（-ldflags 缺参数），仅作追溯。
+
+```bash
 CGO_ENABLED=1 GO111MODULE=off go build -v -o /usr/local/bin/edgecore -ldflags="${GO_LDFLAGS} -w -s -extldflags -static" \
 ```
 
-```
+```bash
 ./cloudcore  --version
+```
+
+```text
 KubeEdge v1.9.1-1+aedc2e42be2203
 ```
 
-```
+```bash
 vim hack/lib/golang.sh
+```
+
+```bash
 goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version::ldflags)"
 ```
 
-```
+```bash
 git describe --tags
 ```

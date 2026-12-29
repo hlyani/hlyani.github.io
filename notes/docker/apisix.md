@@ -44,14 +44,14 @@ apisix_admin plugins/list | jq .
 验证网关转发时使用业务端口。将下方地址替换成测试网关，预期由 httpbin 返回请求头。
 
 ```bash
-curl -i -H 'Host: apisix.ingress.org' 'http://192.168.0.127:32060/headers'
+curl -i -H 'Host: apisix.ingress.org' 'http://<GATEWAY_IP>:32060/headers'
 ```
 
 ## 一、安装
 
 ### 1、chart 包
 
-```
+```bash
 helm repo add apisix https://charts.apiseven.com
 helm repo update
 helm pull apisix/apisix-ingress-controller
@@ -60,7 +60,7 @@ helm install apisix apisix/apisix --create-namespace --namespace ingress-apisix
 
 ### 2、镜像
 
-```
+```bash
 docker pull busybox:1.28
 docker pull apache/apisix:3.9.1-debian
 docker pull bitnami/etcd:3.5.10-debian-11-r2
@@ -68,15 +68,17 @@ docker pull apache/apisix-ingress-controller:1.8.2
 docker pull apache/apisix-dashboard:3.0.1-alpine
 ```
 
-```
+```bash
 docker save busybox:1.28 apache/apisix:3.9.1-debian bitnami/etcd:3.5.10-debian-11-r2 apache/apisix-ingress-controller:1.8.2 apache/apisix-dashboard:3.0.1-alpine |gzip > ingress-apisix_3.9.1_imgs.tar.gz
 ```
 
 ### 3、配置
 
-```
+```bash
 vim apisix/values.yaml
+```
 
+```yaml
 image:
   repository: easzlab.io.local:5000/apache/apisix
 replicaCount: 1
@@ -103,15 +105,19 @@ ingress-controller:
       adminAPIVersion: "v3"
 ```
 
-```
+nodeSelector 两种写法（按主机名或按标签，二选一）：
+
+```yaml
 nodeSelector:
-  kubernetes.io/hostname: 10.13.1.12
- 
+  kubernetes.io/hostname: <NODE_HOSTNAME>
+```
+
+```yaml
 nodeSelector:
   nginx/ingress: ai
 ```
 
-```
+```yaml
 resources: 
   requests:
     cpu: 100m
@@ -121,7 +127,7 @@ resources:
     memory: 32Gi
 ```
 
-```
+```yaml
 tolerations:
   - key: "dedicated"
     operator: "Equal"
@@ -129,7 +135,7 @@ tolerations:
     effect: "NoExecute"
 ```
 
-```
+```yaml
 affinity:
    podAntiAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
@@ -142,9 +148,11 @@ affinity:
           topologyKey: kubernetes.io/hostname
 ```
 
-```
+```bash
 vim apisix/charts/etcd/values.yaml
+```
 
+```yaml
 image:
   registry: easzlab.io.local:5000
 replicaCount: 1
@@ -154,9 +162,11 @@ persistence:
   enabled: false
 ```
 
-```
+```bash
 vim apisix/charts/apisix-dashboard/values.yaml
+```
 
+```yaml
 replicaCount: 1
 image:
   repository: easzlab.io.local:5000/apache/apisix-dashboard
@@ -164,12 +174,15 @@ nodeSelector:
   nginx/ingress: ai
 ```
 
-```
+```bash
 vim apisix/charts/apisix-ingress-controller/values.yaml
+```
 
+```yaml
 replicaCount: 1
 image:
   repository: easzlab.io.local:5000/apache/apisix-ingress-controller
+config:
   apisix:
     serviceNamespace: ingress-apisix
     adminAPIVersion: "v3"
@@ -177,7 +190,9 @@ initContainer:
   image: easzlab.io.local:5000/busybox
 nodeSelector:
   nginx/ingress: ai
- 
+```
+
+```yaml
 serviceMonitor:
   enabled: false
   namespace: "ingress-apisix"
@@ -187,27 +202,27 @@ serviceMonitor:
 
 修改Ingress class
 
-```
+```bash
 vim charts/apisix-ingress-controller/values.yaml
 ```
 
-```
+```text
 .Values.config.kubernetes.ingressClass
 ```
 
-```
+```text
  ingressClass: "apisix" ->  ingressClass: "nginx"
 ```
 
 ### 4、部署
 
-``` 
+```bash
 helm install -n ingress-apisix apisix .
 ```
 
 ### 5、test
 
-```
+```bash
 kubectl apply -f -<<EOF
 apiVersion: apps/v1
 kind: Deployment
@@ -235,7 +250,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: test-httpbin-svc
-  labels:
 spec:
   ports:
   - port: 80
@@ -329,7 +343,7 @@ spec:
 
 > 配置多个域名和路径
 
-```
+```yaml
   - name: rule1
     match:
       hosts:
@@ -340,12 +354,12 @@ spec:
       - /api
     backends:
        - serviceName: httpbin
-             servicePort: 80
+         servicePort: 80
 ```
 
 > regex
 
-```
+```yaml
   - name: httpserver-route
     match:
       hosts:
@@ -364,7 +378,7 @@ spec:
 
 > gzip
 
-```
+```yaml
       plugins:
         - name: gzip
           enable: true
@@ -372,7 +386,7 @@ spec:
 
 > http to https
 
-```
+```yaml
     plugins:
     - name: redirect
       enable: true
@@ -382,7 +396,7 @@ spec:
 
 > 域名跳转
 
-```
+```yaml
     plugins:
     - name: redirect
       enable: true
@@ -392,7 +406,9 @@ spec:
 
 > rewrite路径跳转，/api/header -> /header
 
-```
+redirect 插件返回 302 外部跳转：
+
+```yaml
     plugins:
     - name: redirect
       enable: true
@@ -400,7 +416,9 @@ spec:
         regex_uri: ["^/api(/|$)(.*)", "/$2"] 
 ```
 
-```
+proxy-rewrite 插件做内部改写：
+
+```yaml
     plugins:
     - name: proxy-rewrite 
       enable: true
@@ -410,7 +428,7 @@ spec:
 
 > /header -> /api/header
 
-```
+```yaml
     plugins:
     - name: proxy-rewrite 
       enable: true
@@ -429,8 +447,8 @@ spec:
   authParameter:
     basicAuth:
       value:
-        username: admin
-        password: admin
+        username: demo
+        password: <BASIC_AUTH_PASSWORD>
 ---
 apiVersion: apisix.apache.org/v2
 kind: ApisixRoute
@@ -452,19 +470,19 @@ spec:
       type: basicAuth
 ```
 
-```
-curl -i -uadmin:admin https://local.example.com/
+```bash
+curl -i -u demo:<BASIC_AUTH_PASSWORD> https://local.example.com/
 ```
 
 ## 三、instance
 
-```
+```bash
 kubectl run httpbin --image kennethreitz/httpbin --port 80
 kubectl expose pod httpbin --port 80
 ```
 
-```
-curl --location -H "Host: apisix.ingress.org" --request GET "http://192.168.0.127:32431/get?foo1=bar1&foo2=bar2"
+```bash
+curl --location -H "Host: apisix.ingress.org" --request GET "http://<GATEWAY_IP>:32431/get?foo1=bar1&foo2=bar2"
 ```
 
 需要两个不同路径的 Nginx 后端时，请先部署[网关测试应用](gateway_demo.md)。下面的路由示例使用上面的 httpbin 服务。
@@ -489,13 +507,13 @@ spec:
           servicePort: 80
 ```
 
-```
+```bash
 curl httpbin.org:32060/headers
 ```
 
 ## 四、监控
 
-```
+```bash
 curl -i http://$(kubectl get svc -n ingress-apisix apisix-prometheus-metrics -o jsonpath="{.spec.clusterIP}"):9091/apisix/prometheus/metrics
 ```
 
@@ -505,12 +523,14 @@ curl -i http://$(kubectl get svc -n ingress-apisix apisix-prometheus-metrics -o 
 
 [https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/](https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/)
 
-```
+```text
 apisix_http_status
 apisix_bandwidth
 apisix_http_requests_total
 apisix_nginx_http_current_connections
 ```
+
+PromQL 函数与聚合详解见 [Prometheus](../linux/prometheus.md)。
 
 ## 五、Annotations and Config
 
@@ -524,15 +544,17 @@ apisix_nginx_http_current_connections
 
 > port
 
-```
+```bash
 kubectl get svc -n ingress-apisix -o jsonpath="{.spec.ports[0].nodePort}" apisix-dashboard
 ```
 
 > username/password
 
-```
+```text
 admin/admin
 ```
+
+> 这是 Dashboard 默认口令，生产环境必须修改。
 
 > bug
 >
@@ -542,13 +564,13 @@ admin/admin
 
 ### 2、gateway 连接信息
 
-```
+```bash
 export NODE_PORT=$(kubectl get -n ingress-apisix -o jsonpath="{.spec.ports[0].nodePort}" services apisix-gateway)
-export NODE_IP=$(kubectl get nodes -n ingress-apisix -o jsonpath="{.items[0].status.addresses[0].address}")
+export NODE_IP=$(kubectl get nodes -o jsonpath="{.items[0].status.addresses[0].address}")
 echo http://$NODE_IP:$NODE_PORT
 ```
 
-```
+```bash
 export NODE_PORT=$(kubectl get -n ingress-apisix -o jsonpath="{.spec.ports[0].nodePort}" services apisix-gateway)
 export apisix=$(echo http://apisix.ingress.org:$NODE_PORT)
 ```
@@ -569,7 +591,7 @@ apisix_admin 'routes?page=1&page_size=10' | jq .
 
 #### gzip
 
-```
+```text
 _meta:
   disable: false
 buffers.number: 32
@@ -633,7 +655,7 @@ apisix_admin global_rules/demo-gzip | jq .
 > Accept-Encoding:  gzip, deflate
 > Content-Encoding: gzip
 
-```
+```bash
 curl apisix.ingress.org:30962/index.html -i -H "Accept-Encoding: gzip"
 ```
 
@@ -653,37 +675,37 @@ apisix_admin global_rules/demo-gzip -X DELETE
 
 > config.yaml
 
-```
+```yaml
 apisix:
   enable_http2: true
 ```
 
 ### 6、header
 
-```
+```yaml
 k8s.apisix.apache.org/response-rewrite-add-header: "testkey1:testval1,testkey2:testval2"
 ```
 
-```
+```yaml
 k8s.apisix.apache.org/response-rewrite-set-header: "testkey1:testval1,testkey2:testval2"
 ```
 
-```
+```yaml
 k8s.apisix.apache.org/response-rewrite-remove-header: "testkey1,testkey2"
 ```
 
 ### 7、upstream timeout
 
-```
+```yaml
   annotations:
-    k8s.apisix.apache.org/upstream-read-timeout.: "5s"
+    k8s.apisix.apache.org/upstream-read-timeout: "5s"
     k8s.apisix.apache.org/upstream-connect-timeout: "10s"
     k8s.apisix.apache.org/upstream-send-timeout: "10s"
 ```
 
 ### 8、http-to-https
 
-```
+```yaml
   annotations:
     k8s.apisix.apache.org/http-to-https: "true"
 ```
@@ -762,7 +784,7 @@ spec:
 
 > client
 
-```
+```python
 import asyncio
 import websockets
 
@@ -774,28 +796,27 @@ async def main():
     response = await websocket.recv()
     print(f"Received: {response}")
 
-# asyncio.run(main()) # python3
-asyncio.get_event_loop().run_until_complete(main())
+asyncio.run(main())
 ```
 
 > server
 
-```
+```python
 import asyncio
 import websockets
 
-# 连接处理器
-async def echo(websocket, path):
+# 连接处理器（websockets 11+ 只接收 websocket 一个参数，旧版为 (websocket, path)）
+async def echo(websocket):
     async for message in websocket:
         print(message)
         await websocket.send(message)
 
-# 启动服务器
-start_server = websockets.serve(echo, "0.0.0.0", 8765)
+# 启动服务器并永久运行
+async def main():
+    async with websockets.serve(echo, "0.0.0.0", 8765):
+        await asyncio.Future()
 
-# 创建一个事件循环并运行服务器
-asyncio.get_event_loop().run_until_complete(start_server)
-asyncio.get_event_loop().run_forever()
+asyncio.run(main())
 ```
 
 ```dockerfile
@@ -808,14 +829,14 @@ RUN pip install websockets -i https://pypi.tuna.tsinghua.edu.cn/simple
 CMD ["python", "/opt/socket_server.py"]
 ```
 
-```
+```bash
 kubectl run websocket --image easzlab.io.local:5000/websocket-test:latest --port 8765
 kubectl expose pod websocket --port 8765
 ```
 
 > postman
 
-```
+```text
 ws://apisix.ingress.org:30962/ws
 ```
 
@@ -909,7 +930,7 @@ limit-count插件使用`固定的窗口算法`，主要用于限制单个客户�
 
 ### 16、synchronizing Kubernetes resources to APISIX
 
-```
+```bash
 kubectl get cm -n ingress-apisix apisix-configmap -o yaml|sed -e 's/6h/30s/g'|kubectl apply -f -
 kubectl get pod -n ingress-apisix -o name|grep controller|xargs kubectl delete -n ingress-apisix
 kubectl get cm -n ingress-apisix apisix-configmap -o yaml|sed -e 's/30s/6h/g'|kubectl apply -f -

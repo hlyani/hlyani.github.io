@@ -4,7 +4,7 @@
 
 ## 一、环境变量配置
 
-```
+```text
 setenv console 'console=ttyAMA1,115200'
 setenv earlycon 'earlycon=pl011,0x28001000'
 setenv rootfs 'root=/dev/sda3'
@@ -26,7 +26,7 @@ boot
 
 ## 二、常用命令
 
-```
+```text
 scsi
 nvme
 usb

@@ -6,7 +6,7 @@
 
 [https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/](https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/)
 
-## 插件
+## 一、默认插件
 
 - ImageLocality: score
 - TaintToleration: filter, preScore, score
@@ -30,7 +30,9 @@
 - DefaultPreemption: postFilter
 - CinderLimits: filter
 
-## 扩展点
+> EBSLimits、GCEPDLimits、AzureDiskLimits、CinderLimits 等 in-tree 云盘限制插件随 CSI 迁移逐步移除，CSI 场景由 NodeVolumeLimits 等处理。
+
+## 二、扩展点
 
 - queueSort
 - preFilter
@@ -43,15 +45,16 @@
 - preBind
 - bind
 - postBind
-- multiPoint
 
-## 一、调度插件
+> multiPoint 不是扩展点，而是配置写法：在 `plugins.multiPoint` 中一次性为多个扩展点启用/禁用插件。
+
+## 三、重点插件说明
 
 ### 1.DefaultPreemption
 
-默认抢占机制，当调度器发现当前急群中的节点无法满足新Pod的资源需求时，可能会通过抢占低优先级的Pod，腾出足够的资源来满足高优先级Pod的需求。
+默认抢占机制，当调度器发现当前集群中的节点无法满足新Pod的资源需求时，可能会通过抢占低优先级的Pod，腾出足够的资源来满足高优先级Pod的需求。
 
-```
+```text
 spec.PreemptionPolicy
 PriorityClass
 ```
@@ -62,7 +65,7 @@ PriorityClass
 
 允许用户指定两个或多个 Pod 之间的亲和性要求，确保它们在特定条件下可以调度到相同或相关的节点上。
 
-```
+```text
 Affinity
 AntiAffinity
 ```
@@ -71,17 +74,17 @@ AntiAffinity
 
 * preferredDuringSchedulingIgnoredDuringExecution：表示这是一个软要求，调度器会尽量满足，但如果无法满足，也不会阻止调度。
 
-### 3.**NodeAffinity**
+### 3.NodeAffinity
 
 允许用户基于节点的标签来控制 Pod 的调度位置。
 
-```
+```text
 nodeSelector
 ```
 
 ### 4.NodeResourcesBalancedAllocation
 
-在多个节点中选择资源分配更加均衡的节点来调度 Pod，通过评估节点的 CPU 和内存利用率，确保 Pod 不会集中在资源过度的使用的节点上，也不会导致某些节点的资源闲置不被利用。主要目的是在节点的 CPU 和内存使用之前取得平衡。
+在多个节点中选择资源分配更加均衡的节点来调度 Pod，通过评估节点的 CPU 和内存利用率，确保 Pod 不会集中在资源过度使用的节点上，也不会导致某些节点的资源闲置不被利用。主要目的是在节点的 CPU 和内存使用之间取得平衡。
 
 1.CPU 和内存使用的均衡性：根据资源利用率，优先选择资源更为均衡的节点。
 
@@ -89,11 +92,11 @@ nodeSelector
 
 ### 5.NodeResourcesFit
 
-根据接的可用资源（如 CPU 和内存）判断 Pod 是否可以调度该节点。确保每个 Pod 都能分配到满足其资源请求的节点。主要依据 requests 和节点的资源可用性来进行调度决策。
+根据节点的可用资源（如 CPU 和内存）判断 Pod 是否可以调度到该节点。确保每个 Pod 都能分配到满足其资源请求的节点。主要依据 requests 和节点的资源可用性来进行调度决策。
 
 ### 6.PodTopologySpread
 
-确保 Pods 在指定的拓扑域（例如可用区、区域或其他标签）之间均匀分布。该功能对与增强应用程序的弹性和可用性非常有用，因为可以防止  Pods 集中在单个故障域中。
+确保 Pods 在指定的拓扑域（例如可用区、区域或其他标签）之间均匀分布。该功能对于增强应用程序的弹性和可用性非常有用，因为可以防止 Pods 集中在单个故障域中。
 
 1.拓扑域：pods 应该分布的区域。包括不同的节点、可用区或区域。
 
@@ -103,7 +106,7 @@ nodeSelector
 
 
 
-## 示例
+## 四、部署示例
 
 此清单包含调度器的服务账号、集群角色、绑定和调度配置。检查绑定的 `roleRef.name`、主体命名空间与 Pod 的服务账号是否匹配。仅需读取节点的任务见 [节点只读示例](k8s_yaml.md#clusterrole)。
 
@@ -177,9 +180,15 @@ rules:
       - get
       - list
       - watch
-  - apiGroups: ["k8s.io", "events.k8s.io"]
+  - apiGroups: ["scheduling.k8s.io"]
     resources:
       - priorityclasses
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups: ["events.k8s.io"]
+    resources:
       - events
     verbs:
       - get
@@ -189,7 +198,7 @@ rules:
       - update
       - patch
       - delete
-  - apiGroups: ["node"]
+  - apiGroups: ["node.k8s.io"]
     resources:
       - runtimeclasses
     verbs:
@@ -291,7 +300,7 @@ spec:
     spec:
       containers:
       - name: multipoint-scheduler
-        image: easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8
+        image: easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8   # k8s.gcr.io 已冻结，新镜像请用 registry.k8s.io
         imagePullPolicy: IfNotPresent
         command:
         - kube-scheduler
@@ -333,6 +342,8 @@ spec:
 >       
 >         - --leader-elect=true
 >         - --leader-elect-resource-name=multipoint-scheduler
+
+业务 Pod 通过 `schedulerName` 选择自定义调度器：
 
 ```yaml
 apiVersion: apps/v1

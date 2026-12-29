@@ -17,7 +17,7 @@
 
 ### 1、安装相关软件
 
-```
+```bash
 yum -y install epel-release git python-pip gcc python-devel centos-release-openshift-origin311
 ```
 
@@ -25,7 +25,7 @@ yum -y install epel-release git python-pip gcc python-devel centos-release-opens
 
 [https://github.com/openshift/openshift-ansible/tree/v3.11](https://github.com/openshift/openshift-ansible/tree/v3.11)
 
-```
+```bash
 git clone https://github.com/openshift/openshift-ansible.git
 cd openshift-ansible
 git tag
@@ -35,22 +35,27 @@ git describe
 
 ### 3、修改依赖ansible的版本为2.7.x
 
-```
+```bash
 vim requirements.txt
+```
+
+```text
 ansible==2.7.12
 ```
 
 ### 4、安装依赖
 
-```
+```bash
 pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ### 5、编写hosts.localhost
 
-```
+```bash
 cat inventory/hosts.localhost
+```
 
+```ini
 #bare minimum hostfile
 
 [OSEv3:children]
@@ -81,28 +86,27 @@ localhost ansible_connection=local openshift_node_group_name="node-config-all-in
 
 ### 6、做好本地对自己的免密，修改hosts文件
 
-```
+```bash
 cat /etc/hosts
-
-192.168.21.90 hl
+# <NODE_IP> <HOSTNAME>
 
 ssh-keygen
-ssh-copy-id hl
+ssh-copy-id <HOSTNAME>
 ```
 
 ### 7、准备
 
-```
+```bash
 ansible-playbook -i inventory/hosts.localhost playbooks/prerequisites.yml
 ```
 
 ### 8、检查 openshift 源
 
-```
+```bash
 vim /etc/yum.repos.d/CentOS-OpenShift-Origin311.repo
 ```
 
-```
+```ini
 [centos-openshift-origin311]
 name=CentOS OpenShift Origin
 baseurl=http://buildlogs.centos.org/centos/7/paas/x86_64/openshift-origin311/
@@ -132,13 +136,13 @@ gpgcheck=0
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-PaaS
 ```
 
-```
+```bash
 yum makecache fast
 ```
 
 ### 9、提前拉取镜像（deploy_cluster.yml会拉取）
 
-```
+```bash
 imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-plane:v3.11 docker.io/openshift/origin-deployer:v3.11 docker.io/openshift/origin-docker-registry:v3.11 docker.io/openshift/origin-pod:v3.11 quay.io/coreos/etcd:v3.2.22 docker.io/openshift/origin-haproxy-router:v3.11 docker.io/openshift/origin-control-plane:v3.11.0 docker.io/openshift/origin-deployer:v3.11.0 docker.io/openshift/origin-haproxy-router:v3.11.0 docker.io/openshift/origin-pod:v3.11.0  docker.io/openshift/origin-docker-registry:v3.11.0)
 
 for img in ${imgs[@]};do docker pull $img;done
@@ -146,43 +150,43 @@ for img in ${imgs[@]};do docker pull $img;done
 
 ### 10、提前安装相关软件（deploy_cluster.yml会安装）
 
-```
+```bash
 yum -y install origin-node-3.11* origin-clients-3.11* origin-3.11* conntrack-tools
 ```
 
 ### 11、因版本原因可能会出错，prerequisites 导致
 
-```
+```bash
 pip uninstall pyOpenSSL cryptography
 pip install pyOpenSSL cryptography
 ```
 
-```
+```bash
 pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ### 12、部署
 
-```
+```bash
 ansible-playbook -i inventory/hosts.localhost playbooks/deploy_cluster.yml
 ```
 
-### 13、卸载（部署失败是可用，从第7步重新开始）
+### 13、卸载（部署失败时可用，从第7步重新开始）
 
-```
+```bash
 ansible-playbook -i inventory/hosts.localhost playbooks/adhoc/uninstall_openshift.yml
 ```
 
 ### 14、创建管理用户和密码
 
-```
+```bash
 htpasswd -c /etc/origin/master/htpasswd admin
 ```
 
 ### 15、登录
 
-```
-https://yani.srv.world:8443/console
+```text
+https://<MASTER_HOST>:8443/console
 ```
 
 ## 二、多节点部署
@@ -191,7 +195,7 @@ https://yani.srv.world:8443/console
 
 ### 1、hosts文件
 
-```
+```ini
 [OSEv3:children]
 masters
 nodes
@@ -244,7 +248,7 @@ node1.srv.world openshift_node_group_name='node-config-compute'
 
 ### 2、安装calicoctl客户端
 
-```
+```bash
 curl -O -L https://github.com/projectcalico/calicoctl/releases/download/v3.1.3/calicoctl
 chmod a+x calicoctl
 mv calicoctl /bin
@@ -253,12 +257,17 @@ calicoctl node status
 
 
 ### 3、nfs
-```
+```bash
 [root@ctrl ~]# cat /etc/exports
+```
+
+```text
 /var/nfsshare *(rw,sync,no_subtree_check,no_root_squash)
 ```
 
-```
+> kubernetes-incubator/external-storage 仓库已归档，后续项目为 [nfs-subdir-external-provisioner](https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner)。
+
+```bash
 git clone https://github.com/kubernetes-incubator/external-storage.git
 cd external-storage/nfs-client
 # https://medium.com/faun/openshift-dynamic-nfs-persistent-volume-using-nfs-client-provisioner-fcbb8c9344e
@@ -268,7 +277,9 @@ kubectl patch storageclass managed-nfs-storage -p '{"metadata": {"annotations":{
 
 ### 4、若要更改网络相关，还需要删除cni相关的配置文件
 
-```
+> 仅在确认要重置节点网络配置时执行，会中断现有 Pod 网络。
+
+```bash
 rm -rf /etc/cni/net.d/*
 ```
 
@@ -276,38 +287,43 @@ rm -rf /etc/cni/net.d/*
 
 ### 1、查看节点信息
 
-```
+```bash
 oc get nodes
 oc get nodes --show-labels=true
 ```
 
 ### 2、oc client tool
 
-```
+```bash
 oc whoami
+```
+
+```text
 system:admin
+```
 
-在其他节点运行oc命令需要先登录
-oc login https://yani.srv.world:8443 -u developer
+```bash
+# 在其他节点运行oc命令需要先登录
+oc login https://<MASTER_HOST>:8443 -u developer
 
-退出
-os logout
+# 退出
+oc logout
 ```
 
 ### 3、查看openshift资源类型
 
-```
+```bash
 oc api-resources
 ```
 
 ### 4、查看pod
 
-```
+```bash
 oc get pods
 ```
 
 ### 5、查看pod详细信息
 
-```
+```bash
 oc describe pods
 ```

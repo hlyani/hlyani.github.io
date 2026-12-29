@@ -7,38 +7,46 @@
 ## 一、配置ceilometer采集间隔
 
 ### ceilometer相关配置
-```
-1、修改ceilometer采集数据时间间隔。
+
+```bash
+# 1、修改ceilometer采集数据时间间隔（匹配模式按实际 polling.yaml 的缩进调整，改完做 YAML 解析校验）。
 sed -i '/^-\ interval: /c -\ interval:\ 60' /etc/kolla/ceilometer-compute/polling.yaml
 
 docker restart ceilometer_compute
 
-2、使用配置在重新部署kolla时依然生效。
+# 2、使用配置在重新部署kolla时依然生效。
 cp /etc/kolla/ceilometer-compute/polling.yaml /etc/kolla/config/
 ```
-### gnocchi相关配置
-```
-将基于low策略的metric更改基于medium：
-1，删除原有 policy-rule 。
+
+### gnocchi archive-policy-rule 调整
+
+将基于 low 策略的 metric 更改为基于 medium：
+
+```bash
+# 1，删除原有 policy-rule 。
 gnocchi archive-policy-rule delete default
-2，创建新的 policy-rule 。
+# 2，创建新的 policy-rule 。-a 指明 <POLICY-NAME>。
 gnocchi archive-policy-rule create -a medium -m "*" default
--a 指明<POLICY-NAME>。
-3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。
+# 3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。
 for i in `gnocchi metric list -c id -f value`; do gnocchi metric delete $i; done
 ```
-### gnocchi相关配置
-```
+
+### gnocchi archive-policy 创建
+
+```bash
 gnocchi archive-policy create -d granularity:0:03:00,points:3360 <POLICY-NAME>
-granularity为时间频率
-points为 保存周期/时间频率
 ```
+
+granularity 为时间频率（上例 0:03:00 即 3 分钟），points 为 保存周期/时间频率。
 
 ## 二、ceph bug，虚拟机异常关机之后启动失败
 
 > 由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：https://bugs.launchpad.net/kolla-ansible/+bug/1760065 。
-```
-1、配置完成需要重启 osd, 首先将 osd 标记为 unout。
+
+> 版本适用性：`osd blacklist` 命令自 Ceph Nautilus 起更名为 `osd blocklist`，新版本按对应命令调整。
+
+```text
+1、配置完成需要重启 osd, 首先将 osd 标记为 noout。
 # docker exec ceph_mon ceph osd set noout
 
 noout is set
@@ -73,10 +81,10 @@ updated caps for client.cinder
 
 4、重启所有 ceph_mon, ceph_osd, ceph_mgr
 
-5、配置完成取消 osd 的 unout 标记
+5、配置完成取消 osd 的 noout 标记
 # docker exec ceph_mon ceph osd unset noout
 
-noout is set
+noout is unset
 
 6、如要重新部署或者更新组件需参照上面步骤，将“osd blacklist”权限移除。
 ```
@@ -93,8 +101,10 @@ noout is set
 	* https://opendev.org/openstack/neutron/commit/cca870abbc4f8a784c9cbed817ff307ab3094daa
 
 ## 四、loadbalancer状态始终处于pending_update
-```
-修改数据库
+
+> 直接改库只是把状态强行置回 ACTIVE，不会修复后端实际故障；先查 neutron-lbaas/Octavia 服务日志确认原因。neutron-lbaas 已停止维护并在 Victoria 版本移除，新环境使用 Octavia（`openstack loadbalancer` 命令）。
+
+```sql
 update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9924-493e-a6c5-c4df5a8fd643';
 ```
 
@@ -108,7 +118,7 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 
 > 原因如下：
 
-```
+```diff
                 if six.PY2:
 -                    params = {key: str(value) if isinstance(value, unicode)
 -                                              else value
@@ -148,97 +158,66 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 
 > cinder.conf
 
-```
+```ini
 [DEFAULT]
 enable_force_upload = true
 verify_glance_signatures = disabled
 ```
 
-```
-enable_force_upload = true
-表示卷上传为镜像时，允许在 in-use 状态上传。
+- `enable_force_upload = true`：表示卷上传为镜像时，允许在 in-use 状态上传（布尔值，默认 false）。
+- `verify_glance_signatures = disabled`：表示在创建虚拟机时选择创建新卷的方式，不检查镜像是否签名正确。如果不增加该配置，从卷创建的镜像无法直接启动虚拟机，并且后端报错为无法创建硬盘（尝试多次均失败，无关键问题信息）。
 
-verify_glance_signatures = disabled
-表示在创建虚拟机时选择创建新卷的方式，不检查镜像是否签名正确。 如果不增加该配置，从卷创建的镜像无法直接启动虚拟机，并且后端报错为无法创建硬盘（尝试多次均失败，无关键问题信息）。
-```
+> 版本适用性：Train 起 `verify_glance_signatures` 为字符串取值 `enabled`/`disabled`（默认 enabled），早期版本为布尔值。关闭校验会掩盖镜像完整性问题，常规处理见上文“镜像验证问题”。Kolla 部署时该文件放在 `/etc/kolla/config/cinder.conf`，见 [Kolla Ansible 部署](kolla_deploy.md)。
 
 ## 十、nova 配置
 
 > nova.conf
 
-```
+```ini
 [DEFAULT]
 resize_confirm_window = 1
 allow_resize_to_same_host = true
 ```
 
-```
-resize_confirm_window = 1
-表示1s后自动确认修改。
-在 resize 虚拟机时，需要再次确认修改。增加该配置，无需手动确认。
-
-allow_resize_to_same_host = true
-允许 resize 虚拟机时，调度到同一台主机上。
-```
-
-```
-resize_confirm_window = 0
-自动确认时间
-0是禁用
-1代表1s后自动确认
-```
+- `resize_confirm_window`：resize 后自动确认的等待秒数。0 是禁用自动确认（需手动确认）；1 代表 1s 后自动确认。在 resize 虚拟机时，默认需要再次确认修改，增加该配置后无需手动确认。
+- `allow_resize_to_same_host = true`：允许 resize 虚拟机时，调度到同一台主机上（默认 False）。迁移互信等配套操作见 [OpenStack 实例管理](openstack.md) 的 resize、迁移一节。
 
 ## 十一、keystone 配置
 
-```
-policy.yaml
+`policy.yaml`：
 
+```yaml
 # 提权，让普通用户也可以查询角色信息。api 在登录时会向 openstack 查询权限信息，并返回给前端使用。
-# 如果登录时不反回角色信息，前端无法渲染合适的页面给多种角色。
+# 如果登录时不返回角色信息，前端无法渲染合适的页面给多种角色。
 "identity:list_role_assignments": "(role:reader and system_scope:all) or (role:reader and domain_id:%(target.domain_id)s) or (role:__member__) or (role:member)"
 ```
 
-```
-用户、角色、项目，这三者共同协作实现了权限功能。
-一个用户在不同的项目下可以具有不同的角色，不同的角色对应着不同的行为。
-认证方式：
+用户、角色、项目，这三者共同协作实现了权限功能。一个用户在不同的项目下可以具有不同的角色，不同的角色对应着不同的行为。
 
-project_id + 无作用域 token。出现此类认证方式是为了减少反复生成token，一份token可以无缝在多个项目下使用。
-有作用域的 token。 不建议采用此类方式
-用户名密码。不建议采用此类方式
+原环境前端的认证方式取舍：
 
+- project_id + 无作用域 token：出现此类认证方式是为了减少反复生成 token，一份 token 可以无缝在多个项目下使用。
+- 有作用域的 token：原环境不建议采用此类方式。
+- 用户名密码：原环境不建议采用此类方式。
 
-角色介绍
-openstack 内置了多个可用角色，目前常用角色为 admin、member。
-admin 角色： 在该项目下，用户具有超级管理员权限，可以管理所有项目的资源（不包含特殊资源，比如 swift、keypair）。
-member 角色： 在该项目下，用户具有项目管理员权限，可以管理该项目下的所有资源（不包含特殊资源，比如 keypair）。
-当前项目需求，增加一个新的角色，该角色权限低于 member。本意为只允许使用项目基本资源，而不能管理项目基本资源。
-junior_member 角色： 在该项目下，用户仅能使用基本资源，无法管理基本资源。
-角色是实际权限行为由 policy 中的规则控制。每个组件对应一个 policy，分别控制组件自身的权限。
-创建一个新的角色，通常意味着需要改写 policy 文件来生成对应的实际控制权限。
+角色介绍（原环境 policy 下的行为）：
 
-policy 文件编写注意事项
-新创建的角色实际权限等同于member。
-通过网络组件进行测试，内置角色之间似乎存在继承的关系，因此改变一个内置角色的权限，可能会影响其它的内置角色。（未深究）
-在使用 kolla-ansible 进行部署时，注意不同版本支持的编写方式不同。当前 T 版本的 kolla-ansible 不支持 neutron policy.yaml，不支持 nova 的 policy 配置。
+- openstack 内置了多个可用角色，目前常用角色为 admin、member。
+- admin 角色：在该项目下，用户具有超级管理员权限，可以管理所有项目的资源（不包含特殊资源，比如 swift、keypair）。
+- member 角色：在该项目下，用户具有项目管理员权限，可以管理该项目下的所有资源（不包含特殊资源，比如 keypair）。
+- 当前项目需求，增加一个新的角色，该角色权限低于 member。本意为只允许使用项目基本资源，而不能管理项目基本资源。
+- junior_member 角色：在该项目下，用户仅能使用基本资源，无法管理基本资源。
 
-junior_member 实际权限参考
-其它权限参考member。
-额外权限限制：
-网络
-禁止创建网络
-禁止修改网络
-禁止删除网络
-禁止创建子网
-禁止修改子网
-禁止删除子网
-路由
-禁止创建路由
-禁止修改路由
-禁止删除路由
-禁止更新外网
-禁止添加，删除子网
-浮动ip
-禁止创建浮动ip
-禁止删除浮动ip
-```
+角色的实际权限行为由 policy 中的规则控制。每个组件对应一个 policy，分别控制组件自身的权限。创建一个新的角色，通常意味着需要改写 policy 文件来生成对应的实际控制权限。
+
+policy 文件编写注意事项：
+
+- 新创建的角色实际权限等同于 member。
+- 通过网络组件进行测试，内置角色之间似乎存在继承的关系，因此改变一个内置角色的权限，可能会影响其它的内置角色。（未深究）
+- 在使用 kolla-ansible 进行部署时，注意不同版本支持的编写方式不同。当前 T 版本的 kolla-ansible 不支持 neutron policy.yaml，不支持 nova 的 policy 配置。
+
+junior_member 实际权限参考：其它权限参考 member，额外权限限制：
+
+- 网络：禁止创建网络、禁止修改网络、禁止删除网络、禁止创建子网、禁止修改子网、禁止删除子网。
+- 路由：禁止创建路由、禁止修改路由、禁止删除路由、禁止更新外网、禁止添加/删除子网。
+- 浮动 ip：禁止创建浮动 ip、禁止删除浮动 ip。

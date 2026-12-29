@@ -2,23 +2,25 @@
 
 ## 1、添加stack user，devstack需要运行在非root用户。
 
-```
+```bash
  sudo useradd -s /bin/bash -d /opt/stack -m stack
 ```
 
 ## 2、给用户提供sudo权限。
 
-```
+```bash
 echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack
 sudo su - stack
 ```
 
 ## 3、下载 devstack
 
-```
+```bash
 git clone https://git.openstack.org/openstack-dev/devstack
 cd devstack
 ```
+
+> `git.openstack.org` 已迁移到 OpenDev，现地址为 <https://opendev.org/openstack/devstack>；复现旧分支时注意源码与约束文件的归档位置。
 
 ## 4、修改pip源、软件源
 
@@ -26,7 +28,9 @@ cd devstack
 
 ## 5、创建local.conf文件，以下是mitaka版本的配置文件。
 
-```
+> Mitaka 已停止维护，此配置仅供历史环境复现。口令与现场地址已替换为占位符，`<主机IP>` 等需按实际环境填写。
+
+```ini
 [[local|localrc]]
 # use TryStack git mirror
 GIT_BASE=http://git.trystack.cn
@@ -38,18 +42,18 @@ DOWNLOAD_DEFAULT_IMAGES=False
 IMAGE_URLS="http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img"
 
 # Credentials
-DATABASE_PASSWORD=0127
-ADMIN_PASSWORD=0127
-SERVICE_PASSWORD=0127
-SERVICE_TOKEN=0127
-RABBIT_PASSWORD=0127
+DATABASE_PASSWORD=<口令>
+ADMIN_PASSWORD=<口令>
+SERVICE_PASSWORD=<口令>
+SERVICE_TOKEN=<口令>
+RABBIT_PASSWORD=<口令>
 #FLAT_INTERFACE=eth0
 
-HOST_IP=172.18.20.157
-SERVICE_HOST=172.18.20.157
-MYSQL_HOST=172.18.20.157
-RABBIT_HOST=172.18.20.157
-GLANCE_HOSTPORT=172.18.20.157:9292
+HOST_IP=<主机IP>
+SERVICE_HOST=<主机IP>
+MYSQL_HOST=<主机IP>
+RABBIT_HOST=<主机IP>
+GLANCE_HOSTPORT=<主机IP>:9292
 
 # Database Backend MySQL
 enable_service mysql
@@ -91,11 +95,11 @@ enable_service neutron
 
 ## Neutron options
 Q_USE_SECGROUP=True
-FLOATING_RANGE="172.18.20.0/24"
+FLOATING_RANGE="<浮动IP网段>/24"
 FIXED_RANGE="10.0.1.0/24"
 NETWORK_GATEWAY="10.0.1.254"
-Q_FLOATING_ALLOCATION_POOL=start=172.18.20.180,end=172.18.20.186
-PUBLIC_NETWORK_GATEWAY="172.18.20.254"
+Q_FLOATING_ALLOCATION_POOL=start=<浮动池起始IP>,end=<浮动池结束IP>
+PUBLIC_NETWORK_GATEWAY=<浮动IP网关>
 Q_L3_ENABLED=True
 PUBLIC_INTERFACE=eth0
 Q_USE_PROVIDERNET_FOR_PUBLIC=True
@@ -117,7 +121,7 @@ HEAT_BRANCH=stable/mitaka
 HORIZON_BRANCH=stable/mitaka
 
 # Select Keystone's token format
-# Choose from 'UUID', 'PKI', or 'PKIZ'
+# 原文注释为 'UUID'、'PKI'、'PKIZ'；PKI/PKIZ 已在 Mitaka 移除，实际只能用 UUID（或 Fernet）
 # INSERT THIS LINE...
 KEYSTONE_TOKEN_FORMAT=${KEYSTONE_TOKEN_FORMAT:-UUID}
 KEYSTONE_TOKEN_FORMAT=$(echo ${KEYSTONE_TOKEN_FORMAT} | tr '[:upper:]' '[:lower:]')
@@ -128,16 +132,16 @@ KEYSTONE_TOKEN_FORMAT=$(echo ${KEYSTONE_TOKEN_FORMAT} | tr '[:upper:]' '[:lower:
 RECLONE=yes
 
 # Logging
-DEST=/home/stack.mitaka
-LOGFILE=/home/stack.mitaka/logs/stack.sh.log
+DEST=/opt/stack.mitaka
+LOGFILE=/opt/stack.mitaka/logs/stack.sh.log
 VERBOSE=True
 LOG_COLOR=True
-SCREEN_LOGDIR=/home/stack.mitaka/logs
+SCREEN_LOGDIR=/opt/stack.mitaka/logs
 ```
 
 ## 6、运行安装
 
-```
+```bash
 ./stack.sh
 ```
 

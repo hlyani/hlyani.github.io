@@ -19,7 +19,7 @@ java -version
 
 ### 2、配置
 
-```
+```bash
 cd /root/hadoop-3.2.1/etc/hadoop
 ```
 
@@ -54,6 +54,8 @@ cd /root/hadoop-3.2.1/etc/hadoop
 </configuration>
 ```
 
+> Hadoop 3.x 的 NameNode HTTP 端口默认已改为 9870；此处显式配置为 50070，访问时以实际配置为准。
+
 #### yarn-env.sh
 
 `yarn-env.sh`
@@ -69,7 +71,7 @@ export JAVA_HOME=/root/jdk1.8.0_221
 ```xml
 <configuration>
   <property>
-    <name>yarn.resoursemanager.hostname</name>
+    <name>yarn.resourcemanager.hostname</name>
     <value>master</value>
   </property>
   <property>
@@ -77,7 +79,7 @@ export JAVA_HOME=/root/jdk1.8.0_221
     <value>mapreduce_shuffle</value>
   </property>
       <property>
-        <name>yarn.nodemanager.aux-services.mapreduce.shuffle.class</name>
+        <name>yarn.nodemanager.aux-services.mapreduce_shuffle.class</name>
         <value>org.apache.hadoop.mapred.ShuffleHandler</value>
     </property>
     <property>
@@ -157,7 +159,7 @@ node2
 
 ### 3、启动
 
-```
+```bash
 /root/hadoop-3.2.1/sbin/start-all.sh
 ```
 
@@ -169,7 +171,7 @@ node2
 
 ### 2、配置
 
-```
+```bash
 cd spark-2.4.4-bin-hadoop2.7/conf
 cp spark-env.sh.template spark-env.sh
 cp spark-defaults.conf.template spark-defaults.conf
@@ -178,11 +180,11 @@ cp slaves.template slaves
 
 #### spark-env.sh
 
-`spark-env.conf`
+`spark-env.sh`（SPARK_MASTER_IP 为旧变量名，2.x 起推荐 SPARK_MASTER_HOST）
 
 ```text
 export JAVA_HOME=/root/jdk1.8.0_221
-export SPARK_MASTER_IP=192.168.0.128
+export SPARK_MASTER_IP=<master 节点 IP>
 ```
 #### slaves
 
@@ -208,7 +210,7 @@ spark.rpc.message.maxSize        1024
 
 ### 3、启动
 
-```
+```bash
 /root/spark-2.4.4-bin-hadoop2.7/sbin/start-all.sh
 
 jps
@@ -218,19 +220,22 @@ jps
 
 ### 1、使用示例代码
 
-```
+```bash
 spark-submit  --class org.apache.spark.examples.JavaWordCount /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
 ```
 
-```
-spark-submit  --class org.apache.spark.examples.JavaSparkPi /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
+```bash
+# JavaSparkPi 的参数是切片数，不是输入文件
+spark-submit  --class org.apache.spark.examples.JavaSparkPi /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  10
 ```
 
-```
+```bash
 spark-submit /usr/local/src/spark/examples/src/main/python/pi.py 10
 ```
 
-```
+下面为 Python 2.7 环境的旧输出，新版 Spark 需使用 Python 3：
+
+```text
 cd spark-2.4.4-bin-hadoop2.7/
 ./bin/spark-shell
 
@@ -269,23 +274,25 @@ spark.sparkContext.parallelize(result, 1).saveAsTextFile("/opt/hl")
 
 下面的交互示例使用已创建的 `spark` 会话，先确认 `README.md` 对执行节点可见。
 
-```
+```python
 textFile = spark.read.text("README.md")
 textFile.count()
 textFile.first()
 linesWithSpark = textFile.filter(textFile.value.contains("Spark"))
+```
 
-hadoop dfsadmin -safemode leave
+```bash
+hdfs dfsadmin -safemode leave
 
-spark-submit --executor-memory 8G --num-executors 2 --master yarn --deploy-mode cluster --driver-memory 2G pie.py 10
+spark-submit --executor-memory 8G --num-executors 2 --master yarn --deploy-mode cluster --driver-memory 2G pi.py 10
 
 yarn logs -applicationId application_1571131648061_0016
 ```
 
-```
+```text
 8080 spark
 8088 yarn
-50070 handoop
+50070 hadoop（Hadoop 3.x 默认 9870）
 ```
 
 ## 五、资源配置
@@ -296,7 +303,7 @@ yarn logs -applicationId application_1571131648061_0016
 
 - **Partitions** : 分区是大型分布式数据集的一小部分。 Spark使用分区来管理数据，这些分区有助于并行化数据处理，并且使executor之间的数据交换最小化
 - **Task**：任务是一个工作单元，可以在分布式数据集的分区上运行，并在单个Excutor上执行。并行执行的单位是任务级别。单个Stage中的Tasks可以并行执行
-- **Executor**：在一个worker节点上为应用程序创建的JVM，Executor将巡行task的数据保存在内存或者磁盘中。每个应用都有自己的一些executors，单个节点可以运行多个Executor，并且一个应用可以跨多节点。Executor始终伴随Spark应用执行过程，并且以多线程方式运行任务。spark应用的executor个数可以通过SparkConf或者命令行 –num-executor进行配置
+- **Executor**：在一个worker节点上为应用程序创建的JVM，Executor将运行task的数据保存在内存或者磁盘中。每个应用都有自己的一些executors，单个节点可以运行多个Executor，并且一个应用可以跨多节点。Executor始终伴随Spark应用执行过程，并且以多线程方式运行任务。spark应用的executor个数可以通过SparkConf或者命令行 --num-executors进行配置
 - **Cores**：CPU最基本的计算单元，一个CPU可以有一个或者多个core执行task任务，更多的core带来更高的计算效率，Spark中，cores决定了一个executor中并行task的个数
 - **Cluster Manager**：cluster manager负责从集群中请求资源
 
@@ -324,6 +331,8 @@ yarn logs -applicationId application_1571131648061_0016
 从Spark的内存模型角度，Executor占用的内存分为两部分：ExecutorMemory和MemoryOverhead，预留出MemoryOverhead的内存量之后，才是ExecutorMemory的内存。
 MemoryOverhead的计算公式： max(384M, 0.07 × spark.executor.memory)
 
+> 版本注意：0.07 是 Spark 2.3 之前的默认系数；Spark 2.3 起（含本文的 2.4.4）默认为 max(384MiB, 0.10 × spark.executor.memory)，见官方配置文档 spark.executor.memoryOverhead。按 0.10 计算，21G 的 overhead 为 2.1G，executor 内存约配 18G。
+
 因此 MemoryOverhead值为0.07 × 21G = 1.47G > 384M
 
 最终executor的内存配置值为 21G – 1.47 ≈ 19 GB
@@ -338,20 +347,22 @@ MemoryOverhead的计算公式： max(384M, 0.07 × spark.executor.memory)
 
 >  RDD 的转换操作是返回新的 RDD 的操作。转换出来的 RDD 是惰性求值的，只有在行动操作中用到这些 RDD 时才会被计算。 
 
-```
-rdd1={1, 2, 5, 3}，rdd2={3,4,5}
+```text
+rdd1={1, 2, 3, 3}，rdd2={3,4,5}
 ```
 
-```
+```text
 rdd1.flatMap(x=>x.to(3))
 1 -> {1,2,3}
 2 -> {2,3}
-3 -> {}
 3 -> {3}
-123233
+3 -> {3}
+结果：{1,2,3,2,3,3,3}
 ```
-```
-spark-shell
+
+在 spark-shell 中验证：
+
+```scala
 var rdd1 = sc.makeRDD(Seq(10, 4, 2, 12, 3))
 rdd1.flatMap(x=>x.to(4)).collect()
 ```
@@ -359,7 +370,7 @@ rdd1.flatMap(x=>x.to(4)).collect()
 
 | 函数名         | 作用                                                         | 示例                     | 结果                 |
 | :------------- | :----------------------------------------------------------- | :----------------------- | :------------------- |
-| map()          | 将函数应用于 RDD 的每个元素，返回值是新的 RDD，有返回值      | rdd1.map(x=>x+l)         | {2,3,4,4}            |
+| map()          | 将函数应用于 RDD 的每个元素，返回值是新的 RDD，有返回值      | rdd1.map(x=>x+1)         | {2,3,4,4}            |
 | flatMap()      | 将函数应用于 RDD 的每个元素，将元素数据进行拆分，变成迭代器，返回值是新的 RDD，压平操作，先map后flat，将函数应用于RDD中的每一项，对于每一项都产生一个集合，并将集合中的元素压扁成一个集合。 | rdd1.flatMap(x=>x.to(3)) | {1,2,3,2,3,3,3}      |
 | filter()       | 函数会过滤掉不符合条件的元素，返回值是新的 RDD               | rdd1.filter(x=>x!=1)     | {2,3,3}              |
 | distinct()     | 将 RDD 里的元素进行去重操作                                  | rdd1.distinct()          | (1,2,3)              |
@@ -369,12 +380,15 @@ rdd1.flatMap(x=>x.to(4)).collect()
 | cartesian()    | 求两个 RDD 的笛卡儿积                                        | rdd1.cartesian(rdd2)     | {(1,3),(1,4)……(3,5)} |
 | groupBy()      | 分组                                                         |                          |                      |
 | sortBy()       | 排序                                                         |                          |                      |
+| reduceByKey()  | 键值对 RDD 按 key 聚合 value（转换操作，非行动操作）         | rdd.reduceByKey((x,y)=>x+y) |                      |
+| groupByKey()   | 根据key进行分组（转换操作，非行动操作）                      |                          |                      |
+| cogroup()      | 表示将多个rdd的同一个key对应的value组合到一起（转换操作，非行动操作） |                          |                      |
 
 ### 2、行动操作
 
 >  行动操作用于执行计算并按指定的方式输出结果。行动操作接受 RDD，但是返回非 RDD，即输出一个值或者结果。在 RDD 执行过程中，真正的计算发生在行动操作 
 
-```
+```text
 rdd={1,2,3,3}
 ```
 
@@ -382,24 +396,21 @@ rdd={1,2,3,3}
 | :----------------------- | :----------------------------------------------------------- | :------------------------------------ | :------------------- |
 | collect()                | 返回 RDD 的所有元素                                          | rdd.collect()                         | {1,2,3,3}            |
 | count()                  | RDD 里元素的个数                                             | rdd.count()                           | 4                    |
-| countByValue()           | 各元素在 RDD 中的出现次数                                    | rdd.countByValue()                    | {(1,1),(2,1),(3,2})} |
+| countByValue()           | 各元素在 RDD 中的出现次数                                    | rdd.countByValue()                    | {(1,1),(2,1),(3,2)}  |
 | take(num)                | 从 RDD 中返回 num 个元素                                     | rdd.take(2)                           | {1,2}                |
 | top(num)                 | 从 RDD 中，按照默认（降序）或者指定的排序返回最前面的 num 个元素 | rdd.top(2)                            | {3,3}                |
 | reduce()                 | 并行整合所有 RDD 数据，如求和操作                            | rdd.reduce((x,y)=>x+y)                | 9                    |
-| reduceByKey()            |                                                              |                                       |                      |
-| groupByKey()             | 根据key进行分组                                              |                                       |                      |
 | fold(zero)(func)         | 和 reduce() 功能一样，但需要提供初始值                       | rdd.fold(0)((x,y)=>x+y)               | 9                    |
-| foreach(func)            | 对 RDD 的每个元素都使用特定函数，没有返回值                  | rdd1.foreach(x=>printIn(x))           | 打印每一个元素       |
-| saveAsTextFile(path)     | 将数据集的元素，以文本的形式保存到文件系统中                 | rdd1.saveAsTextFile(file://home/test) |                      |
-| saveAsSequenceFile(path) | 将数据集的元素，以顺序文件格式保存到指 定的目录下            | saveAsSequenceFile(hdfs://home/test)  |                      |
+| foreach(func)            | 对 RDD 的每个元素都使用特定函数，没有返回值                  | rdd1.foreach(x=>println(x))           | 打印每一个元素       |
+| saveAsTextFile(path)     | 将数据集的元素，以文本的形式保存到文件系统中                 | rdd1.saveAsTextFile("file:///home/test") |                      |
+| saveAsSequenceFile(path) | 将数据集的元素，以顺序文件格式保存到指 定的目录下            | saveAsSequenceFile("hdfs:///home/test")  |                      |
 | first                    | 返回第一个元素                                               | rdd1.first()                          | 1                    |
-| cogroup()                | 表示将多个rdd的同一个key对应的value组合到一起                |                                       |                      |
 
 ## 七、示例代码
 
 > pi
 
-```
+```python
 from __future__ import print_function
 
 import sys
@@ -434,7 +445,7 @@ if __name__ == "__main__":
 
 > wordcount
 
-```
+```python
 from __future__ import print_function
 
 import sys
@@ -464,9 +475,9 @@ if __name__ == "__main__":
     spark.stop()
 ```
 
-### 八、pom.xml
+## 八、pom.xml
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -494,6 +505,6 @@ if __name__ == "__main__":
 
 > VM options:
 
-```
+```text
 -Dspark.master=local
 ```
