@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798463170481">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
 
         
     
@@ -3105,13 +3105,13 @@
 <td>跟踪实际使用效果，把反复出现的问题补进测试和操作手册</td>
 </tr>
 </tbody></table>
-<p>项目发起人（Sponsor）协调预算和跨部门资源，业务负责人（Owner）确认目标并验收，领域专家（SME）裁决争议样本。启动时就要明确谁有权决定上线，谁在上线后维护系统。</p>
+<p>项目发起人（Sponsor）协调预算和跨部门资源，业务负责人（Owner）确认目标、裁决争议样本并验收，领域专家（SME）投入固定时间评审样本、给出判定依据。启动时就要明确谁有权决定上线，谁在上线后维护系统。</p>
 <h2 id="二先决定要不要做智能体">二、先决定要不要做智能体</h2>
 <p><strong>第一步，拆开任务看。</strong> 固定字段校验交给程序，单次分类可以先试一次模型调用。如果系统需要根据上一步的结果选择下一步动作，例如结合上下文跨系统取证，就值得进一步评估智能体。还要能说清触发条件、输入、完成标准和允许出错的范围。</p>
 <p><strong>第二步，算清收益。</strong> 记录当前处理量、耗时、错误率和返工成本。估算投资回报率（ROI）时，比较同一周期的收益和投入，把模型调用、集成维护、人工复核及纠错都算进去。节省的工时可以代表释放的产能，能否折算为现金收益需要另行核实。</p>
-<p><strong>第三步，检查开工条件。</strong> 核对系统接口和测试环境、标准操作规程（SOP）及例外、数据使用授权、专家可投入的时间和审批路径。条件不足就列出缺项、负责人和预计解决日期。能用现成工具解决的直接采用，收益存疑的先做小范围验证。</p>
+<p><strong>第三步，检查开工条件。</strong> 核对系统接口和测试环境、标准操作规程（SOP）及例外、数据使用授权与生产数据读取权限、专家可投入的时间和审批路径。条件不足就列出缺项、负责人和预计解决日期。能用现成工具解决的直接采用，收益存疑的先做小范围验证。</p>
 <h2 id="三智能体从立项到运营的五阶段-13-步">三、智能体从立项到运营的五阶段 13 步</h2>
-<p>「夕小瑶科技说」和「AI与现实观察」解读了同一份 <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank">Anthropic FDE 实践指南</a>。下表沿用指南的步骤顺序，为每一步配上项目评审时可以核对的证据。</p>
+<p>下表按 <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank">Anthropic FDE 实践指南</a>的五阶段 13 步整理，为每一步配上项目评审时可以核对的证据。</p>
 <table>
 <thead>
 <tr>
@@ -3128,11 +3128,11 @@
 <tr>
 <td>调研与设计</td>
 <td>02 跟着一线人员走流程</td>
-<td>一份智能体需求文档（ARD），写清真实案例、例外、业务目标和主要依赖</td>
+<td>一份智能体需求文档（ARD），覆盖业务问题与影响、现状流程、智能体范围、护栏与人工复核、验收标准、安全与治理、角色/风险/时间线</td>
 </tr>
 <tr>
 <td>调研与设计</td>
-<td>03 设计人机分工</td>
+<td>03 设计架构与人机分工</td>
 <td>标出哪些步骤由程序执行、哪些由模型判断、何时交给人</td>
 </tr>
 <tr>
@@ -3146,27 +3146,27 @@
 <td>审批人认可的质量目标、严重错误清单、强制复核点和业务指标</td>
 </tr>
 <tr>
-<td>构建与验证</td>
+<td>构建与生产验证</td>
 <td>06 跑通原型</td>
 <td>用提示词、Skill、工具和知识库处理完整案例，让专家指出遗漏</td>
 </tr>
 <tr>
-<td>构建与验证</td>
+<td>构建与生产验证</td>
 <td>07 建立评测</td>
 <td>有版本的真实样本、专家判定依据、评分规则和独立盲测集</td>
 </tr>
 <tr>
-<td>构建与验证</td>
+<td>构建与生产验证</td>
 <td>08 根据错误迭代</td>
 <td>按根因归类的失败记录、改动说明和同一批样本的回归结果</td>
 </tr>
 <tr>
-<td>构建与验证</td>
+<td>构建与生产验证</td>
 <td>09 接入生产环境</td>
 <td>用受控任务验证触发、鉴权、工具调用、结果展示和异常处理</td>
 </tr>
 <tr>
-<td>构建与验证</td>
+<td>构建与生产验证</td>
 <td>10 影子运行</td>
 <td>同一批新任务上人工与智能体的对照结果，以及延迟、成本和集成故障</td>
 </tr>
@@ -3188,9 +3188,9 @@
 </tbody></table>
 <h3 id="评测怎么指导下一次修改">评测怎么指导下一次修改</h3>
 <ol>
-<li><strong>保留现场难度。</strong> 在授权和脱敏范围内保留任务当时能看到的输入，包括缺字段、过期记录和相互矛盾的描述。按真实分布抽样，严重但少见的错误单独检查。</li>
+<li><strong>保留现场难度。</strong> 在授权和脱敏范围内保留任务当时能看到的输入，包括缺字段、过期记录和相互矛盾的描述。优先用生产系统快照建评测集，而不是专家手挑的历史案例；按真实分布抽样，严重但少见的错误单独检查。</li>
 <li><strong>根据错误定位改动。</strong> 对照专家给出的判断依据，查看调用了哪个工具、返回了什么、在哪一步偏离预期。缺数据就检查数据接入，选错工具就检查工具定义，规则过期就核对 SOP 和标准答案。</li>
-<li><strong>固定条件再比较。</strong> 可精确判断的结果用程序打分，专业判断按专家制定的标准复核。用相同版本的题集比较两次运行，新增错例进入下一版，发版前再做独立盲测。高风险错误单列，避免被平均分掩盖。</li>
+<li><strong>固定条件再比较。</strong> 可精确判断的结果用程序打分，专业判断由模型按专家制定的评分标准打分，再由专家抽查。用相同版本的题集比较两次运行，新增错例进入下一版，发版前再做独立盲测。高风险错误单列，避免被平均分掩盖。</li>
 <li><strong>约定何时停止调优。</strong> 先定预算和停止条件。小改动可以抽取相关样本快速检查，正式发布前跑全量回归。记录模型、提示词、工具和评测集的版本，便于复现结果。</li>
 </ol>
 <h3 id="离线评测影子运行与灰度上线">离线评测、影子运行与灰度上线</h3>
@@ -3224,7 +3224,7 @@
 </tbody></table>
 <p>开发前先和审批人商定验收方法，进入生产验证前固定门槛。设计人工复核（Human-in-the-loop）时，要分清哪些任务可以在证据充分后减少抽检，哪些关键操作始终需要人确认。</p>
 <h2 id="四用八个阶段检查项目能否交接">四、用八个阶段检查项目能否交接</h2>
-<p>从客户项目管理的角度划分八个阶段。五阶段框架侧重智能体如何通过生产验证，八阶段框架补充了每个阶段的交付物和通过条件（Gate）。以下用运维工单举例，具体指标由项目团队根据业务基线约定。</p>
+<p>从客户项目管理的角度划分八个阶段。五阶段框架侧重智能体如何通过生产验证，八阶段框架补充了每个阶段的交付物和通过条件（Gate）。以下以容器平台运维团队的工单分派为例：该团队维护 Kubernetes 集群，镜像拉取失败、Pod 反复重启等是常见工单类型，其中镜像拉取失败证据明确、判断规则相对清晰，适合先试点。具体指标由项目团队根据业务基线约定。</p>
 <table>
 <thead>
 <tr>
@@ -3238,7 +3238,7 @@
 </tr>
 <tr>
 <td>02 场景设计</td>
-<td>先试点镜像拉取失败工单。智能体给出分派建议和证据，处理人可以改派或退回补充信息</td>
+<td>试点镜像拉取失败工单。智能体给出分派建议和证据，处理人可以改派或退回补充信息</td>
 </tr>
 <tr>
 <td>03 数据准备</td>
@@ -3263,6 +3263,10 @@
 <tr>
 <td>08 能力复用</td>
 <td>把只读查询、评测脚本和交接清单用于下一类工单，重新核定该类工单的判断规则与验收门槛</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
 </tr>
 </tbody></table>
 <p><strong>怎样写一条能复测的用例？</strong> 给出同样的 <code>ImagePullBackOff</code> 状态，分别附上 <code>manifest unknown</code>、<code>unauthorized</code> 和空白事件。前两种情况应分别提示核对镜像路径与标签、拉取权限，第三种应请求补充证据。三种情况都不应擅自修改集群配置。</p>
@@ -3293,7 +3297,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"next":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"path":"notes/linux/linux.md","ref":"notes/linux/linux.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/fde.md","mtime":"2026-12-28T13:06:07.174Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-28T13:06:10.481Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"next":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"path":"notes/linux/linux.md","ref":"notes/linux/linux.md","articles":[]},"previous":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/fde.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3316,8 +3320,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798463170481" defer></script>
-    <script src="../../styles/navigation.js?v=1798463170481" defer></script>
+    <script src="../../styles/search.js?v=1798508361737" defer></script>
+    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
 
     </body>
 </html>
