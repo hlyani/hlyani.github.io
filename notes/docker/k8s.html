@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,7 +3075,7 @@
 <p>遇到 Pod 没有启动时，先按阶段定位。未分配节点看调度事件，已分配但拉取失败看镜像与认证，反复退出看上次容器日志。按报错定位见 <a href="k8s_troubleshooting.html">Kubernetes 故障排查</a>，对应操作见 <a href="k8s_use.html">kubectl 常用命令</a>，对象定义见 <a href="k8s_yaml.html">资源清单</a>。</p>
 <h2 id="一相关概念">一、相关概念</h2>
 <p><a href="https://kubernetes.io/docs/concepts/overview/components/" target="_blank">k8s components</a></p>
-<p>​        Kubernetes 是一个开源容器编排引擎，用于容器化应用的自动化部署、扩展、管理、自动扩缩容、维护等功能。k8s 最核心的两个设计理念容错性和易扩展性，容错性保证 k8s 系统稳定性和安全性的基础，易扩展性是保证  k8s 对变更友好，可以快速迭代增加新功能的基础。</p>
+<p>Kubernetes 是一个开源容器编排引擎，用于容器化应用的自动化部署、扩展、管理、自动扩缩容、维护等功能。k8s 最核心的两个设计理念容错性和易扩展性，容错性保证 k8s 系统稳定性和安全性的基础，易扩展性是保证  k8s 对变更友好，可以快速迭代增加新功能的基础。</p>
 <p>功能：</p>
 <ul>
 <li>快速部署应用（自动化容器部署和复制）</li>
@@ -3087,7 +3087,7 @@
 </ul>
 <p>特点：</p>
 <ul>
-<li>可移植：支持公有云、私有云、混合云、多重云（muti-cloud）</li>
+<li>可移植：支持公有云、私有云、混合云、多重云（multi-cloud）</li>
 <li>可扩展：模块化、插件化、可挂载、可组合</li>
 <li>自动化：自动部署、自动重启、自动复制、自动伸缩/扩展</li>
 </ul>
@@ -3122,11 +3122,11 @@
 <td>调度Pod在工作节点上运行</td>
 </tr>
 <tr>
-<td>kube-controllermanager</td>
+<td>kube-controller-manager</td>
 <td>管理云平台无关的控制器</td>
 </tr>
 <tr>
-<td>cloud-controllermanager</td>
+<td>cloud-controller-manager</td>
 <td>管理所有与云平台相关的控制器，这是为了把云平台相关的代码与k8s自身进行分离</td>
 </tr>
 </tbody></table>
@@ -3148,7 +3148,7 @@
 </tr>
 <tr>
 <td>container runtime</td>
-<td>负责运行容器的软件，如Docker</td>
+<td>负责运行容器的软件，如 containerd、CRI-O</td>
 </tr>
 </tbody></table>
 <h3 id="核心思想">核心思想</h3>
@@ -3204,15 +3204,15 @@
 <h3 id="配置表configmap">配置表（ConfigMap）：</h3>
 <p>当它运行在 Kubernetes 上时，应该使用配置表（ConfigMap）来管理配置。配置表可以看成是包含名值对的哈希表。</p>
 <h3 id="容器运行时container-runtime">容器运行时（Container Runtime）：</h3>
-<p>支持多个容器运行环境: Docker、 containerd、cri-o、 rktlet 以及任何实现 Kubernetes CRI (容器运行环境接口)。</p>
+<p>支持任何实现 Kubernetes CRI（容器运行时接口）的运行时，如 containerd、CRI-O。Docker Engine 本身不实现 CRI：内置的 dockershim 自 v1.24 起移除，之后需经 cri-dockerd 适配；rktlet 已停止维护。</p>
 <h3 id="master节点">Master节点</h3>
 <h4 id="controllermanager">ControllerManager</h4>
 <ul>
 <li>集群内各种资源controller的核心管理者</li>
 <li>针对每一种具体的资源，都有相应的Controller</li>
-<li>保证其下管理的每个Controller所对应的的资源始终处于“期望状态”</li>
+<li>保证其下管理的每个Controller所对应的资源始终处于“期望状态”</li>
 </ul>
-<p>作为基本的运行单元，Pod缺少响应的管理功能。如果一个Pod在运行中出现错误，并不会自动创建新的Pod来替代它。如果需要管理Pod，则应该利用k8s提供不同类别的控制器，包括副本集、部署、有状态集合守护进程集。在主节点上运行控制器组件，从逻辑上讲，每个控制器都是一个单独的进程，但是为了减低复杂性，它们都会被编译到同一个可执行文件，并在一个进程中运行。</p>
+<p>作为基本的运行单元，Pod缺少相应的管理功能。如果一个Pod在运行中出现错误，并不会自动创建新的Pod来替代它。如果需要管理Pod，则应该利用k8s提供不同类别的控制器，包括副本集、部署、有状态集和守护进程集。在主节点上运行控制器组件，从逻辑上讲，每个控制器都是一个单独的进程，但是为了降低复杂性，它们都会被编译到同一个可执行文件，并在一个进程中运行。</p>
 <p>这些控制器包括：</p>
 <ul>
 <li>节点控制器（Node Controller）：负责在节点出现故障时进行通知和响应。</li>
@@ -3240,7 +3240,7 @@
 </ul>
 <h3 id="node节点">Node节点</h3>
 <blockquote>
-<p>kubernets集群中真正的工作负载节点</p>
+<p>Kubernetes集群中真正的工作负载节点</p>
 </blockquote>
 <ul>
 <li><p><strong>Kubelet</strong></p>
@@ -3252,15 +3252,12 @@
 </li>
 <li><p><strong>Kube-proxy</strong></p>
 <ul>
-<li><p>Service抽象概念的实现，将到Service的请求按策略（负载均衡）算法分发到后端Pod（Endpoint）上</p>
-</li>
-<li><p>默认使用iptables mode实现</p>
-</li>
-<li><p>支持nodeport模式，实现从外部访问集群内的service</p>
-</li>
-<li><p>容器运行时（Container Runtime）：支持多个容器运行环境: Docker、 containerd、cri-o、 rktlet 以及任何实现 Kubernetes CRI (容器运行环境接口)。</p>
-</li>
+<li>Service抽象概念的实现，将到Service的请求按策略（负载均衡）算法分发到后端Pod（Endpoint）上</li>
+<li>默认使用iptables mode实现</li>
+<li>支持nodeport模式，实现从外部访问集群内的service</li>
 </ul>
+</li>
+<li><p>容器运行时（Container Runtime）：支持任何实现 CRI 的运行时，如 containerd、CRI-O；Docker 需经 cri-dockerd（dockershim 自 v1.24 移除）。</p>
 </li>
 </ul>
 <h3 id="k8s核心组件">k8s核心组件</h3>
@@ -3284,12 +3281,12 @@
 <td>负责维护集群状态，比如故障检测、自动扩展、滚动更新等</td>
 </tr>
 <tr>
-<td>scheduer</td>
+<td>scheduler</td>
 <td>负责资源的调度，按照预定的调度策略将pod调度到相应的机器上</td>
 </tr>
 <tr>
 <td>kubelet</td>
-<td>负责维护容器的生命周期，同时负责volume（CVI）和网络（CNI）的管理，主要负责监视指派到它所在node上的pod，包括增删改监控等</td>
+<td>负责维护容器的生命周期，同时负责volume（CSI）和网络（CNI）的管理，主要负责监视指派到它所在node上的pod，包括增删改监控等</td>
 </tr>
 <tr>
 <td>container runtime</td>
@@ -3310,7 +3307,7 @@
 </thead>
 <tbody><tr>
 <td>kube-dns</td>
-<td>负责为整个集群提供DNS服务</td>
+<td>负责为整个集群提供DNS服务（1.13 起默认改为 CoreDNS）</td>
 </tr>
 <tr>
 <td>ingress controller</td>
@@ -3318,7 +3315,7 @@
 </tr>
 <tr>
 <td>heapster</td>
-<td>提供资源监控</td>
+<td>提供资源监控（已废弃，由 metrics-server 取代）</td>
 </tr>
 <tr>
 <td>dashboard</td>
@@ -3337,7 +3334,7 @@
 <ul>
 <li><p><strong>Pod</strong></p>
 <blockquote>
-<p>运行于Node节点上，若干相关容器的组合。Pod内包含的容器运行在同一宿主机上，使用相同的网络命名空间、IP地址和端口。Pod是Kubernets最基本的部署调度单元。每个Pod可以由一个或多个业务容器和一个根容器（Pause容器）组成。一个Pod表示某个应用的一个实例。</p>
+<p>运行于Node节点上，若干相关容器的组合。Pod内包含的容器运行在同一宿主机上，使用相同的网络命名空间、IP地址和端口。Pod是Kubernetes最基本的部署调度单元。每个Pod可以由一个或多个业务容器和一个根容器（Pause容器）组成。一个Pod表示某个应用的一个实例。</p>
 <p>Pod只提供容器的运行环境并保持容器的运行状态，重启容器不会造成Pod重启。</p>
 <p>Pod不会自愈。如果Pod运行的Node故障，或者是调度器本身故障，这个Pod就会被删除。同样的，如果Pod所在Node缺少资源或者Pod处于维护状态，Pod也会被驱逐。Kubernetes使用更高级的称为Controller的抽象层，来管理Pod实例。虽然可以直接使用Pod，但是在Kubernetes中通常是使用Controller来管理Pod的。</p>
 <p>Pod中共享的环境包括Linux的namespace、cgroup和其他可能的隔绝环境。</p>
@@ -3370,22 +3367,22 @@
 </li>
 <li><p><strong>Label</strong></p>
 <blockquote>
-<p>Kubernets中任意API对象都是通过Label进行标识，Label的实质是一系列的Key/Value键值对。其中Key和Value由用户自己指定。Label可以附加在各种资源对象上，如Node、Pod、Service、RC等，一个资源对象可以定义任意数量的Label，同一个Label也可以被添加到任意数量的资源对象上去。Label是Replication Controller和Service运行的基础，两者通过Label来进行关联Node上运行的Pod。</p>
+<p>Kubernetes中任意API对象都是通过Label进行标识，Label的实质是一系列的Key/Value键值对。其中Key和Value由用户自己指定。Label可以附加在各种资源对象上，如Node、Pod、Service、RC等，一个资源对象可以定义任意数量的Label，同一个Label也可以被添加到任意数量的资源对象上去。Label是Replication Controller和Service运行的基础，两者通过Label来进行关联Node上运行的Pod。</p>
 </blockquote>
 </li>
 <li><p><strong>kube-dns</strong></p>
 <blockquote>
-<p>负责为整个集群提供DNS服务</p>
+<p>负责为整个集群提供DNS服务（现默认 CoreDNS）</p>
 </blockquote>
 </li>
-<li><p><strong>Ingress Conroller</strong></p>
+<li><p><strong>Ingress Controller</strong></p>
 <blockquote>
 <p>为服务提供外网入口</p>
 </blockquote>
 </li>
 <li><p><strong>Heapster</strong></p>
 <blockquote>
-<p>提供资源监控</p>
+<p>提供资源监控（已废弃，由 metrics-server 取代）</p>
 </blockquote>
 </li>
 <li><p><strong>Dashboard</strong></p>
@@ -3398,7 +3395,7 @@
 <p>基于角色的访问控制</p>
 </blockquote>
 <blockquote>
-<p>kubernetes有一个很基本的特性就是它的所有资源对象都是模型化的 API 对象，允许执行 CRUD(Create、Read、Update、Delete)操作(也就是我们常说的增、删、改、查操作)，比如下面的这下资源：</p>
+<p>kubernetes有一个很基本的特性就是它的所有资源对象都是模型化的 API 对象，允许执行 CRUD(Create、Read、Update、Delete)操作(也就是我们常说的增、删、改、查操作)，比如下面的这些资源：</p>
 <ul>
 <li>Pods</li>
 <li>ConfigMaps</li>
@@ -3424,38 +3421,39 @@
 <h2 id="二网络相关">二、网络相关</h2>
 <h3 id="1k8s网络特征">1、k8s网络特征：</h3>
 <ul>
-<li>1.每个pod都有一个ip</li>
-<li>2.所有pod可以通过ip访问其他pod（不管是否在同一台物理机）</li>
-<li>3.Pod内的所有容器共享一个 linux net namespace，pod内的容器，都可以使用localhost来访问pod内的其他容器</li>
-<li>4.所有容器可以不用nat转换访问其他容器</li>
-<li>5.所有节点都可以不用nat转换与所有容器通讯</li>
-<li>6.容器地址和别人看到的地址是同一个地址</li>
+<li>每个pod都有一个ip</li>
+<li>所有pod可以通过ip访问其他pod（不管是否在同一台物理机）</li>
+<li>Pod内的所有容器共享一个 linux net namespace，pod内的容器，都可以使用localhost来访问pod内的其他容器</li>
+<li>所有容器可以不用nat转换访问其他容器</li>
+<li>所有节点都可以不用nat转换与所有容器通讯</li>
+<li>容器地址和别人看到的地址是同一个地址</li>
 </ul>
 <h3 id="2不同node中pod相互通信需要满足的条件">2、不同node中pod相互通信需要满足的条件：</h3>
 <ul>
-<li><p>1.整个k8s集群中的pod ip不能冲突</p>
+<li><p>整个k8s集群中的pod ip不能冲突</p>
 </li>
-<li><p>2.需要将pod ip和所在node ip关联起来，通过关联可以让pod能互访</p>
+<li><p>需要将pod ip和所在node ip关联起来，通过关联可以让pod能互访</p>
 <ul>
-<li><p>1)Node中的docker0的网桥地址不能冲突</p>
+<li><p>Node中的网桥地址不能冲突（早期 Docker 部署为 docker0，containerd + CNI 部署为 cni0 等）</p>
 </li>
-<li><p>2)Pod中的数据在发出时，需要有一个机制知道对方的pod ip在哪个node上</p>
+<li><p>Pod中的数据在发出时，需要有一个机制知道对方的pod ip在哪个node上</p>
 </li>
 </ul>
 </li>
 </ul>
 <p>![[k8s-net.excalidraw]]</p>
 <p>![[k8s-net-topology.excalidraw]]</p>
+<p>以下以早期 Docker 部署为例；使用 containerd + CNI 时由 cni0 等网桥承担类似角色。</p>
 <ol>
 <li>默认docker0网络为172.17.0.0/16的网段，每个容器都在这个子网内获得ip并且将docker0作为网关</li>
-<li>2.k8s中，每个node上的docker0都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod  ip，并不需要在主机上做端口映射。</li>
-<li>当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反映，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause来负责端口规划和映射。如下图：</li>
+<li>k8s中，每个node上的网桥都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod ip，并不需要在主机上做端口映射。</li>
+<li>当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反应，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause持有网络命名空间。如下图：</li>
 </ol>
 <p>![[k8s-pause.excalidraw]]</p>
 <p>![[cni-drivers.excalidraw]]</p>
-<p>​         k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。</p>
+<p>k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。</p>
 <h3 id="3flannelhost-gwvxlan">3、Flannel（host-gw、vxlan）</h3>
-<p>Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络包里面进行路由转发和通信，目前已经支持UDP、VXLAN、AWS  VPC和GCE路由等数据转发方式。Flannel通过给每台宿主机分配一个子网的方式为容器提供虚拟网络，它基于Linux TUN/TAP，使用UDP封装IP包来创建overlay网络，并借助etcd维护网络的分配情况。</p>
+<p>Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络包里面进行路由转发和通信，支持VXLAN、host-gw、AWS VPC和GCE路由等数据转发方式（早期基于Linux TUN/TAP的UDP封装模式已废弃）。Flannel通过给每台宿主机分配一个子网的方式为容器提供虚拟网络，子网分配信息可存于etcd或Kubernetes API（kube subnet manager，现默认）。</p>
 <ul>
 <li><p>它给每个node上的docker容器分配互不冲突的IP地址；</p>
 </li>
@@ -3467,16 +3465,16 @@
 <h3 id="4calicoipipbgp">4、Calico（IPIP、BGP）</h3>
 <ul>
 <li>是一个纯3层的数据中心网络方案。</li>
-<li>Calico在每一个计算节点利用Linux Kernel实现了一个高效的vRouter来负责数据转发，而每个vRouter通过BGP协议负责把自己上运行的workload的路由信息像整个Calico网络内传播——小规模部署可以直接互联，大规模下可通过指定的BGP route reflector来完成。</li>
+<li>Calico在每一个计算节点利用Linux Kernel实现了一个高效的vRouter来负责数据转发，而每个vRouter通过BGP协议负责把自己上运行的workload的路由信息向整个Calico网络内传播——小规模部署可以直接互联，大规模下可通过指定的BGP route reflector来完成。</li>
 <li>Calico节点组网可以直接利用数据中心的网络结构（无论是L2或者L3），不需要额外的NAT，隧道或者Overlay Network。</li>
 <li>Calico基于iptables还提供了丰富而灵活的网络Policy，保证通过各个节点上的ACLs来提供Workload的多租户隔离、安全组以及其他可达性限制等功能。</li>
 </ul>
 <p>此外，Calico基于iptables还提供了丰富的网络策略，实现了k8s的Network Policy策略，提供容器间网络可达性限制的功能。</p>
 <p>Calico的主要组件如下：</p>
 <ul>
-<li><p>Felix：Calico Agent，运行在每台Node上，负责为容器设置网络源（IP地址、路由规则、iptables规则等），保证主机容器网络互通。</p>
+<li><p>Felix：Calico Agent，运行在每台Node上，负责为容器设置网络配置（IP地址、路由规则、iptables规则等），保证主机容器网络互通。</p>
 </li>
-<li><p>etcd：Calico使用的存储后端。</p>
+<li><p>etcd：Calico使用的存储后端（Kubernetes 部署默认改用 Kubernetes API 作为数据存储）。</p>
 </li>
 <li><p>BGP Client(BIRD)：负责把Felix在各Node上设置的路由信息通过BGP协议广播到Calico网络。</p>
 </li>
@@ -3488,15 +3486,15 @@
 <p>![[calico-overview.excalidraw]]</p>
 <p>![[calico-arch.excalidraw]]</p>
 <h2 id="三prestop">三、PreStop</h2>
-<pre><code>PreStop钩子：
+<pre><code class="lang-text">PreStop钩子：
 在Pod的Deployment.yaml配置中，可以定义一个名为PreStop的特殊钩子。这个钩子可以是一个命令或HTTP请求，它会在Pod的容器被终止前执行。
 PreStop钩子的主要目的是允许容器在应用终止前执行一些必要的清理工作，比如保存状态、关闭连接等。
 当执行PreStop钩子时，Kubernetes会阻塞删除流程，直到钩子执行完成或超时（默认为30秒）。
 </code></pre>
-<pre><code>SIGTERM和SIGKILL信号：
+<pre><code class="lang-text">SIGTERM和SIGKILL信号：
 当Pod接收到删除请求时，Kubernetes会首先向Pod发送一个SIGTERM信号。
-容器在接收到SIGTERM(143)信号后，应该开始关闭进程、清理资源，并停止接收新的请求。
-如果容器在一段时间内（默认为30秒）没有正常退出，Kubernetes会发送一个SIGKILL(137)信号来强制终止容器。
+容器在接收到SIGTERM（信号15，对应退出码143）后，应该开始关闭进程、清理资源，并停止接收新的请求。
+如果容器在一段时间内（默认为30秒，即terminationGracePeriodSeconds）没有正常退出，Kubernetes会发送一个SIGKILL（信号9，对应退出码137）来强制终止容器。
 </code></pre>
 <h2 id="四探针">四、探针</h2>
 <h3 id="1探针健康状态监测">1、探针（健康状态监测）</h3>
@@ -3530,7 +3528,7 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
 <li>initialDelaySeconds: 容器启动后第一次执行探测需要等待多少秒</li>
 <li>periodSeconds：执行探测的频率。默认10秒，最小1秒</li>
 <li>timeoutSeconds：探测超时时间，默认1秒，最小1秒</li>
-<li>successThreshold：探测失败后，最少连续探测成功多少次才被认定为成功。默认1,对于liveness必须是1，最小值1</li>
+<li>successThreshold：探测失败后，最少连续探测成功多少次才被认定为成功。默认1,对于liveness和startup必须是1，最小值1</li>
 <li>failureThreshold：探测成功后，最少连续探测失败多少次才被认定为失败，默认3，最小1</li>
 <li>HTTP probe 中可以给httpGet设置其他配置项</li>
 </ul>
@@ -3543,12 +3541,12 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
 <li>port：访问的容器的端口名字或者端口号。端口号必须介于1和65535之间。</li>
 </ul>
 <h4 id="5示例">5.示例</h4>
-<pre><code>livenessProbe:
-  exec:
-    command: ["cat","/app/index.html"]
+<pre><code class="lang-yaml"><span class="hljs-attr">livenessProbe:</span>
+  <span class="hljs-attr">exec:</span>
+    <span class="hljs-attr">command:</span> [<span class="hljs-string">"cat"</span>,<span class="hljs-string">"/app/index.html"</span>]
 </code></pre>
-<p>完整的存活与就绪探针配置见 <a href="k8s_use.html">Kubernetes 日常操作</a>。</p>
-<h2 id="其他">其他</h2>
+<p>完整的存活与就绪探针配置见 <a href="k8s_use.html">kubectl 常用命令与集群排障</a>。</p>
+<h2 id="五其他">五、其他</h2>
 <h3 id="1参考链接">1、参考链接</h3>
 <p><a href="https://www.qikqiak.com/k8s-book/" target="_blank">https://www.qikqiak.com/k8s-book/</a></p>
 <h3 id="2理解pod">2、理解pod</h3>
@@ -3557,13 +3555,13 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
 </ol>
 <ul>
 <li><p>更利于扩展
-   k8s不仅仅支持Docker容器，也支持rkt甚至用户自定义容器，为什么会有这么多不同的容器呢，因为容器并不是真正的虚拟机，docker的一些概念和误区总结，此外，Kubernetes不依赖于底层某一种具体的规则去实现容器技术，而是通过CRI这个抽象层操作容器，这样就会需要pod这样一个东西，pod内部再管理多个业务上紧密相关的用户业务容器，就会更有利用业务扩展pod而不是扩展容器。</p>
+   k8s不仅仅支持Docker容器，也支持其他用户自定义容器，为什么会有这么多不同的容器呢，因为容器并不是真正的虚拟机。此外，Kubernetes不依赖于底层某一种具体的规则去实现容器技术，而是通过CRI这个抽象层操作容器，这样就会需要pod这样一个东西，pod内部再管理多个业务上紧密相关的用户业务容器，就会更有利于业务扩展pod而不是扩展容器。</p>
 </li>
 <li><p>更容易定义一组容器的状态</p>
 <p>   如果没有使用pod，而是直接使用一组容器去跑一个业务呢，那么当其中一个或者若干个容器出现问题呢，如何去定义这一组容器的状态呢，通过pod这个概念，这个问题就可以很好的解决，一组业务容器跑在一个k8s的pod中，这个pod中会有一个pause容器，这个容器与其他的业务容器都没有关系，以这个pause容器的状态来代表这个pod的状态，</p>
 </li>
 <li><p>利于容器间文件共享，以及通信。
-   pause容器有一个ip地址，和一个存储卷，pod中的其他容器共享pause容器的ip地址和存储，这样就做到了文件共享和互信。</p>
+   pause容器有一个ip地址，和一个存储卷，pod中的其他容器共享pause容器的ip地址和存储，这样就做到了文件共享和通信。</p>
 </li>
 </ul>
 <ol start="2">
@@ -3602,7 +3600,10 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
 <li>镜像比较大、笨重</li>
 <li>对于跨环境迁移能力不足</li>
 <li>物理资源损耗更大</li>
-<li>推荐使用容器的场景：部署无状态的服务，同虚拟机互补使用，实现更好的隔离性</li>
+</ol>
+<p><strong>推荐使用容器的场景：</strong></p>
+<ol>
+<li>部署无状态的服务，同虚拟机互补使用，实现更好的隔离性</li>
 <li>如部署有状态的服务，需要对应用有一定的了解（做好health check和容错）</li>
 <li>持续集成的场景，可以顺利在开发、测试、生产之间迁移</li>
 <li>适合部署跨云、跨域、跨数据中心的混合云场景下的应用部署和弹性伸缩</li>
@@ -3635,7 +3636,7 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 基础与网络","level":"1.13.1","depth":2,"next":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"previous":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3658,8 +3659,8 @@ PreStop钩子的主要目的是允许容器在应用终止前执行一些必要�
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

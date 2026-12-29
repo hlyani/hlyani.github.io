@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,70 +3076,70 @@
 <pre><code class="lang-bash">ip addr add 192.168.1.100/24 dev eth0
 ip addr del 192.168.1.100/24 dev eth0
 </code></pre>
-<pre><code>ssh-keygen -R 192.168.1.100
+<pre><code class="lang-bash">ssh-keygen <span class="hljs-attr">-R</span> 192.168.1.100
 </code></pre>
-<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"root:123"</span> | chpasswd
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"root:&lt;新密码&gt;"</span> | chpasswd
 </code></pre>
 <pre><code class="lang-bash">kubectl completion bash
 </code></pre>
 <p>证书有效期和远端证书的查询命令见<a href="#%E6%9F%A5%E7%9C%8B%E8%AF%81%E4%B9%A6%E6%98%AF%E5%90%A6%E8%BF%87%E6%9C%9F">查看证书是否过期</a>。</p>
-<pre><code>pgrep -a python
-ps -efww|grep python
+<pre><code class="lang-bash">pgrep <span class="hljs-attr">-a</span> python
+ps <span class="hljs-attr">-efww</span>|grep python
 </code></pre>
 <pre><code class="lang-bash">ss <span class="hljs-attr">-tunl</span>
 netstat <span class="hljs-attr">-ntlp</span>
 </code></pre>
-<pre><code>base64 -d /hl/ca.base64 &gt; /hl/ca.crt
-cat /hl/token|tr -d '\n'  &gt; token1
+<pre><code class="lang-bash"><span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span> ./ca.base64 &gt; ./ca.crt
+<span class="hljs-built_in">cat</span> ./token|<span class="hljs-built_in">tr</span> <span class="hljs-attr">-d</span> <span class="hljs-string">'\n'</span> &gt; token1
 </code></pre>
 <h2 id="操作技巧">操作技巧</h2>
-<pre><code class="lang-console"><span class="hljs-meta prompt_"># </span><span class="language-bash">清空文件</span>
-<span class="hljs-meta prompt_">&gt; </span><span class="language-bash">access.log</span>
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">生成大文件</span>
+<pre><code class="lang-text"># 清空文件
+&gt; access.log
+
+# 生成大文件
 dd if=/dev/zero of=file.img bs=1M count=1024
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">安全擦除硬盘</span>
+
+# 安全擦除硬盘
 dd if=/dev/urandom of=/dev/sda
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">快速制作系统盘，/dev/sdb U盘</span>
+
+# 快速制作系统盘，/dev/sdb U盘
 dd if=ubuntu-server-amd64.iso of=/dev/sdb
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">查看某个进程运行时间</span>
+
+# 查看某个进程运行时间
 ps -p 10167 -o etimes,etime
-<span class="hljs-meta prompt_"># </span><span class="language-bash">获取进程内存信息</span>
+# 获取进程内存信息
 ps -p 10167 -o rss
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">时间戳快速转换</span>
+
+# 时间戳快速转换
 date -d@1234567890 +"%Y-%m-%d %H:%M:%S"
-<span class="hljs-meta prompt_"># </span><span class="language-bash">查看当前时间戳</span>
+# 查看当前时间戳
 date +%s
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">删除乱码文件</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">ls</span>  <span class="hljs-attr">-i</span></span>
-138957 a.txt  138959 T.txt  132395 ڹ��.txt
-<span class="hljs-meta prompt_">
-$ </span><span class="language-bash">find . <span class="hljs-attr">-inum</span> 132395 <span class="hljs-attr">-exec</span> <span class="hljs-built_in">rm</span> {} \;</span>
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">获取公网IP</span>
+
+# 删除乱码文件
+$ ls  -i
+138957 a.txt  138959 T.txt  132395 ڹۿ۾.txt
+
+$ find . -inum 132395 -exec rm {} \;
+
+# 获取公网IP
 curl ip.sb
 curl ifconfig.me
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">批量下载网页资源</span>
+
+# 批量下载网页资源
 wget -r -nd -np --accept=pdf http://fast.dpdk.org/doc/pdf-guides/
 wget -r -np -nH -R index.html http://url/including/files/you/want/to/download/
     -r 遍历所有子目录
     -np 不到上一层子目录去
-    -nH 不要讲文件保存到主机名文件
+    -nH 不要将文件保存到主机名目录
     -R index.html 不下载index.html文件
-    
-<span class="hljs-meta prompt_"># </span><span class="language-bash">开机启动</span>
+
+# 开机启动
 1.
 /etc/rc.local
-chmod +xxx /etc/rc.local
+chmod +x /etc/rc.local
 
 2.
-<span class="hljs-meta prompt_"># </span><span class="language-bash">Crontab 可以使用 @reboot 来执行主机启动之后的命令。</span>
+# Crontab 可以使用 @reboot 来执行主机启动之后的命令。
 crontab -e
 @reboot /root/script/restart.sh
 
@@ -3161,74 +3161,74 @@ WantedBy=default.target
 <pre><code class="lang-bash">apt-get <span class="hljs-attr">-y</span> install pigz
 </code></pre>
 <h4 id="2压缩">2、压缩</h4>
-<pre><code>tar cvf - 目录名 | pigz -9 -p 24 &gt; file.tgz
-#pigz：用法-9是压缩比率比较大，-p是指定cpu的核数。
-tar cvf - /opt/hadoop-2.7.3.tar.gz | pigz -9 -p 4 &gt;hadoop-2.7.3.tgz
+<pre><code class="lang-bash">tar cvf - 目录名 | pigz <span class="hljs-attr">-9</span> <span class="hljs-attr">-p</span> 24 &gt; file.tgz
+<span class="hljs-comment">#pigz：用法-9是压缩比率比较大，-p是指定cpu的核数。</span>
+tar cvf - /opt/hadoop-2.7.3 | pigz <span class="hljs-attr">-9</span> <span class="hljs-attr">-p</span> 4 &gt; hadoop-2.7.3.tgz
 </code></pre>
 <h4 id="3解压">3、解压</h4>
-<pre><code>pigz -d file.tgz
-tar -xf file
-#tar -xf --format=posix file
+<pre><code class="lang-bash">pigz <span class="hljs-attr">-d</span> file.tgz
+tar <span class="hljs-attr">-xf</span> file.tar
+<span class="hljs-comment"># 也可以直接用 tar 解 gzip 归档：tar -xzf file.tgz</span>
 </code></pre>
 <h3 id="sed">sed</h3>
 <h4 id="1ip地址匹配替换">1、ip地址匹配替换</h4>
 <pre><code class="lang-bash">sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/presenter_server_ip=[0-9.]*/presenter_server_ip=<span class="hljs-variable">${presenter_connect_ip}</span>/g"</span> <span class="hljs-variable">${cur_path}</span>/presenterserver/<span class="hljs-variable">${app_name}</span>/config/config.conf
 </code></pre>
 <h4 id="2多段替换">2、多段替换</h4>
-<pre><code>sed -i -e "s#apk -U#sed -i 's+https://dl-cdn.alpinelinux.org+${NGINX}/alpine+g' /etc/apk/repositories \&amp;\&amp; apk -U#g" \
-    -e "s#https://github.com/aquasecurity/trivy/releases/download#${NGINX}/kymoc_build/trivy#g" Dockerfile.dapper
+<pre><code class="lang-bash">sed <span class="hljs-attr">-i</span> <span class="hljs-attr">-e</span> <span class="hljs-string">"s#apk -U#sed -i 's+https://dl-cdn.alpinelinux.org+<span class="hljs-variable">${NGINX}</span>/alpine+g' /etc/apk/repositories \&amp;\&amp; apk -U#g"</span> \
+    <span class="hljs-attr">-e</span> <span class="hljs-string">"s#https://github.com/aquasecurity/trivy/releases/download#<span class="hljs-variable">${NGINX}</span>/kymoc_build/trivy#g"</span> Dockerfile.dapper
 </code></pre>
 <h4 id="3匹配行前插入">3、匹配行前插入</h4>
-<pre><code class="lang-bash">sed <span class="hljs-attr">-i</span> <span class="hljs-string">'/# Usage:/i\\\cp -rf kymoc /usr/local/bin/kymoc'</span> <span class="hljs-built_in">test</span>
+<pre><code class="lang-bash">sed <span class="hljs-attr">-i</span> <span class="hljs-string">'/# Usage:/i\cp -rf kymoc /usr/local/bin/kymoc'</span> <span class="hljs-built_in">test</span>
 </code></pre>
 <h4 id="4匹配行后追加">4、匹配行后追加</h4>
 <pre><code class="lang-bash">sed <span class="hljs-attr">-i</span> <span class="hljs-string">'/# Usage:/a\INSTALL_KYMOC_SKIP_DOWNLOAD=true'</span> <span class="hljs-built_in">test</span>
 </code></pre>
 <h4 id="5最后一行后添加">5、最后一行后添加</h4>
-<pre><code class="lang-bash">sed  <span class="hljs-string">'$ahello'</span>  1.txt
+<pre><code class="lang-bash">sed <span class="hljs-string">'$ahello'</span> 1.txt
 </code></pre>
 <h4 id="6最后一行前插入">6、最后一行前插入</h4>
-<pre><code class="lang-bash">sed <span class="hljs-string">'$ihello'</span>  1.txt
+<pre><code class="lang-bash">sed <span class="hljs-string">'$ihello'</span> 1.txt
 </code></pre>
 <h4 id="7删除文中行">7、删除文中行</h4>
-<pre><code>sed  '4d'  1.txt    #删除第四行
+<pre><code class="lang-bash">sed <span class="hljs-string">'4d'</span> 1.txt    <span class="hljs-comment">#删除第四行</span>
 </code></pre>
 <h4 id="8删除匹配行">8、删除匹配行</h4>
-<pre><code>sed  '/123/d'   1.txt   #删除匹配123的行
+<pre><code class="lang-bash">sed <span class="hljs-string">'/123/d'</span> 1.txt   <span class="hljs-comment">#删除匹配123的行</span>
 </code></pre>
 <h4 id="9删除空行">9、删除空行</h4>
-<pre><code>sed  '/^$/d'    1.txt    #删除空行
+<pre><code class="lang-bash">sed <span class="hljs-string">'/^$/d'</span> 1.txt    <span class="hljs-comment">#删除空行</span>
 </code></pre>
 <h4 id="10获取磁盘大小">10、获取磁盘大小</h4>
-<pre><code>lsblk -ndb -o SIZE /dev/sda
-blockdev --getsize64 /dev/sda
+<pre><code class="lang-bash">lsblk <span class="hljs-attr">-ndb</span> <span class="hljs-attr">-o</span> SIZE /dev/sda
+blockdev <span class="hljs-attr">--getsize64</span> /dev/sda
 </code></pre>
 <h4 id="11shell-编译成二进制">11、shell 编译成二进制</h4>
-<pre><code> apt install -y shc gcc
- shc -f a.sh
- gcc -static a.sh.x.c
+<pre><code class="lang-bash">apt install <span class="hljs-attr">-y</span> shc gcc
+shc <span class="hljs-attr">-f</span> a.sh
+gcc <span class="hljs-attr">-static</span> a.sh.x.c
 </code></pre>
 <h4 id="12sshpass">12、sshpass</h4>
-<pre><code>apk add openssh sshpass
-sshpass -p qwe ssh -l root 192.168.0.33 "cat /etc/hosts"
+<pre><code class="lang-bash">apk add openssh sshpass
+sshpass <span class="hljs-attr">-p</span> <span class="hljs-string">'&lt;密码&gt;'</span> ssh <span class="hljs-attr">-l</span> root 192.0.2.33 <span class="hljs-string">"cat /etc/hosts"</span>
 </code></pre>
 <h4 id="13gcc-打包静态库去除静态库中符号调试和debug信息">13、gcc 打包静态库，去除静态库中符号、调试和debug信息</h4>
-<pre><code>gcc hello.c -o hello -static
+<pre><code class="lang-bash">gcc hello.c <span class="hljs-attr">-o</span> hello <span class="hljs-attr">-static</span>
 strip hello
 </code></pre>
 <h4 id="14每三小时执行一次定时任务">14、每三小时执行一次定时任务</h4>
-<pre><code>crontab -l
+<pre><code class="lang-text">crontab -l
 crontab -e
 0 */3 * * * docker restart samba
 </code></pre>
 <h3 id="dd-命令">dd 命令</h3>
 <p>整盘备份、镜像校验、块大小和同步写入的区别见 <a href="dd.html">dd 文件复制与磁盘镜像</a>。要给根分区扩容，先用 <code>findmnt /</code> 确认文件系统和逻辑卷，再看 <a href="lvm.html">LVM 扩容</a>。文件系统损坏时先保留副本，勿向故障盘写入。</p>
 <h3 id="别名">别名</h3>
-<pre><code>alias aming='pwd'
-unalias aming
+<pre><code class="lang-bash"><span class="hljs-built_in">alias</span> aming=<span class="hljs-string">'pwd'</span>
+<span class="hljs-built_in">unalias</span> aming
 </code></pre>
 <h3>";","&amp;&amp;","||"</h3>
-<pre><code>使用 ”;” 时，不管command1是否执行成功都会执行command2；
+<pre><code class="lang-text">使用 ”;” 时，不管command1是否执行成功都会执行command2；
 
 使用 “&amp;&amp;” 时，只有command1执行成功后，command2才会执行，否则command2不执行；
 
@@ -3271,10 +3271,10 @@ unalias aming
 <p>核心输出的消息。也会被送到s y s l o g。</p>
 </li>
 <li><p><strong>/proc/ksyms</strong></p>
-<p>核心符号表。</p>
+<p>核心符号表（旧内核接口，2.6 起由 /proc/kallsyms 取代）。</p>
 </li>
 <li><p><strong>/proc/loadavg</strong></p>
-<p>系统“平均负载”； 3个没有意义的指示器指出系统当前的工作量。</p>
+<p>系统“平均负载”，前 3 个数值分别是 1、5、15 分钟的平均负载。</p>
 </li>
 <li><p><strong>/proc/meminfo</strong></p>
 <p>各种存储器使用信息，包括物理内存和交换分区( s w a p )。</p>
@@ -3348,7 +3348,13 @@ grep <span class="hljs-attr">-E</span> <span class="hljs-string">'^root|bash$'</
 tar <span class="hljs-attr">-czf</span> - yolov3.om | <span class="hljs-built_in">split</span> <span class="hljs-attr">-b</span> 100M - yolov3.om_
 </code></pre>
 <h3 id="修改用户名密码">修改用户名、密码</h3>
-<pre><code>vim /etc/hostname
+<p>推荐用专用命令修改，避免手改 <code>/etc/passwd</code>、<code>/etc/shadow</code> 出错：</p>
+<pre><code class="lang-bash">hostnamectl set-hostname 新主机名
+usermod <span class="hljs-attr">-l</span> 新用户名 旧用户名
+passwd 新用户名
+</code></pre>
+<p>手动方式（需同步修改相关文件）：</p>
+<pre><code class="lang-text">vim /etc/hostname
 vim /etc/hosts
 
 vim /etc/passwd
@@ -3357,7 +3363,7 @@ vim /etc/shadow
 passwd {your_name}
 </code></pre>
 <h3 id="linux快捷键">linux快捷键</h3>
-<pre><code>ctrl + a  光标跳到行首
+<pre><code class="lang-text">ctrl + a  光标跳到行首
 ctrl + e  光标跳到行尾
 ctrl + b  光标左移一个字母
 ctrl + f  光标右移一个字母
@@ -3375,32 +3381,36 @@ esc + b   往左跳一个单词
 <h4 id="1安装-1">1、安装</h4>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install iperf3
 </code></pre>
-<h4 id="2server执行192168212">2、Server执行(192.168.21.2)</h4>
+<h4 id="2server执行192022">2、Server执行(192.0.2.2)</h4>
 <blockquote>
-<p>持续测试1个小时，每10秒打印一次输出结果   </p>
+<p>每10秒打印一次输出结果</p>
 <p>-J 以Json格式输出测试结果</p>
 <p>-P 指定同时连接测试的数量，默认一条连接</p>
 <p>-u 使用UDP</p>
 <p>--sctp 使用SCTP</p>
 <p>缺省iperf3使用上传模式：Client负责发送数据，Server负责接收；如果需要测试下载速度，则在Client侧使用-R参数即可</p>
+<p>测试时长由 Client 侧 <code>-t</code> 控制（如 <code>-t 3600</code> 持续 1 小时），Server 侧 <code>-t</code> 不生效</p>
 </blockquote>
-<pre><code>iperf3 -s -p 5201 -i 10 -t 3600
+<pre><code class="lang-bash">iperf3 <span class="hljs-attr">-s</span> <span class="hljs-attr">-p</span> 5201 <span class="hljs-attr">-i</span> 10
 </code></pre>
 <h4 id="3client执行">3、Client执行</h4>
-<pre><code>iperf3 -c 192.168.21.2 -p 5201
+<pre><code class="lang-bash">iperf3 <span class="hljs-attr">-c</span> 192.0.2.2 <span class="hljs-attr">-p</span> 5201 <span class="hljs-attr">-t</span> 3600
 </code></pre>
 <h3 id="python-环境切换">Python 环境切换</h3>
 <p>在项目目录中运行 <code>python3 -m venv .venv</code>，通过 <code>.venv/bin/python -V</code> 核对版本。需要切换不同解释器时也可使用<a href="conda.html">Conda 环境</a>。保留系统工具依赖的 Python 路径。</p>
 <h3 id="永久修改-dns">永久修改 DNS</h3>
-<pre><code class="lang-ini">vim /etc/systemd/resolved.conf
-<span class="hljs-section">[Resolve]</span>
+<pre><code class="lang-bash">vim /etc/systemd/resolved.conf
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[Resolve]</span>
 <span class="hljs-attr">DNS</span>=119.29.29.29
-
-systemctl restart systemd-resolved
+</code></pre>
+<pre><code class="lang-bash">systemctl restart systemd-resolved
 </code></pre>
 <h3 id="内核模块自动加载">内核模块自动加载</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"test"</span> &gt; /etc/modules-load.d/test.conf
 <span class="hljs-built_in">cp</span> test.ko /lib/modules/4.19.37-rt19/kernel/
+<span class="hljs-comment"># 更新模块依赖关系</span>
+depmod <span class="hljs-attr">-a</span> 4.19.37-rt19
 </code></pre>
 <h3 id="缺少stdioh头文件">缺少stdio.h头文件</h3>
 <pre><code class="lang-bash">apt install <span class="hljs-attr">-y</span> build-essential
@@ -3409,14 +3419,14 @@ systemctl restart systemd-resolved
 <blockquote>
 <p>-g gdb 调试</p>
 </blockquote>
-<pre><code>gcc server.c -g -o server -lpthread
+<pre><code class="lang-bash">gcc server.c <span class="hljs-attr">-g</span> <span class="hljs-attr">-o</span> server <span class="hljs-attr">-lpthread</span>
 gdb ./server
 </code></pre>
 <h3 id="获取当前时间">获取当前时间</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">date</span> <span class="hljs-string">'+%Y%m%d%H%M%S'</span>
 </code></pre>
 <h3 id="tmux">tmux</h3>
-<pre><code>tmux ls
+<pre><code class="lang-text">tmux ls
 tmux attach -t 0
 
 # 后台
@@ -3427,9 +3437,9 @@ Ctrl+b s
 tmux split-window
 Ctrl+b "
 # 垂直拆分
-"tmux split-window -h
+tmux split-window -h
 Ctrl+b %
-#切换窗口 
+#切换窗口
 Ctrl+b 上下左右
 # 关闭窗口
 Ctrl+b x
@@ -3437,42 +3447,42 @@ Ctrl+b x
 Ctrl+b z
 </code></pre>
 <h3 id="shell-set">shell set</h3>
-<pre><code>set -o errexit/set -e
+<pre><code class="lang-bash"><span class="hljs-built_in">set</span> <span class="hljs-attr">-o</span> errexit   <span class="hljs-comment"># 等价 set -e</span>
 </code></pre>
 <blockquote>
 <p> 脚本在遇到任何非零退出状态的命令时立即退出。有助于快速检测到错误，并且能够避免严重的错误导致脚本继续执行下去。</p>
 </blockquote>
-<pre><code>set -o nounset/set -u
+<pre><code class="lang-bash"><span class="hljs-built_in">set</span> <span class="hljs-attr">-o</span> nounset   <span class="hljs-comment"># 等价 set -u</span>
 </code></pre>
 <blockquote>
 <p>脚本在使用未设置的变量时立即退出。</p>
 </blockquote>
-<pre><code>set -o pipefail
+<pre><code class="lang-bash"><span class="hljs-built_in">set</span> <span class="hljs-attr">-o</span> pipefail
 </code></pre>
 <blockquote>
-<p>使整个管道命令的退出状态与其中的最后一个命令的退出状态保持一致。</p>
+<p>管道中任一命令失败（非零退出）时，整个管道返回非零退出状态；默认只取最后一个命令的退出状态。</p>
 </blockquote>
-<pre><code>set -o noglob
+<pre><code class="lang-bash"><span class="hljs-built_in">set</span> <span class="hljs-attr">-o</span> <span class="hljs-built_in">noglob</span>
 </code></pre>
 <blockquote>
 <p>禁用通配符的展开。</p>
 </blockquote>
 <h3 id="卸载硬盘">卸载硬盘</h3>
-<p>遇到 <code>target is busy</code>，先检查 <a href="linux_u.html">U 盘与挂载点占用</a>。例子中的 <code>/hl</code> 需要替换为实际挂载点。退出占用目录并正常停止写入后执行 <code>umount /hl</code>，用 <code>findmnt --mountpoint /hl</code> 复查。</p>
+<p>遇到 <code>target is busy</code>，先检查 <a href="linux_u.html">U 盘与挂载点占用</a>。例子中的 <code>/mnt/data</code> 需要替换为实际挂载点。退出占用目录并正常停止写入后执行 <code>umount /mnt/data</code>，用 <code>findmnt --mountpoint /mnt/data</code> 复查。</p>
 <h3 id="指定目录压缩并删除源文件">指定目录压缩，并删除源文件</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">--remove-files</span> <span class="hljs-attr">-zcf</span> dist/aaa-<span class="hljs-variable">${arch}</span>.tar.gz <span class="hljs-attr">-C</span> bbb/ .
 </code></pre>
 <h3 id="curl">curl</h3>
-<pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> http://xx.tar <span class="hljs-attr">--progress-bar</span>
+<pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> https://example.com/file.tar <span class="hljs-attr">--progress-bar</span>
 </code></pre>
 <h3 id="bzip2">bzip2</h3>
-<pre><code>docker save aaa:v1.0.0 aaa_v1.0.0_image_arm64.tar  
-bzip2 -z aaa_v1.0.0_image_arm64.tar.bz2
+<pre><code class="lang-bash">docker save <span class="hljs-attr">-o</span> aaa_v1.0.0_image_arm64.tar aaa:v1.0.0
+bzip2 <span class="hljs-attr">-z</span> aaa_v1.0.0_image_arm64.tar
 
-ls aaa_v1.0.0_image_arm64.tar.bz2|xargs bzip2 -cd|docker load
+<span class="hljs-built_in">ls</span> aaa_v1.0.0_image_arm64.tar.bz2|xargs bzip2 <span class="hljs-attr">-cd</span>|docker load
 </code></pre>
 <h3 id="获取窗口大小">获取窗口大小</h3>
-<pre><code>stty size
+<pre><code class="lang-bash"><span class="hljs-built_in">stty</span> size
 </code></pre>
 <h3 id="jq">jq</h3>
 <pre><code class="lang-bash">wget https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
@@ -3486,21 +3496,21 @@ python3 <span class="hljs-attr">-m</span> json.tool data.json
 <h3 id="查看端口">查看端口</h3>
 <pre><code class="lang-bash">ss <span class="hljs-attr">-tuln</span>
 </code></pre>
-<pre><code>iptables -t nat -L -n -v
+<pre><code class="lang-bash">iptables <span class="hljs-attr">-t</span> nat <span class="hljs-attr">-L</span> <span class="hljs-attr">-n</span> <span class="hljs-attr">-v</span>
 </code></pre>
 <pre><code class="lang-bash">netstat <span class="hljs-attr">-tuln</span>
 </code></pre>
 <h3 id="查看证书是否过期">查看证书是否过期</h3>
-<pre><code>openssl x509 -in /etc/nginx/ssl/server.crt -noout -dates
+<pre><code class="lang-bash">openssl x509 <span class="hljs-attr">-in</span> /etc/nginx/ssl/server.crt <span class="hljs-attr">-noout</span> <span class="hljs-attr">-dates</span>
 </code></pre>
 <blockquote>
 <p><code>notBefore</code> 表示证书的生效时间。</p>
 <p><code>notAfter</code> 表示证书的过期时间。</p>
 </blockquote>
-<pre><code>openssl s_client -connect your-domain.com:443 -servername your-domain.com &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -dates
+<pre><code class="lang-bash">openssl s_client <span class="hljs-attr">-connect</span> your-domain.com:443 <span class="hljs-attr">-servername</span> your-domain.com &lt;/dev/null 2&gt;/dev/null | openssl x509 <span class="hljs-attr">-noout</span> <span class="hljs-attr">-dates</span>
 </code></pre>
 <h3 id="进程-id-及其启动命令">进程 ID 及其启动命令</h3>
-<pre><code>pgrep -a python
+<pre><code class="lang-bash">pgrep <span class="hljs-attr">-a</span> python
 </code></pre>
 <blockquote>
 <p><code>-a</code> 参数会显示完整的命令行。</p>
@@ -3513,7 +3523,7 @@ python3 <span class="hljs-attr">-m</span> json.tool data.json
 <p><code>-f</code>：以完整格式显示。</p>
 <p><code>-w</code>：宽格式显示，确保显示完整的命令行。</p>
 </blockquote>
-<pre><code>UID         PID   PPID  C STIME TTY          TIME CMD
+<pre><code class="lang-text">UID         PID   PPID  C STIME TTY          TIME CMD
 root          1      0  0 08:00 ?        00:00:01 /sbin/init
 user      12345      1  0 08:01 ?        00:00:05 python3 my_script.py --arg1 value1
 user      67890  12345  1 08:02 ?        00:00:10 python3 another_script.py
@@ -3528,26 +3538,26 @@ user      67890  12345  1 08:02 ?        00:00:10 python3 another_script.py
 <p><code>TIME</code>：CPU 使用时间。</p>
 <p><code>CMD</code>：启动命令及其参数。</p>
 </blockquote>
-<pre><code>htop
+<pre><code class="lang-bash">htop
 </code></pre>
 <blockquote>
 <p>在界面中按 <code>F4</code>，然后输入 <code>python</code>，即可筛选出与 Python 相关的进程</p>
 </blockquote>
-<pre><code>top -c
+<pre><code class="lang-bash">top <span class="hljs-attr">-c</span>
 </code></pre>
 <blockquote>
 <p>输入 <code>o</code> 然后输入 <code>COMMAND=python</code>，可以筛选与 Python 相关的进程。</p>
 </blockquote>
 <h3 id="sublime-替换重复行">sublime 替换重复行</h3>
-<pre><code>Ctrl+H
+<pre><code class="lang-text">Ctrl+H
 
 ^(.+)$[\r\n](^\1$[\r\n]{0, 1})+
 
 \1\n
 </code></pre>
 <h3 id="清理内存缓存">清理内存缓存</h3>
-<pre><code>sync
-echo 3 &gt; /proc/sys/vm/drop_caches
+<pre><code class="lang-bash"><span class="hljs-built_in">sync</span>
+<span class="hljs-built_in">echo</span> 3 &gt; /proc/sys/vm/drop_caches
 </code></pre>
 <ul>
 <li><p>echo 3</p>
@@ -3560,52 +3570,55 @@ echo 3 &gt; /proc/sys/vm/drop_caches
 </li>
 </ul>
 <h3 id="nohup">nohup</h3>
-<pre><code>local cmd="docker exec -t kubeasz ezctl add-node ${CLUSTER} ${ip}"
-local log="/tmp/add-node.log"
+<pre><code class="lang-bash"><span class="hljs-built_in">local</span> cmd=<span class="hljs-string">"docker exec -t kubeasz ezctl add-node <span class="hljs-variable">${CLUSTER}</span> <span class="hljs-variable">${ip}</span>"</span>
+<span class="hljs-built_in">local</span> <span class="hljs-built_in">log</span>=<span class="hljs-string">"/tmp/add-node.log"</span>
 
-nohup $cmd &gt; $log 2&gt;&amp;1 &amp;
+<span class="hljs-built_in">nohup</span> <span class="hljs-variable">$cmd</span> &gt; <span class="hljs-variable">$log</span> 2&gt;&amp;1 &amp;
 
-tail -n +1 -f $log
+<span class="hljs-built_in">tail</span> <span class="hljs-attr">-n</span> +1 <span class="hljs-attr">-f</span> <span class="hljs-variable">$log</span>
 </code></pre>
 <h3 id="dos2unix">dos2unix</h3>
 <blockquote>
 <p>LF 或 CRLF</p>
 </blockquote>
-<pre><code>dos2unix filename
+<pre><code class="lang-bash">dos2unix filename
 </code></pre>
 <h3 id="kill">kill</h3>
-<pre><code>kill -HUP $(pgrep -f gunicorn)
-kill -USR2 1
-pkill -f gunicorn
-kill -9 $(pgrep python)
+<pre><code class="lang-bash"><span class="hljs-built_in">kill</span> <span class="hljs-attr">-HUP</span> $(pgrep <span class="hljs-attr">-f</span> gunicorn)
+<span class="hljs-built_in">kill</span> <span class="hljs-attr">-USR2</span> 1
+pkill <span class="hljs-attr">-f</span> gunicorn
+<span class="hljs-built_in">kill</span> <span class="hljs-attr">-9</span> $(pgrep python)
 </code></pre>
+<p>gunicorn 钩子与重载时机见 <a href="../python/flask.html">Flask 路由、模板与请求处理</a>。</p>
 <h3 id="base64">base64</h3>
-<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-attr">-n</span> <span class="hljs-string">'qwe'</span>|<span class="hljs-built_in">base64</span> <span class="hljs-attr">-w0</span>|openssl rsautl <span class="hljs-attr">-encrypt</span> <span class="hljs-attr">-pubin</span> <span class="hljs-attr">-inkey</span> public.pem|<span class="hljs-built_in">base64</span> <span class="hljs-attr">-w0</span>
+<pre><code class="lang-bash"><span class="hljs-comment"># OpenSSL 3.0 起 rsautl 已弃用，可改用 openssl pkeyutl -encrypt -pubin -inkey public.pem</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-attr">-n</span> <span class="hljs-string">'qwe'</span>|<span class="hljs-built_in">base64</span> <span class="hljs-attr">-w0</span>|openssl rsautl <span class="hljs-attr">-encrypt</span> <span class="hljs-attr">-pubin</span> <span class="hljs-attr">-inkey</span> public.pem|<span class="hljs-built_in">base64</span> <span class="hljs-attr">-w0</span>
 </code></pre>
 <h3 id="linux系统启动过程">Linux系统启动过程</h3>
 <blockquote>
 <p>Linux系统的启动过程：内核引导、运行init、系统初始化、建立终端、用户登录系统</p>
+<p>以下为传统 SysV init 的流程；systemd 发行版用 target 取代运行级别。</p>
 </blockquote>
 <h4 id="1内核引导">1、内核引导</h4>
 <blockquote>
 <p>当计算机打开电源后，首先是BIOS开机自检，按照BIOS中设置的设备的启动设备（通常是硬盘）来启动。操作系统接管软件后，首先读入/boot目录下的内核文件。</p>
 </blockquote>
-<pre><code>操作系统 -&gt; /boot
+<pre><code class="lang-text">操作系统 -&gt; /boot
 </code></pre>
 <h4 id="2运行-init">2、运行 init</h4>
 <blockquote>
-<p>init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inintab。</p>
+<p>init进程是系统所有进程的起点，没有这个进程，系统中任何进程都不会启动。init程序首先是需要读取配置文件/etc/inittab。</p>
 </blockquote>
-<pre><code>操作系统 -&gt; /boot -&gt; init进程
+<pre><code class="lang-text">操作系统 -&gt; /boot -&gt; init进程
 </code></pre>
-<h4 id="运行级别">运行级别</h4>
+<h4 id="3运行级别">3、运行级别</h4>
 <blockquote>
 <p>许多程序需要开机启动。windows叫做“服务”（service）在linux叫做“守护进程”（daemon）。</p>
 <p>init进程的一大任务，就是去运行这些开机启动程序。</p>
 <p>但，不同场合需要启动不同的程序，比如用作服务器时，需要启动apache，用作桌面就不需要。</p>
 <p>linux允许为不同的场合，分配不同的开机启动程序，这叫做“运行级别”（runlevel）。也就是，启动时根据“运行级别”，确定要运行哪些程序。</p>
 </blockquote>
-<pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别
+<pre><code class="lang-text">操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别
 </code></pre>
 <p>linux系统有7个运行级别（runlevel）：</p>
 <ul>
@@ -3617,36 +3630,44 @@ kill -9 $(pgrep python)
 <li>运行级别5：x11控制台，登录后进入图形GUI模式</li>
 <li>运行级别6：系统正常关闭并重启，默认运行级别不能设为6，否则不能正常启动</li>
 </ul>
-<h4 id="3系统初始化">3、系统初始化</h4>
+<h4 id="4系统初始化">4、系统初始化</h4>
 <blockquote>
-<p>在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的终于脚本。</p>
+<p>在init的配置文件中有这么一行： si::sysinit:/etc/rc.d/rc.sysinit 它调用执行了/etc/rc.d/rc.sysinit，而rc.sysinit是一个bash shell的脚本，它主要是完成一些系统初始化的工作，rc.sysinit是每一个运行级别都要首先运行的重要脚本。</p>
 <p>它主要完成的工作有：激活交换分区，检查磁盘，加载硬件模块以及其它一些需要优先执行的任务。</p>
 </blockquote>
-<pre><code>15:5:wait:/etc/rc.d/rc 5
+<pre><code class="lang-text">15:5:wait:/etc/rc.d/rc 5
 </code></pre>
 <blockquote>
-<p>这一行表示以5为参数运行/etc/rc.d/rc,/etc/rc.d/rc是一个shell脚本，它接受5作为参数，去执行/etc/rc.d/rc5.d/目录下的所有的rc启动脚本，/etc/rc.d/rc5.d/目录中的这些启动脚本实际上都是一些连接文件，而不是真正的rc启动脚本，真正的rc启动脚本实际上都是放在/etc/rc.d/init.d/目录下。而这些rc启动搅拌有着类似的用法，它们接受start、stop、restart、status等参数。</p>
+<p>这一行表示以5为参数运行/etc/rc.d/rc,/etc/rc.d/rc是一个shell脚本，它接受5作为参数，去执行/etc/rc.d/rc5.d/目录下的所有的rc启动脚本，/etc/rc.d/rc5.d/目录中的这些启动脚本实际上都是一些连接文件，而不是真正的rc启动脚本，真正的rc启动脚本实际上都是放在/etc/rc.d/init.d/目录下。而这些rc启动脚本有着类似的用法，它们接受start、stop、restart、status等参数。</p>
 </blockquote>
-<pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt;/etc/init.d
+<pre><code class="lang-text">操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt;/etc/init.d
 </code></pre>
-<h4 id="4建立终端">4、建立终端</h4>
+<h4 id="5建立终端">5、建立终端</h4>
 <blockquote>
 <p>rc执行完毕后，返回init。这时基本系统环境已经设置好了，各种守护进程也已经启动了。init接下来会打开6个终端，以便用户登录系统。</p>
 </blockquote>
-<h4 id="5用户登录系统">5、用户登录系统</h4>
+<h4 id="6用户登录系统">6、用户登录系统</h4>
 <blockquote>
 <p>一般来说，用户的登录方式有三种：</p>
 </blockquote>
 <p>（1）命令行登录</p>
 <p>（2）ssh登录</p>
 <p>（3）图形界面登录</p>
-<pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录
+<pre><code class="lang-text">操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录
 </code></pre>
-<h4 id="6图形模式与文字模式的切换方式">6、图形模式与文字模式的切换方式</h4>
-<pre><code>操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录 -&gt; Login shell
+<h4 id="7图形模式与文字模式的切换方式">7、图形模式与文字模式的切换方式</h4>
+<pre><code class="lang-bash"><span class="hljs-comment"># systemd 发行版</span>
+systemctl isolate multi-user.target    <span class="hljs-comment"># 文字模式</span>
+systemctl isolate graphical.target     <span class="hljs-comment"># 图形模式</span>
+
+<span class="hljs-comment"># 传统 SysV init</span>
+init 3    <span class="hljs-comment"># 文字模式</span>
+init 5    <span class="hljs-comment"># 图形模式</span>
 </code></pre>
-<h4 id="7linux-关机">7、Linux 关机</h4>
-<pre><code>正确的关机流程为：sync &gt; shutdown &gt; reboot &gt; halt
+<pre><code class="lang-text">操作系统 -&gt; /boot -&gt; init进程 -&gt; 运行级别 -&gt; /etc/init.d -&gt; 用户登录 -&gt; Login shell
+</code></pre>
+<h4 id="8linux-关机">8、Linux 关机</h4>
+<pre><code class="lang-text">正确的关机流程为：sync &gt; shutdown &gt; reboot &gt; halt
 </code></pre>
 
                                 
@@ -3674,7 +3695,7 @@ kill -9 $(pgrep python)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"next":{"title":"systemd 服务启动与故障定位","level":"1.9.2","depth":2,"path":"notes/linux/systemd.md","ref":"notes/linux/systemd.md","articles":[]},"previous":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"path":"notes/ai/fde.md","ref":"notes/ai/fde.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 常用命令与系统配置","level":"1.9.1","depth":2,"next":{"title":"systemd 服务启动与故障定位","level":"1.9.2","depth":2,"path":"notes/linux/systemd.md","ref":"notes/linux/systemd.md","articles":[]},"previous":{"title":"FDE 前线部署工程师与企业智能体交付","level":"1.8.12","depth":2,"path":"notes/ai/fde.md","ref":"notes/ai/fde.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3697,8 +3718,8 @@ kill -9 $(pgrep python)
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

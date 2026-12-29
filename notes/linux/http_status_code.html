@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3161,11 +3161,11 @@
 <li><p>303（See Other 查看其他位置）</p>
 <p>与302类似，但明确要求客户端使用GET方法获取资源。</p>
 </li>
-<li><p>304（ Not Modified 未修改）</p>
+<li><p>304（Not Modified 未修改）</p>
 <p>客户端发送了一个条件请求（如使用If-Modified-Since或If-None-Match头），服务器判断资源未发生变化，返回此状态码。客户端使用缓存的版本，服务器告知资源未发生变化，不需要传输。</p>
 </li>
 <li><p>307（Temporary Redirect 临时重定向）</p>
-<p>与302类似，但明确要求客户端在后续请求中继续使用POST方法（针对302可能改变请求方法的问题）。</p>
+<p>与302类似，但要求客户端在重定向时保持原有请求方法（如 POST）和请求体不变（针对302可能改变请求方法的问题）。</p>
 </li>
 <li><p>308（Permanent Redirect 永久重定向，RFC 7538）</p>
 <p>与 301 类似，但要求客户端在重定向时保持原有请求方法和请求体。</p>
@@ -3178,6 +3178,7 @@
 <p>服务器无法理解请求的语法。</p>
 </li>
 <li><p>401（Unauthorized 未授权）：请求需要身份验证，但客户端没有提供有效的凭据，或者凭据不被服务器接受。</p>
+<p>以下 401.x、403.x、404.x、500.x 等带小数点的子状态码为 IIS 专用，不是 HTTP 标准状态码。</p>
 <ul>
 <li>401.1：登录失败。</li>
 <li>401.2：服务器配置问题导致登录失败。</li>
@@ -3222,7 +3223,7 @@
 <li>404.3：MIME映射策略阻止本请求。</li>
 </ul>
 </li>
-<li><p>405（ Method Not Allowed 方法不被允许）</p>
+<li><p>405（Method Not Allowed 方法不被允许）</p>
 <p>用来访问本页面的HTTP谓词不被允许（例如，不允许使用POST方法）。请求方法（如 POST、PUT 等）不被允许使用在该资源上。</p>
 </li>
 <li><p>406（Not Acceptable 无法接受）</p>
@@ -3262,7 +3263,7 @@
 <p>期望的请求头“Expect”值未实现。</p>
 </li>
 <li><p>422（Unprocessable Entity 不可处理的实体）</p>
-<p>请求实体在语义上正确，但无法按照请求的格式进行处理（WebDAV）。</p>
+<p>请求格式正确（well-formed），但包含语义错误，服务器无法处理（WebDAV）。</p>
 </li>
 <li><p>423（Locked 锁定的错误）</p>
 <p>资源被锁定，无法完成请求。</p>
@@ -3271,7 +3272,7 @@
 <p>请求方法失败或请求的消息体失败（WebDAV）。</p>
 </li>
 <li><p>426（Upgrade Required 升级所需的）</p>
-<p>客户端应切换到TLS/1.0（或其他更高版本的协议）以进行请求。</p>
+<p>服务器拒绝使用当前协议执行请求，客户端应按响应中的 Upgrade 头切换到更高版本的协议（如 TLS/1.0）。</p>
 </li>
 <li><p>428（Precondition Required 先决条件必需）</p>
 <p>请求需要满足特定的前提条件。</p>
@@ -3286,11 +3287,11 @@
 <p>请求因法律原因被阻止（例如，由于版权问题）。</p>
 </li>
 <li><p>499 （Client Closed Request 客户端关闭请求，Nginx 非标准）</p>
-<p>HTTP状态码499是一个非标准的状态码，它表示服务器已经成功处理了请求，但在返回响应之前，客户端主动关闭了连接。这个状态码通常由Nginx服务器引入和记录。当客户端（如浏览器）在等待服务器响应的过程中关闭连接时，如果服务器是Nginx，那么它会将此情况记录为499状态码。</p>
+<p>HTTP状态码499是一个非标准的状态码，表示客户端在服务器返回响应之前主动关闭了连接。这个状态码由Nginx引入和记录：当客户端（如浏览器）在等待服务器响应的过程中关闭连接时，Nginx 会将此情况记录为499状态码。</p>
 </li>
 </ul>
 <h2 id="5xx服务器错误状态码">5xx（服务器错误状态码）</h2>
-<p>表示服务器在处理请求时发生了错误。表示服务器在处理请求时发生内部错误，导致无法完成请求。</p>
+<p>表示服务器在处理请求时发生错误，导致无法完成请求。</p>
 <ul>
 <li><p>500（Internal Server Error 内部服务器错误）：服务器在执行请求时发生了错误。</p>
 <ul>
@@ -3360,7 +3361,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"HTTP 状态码","level":"1.7.7","depth":2,"next":{"title":"OpenCode、Claude Code 与 Codex","level":"1.8.1","depth":2,"path":"notes/ai/opencode.md","ref":"notes/ai/opencode.md","articles":[]},"previous":{"title":"性能测试工具与压测结果","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/http_status_code.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"HTTP 状态码","level":"1.7.7","depth":2,"next":{"title":"OpenCode、Claude Code 与 Codex","level":"1.8.1","depth":2,"path":"notes/ai/opencode.md","ref":"notes/ai/opencode.md","articles":[]},"previous":{"title":"性能测试工具与压测结果","level":"1.7.6","depth":2,"path":"notes/linux/test_tools.md","ref":"notes/linux/test_tools.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/http_status_code.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3383,8 +3384,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

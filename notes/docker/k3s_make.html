@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,7 +3074,7 @@
                                 <h1 id="k3s-源码编译">K3s 源码编译</h1>
 <p>原记录固定旧版本源码。复现时保存 <code>git describe --tags --always</code>、<code>go version</code> 与构建架构，构建后核对 <code>k3s --version</code>。二进制和离线镜像需配套，部署见 <a href="k3s_deploy.html">K3s 安装</a>。</p>
 <h2 id="一编译">一、编译</h2>
-<h3 id="1安装--golang">1、安装  golang</h3>
+<h3 id="1安装-golang">1、安装 golang</h3>
 <pre><code class="lang-bash">wget https://golang.google.cn/dl/go1.15.2.linux-amd64.tar.gz
 tar <span class="hljs-attr">-C</span> /usr/local <span class="hljs-attr">-xzf</span> go1.15.2.linux-amd64.tar.gz
 </code></pre>
@@ -3082,6 +3082,9 @@ tar <span class="hljs-attr">-C</span> /usr/local <span class="hljs-attr">-xzf</s
 <span class="hljs-built_in">export</span> PATH=<span class="hljs-variable">$PATH</span>:/usr/local/go/bin
 </code></pre>
 <h3 id="2获取源码v1192k3s1">2、获取源码（v1.19.2+k3s1）</h3>
+<blockquote>
+<p>仓库已迁移至 <a href="https://github.com/k3s-io/k3s" target="_blank">k3s-io/k3s</a>，rancher/k3s 地址会重定向。</p>
+</blockquote>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-attr">-b</span> v1.19.2+k3s1 <span class="hljs-attr">--depth</span>=1 https://github.com/rancher/k3s.git
 </code></pre>
 <blockquote>
@@ -3092,22 +3095,22 @@ tar <span class="hljs-attr">-C</span> /usr/local <span class="hljs-attr">-xzf</s
 <h3 id="3修改代理">3、修改代理</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> ./k3s/
 </code></pre>
-<pre><code>vim ./Dockerfile.dapper
-ARG http_proxy=http://192.168.0.110:1080
-ARG https_proxy=http://192.168.0.110:1080
+<pre><code class="lang-bash">vim ./Dockerfile.dapper
+ARG http_proxy=http://&lt;PROXY_IP&gt;:1080
+ARG https_proxy=http://&lt;PROXY_IP&gt;:1080
 ...
-trivy --download-db-only --severity HIGH
+trivy <span class="hljs-attr">--download-db-only</span> <span class="hljs-attr">--severity</span> HIGH
 ...
-curl -x 192.168.0.110:1080 ...
+curl <span class="hljs-attr">-x</span> &lt;PROXY_IP&gt;:1080 ...
 </code></pre>
 <pre><code class="lang-bash">vim ./scripts/download
-curl <span class="hljs-attr">-x</span> 192.168.0.110:1080
+curl <span class="hljs-attr">-x</span> &lt;PROXY_IP&gt;:1080
 </code></pre>
 <h3 id="4下载生成依赖">4、下载生成依赖</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> build/data &amp;&amp; ./scripts/download &amp;&amp; go generate
 </code></pre>
 <h3 id="5编译">5、编译</h3>
-<pre><code>SKIP_VALIDATE=true make
+<pre><code class="lang-bash">SKIP_VALIDATE=<span class="hljs-literal">true</span> make
 </code></pre>
 <blockquote>
 <p>1、SKIP_VALIDATE=true，因为修改了源文件，不跳过检查会报 dirty 错误</p>
@@ -3121,10 +3124,12 @@ curl <span class="hljs-attr">-x</span> 192.168.0.110:1080
 <p>k3s-images.txt 为k3s相关镜像列表</p>
 </blockquote>
 <pre><code class="lang-bash"><span class="hljs-built_in">ls</span> ./dist/artifacts/
-k3s  k3s-airgap-images-amd64.tar  k3s-images.txt
 </code></pre>
-<pre><code>cat k3s-images.txt
-docker.io/rancher/coredns-coredns:1.6.9
+<pre><code class="lang-text">k3s  k3s-airgap-images-amd64.tar  k3s-images.txt
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> k3s-images.txt
+</code></pre>
+<pre><code class="lang-text">docker.io/rancher/coredns-coredns:1.6.9
 docker.io/rancher/klipper-helm:v0.3.0
 docker.io/rancher/klipper-lb:v0.1.2
 docker.io/rancher/library-busybox:1.31.1
@@ -3140,10 +3145,10 @@ docker.io/rancher/pause:3.1
 <h3 id="1运行-k3s-控制节点控制节点执行">1、运行 k3s 控制节点（控制节点执行）</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> dist/artifacts/
 </code></pre>
-<pre><code>./k3s server &amp;
+<pre><code class="lang-bash">./k3s server &amp;
 </code></pre>
 <h3 id="2查看集群状态控制节点执行">2、查看集群状态（控制节点执行）</h3>
-<pre><code>./k3s kubectl get nodes
+<pre><code class="lang-bash">./k3s kubectl get nodes
 </code></pre>
 <h3 id="3运行-k3s-计算节点计算节点执行">3、运行 k3s 计算节点（计算节点执行）</h3>
 <pre><code class="lang-bash">k3s agent <span class="hljs-attr">--server</span> https://myserver:6443 <span class="hljs-attr">--token</span> <span class="hljs-variable">${NODE_TOKEN}</span>
@@ -3153,7 +3158,7 @@ docker.io/rancher/pause:3.1
 <p>token 为控制节点，cat /var/lib/rancher/k3s/server/node-token 中的内容</p>
 </blockquote>
 <h3 id="4再次查看集群状态控制节点执行">4、再次查看集群状态（控制节点执行）</h3>
-<pre><code>./k3s kubectl get nodes
+<pre><code class="lang-bash">./k3s kubectl get nodes
 </code></pre>
 <h3 id="5将-k3s-二进制执行文件放入环境变量中">5、将 k3s 二进制执行文件放入环境变量中</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cp</span> dist/artifacts/k3s /usr/bin/
@@ -3172,17 +3177,17 @@ docker.io/rancher/pause:3.1
 <blockquote>
 <p><a href="https://github.com/rancher/k3s.git" target="_blank">https://github.com/rancher/k3s.git</a></p>
 </blockquote>
-<pre><code>INSTALL_K3S_SKIP_DOWNLOAD=true ./install.sh
+<pre><code class="lang-bash">INSTALL_K3S_SKIP_DOWNLOAD=<span class="hljs-literal">true</span> ./install.sh
 </code></pre>
 <h3 id="4node-节点安装">4、node 节点安装</h3>
-<pre><code>cat /var/lib/rancher/k3s/server/node-token
-K3S_TOKEN=${k3s_token} K3S_URL=https://serverIP:6443 ./install.sh
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /var/lib/rancher/k3s/server/node-token
+K3S_TOKEN=<span class="hljs-variable">${k3s_token}</span> K3S_URL=https://serverIP:6443 ./install.sh
 </code></pre>
 <h3 id="5验证">5、验证</h3>
 <pre><code class="lang-bash">kubectl get nodes
 </code></pre>
 <h3 id="6卸载">6、卸载</h3>
-<pre><code>k3s-uninstall.sh
+<pre><code class="lang-bash">k3s-uninstall.sh
 k3s-agent-uninstall.sh
 </code></pre>
 
@@ -3211,7 +3216,7 @@ k3s-agent-uninstall.sh
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"next":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"previous":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_make.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"next":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"previous":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_make.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3234,8 +3239,8 @@ k3s-agent-uninstall.sh
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

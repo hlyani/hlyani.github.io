@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,30 +3079,30 @@
 <p>在网页中，一个元素占有空间的大小由几个部分构成，其中包括元素的内容（content），元素的内边距（padding），元素的边框（border），元素的外边距（margin）四个部分。这四个部分占有的空间中，有的部分可以显示相应的内容，而有的部分只用来分隔相邻的区域或区域。4个部分一起构成了css中元素的盒模型。</p>
 </blockquote>
 <h3 id="2行内元素有哪些块级元素有哪些-空void元素有那些">2、行内元素有哪些？块级元素有哪些？ 空(void)元素有那些？</h3>
-<pre><code>行内元素：a、b、span、img、input、strong、select、label、em、button、textarea
+<pre><code class="lang-text">行内元素：a、b、span、img、input、strong、select、label、em、button、textarea
 
 块级元素：div、ul、li、dl、dt、dd、p、h1-h6、blockquote
 
-空元素：即系没有内容的HTML元素，例如：br、meta、hr、link、input、img
+空元素：即没有内容的HTML元素，例如：br、meta、hr、link、input、img
 </code></pre>
 <h3 id="3css实现垂直水平居中">3、CSS实现垂直水平居中</h3>
 <p>一道经典的问题，实现方法有很多种，以下是其中一种实现：</p>
 <p>HTML结构：</p>
-<pre><code>&lt;div class="wrapper"&gt;
-     &lt;div class="content"&gt;&lt;/div&gt;
-&lt;/div&gt;
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"wrapper"</span>&gt;</span>
+     <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"content"</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
 </code></pre>
-<p>CSS：</p>
-<pre><code>.wrapper{position:relative;}
-.content{
-    background-color:#6699FF;
-    width:200px;
-    height:200px;
-    position: absolute;        //父元素需要相对定位
-    top: 50%;
-    left: 50%;
-    margin-top:-100px ;   //二分之一的height，width
-    margin-left: -100px;
+<p>CSS（wrapper 需有确定高度）：</p>
+<pre><code class="lang-css"><span class="hljs-selector-class">.wrapper</span>{<span class="hljs-attribute">position</span>:relative;}
+<span class="hljs-selector-class">.content</span>{
+    <span class="hljs-attribute">background-color</span>:<span class="hljs-number">#6699FF</span>;
+    <span class="hljs-attribute">width</span>:<span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">height</span>:<span class="hljs-number">200px</span>;
+    <span class="hljs-attribute">position</span>: absolute;        <span class="hljs-comment">/* 父元素需要相对定位 */</span>
+    <span class="hljs-attribute">top</span>: <span class="hljs-number">50%</span>;
+    <span class="hljs-attribute">left</span>: <span class="hljs-number">50%</span>;
+    <span class="hljs-attribute">margin-top</span>:-<span class="hljs-number">100px</span> ;   <span class="hljs-comment">/* 二分之一的height，width */</span>
+    <span class="hljs-attribute">margin-left</span>: -<span class="hljs-number">100px</span>;
 }
 </code></pre>
 <h3 id="4简述一下src与href的区别">4、简述一下src与href的区别</h3>
@@ -3114,25 +3114,24 @@
 </blockquote>
 <h3 id="5什么是css-hack">5、什么是CSS Hack?</h3>
 <p>一般来说是针对不同的浏览器写不同的CSS,就是 CSS Hack。</p>
-<p>IE浏览器Hack一般又分为三种，条件Hack、属性级Hack、选择符Hack（详细参考CSS文档：css文档）。例如：</p>
-<pre><code>1、条件Hack
-&lt;!--[if IE]&gt;
-
+<p>IE浏览器Hack一般又分为三种，条件Hack、属性级Hack、选择符Hack。例如：</p>
+<p>1、条件Hack：</p>
+<pre><code class="lang-html"><span class="hljs-comment">&lt;!--[if IE]&gt;
 &lt;style&gt;
 .test{color:red;}
 &lt;/style&gt;
-
-&lt;![endif]--&gt;
-2、属性Hack
-.test{
-color:#090\9; /* For IE8+ */
-*color:#f00;  /* For IE7 and earlier */
-_color:#ff0;  /* For IE6 and earlier */
+&lt;![endif]--&gt;</span>
+</code></pre>
+<p>2、属性Hack：</p>
+<pre><code class="lang-css"><span class="hljs-selector-class">.test</span>{
+<span class="hljs-attribute">color</span>:<span class="hljs-number">#090</span>\<span class="hljs-number">9</span>; <span class="hljs-comment">/* For IE8+ */</span>
+*<span class="hljs-attribute">color</span>:<span class="hljs-number">#f00</span>;  <span class="hljs-comment">/* For IE7 and earlier */</span>
+_color:<span class="hljs-number">#ff0</span>;  <span class="hljs-comment">/* For IE6 and earlier */</span>
 }
-3、选择符Hack
-
-- html .test{color:#090;}       /* For IE6 and earlier */
-- - html .test{color:#ff0;}     /* For IE7 */  
+</code></pre>
+<p>3、选择符Hack：</p>
+<pre><code class="lang-css">* <span class="hljs-selector-tag">html</span> <span class="hljs-selector-class">.test</span>{<span class="hljs-attribute">color</span>:<span class="hljs-number">#090</span>;}       <span class="hljs-comment">/* For IE6 and earlier */</span>
+*+<span class="hljs-selector-tag">html</span> <span class="hljs-selector-class">.test</span>{<span class="hljs-attribute">color</span>:<span class="hljs-number">#ff0</span>;}       <span class="hljs-comment">/* For IE7 */</span>
 </code></pre>
 <h3 id="6简述同步和异步的区别">6、简述同步和异步的区别</h3>
 <blockquote>
@@ -3152,7 +3151,7 @@ _color:#ff0;  /* For IE6 and earlier */
 <p>浏览器的默认字体高都是16px。所以未经调整的浏览器都符合: 1em=16px。那么12px=0.75em, 10px=0.625em</p>
 </blockquote>
 <h3 id="8什么叫优雅降级和渐进增强">8、什么叫优雅降级和渐进增强？</h3>
-<pre><code>渐进增强 progressive enhancement：
+<pre><code class="lang-text">渐进增强 progressive enhancement：
 针对低版本浏览器进行构建页面，保证最基本的功能，然后再针对高级浏览器进行效果、交互等改进和追加功能达到更好的用户体验。
 
 优雅降级 graceful degradation：
@@ -3165,7 +3164,7 @@ b. 渐进增强则是从一个非常基础的，能够起作用的版本开始�
 c. 降级（功能衰减）意味着往回看；而渐进增强则意味着朝前看，同时保证其根基处于安全地带
 </code></pre>
 <h3 id="9浏览器的内核分别是什么">9、浏览器的内核分别是什么?</h3>
-<pre><code>IE: trident内核
+<pre><code class="lang-text">IE: trident内核
 
 Firefox：gecko内核
 
@@ -3177,7 +3176,7 @@ Chrome：Blink(基于webkit，Google与Opera Software共同开发)
 </code></pre>
 <h2 id="二javascript部分">二、JavaScript部分</h2>
 <h3 id="1怎样添加移除移动复制创建和查找节点">1、怎样添加、移除、移动、复制、创建和查找节点？</h3>
-<pre><code>1）创建新节点
+<pre><code class="lang-text">1）创建新节点
 
 createDocumentFragment() //创建一个DOM片段
 createElement() //创建一个具体的元素
@@ -3197,68 +3196,84 @@ getElementsByName() //通过元素的Name属性的值
 getElementById() //通过元素Id，唯一性
 </code></pre>
 <h3 id="2实现一个函数clone可以对javascript中的5种主要的数据类型包括numberstringobjectarrayboolean进行值复制">2、实现一个函数clone，可以对JavaScript中的5种主要的数据类型（包括Number、String、Object、Array、Boolean）进行值复制。</h3>
-<pre><code>- 对象克隆
-- 支持基本数据类型及对象
-- 递归方法
-function clone(obj) {
-    var o;
-    switch (typeof obj) {
-        case "undefined":
-            break;
-        case "string":
-            o = obj + "";
-            break;
-        case "number":
-            o = obj - 0;
-            break;
-        case "boolean":
+<p>对象克隆，支持基本数据类型及对象，递归方法：</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clone</span>(<span class="hljs-params">obj</span>) {
+    <span class="hljs-keyword">var</span> o;
+    <span class="hljs-keyword">switch</span> (<span class="hljs-keyword">typeof</span> obj) {
+        <span class="hljs-keyword">case</span> <span class="hljs-string">"undefined"</span>:
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">case</span> <span class="hljs-string">"string"</span>:
+            o = obj + <span class="hljs-string">""</span>;
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">case</span> <span class="hljs-string">"number"</span>:
+            o = obj - <span class="hljs-number">0</span>;
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">case</span> <span class="hljs-string">"boolean"</span>:
             o = obj;
-            break;
-        case "object": // object 分为两种情况 对象（Object）或数组（Array）
-            if (obj === null) {
-                o = null;
-            } else {
-                if (Object.prototype.toString.call(obj).slice(8, -1) === "Array") {
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">case</span> <span class="hljs-string">"object"</span>: <span class="hljs-comment">// object 分为两种情况 对象（Object）或数组（Array）</span>
+            <span class="hljs-keyword">if</span> (obj === <span class="hljs-literal">null</span>) {
+                o = <span class="hljs-literal">null</span>;
+            } <span class="hljs-keyword">else</span> {
+                <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Object</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">toString</span>.<span class="hljs-title function_">call</span>(obj).<span class="hljs-title function_">slice</span>(<span class="hljs-number">8</span>, -<span class="hljs-number">1</span>) === <span class="hljs-string">"Array"</span>) {
                     o = [];
-                    for (var i = 0; i &lt; obj.length; i++) {
-                        o.push(clone(obj[i]));
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>; i &lt; obj.<span class="hljs-property">length</span>; i++) {
+                        o.<span class="hljs-title function_">push</span>(<span class="hljs-title function_">clone</span>(obj[i]));
                     }
-                } else {
+                } <span class="hljs-keyword">else</span> {
                     o = {};
-                    for (var k in obj) {
-                        o[k] = clone(obj[k]);
+                    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> k <span class="hljs-keyword">in</span> obj) {
+                        o[k] = <span class="hljs-title function_">clone</span>(obj[k]);
                     }
                 }
             }
-            break;
-        default:
+            <span class="hljs-keyword">break</span>;
+        <span class="hljs-attr">default</span>:
             o = obj;
-            break;
+            <span class="hljs-keyword">break</span>;
     }
-    return o;
+    <span class="hljs-keyword">return</span> o;
 }
 </code></pre>
 <h3 id="3如何消除一个数组里面重复的元素">3、如何消除一个数组里面重复的元素？</h3>
-<pre><code>// 方法一：
-var arr1 =[1,2,2,2,3,3,3,4,5,6],
+<pre><code class="lang-javascript"><span class="hljs-comment">// 方法一：</span>
+<span class="hljs-keyword">var</span> arr1 =[<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>],
     arr2 = [];
-for(var i = 0,len = arr1.length; i&lt; len; i++){
-    if(arr2.indexOf(arr1[i]) &lt; 0){
-        arr2.push(arr1[i]);
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>,len = arr1.<span class="hljs-property">length</span>; i&lt; len; i++){
+    <span class="hljs-keyword">if</span>(arr2.<span class="hljs-title function_">indexOf</span>(arr1[i]) &lt; <span class="hljs-number">0</span>){
+        arr2.<span class="hljs-title function_">push</span>(arr1[i]);
     }
 }
-document.write(arr2); // 1,2,3,4,5,6
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">write</span>(arr2); <span class="hljs-comment">// 1,2,3,4,5,6</span>
 </code></pre>
 <h3 id="4想实现一个对页面某个节点的拖曳如何做使用原生js">4、想实现一个对页面某个节点的拖曳？如何做？（使用原生JS）。</h3>
+<p>核心是 mousedown 记录起点，document 上监听 mousemove 更新位置，mouseup 结束拖拽：</p>
+<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">drag</span>(<span class="hljs-params">el</span>) {
+    el.<span class="hljs-property">style</span>.<span class="hljs-property">position</span> = <span class="hljs-string">"absolute"</span>;
+    el.<span class="hljs-property">onmousedown</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) {
+        <span class="hljs-keyword">var</span> offsetX = e.<span class="hljs-property">clientX</span> - el.<span class="hljs-property">offsetLeft</span>;
+        <span class="hljs-keyword">var</span> offsetY = e.<span class="hljs-property">clientY</span> - el.<span class="hljs-property">offsetTop</span>;
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">onmousemove</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params">e</span>) {
+            el.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = e.<span class="hljs-property">clientX</span> - offsetX + <span class="hljs-string">"px"</span>;
+            el.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = e.<span class="hljs-property">clientY</span> - offsetY + <span class="hljs-string">"px"</span>;
+        };
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">onmouseup</span> = <span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) {
+            <span class="hljs-variable language_">document</span>.<span class="hljs-property">onmousemove</span> = <span class="hljs-literal">null</span>;
+            <span class="hljs-variable language_">document</span>.<span class="hljs-property">onmouseup</span> = <span class="hljs-literal">null</span>;
+        };
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; <span class="hljs-comment">// 阻止默认选中/拖拽行为</span>
+    };
+}
+</code></pre>
 <h3 id="5在javascript中什么是伪数组如何将伪数组转化为标准数组">5、在Javascript中什么是伪数组？如何将伪数组转化为标准数组？</h3>
 <blockquote>
-<p>伪数组（类数组）：无法直接调用数组方法或期望length属性有什么特殊的行为，但仍可以对真正数组遍历方法来遍历它们。典型的是函数的argument参数，还有像调用getElementsByTagName,document.childNodes之类的,它们都返回NodeList对象都属于伪数组。可以使用Array.prototype.slice.call(fakeArray)将数组转化为真正的Array对象。</p>
+<p>伪数组（类数组）：无法直接调用数组方法或期望length属性有什么特殊的行为，但仍可以对真正数组遍历方法来遍历它们。典型的是函数的arguments参数，还有像调用getElementsByTagName,document.childNodes之类的,它们都返回NodeList对象都属于伪数组。可以使用Array.prototype.slice.call(fakeArray)将数组转化为真正的Array对象。</p>
 </blockquote>
-<pre><code>function log(){
-      var args = Array.prototype.slice.call(arguments);  
-//为了使用unshift数组方法，将argument转化为真正的数组
-      args.unshift('(app)');
-      console.log.apply(console, args);
+<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">log</span>(<span class="hljs-params"></span>){
+      <span class="hljs-keyword">var</span> args = <span class="hljs-title class_">Array</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">slice</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">arguments</span>);
+<span class="hljs-comment">//为了使用unshift数组方法，将arguments转化为真正的数组</span>
+      args.<span class="hljs-title function_">unshift</span>(<span class="hljs-string">'(app)'</span>);
+      <span class="hljs-variable language_">console</span>.<span class="hljs-property">log</span>.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">console</span>, args);
 };
 </code></pre>
 <h3 id="6javascript中callee和caller的作用">6、Javascript中callee和caller的作用？</h3>
@@ -3268,6 +3283,7 @@ document.write(arr2); // 1,2,3,4,5,6
 <blockquote>
 <p>callee是返回正在被执行的function函数，也就是所指定的function对象的正文。</p>
 </blockquote>
+<p>注意：严格模式下 arguments.callee 与 Function.caller 均被禁用，新代码不建议使用。</p>
 <h3 id="7请描述一下cookiessessionstorage和localstorage的区别">7、请描述一下cookies，sessionStorage和localStorage的区别</h3>
 <blockquote>
 <p>sessionStorage用于本地存储一个会话（session）中的数据，这些数据只有在同一个会话中的页面才能访问并且当会话结束后数据也随之销毁。因此sessionStorage不是一种持久化的本地存储，仅仅是会话级别的存储。而localStorage用于持久化的本地存储，除非主动删除数据，否则数据是永远不会过期的。</p>
@@ -3281,7 +3297,7 @@ document.write(arr2); // 1,2,3,4,5,6
 </blockquote>
 <h3 id="8手写数组快速排序">8、手写数组快速排序</h3>
 <blockquote>
-<p>关于快排算法的详细说明，可以参考阮一峰老师的文章快速排序</p>
+<p>关于快排算法的详细说明，可以参考阮一峰老师的文章<a href="https://www.ruanyifeng.com/blog/2011/04/quicksort_in_javascript.html" target="_blank">快速排序（QuickSort）的JavaScript实现</a>。</p>
 </blockquote>
 <blockquote>
 <p>“快速排序”的思想很简单，整个排序过程只需要三步：</p>
@@ -3290,33 +3306,33 @@ document.write(arr2); // 1,2,3,4,5,6
 （2）所有小于”基准”的元素，都移到”基准”的左边；所有大于”基准”的元素，都移到”基准”的右边。
 （3）对”基准”左边和右边的两个子集，不断重复第一步和第二步，直到所有子集只剩下一个元素为止。</p>
 <h3 id="9统计字符串aaaabbbccccddfgh中字母个数或统计最多字母数">9、统计字符串”aaaabbbccccddfgh”中字母个数或统计最多字母数。</h3>
-<pre><code>var str = "aaaabbbccccddfgh";
-var obj  = {};
-for(var i=0;i&lt;str.length;i++){
-    var v = str.charAt(i);
-    if(obj[v] &amp;&amp; obj[v].value == v){
-        obj[v].count = ++ obj[v].count;
-    }else{
+<pre><code class="lang-javascript"><span class="hljs-keyword">var</span> str = <span class="hljs-string">"aaaabbbccccddfgh"</span>;
+<span class="hljs-keyword">var</span> obj  = {};
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">var</span> i=<span class="hljs-number">0</span>;i&lt;str.<span class="hljs-property">length</span>;i++){
+    <span class="hljs-keyword">var</span> v = str.<span class="hljs-title function_">charAt</span>(i);
+    <span class="hljs-keyword">if</span>(obj[v] &amp;&amp; obj[v].<span class="hljs-property">value</span> == v){
+        obj[v].<span class="hljs-property">count</span> = ++ obj[v].<span class="hljs-property">count</span>;
+    }<span class="hljs-keyword">else</span>{
         obj[v] = {};
-        obj[v].count = 1;
-        obj[v].value = v;
+        obj[v].<span class="hljs-property">count</span> = <span class="hljs-number">1</span>;
+        obj[v].<span class="hljs-property">value</span> = v;
     }
 }
-for(key in obj){
-    document.write(obj[key].value +'='+obj[key].count+' '); // a=4  b=3  c=4  d=2  f=1  g=1  h=1 
+<span class="hljs-keyword">for</span>(key <span class="hljs-keyword">in</span> obj){
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">write</span>(obj[key].<span class="hljs-property">value</span> +<span class="hljs-string">'='</span>+obj[key].<span class="hljs-property">count</span>+<span class="hljs-string">' '</span>); <span class="hljs-comment">// a=4  b=3  c=4  d=2  f=1  g=1  h=1</span>
 }
 </code></pre>
 <h3 id="10写一个function清除字符串前后的空格兼容所有浏览器">10、写一个function，清除字符串前后的空格。（兼容所有浏览器）</h3>
-<pre><code>function trim(str) {
-    if (str &amp;&amp; typeof str === "string") {
-        return str.replace(/(^\s*)|(\s*)$/g,""); //去除前后空白符
+<pre><code class="lang-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">trim</span>(<span class="hljs-params">str</span>) {
+    <span class="hljs-keyword">if</span> (str &amp;&amp; <span class="hljs-keyword">typeof</span> str === <span class="hljs-string">"string"</span>) {
+        <span class="hljs-keyword">return</span> str.<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/(^\s*)|(\s*)$/g</span>,<span class="hljs-string">""</span>); <span class="hljs-comment">//去除前后空白符</span>
     }
 }
 </code></pre>
 <h2 id="三其他">三、其他</h2>
 <h3 id="1一次完整的http事务是怎样的一个过程">1、一次完整的HTTP事务是怎样的一个过程？</h3>
-<p>基本流程：</p>
-<pre><code>a. 域名解析
+<p>基本流程（各层细节见<a href="computer_network_foundation.html">计算机网络基础</a>）：</p>
+<pre><code class="lang-text">a. 域名解析
 
 b. 发起TCP的3次握手
 
@@ -3327,10 +3343,9 @@ d. 服务器端响应http请求，浏览器得到html代码
 e. 浏览器解析html代码，并请求html代码中的资源
 
 f. 浏览器对页面进行渲染呈现给用户
-
-2、对前端工程师这个职位你是怎么样理解的？
-
-a. 前端是最贴近用户的程序员，前端的能力就是能让产品从 90分进化到 100 分，甚至更好
+</code></pre>
+<h3 id="2对前端工程师这个职位你是怎么样理解的">2、对前端工程师这个职位你是怎么样理解的？</h3>
+<pre><code class="lang-text">a. 前端是最贴近用户的程序员，前端的能力就是能让产品从 90分进化到 100 分，甚至更好
 
 b. 参与项目，快速高质量完成实现效果图，精确到1px；
 
@@ -3358,21 +3373,20 @@ f. 针对服务器的优化、拥抱最新前端技术。
 <p>7、移除重复脚本</p>
 <p>8、使用ajax缓存</p>
 <p>ajax的get和post方法：</p>
-<p>只要是浏览器的get请求，浏览器都会使用缓存，对于同一地址的请求，服务器会发送304状态码到浏览器，浏览器就会使用缓存中的数据</p>
-<p>post的请求每次都会被执行，浏览器不会缓存</p>
+<p>GET 请求可以被浏览器缓存（需响应头允许，如 Cache-Control/ETag/Last-Modified），命中缓存时服务器返回304状态码，浏览器使用缓存中的数据；POST 请求默认不会被缓存，每次都会被执行。</p>
 <p>9、使用Gzip压缩</p>
-<p>10、使用CDN(内容分发网络</p>
+<p>10、使用CDN（内容分发网络）</p>
 <h2 id="五数据库调优">五、数据库调优</h2>
 <p>数据库的调优，总的来说分为以下三部分：</p>
 <h3 id="1sql调优主要集中在索引减少跨表与大数据join查询等">1、SQL调优：主要集中在索引、减少跨表与大数据join查询等。</h3>
 <h3 id="2数据库端架构设计优化">2、数据库端架构设计优化：</h3>
-<p>通过读写分离调整对数据库的写操作，通过垂直拆分以及水平拆分(分库分表)来解决数据库端连接池瓶颈等问题。</p>
+<p>通过读写分离分担读压力，通过垂直拆分以及水平拆分(分库分表)来解决数据库端连接池瓶颈等问题。</p>
 <h3 id="3连接池调优">3、连接池调优</h3>
 <p>可以通过熟悉连接池的原理，以及具体的连接池监控数据，来不断调试出最终的连接池参数。</p>
 <h2 id="六通过缓存减少后端压力">六、通过缓存减少后端压力</h2>
 <p>目前分布式缓存已经比较成熟，常见的有redis、memcached以及开源的淘宝分布式tair等。</p>
 <p>选型考虑</p>
-<p>如果数据量小，并且不会频繁地增长又清空（这会导致频繁地垃圾回收），那么可以选择本地缓存。具体的话，如果需要一些策略的支持（比如缓存满的逐出策略），可以考虑Ehcache；如不需要，可以考虑HashMap；如需要考虑多线程并发的场景，可以考虑ConcurentHashMap。</p>
+<p>如果数据量小，并且不会频繁地增长又清空（这会导致频繁地垃圾回收），那么可以选择本地缓存。具体的话，如果需要一些策略的支持（比如缓存满的逐出策略），可以考虑Ehcache；如不需要，可以考虑HashMap；如需要考虑多线程并发的场景，可以考虑ConcurrentHashMap。</p>
 <p>缓存是否会满，缓存满了怎么办？</p>
 <p>对于一个缓存服务，理论上来说，随着缓存数据的日益增多，在容量有限的情况下，缓存肯定有一天会满的。如何应对？</p>
 <p>1、 给缓存服务，选择合适的缓存逐出算法，比如最常见的LRU。</p>
@@ -3383,15 +3397,15 @@ f. 针对服务器的优化、拥抱最新前端技术。
 <p>用户并不关心或者用户不需要立即拿到这些事情的处理结果，这种情况就比较适合用异步的方式处理，这里的原则就是能异步就异步。</p>
 <p>常见做法</p>
 <p>一种做法，是额外开辟线程，这里可以采用额外开辟一个线程或者使用线程池的做法，在IO线程（处理请求响应）之外的线程来处理相应的任务，在IO线程中让response先返回。</p>
-<p>如果异步线程处理的任务设计的数据量非常巨大，那么可以引入阻塞队列BlockingQueue作进一步的优化。具体做法是让一批异步线程不断地往阻塞队列里扔数据，然后额外起一个处理线程，循环批量从队列里拿预设大小的一批数据，来进行批处理（比如发一个批量的远程服务请求），这样进一步提高了性能。</p>
+<p>如果异步线程处理的任务涉及的数据量非常巨大，那么可以引入阻塞队列BlockingQueue作进一步的优化。具体做法是让一批异步线程不断地往阻塞队列里扔数据，然后额外起一个处理线程，循环批量从队列里拿预设大小的一批数据，来进行批处理（比如发一个批量的远程服务请求），这样进一步提高了性能。</p>
 <p>另一种做法，是使用消息队列（MQ）中间件服务，MQ天生就是异步的。</p>
-<h2 id="八性能调优总结">八、性能调优总结：</h2>
-<p>大型网站的性能瓶颈大部分瓶颈都在数据库端，所以性能调优总是沿着如何减少对后端的压力来操作，数据库端的瓶颈经常会造成应用端的雪崩(比如：sql查询过长，长事务)等，所以需要及时解决后端性能。</p>
+<h2 id="八性能调优总结">八、性能调优总结</h2>
+<p>大型网站的性能瓶颈大部分瓶颈都在数据库端，所以性能调优总是沿着如何减少对后端的压力来操作，数据库端的瓶颈经常会造成应用端的雪崩(比如：sql查询时间过长，长事务)等，所以需要及时解决后端性能。</p>
 <p>1.通过读写分离、垂直拆分、水平拆分降低对数据库后端的压力。</p>
 <p>2.通过优化sql语句，索引等，缩短对sql的查询时间。</p>
-<p>2.通过缓存以及CDN来解决对图片、文件等的读操作，避免对数据库产生压力。</p>
-<p>3.通过对web端的优化，js、css等压缩，提高大文件读取时间，尽量依赖CDN。</p>
-<p>4.还有一个重点就是监控：对JVM、线程、sql查询时间等健康指标就行及时监控，通过监控及时发现瓶颈，及时优化。</p>
+<p>3.通过缓存以及CDN来解决对图片、文件等的读操作，避免对数据库产生压力。</p>
+<p>4.通过对web端的优化，js、css等压缩，缩短大文件加载时间，尽量依赖CDN。</p>
+<p>5.还有一个重点就是监控：对JVM、线程、sql查询时间等健康指标进行及时监控，通过监控及时发现瓶颈，及时优化。</p>
 
                                 
                                 </section>
@@ -3418,7 +3432,7 @@ f. 针对服务器的优化、拥抱最新前端技术。
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Web 前端与浏览器基础","level":"1.23.4","depth":2,"next":{"title":"WebSocket 本地收发测试","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"previous":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/web.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Web 前端与浏览器基础","level":"1.23.4","depth":2,"next":{"title":"WebSocket 本地收发测试","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"previous":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/web.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3441,8 +3455,8 @@ f. 针对服务器的优化、拥抱最新前端技术。
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

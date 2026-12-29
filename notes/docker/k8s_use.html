@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,22 +3075,22 @@
 <p>先用 <code>kubectl config current-context</code> 确认目标集群。查不到资源时核对命名空间和当前身份的权限。<a href="#%E4%B8%89%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4">常用命令</a>和<a href="k8s_troubleshooting.html">Pod 故障排查</a>可直接跳转。创建对象前可用 <code>kubectl diff -f 文件名</code> 预览变更，注意输出可能包含敏感字段。</p>
 <h2 id="一常用操作">一、常用操作</h2>
 <h3 id="1探针">1、探针</h3>
-<pre><code>livenessProbe:
-  exec:
-    command: ["cat", "/app/index.html"]
-  # tcpSocket:
-  #   port: http
-  initialDelaySeconds: 30
-  timeoutSeconds: 5
-  failureThreshold: 6
-readinessProbe:
-  exec:
-    command: ["cat", "/app/index.html"]
-  # tcpSocket:
-  #   port: http
-  initialDelaySeconds: 5
-  timeoutSeconds: 3
-  periodSeconds: 5
+<pre><code class="lang-yaml"><span class="hljs-attr">livenessProbe:</span>
+  <span class="hljs-attr">exec:</span>
+    <span class="hljs-attr">command:</span> [<span class="hljs-string">"cat"</span>, <span class="hljs-string">"/app/index.html"</span>]
+  <span class="hljs-comment"># tcpSocket:</span>
+  <span class="hljs-comment">#   port: http</span>
+  <span class="hljs-attr">initialDelaySeconds:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">timeoutSeconds:</span> <span class="hljs-number">5</span>
+  <span class="hljs-attr">failureThreshold:</span> <span class="hljs-number">6</span>
+<span class="hljs-attr">readinessProbe:</span>
+  <span class="hljs-attr">exec:</span>
+    <span class="hljs-attr">command:</span> [<span class="hljs-string">"cat"</span>, <span class="hljs-string">"/app/index.html"</span>]
+  <span class="hljs-comment"># tcpSocket:</span>
+  <span class="hljs-comment">#   port: http</span>
+  <span class="hljs-attr">initialDelaySeconds:</span> <span class="hljs-number">5</span>
+  <span class="hljs-attr">timeoutSeconds:</span> <span class="hljs-number">3</span>
+  <span class="hljs-attr">periodSeconds:</span> <span class="hljs-number">5</span>
 </code></pre>
 <h3 id="2亲和性标签">2、亲和性、标签</h3>
 <ul>
@@ -3098,20 +3098,21 @@ readinessProbe:
 <li>NotIn：label的值不在某个列表中</li>
 <li>Exists：某个label存在</li>
 <li>DoesNotExist：某个label不存在</li>
-<li>Gt：label的值大于某个值（字符串比较）</li>
-<li>Lt：label的值小于某个值（字符串比较）</li>
+<li>Gt：label的值大于某个值（按整数比较，values 只能包含一个整数）</li>
+<li>Lt：label的值小于某个值（按整数比较，values 只能包含一个整数）</li>
 </ul>
 <blockquote>
-<p>如果nodeAffinity中nodeSelector有多个选项，节点满足任何一个条件即可；</p>
+<p>如果nodeAffinity中nodeSelectorTerms有多个选项，节点满足任何一个条件即可；</p>
 <p>如果matchExpressions有多个选项，则节点必须同时满足这些选项才能运行pod 。</p>
 </blockquote>
 <h4 id="1节点亲和性反亲和性">1.节点亲和性/反亲和性</h4>
-<pre><code>NodeAffinity:                                        节点亲和性
+<p>节点没有独立的反亲和字段，节点反亲和用 NotIn/DoesNotExist 操作符表达。</p>
+<pre><code class="lang-text">nodeAffinity:                                        节点亲和性
     requiredDuringSchedulingIgnoredDuringExecution:  硬亲和性，必须部署在指定的节点上，或必须不部署在指定节点上
     preferredDuringSchedulingIgnoredDuringExecution: 软亲和性，尽量部署在满足条件的节点上，或者尽量不部署在被匹配的节点上
 </code></pre>
 <h4 id="2pod亲和性反亲和性">2.Pod亲和性/反亲和性</h4>
-<pre><code>podAffinity:                                      Pod 亲和性
+<pre><code class="lang-text">podAffinity:                                      Pod 亲和性
 podAntiAffinity:                                  Pod 反亲和性
     requiredDuringSchedulingIgnoredDuringExecution:   将a应用和b应用部署在一起，或不部署在一起
         labelSelector
@@ -3124,29 +3125,29 @@ podAntiAffinity:                                  Pod 反亲和性
         podAffinityTerm
         weight                                         1-100
 </code></pre>
-<pre><code>affinity:
-podAntiAffinity:
-  preferredDuringSchedulingIgnoredDuringExecution:
-  - weight: 1
-    podAffinityTerm:
-      labelSelector:
-        matchExpressions:
-          - key: aaa
-            operator: In
-            values:
-              - aaa
-      topologyKey: "kubernetes.io/hostname"
+<pre><code class="lang-yaml"><span class="hljs-attr">affinity:</span>
+  <span class="hljs-attr">podAntiAffinity:</span>
+    <span class="hljs-attr">preferredDuringSchedulingIgnoredDuringExecution:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">podAffinityTerm:</span>
+        <span class="hljs-attr">labelSelector:</span>
+          <span class="hljs-attr">matchExpressions:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">aaa</span>
+            <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+            <span class="hljs-attr">values:</span>
+              <span class="hljs-bullet">-</span> <span class="hljs-string">aaa</span>
+        <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">"kubernetes.io/hostname"</span>
 </code></pre>
-<pre><code>affinity:
-podAntiAffinity:
-  requiredDuringSchedulingIgnoredDuringExecution:
-    - labelSelector:
-        matchExpressions:
-          - key: aaa
-            operator: In
-            values:
-              - bbb
-      topologyKey: kubernetes.io/hostname
+<pre><code class="lang-yaml"><span class="hljs-attr">affinity:</span>
+  <span class="hljs-attr">podAntiAffinity:</span>
+    <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">labelSelector:</span>
+          <span class="hljs-attr">matchExpressions:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">aaa</span>
+            <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+            <span class="hljs-attr">values:</span>
+              <span class="hljs-bullet">-</span> <span class="hljs-string">bbb</span>
+        <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">kubernetes.io/hostname</span>
 </code></pre>
 <h4 id="3亲和性">3.亲和性</h4>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
@@ -3157,7 +3158,7 @@ podAntiAffinity:
   <span class="hljs-attr">affinity:</span>
     <span class="hljs-attr">nodeAffinity:</span>
       <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>       <span class="hljs-comment"># 必须满足</span>
-        <span class="hljs-attr">labelSelector:</span>
+        <span class="hljs-attr">nodeSelectorTerms:</span>
         <span class="hljs-bullet">-</span> <span class="hljs-attr">matchExpressions:</span>
           <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">disktype</span>                                   <span class="hljs-comment"># 标签 disktype</span>
             <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>                                    <span class="hljs-comment"># 等于</span>
@@ -3176,50 +3177,50 @@ podAntiAffinity:
     <span class="hljs-attr">image:</span> <span class="hljs-string">nginx</span>
     <span class="hljs-attr">imagePullPolicy:</span> <span class="hljs-string">IfNotPresent</span>
 </code></pre>
-<pre><code>spec:
-  affinity:
-    podAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-      - labelSelector:
-          matchExpressions:
-          - key: meme
-            operator: In
-            values:
-            - bus  
-        namespaces:              #如果写了namespaces但是留空，匹配所有namespace下的指定label的pod
-          - kube-system
-        topologyKey: kubernetes.io/hostname
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">affinity:</span>
+    <span class="hljs-attr">podAffinity:</span>
+      <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">labelSelector:</span>
+          <span class="hljs-attr">matchExpressions:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">meme</span>
+            <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+            <span class="hljs-attr">values:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">bus</span>  
+        <span class="hljs-attr">namespaces:</span>              <span class="hljs-comment"># namespaces 为空列表且 namespaceSelector 为 null 时，仅匹配 Pod 自身命名空间</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-string">kube-system</span>
+        <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">kubernetes.io/hostname</span>
 </code></pre>
 <h4 id="4反亲和性">4.反亲和性</h4>
-<pre><code>spec:
-  affinity:
-    podAntiAffinity:                                      # 就这里加 Anti
-      requiredDuringSchedulingIgnoredDuringExecution:
-      - labelSelector:
-          matchExpressions:
-          - key: meme
-            operator: In
-            values:
-            - bus  
-        topologyKey: kubernetes.io/hostname
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">affinity:</span>
+    <span class="hljs-attr">podAntiAffinity:</span>                                      <span class="hljs-comment"># 就这里加 Anti</span>
+      <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">labelSelector:</span>
+          <span class="hljs-attr">matchExpressions:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">meme</span>
+            <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+            <span class="hljs-attr">values:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">bus</span>  
+        <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">kubernetes.io/hostname</span>
 </code></pre>
 <h4 id="5示例">5.示例</h4>
-<pre><code>spec:
-    template:
-        metadata:
-          labels:
-            ddp: worker
-    spec:
-      affinity:
-          podAntiAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-            - labelSelector:
-                matchExpressions:
-                - key: ddp
-                  operator: In
-                  values:
-                  - worker
-              topologyKey: kubernetes.io/hostname
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+    <span class="hljs-attr">template:</span>
+        <span class="hljs-attr">metadata:</span>
+          <span class="hljs-attr">labels:</span>
+            <span class="hljs-attr">ddp:</span> <span class="hljs-string">worker</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">affinity:</span>
+          <span class="hljs-attr">podAntiAffinity:</span>
+            <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">labelSelector:</span>
+                <span class="hljs-attr">matchExpressions:</span>
+                <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">ddp</span>
+                  <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+                  <span class="hljs-attr">values:</span>
+                  <span class="hljs-bullet">-</span> <span class="hljs-string">worker</span>
+              <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">kubernetes.io/hostname</span>
 </code></pre>
 <p>查看标签</p>
 <pre><code class="lang-bash">kubectl get no <span class="hljs-attr">--show-labels</span>
@@ -3233,34 +3234,35 @@ kubectl label no node1 testtag=node1
 kubectl label node node2 role=worker
 </code></pre>
 <pre><code class="lang-bash">kubectl label no node1 disktype=ssd
-
-spec:
-  nodeSelector:
-    disktype: ssd1
 </code></pre>
-<pre><code>spec:
-    nodeSelector:
-        kubernetes.io/hostname: master.cluster.k8s
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">nodeSelector:</span>
+    <span class="hljs-attr">disktype:</span> <span class="hljs-string">ssd</span>
 </code></pre>
-<pre><code>spec:
-  affinity:
-    nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        labelSelector:
-        - matchExpressions:
-          - key: testtag
-            operator: In
-            values:
-            - node1
-            - node2 
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+    <span class="hljs-attr">nodeSelector:</span>
+        <span class="hljs-attr">kubernetes.io/hostname:</span> <span class="hljs-string">master.cluster.k8s</span>
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">affinity:</span>
+    <span class="hljs-attr">nodeAffinity:</span>
+      <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+        <span class="hljs-attr">labelSelector:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">matchExpressions:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">testtag</span>
+            <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+            <span class="hljs-attr">values:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">node1</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">node2</span> 
 </code></pre>
 <p>删除标签</p>
 <pre><code class="lang-bash">kubectl label no node3 testtag-
 </code></pre>
 <h3 id="3集群资源查询">3、集群资源查询</h3>
-<pre><code class="lang-bash">kubectl top
+<pre><code class="lang-bash">kubectl top nodes
+kubectl top pods <span class="hljs-attr">-A</span>
 </code></pre>
-<pre><code class="lang-bash">kubectl describe node &lt;NODEMAME&gt;
+<pre><code class="lang-bash">kubectl describe node &lt;NODE_NAME&gt;
 </code></pre>
 <blockquote>
 <p>Capacity（容量）: 指的是节点上理论上的最大资源量，即节点上未做任何预留，全部可用于运行Pods的最大资源总量。这通常反映了硬件的极限或管理员设定的上限。</p>
@@ -3278,7 +3280,8 @@ spec:
 <p>m 千分之一 毫核</p>
 </blockquote>
 <pre><code class="lang-bash">kubectl proxy
-http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/nodes
+</code></pre>
+<pre><code class="lang-text">http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/nodes
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/nodes/&lt;node-name&gt;
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/pods
 http://127.0.0.1:8001/apis/metrics.k8s.io/v1beta1/namespaces/&lt;namespace-name&gt;/pods/&lt;pod-name&gt;
@@ -3296,10 +3299,11 @@ kubectl config set-context $(kubectl config current-context) <span class="hljs-a
 kubectl config set-context kubernetes-admin@cluster.local <span class="hljs-attr">--namespace</span>=kube-system
 kubectl config view | grep namespace:
 </code></pre>
-<h4 id="2namespace-一直-teminating">2.namespace 一直 Teminating</h4>
+<p>也可用 kubectx/kubens 切换，见 <a href="k8s_advance.html">上下文、命名空间与节点调试</a>。</p>
+<h4 id="2namespace-一直-terminating">2.namespace 一直 Terminating</h4>
+<p>先看 <code>kubectl get ns test -o yaml</code> 的 <code>status.conditions</code>，常见原因是残留资源或不可用的 APIService。确认无法常规清理时才强制移除 finalizers，否则可能留下孤儿资源。</p>
 <pre><code class="lang-bash">kubectl delete ns <span class="hljs-built_in">test</span>
-kubectl edit ns <span class="hljs-built_in">test</span>
-删除 finalizers
+kubectl edit ns <span class="hljs-built_in">test</span>   <span class="hljs-comment"># 最后手段：删除 spec.finalizers 中的 kubernetes</span>
 </code></pre>
 <h4 id="3删除命名空间所有内容">3.删除命名空间所有内容</h4>
 <pre><code class="lang-bash">kubectl delete pods <span class="hljs-attr">--all</span> <span class="hljs-attr">-n</span> <span class="hljs-built_in">test</span>
@@ -3308,27 +3312,29 @@ kubectl edit ns <span class="hljs-built_in">test</span>
 </code></pre>
 <h3 id="5维护节点">5、维护节点</h3>
 <h4 id="1设置节点不可调度">1.设置节点不可调度</h4>
-<pre><code>kuberctl cordon node2
+<pre><code class="lang-bash">kubectl cordon node2
 </code></pre>
 <h4 id="2驱逐节点上的pod">2.驱逐节点上的pod</h4>
-<pre><code class="lang-bash">kubectl drain node2 <span class="hljs-attr">--delete-local-data</span> <span class="hljs-attr">--ignore-daemonsets</span> <span class="hljs-attr">--force</span>
+<pre><code class="lang-bash">kubectl drain node2 <span class="hljs-attr">--delete-emptydir-data</span> <span class="hljs-attr">--ignore-daemonsets</span> <span class="hljs-attr">--force</span>
 </code></pre>
 <h4 id="3维护结束">3.维护结束</h4>
 <pre><code class="lang-bash">kubectl uncordon node2
 </code></pre>
 <h4 id="4删除节点">4.删除节点</h4>
 <pre><code class="lang-bash">kubectl cordon node2
-kubectl drain node2 <span class="hljs-attr">--delete-local-data</span> <span class="hljs-attr">--ignore-daemonsets</span> <span class="hljs-attr">--forece</span>
+kubectl drain node2 <span class="hljs-attr">--delete-emptydir-data</span> <span class="hljs-attr">--ignore-daemonsets</span> <span class="hljs-attr">--force</span>
 kubectl delete node node2
 </code></pre>
 <blockquote>
-<p>--delete-local-data  即使pod使用了emptyDir也删除
+<p>--delete-emptydir-data  即使pod使用了emptyDir也删除（1.20 起替代旧参数 --delete-local-data）
 --ignore-daemonsets  忽略deamonset控制器的pod，如果不忽略，deamonset控制器控制的pod被删除后可能马上又在此节点上启动起来,会成为死循环；
 --force  不加force参数只会删除该NODE上由ReplicationController, ReplicaSet, DaemonSet,StatefulSet or Job创建的Pod，加了后还会删除'裸奔的pod'(没有绑定到任何replication controller)</p>
 </blockquote>
 <h4 id="5重新加入">5.重新加入</h4>
-<pre><code>[root@master] kubeadm token create --print-join-command
-[root@node2] kubeadm join 172.27.9.131:6443 --token "${KUBEADM_TOKEN:?请提供入群令牌}"     --discovery-token-ca-cert-hash sha256:5f656ae26b5e7d4641a979cbfdffeb7845cc5962bbfcd1d5435f00a25c02ea50
+<pre><code class="lang-bash"><span class="hljs-comment"># 控制面节点</span>
+kubeadm token create <span class="hljs-attr">--print-join-command</span>
+<span class="hljs-comment"># 新节点，参数以上一条命令的输出为准</span>
+kubeadm <span class="hljs-built_in">join</span> &lt;API_SERVER_IP&gt;:6443 <span class="hljs-attr">--token</span> <span class="hljs-string">"<span class="hljs-variable">${KUBEADM_TOKEN:?请提供入群令牌}</span>"</span> <span class="hljs-attr">--discovery-token-ca-cert-hash</span> sha256:&lt;CA_CERT_SHA256&gt;
 </code></pre>
 <h3 id="6annotation">6、annotation</h3>
 <p>修改annotation</p>
@@ -3344,25 +3350,25 @@ kubectl delete node node2
 <p>这会影响已在节点上运行的 Pod，具体影响如下：</p>
 <ul>
 <li>如果 Pod 不能容忍这类污点，会马上被驱逐。</li>
-<li>果 Pod 能够容忍这类污点，但是在容忍度定义中没有指定 tolerationSeconds， 则 Pod 还会一直在这个节点上运行。</li>
+<li>如果 Pod 能够容忍这类污点，但是在容忍度定义中没有指定 tolerationSeconds， 则 Pod 还会一直在这个节点上运行。</li>
 <li>如果 Pod 能够容忍这类污点，而且指定了 <code>tolerationSeconds</code>， 则 Pod 还能在这个节点上继续运行这个指定的时间长度。 这段时间过去后，节点生命周期控制器从节点驱除这些 Pod。</li>
 </ul>
 </li>
 <li><p>NoSchedule</p>
 <p>除非具有匹配的容忍度规约，否则新的 Pod 不会被调度到带有污点的节点上。 当前正在节点上运行的 Pod 不会被驱逐。</p>
 </li>
-<li><p>PreferNoScheduler</p>
+<li><p>PreferNoSchedule</p>
+<p>控制平面将尝试避免将不能容忍污点的 Pod 调度到带有污点的节点上，但不能保证完全避免。</p>
 </li>
 </ul>
-<p>​    控制平面将尝试避免将不能容忍污点的 Pod 调度到的节点上，但不能保证完全避免。</p>
-<pre><code class="lang-bash">kubectl taint nodes 192.168.0.127 key1=value1:NoExecute <span class="hljs-attr">--overwrite</span>
+<pre><code class="lang-bash">kubectl taint nodes node1 key1=value1:NoExecute <span class="hljs-attr">--overwrite</span>
 </code></pre>
-<pre><code>tolerations:
-- key: "key1"
-  operator: "Equal"
-  value: "value1"
-  effect: "NoExecute"
-  tolerationSeconds: 6000
+<pre><code class="lang-yaml"><span class="hljs-attr">tolerations:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">"key1"</span>
+  <span class="hljs-attr">operator:</span> <span class="hljs-string">"Equal"</span>
+  <span class="hljs-attr">value:</span> <span class="hljs-string">"value1"</span>
+  <span class="hljs-attr">effect:</span> <span class="hljs-string">"NoExecute"</span>
+  <span class="hljs-attr">tolerationSeconds:</span> <span class="hljs-number">6000</span>
 </code></pre>
 <blockquote>
 <p>operator的默认值是Equal</p>
@@ -3370,18 +3376,18 @@ kubectl delete node node2
 <p>tolerationSeconds是当pod需要被驱逐时，可以继续在node上运行的时间，可选参数。</p>
 </blockquote>
 <p>删除</p>
-<pre><code class="lang-bash">kubectl taint nodes 192.168.0.127 key1=value1:NoExecute-
+<pre><code class="lang-bash">kubectl taint nodes node1 key1=value1:NoExecute-
 </code></pre>
 <blockquote>
 <p>允许在污点上调度</p>
 </blockquote>
-<pre><code>tolerations:
-- key: "CriticalAddonsOnly"
-  operator: "Exists"
-- operator: "Exists"
-  effect: "NoSchedule"
-- operator: "Exists"
-  effect: "NoExecute"
+<pre><code class="lang-yaml"><span class="hljs-attr">tolerations:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">"CriticalAddonsOnly"</span>
+  <span class="hljs-attr">operator:</span> <span class="hljs-string">"Exists"</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">operator:</span> <span class="hljs-string">"Exists"</span>
+  <span class="hljs-attr">effect:</span> <span class="hljs-string">"NoSchedule"</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">operator:</span> <span class="hljs-string">"Exists"</span>
+  <span class="hljs-attr">effect:</span> <span class="hljs-string">"NoExecute"</span>
 </code></pre>
 <h3 id="8hostpath">8、HostPath</h3>
 <table>
@@ -3397,7 +3403,7 @@ kubectl delete node node2
 </tr>
 <tr>
 <td><strong>Directory</strong></td>
-<td>在给定路径上必须存在目录。</td>
+<td>在给定路径上必须存在目录。</td>
 </tr>
 <tr>
 <td><strong>FileOrCreate</strong></td>
@@ -3454,21 +3460,16 @@ kubectl delete node node2
 <p>先判断程序是否需要调用 API。只运行 NGINX 或输出时间的任务可以关闭自动挂载凭据。需要读节点列表的任务，单独建立一个 ServiceAccount，参照 <a href="k8s_yaml.html#clusterrole">节点只读授权</a> 和 <a href="k8s_yaml.html#cronjob">周期任务</a>。</p>
 <p>检查任务的 <code>serviceAccountName</code>、所在命名空间和绑定主体是否一致。<code>Forbidden</code> 时对照报错中的资源、动词和身份排查，避免把操作员的 kubeconfig 复制给 Pod。</p>
 <h3 id="10日志轮转">10、日志轮转</h3>
-<pre><code>kubelet
---container-log-max-size=50Mi
---container-log-max-files=3
---container-log-dir=/path/to/custom/logs
+<p>容器日志的轮转由 kubelet 负责。命令行参数方式：</p>
+<pre><code class="lang-bash">kubelet <span class="hljs-attr">--container-log-max-size</span>=50Mi <span class="hljs-attr">--container-log-max-files</span>=3
 </code></pre>
-<pre><code>/var/lib/kubelet/config.yaml
-containerLogMaxFiles: 3 
-containerLogMaxSize: 10Mi
+<p>配置文件 <code>/var/lib/kubelet/config.yaml</code>（推荐）：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">containerLogMaxFiles:</span> <span class="hljs-number">3</span>
+<span class="hljs-attr">containerLogMaxSize:</span> <span class="hljs-string">10Mi</span>
 </code></pre>
-<pre><code>containerd
-[plugins."io.containerd.grpc.v1.cri".containerd]
-  [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.runc.options]
-    log-driver = "json-file"
-    log-opts = ["max-size=50m", "max-file=3"]
-</code></pre>
+<blockquote>
+<p><code>log-driver</code>/<code>log-opts</code> 是 Docker daemon 的配置，不适用于 containerd CRI；kubelet 也没有 <code>--container-log-dir</code> 参数。</p>
+</blockquote>
 <h3 id="11配置变化重启pod">11、配置变化重启pod</h3>
 <p>下面是 Helm 模板片段，需要在对应 Chart 中用 <code>helm template</code> 渲染后检查，不能直接作为 Kubernetes 清单提交。</p>
 <pre><code class="lang-text">apiVersion: apps/v1
@@ -3497,11 +3498,11 @@ spec:
 <p>$.Template.BasePath "/config.yaml" -&gt; templates/configmap.yaml</p>
 </blockquote>
 <h3 id="12会话粘滞">12、会话粘滞</h3>
-<pre><code>spec:
-  sessionAffinity: ClientIP
-  sessionAffinityConfig:
-    clientIP:
-      timeoutSeconds: 3600  # 粘性时间为 1 小时
+<pre><code class="lang-yaml"><span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">sessionAffinity:</span> <span class="hljs-string">ClientIP</span>
+  <span class="hljs-attr">sessionAffinityConfig:</span>
+    <span class="hljs-attr">clientIP:</span>
+      <span class="hljs-attr">timeoutSeconds:</span> <span class="hljs-number">3600</span>  <span class="hljs-comment"># 粘性时间为 1 小时</span>
 </code></pre>
 <h3 id="13cronjob-没有按预期执行">13、CronJob 没有按预期执行</h3>
 <p>在任务所在命名空间检查。<code>LAST SCHEDULE</code> 为空先看调度表达式、暂停标志和事件。已有 Job 时查 Job 和 Pod 的失败原因。</p>
@@ -3516,7 +3517,7 @@ kubectl get pods <span class="hljs-attr">-l</span> job-name=实际的Job名称
 <h3 id="1jsonpath">1.jsonpath</h3>
 <pre><code class="lang-bash">kubectl get deploy <span class="hljs-attr">-l</span> app.kubernetes.io/name=controller <span class="hljs-attr">-o</span> jsonpath={.items[0].status.availableReplicas}
 
-kubectl get nodes <span class="hljs-attr">--namespace</span> default <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.items[0].status.addresses[0].address}"</span>
+kubectl get nodes <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.items[0].status.addresses[0].address}"</span>
 </code></pre>
 <h3 id="2强制删除容器">2.强制删除容器</h3>
 <pre><code class="lang-bash">kubectl delete pod PODNAME <span class="hljs-attr">--force</span> <span class="hljs-attr">--grace-period</span>=0
@@ -3526,7 +3527,7 @@ kubectl get nodes <span class="hljs-attr">--namespace</span> default <span class
 <h3 id="3从集群中导出配置">3.从集群中导出配置</h3>
 <pre><code class="lang-bash">kubectl get daemonset <span class="hljs-attr">-n</span> kube-system kube-flannel-ds <span class="hljs-attr">-o</span> yaml &gt; kube-system-kube-flannel-ds.yaml
 </code></pre>
-<h3 id="4测试-api-sever">4.测试 api sever</h3>
+<h3 id="4测试-apiserver">4.测试 apiserver</h3>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-kv</span> https://10.96.0.1:443/version
 </code></pre>
 <h3 id="5集群组件状态">5.集群组件状态</h3>
@@ -3541,7 +3542,7 @@ kubectl get nodes <span class="hljs-attr">--namespace</span> default <span class
 kubectl get events <span class="hljs-attr">--field-selector</span> <span class="hljs-built_in">type</span>=Warning
 kubectl get events <span class="hljs-attr">--sort-by</span>=.metadata.creationTimestamp
 kubectl get events <span class="hljs-attr">--field-selector</span> involvedObject.kind!=Pod
-kubectl get events <span class="hljs-attr">--field-selector</span> involvedObject.kind=Node, involvedObject.name=&lt;node_name&gt;
+kubectl get events <span class="hljs-attr">--field-selector</span> involvedObject.kind=Node,involvedObject.name=&lt;node_name&gt;
 kubectl get events <span class="hljs-attr">--field-selector</span> <span class="hljs-built_in">type</span>!=Normal
 </code></pre>
 <h3 id="7http-访问apiserver">7.http 访问apiserver</h3>
@@ -3552,10 +3553,10 @@ kubectl get events <span class="hljs-attr">--field-selector</span> <span class="
 <pre><code class="lang-bash">kubectl logs &lt;pod_name&gt;
 kubectl logs <span class="hljs-attr">--since</span>=6h &lt;pod_name&gt;
 kubectl logs <span class="hljs-attr">--tail</span>=50 &lt;pod_name&gt;
-kubectl logs <span class="hljs-attr">-f</span> &lt;service_name&gt; [-c &lt;<span class="hljs-variable">$container</span>&gt;]
+kubectl logs <span class="hljs-attr">-f</span> svc/&lt;service_name&gt; [-c &lt;container_name&gt;]
 kubectl logs <span class="hljs-attr">-f</span> &lt;pod_name&gt;
 kubectl logs <span class="hljs-attr">-c</span> &lt;container_name&gt; &lt;pod_name&gt;
-kubectl logs &lt;pod_name&gt; pod.log
+kubectl logs &lt;pod_name&gt; &gt; pod.log
 kubectl logs <span class="hljs-attr">--previous</span> &lt;pod_name&gt;
 </code></pre>
 <h3 id="9port-forward">9.port-forward</h3>
@@ -3567,9 +3568,14 @@ kubectl port-forward svc/test 8080:31000
 
 docker stats <span class="hljs-attr">--format</span> <span class="hljs-string">'table {{.CPUPerc}}\t{{.MemPerc}}'</span> <span class="hljs-attr">--no-stream</span> d17 2&gt;/dev/null | <span class="hljs-built_in">tail</span> <span class="hljs-attr">-1</span> | sed <span class="hljs-string">'s/ //g'</span>| sed <span class="hljs-string">'s/%/,/g'</span>
 </code></pre>
+<p>旧版 kubectl（约 1.17 及以前）支持 <code>--limits</code>/<code>--requests</code>：</p>
 <pre><code class="lang-bash">kubectl run limit-test <span class="hljs-attr">--image</span>=busybox <span class="hljs-attr">--limits</span> <span class="hljs-string">"memory=100Mi"</span> <span class="hljs-attr">--command</span> <span class="hljs-attr">--</span> /bin/sh <span class="hljs-attr">-c</span> <span class="hljs-string">"while true; do sleep 2; done"</span>
 
 kubectl run limit-test <span class="hljs-attr">--image</span>=busybox <span class="hljs-attr">--requests</span> <span class="hljs-string">"cpu=50m"</span> <span class="hljs-attr">--command</span> <span class="hljs-attr">--</span> /bin/sh <span class="hljs-attr">-c</span> <span class="hljs-string">"while true; do sleep 2; done"</span>
+</code></pre>
+<p>新版 kubectl 已移除这两个参数，改用 <code>--overrides</code>：</p>
+<pre><code class="lang-bash">kubectl run limit-test <span class="hljs-attr">--image</span>=busybox \
+  <span class="hljs-attr">--overrides</span>=<span class="hljs-string">'{"spec":{"containers":[{"name":"limit-test","image":"busybox","command":["/bin/sh","-c","while true; do sleep 2; done"],"resources":{"limits":{"memory":"100Mi"},"requests":{"cpu":"50m"}}}]}}'</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl explain Pod.spec.volumes.hostPath
 </code></pre>
@@ -3588,39 +3594,40 @@ kubectl run limit-test <span class="hljs-attr">--image</span>=busybox <span clas
 <h3 id="12查看-gpu-使用情况">12.查看 gpu 使用情况</h3>
 <pre><code class="lang-bash">kubectl describe nodes | grep <span class="hljs-attr">-E</span> <span class="hljs-string">"Name:|nvidia.com/gpu"</span>
 </code></pre>
-<pre><code class="lang-bash">kubectl get nodes <span class="hljs-attr">-o</span> custom-columns=<span class="hljs-string">"NAME:.metadata.name,GPU_ALLOCATED:.status.allocatable.nvidia\.com/gpu,GPU_USED:.status.capacity.nvidia\.com/gpu"</span>
+<pre><code class="lang-bash">kubectl get nodes <span class="hljs-attr">-o</span> custom-columns=<span class="hljs-string">"NAME:.metadata.name,GPU_CAPACITY:.status.capacity.nvidia\.com/gpu,GPU_ALLOCATABLE:.status.allocatable.nvidia\.com/gpu"</span>
 </code></pre>
+<blockquote>
+<p>capacity 是节点 GPU 总数，allocatable 是可分配数；两者都不是实际用量，实际利用率需 DCGM 等监控指标。</p>
+</blockquote>
 <h3 id="13pod-访问-svc">13.pod 访问 svc</h3>
 <p>服务的规则如下</p>
-<pre><code>&lt;service_name&gt;.&lt;namespace&gt;.svc.cluster.local
+<pre><code class="lang-text">&lt;service_name&gt;.&lt;namespace&gt;.svc.cluster.local
 </code></pre>
-<pre><code>&lt;service_name&gt;.&lt;namespace&gt;.svc.&lt;后缀&gt;
+<pre><code class="lang-text">&lt;service_name&gt;.&lt;namespace&gt;.svc.&lt;后缀&gt;
 </code></pre>
-<pre><code>vim /var/lib/kubelet/config.yaml
-...
-clusterDomain: cluster.local
-...
+<pre><code class="lang-yaml"><span class="hljs-comment"># /var/lib/kubelet/config.yaml</span>
+<span class="hljs-attr">clusterDomain:</span> <span class="hljs-string">cluster.local</span>
 </code></pre>
 <h3 id="14设置默认命名空间">14.设置默认命名空间</h3>
 <p>参见 <a href="k8s_advance.html">切换上下文和默认命名空间</a>。</p>
 <h3 id="15secret">15.secret</h3>
-<pre><code># 查看secret类型
-kubectl get secret ragflow-env-config -o yaml | grep type
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看secret类型</span>
+kubectl get secret ragflow-env-config <span class="hljs-attr">-o</span> yaml | grep <span class="hljs-built_in">type</span>
 
-# 界面查看
+<span class="hljs-comment"># 解码单个键</span>
 kubectl get secret ragflow-env-config \
--o jsonpath='{.data.MYSQL_PASSWORD}' | base64 -d
+<span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">'{.data.MYSQL_PASSWORD}'</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span>
 
-# 批量解码查看
-kubectl get secret ragflow-env-config -o json \
-| jq -r '.data | map_values(@base64d)'
+<span class="hljs-comment"># 批量解码查看</span>
+kubectl get secret ragflow-env-config <span class="hljs-attr">-o</span> json \
+| jq <span class="hljs-attr">-r</span> <span class="hljs-string">'.data | map_values(@base64d)'</span>
 
-# 查看所有key
-kubectl get secret ragflow-env-config -o json | jq '.data'
+<span class="hljs-comment"># 查看所有key</span>
+kubectl get secret ragflow-env-config <span class="hljs-attr">-o</span> json | jq <span class="hljs-string">'.data'</span>
 
-# 修改值
+<span class="hljs-comment"># 修改值</span>
 kubectl patch secret ragflow-env-config \
--p='{"stringData":{"MYSQL_PASSWORD":"newpass123"}}'
+<span class="hljs-attr">-p</span>=<span class="hljs-string">'{"stringData":{"MYSQL_PASSWORD":"newpass123"}}'</span>
 </code></pre>
 <h2 id="四kubeadm-证书检查与续期">四、kubeadm 证书检查与续期</h2>
 <blockquote>
@@ -3643,41 +3650,30 @@ kubectl get nodes
 <p>默认范围 30000-32767</p>
 </blockquote>
 <h3 id="1k8s">1、k8s</h3>
-<pre><code>cat /etc/systemd/system/kube-apiserver.service | grep node-port
-
---service-node-port-range=80-32767 \
+<p>二进制 systemd 部署修改 unit 文件；kubeadm 部署修改静态 Pod 清单 <code>/etc/kubernetes/manifests/kube-apiserver.yaml</code> 中的同一参数。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/systemd/system/kube-apiserver.service | grep node-port
+</code></pre>
+<pre><code class="lang-text">--service-node-port-range=80-32767 \
 </code></pre>
 <h3 id="2k3s">2、k3s</h3>
 <pre><code class="lang-bash">k3s server <span class="hljs-attr">--kube-apiserver-arg</span> <span class="hljs-attr">--service-node-port-range</span>=80-32767
 </code></pre>
-<pre><code>cat /etc/systemd/system/k3s.service
-
-ExecStart=/usr/local/bin/k3s \
-    server --kube-apiserver-arg service-node-port-range=80-32767
-
-systemctl daemon-reload
-systemctl restart docker
-</code></pre>
-<pre><code>cat /etc/systemd/system/k3s.service
-
-ExecStart=/usr/local/bin/k3s \
-    server --kube-apiserver-arg="service-node-port-range=80-32767"
+<p>已安装的服务修改 <code>/etc/systemd/system/k3s.service</code>（<code>--kube-apiserver-arg service-node-port-range=80-32767</code> 与 <code>--kube-apiserver-arg="service-node-port-range=80-32767"</code> 两种写法等价）：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/systemd/system/k3s.service
+<span class="hljs-comment"># ExecStart=/usr/local/bin/k3s \</span>
+<span class="hljs-comment">#     server --kube-apiserver-arg="service-node-port-range=80-32767"</span>
 
 systemctl daemon-reload
-systemctl restart docker
+systemctl restart k3s
 </code></pre>
 <h2 id="六pod-pid限制">六、Pod Pid限制</h2>
-<pre><code>vim /var/lib/kubelet/config.yaml
-podPidsLimit: 1024
+<pre><code class="lang-yaml"><span class="hljs-comment"># /var/lib/kubelet/config.yaml</span>
+<span class="hljs-attr">podPidsLimit:</span> <span class="hljs-number">1024</span>
 </code></pre>
-<pre><code>/proc/sys/kernel/pid_max # 定义了可以分配给进程的最大进程 ID（PID） 
-
-sysctl -w kernel.pid_max=65535
-
-/etc/sysctl.conf
-kernel.pid_max = 65535
-
-sysctl -p
+<pre><code class="lang-bash"><span class="hljs-comment"># /proc/sys/kernel/pid_max 定义了可以分配给进程的最大进程 ID（PID）</span>
+sysctl <span class="hljs-attr">-w</span> kernel.pid_max=65535
+<span class="hljs-comment"># 持久化：在 /etc/sysctl.conf 写入 kernel.pid_max = 65535 后执行</span>
+sysctl <span class="hljs-attr">-p</span>
 </code></pre>
 <h2 id="七faq">七、FAQ</h2>
 <h3 id="1flannel网络已存在">1、flannel网络已存在</h3>
@@ -3694,6 +3690,9 @@ systemctl restart kubelet
 <ol start="2">
 <li>k8s cluster ping 10.96.0.1 no route</li>
 </ol>
+<blockquote>
+<p>iptables 模式下 ClusterIP 不响应 ICMP，ping 不通不代表故障，应以 <code>curl -k https://10.96.0.1:443/version</code> 验证；ipvs 模式会把 ClusterIP 绑定到 kube-ipvs0，因此可以 ping 通。</p>
+</blockquote>
 <pre><code class="lang-bash">kubectl edit cm kube-proxy <span class="hljs-attr">-n</span> kube-system
 ...
     kind: KubeProxyConfiguration
@@ -3710,22 +3709,28 @@ systemctl restart kubelet
 </blockquote>
 <pre><code class="lang-bash">kubectl delete secret <span class="hljs-attr">-n</span> kube-system kube-proxy-token-kgrw7
 </code></pre>
+<p>完整排查过程见本页 FAQ 3。</p>
 <ol start="4">
 <li>k8s 修改 pod-network-cidr 地址范围</li>
 </ol>
 <blockquote>
 <p>--pod-network-cidr=10.244.0.0/16 -&gt; --pod-network-cidr=192.168.0.0/16</p>
 </blockquote>
+<p>仅改 kubeadm-config 不会改变运行中的组件。需要同步修改：<code>/etc/kubernetes/manifests/kube-controller-manager.yaml</code> 的 <code>--cluster-cidr</code>、kube-proxy ConfigMap 的 <code>clusterCIDR</code>，以及 CNI 自身的网段配置（如 flannel 的 <code>net-conf.json</code>），再重建相关 Pod。</p>
 <pre><code class="lang-bash">kubectl <span class="hljs-attr">-n</span> kube-system edit cm kubeadm-config
-vim /etc/kubernetes/manifests/kube-scheduler.yaml
+vim /etc/kubernetes/manifests/kube-controller-manager.yaml
+kubectl <span class="hljs-attr">-n</span> kube-system edit cm kube-proxy
 </code></pre>
 <pre><code class="lang-bash">kubectl cluster-info dump | grep <span class="hljs-attr">-m</span> 1 cluster-cidr
 </code></pre>
 <h3 id="2k8s证书过期重新部署出问题恢复数据和集群">2、k8s证书过期，重新部署出问题，恢复数据和集群</h3>
+<blockquote>
+<p>本案例基于旧版 in-tree RBD 卷插件（<code>kubernetes.io/rbd</code>）与 <code>kubernetes-dynamic-pvc-*</code> 命名。该插件已废弃并在新版本移除，新集群应使用 Ceph CSI（<code>rbd.csi.ceph.com</code>），镜像名为 <code>csi-vol-*</code>。操作前确认存储类型与备份。</p>
+</blockquote>
 <ol>
 <li>查看源pvc关系</li>
 </ol>
-<pre><code>[root@node1]# kubectl get pvc
+<pre><code class="lang-text">[root@node1]# kubectl get pvc
 NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 data-mariadb-master-0                    Bound    pvc-16840bfc-4a3b-45de-8250-3c71044c00ce   1000Gi     RWO            ceph-rbd       359d
 data-mariadb-slave-0                     Bound    pvc-3a4b00ba-7fd9-4eb3-93ef-b4ea96648761   160Gi      RWO            ceph-rbd       359d
@@ -3735,7 +3740,7 @@ data-mariadb-slave-2                     Bound    pvc-be01ef0f-51f9-4654-964b-28
 <ol start="2">
 <li>查看每个节点的rbd挂载关系</li>
 </ol>
-<pre><code>[root@node1]# mount|grep rbd
+<pre><code class="lang-text">[root@node1]# mount|grep rbd
 /dev/rbd0 on /var/lib/kubelet/plugins/kubernetes.io/rbd/mounts/k8s-image-kubernetes-dynamic-pvc-d83535a2-774d-11ea-96f9-4a11faeddc0e type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
 /dev/rbd0 on /var/lib/kubelet/pods/6f364828-81bf-4bdc-9145-3d105f140932/volumes/kubernetes.io~rbd/pvc-c9b4b571-4c3c-46bf-8c67-1f1fc204dd6b type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
 /dev/rbd1 on /var/lib/kubelet/plugins/kubernetes.io/rbd/mounts/k8s-image-kubernetes-dynamic-pvc-d816cdfb-774d-11ea-96f9-4a11faeddc0e type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
@@ -3744,12 +3749,13 @@ data-mariadb-slave-2                     Bound    pvc-be01ef0f-51f9-4654-964b-28
 /dev/rbd8 on /var/lib/kubelet/pods/45de1bb4-5863-4dac-93f1-fd801a5a2f4d/volumes/kubernetes.io~rbd/pvc-16840bfc-4a3b-45de-8250-3c71044c00ce type ext4 (rw,relatime,seclabel,stripe=1024,data=ordered)
 </code></pre>
 <pre><code class="lang-bash">kubectl get pv pvc-XXXXXXXXXXXXXXXXXXXXXXXXX <span class="hljs-attr">-o</span> yaml
-imageName: csi-vol-YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+</code></pre>
+<pre><code class="lang-text">imageName: csi-vol-YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
 </code></pre>
 <ol start="3">
 <li>查看pv pool 里面的rbd</li>
 </ol>
-<pre><code>rbd ls k8s
+<pre><code class="lang-text">rbd ls k8s
 kubernetes-dynamic-pvc-045ec64a-2092-11ea-8d64-8e19e7bc2052
 kubernetes-dynamic-pvc-0eef530b-206b-11ea-8d64-8e19e7bc2052
 </code></pre>
@@ -3771,6 +3777,9 @@ rbd <span class="hljs-built_in">mv</span> k8s/kubernetes-dynamic-pvc-fc5a0ab3-22
 ceph osd set-full-ratio 0.98
 ceph osd set-backfillfull-ratio 0.95
 </code></pre>
+<blockquote>
+<p>0.98 的 full ratio 风险很高，仅作当时应急记录，常规集群保持默认值。</p>
+</blockquote>
 <h3 id="3记一次-kube-flannel-pod启动异常">3、记一次 kube-flannel pod启动异常</h3>
 <blockquote>
 <p>第一现象，kube-flannel一直启不起来，不断重启</p>
@@ -3782,7 +3791,7 @@ ceph osd set-backfillfull-ratio 0.95
 </blockquote>
 <pre><code class="lang-bash">kubectl logs <span class="hljs-attr">-n</span> kube-flannel kube-flannel-ds-7bcbn
 </code></pre>
-<pre><code>kubectl get svc -A
+<pre><code class="lang-text">kubectl get svc -A
 
 NAMESPACE     NAME            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                  AGE
 default       kubernetes      ClusterIP   10.96.0.1        &lt;none&gt;        443/TCP                  5d7h
@@ -3817,18 +3826,11 @@ Failed to retrieve node info: Unauthorized
 <blockquote>
 <p>重新部署kube-flannel，查看flannel日志</p>
 </blockquote>
-<pre><code>NetworkPlugin cni failed to set up pod "xxxxx" network: failed to set bridge addr: "cni0" already has an IP address different from10.x.x.x - Error
+<pre><code class="lang-text">NetworkPlugin cni failed to set up pod "xxxxx" network: failed to set bridge addr: "cni0" already has an IP address different from10.x.x.x - Error
 </code></pre>
 <blockquote>
-<p>删除之前已有网卡，重新服务，等待自动重新创建</p>
+<p>删除之前已有网卡，重启服务，等待自动重新创建。清理 cni0/flannel.1 的命令见本页 FAQ 1 第 1 条（运行时为 Docker 时重启 docker，containerd 时重启 containerd）。</p>
 </blockquote>
-<pre><code class="lang-bash">ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> cni0 down
-ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> flannel.1 down  
-ip <span class="hljs-built_in">link</span> delete cni0
-ip <span class="hljs-built_in">link</span> delete flannel.1
-systemctl restart containerd / systemctl restart docker
-systemctl restart kubelet
-</code></pre>
 
                                 
                                 </section>
@@ -3855,7 +3857,7 @@ systemctl restart kubelet
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubectl 常用命令与集群排障","level":"1.13.3","depth":2,"next":{"title":"Kubernetes 工作负载与 YAML 清单","level":"1.13.4","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"previous":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_use.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubectl 常用命令与集群排障","level":"1.13.3","depth":2,"next":{"title":"Kubernetes 工作负载与 YAML 清单","level":"1.13.4","depth":2,"path":"notes/docker/k8s_yaml.md","ref":"notes/docker/k8s_yaml.md","articles":[]},"previous":{"title":"Kubernetes 故障排查","level":"1.13.2","depth":2,"path":"notes/docker/k8s_troubleshooting.md","ref":"notes/docker/k8s_troubleshooting.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_use.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3878,8 +3880,8 @@ systemctl restart kubelet
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

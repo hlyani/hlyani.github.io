@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3087,8 +3087,8 @@ a = np.<span class="hljs-title function_ invoke__">arange</span>(<span class="hl
 data = np.<span class="hljs-title function_ invoke__">arange</span>(<span class="hljs-number">28</span>).<span class="hljs-title function_ invoke__">reshape</span>(<span class="hljs-number">7</span>, <span class="hljs-number">4</span>)
 </code></pre>
 <p>第一维选择两组中的一组，第二维选行，第三维选列。<code>reshape</code> 前后元素总数必须相同。按第 0 轴求和后，只剩行与列。</p>
-<h4 id="2多于一个维度">2、多于一个维度</h4>
-<pre><code>import numpy as np 
+<h3 id="2多于一个维度">2、多于一个维度</h3>
+<pre><code class="lang-text">import numpy as np 
 a = np.array([[1,  2],  [3,  4]])  
 print (a)
 [[1 2]
@@ -3099,8 +3099,8 @@ import numpy as np
 a = np.arange(24)  
 print (a.ndim)             # a 现只有一个维度
 </code></pre>
-<h4 id="3现在调整其大小">3、现在调整其大小</h4>
-<pre><code>#个数，行，列
+<h3 id="3现在调整其大小">3、现在调整其大小</h3>
+<pre><code class="lang-text">#个数，行，列
 b = a.reshape(2,4,3)  # b 现在拥有三个维度
 print (b.ndim)
 
@@ -3109,8 +3109,8 @@ print(a)
 [[1 2 3]
  [4 5 6]]
 print (a.shape)
-#2列，3行
-（2,3）
+#2行，3列
+(2, 3)
 #维度（秩）
 print (len(a.shape))
 2
@@ -3124,61 +3124,67 @@ print (a)
  [3 4]
  [5 6]]
 </code></pre>
-<h4 id="4numpy-也提供了-reshape-函数来调整数组大小">4、NumPy 也提供了 reshape 函数来调整数组大小</h4>
-<pre><code>a = np.array([[1,2,3],[4,5,6]]) 
+<h3 id="4numpy-也提供了-reshape-函数来调整数组大小">4、NumPy 也提供了 reshape 函数来调整数组大小</h3>
+<pre><code class="lang-text">a = np.array([[1,2,3],[4,5,6]]) 
 b = a.reshape(3,2)  
 print (b)
 输出结果为：
 
-[[1, 2] 
- [3, 4] 
- [5, 6]]
+[[1 2]
+ [3 4]
+ [5 6]]
 </code></pre>
-<h4 id="5numpyempty-方法用来创建一个指定形状shape数据类型dtype且未初始化的数组">5、numpy.empty 方法用来创建一个指定形状（shape）、数据类型（dtype）且未初始化的数组：</h4>
-<pre><code> x = np.empty([3,2], dtype = int) 
-print (x)
+<h3 id="5numpyempty-方法用来创建一个指定形状shape数据类型dtype且未初始化的数组">5、numpy.empty 方法用来创建一个指定形状（shape）、数据类型（dtype）且未初始化的数组：</h3>
+<pre><code class="lang-python"> x = np.<span class="hljs-title function_ invoke__">empty</span>([<span class="hljs-number">3</span>,<span class="hljs-number">2</span>], dtype = <span class="hljs-built_in">int</span>) 
+<span class="hljs-built_in">print</span> (x)
 </code></pre>
-<h4 id="6numpyzeros创建指定大小的数组数组元素以-0-来填充">6、numpy.zeros，创建指定大小的数组，数组元素以 0 来填充：</h4>
-<pre><code>numpy.zeros(shape, dtype = float, order = 'C')
+<h3 id="6numpyzeros创建指定大小的数组数组元素以-0-来填充">6、numpy.zeros，创建指定大小的数组，数组元素以 0 来填充：</h3>
+<blockquote>
+<p>旧例中的 <code>np.int</code> 已在 NumPy 1.24 移除，直接用内置 <code>int</code>（或 <code>np.int64</code>）。</p>
+</blockquote>
+<pre><code class="lang-text">numpy.zeros(shape, dtype = float, order = 'C')
 
-y = np.zeros((5,), dtype = np.int) 
+y = np.zeros((5,), dtype = int)
 print(y)
 [0 0 0 0 0]
 </code></pre>
-<h4 id="7numpyones创建指定形状的数组数组元素以-1-来填充">7、numpy.ones，创建指定形状的数组，数组元素以 1 来填充：</h4>
-<pre><code>numpy.ones(shape, dtype = None, order = 'C')
+<h3 id="7numpyones创建指定形状的数组数组元素以-1-来填充">7、numpy.ones，创建指定形状的数组，数组元素以 1 来填充：</h3>
+<pre><code class="lang-text">numpy.ones(shape, dtype = None, order = 'C')
 </code></pre>
-<h4 id="8将列表转换为-ndarray">8、将列表转换为 ndarray:</h4>
-<pre><code>x =  [1,2,3] 
+<h3 id="8将列表转换为-ndarray">8、将列表转换为 ndarray:</h3>
+<pre><code class="lang-text">x =  [1,2,3] 
 a = np.asarray(x)  
 print (a)
 [1 2 3] 
 </code></pre>
-<h4 id="9将元组转换为-ndarray">9、将元组转换为 ndarray:</h4>
-<pre><code>x =  (1,2,3) 
+<h3 id="9将元组转换为-ndarray">9、将元组转换为 ndarray:</h3>
+<pre><code class="lang-text">x =  (1,2,3) 
 a = np.asarray(x)  
 print (a)
 </code></pre>
-<h4 id="10将元组列表转换为-ndarray">10、将元组列表转换为 ndarray:</h4>
-<pre><code>x =  [(1,2,3),(4,5)] 
+<h3 id="10将元组列表转换为-ndarray">10、将元组列表转换为 ndarray:</h3>
+<blockquote>
+<p>长度不齐的序列在新版 NumPy 中需显式 <code>dtype=object</code>，否则报错；下例为旧版行为。</p>
+</blockquote>
+<pre><code class="lang-text">x =  [(1,2,3),(4,5)] 
 a = np.asarray(x)  
 print (a)
 [(1, 2, 3) (4, 5)]
 </code></pre>
-<h4 id="11设置了-dtype-参数">11、设置了 dtype 参数：</h4>
-<pre><code>x =  [1,2,3] 
+<h3 id="11设置了-dtype-参数">11、设置了 dtype 参数：</h3>
+<pre><code class="lang-text">x =  [1,2,3] 
 a = np.asarray(x, dtype =  float)  
 print (a)
 [1. 2. 3.]
 </code></pre>
-<h4 id="12numpy-从数值范围创建数组numpy-包中的使用-arange-函数创建数值范围并返回-ndarray-对象函数格式如下">12、NumPy 从数值范围创建数组，numpy 包中的使用 arange 函数创建数值范围并返回 ndarray 对象，函数格式如下：</h4>
-<pre><code>numpy.arange(start, stop, step, dtype)
+<h3 id="12numpy-从数值范围创建数组numpy-包中的使用-arange-函数创建数值范围并返回-ndarray-对象函数格式如下">12、NumPy 从数值范围创建数组，numpy 包中的使用 arange 函数创建数值范围并返回 ndarray 对象，函数格式如下：</h3>
+<pre><code class="lang-text">numpy.arange(start, stop, step, dtype)
 x = np.arange(10,20,2)  
 print (x)
 [10 12 14 16 18]
 </code></pre>
-<h4 id="13分片索引">13、分片，索引</h4>
-<pre><code>a = np.arange(10)
+<h3 id="13分片索引">13、分片，索引</h3>
+<pre><code class="lang-text">a = np.arange(10)
 s = slice(2,7,2)   # 从索引 2 开始到索引 7 停止，间隔为2
 print (a[s])
 [2  4  6]
@@ -3195,8 +3201,8 @@ print (a[...,1])   # 第2列元素
 print (a[1,...])   # 第2行元素
 print (a[...,1:])  # 第2列及剩下的所有元素
 
-a[...,1：]
-...省略行的索引，索引为列的索引，索引为1的行开始到最后
+a[...,1:]
+# 省略号代表前面的所有行，取全部行、第 1 列及之后的列
 
 x = np.array([[1,  2],  [3,  4],  [5,  6]]) 
 y = x[[0,1,2],  [0,1,0]]  
@@ -3234,6 +3240,8 @@ print (x[x &gt;  5])
 大于 5 的元素是：
 [ 6  7  8  9 10 11]
 </code></pre>
+<h3 id="14字符串操作numpychar">14、字符串操作（numpy.char）</h3>
+<p>下列函数位于 <code>numpy.char</code> 命名空间（如 <code>np.char.add</code>），对数组中的字符串逐元素操作；<code>decode()</code> 针对字节串，属 Python 2 旧用法。</p>
 <ul>
 <li>add()    对两个数组的逐个字符串元素进行连接</li>
 <li>multiply()    返回按元素多重连接后的字符串</li>
@@ -3276,7 +3284,7 @@ print (x[x &gt;  5])
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"NumPy 数组与维度变换","level":"1.21.2","depth":2,"next":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"previous":{"title":"Jupyter Notebook 本地使用","level":"1.21.1","depth":2,"path":"notes/other/jupyter.md","ref":"notes/other/jupyter.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/numpy.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"NumPy 数组与维度变换","level":"1.21.2","depth":2,"next":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"previous":{"title":"Jupyter Notebook 本地使用","level":"1.21.1","depth":2,"path":"notes/other/jupyter.md","ref":"notes/other/jupyter.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/numpy.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3299,8 +3307,8 @@ print (x[x &gt;  5])
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

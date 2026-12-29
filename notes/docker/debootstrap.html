@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3085,30 +3085,33 @@
 <span class="hljs-built_in">cd</span> /opt/diros
 </code></pre>
 <h3 id="3构建基础-ubuntu-2010-groovy-的-rootfs">3、构建基础 Ubuntu 20.10 groovy 的 rootfs</h3>
-<pre><code>debootstrap --verbose --arch=amd64 groovy /opt/diros http://mirrors.aliyun.com/ubuntu
-#debootstrap --verbose --arch=amd64 bionic /opt/diros https://mirrors.tuna.tsinghua.edu.cn/ubuntu
+<blockquote>
+<p>groovy（20.10）已停止维护，常规镜像源可能不再收录，失败时改用受支持版本或 old-releases 源。</p>
+</blockquote>
+<pre><code class="lang-bash">debootstrap <span class="hljs-attr">--verbose</span> <span class="hljs-attr">--arch</span>=amd64 groovy /opt/diros http://mirrors.aliyun.com/ubuntu
+<span class="hljs-comment">#debootstrap --verbose --arch=amd64 bionic /opt/diros https://mirrors.tuna.tsinghua.edu.cn/ubuntu</span>
 </code></pre>
 <h3 id="4配置基础系统参数">4、配置基础系统参数</h3>
-<pre><code>chroot /opt/diros/ /bin/bash
+<pre><code class="lang-bash"><span class="hljs-built_in">chroot</span> /opt/diros/ /bin/bash
 </code></pre>
 <pre><code class="lang-bash">apt update
 apt upgrade
 apt <span class="hljs-attr">-y</span> install vim locales
 </code></pre>
-<pre><code>dpkg-reconfigure locales
-cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
+<pre><code class="lang-bash">dpkg-reconfigure locales
+<span class="hljs-built_in">cp</span> /usr/share/zoneinfo/Asia/Shanghai /etc/localtime
 
-tee /etc/lsb-release &lt;&lt;-'EOF'
+<span class="hljs-built_in">tee</span> /etc/lsb-release &lt;&lt;-<span class="hljs-string">'EOF'</span>
 ID=Intewell
-NAME="Intewell-Linux"
-VERSION=""
+NAME=<span class="hljs-string">"Intewell-Linux"</span>
+VERSION=<span class="hljs-string">""</span>
 VERSION_ID=
 EOF
 </code></pre>
-<pre><code>rm -rf /tmp/*
+<pre><code class="lang-bash"><span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /tmp/*
 apt clean
 
-exit
+<span class="hljs-built_in">exit</span>
 </code></pre>
 <h3 id="5打包并创建-docker-镜像">5、打包并创建 docker 镜像</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-C</span> /opt/diros/ <span class="hljs-attr">-cv</span> . | docker import - diros
@@ -3130,48 +3133,59 @@ tar <span class="hljs-attr">--numeric-owner</span> <span class="hljs-attr">--exc
 <span class="hljs-built_in">cd</span> moby/contrib/
 </code></pre>
 <h3 id="2构建">2、构建</h3>
-<pre><code>./mkimage-yum.sh centos
+<pre><code class="lang-bash">./mkimage-yum.sh centos
 </code></pre>
 <pre><code class="lang-bash">docker images
 </code></pre>
 <h2 id="三from-scratch">三、FROM scratch</h2>
+<p>静态编译与 scratch 的更多说明见 <a href="docker.html">Docker 安装与操作</a> 的 scratch 小节。</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /opt/tmp
 <span class="hljs-built_in">cd</span> /opt/tmp
 </code></pre>
-<pre><code class="lang-dockerfile">vim Dockerfile
-
-<span class="hljs-keyword">FROM</span> scratch
+<pre><code class="lang-bash">vim Dockerfile
+</code></pre>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> scratch
 <span class="hljs-keyword">ADD</span><span class="language-bash"> hello /</span>
 <span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/hello"</span>]</span>
 </code></pre>
 <pre><code class="lang-bash">wget https://raw.githubusercontent.com/docker-library/hello-world/master/hello.c
 </code></pre>
-<pre><code>docker run --rm -it -v $PWD:/build ubuntu:16.04
-container# apt-get update &amp;&amp; apt-get install -y build-essential
-container# cd /build
-container# gcc -o hello -static -nostartfiles hello.c
+<pre><code class="lang-bash">docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">-it</span> <span class="hljs-attr">-v</span> <span class="hljs-variable">$PWD</span>:/build ubuntu:16.04
+<span class="hljs-comment"># 以下在容器内执行</span>
+container# apt-get update &amp;&amp; apt-get install <span class="hljs-attr">-y</span> build-essential
+container# <span class="hljs-built_in">cd</span> /build
+container# gcc <span class="hljs-attr">-o</span> hello <span class="hljs-attr">-static</span> <span class="hljs-attr">-nostartfiles</span> hello.c
 </code></pre>
 <pre><code class="lang-bash">docker build <span class="hljs-attr">--tag</span> hello .
 </code></pre>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">--rm</span> hello
 </code></pre>
 <h2 id="四多阶段编译">四、多阶段编译</h2>
-<p>沿用上一节的多阶段 <code>Dockerfile</code>，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。</p>
+<p>将上一节的 <code>hello.c</code> 改为多阶段构建：编译阶段产出静态二进制，最终阶段只保留产物。下一节的 Buildah 沿用同一 <code>Dockerfile</code> 与上下文，方便比较输出。</p>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> gcc AS builder
+<span class="hljs-keyword">COPY</span><span class="language-bash"> hello.c .</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> gcc <span class="hljs-attr">-o</span> hello <span class="hljs-attr">-static</span> <span class="hljs-attr">-nostartfiles</span> hello.c</span>
+
+<span class="hljs-keyword">FROM</span> scratch
+<span class="hljs-keyword">COPY</span><span class="language-bash"> <span class="hljs-attr">--from</span>=builder /hello /hello</span>
+<span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/hello"</span>]</span>
+</code></pre>
 <pre><code class="lang-bash">docker build <span class="hljs-attr">--tag</span> hello .
 </code></pre>
 <h2 id="五buildah">五、buildah</h2>
+<p>Buildah 的编译部署与更多用法见 <a href="buildah.html">Buildah 编译与镜像构建</a>。</p>
 <p><a href="https://github.com/containers/buildah/blob/main/docs/buildah-push.1.md" target="_blank">Buildah push 命令参考</a></p>
 <pre><code class="lang-bash">apt install <span class="hljs-attr">-y</span> buildah
 yum install <span class="hljs-attr">-y</span> buildah
 </code></pre>
-<pre><code>buildah images
+<pre><code class="lang-bash">buildah images
 </code></pre>
 <p>沿用上一节的多阶段 <code>Dockerfile</code>，保持上下文和文件一致，方便比较 Docker 与 Buildah 的输出。</p>
-<pre><code>buildah bud -t test:latest ./
+<pre><code class="lang-bash">buildah bud <span class="hljs-attr">-t</span> <span class="hljs-built_in">test</span>:latest ./
 </code></pre>
-<pre><code>buildah push cbd1566b3bbb dir:./b
+<pre><code class="lang-bash">buildah push cbd1566b3bbb <span class="hljs-built_in">dir</span>:./b
 </code></pre>
-<pre><code>buildah push cbd1566b3bbb docker-archive:./b.tar
+<pre><code class="lang-bash">buildah push cbd1566b3bbb docker-archive:./b.tar
 </code></pre>
 
                                 
@@ -3199,7 +3213,7 @@ yum install <span class="hljs-attr">-y</span> buildah
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"debootstrap 构建基础镜像","level":"1.12.10","depth":2,"next":{"title":"overlay2 镜像分层与存储","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"previous":{"title":"多架构镜像与交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/debootstrap.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"debootstrap 构建基础镜像","level":"1.12.10","depth":2,"next":{"title":"overlay2 镜像分层与存储","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"previous":{"title":"多架构镜像与交叉编译","level":"1.12.9","depth":2,"path":"notes/docker/multiarch.md","ref":"notes/docker/multiarch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/debootstrap.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3222,8 +3236,8 @@ yum install <span class="hljs-attr">-y</span> buildah
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

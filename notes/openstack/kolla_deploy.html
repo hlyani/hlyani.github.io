@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3084,22 +3084,21 @@
 <p>除系统盘外，至少1块磁盘</p>
 </blockquote>
 <h2 id="二安装">二、安装</h2>
-<p><a href="https://docs.openstack.org/project-deploy-guide/kolla-ansible/ocata/quickstart.html#deploy-kolla" target="_blank">kolla deploy</a></p>
+<p><a href="https://docs.openstack.org/kolla-ansible/wallaby/user/quickstart.html" target="_blank">kolla deploy（Wallaby quickstart）</a></p>
 <h3 id="1安装相关依赖">1、安装相关依赖</h3>
-<pre><code>#CentOS
-dnf install -y python3-devel libffi-devel gcc openssl-devel python3-libselinux python3-venv
+<pre><code class="lang-bash"><span class="hljs-comment">#CentOS</span>
+dnf install <span class="hljs-attr">-y</span> python3-devel libffi-devel gcc openssl-devel python3-libselinux python3-venv
 
-#Ubuntu
-apt install -y python3-dev libffi-dev gcc libssl-dev python3-venv
+<span class="hljs-comment">#Ubuntu</span>
+apt install <span class="hljs-attr">-y</span> python3-dev libffi-dev gcc libssl-dev python3-venv
 </code></pre>
 <h3 id="2安装docker">2、安装docker</h3>
 <p><a href="https://yq.aliyun.com/articles/110806" target="_blank">aliyun 安装docker-ce</a></p>
 <p><a href="https://mirrors.tuna.tsinghua.edu.cn/help/docker-ce/" target="_blank">tsinghua 安装docker-ce</a></p>
-<pre><code>curl -sSL https://get.docker.io | bash
-
-or
-
-curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+<pre><code class="lang-bash"><span class="hljs-comment"># 官方脚本（旧地址 get.docker.io 已并入 get.docker.com）</span>
+curl <span class="hljs-attr">-fsSL</span> https://get.docker.com | bash
+<span class="hljs-comment"># 或指定阿里云镜像</span>
+curl <span class="hljs-attr">-fsSL</span> https://get.docker.com | bash <span class="hljs-attr">-s</span> docker <span class="hljs-attr">--mirror</span> Aliyun
 </code></pre>
 <h3 id="3python-虚拟环境">3、python 虚拟环境</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /kolla
@@ -3107,11 +3106,11 @@ python3 <span class="hljs-attr">-m</span> venv /kolla/venv3
 <span class="hljs-built_in">source</span> /kolla/venv3/bin/activate
 </code></pre>
 <h3 id="4禁用防火墙">4、禁用防火墙</h3>
-<pre><code>setenforce 0
+<pre><code class="lang-bash">setenforce 0
 systemctl stop firewalld
-systemctl disable firewalld
+systemctl <span class="hljs-built_in">disable</span> firewalld
 
-iptables -L
+iptables <span class="hljs-attr">-L</span>
 </code></pre>
 <h3 id="5安装-kolla-和-kolla-ansible">5、安装 kolla 和 kolla-ansible</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /kolla
@@ -3124,28 +3123,28 @@ pip install ./kolla-ansible
 
 pip install docker python-openstackclient
 </code></pre>
-<h3 id="6复制配置文件globalsymlpasswordyml到etc中">6、复制配置文件globals.yml、password.yml到/etc中</h3>
+<h3 id="6复制配置文件globalsymlpasswordsyml到etc中">6、复制配置文件globals.yml、passwords.yml到/etc中</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cp</span> <span class="hljs-attr">-r</span> kolla-ansible/etc/kolla /etc/
 <span class="hljs-built_in">cp</span> <span class="hljs-attr">-r</span> kolla-ansible/ansible/inventory/multinode .
 </code></pre>
 <h3 id="7修改multinode">7、修改multinode</h3>
-<pre><code>[control]
-node1 ansible_python_interpreter=/kolla/venv3/bin/python3
+<pre><code class="lang-ini"><span class="hljs-section">[control]</span>
+node1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 
-[network]
-node1 ansible_python_interpreter=/kolla/venv3/bin/python3
+<span class="hljs-section">[network]</span>
+node1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 
-[compute]
-node1 ansible_python_interpreter=/kolla/venv3/bin/python3
+<span class="hljs-section">[compute]</span>
+node1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 
-[monitoring]
-node1 ansible_python_interpreter=/kolla/venv3/bin/python3
+<span class="hljs-section">[monitoring]</span>
+node1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 
-[storage]
-node1 ansible_python_interpreter=/kolla/venv3/bin/python3
+<span class="hljs-section">[storage]</span>
+node1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 
-[deployment]
-node1 ansible_connection=local ansible_python_interpreter=/kolla/venv3/bin/python3
+<span class="hljs-section">[deployment]</span>
+node1 <span class="hljs-attr">ansible_connection</span>=local ansible_python_interpreter=/kolla/venv3/bin/python3
 </code></pre>
 <h3 id="8ceph-准备">8、ceph 准备</h3>
 <blockquote>
@@ -3170,9 +3169,9 @@ ceph auth get-or-create client.cinder|<span class="hljs-built_in">tee</span> cep
 ceph auth get-or-create client.cinder-backup|<span class="hljs-built_in">tee</span> ceph.client.cinder-backup.keyring
 </code></pre>
 <h3 id="9部署前配置">9、部署前配置</h3>
-<pre><code>kolla-genpwd
+<pre><code class="lang-bash">kolla-genpwd
 </code></pre>
-<pre><code>tree /etc/kolla/config/
+<pre><code class="lang-text">tree /etc/kolla/config/
 ├── cinder
 │   ├── ceph.client.cinder.keyring
 │   ├── ceph.conf
@@ -3191,86 +3190,89 @@ ceph auth get-or-create client.cinder-backup|<span class="hljs-built_in">tee</sp
     ├── ceph.client.cinder.keyring
     └── ceph.conf
 </code></pre>
-<pre><code>vim /etc/kolla/globals.yaml
-
-config_strategy: "COPY_ALWAYS"
-kolla_base_distro: "ubuntu"
-kolla_install_type: "source"
-openstack_release: "wallaby"
-kolla_internal_vip_address: "192.168.0.243"
-kolla_external_vip_address: "{{ kolla_internal_vip_address }}"
-docker_registry: 192.168.0.10:3000
-docker_namespace: "kolla"
-network_interface: "eno1"
-neutron_external_interface: "eno2"
-keepalived_virtual_router_id: "242"
-enable_chrony: "yes"
-enable_cinder: "yes"
-enable_cinder_backup: "no"
-enable_cyborg: "no"
-enable_fluentd: "yes"
-enable_magnum: "yes"
-external_ceph_cephx_enabled: "yes"
-ceph_glance_keyring: "ceph.client.glance.keyring"
-ceph_glance_user: "glance"
-ceph_glance_pool_name: "images"
-ceph_cinder_keyring: "ceph.client.cinder.keyring"
-ceph_cinder_user: "cinder"
-ceph_cinder_pool_name: "volumes"
-ceph_nova_keyring: "{{ ceph_cinder_keyring }}"
-#ceph_nova_user: "nova"
-ceph_nova_user: "{{ ceph_cinder_user }}"
-ceph_nova_pool_name: "vms"
-glance_backend_ceph: "yes"
-glance_backend_file: "no"
-cinder_backend_ceph: "yes"
-nova_backend_ceph: "yes"
+<pre><code class="lang-bash">vim /etc/kolla/globals.yml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">config_strategy:</span> <span class="hljs-string">"COPY_ALWAYS"</span>
+<span class="hljs-attr">kolla_base_distro:</span> <span class="hljs-string">"ubuntu"</span>
+<span class="hljs-attr">kolla_install_type:</span> <span class="hljs-string">"source"</span>
+<span class="hljs-attr">openstack_release:</span> <span class="hljs-string">"wallaby"</span>
+<span class="hljs-attr">kolla_internal_vip_address:</span> <span class="hljs-string">"192.0.2.243"</span>
+<span class="hljs-attr">kolla_external_vip_address:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ kolla_internal_vip_address }}</span>"</span>
+<span class="hljs-attr">docker_registry:</span> <span class="hljs-string">"&lt;镜像仓库地址&gt;:3000"</span>
+<span class="hljs-attr">docker_namespace:</span> <span class="hljs-string">"kolla"</span>
+<span class="hljs-attr">network_interface:</span> <span class="hljs-string">"eno1"</span>
+<span class="hljs-attr">neutron_external_interface:</span> <span class="hljs-string">"eno2"</span>
+<span class="hljs-attr">keepalived_virtual_router_id:</span> <span class="hljs-string">"242"</span>
+<span class="hljs-attr">enable_chrony:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">enable_cinder:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">enable_cinder_backup:</span> <span class="hljs-string">"no"</span>
+<span class="hljs-attr">enable_cyborg:</span> <span class="hljs-string">"no"</span>
+<span class="hljs-attr">enable_fluentd:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">enable_magnum:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">external_ceph_cephx_enabled:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">ceph_glance_keyring:</span> <span class="hljs-string">"ceph.client.glance.keyring"</span>
+<span class="hljs-attr">ceph_glance_user:</span> <span class="hljs-string">"glance"</span>
+<span class="hljs-attr">ceph_glance_pool_name:</span> <span class="hljs-string">"images"</span>
+<span class="hljs-attr">ceph_cinder_keyring:</span> <span class="hljs-string">"ceph.client.cinder.keyring"</span>
+<span class="hljs-attr">ceph_cinder_user:</span> <span class="hljs-string">"cinder"</span>
+<span class="hljs-attr">ceph_cinder_pool_name:</span> <span class="hljs-string">"volumes"</span>
+<span class="hljs-attr">ceph_nova_keyring:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ ceph_cinder_keyring }}</span>"</span>
+<span class="hljs-comment">#ceph_nova_user: "nova"</span>
+<span class="hljs-attr">ceph_nova_user:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ ceph_cinder_user }}</span>"</span>
+<span class="hljs-attr">ceph_nova_pool_name:</span> <span class="hljs-string">"vms"</span>
+<span class="hljs-attr">glance_backend_ceph:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">glance_backend_file:</span> <span class="hljs-string">"no"</span>
+<span class="hljs-attr">cinder_backend_ceph:</span> <span class="hljs-string">"yes"</span>
+<span class="hljs-attr">nova_backend_ceph:</span> <span class="hljs-string">"yes"</span>
 </code></pre>
 <h3 id="10部署前检查可选">10、部署前检查（可选）</h3>
-<pre><code>kolla-ansible -i /kolla/multinode prechecks
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode prechecks
 </code></pre>
 <h3 id="11拉取镜像可选">11、拉取镜像（可选）</h3>
-<pre><code>kolla-ansible -i /kolla/multinode pull
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode pull
 
-kolla-ansible pull -e 'ansible_python_interpreter=/kolla/venv3/bin/python3'
+kolla-ansible pull <span class="hljs-attr">-e</span> <span class="hljs-string">'ansible_python_interpreter=/kolla/venv3/bin/python3'</span>
 </code></pre>
 <h3 id="12部署">12、部署</h3>
-<pre><code>kolla-ansible -i /kolla/multinode deploy
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode deploy
 
-# 只部署某些组件
-kolla-ansible -i /kolla/multinode deploy --tags="haproxy"
+<span class="hljs-comment"># 只部署某些组件</span>
+kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode deploy <span class="hljs-attr">--tags</span>=<span class="hljs-string">"haproxy"</span>
 
-# 过滤部署某些组件
-kolla-ansible -i /kolla/multinode deploy --skip-tags="haproxy"
+<span class="hljs-comment"># 过滤部署某些组件</span>
+kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode deploy <span class="hljs-attr">--skip-tags</span>=<span class="hljs-string">"haproxy"</span>
 </code></pre>
 <h3 id="13生成-admin-openrcsh">13、生成 admin-openrc.sh</h3>
-<pre><code>kolla-ansible -i /kolla/multinode post-deploy
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> /kolla/multinode post-deploy
 </code></pre>
 <h3 id="14运行-init-runonce">14、运行 init-runonce</h3>
 <p><a href="https://github.com/hlyani/kolla/blob/master/init-runonce" target="_blank">init-runonce参考</a></p>
-<pre><code>cd /usr/share/kolla-ansible
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /usr/share/kolla-ansible
 vim init-runonce
 ./init-runonce
 </code></pre>
-<h2 id="二其他问题">二、其他问题</h2>
+<h2 id="三其他问题">三、其他问题</h2>
 <h3 id="1ceph-pg-size问题">1、ceph pg size问题</h3>
-<pre><code>pool_pg_num 默认是128，用户需要根据需要进行修改,对于此平台我们提供以下计算公式供用户设定pool_pg_num。
+<pre><code class="lang-text">pool_pg_num 默认是128，用户需要根据需要进行修改,对于此平台我们提供以下计算公式供用户设定pool_pg_num。
 40*osd_size &gt;= replic_size *(8 + pool_pg_num)
 注: osd_size为集群中osd的总数，此处即为所有存储服务器上用作存储的硬盘数目之和。
 replic_size为每个pool的副本数，默认为3.
 pool_pg_num是我们需要计算的pg数，pool_pg_num必须为2的N次方。
 </code></pre>
 <h3 id="2kolla-ansible自带工具">2、kolla-ansible自带工具</h3>
-<pre><code># 可用于从系统中移除部署的容器
+<pre><code class="lang-bash"><span class="hljs-comment"># 可用于从系统中移除部署的容器</span>
 /usr/local/share/kolla-ansible/tools/cleanup-containers
 
-#可用于移除由于残余网络变化引发的docker启动的neutron-agents主机
+<span class="hljs-comment">#可用于移除由于残余网络变化引发的docker启动的neutron-agents主机</span>
 /usr/local/share/kolla-ansible/tools/cleanup-host
 
-#可用于从本地缓存中移除所有的docker image
+<span class="hljs-comment">#可用于从本地缓存中移除所有的docker image</span>
 /usr/local/share/kolla-ansible/tools/cleanup-images
 </code></pre>
 <h3 id="3mariadb集群出现故障">3、mariadb集群出现故障</h3>
+<blockquote>
+<p>注意：<code>safe_to_bootstrap: 1</code> 只应在确认最后停止、数据最新的节点上设置；对所有节点盲目置 1 可能造成数据丢失。优先直接使用 <code>kolla-ansible mariadb_recovery</code>，由其判断引导节点。</p>
+</blockquote>
 <pre><code class="lang-bash"><span class="hljs-meta">#!/bin/bash</span>
 ansible <span class="hljs-attr">-i</span> multinode all  <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'docker stop mariadb'</span>
 
@@ -3278,135 +3280,142 @@ ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">
 
 kolla-ansible mariadb_recovery <span class="hljs-attr">-i</span> multinode
 </code></pre>
-<h3 id="4some-qemu-processes-were-detectedndocker-will-not-be-able-to-stop-the-nova_libvirt-container-with-those-running">4、Some qemu processes were detected.\nDocker will not be able to stop the nova_libvirt container with those running.</h3>
-<pre><code>pgrep qemu  ##查找qemu的进程ID
-kill -9 &lt;QEMU_ID&gt;
+<h3 id="4nova_libvirt-容器无法停止some-qemu-processes-were-detected">4、nova_libvirt 容器无法停止（Some qemu processes were detected）</h3>
+<p>报错原文：<code>Some qemu processes were detected. Docker will not be able to stop the nova_libvirt container with those running.</code></p>
+<blockquote>
+<p><code>kill -9</code> 会使对应虚拟机异常断电，优先通过 <code>openstack server stop</code> 正常关机后再操作。</p>
+</blockquote>
+<pre><code class="lang-bash">pgrep qemu  <span class="hljs-comment">##查找qemu的进程ID</span>
+<span class="hljs-built_in">kill</span> <span class="hljs-attr">-9</span> &lt;QEMU_ID&gt;
 </code></pre>
 <h3 id="5清除-iptables-规则">5、清除 iptables 规则</h3>
-<pre><code>iptables -F; iptables -X; iptables -Z
+<pre><code class="lang-bash">iptables <span class="hljs-attr">-F</span>; iptables <span class="hljs-attr">-X</span>; iptables <span class="hljs-attr">-Z</span>
 </code></pre>
 <h3 id="6清除上次部署">6、清除上次部署</h3>
-<pre><code>kolla-ansible destroy -i multinode --yes-i-really-really-mean-it
+<pre><code class="lang-bash">kolla-ansible destroy <span class="hljs-attr">-i</span> multinode <span class="hljs-attr">--yes-i-really-really-mean-it</span>
 </code></pre>
 <h3 id="7rabbitmq异常">7、rabbitmq异常</h3>
-<pre><code>先重启所有节点rabbitmq（多适用于关机导致的异常）
-ansible -i multinode all -m shell -a 'docker restart rabbitmq'
-#Multiple different configurations with equal version numbers detected. Shutting down.
+<pre><code class="lang-bash"><span class="hljs-comment"># 先重启所有节点rabbitmq（多适用于关机导致的异常）</span>
+ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'docker restart rabbitmq'</span>
+<span class="hljs-comment">#Multiple different configurations with equal version numbers detected. Shutting down.</span>
 
-如果重启节点没用，再删除并重新部署所有节点rabbitmq（多适用于部署时出现的异常）
-ansible -i multinode all -m shell -a 'docker rm -f rabbitmq'
-ansible -i multinode all -m shell -a 'docker volume rm rabbitmq'
-ansible -i multinode all -m shell -a 'rm -rf /etc/kolla/rabbitmq'
-kolla-ansible deploy -i multinode
+<span class="hljs-comment"># 如果重启节点没用，再删除并重新部署所有节点rabbitmq（多适用于部署时出现的异常）</span>
+ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'docker rm -f rabbitmq'</span>
+ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'docker volume rm rabbitmq'</span>
+ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'rm -rf /etc/kolla/rabbitmq'</span>
+kolla-ansible deploy <span class="hljs-attr">-i</span> multinode
 </code></pre>
 <h3 id="8nova_libvirt异常">8、nova_libvirt异常</h3>
 <pre><code class="lang-bash">ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'rm -rf /var/run/libvirtd.pid;docker restart nova_libvirt nova_compute'</span>
 </code></pre>
 <h3 id="9扩展">9、扩展</h3>
-<pre><code>修改globals.yaml
-若只是修改一些不涉及组件和镜像的配置（不增删容器），只需修改完globals后，upgrade、post-deploy即可
-kolla-ansible upgrade -i multinode
-kolla-ansible post-deploy -i multinode
-若新开组件和关闭组件(包括增加新的容器，如新起osd容器)，以及更新openstack版本，不清理之前配置直接deploy即可
-# Valid option is Docker repository tag
-openstack_release: “4.0.0” #修改为最新的tag
+<pre><code class="lang-bash"><span class="hljs-comment"># 修改globals.yml</span>
+<span class="hljs-comment"># 若只是修改一些不涉及组件和镜像的配置（不增删容器），只需修改完globals后，upgrade、post-deploy即可</span>
+kolla-ansible upgrade <span class="hljs-attr">-i</span> multinode
+kolla-ansible post-deploy <span class="hljs-attr">-i</span> multinode
+<span class="hljs-comment"># 若新开组件和关闭组件(包括增加新的容器，如新起osd容器)，以及更新openstack版本，不清理之前配置直接deploy即可</span>
+<span class="hljs-comment"># Valid option is Docker repository tag</span>
+<span class="hljs-comment"># openstack_release: "4.0.0" #修改为最新的tag（4.0.0 为 Ocata 之前的旧 tag 规则，Wallaby 等新版本直接用发行版名）</span>
 
-kolla-ansible deploy -i multinode
-kolla-ansible post-deploy -i multinode
-如果修改了/etc/config/[server].conf
-kolla-ansible reconfigure --tags [server] -i multinode
+kolla-ansible deploy <span class="hljs-attr">-i</span> multinode
+kolla-ansible post-deploy <span class="hljs-attr">-i</span> multinode
+<span class="hljs-comment"># 如果修改了/etc/kolla/config/[server].conf</span>
+kolla-ansible reconfigure <span class="hljs-attr">--tags</span> [server] <span class="hljs-attr">-i</span> multinode
 </code></pre>
 <h3 id="10缩减">10、缩减</h3>
-<pre><code>ceph
-mon(例删除mon 10.0.0.1)
-docker exec ceph_mon ceph mon dump
-docker exec ceph_mon ceph mon rm 10.0.0.1
-docker exec ceph_mon ceph osd crush remove 10.0.0.1
-删除各个节点/var/lib/docker/volumes/ceph_mon_config/_data/ceph.conf对应条目
-删除multinode对应条目
-osd(例删除osd.0)
-docker exec ceph_mon ceph osd out osd.0
-docker exec ceph_mon ceph osd crush rm osd.0
-docker exec ceph_mon ceph auth del osd.0
-docker exec ceph_mon ceph osd down osd.0
-docker exec ceph_mon ceph osd rm osd.0
+<pre><code class="lang-bash"><span class="hljs-comment"># ceph</span>
+<span class="hljs-comment"># mon（例删除某 mon；ceph mon rm 与 crush remove 的参数是 mon/主机名，不是 IP，先用 mon dump 确认名称）</span>
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph mon dump
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph mon <span class="hljs-built_in">rm</span> &lt;mon名称&gt;
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph osd crush remove &lt;主机名&gt;
+<span class="hljs-comment"># 删除各个节点/var/lib/docker/volumes/ceph_mon_config/_data/ceph.conf对应条目</span>
+<span class="hljs-comment"># 删除multinode对应条目</span>
+<span class="hljs-comment"># osd(例删除osd.0)</span>
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph osd out osd.0
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph osd crush <span class="hljs-built_in">rm</span> osd.0
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph auth del osd.0
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph osd down osd.0
+docker <span class="hljs-built_in">exec</span> ceph_mon ceph osd <span class="hljs-built_in">rm</span> osd.0
 
-openstack
-减少controller（控制）节点
-vim multinode 去掉相关控制节点
-kolla-ansible deploy -i multinode
-减少compute（计算）节点
+<span class="hljs-comment"># openstack</span>
+<span class="hljs-comment"># 减少controller（控制）节点</span>
+<span class="hljs-comment"># vim multinode 去掉相关控制节点</span>
+kolla-ansible deploy <span class="hljs-attr">-i</span> multinode
+<span class="hljs-comment"># 减少compute（计算）节点</span>
 openstack compute service list
 openstack compute service delete ID
-vim multinode 去掉相关计算节点
+<span class="hljs-comment"># vim multinode 去掉相关计算节点</span>
 </code></pre>
 <h3 id="11修改openstack容器内的源码">11、修改openstack容器内的源码</h3>
-<pre><code>例nova-api：
+<pre><code class="lang-bash"><span class="hljs-comment"># 例nova-api（Wallaby ubuntu 镜像为 Python 3.8；Train/CentOS7 镜像为 python2.7，按容器内实际路径调整）</span>
 
-docker exec -itu0 nova_api bash
-cd /var/lib/kolla/venv/lib/python2.7/site-packages/nova/
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-itu0</span> nova_api bash
+<span class="hljs-built_in">cd</span> /var/lib/kolla/venv/lib/python3.8/site-packages/nova/
 </code></pre>
 <h3 id="12指定python环境">12、指定python环境</h3>
-<pre><code>kolla-ansible pull -e 'ansible_python_interpreter=/root/venv3/bin/python3'
+<pre><code class="lang-bash">kolla-ansible pull <span class="hljs-attr">-e</span> <span class="hljs-string">'ansible_python_interpreter=/kolla/venv3/bin/python3'</span>
 
-kolla-ansible -e 'ansible_python_interpreter=/root/venv3/bin/python3' -i multinode prechecks
+kolla-ansible <span class="hljs-attr">-e</span> <span class="hljs-string">'ansible_python_interpreter=/kolla/venv3/bin/python3'</span> <span class="hljs-attr">-i</span> multinode prechecks
 
-kolla-ansible -e 'ansible_python_interpreter=/root/venv3/bin/python3' -i multinode deploy
+kolla-ansible <span class="hljs-attr">-e</span> <span class="hljs-string">'ansible_python_interpreter=/kolla/venv3/bin/python3'</span> <span class="hljs-attr">-i</span> multinode deploy
 </code></pre>
-<pre><code>[control]
-kolla1 ansible_python_interpreter=/root/venv3/bin/python3
-kolla2 ansible_python_interpreter=/root/venv3/bin/python3
-kolla3 ansible_python_interpreter=/root/venv3/bin/python3
+<pre><code class="lang-ini"><span class="hljs-section">[control]</span>
+kolla1 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
+kolla2 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
+kolla3 <span class="hljs-attr">ansible_python_interpreter</span>=/kolla/venv3/bin/python3
 </code></pre>
 <h3 id="13防止部署neutron-dhcp-agent时失败配置kollaconf">13、防止部署neutron-dhcp-agent时失败，配置kolla.conf</h3>
-<pre><code class="lang-ini"><span class="hljs-comment"># Create the drop-in unit directory for docker.service</span>
-mkdir -p /etc/systemd/system/docker.service.d
+<pre><code class="lang-bash"><span class="hljs-comment"># Create the drop-in unit directory for docker.service</span>
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/systemd/system/docker.service.d
 
 <span class="hljs-comment"># Create the drop-in unit file</span>
-tee /etc/systemd/system/docker.service.d/kolla.conf &lt;&lt;-'EOF'
-<span class="hljs-section">[Service]</span>
-<span class="hljs-attr">MountFlags</span>=shared
+<span class="hljs-built_in">tee</span> /etc/systemd/system/docker.service.d/kolla.conf &lt;&lt;-<span class="hljs-string">'EOF'</span>
+[Service]
+MountFlags=shared
 EOF
 
 systemctl daemon-reload
 systemctl restart docker
 </code></pre>
 <h3 id="14禁用宿主机的libvirt">14、禁用宿主机的libvirt</h3>
-<pre><code># CentOS 7
+<pre><code class="lang-bash"><span class="hljs-comment"># CentOS 7</span>
 systemctl stop libvirtd.service
-systemctl disable libvirtd.service
+systemctl <span class="hljs-built_in">disable</span> libvirtd.service
 
-# Ubuntu
+<span class="hljs-comment"># Ubuntu</span>
 service libvirt-bin stop
-update-rc.d libvirt-bin disable
-/usr/sbin/libvirtd: error while loading shared libraries:
+update-rc.d libvirt-bin <span class="hljs-built_in">disable</span>
+</code></pre>
+<p>Ubuntu 上若出现 AppArmor 拦截报错：</p>
+<pre><code class="lang-text">/usr/sbin/libvirtd: error while loading shared libraries:
 libvirt-admin.so.0: cannot open shared object file: Permission denied
-sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.libvirtd
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> apparmor_parser <span class="hljs-attr">-R</span> /etc/apparmor.d/usr.sbin.libvirtd
 </code></pre>
 <h3 id="15旧版本配置磁盘新版本默认使用-bluestore">15、旧版本，配置磁盘（新版本默认使用 bluestore）</h3>
-<pre><code>[storage]
-storage_node1_hostname ceph_osd_store_type=bluestore
-storage_node2_hostname ceph_osd_store_type=bluestore
-storage_node3_hostname ceph_osd_store_type=filestore
-storage_node4_hostname ceph_osd_store_type=filestore
+<pre><code class="lang-ini"><span class="hljs-section">[storage]</span>
+storage_node1_hostname <span class="hljs-attr">ceph_osd_store_type</span>=bluestore
+storage_node2_hostname <span class="hljs-attr">ceph_osd_store_type</span>=bluestore
+storage_node3_hostname <span class="hljs-attr">ceph_osd_store_type</span>=filestore
+storage_node4_hostname <span class="hljs-attr">ceph_osd_store_type</span>=filestore
+</code></pre>
+<pre><code class="lang-bash">parted /dev/sdb <span class="hljs-attr">-s</span> <span class="hljs-attr">--</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_BS 1 <span class="hljs-attr">-1</span>
 
-parted /dev/sdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_BS 1 -1
+<span class="hljs-comment"># 日志和数据在同一个磁盘</span>
+parted /dev/xvdb <span class="hljs-attr">-s</span> <span class="hljs-attr">--</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 <span class="hljs-attr">-1</span>
+parted /dev/xvdc <span class="hljs-attr">-s</span> <span class="hljs-attr">--</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 <span class="hljs-attr">-1</span>
 
-# 日志和数据在同一个磁盘
-parted /dev/xvdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1
-parted /dev/xvdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1
+ansible <span class="hljs-attr">-i</span> multinode all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'parted /dev/vdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1'</span>
 
-ansible -i multinode all -m shell -a 'parted /dev/vdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP 1 -1'
+<span class="hljs-comment"># 使用日志盘</span>
+parted /dev/vdb <span class="hljs-attr">-s</span> <span class="hljs-attr">--</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB 1 <span class="hljs-attr">-1</span>
+parted /dev/vdc <span class="hljs-attr">-s</span> <span class="hljs-attr">--</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 <span class="hljs-attr">-1</span>
 
-# 使用日志盘
-parted /dev/vdb -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB 1 -1
-parted /dev/vdc -s -- mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC 1 -1
+parted /dev/vdd <span class="hljs-attr">-s</span> mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB_J 0% 5GB \
+<span class="hljs-attr">-s</span> mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 5GB 100%
 
-parted /dev/vdd -s mklabel gpt mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDB_J 0% 5GB \
--s mkpart KOLLA_CEPH_OSD_BOOTSTRAP_VDC_J 5GB 100%
-
-parted /dev/vdb print
-parted /dev/vdc print
+parted /dev/vdb <span class="hljs-built_in">print</span>
+parted /dev/vdc <span class="hljs-built_in">print</span>
 </code></pre>
 <h3 id="16配置网络">16、配置网络</h3>
 <p>本次使用四组 bond，按照<a href="kolla_network.html">Kolla 网络规划</a>中的四组 bond 一列核对。检查 <code>ip -br link show bond2</code>，确认它是专用外部上联，并在宿主机网络配置中持久化链路状态。</p>
@@ -3420,27 +3429,31 @@ parted /dev/vdc print
 <span class="hljs-built_in">touch</span> polling.yaml
 </code></pre>
 <p><code>ceph.conf</code></p>
-<pre><code class="lang-text">[global]
-osd pool default size = 3
-osd pool default min size = 2
-mon_max_pg_per_osd = 200
-osd crush update on start = false
+<pre><code class="lang-ini"><span class="hljs-section">[global]</span>
+osd pool default <span class="hljs-attr">size</span> = <span class="hljs-number">3</span>
+osd pool default min <span class="hljs-attr">size</span> = <span class="hljs-number">2</span>
+<span class="hljs-attr">mon_max_pg_per_osd</span> = <span class="hljs-number">200</span>
+osd crush update on <span class="hljs-attr">start</span> = <span class="hljs-literal">false</span>
 </code></pre>
 <p><code>cinder.conf</code></p>
-<pre><code class="lang-text">[DEFAULT]
-enable_force_upload = true
+<pre><code class="lang-ini"><span class="hljs-section">[DEFAULT]</span>
+<span class="hljs-attr">enable_force_upload</span> = <span class="hljs-literal">true</span>
 </code></pre>
 <p><code>nova.conf</code></p>
-<pre><code class="lang-text">[vnc]
-novncproxy_base_url = http://111.111.111.111:6080/vnc_auto.html
+<pre><code class="lang-ini"><span class="hljs-section">[vnc]</span>
+<span class="hljs-comment"># 新版本 noVNC 页面为 vnc.html（旧版为 vnc_auto.html）；地址换成外部可访问的 VIP 或域名</span>
+<span class="hljs-attr">novncproxy_base_url</span> = http://&lt;外部访问地址&gt;:<span class="hljs-number">6080</span>/vnc.html
 
-[libvirt]
-cpu_mode = host-passthrough
+<span class="hljs-section">[libvirt]</span>
+<span class="hljs-attr">cpu_mode</span> = host-passthrough
 </code></pre>
 <p><code>keystone.conf</code></p>
-<pre><code class="lang-text">[token]
-driver = keystone.token.backends.sql.Token
-expiration = 86400
+<pre><code class="lang-ini"><span class="hljs-section">[token]</span>
+<span class="hljs-comment"># Wallaby 默认 provider = fernet、持久化 driver = sql；</span>
+<span class="hljs-comment"># 如需显式指定类路径，Kilo 起为 keystone.token.persistence.backends.sql.Token，</span>
+<span class="hljs-comment"># 原 keystone.token.backends.sql.Token 仅适用于早期版本</span>
+<span class="hljs-attr">driver</span> = keystone.token.persistence.backends.sql.Token
+<span class="hljs-attr">expiration</span> = <span class="hljs-number">86400</span>
 </code></pre>
 <p><code>polling.yaml</code></p>
 <pre><code class="lang-yaml"><span class="hljs-attr">sources:</span>
@@ -3465,13 +3478,17 @@ expiration = 86400
 <h3 id="18调整日志">18、调整日志</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">ln</span> <span class="hljs-attr">-sf</span> /var/lib/docker/volumes/kolla_logs/_data/ /var/log/kolla
 </code></pre>
-<h3 id="19格式转换与上次镜像">19、格式转换与上次镜像</h3>
+<h3 id="19格式转换与上传镜像">19、格式转换与上传镜像</h3>
 <pre><code class="lang-bash">qemu-img convert <span class="hljs-attr">-f</span> qcow2 <span class="hljs-attr">-O</span> raw cirros-0.5.2-x86_64-disk.img cirros-0.5.2-x86_64-disk.raw
 </code></pre>
 <pre><code class="lang-bash">openstack image create <span class="hljs-attr">--disk-format</span> qcow2 <span class="hljs-attr">--container-format</span> bare <span class="hljs-attr">--public</span> <span class="hljs-attr">--property</span> os_type=linux <span class="hljs-attr">--file</span> cirros-0.5.2-x86_64-disk.img cirros
 </code></pre>
+<blockquote>
+<p>镜像制作与属性配置详见 <a href="make_openstack_image.html">OpenStack 镜像制作与属性配置</a>。</p>
+</blockquote>
 <h3 id="20镜像">20、镜像</h3>
-<pre><code>kolla/ubuntu-source-nova-compute:wallaby
+<p>本次部署使用的镜像列表（自建镜像见 <a href="kolla_image_build.html">Kolla 镜像构建</a>）：</p>
+<pre><code class="lang-text">kolla/ubuntu-source-nova-compute:wallaby
 kolla/ubuntu-source-cinder-volume:wallaby
 kolla/ubuntu-source-nova-novncproxy:wallaby
 kolla/ubuntu-source-cinder-api:wallaby
@@ -3513,43 +3530,43 @@ kolla/ubuntu-source-cron:wallaby
 kolla/ubuntu-source-keepalived:wallaby
 kolla/ubuntu-source-haproxy:wallaby
 </code></pre>
-<h2 id="三添加节点">三、添加节点</h2>
+<h2 id="四添加节点">四、添加节点</h2>
 <p><a href="https://docs.openstack.org/kolla-ansible/latest/user/adding-and-removing-hosts.html" target="_blank">adding-and-removing-hosts</a></p>
-<pre><code>kolla-ansible -i &lt;inventory&gt; bootstrap-servers
-kolla-ansible -i &lt;inventory&gt; pull
-kolla-ansible -i &lt;inventory&gt; deploy
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> &lt;inventory&gt; bootstrap-servers
+kolla-ansible <span class="hljs-attr">-i</span> &lt;inventory&gt; pull
+kolla-ansible <span class="hljs-attr">-i</span> &lt;inventory&gt; deploy
 </code></pre>
-<h2 id="四卸载节点">四、卸载节点</h2>
-<pre><code>l3_id=$(openstack network agent list --host &lt;host&gt; --agent-type l3 -f value -c ID)
-#target_l3_id=$(openstack network agent list --host &lt;target host&gt; --agent-type l3 -f value -c ID)
-openstack router list --agent $l3_id -f value -c ID | while read router; do
-  openstack network agent remove router $l3_id $router --l3
-#  openstack network agent add router $target_l3_id $router --l3
-done
-openstack network agent set $l3_id --disable
+<h2 id="五卸载节点">五、卸载节点</h2>
+<pre><code class="lang-bash">l3_id=$(openstack network agent list <span class="hljs-attr">--host</span> &lt;host&gt; <span class="hljs-attr">--agent-type</span> l3 <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID)
+<span class="hljs-comment">#target_l3_id=$(openstack network agent list --host &lt;target host&gt; --agent-type l3 -f value -c ID)</span>
+openstack router list <span class="hljs-attr">--agent</span> <span class="hljs-variable">$l3_id</span> <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> router; <span class="hljs-keyword">do</span>
+  openstack network agent remove router <span class="hljs-variable">$l3_id</span> <span class="hljs-variable">$router</span> <span class="hljs-attr">--l3</span>
+<span class="hljs-comment">#  openstack network agent add router $target_l3_id $router --l3</span>
+<span class="hljs-keyword">done</span>
+openstack network agent <span class="hljs-built_in">set</span> <span class="hljs-variable">$l3_id</span> <span class="hljs-attr">--disable</span>
 </code></pre>
-<pre><code>dhcp_id=$(openstack network agent list --host &lt;host&gt; --agent-type dhcp -f value -c ID)
-#target_dhcp_id=$(openstack network agent list --host &lt;target host&gt; --agent-type dhcp -f value -c ID)
-openstack network list --agent $dhcp_id -f value -c ID | while read network; do
-  openstack network agent remove network $dhcp_id $network --dhcp
-#  openstack network agent add network $target_dhcp_id $network --dhcp
-done
+<pre><code class="lang-bash">dhcp_id=$(openstack network agent list <span class="hljs-attr">--host</span> &lt;host&gt; <span class="hljs-attr">--agent-type</span> dhcp <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID)
+<span class="hljs-comment">#target_dhcp_id=$(openstack network agent list --host &lt;target host&gt; --agent-type dhcp -f value -c ID)</span>
+openstack network list <span class="hljs-attr">--agent</span> <span class="hljs-variable">$dhcp_id</span> <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> network; <span class="hljs-keyword">do</span>
+  openstack network agent remove network <span class="hljs-variable">$dhcp_id</span> <span class="hljs-variable">$network</span> <span class="hljs-attr">--dhcp</span>
+<span class="hljs-comment">#  openstack network agent add network $target_dhcp_id $network --dhcp</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
-<pre><code>kolla-ansible -i &lt;inventory&gt; stop --yes-i-really-really-mean-it
+<pre><code class="lang-bash">kolla-ansible <span class="hljs-attr">-i</span> &lt;inventory&gt; stop <span class="hljs-attr">--yes-i-really-really-mean-it</span>
 </code></pre>
-<pre><code>openstack network agent list --host &lt;host&gt; -f value -c ID | while read id; do
-  openstack network agent delete $id
-done
+<pre><code class="lang-bash">openstack network agent list <span class="hljs-attr">--host</span> &lt;host&gt; <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> <span class="hljs-built_in">id</span>; <span class="hljs-keyword">do</span>
+  openstack network agent delete <span class="hljs-variable">$id</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
-<pre><code>openstack compute service list --os-compute-api-version 2.53 --host &lt;host&gt; -f value -c ID | while read id; do
-  openstack compute service delete --os-compute-api-version 2.53 $id
-done
+<pre><code class="lang-bash">openstack compute service list <span class="hljs-attr">--os-compute-api-version</span> 2.53 <span class="hljs-attr">--host</span> &lt;host&gt; <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> <span class="hljs-built_in">id</span>; <span class="hljs-keyword">do</span>
+  openstack compute service delete <span class="hljs-attr">--os-compute-api-version</span> 2.53 <span class="hljs-variable">$id</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
 <pre><code class="lang-bash">openstack compute service <span class="hljs-built_in">set</span> &lt;host&gt; nova-compute <span class="hljs-attr">--disable</span>
 </code></pre>
-<pre><code>openstack server list --all-projects --host &lt;host&gt; -f value -c ID | while read server; do
-  openstack server migrate --live-migration $server
-done
+<pre><code class="lang-bash">openstack server list <span class="hljs-attr">--all-projects</span> <span class="hljs-attr">--host</span> &lt;host&gt; <span class="hljs-attr">-f</span> value <span class="hljs-attr">-c</span> ID | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> server; <span class="hljs-keyword">do</span>
+  openstack server migrate <span class="hljs-attr">--live-migration</span> <span class="hljs-variable">$server</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
 
                                 
@@ -3577,7 +3594,7 @@ done
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla Ansible 部署 OpenStack","level":"1.19.4","depth":2,"next":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"previous":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_deploy.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kolla Ansible 部署 OpenStack","level":"1.19.4","depth":2,"next":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"previous":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/kolla_deploy.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3600,8 +3617,8 @@ done
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

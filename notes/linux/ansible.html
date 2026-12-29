@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3093,8 +3093,8 @@ node2
 </ul>
 <p>遵循 INI风格；中括号中的字符是组名；一个主机可同时属于多个组；</p>
 <h3 id="2ansible-doc命令获取模块列表及模块使用格式">2、ansible-doc命令：获取模块列表，及模块使用格式；</h3>
-<pre><code>ansible-doc -l ：获取列表
-ansible-doc -s  module_name ：获取指定模块的使用信息
+<pre><code class="lang-bash">ansible-doc <span class="hljs-attr">-l</span>              <span class="hljs-comment"># 获取列表</span>
+ansible-doc <span class="hljs-attr">-s</span> module_name  <span class="hljs-comment"># 获取指定模块的使用信息</span>
 </code></pre>
 <h3 id="3模块">3、模块</h3>
 <ul>
@@ -3109,7 +3109,6 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 <li>user</li>
 <li>group 模块用于在受控机上添加或删除组</li>
 <li>service</li>
-<li>script</li>
 </ul>
 <p>常用文件模块</p>
 <table>
@@ -3125,7 +3124,7 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 </tr>
 <tr>
 <td>copy</td>
-<td>将文件从本地或远程计算机复制到受管主机上的某个位置。 类似于file模块，copy模块还可以设置文件属性，包括SELinux上下文件。</td>
+<td>将文件从本地或远程计算机复制到受管主机上的某个位置。 类似于file模块，copy模块还可以设置文件属性，包括SELinux上下文。</td>
 </tr>
 <tr>
 <td>fetch</td>
@@ -3145,22 +3144,23 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 </tr>
 <tr>
 <td>synchronize</td>
-<td>围绕rsync命令的一个打包程序，可加快和简化常见任务。 synchronize模块无法提供对rsync命令的完整功能的访问权限，但确实最常见的调用更容易实施。 用户可能仍需通过run command模块直接调用rsync命令。</td>
+<td>围绕rsync命令的一个打包程序，可加快和简化常见任务。 synchronize模块无法提供对rsync命令的完整功能的访问权限，但确实让最常见的调用更容易实施。 用户可能仍需通过run command模块直接调用rsync命令。</td>
 </tr>
 </tbody></table>
 <h3 id="4变量使用示例">4、变量使用示例：</h3>
 <p>Tasks 任务、 Variables 变量、 Templates 模板、 Handlers 处理器、 Roles 角色</p>
-<pre><code>[root@localhost~]# vim useradd.yml
--hosts: websrvs
-    remote_user: root
-    vars:
-    username: testuser
-    password: xuding
-    tasks:
--name: add user
-    user: name={{ username }} state=present
-    -name: set password
-    shell: /bin/echo {{ password }} |/usr/bin/passwd --stdin {{ username }}
+<pre><code class="lang-bash">vim useradd.yml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">hosts:</span> <span class="hljs-string">websrvs</span>
+  <span class="hljs-attr">remote_user:</span> <span class="hljs-string">root</span>
+  <span class="hljs-attr">vars:</span>
+    <span class="hljs-attr">username:</span> <span class="hljs-string">testuser</span>
+    <span class="hljs-attr">password:</span> <span class="hljs-string">&lt;PASSWORD&gt;</span>
+  <span class="hljs-attr">tasks:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">add</span> <span class="hljs-string">user</span>
+      <span class="hljs-attr">user:</span> <span class="hljs-string">name={{</span> <span class="hljs-string">username</span> <span class="hljs-string">}}</span> <span class="hljs-string">state=present</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">set</span> <span class="hljs-string">password</span>
+      <span class="hljs-attr">shell:</span> <span class="hljs-string">/bin/echo</span> {{ <span class="hljs-string">password</span> }} <span class="hljs-string">|</span> <span class="hljs-string">/usr/bin/passwd</span> <span class="hljs-string">--stdin</span> {{ <span class="hljs-string">username</span> }}
 </code></pre>
 <ul>
 <li><p>调用变量<code>\{\{ \}\}</code></p>
@@ -3168,38 +3168,36 @@ ansible-doc -s  module_name ：获取指定模块的使用信息
 <li><p>ansible-playbook /PATH/TO/SOME_YAML_FILE  { -eVARS|--extra-vars=VARS}  变量的重新赋值调用方法</p>
 </li>
 </ul>
-<pre><code class="lang-console">[root@localhost ~]# ansible-playbook useradd.yml --extra-vars "username=ubuntu"
+<pre><code class="lang-text">[root@localhost ~]# ansible-playbook useradd.yml --extra-vars "username=ubuntu"
 playbook--- tasks
 </code></pre>
 <h3 id="5条件测试">5、条件测试：</h3>
 <p>在某task后面添加when子句即可实现条件测试功能；when语句支持Jinja2语法；</p>
 <p>实例：当时 RedHat 系列系统时候调用 yum 安装</p>
-<pre><code>tasks:
-    -name: install web server package
-    yum: name=httpd state=present
-    when: ansible_os_family == "RedHat"
+<pre><code class="lang-yaml"><span class="hljs-attr">tasks:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">install</span> <span class="hljs-string">web</span> <span class="hljs-string">server</span> <span class="hljs-string">package</span>
+    <span class="hljs-attr">yum:</span> <span class="hljs-string">name=httpd</span> <span class="hljs-string">state=present</span>
+    <span class="hljs-attr">when:</span> <span class="hljs-string">ansible_os_family</span> <span class="hljs-string">==</span> <span class="hljs-string">"RedHat"</span>
 </code></pre>
 <h3 id="6迭代-item">6、迭代： item</h3>
 <p>在task中调用内置的item变量；在某task后面使用with_items语句来定义元素列表；</p>
-<pre><code>tasks:
-    -name: add four users
-with_items:
-    -testuser1
-    -testuser2
-    -testuser3
-    -testuser4
+<pre><code class="lang-yaml"><span class="hljs-attr">tasks:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">add</span> <span class="hljs-string">four</span> <span class="hljs-string">users</span>
+    <span class="hljs-attr">user:</span> <span class="hljs-string">name={{</span> <span class="hljs-string">item</span> <span class="hljs-string">}}</span> <span class="hljs-string">state=present</span>
+    <span class="hljs-attr">with_items:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">testuser1</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">testuser2</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">testuser3</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">testuser4</span>
 </code></pre>
 <p>注意：迭代中，列表中的每个元素可以为字典格式；</p>
 <p>实例：</p>
-<ul>
-<li><pre><code>-name: add two users
-user: name=  state=present groups=
-with_items:
-    - { name: 'testuser5', groups: 'wheel' }
-    - { name: 'testuser6', groups: 'root' }
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">add</span> <span class="hljs-string">two</span> <span class="hljs-string">users</span>
+  <span class="hljs-attr">user:</span> <span class="hljs-string">name={{</span> <span class="hljs-string">item.name</span> <span class="hljs-string">}}</span> <span class="hljs-string">state=present</span> <span class="hljs-string">groups={{</span> <span class="hljs-string">item.groups</span> <span class="hljs-string">}}</span>
+  <span class="hljs-attr">with_items:</span>
+    <span class="hljs-bullet">-</span> { <span class="hljs-attr">name:</span> <span class="hljs-string">'testuser5'</span>, <span class="hljs-attr">groups:</span> <span class="hljs-string">'wheel'</span> }
+    <span class="hljs-bullet">-</span> { <span class="hljs-attr">name:</span> <span class="hljs-string">'testuser6'</span>, <span class="hljs-attr">groups:</span> <span class="hljs-string">'root'</span> }
 </code></pre>
-</li>
-</ul>
 <p>playbook--- handlers： 处理器；触发器</p>
 <p>只有其关注的条件满足时，才会被触发执行的任务；</p>
 <h3 id="7playbook-模板">7、playbook 模板</h3>
@@ -3220,27 +3218,27 @@ with_items:
 <p>handlers/：处理器列表文件；可以有多个，但至少有一个叫做main.yml的文件；</p>
 <p>vars/：变量字典文件；可以有多个，但至少有一个叫做main.yml的文件；</p>
 <p>meta/：此角色的特殊设定及依赖关系；</p>
-<pre><code>---
-- hosts: webservers
-vars:
-http_port: 80
-max_clients: 200
-remote_user: root
-tasks:
-- name: ensure apache is at the latest version
-yum: pkg=httpd state=latest
-- name: write the apache config file
-template: src=/srv/httpd.j2 dest=/etc/httpd.conf
-notify:
-- restart apache
-- name: ensure apache is running
-service: name=httpd state=started
-handlers:
-- name: restart apache
-service: name=httpd state=restarted
-</code></pre>
 </li>
 </ul>
+<pre><code class="lang-yaml"><span class="hljs-meta">---</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">hosts:</span> <span class="hljs-string">webservers</span>
+  <span class="hljs-attr">vars:</span>
+    <span class="hljs-attr">http_port:</span> <span class="hljs-number">80</span>
+    <span class="hljs-attr">max_clients:</span> <span class="hljs-number">200</span>
+  <span class="hljs-attr">remote_user:</span> <span class="hljs-string">root</span>
+  <span class="hljs-attr">tasks:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">ensure</span> <span class="hljs-string">apache</span> <span class="hljs-string">is</span> <span class="hljs-string">at</span> <span class="hljs-string">the</span> <span class="hljs-string">latest</span> <span class="hljs-string">version</span>
+      <span class="hljs-attr">yum:</span> <span class="hljs-string">pkg=httpd</span> <span class="hljs-string">state=latest</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">write</span> <span class="hljs-string">the</span> <span class="hljs-string">apache</span> <span class="hljs-string">config</span> <span class="hljs-string">file</span>
+      <span class="hljs-attr">template:</span> <span class="hljs-string">src=/srv/httpd.j2</span> <span class="hljs-string">dest=/etc/httpd.conf</span>
+      <span class="hljs-attr">notify:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">restart</span> <span class="hljs-string">apache</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">ensure</span> <span class="hljs-string">apache</span> <span class="hljs-string">is</span> <span class="hljs-string">running</span>
+      <span class="hljs-attr">service:</span> <span class="hljs-string">name=httpd</span> <span class="hljs-string">state=started</span>
+  <span class="hljs-attr">handlers:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">restart</span> <span class="hljs-string">apache</span>
+      <span class="hljs-attr">service:</span> <span class="hljs-string">name=httpd</span> <span class="hljs-string">state=restarted</span>
+</code></pre>
 <h3 id="8debug">8、debug</h3>
 <table>
 <thead>
@@ -3276,19 +3274,19 @@ service: name=httpd state=restarted
 <pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-C</span> webserver.yml 
 </code></pre>
 <h3 id="11实施处理程序">11、实施处理程序</h3>
-<pre><code>tasks:
-  - name: copy demo.example.conf configuratioon template      # 通知处理程序的任务
-    template:
-      src: /var/lib/templates/demo.example.conf.template
-      dest: /etc/httpd/conf.d/demo.example.conf
-    notify:         # notify语句指出该任务需要触发一个处理程序
-      - restart apache     # 要运行的处理程序的名称
+<pre><code class="lang-yaml"><span class="hljs-attr">tasks:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">copy</span> <span class="hljs-string">demo.example.conf</span> <span class="hljs-string">configuratioon</span> <span class="hljs-string">template</span>      <span class="hljs-comment"># 通知处理程序的任务</span>
+    <span class="hljs-attr">template:</span>
+      <span class="hljs-attr">src:</span> <span class="hljs-string">/var/lib/templates/demo.example.conf.template</span>
+      <span class="hljs-attr">dest:</span> <span class="hljs-string">/etc/httpd/conf.d/demo.example.conf</span>
+    <span class="hljs-attr">notify:</span>         <span class="hljs-comment"># notify语句指出该任务需要触发一个处理程序</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">restart</span> <span class="hljs-string">apache</span>     <span class="hljs-comment"># 要运行的处理程序的名称</span>
 
-handlers:       # handlers关键字表示处理程序任务列表的开头
-  - name: restart apache   # 被任务调用的处理程序的名称
-    service:    # 用于该处理程序的模块
-      name: httpd
-      state: restarted
+<span class="hljs-attr">handlers:</span>       <span class="hljs-comment"># handlers关键字表示处理程序任务列表的开头</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">restart</span> <span class="hljs-string">apache</span>   <span class="hljs-comment"># 被任务调用的处理程序的名称</span>
+    <span class="hljs-attr">service:</span>    <span class="hljs-comment"># 用于该处理程序的模块</span>
+      <span class="hljs-attr">name:</span> <span class="hljs-string">httpd</span>
+      <span class="hljs-attr">state:</span> <span class="hljs-string">restarted</span>
 </code></pre>
 <h3 id="12ansible-角色子目录">12、ansible 角色子目录</h3>
 <table>
@@ -3332,80 +3330,80 @@ handlers:       # handlers关键字表示处理程序任务列表的开头
 </tr>
 </tbody></table>
 <h3 id="13导入-task">13、导入 task</h3>
-<p>task.yaml</p>
-<pre><code>---
-- name: Install the {{ package }} package
-  yum:
-    name: "{{ package }}"
-    state: latest
-- name: Start the {{ service }} service
-  service:
-    name: "{{ service }}"
-    enabled: True
-    state: started
+<p>task.yml</p>
+<pre><code class="lang-yaml"><span class="hljs-meta">---</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Install</span> <span class="hljs-string">the</span> {{ <span class="hljs-string">package</span> }} <span class="hljs-string">package</span>
+  <span class="hljs-attr">yum:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ package }}</span>"</span>
+    <span class="hljs-attr">state:</span> <span class="hljs-string">latest</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Start</span> <span class="hljs-string">the</span> {{ <span class="hljs-string">service</span> }} <span class="hljs-string">service</span>
+  <span class="hljs-attr">service:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ service }}</span>"</span>
+    <span class="hljs-attr">enabled:</span> <span class="hljs-literal">True</span>
+    <span class="hljs-attr">state:</span> <span class="hljs-string">started</span>
 </code></pre>
-<pre><code>  tasks:
-    - name: Import task file and set variables
-      import_tasks: task.yml
-      vars:
-        package: httpd
-        service: service
+<pre><code class="lang-yaml">  <span class="hljs-attr">tasks:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Import</span> <span class="hljs-string">task</span> <span class="hljs-string">file</span> <span class="hljs-string">and</span> <span class="hljs-string">set</span> <span class="hljs-string">variables</span>
+      <span class="hljs-attr">import_tasks:</span> <span class="hljs-string">task.yml</span>
+      <span class="hljs-attr">vars:</span>
+        <span class="hljs-attr">package:</span> <span class="hljs-string">httpd</span>
+        <span class="hljs-attr">service:</span> <span class="hljs-string">httpd</span>
 </code></pre>
 <h3 id="14只执行指定-tag-并且有-tag-时执行">14、只执行指定 tag 并且有 tag 时执行</h3>
-<pre><code>- name: clean
-  import_tasks: clean.yml
-  when: "'clean' in ansible_run_tags"
-  tags:
-    - clean
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">clean</span>
+  <span class="hljs-attr">import_tasks:</span> <span class="hljs-string">clean.yml</span>
+  <span class="hljs-attr">when:</span> <span class="hljs-string">"'clean' in ansible_run_tags"</span>
+  <span class="hljs-attr">tags:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">clean</span>
 </code></pre>
 <h3 id="15delegate_to">15、delegate_to</h3>
-<pre><code>- name: 创建 local storage 本地目录
-  shell:
-    cmd: |
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">创建</span> <span class="hljs-string">local</span> <span class="hljs-string">storage</span> <span class="hljs-string">本地目录</span>
+  <span class="hljs-attr">shell:</span>
+    <span class="hljs-attr">cmd:</span> <span class="hljs-string">|
       rm -rf {{ local_path }}
       mkdir -p {{ local_path }}
-  delegate_to: "{{ item }}"
-  loop: "{{ groups['tmp'] }}"
+</span>  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups['tmp'] }}</span>"</span>
 </code></pre>
 <h3 id="16when">16、when</h3>
-<pre><code>- hosts: localhost
-  roles:
-  - cluster-addon
-  - { role: tmp, when: enable_tmp=='yes' }
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">hosts:</span> <span class="hljs-string">localhost</span>
+  <span class="hljs-attr">roles:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">cluster-addon</span>
+  <span class="hljs-bullet">-</span> { <span class="hljs-attr">role:</span> <span class="hljs-string">tmp</span>, <span class="hljs-attr">when:</span> <span class="hljs-string">enable_tmp=='yes'</span> }
 </code></pre>
-<pre><code>when: label is defined and label != ""
+<pre><code class="lang-yaml"><span class="hljs-attr">when:</span> <span class="hljs-string">label</span> <span class="hljs-string">is</span> <span class="hljs-string">defined</span> <span class="hljs-string">and</span> <span class="hljs-string">label</span> <span class="hljs-type">!=</span> <span class="hljs-string">""</span>
 </code></pre>
-<pre><code>when: (enable_tmp is defined and enable_tmp == 'yes') or (enable_all is defined and enable_all == 'yes')
+<pre><code class="lang-yaml"><span class="hljs-attr">when:</span> <span class="hljs-string">(enable_tmp</span> <span class="hljs-string">is</span> <span class="hljs-string">defined</span> <span class="hljs-string">and</span> <span class="hljs-string">enable_tmp</span> <span class="hljs-string">==</span> <span class="hljs-string">'yes'</span><span class="hljs-string">)</span> <span class="hljs-string">or</span> <span class="hljs-string">(enable_all</span> <span class="hljs-string">is</span> <span class="hljs-string">defined</span> <span class="hljs-string">and</span> <span class="hljs-string">enable_all</span> <span class="hljs-string">==</span> <span class="hljs-string">'yes'</span><span class="hljs-string">)</span>
 </code></pre>
 <h3 id="17ignore_unreachable--ignore_errors-true">17、ignore_unreachable | ignore_errors: true</h3>
-<pre><code>- name: 清理 /etc/hosts
-  shell:
-    cmd: |
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">清理</span> <span class="hljs-string">/etc/hosts</span>
+  <span class="hljs-attr">shell:</span>
+    <span class="hljs-attr">cmd:</span> <span class="hljs-string">|
       echo "{{ conf }}"|grep address|cut -d'/' -f2|xargs -i sed -i "/{}/d" /etc/hosts
-  delegate_to: "{{ item }}"
-  ignore_unreachable: yes
-  ignore_errors: true
-  with_items:
-    - "{{ server }}"
-    - "{{ node }}"
+</span>  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">ignore_unreachable:</span> <span class="hljs-literal">yes</span>
+  <span class="hljs-attr">ignore_errors:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">with_items:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ server }}</span>"</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ node }}</span>"</span>
 </code></pre>
 <h3 id="18copy">18、copy</h3>
-<pre><code>- name: 分发 resolv.conf
-  copy: src={{ dir }}/yml/{{ name }}/resolv.conf dest=/etc/resolv.conf
-  delegate_to: "{{ item }}"
-  with_items:
-    - "{{ server }}"
-    - "{{ node }}"
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">分发</span> <span class="hljs-string">resolv.conf</span>
+  <span class="hljs-attr">copy:</span> <span class="hljs-string">src={{</span> <span class="hljs-string">dir</span> <span class="hljs-string">}}/yml/{{</span> <span class="hljs-string">name</span> <span class="hljs-string">}}/resolv.conf</span> <span class="hljs-string">dest=/etc/resolv.conf</span>
+  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">with_items:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ server }}</span>"</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ node }}</span>"</span>
 </code></pre>
 <h3 id="19restart">19、restart</h3>
-<pre><code>- name: 重启服务端 dnsmasq
-  service:
-    name: dnsmasq
-    state: restarted
-    use: systemd
-    enabled: yes
-  delegate_to: "{{ item }}"
-  loop: "{{ server }}"
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">重启服务端</span> <span class="hljs-string">dnsmasq</span>
+  <span class="hljs-attr">service:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">dnsmasq</span>
+    <span class="hljs-attr">state:</span> <span class="hljs-string">restarted</span>
+    <span class="hljs-attr">use:</span> <span class="hljs-string">systemd</span>
+    <span class="hljs-attr">enabled:</span> <span class="hljs-literal">yes</span>
+  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ server }}</span>"</span>
 </code></pre>
 <h2 id="二常用命令">二、常用命令</h2>
 <pre><code class="lang-bash"><span class="hljs-comment"># 拷贝文件</span>
@@ -3416,10 +3414,10 @@ ansible all <span class="hljs-attr">-m</span> ping
 ansible  all  <span class="hljs-attr">-m</span>  ping  <span class="hljs-attr">-u</span>  root  <span class="hljs-attr">--ask-pass</span>
 
 <span class="hljs-comment"># 启动服务</span>
-ansible webservs <span class="hljs-attr">-m</span> service <span class="hljs-attr">-a</span> <span class="hljs-string">'enabled=true name=httpd state=started'</span>
+ansible webservers <span class="hljs-attr">-m</span> service <span class="hljs-attr">-a</span> <span class="hljs-string">'enabled=true name=httpd state=started'</span>
 
 <span class="hljs-comment"># 管道符</span>
-ansible all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'echo 123..com | passwd --stdin user1'</span>
+ansible all <span class="hljs-attr">-m</span> shell <span class="hljs-attr">-a</span> <span class="hljs-string">'echo &lt;密码&gt; | passwd --stdin user1'</span>
 
 <span class="hljs-comment"># 执行脚本</span>
 ansible all <span class="hljs-attr">-m</span> script <span class="hljs-attr">-a</span> <span class="hljs-string">"/tmp/a.sh"</span>
@@ -3454,103 +3452,104 @@ ansible all <span class="hljs-attr">-m</span> setup <span class="hljs-attr">--tr
 </code></pre>
 <h2 id="三其他">三、其他</h2>
 <h3 id="1创建目录">1、创建目录</h3>
-<pre><code>- name: 创建目录
-  file: name={{ tmp_dir }} state=directory
-  connection: local
-  run_once: true
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">创建目录</span>
+  <span class="hljs-attr">file:</span> <span class="hljs-string">name={{</span> <span class="hljs-string">tmp_dir</span> <span class="hljs-string">}}</span> <span class="hljs-string">state=directory</span>
+  <span class="hljs-attr">connection:</span> <span class="hljs-string">local</span>
+  <span class="hljs-attr">run_once:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="2执行-shell">2、执行 shell</h3>
-<pre><code>- name: shell
-  shell:
-    cmd: |
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">shell</span>
+  <span class="hljs-attr">shell:</span>
+    <span class="hljs-attr">cmd:</span> <span class="hljs-string">|
       \cp -rf "{{ base_dir }}/tmp" "{{ tmp_dir }}"
-  connection: local
-  run_once: true
+</span>  <span class="hljs-attr">connection:</span> <span class="hljs-string">local</span>
+  <span class="hljs-attr">run_once:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="3渲染-valueymlj2">3、渲染 value.yml.j2</h3>
-<pre><code>- name: render value.yaml
-  template: src={{ item }}.j2 dest={{ tmp_dir }}/{{ item }}
-  with_items:
-    - values.yaml
-  connection: local
-  run_once: true
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">render</span> <span class="hljs-string">value.yaml</span>
+  <span class="hljs-attr">template:</span> <span class="hljs-string">src={{</span> <span class="hljs-string">item</span> <span class="hljs-string">}}.j2</span> <span class="hljs-string">dest={{</span> <span class="hljs-string">tmp_dir</span> <span class="hljs-string">}}/{{</span> <span class="hljs-string">item</span> <span class="hljs-string">}}</span>
+  <span class="hljs-attr">with_items:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">values.yaml</span>
+  <span class="hljs-attr">connection:</span> <span class="hljs-string">local</span>
+  <span class="hljs-attr">run_once:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="4循环-group">4、循环 group</h3>
-<pre><code>- name: loop group
-  shell: echo {{ item }}
-  with_items: "{{ groups['tmp'] }}"
-  connection: local
-  run_once: true
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">loop</span> <span class="hljs-string">group</span>
+  <span class="hljs-attr">shell:</span> <span class="hljs-string">echo</span> {{ <span class="hljs-string">item</span> }}
+  <span class="hljs-attr">with_items:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups['tmp'] }}</span>"</span>
+  <span class="hljs-attr">connection:</span> <span class="hljs-string">local</span>
+  <span class="hljs-attr">run_once:</span> <span class="hljs-literal">true</span>
 </code></pre>
-<pre><code>vim label-config.yml
-labels:
-  a: b
-  c: d
+<pre><code class="lang-bash">vim label-config.yml
 </code></pre>
-<pre><code>- include_vars: "{{ cluster_dir }}/label-config.yml"
-- name: label
-  shell:
-    cmd: |
+<pre><code class="lang-yaml"><span class="hljs-attr">labels:</span>
+  <span class="hljs-attr">a:</span> <span class="hljs-string">b</span>
+  <span class="hljs-attr">c:</span> <span class="hljs-string">d</span>
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">include_vars:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ cluster_dir }}</span>/label-config.yml"</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">label</span>
+  <span class="hljs-attr">shell:</span>
+    <span class="hljs-attr">cmd:</span> <span class="hljs-string">|
       hosts=`echo "{{ item.value }}"|tr -d "',[]"`
       label="{{ labels[item.key] }}"
       for host in ${hosts};do
         echo $host $label
       done
-  when: item.key in labels
-  loop: "{{ groups|combine|dict2items }}"
+</span>  <span class="hljs-attr">when:</span> <span class="hljs-string">item.key</span> <span class="hljs-string">in</span> <span class="hljs-string">labels</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups|combine|dict2items }}</span>"</span>
 </code></pre>
 <blockquote>
 <p>list -&gt; dict -&gt; items</p>
 </blockquote>
 <h3 id="5变量渲染">5、变量渲染</h3>
 <p><a href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters" target="_blank">https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_filters.html#playbooks-filters</a></p>
-<pre><code>{{ affinity | to_yaml | indent(2) }}
+<pre><code class="lang-text">{{ affinity | to_yaml | indent(2) }}
 </code></pre>
-<pre><code>{{ nodeSelector | to_nice_yaml }}
+<pre><code class="lang-text">{{ nodeSelector | to_nice_yaml }}
 </code></pre>
-<pre><code>{{ nginx.configurationSnippet.httpStart | to_nice_yaml | from_yaml | indent(8) }}
+<pre><code class="lang-text">{{ nginx.configurationSnippet.httpStart | to_nice_yaml | from_yaml | indent(8) }}
 </code></pre>
 <h3 id="6引用变量">6、引用变量</h3>
-<pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-i</span> clusters/test/hosts <span class="hljs-attr">-e</span> @clusters/test/config.yml <span class="hljs-attr">-e</span> @clusters/test/lable-config.yml playbooks/106.test.yaml <span class="hljs-attr">-vvv</span>
+<pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-i</span> clusters/test/hosts <span class="hljs-attr">-e</span> @clusters/test/config.yml <span class="hljs-attr">-e</span> @clusters/test/label-config.yml playbooks/106.test.yaml <span class="hljs-attr">-vvv</span>
 </code></pre>
-<pre><code>- hosts: localhost
-  tasks:
-    - include_vars: "{{ cluster_dir }}/label-config.yml"
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">hosts:</span> <span class="hljs-string">localhost</span>
+  <span class="hljs-attr">tasks:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">include_vars:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ cluster_dir }}</span>/label-config.yml"</span>
 </code></pre>
 <h3 id="7过滤所有注释行">7、过滤所有注释行</h3>
 <pre><code class="lang-bash">grep <span class="hljs-attr">-v</span> <span class="hljs-string">'^[[:blank:]]*#'</span> values.yaml.j2
 </code></pre>
 <h3 id="8重试循环">8、重试循环</h3>
-<pre><code>- action: shell /usr/bin/foo
-  register: result
-  until: result.stdout.find("all systems go") != -1
-  retries: 5
-  delay: 10
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">action:</span> <span class="hljs-string">shell</span> <span class="hljs-string">/usr/bin/foo</span>
+  <span class="hljs-attr">register:</span> <span class="hljs-string">result</span>
+  <span class="hljs-attr">until:</span> <span class="hljs-string">result.stdout.find("all</span> <span class="hljs-string">systems</span> <span class="hljs-string">go")</span> <span class="hljs-type">!=</span> <span class="hljs-number">-1</span>
+  <span class="hljs-attr">retries:</span> <span class="hljs-number">5</span>
+  <span class="hljs-attr">delay:</span> <span class="hljs-number">10</span>
 </code></pre>
-<h3></h3>
-<pre><code>- name: 下载etcd二进制文件
-  copy: src={{ base_dir }}/bin/{{ item.1 }} dest={{ etcd.data_dir }}/{{ item.1 }} mode=0755
-  delegate_to: "{{ item.0 }}"
-  loop: "{{ groups['ingress'] | product([etcd, etcdctl]) | list }}"
+<h3 id="9etcd-部署示例">9、etcd 部署示例</h3>
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">下载etcd二进制文件</span>
+  <span class="hljs-attr">copy:</span> <span class="hljs-string">src={{</span> <span class="hljs-string">base_dir</span> <span class="hljs-string">}}/bin/{{</span> <span class="hljs-string">item.1</span> <span class="hljs-string">}}</span> <span class="hljs-string">dest={{</span> <span class="hljs-string">etcd.data_dir</span> <span class="hljs-string">}}/{{</span> <span class="hljs-string">item.1</span> <span class="hljs-string">}}</span> <span class="hljs-string">mode=0755</span>
+  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item.0 }}</span>"</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups['ingress'] | product(['etcd', 'etcdctl']) | list }}</span>"</span>
 
-- name: Set etcd nodes string
-  set_fact:
-    tmp_etcd_nodes: "{{ tmp_etcd_nodes|default([]) + ['etcd-' ~ item ~ '=http://' ~ item ~ ':2380'] }}"
-  loop: "{{ groups['ingress'] }}"
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Set</span> <span class="hljs-string">etcd</span> <span class="hljs-string">nodes</span> <span class="hljs-string">string</span>
+  <span class="hljs-attr">set_fact:</span>
+    <span class="hljs-attr">tmp_etcd_nodes:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ tmp_etcd_nodes|default([]) + ['etcd-' ~ item ~ '=http://' ~ item ~ ':2380'] }}</span>"</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups['ingress'] }}</span>"</span>
 
-- name: Debug tmp_etcd_nodes
-  debug:
-    var: tmp_etcd_nodes
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Debug</span> <span class="hljs-string">tmp_etcd_nodes</span>
+  <span class="hljs-attr">debug:</span>
+    <span class="hljs-attr">var:</span> <span class="hljs-string">tmp_etcd_nodes</span>
 
-- name: 创建etcd的systemd unit文件
-  template:
-    src: apisix-etcd.service.j2
-    dest: /etc/systemd/system/apisix-etcd.service
-  vars:
-    etcd_nodes: "{{ tmp_etcd_nodes | join(',') }}"
-    etcd_name: "{{ item }}"
-  delegate_to: "{{ item }}"
-  loop: "{{ groups['ingress'] }}"
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">创建etcd的systemd</span> <span class="hljs-string">unit文件</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">src:</span> <span class="hljs-string">apisix-etcd.service.j2</span>
+    <span class="hljs-attr">dest:</span> <span class="hljs-string">/etc/systemd/system/apisix-etcd.service</span>
+  <span class="hljs-attr">vars:</span>
+    <span class="hljs-attr">etcd_nodes:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ tmp_etcd_nodes | join(',') }}</span>"</span>
+    <span class="hljs-attr">etcd_name:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">delegate_to:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ item }}</span>"</span>
+  <span class="hljs-attr">loop:</span> <span class="hljs-string">"<span class="hljs-template-variable">{{ groups['ingress'] }}</span>"</span>
 </code></pre>
 
                                 
@@ -3578,7 +3577,7 @@ labels:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ansible 主机清单与常用命令","level":"1.7.3","depth":2,"next":{"title":"yq 读取与修改 YAML","level":"1.7.4","depth":2,"path":"notes/linux/yq.md","ref":"notes/linux/yq.md","articles":[]},"previous":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"path":"notes/other/svn.md","ref":"notes/other/svn.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ansible.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ansible 主机清单与常用命令","level":"1.7.3","depth":2,"next":{"title":"yq 读取与修改 YAML","level":"1.7.4","depth":2,"path":"notes/linux/yq.md","ref":"notes/linux/yq.md","articles":[]},"previous":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"path":"notes/other/svn.md","ref":"notes/other/svn.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ansible.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3601,8 +3600,8 @@ labels:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

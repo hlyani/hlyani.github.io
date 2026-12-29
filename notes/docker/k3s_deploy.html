@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3089,39 +3089,37 @@ curl <span class="hljs-attr">-sfL</span> https://get.k3s.io | K3S_URL=https://my
 <pre><code class="lang-bash">curl <span class="hljs-attr">-sfL</span> http://rancher-mirror.cnrancher.com/k3s/k3s-install.sh | INSTALL_K3S_MIRROR=cn K3S_URL=https://myserver:6443 K3S_TOKEN=mynodetoken sh -
 </code></pre>
 </blockquote>
-<h3 id="2-k3s-安装配置-helm">2、 k3s 安装配置 helm</h3>
-<pre><code>curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+<h3 id="2k3s-安装配置-helm">2、k3s 安装配置 helm</h3>
+<pre><code class="lang-bash">curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
 
-cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
-或
-export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+<span class="hljs-built_in">cp</span> /etc/rancher/k3s/k3s.yaml <span class="hljs-variable">$HOME</span>/.kube/config
+<span class="hljs-comment"># 或不复制文件，改用环境变量</span>
+<span class="hljs-built_in">export</span> KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 
-helm ls
+helm <span class="hljs-built_in">ls</span>
 helm repo add aliyuncs https://apphub.aliyuncs.com
 helm repo add bitnami https://charts.bitnami.com/bitnami
-
-# vim /root/.config/helm
 </code></pre>
 <h3 id="3修改k3s使用本地仓库">3、修改k3s使用本地仓库</h3>
-<pre><code>vim /etc/hosts
-192.168.0.242 local.com
+<pre><code class="lang-bash">vim /etc/hosts
+<span class="hljs-comment"># &lt;REGISTRY_IP&gt; local.com</span>
 
-scp -r 192.168.0.242:/etc/docker/certs.d/local.com /etc/docker/certs.d/
+scp <span class="hljs-attr">-r</span> &lt;REGISTRY_IP&gt;:/etc/docker/certs.d/local.com /etc/docker/certs.d/
 </code></pre>
-<pre><code>vim /etc/rancher/k3s/registries.yaml
-mirrors:
-  local.com:
-    endpoint:
-      - "https://local.com"
-configs:
-  "local.com":
-    auth:
-      username: admin
-      password: qwe
-    tls:
-      cert_file: /etc/docker/certs.d/local.com/local.com.cert
-      key_file: /etc/docker/certs.d/local.com/local.com.key
-      ca_file: /etc/docker/certs.d/local.com/ca.crt
+<p><code>/etc/rancher/k3s/registries.yaml</code>：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">mirrors:</span>
+  <span class="hljs-attr">local.com:</span>
+    <span class="hljs-attr">endpoint:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"https://local.com"</span>
+<span class="hljs-attr">configs:</span>
+  <span class="hljs-attr">"local.com":</span>
+    <span class="hljs-attr">auth:</span>
+      <span class="hljs-attr">username:</span> <span class="hljs-string">&lt;REGISTRY_USER&gt;</span>
+      <span class="hljs-attr">password:</span> <span class="hljs-string">&lt;REGISTRY_PASSWORD&gt;</span>
+    <span class="hljs-attr">tls:</span>
+      <span class="hljs-attr">cert_file:</span> <span class="hljs-string">/etc/docker/certs.d/local.com/local.com.cert</span>
+      <span class="hljs-attr">key_file:</span> <span class="hljs-string">/etc/docker/certs.d/local.com/local.com.key</span>
+      <span class="hljs-attr">ca_file:</span> <span class="hljs-string">/etc/docker/certs.d/local.com/ca.crt</span>
 </code></pre>
 <h3 id="4k3s-可配置环境变量">4、k3s 可配置环境变量</h3>
 <table>
@@ -3191,35 +3189,34 @@ configs:
 <h3 id="2准备-k3s离线镜像">2、准备 k3s、离线镜像</h3>
 <p>按同一个 K3s 发行版本、CPU 架构准备二进制、离线镜像归档、安装脚本及校验文件。逐台核对校验值，确认后续步骤所用的路径和文件名与下载结果一致。</p>
 <h3 id="3server-安装">3、server 安装</h3>
-<pre><code>vim install.sh
-...
-INSTALL_K3S_SKIP_DOWNLOAD=true
-INSTALL_K3S_EXEC="--docker"
-cp k3s /usr/local/bin/
-mkdir -p /var/lib/rancher/k3s/agent/images/
-cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
-...
+<blockquote>
+<p><code>--docker</code> 为旧版选项（需预装 Docker），新版 k3s 已弃用，默认使用内置 containerd。</p>
+</blockquote>
+<pre><code class="lang-bash">vim install.sh
+<span class="hljs-comment"># 在脚本中设置：</span>
+INSTALL_K3S_SKIP_DOWNLOAD=<span class="hljs-literal">true</span>
+INSTALL_K3S_EXEC=<span class="hljs-string">"--docker"</span>
+<span class="hljs-built_in">cp</span> k3s /usr/local/bin/
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /var/lib/rancher/k3s/agent/images/
+<span class="hljs-built_in">cp</span> k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
 </code></pre>
-<pre><code>./install.sh
+<pre><code class="lang-bash">./install.sh
 </code></pre>
 <h3 id="4agent-安装">4、agent 安装</h3>
-<pre><code>从 server 获取 token
-
-cat /var/lib/rancher/k3s/server/node-token
-&lt;K3S_NODE_TOKEN&gt;
+<pre><code class="lang-bash"><span class="hljs-comment"># 从 server 获取 token</span>
+<span class="hljs-built_in">cat</span> /var/lib/rancher/k3s/server/node-token
 </code></pre>
-<pre><code>vim install.sh
-...
-export K3S_URL="https://node1:6443"
-export K3S_TOKEN="${K3S_TOKEN:?请设置节点令牌}"
-INSTALL_K3S_SKIP_DOWNLOAD=true
-INSTALL_K3S_EXEC="--docker"
-cp k3s /usr/local/bin/
-mkdir -p /var/lib/rancher/k3s/agent/images/
-cp k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
-...
+<pre><code class="lang-bash">vim install.sh
+<span class="hljs-comment"># 在脚本中设置：</span>
+<span class="hljs-built_in">export</span> K3S_URL=<span class="hljs-string">"https://node1:6443"</span>
+<span class="hljs-built_in">export</span> K3S_TOKEN=<span class="hljs-string">"<span class="hljs-variable">${K3S_TOKEN:?请设置节点令牌}</span>"</span>
+INSTALL_K3S_SKIP_DOWNLOAD=<span class="hljs-literal">true</span>
+INSTALL_K3S_EXEC=<span class="hljs-string">"--docker"</span>
+<span class="hljs-built_in">cp</span> k3s /usr/local/bin/
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /var/lib/rancher/k3s/agent/images/
+<span class="hljs-built_in">cp</span> k3s-airgap-images-amd64.tar /var/lib/rancher/k3s/agent/images/
 </code></pre>
-<pre><code>./install.sh
+<pre><code class="lang-bash">./install.sh
 </code></pre>
 <h2 id="三使用">三、使用</h2>
 <h3 id="1k3s-二进制文件启动">1、k3s 二进制文件启动</h3>
@@ -3236,61 +3233,59 @@ k3s agent <span class="hljs-attr">--server</span> https://myserver:6443 <span cl
 <p>crictl: CRI 的 CLI 工具</p>
 <p>ctr: containerd 本身的 CLI 工具</p>
 </blockquote>
-<pre><code>k3s kubectl get nodes
-k3s kubectl get all -A
+<pre><code class="lang-bash">k3s kubectl get nodes
+k3s kubectl get all <span class="hljs-attr">-A</span>
 
 crictl ps
 crictl images
 crictl pull rancher/rancher-agent:v2.4.8
 
-# 清理未使用镜像
-crictl rmi --prune
+<span class="hljs-comment"># 清理未使用镜像</span>
+crictl rmi <span class="hljs-attr">--prune</span>
 
-ctr images ls
-ctr c ls
+ctr images <span class="hljs-built_in">ls</span>
+ctr c <span class="hljs-built_in">ls</span>
 ctr image import busybox.tar
 
-# 镜像标记tag
-ctr -n k8s.io i tag hub.dream.io/hello:latest hub.dream.io/hello:second
+<span class="hljs-comment"># 镜像标记tag</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i tag registry.example.com/hello:latest registry.example.com/hello:second
 
-# 删除镜像
-ctr -n k8s.io i rm hub.dream.io/hello:latest
+<span class="hljs-comment"># 删除镜像</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i <span class="hljs-built_in">rm</span> registry.example.com/hello:latest
 
-# 拉取镜像
-ctr -n k8s.io i pull -k hub.dream.io/hello:latest
+<span class="hljs-comment"># 拉取镜像</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i pull <span class="hljs-attr">-k</span> registry.example.com/hello:latest
 
-# 推送镜像
-ctr -n k8s.io i push -k hub.dream.io/hello:latest
+<span class="hljs-comment"># 推送镜像</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i push <span class="hljs-attr">-k</span> registry.example.com/hello:latest
 
-# 导出镜像
-ctr -n k8s.io i export hello.tar hub.dream.io/hello:latest
+<span class="hljs-comment"># 导出镜像</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i <span class="hljs-built_in">export</span> hello.tar registry.example.com/hello:latest
 
-# 导入镜像
-ctr -n k8s.io i import hello.tar 
+<span class="hljs-comment"># 导入镜像</span>
+ctr <span class="hljs-attr">-n</span> k8s.io i import hello.tar 
 
-# 不支持 build,commit 镜像
+<span class="hljs-comment"># 不支持 build,commit 镜像</span>
 
-# 查看容器相关操作
+<span class="hljs-comment"># 查看容器相关操作</span>
 ctr c 
 
-# 运行容器
-  ctr -n k8s.io run --null-io --net-host -d \
-    --env PASSWORD=$drone_password \
-    --mount type=bind,src=/etc,dst=/host-etc,options=rbind:rw \
-    --mount type=bind,src=/root/.kube,dst=/root/.kube,options=rbind:rw \
-    $image sysreport bash /sysreport/run.sh
-  1. --null-io: 将容器内标准输出重定向到/dev/null
-  2. --net-host: 主机网络
-  3. -d: 当task执行后就进行下一步shell命令,如没有选项,则会等待用户输入,并定向到容器内
-  
-# K3s worker 节点的角色默认为none
-kubectl label node ${node} node-role.kubernetes.io/worker=worker
+<span class="hljs-comment"># 运行容器</span>
+  ctr <span class="hljs-attr">-n</span> k8s.io run <span class="hljs-attr">--null-io</span> <span class="hljs-attr">--net-host</span> <span class="hljs-attr">-d</span> \
+    <span class="hljs-attr">--env</span> PASSWORD=<span class="hljs-variable">$drone_password</span> \
+    <span class="hljs-attr">--mount</span> <span class="hljs-built_in">type</span>=<span class="hljs-built_in">bind</span>,src=/etc,dst=/host-etc,options=rbind:rw \
+    <span class="hljs-attr">--mount</span> <span class="hljs-built_in">type</span>=<span class="hljs-built_in">bind</span>,src=/root/.kube,dst=/root/.kube,options=rbind:rw \
+    <span class="hljs-variable">$image</span> sysreport bash /sysreport/run.sh
+</code></pre>
+<p>参数说明：<code>--null-io</code> 将容器内标准输出重定向到 /dev/null；<code>--net-host</code> 使用主机网络；<code>-d</code> 在 task 启动后立即返回 shell，不加则等待并接入容器输入输出。</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># K3s worker 节点的角色默认为none</span>
+kubectl label node <span class="hljs-variable">${node}</span> node-role.kubernetes.io/worker=worker
 </code></pre>
 <h2 id="四其他">四、其他</h2>
 <h3 id="1ctr-访问-k3s-crictl-资源">1、ctr 访问 k3s crictl 资源</h3>
 <pre><code class="lang-bash">ctr <span class="hljs-attr">-a</span> <span class="hljs-string">"/run/k3s/containerd/containerd.sock"</span> <span class="hljs-attr">-namespace</span> k8s.io i <span class="hljs-built_in">ls</span>
 </code></pre>
-<h4 id="2使用-kubectl--helm-从外部访问集群">2、使用 kubectl / helm 从外部访问集群</h4>
+<h3 id="2使用-kubectl--helm-从外部访问集群">2、使用 kubectl / helm 从外部访问集群</h3>
 <blockquote>
 <p>将 /etc/rancher/k3s/k3s.yaml 复制到集群外部的计算机上的~/.kube/config。然后用 K3s 服务器的 IP 或名称替换 "localhost"。</p>
 </blockquote>
@@ -3302,9 +3297,12 @@ helm <span class="hljs-built_in">ls</span> <span class="hljs-attr">--all-namespa
 helm <span class="hljs-attr">--kubeconfig</span> /etc/rancher/k3s/k3s.yaml <span class="hljs-built_in">ls</span> <span class="hljs-attr">--all-namespaces</span>
 </code></pre>
 <h3 id="3curl-请求-kubernetes-api">3、curl 请求 kubernetes api</h3>
+<blockquote>
+<p>1.24 起不再自动为 ServiceAccount 生成 token Secret，可用 <code>kubectl create token &lt;serviceaccount&gt;</code> 获取短期令牌。</p>
+</blockquote>
 <pre><code class="lang-bash">kubectl get secrets
 kubectl describe secrets default-token-l28jq
-curl <span class="hljs-attr">--insecure</span> https://192.168.163.121:6443/api <span class="hljs-attr">--header</span> <span class="hljs-string">"Authorization: bearer <span class="hljs-variable">$token</span>"</span>
+curl <span class="hljs-attr">--insecure</span> https://&lt;K3S_SERVER_IP&gt;:6443/api <span class="hljs-attr">--header</span> <span class="hljs-string">"Authorization: bearer <span class="hljs-variable">$token</span>"</span>
 </code></pre>
 <h3 id="4k3s-killallsh">4、k3s-killall.sh</h3>
 <blockquote>
@@ -3317,53 +3315,56 @@ curl <span class="hljs-attr">--insecure</span> https://192.168.163.121:6443/api 
 </blockquote>
 <h3 id="6设置私有仓库">6、设置私有仓库</h3>
 <h4 id="1k3s">1）k3s</h4>
-<pre><code>cat &gt;&gt; /etc/rancher/k3s/registries.yaml &lt;&lt;EOF
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt;&gt; /etc/rancher/k3s/registries.yaml &lt;&lt;<span class="hljs-string">EOF
 mirrors:
-  "192.168.0.10:3000":
+  "&lt;REGISTRY_IP&gt;:3000":
     endpoint:
-      - "http://192.168.0.10:3000"
-EOF
+      - "http://&lt;REGISTRY_IP&gt;:3000"
+EOF</span>
 systemctl restart k3s
-
-cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
+</code></pre>
+<p>生成的 containerd 配置（containerd 1.x 格式）：</p>
+<pre><code class="lang-text">cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml
 ...
 [plugins.cri.registry.mirrors]
 
-[plugins.cri.registry.mirrors."192.168.0.10:3000"]
-  endpoint = ["http://192.168.0.10:3000"]
+[plugins.cri.registry.mirrors."&lt;REGISTRY_IP&gt;:3000"]
+  endpoint = ["http://&lt;REGISTRY_IP&gt;:3000"]
 
-[plugins.cri.registry.mirrors."rancher.ksd.top:5000"]
-  endpoint = ["192.168.0.10:3000"]
+[plugins.cri.registry.mirrors."registry.example.com:5000"]
+  endpoint = ["http://&lt;REGISTRY_IP&gt;:3000"]
 ...
 </code></pre>
 <h4 id="2docker">2)、docker</h4>
-<pre><code>cat /etc/docker/daemon.json
-{
- "insecure-registries":  ["192.168.0.90:3000"]
+<pre><code class="lang-json">{
+ <span class="hljs-string">"insecure-registries"</span>:  [<span class="hljs-string">"&lt;REGISTRY_IP&gt;:3000"</span>]
 }
 </code></pre>
 <h4 id="3containerd">3)、containerd</h4>
-<pre><code>containerd config default &gt; /etc/containerd/config.toml 
+<blockquote>
+<p>以下为 containerd 1.x 的配置格式；2.x 配置结构不同，mirrors 写法已弃用，可改用 <code>/etc/containerd/certs.d</code>  hosts 配置。</p>
+</blockquote>
+<pre><code class="lang-bash">containerd config default &gt; /etc/containerd/config.toml 
+</code></pre>
+<pre><code class="lang-toml"><span class="hljs-comment"># /etc/containerd/config.toml</span>
+<span class="hljs-section">[plugins.cri.registry.mirrors]</span>
 
-cat /etc/containerd/config.toml 
-[plugins.cri.registry.mirrors]
-
-[plugins.cri.registry.mirrors."192.168.0.10:3000"]
-  endpoint = ["http://192.168.0.10:3000"]
-
-systemctl restart containerd.service
+<span class="hljs-section">[plugins.cri.registry.mirrors."&lt;REGISTRY_IP&gt;:3000"]</span>
+  <span class="hljs-attr">endpoint</span> = [<span class="hljs-string">"http://&lt;REGISTRY_IP&gt;:3000"</span>]
+</code></pre>
+<pre><code class="lang-bash">systemctl restart containerd.service
 </code></pre>
 <h2 id="五k3s证书有效期">五、k3s证书有效期</h2>
 <p><a href="https://kingsd.top/2022/04/07/k3s-custom-ca/" target="_blank">https://kingsd.top/2022/04/07/k3s-custom-ca/</a></p>
 <h3 id="1创建100年有效期ca证书">1、创建100年有效期CA证书</h3>
-<pre><code>mkdir -p /var/lib/rancher/k3s/server/tls
-cd /var/lib/rancher/k3s/server/tls
-openssl genrsa -out client-ca.key 2048
-openssl genrsa -out server-ca.key 2048
-openssl genrsa -out request-header-ca.key 2048
-openssl req -x509 -new -nodes -key client-ca.key -sha256 -days 36500 -out client-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-client-ca'
-openssl req -x509 -new -nodes -key server-ca.key -sha256 -days 36500 -out server-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-server-ca'
-openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -out request-header-ca.crt -addext keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign -subj '/CN=k3s-request-header-ca'
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /var/lib/rancher/k3s/server/tls
+<span class="hljs-built_in">cd</span> /var/lib/rancher/k3s/server/tls
+openssl genrsa <span class="hljs-attr">-out</span> client-ca.key 2048
+openssl genrsa <span class="hljs-attr">-out</span> server-ca.key 2048
+openssl genrsa <span class="hljs-attr">-out</span> request-header-ca.key 2048
+openssl req <span class="hljs-attr">-x509</span> <span class="hljs-attr">-new</span> <span class="hljs-attr">-nodes</span> <span class="hljs-attr">-key</span> client-ca.key <span class="hljs-attr">-sha256</span> <span class="hljs-attr">-days</span> 36500 <span class="hljs-attr">-out</span> client-ca.crt <span class="hljs-attr">-addext</span> keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign <span class="hljs-attr">-subj</span> <span class="hljs-string">'/CN=k3s-client-ca'</span>
+openssl req <span class="hljs-attr">-x509</span> <span class="hljs-attr">-new</span> <span class="hljs-attr">-nodes</span> <span class="hljs-attr">-key</span> server-ca.key <span class="hljs-attr">-sha256</span> <span class="hljs-attr">-days</span> 36500 <span class="hljs-attr">-out</span> server-ca.crt <span class="hljs-attr">-addext</span> keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign <span class="hljs-attr">-subj</span> <span class="hljs-string">'/CN=k3s-server-ca'</span>
+openssl req <span class="hljs-attr">-x509</span> <span class="hljs-attr">-new</span> <span class="hljs-attr">-nodes</span> <span class="hljs-attr">-key</span> request-header-ca.key <span class="hljs-attr">-sha256</span> <span class="hljs-attr">-days</span> 36500 <span class="hljs-attr">-out</span> request-header-ca.crt <span class="hljs-attr">-addext</span> keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign <span class="hljs-attr">-subj</span> <span class="hljs-string">'/CN=k3s-request-header-ca'</span>
 </code></pre>
 <h3 id="2使用自签名ca证书启动k3s">2、使用自签名CA证书启动k3s</h3>
 <blockquote>
@@ -3373,10 +3374,11 @@ openssl req -x509 -new -nodes -key request-header-ca.key -sha256 -days 36500 -ou
 <pre><code class="lang-bash">curl <span class="hljs-attr">-sfL</span> https://get.k3s.io | INSTALL_K3S_CHANNEL=v1.21  sh -
 </code></pre>
 <h3 id="3查看证书有效期">3、查看证书有效期</h3>
-<pre><code>cd /var/lib/rancher/k3s/server/tls
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /var/lib/rancher/k3s/server/tls
 
-for i in `ls /var/lib/rancher/k3s/server/tls/*.crt`; do echo $i; openssl x509 -enddate -noout -in $i; done
-/var/lib/rancher/k3s/server/tls/client-admin.crt
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> `<span class="hljs-built_in">ls</span> /var/lib/rancher/k3s/server/tls/*.crt`; <span class="hljs-keyword">do</span> <span class="hljs-built_in">echo</span> <span class="hljs-variable">$i</span>; openssl x509 <span class="hljs-attr">-enddate</span> <span class="hljs-attr">-noout</span> <span class="hljs-attr">-in</span> <span class="hljs-variable">$i</span>; <span class="hljs-keyword">done</span>
+</code></pre>
+<pre><code class="lang-text">/var/lib/rancher/k3s/server/tls/client-admin.crt
 notAfter=Apr  7 02:50:31 2023 GMT
 /var/lib/rancher/k3s/server/tls/client-auth-proxy.crt
 notAfter=Apr  7 02:50:31 2023 GMT
@@ -3401,8 +3403,9 @@ notAfter=Mar 14 02:49:24 2122 GMT
 /var/lib/rancher/k3s/server/tls/serving-kube-apiserver.crt
 notAfter=Apr  7 02:50:31 2023 GMT
 </code></pre>
-<pre><code>kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -text | grep Not
-            Not Before: Apr  7 02:49:24 2022 GMT
+<pre><code class="lang-bash">kubectl get secret <span class="hljs-attr">-n</span> kube-system k3s-serving <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">'{.data.tls\.crt}'</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span> | openssl x509 <span class="hljs-attr">-noout</span> <span class="hljs-attr">-text</span> | grep Not
+</code></pre>
+<pre><code class="lang-text">            Not Before: Apr  7 02:49:24 2022 GMT
             Not After : Apr  7 02:50:31 2023 GMT
 </code></pre>
 <blockquote>
@@ -3412,23 +3415,24 @@ notAfter=Apr  7 02:50:31 2023 GMT
 <blockquote>
 <p>将服务器时间调整为50年后</p>
 </blockquote>
-<pre><code>~# timedatectl set-ntp no
-~# date -s 20720407
-Thu Apr  7 00:00:00 CST 2072
+<pre><code class="lang-bash">~# timedatectl set-ntp no
+~# <span class="hljs-built_in">date</span> <span class="hljs-attr">-s</span> 20720407
+</code></pre>
+<pre><code class="lang-text">Thu Apr  7 00:00:00 CST 2072
 ~# date
 Thu Apr  7 00:00:00 CST 2072
 </code></pre>
 <blockquote>
 <p>重启k3s，触发证书轮换</p>
 </blockquote>
-<pre><code>service k3s restart
+<pre><code class="lang-bash">service k3s restart
 </code></pre>
 <blockquote>
 <p>证书轮换后，再次 查询证书的有效期</p>
 </blockquote>
-<pre><code>for i in `ls /var/lib/rancher/k3s/server/tls/*.crt`; do echo $i; openssl x509 -enddate -noout -in $i; done
-
-/var/lib/rancher/k3s/server/tls/client-admin.crt
+<pre><code class="lang-bash"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> `<span class="hljs-built_in">ls</span> /var/lib/rancher/k3s/server/tls/*.crt`; <span class="hljs-keyword">do</span> <span class="hljs-built_in">echo</span> <span class="hljs-variable">$i</span>; openssl x509 <span class="hljs-attr">-enddate</span> <span class="hljs-attr">-noout</span> <span class="hljs-attr">-in</span> <span class="hljs-variable">$i</span>; <span class="hljs-keyword">done</span>
+</code></pre>
+<pre><code class="lang-text">/var/lib/rancher/k3s/server/tls/client-admin.crt
 notAfter=Apr  6 16:00:41 2073 GMT
 /var/lib/rancher/k3s/server/tls/client-auth-proxy.crt
 notAfter=Apr  6 16:00:41 2073 GMT
@@ -3453,12 +3457,14 @@ notAfter=Mar 14 02:49:24 2122 GMT
 /var/lib/rancher/k3s/server/tls/serving-kube-apiserver.crt
 notAfter=Apr  6 16:00:41 2073 GMT
 </code></pre>
-<pre><code>kubectl get secret -n kube-system k3s-serving -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -noout -text | grep Not
-            Not Before: Apr  7 02:49:24 2022 GMT
+<pre><code class="lang-bash">kubectl get secret <span class="hljs-attr">-n</span> kube-system k3s-serving <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">'{.data.tls\.crt}'</span> | <span class="hljs-built_in">base64</span> <span class="hljs-attr">-d</span> | openssl x509 <span class="hljs-attr">-noout</span> <span class="hljs-attr">-text</span> | grep Not
+</code></pre>
+<pre><code class="lang-text">            Not Before: Apr  7 02:49:24 2022 GMT
             Not After : Apr  6 16:01:11 2073 GMT
 </code></pre>
-<pre><code>kubectl get nodes
-NAME    STATUS   ROLES                  AGE   VERSION
+<pre><code class="lang-bash">kubectl get nodes
+</code></pre>
+<pre><code class="lang-text">NAME    STATUS   ROLES                  AGE   VERSION
 dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 </code></pre>
 <blockquote>
@@ -3475,15 +3481,15 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
 <blockquote>
 <p>"Failed to run kubelet" err="failed to run Kubelet: misconfiguration: kubelet cgroup driver: "cgroupfs" is different from docker cgroup driver: "systemd""</p>
 </blockquote>
-<pre><code>vim /etc/systemd/system/docker.service.d/docker-options.conf
+<p>推荐把两者统一为 systemd（kubelet 配置 <code>cgroupDriver: systemd</code>）。下面是当时把 Docker 改回 cgroupfs 以匹配 kubelet 的记录：</p>
+<pre><code class="lang-bash">vim /etc/systemd/system/docker.service.d/docker-options.conf
 ...
---exec-opt native.cgroupdriver=cgroupfs
+<span class="hljs-attr">--exec-opt</span> native.cgroupdriver=cgroupfs
 ...
 </code></pre>
 <p>或</p>
-<pre><code>vim /etc/docker/daemon.json 
-{
-    "exec-opts": ["native.cgroupdriver=cgroupfs"]
+<pre><code class="lang-json">{
+    <span class="hljs-string">"exec-opts"</span>: [<span class="hljs-string">"native.cgroupdriver=cgroupfs"</span>]
 }
 </code></pre>
 <blockquote>
@@ -3515,7 +3521,7 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"next":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"previous":{"title":"kubeasz 集群部署","level":"1.13.6","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_deploy.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"next":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"previous":{"title":"kubeasz 集群部署","level":"1.13.6","depth":2,"path":"notes/docker/kubeasz.md","ref":"notes/docker/kubeasz.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k3s_deploy.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3538,8 +3544,8 @@ dev-1   Ready    control-plane,master   50y   v1.21.11+k3s1
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

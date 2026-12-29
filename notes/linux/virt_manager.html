@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3077,6 +3077,7 @@
 <h3 id="1安装相关软件">1、安装相关软件</h3>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> virt-manager xorg-x11-xauth
 </code></pre>
+<p>或安装完整虚拟化套件：</p>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> qemu-kvm qemu-img virt-manager libvirt libvirt-python libvirt-client virt-install virt-viewer bridge-utils
 </code></pre>
 <h2 id="二ubuntu">二、Ubuntu</h2>
@@ -3089,70 +3090,72 @@
 <h3 id="3配置网桥">3、配置网桥</h3>
 <p>按 <a href="net_bridge.html">Netplan 网桥配置</a> 创建网桥。远程主机修改网络时先保留控制台访问方式，确认接口名称与网关。</p>
 <h3 id="4重启网络查看网桥状态">4、重启网络、查看网桥状态</h3>
-<pre><code>netplan apply
+<pre><code class="lang-bash">netplan apply
 networkctl status br0
 </code></pre>
 <h3 id="5使用">5、使用</h3>
-<pre><code>virt-manager
+<pre><code class="lang-bash">virt-manager
 </code></pre>
 <h2 id="三常见问题">三、常见问题</h2>
-<h3 id="1virt-manager方格乱码的问题">1.virt-manager方格乱码的问题</h3>
-<pre><code>解决CentOS和Ubuntu下virt-manager方格乱码的问题，virt-manager显示乱码的解决方法，安装相应字体： 
-ubuntu下：
-apt install font-manager 
-apt install fonts-arphic-ukai 
-apt install ttf-wqy-zenhei xfonts-wqy ttf-wqy-microhei 
-apt install fonts-cwtex-fs 
-apt install ttf-hanazono 
-apt install ttf-mscorefonts-installer 
+<h3 id="1virt-manager-方格乱码的问题">1、virt-manager 方格乱码的问题</h3>
+<p>解决CentOS和Ubuntu下virt-manager方格乱码的问题，virt-manager显示乱码的解决方法，安装相应字体：</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># ubuntu下：</span>
+apt install font-manager
+apt install fonts-arphic-ukai
+apt install ttf-wqy-zenhei xfonts-wqy ttf-wqy-microhei
+apt install fonts-cwtex-fs
+apt install ttf-hanazono
+apt install ttf-mscorefonts-installer
 
-CentOS下安装：
-yum install -y dejavu-lgc-sans-fonts
+<span class="hljs-comment"># CentOS下安装：</span>
+yum install <span class="hljs-attr">-y</span> dejavu-lgc-sans-fonts
 </code></pre>
-<h3 id="2打印运行日志">2.打印运行日志</h3>
-<pre><code>virt-manager --no-fork
+<h3 id="2打印运行日志">2、打印运行日志</h3>
+<pre><code class="lang-bash">virt-manager <span class="hljs-attr">--no-fork</span>
 </code></pre>
-<h3 id="3virt-installerror-internal-error-process-exited-while-connecting-to-monitor">3.virt-installERROR internal error process exited while connecting to monitor</h3>
-<pre><code>ERROR internal error process exited while connecting to monitor: char device redirected to /dev/pts/2
-kvm: -drive file=/home/muge0913/workstation/kvm/test.img,if=none,id=drive-ide0-0-0,format=raw: could not open disk image
-/home/muge0913/workstation/kvm/test.img: Permission denied
-
-解决:编辑/etc/libvirt/qemu.conf添加内容如下，这样root就有操作的权限了。
-user = “root”
+<h3 id="3virt-install-error-internal-error-process-exited-while-connecting-to-monitor">3、virt-install ERROR internal error process exited while connecting to monitor</h3>
+<pre><code class="lang-text">ERROR internal error process exited while connecting to monitor: char device redirected to /dev/pts/2
+kvm: -drive file=/home/user/kvm/test.img,if=none,id=drive-ide0-0-0,format=raw: could not open disk image
+/home/user/kvm/test.img: Permission denied
+</code></pre>
+<p>解决：编辑 <code>/etc/libvirt/qemu.conf</code> 添加内容如下，这样root就有操作的权限了（注意使用英文引号）：</p>
+<pre><code class="lang-text">user = "root"
 # The group for QEMU processes run by the system instance. It can be
 # specified in a similar way to user.
-group = “root”
+group = "root"
 # Whether libvirt should dynamically change file ownership
 # to match the configured user/group above. Defaults to 1.
 # Set to 0 to disable file ownership changes.
 dynamic_ownership = 0
-
-service libvirt-bin restart
 </code></pre>
+<pre><code class="lang-bash">systemctl restart libvirtd
+<span class="hljs-comment"># Ubuntu 旧版服务名为 libvirt-bin：service libvirt-bin restart</span>
+</code></pre>
+<blockquote>
+<p>注意：以 root 运行 QEMU 仅作排障示例，生产不建议；更安全的做法是调整镜像目录属主/权限或 ACL，让 qemu 用户可访问。</p>
+</blockquote>
 <h3 id="4virt-manager-输入字符响应两次的问题">4、virt-manager 输入字符响应两次的问题</h3>
-<pre><code>1、打开Xbrowser.exe之后，点击最上面的工具。
+<pre><code class="lang-text">1、打开Xbrowser.exe之后，点击最上面的工具。
 2、点击Xconfig开始。
 3、右键点击Default Profile,选择属性
 4、在打开的界面选择高级。取消XKEYBOARD的勾选。
 </code></pre>
 <h3 id="5删除默认网桥-virbr0">5、删除默认网桥 virbr0</h3>
-<pre><code>virbr0
-virsh 
-net-list 
-net-autostart --disable default
-net-destroy default
+<pre><code class="lang-bash">virsh net-list
+virsh net-autostart <span class="hljs-attr">--disable</span> default
+virsh net-destroy default
 systemctl restart libvirtd
 </code></pre>
-<h3 id="6docker0与libvirt-br0网桥冲突问题">6、docker0与libvirt br0网桥冲突问题</h3>
-<pre><code>touch /etc/docker/daemon.json
-
+<h3 id="6docker0-与-libvirt-br0-网桥冲突问题">6、docker0 与 libvirt br0 网桥冲突问题</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">touch</span> /etc/docker/daemon.json
 vim /etc/docker/daemon.json
-{
-  "bridge": "br0",
-  "default-gateway": "192.168.0.1"
+</code></pre>
+<pre><code class="lang-json">{
+  <span class="hljs-string">"bridge"</span>: <span class="hljs-string">"br0"</span>,
+  <span class="hljs-string">"default-gateway"</span>: <span class="hljs-string">"192.168.0.1"</span>
 }
-
-systemctl reload-daemon
+</code></pre>
+<pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart docker
 </code></pre>
 
@@ -3181,7 +3184,7 @@ systemctl restart docker
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"virt-manager 安装与连接","level":"1.18.3","depth":2,"next":{"title":"qemu-img 磁盘镜像转换","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"previous":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/virt_manager.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"virt-manager 安装与连接","level":"1.18.3","depth":2,"next":{"title":"qemu-img 磁盘镜像转换","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"previous":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/virt_manager.md","mtime":"2026-12-29T05:58:30.450Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3204,8 +3207,8 @@ systemctl restart docker
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

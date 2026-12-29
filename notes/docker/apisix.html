@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3103,7 +3103,7 @@ apisix_admin routes | jq .
 apisix_admin plugins/list | jq .
 </code></pre>
 <p>验证网关转发时使用业务端口。将下方地址替换成测试网关，预期由 httpbin 返回请求头。</p>
-<pre><code class="lang-bash">curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-H</span> <span class="hljs-string">'Host: apisix.ingress.org'</span> <span class="hljs-string">'http://192.168.0.127:32060/headers'</span>
+<pre><code class="lang-bash">curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-H</span> <span class="hljs-string">'Host: apisix.ingress.org'</span> <span class="hljs-string">'http://&lt;GATEWAY_IP&gt;:32060/headers'</span>
 </code></pre>
 <h2 id="一安装">一、安装</h2>
 <h3 id="1chart-包">1、chart 包</h3>
@@ -3122,113 +3122,115 @@ docker pull apache/apisix-dashboard:3.0.1-alpine
 <pre><code class="lang-bash">docker save busybox:1.28 apache/apisix:3.9.1-debian bitnami/etcd:3.5.10-debian-11-r2 apache/apisix-ingress-controller:1.8.2 apache/apisix-dashboard:3.0.1-alpine |gzip &gt; ingress-apisix_3.9.1_imgs.tar.gz
 </code></pre>
 <h3 id="3配置">3、配置</h3>
-<pre><code>vim apisix/values.yaml
-
-image:
-  repository: easzlab.io.local:5000/apache/apisix
-replicaCount: 1
-nodeSelector:
-  nginx/ingress: ai
-initContainer:
-  image: easzlab.io.local:5000/busybox
-metrics:
-  serviceMonitor:
-    enabled: true
-    namespace: "ingress-apisix"
-    labels:
-      release: "ai-kube-prometheus-stack"
-  prometheus:
-    enabled: true
-etcd:
-  enabled: true
-dashboard:
-  enabled: true
-ingress-controller:
-  enabled: true
-  config:
-    apisix:
-      adminAPIVersion: "v3"
+<pre><code class="lang-bash">vim apisix/values.yaml
 </code></pre>
-<pre><code>nodeSelector:
-  kubernetes.io/hostname: 10.13.1.12
- 
-nodeSelector:
-  nginx/ingress: ai
+<pre><code class="lang-yaml"><span class="hljs-attr">image:</span>
+  <span class="hljs-attr">repository:</span> <span class="hljs-string">easzlab.io.local:5000/apache/apisix</span>
+<span class="hljs-attr">replicaCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">nginx/ingress:</span> <span class="hljs-string">ai</span>
+<span class="hljs-attr">initContainer:</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/busybox</span>
+<span class="hljs-attr">metrics:</span>
+  <span class="hljs-attr">serviceMonitor:</span>
+    <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">namespace:</span> <span class="hljs-string">"ingress-apisix"</span>
+    <span class="hljs-attr">labels:</span>
+      <span class="hljs-attr">release:</span> <span class="hljs-string">"ai-kube-prometheus-stack"</span>
+  <span class="hljs-attr">prometheus:</span>
+    <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+<span class="hljs-attr">etcd:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+<span class="hljs-attr">dashboard:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+<span class="hljs-attr">ingress-controller:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">config:</span>
+    <span class="hljs-attr">apisix:</span>
+      <span class="hljs-attr">adminAPIVersion:</span> <span class="hljs-string">"v3"</span>
 </code></pre>
-<pre><code>resources: 
-  requests:
-    cpu: 100m
-    memory: 128Mi
-  limits:
-    cpu: 16
-    memory: 32Gi
+<p>nodeSelector 两种写法（按主机名或按标签，二选一）：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">kubernetes.io/hostname:</span> <span class="hljs-string">&lt;NODE_HOSTNAME&gt;</span>
 </code></pre>
-<pre><code>tolerations:
-  - key: "dedicated"
-    operator: "Equal"
-    value: "ingress"
-    effect: "NoExecute"
+<pre><code class="lang-yaml"><span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">nginx/ingress:</span> <span class="hljs-string">ai</span>
 </code></pre>
-<pre><code>affinity:
-   podAntiAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
-            matchExpressions:
-              - key: app
-                operator: In
-                values:
-                  - nginx-ingress
-          topologyKey: kubernetes.io/hostname
+<pre><code class="lang-yaml"><span class="hljs-attr">resources:</span> 
+  <span class="hljs-attr">requests:</span>
+    <span class="hljs-attr">cpu:</span> <span class="hljs-string">100m</span>
+    <span class="hljs-attr">memory:</span> <span class="hljs-string">128Mi</span>
+  <span class="hljs-attr">limits:</span>
+    <span class="hljs-attr">cpu:</span> <span class="hljs-number">16</span>
+    <span class="hljs-attr">memory:</span> <span class="hljs-string">32Gi</span>
 </code></pre>
-<pre><code>vim apisix/charts/etcd/values.yaml
-
-image:
-  registry: easzlab.io.local:5000
-replicaCount: 1
-nodeSelector:
-  nginx/ingress: ai
-persistence:
-  enabled: false
+<pre><code class="lang-yaml"><span class="hljs-attr">tolerations:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">"dedicated"</span>
+    <span class="hljs-attr">operator:</span> <span class="hljs-string">"Equal"</span>
+    <span class="hljs-attr">value:</span> <span class="hljs-string">"ingress"</span>
+    <span class="hljs-attr">effect:</span> <span class="hljs-string">"NoExecute"</span>
 </code></pre>
-<pre><code>vim apisix/charts/apisix-dashboard/values.yaml
-
-replicaCount: 1
-image:
-  repository: easzlab.io.local:5000/apache/apisix-dashboard
-nodeSelector:
-  nginx/ingress: ai
+<pre><code class="lang-yaml"><span class="hljs-attr">affinity:</span>
+   <span class="hljs-attr">podAntiAffinity:</span>
+      <span class="hljs-attr">requiredDuringSchedulingIgnoredDuringExecution:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">labelSelector:</span>
+            <span class="hljs-attr">matchExpressions:</span>
+              <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">app</span>
+                <span class="hljs-attr">operator:</span> <span class="hljs-string">In</span>
+                <span class="hljs-attr">values:</span>
+                  <span class="hljs-bullet">-</span> <span class="hljs-string">nginx-ingress</span>
+          <span class="hljs-attr">topologyKey:</span> <span class="hljs-string">kubernetes.io/hostname</span>
 </code></pre>
-<pre><code>vim apisix/charts/apisix-ingress-controller/values.yaml
-
-replicaCount: 1
-image:
-  repository: easzlab.io.local:5000/apache/apisix-ingress-controller
-  apisix:
-    serviceNamespace: ingress-apisix
-    adminAPIVersion: "v3"
-initContainer:
-  image: easzlab.io.local:5000/busybox
-nodeSelector:
-  nginx/ingress: ai
- 
-serviceMonitor:
-  enabled: false
-  namespace: "ingress-apisix"
-  labels:
-    release: "ai-kube-prometheus-stack"
+<pre><code class="lang-bash">vim apisix/charts/etcd/values.yaml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">image:</span>
+  <span class="hljs-attr">registry:</span> <span class="hljs-string">easzlab.io.local:5000</span>
+<span class="hljs-attr">replicaCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">nginx/ingress:</span> <span class="hljs-string">ai</span>
+<span class="hljs-attr">persistence:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span>
+</code></pre>
+<pre><code class="lang-bash">vim apisix/charts/apisix-dashboard/values.yaml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">replicaCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">image:</span>
+  <span class="hljs-attr">repository:</span> <span class="hljs-string">easzlab.io.local:5000/apache/apisix-dashboard</span>
+<span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">nginx/ingress:</span> <span class="hljs-string">ai</span>
+</code></pre>
+<pre><code class="lang-bash">vim apisix/charts/apisix-ingress-controller/values.yaml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">replicaCount:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">image:</span>
+  <span class="hljs-attr">repository:</span> <span class="hljs-string">easzlab.io.local:5000/apache/apisix-ingress-controller</span>
+<span class="hljs-attr">config:</span>
+  <span class="hljs-attr">apisix:</span>
+    <span class="hljs-attr">serviceNamespace:</span> <span class="hljs-string">ingress-apisix</span>
+    <span class="hljs-attr">adminAPIVersion:</span> <span class="hljs-string">"v3"</span>
+<span class="hljs-attr">initContainer:</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/busybox</span>
+<span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">nginx/ingress:</span> <span class="hljs-string">ai</span>
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">serviceMonitor:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">"ingress-apisix"</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">release:</span> <span class="hljs-string">"ai-kube-prometheus-stack"</span>
 </code></pre>
 <p>修改Ingress class</p>
 <pre><code class="lang-bash">vim charts/apisix-ingress-controller/values.yaml
 </code></pre>
-<pre><code>.Values.config.kubernetes.ingressClass
+<pre><code class="lang-text">.Values.config.kubernetes.ingressClass
 </code></pre>
-<pre><code> ingressClass: "apisix" -&gt;  ingressClass: "nginx"
+<pre><code class="lang-text"> ingressClass: "apisix" -&gt;  ingressClass: "nginx"
 </code></pre>
 <h3 id="4部署">4、部署</h3>
 <pre><code class="lang-bash">helm install <span class="hljs-attr">-n</span> ingress-apisix apisix .
 </code></pre>
 <h3 id="5test">5、test</h3>
-<pre><code>kubectl apply -f -&lt;&lt;EOF
+<pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> -&lt;&lt;<span class="hljs-string">EOF
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -3255,7 +3257,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: test-httpbin-svc
-  labels:
 spec:
   ports:
   - port: 80
@@ -3282,7 +3283,7 @@ spec:
             name: test-httpbin-svc
             port:
               number: 80
-EOF
+EOF</span>
 </code></pre>
 <h2 id="二ingress">二、Ingress</h2>
 <h3 id="1ingress">1、ingress</h3>
@@ -3341,84 +3342,86 @@ EOF
 <blockquote>
 <p>配置多个域名和路径</p>
 </blockquote>
-<pre><code>  - name: rule1
-    match:
-      hosts:
-      - local.example.com
-      - local01.example.com
-      paths:
-      - /*
-      - /api
-    backends:
-       - serviceName: httpbin
-             servicePort: 80
+<pre><code class="lang-yaml">  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">rule1</span>
+    <span class="hljs-attr">match:</span>
+      <span class="hljs-attr">hosts:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">local.example.com</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">local01.example.com</span>
+      <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">/*</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">/api</span>
+    <span class="hljs-attr">backends:</span>
+       <span class="hljs-bullet">-</span> <span class="hljs-attr">serviceName:</span> <span class="hljs-string">httpbin</span>
+         <span class="hljs-attr">servicePort:</span> <span class="hljs-number">80</span>
 </code></pre>
 <blockquote>
 <p>regex</p>
 </blockquote>
-<pre><code>  - name: httpserver-route
-    match:
-      hosts:
-      - local.example.com
-      paths:
-      - /api*
-    backends:
-    - serviceName: httpbin
-      servicePort: 8000
-    plugins:
-    - name: proxy-rewrite 
-      enable: true
-      config: 
-        regex_uri: ["^/api(/|$)(.*)", "/$2"]
+<pre><code class="lang-yaml">  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">httpserver-route</span>
+    <span class="hljs-attr">match:</span>
+      <span class="hljs-attr">hosts:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">local.example.com</span>
+      <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">/api*</span>
+    <span class="hljs-attr">backends:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">serviceName:</span> <span class="hljs-string">httpbin</span>
+      <span class="hljs-attr">servicePort:</span> <span class="hljs-number">8000</span>
+    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">proxy-rewrite</span> 
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">regex_uri:</span> [<span class="hljs-string">"^/api(/|$)(.*)"</span>, <span class="hljs-string">"/$2"</span>]
 </code></pre>
 <blockquote>
 <p>gzip</p>
 </blockquote>
-<pre><code>      plugins:
-        - name: gzip
-          enable: true
+<pre><code class="lang-yaml">      <span class="hljs-attr">plugins:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gzip</span>
+          <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <blockquote>
 <p>http to https</p>
 </blockquote>
-<pre><code>    plugins:
-    - name: redirect
-      enable: true
-      config: 
-        http_to_https: true
+<pre><code class="lang-yaml">    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">redirect</span>
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">http_to_https:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <blockquote>
 <p>域名跳转</p>
 </blockquote>
-<pre><code>    plugins:
-    - name: redirect
-      enable: true
-      config: 
-        uri: "https://local01.example.com$request_uri"
+<pre><code class="lang-yaml">    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">redirect</span>
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">uri:</span> <span class="hljs-string">"https://local01.example.com$request_uri"</span>
 </code></pre>
 <blockquote>
 <p>rewrite路径跳转，/api/header -&gt; /header</p>
 </blockquote>
-<pre><code>    plugins:
-    - name: redirect
-      enable: true
-      config: 
-        regex_uri: ["^/api(/|$)(.*)", "/$2"] 
+<p>redirect 插件返回 302 外部跳转：</p>
+<pre><code class="lang-yaml">    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">redirect</span>
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">regex_uri:</span> [<span class="hljs-string">"^/api(/|$)(.*)"</span>, <span class="hljs-string">"/$2"</span>] 
 </code></pre>
-<pre><code>    plugins:
-    - name: proxy-rewrite 
-      enable: true
-      config: 
-        regex_uri: ["^/api(/|$)(.*)", "/$2"] 
+<p>proxy-rewrite 插件做内部改写：</p>
+<pre><code class="lang-yaml">    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">proxy-rewrite</span> 
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">regex_uri:</span> [<span class="hljs-string">"^/api(/|$)(.*)"</span>, <span class="hljs-string">"/$2"</span>] 
 </code></pre>
 <blockquote>
 <p>/header -&gt; /api/header</p>
 </blockquote>
-<pre><code>    plugins:
-    - name: proxy-rewrite 
-      enable: true
-      config: 
-        uri: /api/$uri
+<pre><code class="lang-yaml">    <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">proxy-rewrite</span> 
+      <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">config:</span> 
+        <span class="hljs-attr">uri:</span> <span class="hljs-string">/api/$uri</span>
 </code></pre>
 <blockquote>
 <p>基于用户名和密码认证</p>
@@ -3431,8 +3434,8 @@ EOF
   <span class="hljs-attr">authParameter:</span>
     <span class="hljs-attr">basicAuth:</span>
       <span class="hljs-attr">value:</span>
-        <span class="hljs-attr">username:</span> <span class="hljs-string">admin</span>
-        <span class="hljs-attr">password:</span> <span class="hljs-string">admin</span>
+        <span class="hljs-attr">username:</span> <span class="hljs-string">demo</span>
+        <span class="hljs-attr">password:</span> <span class="hljs-string">&lt;BASIC_AUTH_PASSWORD&gt;</span>
 <span class="hljs-meta">---</span>
 <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apisix.apache.org/v2</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ApisixRoute</span>
@@ -3453,13 +3456,13 @@ EOF
       <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span> 
       <span class="hljs-attr">type:</span> <span class="hljs-string">basicAuth</span>
 </code></pre>
-<pre><code class="lang-bash">curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-uadmin</span>:admin https://local.example.com/
+<pre><code class="lang-bash">curl <span class="hljs-attr">-i</span> <span class="hljs-attr">-u</span> demo:&lt;BASIC_AUTH_PASSWORD&gt; https://local.example.com/
 </code></pre>
 <h2 id="三instance">三、instance</h2>
 <pre><code class="lang-bash">kubectl run httpbin <span class="hljs-attr">--image</span> kennethreitz/httpbin <span class="hljs-attr">--port</span> 80
 kubectl expose pod httpbin <span class="hljs-attr">--port</span> 80
 </code></pre>
-<pre><code class="lang-bash">curl <span class="hljs-attr">--location</span> <span class="hljs-attr">-H</span> <span class="hljs-string">"Host: apisix.ingress.org"</span> <span class="hljs-attr">--request</span> GET <span class="hljs-string">"http://192.168.0.127:32431/get?foo1=bar1&amp;foo2=bar2"</span>
+<pre><code class="lang-bash">curl <span class="hljs-attr">--location</span> <span class="hljs-attr">-H</span> <span class="hljs-string">"Host: apisix.ingress.org"</span> <span class="hljs-attr">--request</span> GET <span class="hljs-string">"http://&lt;GATEWAY_IP&gt;:32431/get?foo1=bar1&amp;foo2=bar2"</span>
 </code></pre>
 <p>需要两个不同路径的 Nginx 后端时，请先部署<a href="gateway_demo.html">网关测试应用</a>。下面的路由示例使用上面的 httpbin 服务。</p>
 <p>httpbin-route.yaml</p>
@@ -3489,11 +3492,12 @@ kubectl expose pod httpbin <span class="hljs-attr">--port</span> 80
 </blockquote>
 <p><a href="https://apisix.apache.org/docs/apisix/plugins/prometheus/#using-grafana-to-graph-the-metrics" target="_blank">https://apisix.apache.org/docs/apisix/plugins/prometheus/#using-grafana-to-graph-the-metrics</a></p>
 <p><a href="https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/" target="_blank">https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/</a></p>
-<pre><code>apisix_http_status
+<pre><code class="lang-text">apisix_http_status
 apisix_bandwidth
 apisix_http_requests_total
 apisix_nginx_http_current_connections
 </code></pre>
+<p>PromQL 函数与聚合详解见 <a href="../linux/prometheus.html">Prometheus</a>。</p>
 <h2 id="五annotations-and-config">五、Annotations and Config</h2>
 <p><a href="https://apisix.apache.org/zh/docs/ingress-controller/concepts/annotations/" target="_blank">https://apisix.apache.org/zh/docs/ingress-controller/concepts/annotations/</a></p>
 <p><a href="https://github.com/apache/apisix/blob/release/3.3/conf/config-default.yaml" target="_blank">https://github.com/apache/apisix/blob/release/3.3/conf/config-default.yaml</a></p>
@@ -3507,8 +3511,11 @@ apisix_nginx_http_current_connections
 <blockquote>
 <p>username/password</p>
 </blockquote>
-<pre><code>admin/admin
+<pre><code class="lang-text">admin/admin
 </code></pre>
+<blockquote>
+<p>这是 Dashboard 默认口令，生产环境必须修改。</p>
+</blockquote>
 <blockquote>
 <p>bug</p>
 <p><a href="https://github.com/apache/apisix-dashboard/issues/2791" target="_blank">https://github.com/apache/apisix-dashboard/issues/2791</a></p>
@@ -3516,7 +3523,7 @@ apisix_nginx_http_current_connections
 </blockquote>
 <h3 id="2gateway-连接信息">2、gateway 连接信息</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> NODE_PORT=$(kubectl get <span class="hljs-attr">-n</span> ingress-apisix <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.spec.ports[0].nodePort}"</span> services apisix-gateway)
-<span class="hljs-built_in">export</span> NODE_IP=$(kubectl get nodes <span class="hljs-attr">-n</span> ingress-apisix <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.items[0].status.addresses[0].address}"</span>)
+<span class="hljs-built_in">export</span> NODE_IP=$(kubectl get nodes <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.items[0].status.addresses[0].address}"</span>)
 <span class="hljs-built_in">echo</span> http://<span class="hljs-variable">$NODE_IP</span>:<span class="hljs-variable">$NODE_PORT</span>
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> NODE_PORT=$(kubectl get <span class="hljs-attr">-n</span> ingress-apisix <span class="hljs-attr">-o</span> jsonpath=<span class="hljs-string">"{.spec.ports[0].nodePort}"</span> services apisix-gateway)
@@ -3530,7 +3537,7 @@ apisix_nginx_http_current_connections
 <p>查阅 <a href="https://apisix.apache.org/docs/apisix/admin-api/" target="_blank">Admin API</a> 与 <a href="https://apisix.apache.org/zh/docs/apisix/control-api/" target="_blank">Control API</a>。下面涉及修改的示例均需提前备份，并确认测试 ID 未被占用。全局规则会影响整个网关。</p>
 <h3 id="5gzip-与-http2">5、gzip 与 HTTP/2</h3>
 <h4 id="gzip">gzip</h4>
-<pre><code>_meta:
+<pre><code class="lang-text">_meta:
   disable: false
 buffers.number: 32
 buffers.size: 4096
@@ -3606,25 +3613,25 @@ Content-Encoding: gzip</p>
 <blockquote>
 <p>config.yaml</p>
 </blockquote>
-<pre><code>apisix:
-  enable_http2: true
+<pre><code class="lang-yaml"><span class="hljs-attr">apisix:</span>
+  <span class="hljs-attr">enable_http2:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="6header">6、header</h3>
-<pre><code>k8s.apisix.apache.org/response-rewrite-add-header: "testkey1:testval1,testkey2:testval2"
+<pre><code class="lang-yaml"><span class="hljs-attr">k8s.apisix.apache.org/response-rewrite-add-header:</span> <span class="hljs-string">"testkey1:testval1,testkey2:testval2"</span>
 </code></pre>
-<pre><code>k8s.apisix.apache.org/response-rewrite-set-header: "testkey1:testval1,testkey2:testval2"
+<pre><code class="lang-yaml"><span class="hljs-attr">k8s.apisix.apache.org/response-rewrite-set-header:</span> <span class="hljs-string">"testkey1:testval1,testkey2:testval2"</span>
 </code></pre>
-<pre><code>k8s.apisix.apache.org/response-rewrite-remove-header: "testkey1,testkey2"
+<pre><code class="lang-yaml"><span class="hljs-attr">k8s.apisix.apache.org/response-rewrite-remove-header:</span> <span class="hljs-string">"testkey1,testkey2"</span>
 </code></pre>
 <h3 id="7upstream-timeout">7、upstream timeout</h3>
-<pre><code>  annotations:
-    k8s.apisix.apache.org/upstream-read-timeout.: "5s"
-    k8s.apisix.apache.org/upstream-connect-timeout: "10s"
-    k8s.apisix.apache.org/upstream-send-timeout: "10s"
+<pre><code class="lang-yaml">  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">k8s.apisix.apache.org/upstream-read-timeout:</span> <span class="hljs-string">"5s"</span>
+    <span class="hljs-attr">k8s.apisix.apache.org/upstream-connect-timeout:</span> <span class="hljs-string">"10s"</span>
+    <span class="hljs-attr">k8s.apisix.apache.org/upstream-send-timeout:</span> <span class="hljs-string">"10s"</span>
 </code></pre>
 <h3 id="8http-to-https">8、http-to-https</h3>
-<pre><code>  annotations:
-    k8s.apisix.apache.org/http-to-https: "true"
+<pre><code class="lang-yaml">  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">k8s.apisix.apache.org/http-to-https:</span> <span class="hljs-string">"true"</span>
 </code></pre>
 <h3 id="9use-regex">9、use-regex</h3>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
@@ -3696,8 +3703,7 @@ apisix_admin <span class="hljs-string">"routes/<span class="hljs-variable">$ROUT
     response = <span class="hljs-keyword">await</span> websocket.<span class="hljs-title function_ invoke__">recv</span>()
     <span class="hljs-built_in">print</span>(<span class="hljs-string">f"Received: <span class="hljs-subst">{response}</span>"</span>)
 
-<span class="hljs-comment"># asyncio.run(main()) # python3</span>
-asyncio.<span class="hljs-title function_ invoke__">get_event_loop</span>().<span class="hljs-title function_ invoke__">run_until_complete</span>(main())
+asyncio.<span class="hljs-title function_ invoke__">run</span>(main())
 </code></pre>
 <blockquote>
 <p>server</p>
@@ -3705,18 +3711,18 @@ asyncio.<span class="hljs-title function_ invoke__">get_event_loop</span>().<spa
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> asyncio
 <span class="hljs-keyword">import</span> websockets
 
-<span class="hljs-comment"># 连接处理器</span>
-<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">echo</span>(<span class="hljs-params">websocket, path</span>):
+<span class="hljs-comment"># 连接处理器（websockets 11+ 只接收 websocket 一个参数，旧版为 (websocket, path)）</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">echo</span>(<span class="hljs-params">websocket</span>):
     <span class="hljs-keyword">async</span> <span class="hljs-keyword">for</span> message <span class="hljs-keyword">in</span> websocket:
         <span class="hljs-built_in">print</span>(message)
         <span class="hljs-keyword">await</span> websocket.<span class="hljs-title function_ invoke__">send</span>(message)
 
-<span class="hljs-comment"># 启动服务器</span>
-start_server = websockets.<span class="hljs-title function_ invoke__">serve</span>(echo, <span class="hljs-string">"0.0.0.0"</span>, <span class="hljs-number">8765</span>)
+<span class="hljs-comment"># 启动服务器并永久运行</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">def</span> <span class="hljs-title function_">main</span>():
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> websockets.<span class="hljs-title function_ invoke__">serve</span>(echo, <span class="hljs-string">"0.0.0.0"</span>, <span class="hljs-number">8765</span>):
+        <span class="hljs-keyword">await</span> asyncio.<span class="hljs-title function_ invoke__">Future</span>()
 
-<span class="hljs-comment"># 创建一个事件循环并运行服务器</span>
-asyncio.<span class="hljs-title function_ invoke__">get_event_loop</span>().<span class="hljs-title function_ invoke__">run_until_complete</span>(start_server)
-asyncio.<span class="hljs-title function_ invoke__">get_event_loop</span>().<span class="hljs-title function_ invoke__">run_forever</span>()
+asyncio.<span class="hljs-title function_ invoke__">run</span>(main())
 </code></pre>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> python:<span class="hljs-number">3.12</span>.<span class="hljs-number">4</span>-alpine3.<span class="hljs-number">20</span>
 
@@ -3732,7 +3738,7 @@ kubectl expose pod websocket <span class="hljs-attr">--port</span> 8765
 <blockquote>
 <p>postman</p>
 </blockquote>
-<pre><code>ws://apisix.ingress.org:30962/ws
+<pre><code class="lang-text">ws://apisix.ingress.org:30962/ws
 </code></pre>
 <h3 id="11customize-nginx-configuration">11、Customize Nginx configuration</h3>
 <p><a href="https://github.com/apache/apisix/blob/master/docs/zh/latest/customize-nginx-configuration.md" target="_blank">https://github.com/apache/apisix/blob/master/docs/zh/latest/customize-nginx-configuration.md</a></p>
@@ -3818,7 +3824,7 @@ kubectl get cm <span class="hljs-attr">-n</span> ingress-apisix apisix-configmap
                 </a>
                 
                 
-                <a href="apisix_tuning.html" class="navigation navigation-next " aria-label="Next page: APISIX 限速、压测与调优">
+                <a href="apisix_tuning.html" class="navigation navigation-next " aria-label="Next page: APISIX 限速、压测与 Nginx 调优">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3827,7 +3833,7 @@ kubectl get cm <span class="hljs-attr">-n</span> ingress-apisix apisix-configmap
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"APISIX 安装与路由验证","level":"1.15.2","depth":2,"next":{"title":"APISIX 限速、压测与调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"previous":{"title":"网关测试应用","level":"1.15.1","depth":2,"path":"notes/docker/gateway_demo.md","ref":"notes/docker/gateway_demo.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/apisix.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"APISIX 安装与路由验证","level":"1.15.2","depth":2,"next":{"title":"APISIX 限速、压测与 Nginx 调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"previous":{"title":"网关测试应用","level":"1.15.1","depth":2,"path":"notes/docker/gateway_demo.md","ref":"notes/docker/gateway_demo.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/apisix.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3850,8 +3856,8 @@ kubectl get cm <span class="hljs-attr">-n</span> ingress-apisix apisix-configmap
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,7 +3075,7 @@
 <p>先用 <code>INFO replication</code> 区分主从角色并查看复制链路，再用 <code>INFO memory</code> 观察内存占用。出现超时或读到旧数据时，分别核对连接目标与复制偏移量。</p>
 <h2 id="一高可用部署">一、高可用部署</h2>
 <p><a href="https://github.com/hlyani/redis-stack-sentinel" target="_blank">redis-stack-sentinel</a></p>
-<pre><code>SENTINEL get-master-addr-by-name mymaster
+<pre><code class="lang-text">SENTINEL get-master-addr-by-name mymaster
 SENTINEL masters
 SENTINEL replicas mymaster
 SENTINEL FAILOVER mymaster
@@ -3083,35 +3083,36 @@ SENTINEL slaves mymaster
 INFO SENTINEL
 ACL LIST
 </code></pre>
+<p><code>SENTINEL slaves</code> 是 <code>SENTINEL replicas</code> 的旧别名，新部署用 replicas。</p>
 <p>普通认证 √</p>
-<pre><code># redis
-requirepass qwe
-masterauth qwe
+<pre><code class="lang-text"># redis
+requirepass &lt;密码&gt;
+masterauth &lt;密码&gt;
 
 # sentinel
 sentinel auth-user mymaster default
-sentinel auth-pass mymaster qwe
+sentinel auth-pass mymaster &lt;密码&gt;
 </code></pre>
 <p><del>acl 认证</del> × 未验证通过</p>
-<pre><code># redis
+<pre><code class="lang-text"># redis
 user sentinel on &gt;{{ .Values.auth.password }} +client +subscribe +publish +ping +info +multi +slaveof +config +exec
 
 # sentinel
 sentinel auth-user mymaster sentinel
-sentinel auth-pass mymaster qwe
+sentinel auth-pass mymaster &lt;密码&gt;
 </code></pre>
 <h2 id="二基础使用">二、基础使用</h2>
 <p>连接</p>
-<pre><code>redis-cli -h 127.0.0.1 -p 6379 --user redis -a infini_rag_flow_helm ping
+<pre><code class="lang-bash">redis-cli <span class="hljs-attr">-h</span> 127.0.0.1 <span class="hljs-attr">-p</span> 6379 <span class="hljs-attr">--user</span> redis <span class="hljs-attr">-a</span> <span class="hljs-string">'&lt;密码&gt;'</span> ping
 </code></pre>
-<pre><code>REDISCLI_AUTH=qwe redis-cli --user default -p 6379 ping
+<pre><code class="lang-bash">REDISCLI_AUTH=<span class="hljs-string">'&lt;密码&gt;'</span> redis-cli <span class="hljs-attr">--user</span> default <span class="hljs-attr">-p</span> 6379 ping
 </code></pre>
-<pre><code>redis-cli
-127.0.0.1:6379&gt; auth infini_rag_flow_helm
+<pre><code class="lang-text">redis-cli
+127.0.0.1:6379&gt; auth &lt;密码&gt;
 OK
 </code></pre>
 <p>键值操作</p>
-<pre><code>SET key "hello"   # 设置 key
+<pre><code class="lang-text">SET key "hello"   # 设置 key
 GET key           # 获取 key
 DEL key           # 删除 key
 EXPIRE key 10     # 设置 key 10 秒后过期
@@ -3124,7 +3125,7 @@ EXPIRE key 10     # 设置 key 10 秒后过期
 <p><code>hash</code>    → 代表是哈希表（可用 <code>HGETALL</code> 获取）。</p>
 <p><code>zset</code>    → 代表是有序集合（可用 <code>ZRANGE</code> 获取）。</p>
 </blockquote>
-<pre><code>ZRANGE task_consumer_0 0 -1  # zset
+<pre><code class="lang-text">ZRANGE task_consumer_0 0 -1  # zset
 LRANGE task_consumer_0 0 -1  # list
 SMEMBERS task_consumer_0     # set
 HGETALL task_consumer_0      # hash
@@ -3202,8 +3203,8 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 <td>查找符合模式的 key（不建议用于生产环境）</td>
 </tr>
 <tr>
-<td>keys *</td>
-<td></td>
+<td><code>keys *</code></td>
+<td>列出所有 key（生产环境危险，会阻塞）</td>
 </tr>
 <tr>
 <td><code>exists &lt;key&gt;</code></td>
@@ -3250,7 +3251,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 <td>显示 Redis 的所有运行信息</td>
 </tr>
 <tr>
-<td>Info memory</td>
+<td><code>info memory</code></td>
 <td>显示 Redis 内存使用详情</td>
 </tr>
 <tr>
@@ -3286,11 +3287,11 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 <td>使用 redis-cli 操作第 1 个数据库</td>
 </tr>
 <tr>
-<td>FT._LIST</td>
-<td>查看索引</td>
+<td><code>FT._LIST</code></td>
+<td>查看索引（需 RediSearch 模块）</td>
 </tr>
 <tr>
-<td>FT.INFO checkpoints</td>
+<td><code>FT.INFO checkpoints</code></td>
 <td>可查看每个索引的详细结构与配置</td>
 </tr>
 </tbody></table>
@@ -3542,6 +3543,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 </tr>
 </tbody></table>
 <h3 id="9redisjson">9.RedisJSON</h3>
+<p>RedisJSON 与 RediSearch（FT.*）命令需要 Redis Stack 或单独加载对应模块。</p>
 <h4 id="基础操作">基础操作</h4>
 <table>
 <thead>
@@ -3616,7 +3618,7 @@ XREAD BLOCK 0 STREAMS rag_flow_svr_queue $ # 持续监听新消息
 <blockquote>
 <p>$ 表示根节点</p>
 </blockquote>
-<pre><code># 设置一个 JSON 对象
+<pre><code class="lang-text"># 设置一个 JSON 对象
 JSON.SET user:1 $ '{"name": "Alice", "age": 30, "tags": ["dev", "redis"]}'
 
 # 获取整个对象
@@ -3632,7 +3634,7 @@ JSON.ARRAPPEND user:1 $.tags '"admin"'
 JSON.DEL user:1 $.age
 </code></pre>
 <h2 id="四其他">四、其他</h2>
-<pre><code># 直接搜索 checkpoints 索引中 @thread_id 为 1943868169984831490 的文档，返回全部字段和匹配结果。
+<pre><code class="lang-text"># 直接搜索 checkpoints 索引中 @thread_id 为 1943868169984831490 的文档，返回全部字段和匹配结果。
 FT.SEARCH checkpoints "@thread_id:{1943868169984831490}"
 # 执行搜索但不返回任何文档，只返回匹配的文档数量
 FT.SEARCH checkpoints "@thread_id:{1943840008152707073}" LIMIT 0 0
@@ -3648,20 +3650,20 @@ r = redis.<span class="hljs-title function_ invoke__">Redis</span>(host=<span cl
 query = <span class="hljs-string">'@thread_id:{1943868169984831490}'</span>
 result = r.<span class="hljs-title function_ invoke__">execute_command</span>(<span class="hljs-string">'FT.SEARCH'</span>, <span class="hljs-string">'checkpoints'</span>, query)
 </code></pre>
-<pre><code># 模糊查询 json key 所占用内存和每个key 占用内存
-redis-cli --scan --pattern "checkpoint:*" | while read key; do
-  redis-cli MEMORY USAGE "$key"
-done | awk '
+<pre><code class="lang-bash"><span class="hljs-comment"># 模糊查询 json key 所占用内存和每个key 占用内存</span>
+redis-cli <span class="hljs-attr">--scan</span> <span class="hljs-attr">--pattern</span> <span class="hljs-string">"checkpoint:*"</span> | <span class="hljs-keyword">while</span> <span class="hljs-built_in">read</span> key; <span class="hljs-keyword">do</span>
+  redis-cli MEMORY USAGE <span class="hljs-string">"<span class="hljs-variable">$key</span>"</span>
+<span class="hljs-keyword">done</span> | awk <span class="hljs-string">'
   {sum += $1; count += 1}
   END {
     printf "Total Keys: %d\n", count;
     printf "Total Memory: %.2f MB\n", sum / 1024 / 1024;
     printf "Average per Key: %.2f KB\n", sum / count / 1024;
-  }'
+  }'</span>
 </code></pre>
 <h2 id="五优化">五、优化</h2>
 <p><a href="https://github.com/redis/redis/blob/7.4.4/redis.conf" target="_blank">redis配置</a></p>
-<pre><code># Redis 监听端口
+<pre><code class="lang-text"># Redis 监听端口
 port 6379
 
 dir /tmp
@@ -3672,6 +3674,8 @@ bind 0.0.0.0
 # 启用 AOF 持久化机制（适合数据安全性要求高的业务）
 appendonly yes
 
+# appendfsync no 由操作系统决定刷盘，性能最好但宕机可能丢较多数据；
+# 数据安全要求高应使用 everysec（折中）或 always（最安全、最慢）
 appendfsync no
 no-appendfsync-on-rewrite yes
 
@@ -3693,7 +3697,7 @@ protected-mode no
 # 限制 Redis 最大内存，防止系统 OOM（单位可为 kb, mb, gb）
 maxmemory 8gb
 
-# 内存淘汰策略：从所有键中优先淘汰最少使用的键（LRU）
+# 内存淘汰策略：从所有键中优先淘汰最近最少使用的键（LRU；LFU 才是按使用频率）
 maxmemory-policy allkeys-lru
 
 # 启用主动碎片整理（默认关闭，建议开启以优化长期运行性能）
@@ -3733,9 +3737,6 @@ user readonly on &gt;readonlyPass +@read -@write ~*
 user writer on &gt;writerPass +@write -@read ~*
 
 
-# 主节点设置访问密码
-requirepass yourStrongPasswordHere
-
 # 从节点设置 masterauth，用于向主节点认证
 masterauth yourStrongPasswordHere
 
@@ -3744,10 +3745,13 @@ masterauth yourStrongPasswordHere
 replicaof redis-0.redis-headless 6379
 </code></pre>
 <blockquote>
+<p>注意：<code>requirepass</code> 与 ACL 中 default 用户的密码设置的是同一个密码，两处要保持一致。</p>
+</blockquote>
+<blockquote>
 <p>ACL SETUSER default on &gt;yourStrongPassword allcommands allkeys</p>
 </blockquote>
 <p><a href="https://github.com/redis/redis/blob/7.4.4/sentinel.conf" target="_blank">sentinel配置</a></p>
-<pre><code>port 26379
+<pre><code class="lang-text">port 26379
 dir /tmp
 
 # Sentinel 监控主节点（mymaster 是主集群名称）
@@ -3757,16 +3761,16 @@ sentinel monitor mymaster redis-0.redis-headless 6379 2
 # 设置用于连接主/从 Redis 的密码
 sentinel auth-pass mymaster {{ .Values.redis.password }}
 
-# 判断主节点“故障”需要 5 秒没有回应
+# 判断主节点“主观下线”需要 6 秒没有回应
 sentinel down-after-milliseconds mymaster 6000
 
-# 故障转移最多等待 10 秒
+# 故障转移超时 10 秒（示例值偏小，默认 180000 毫秒）
 sentinel failover-timeout mymaster 10000
 
 # 故障转移时最多同时对几个从节点同步新主节点数据
 sentinel parallel-syncs mymaster 1
 
-# 防止错误选主（主从未完全同步前不选）
+# 禁止运行时通过 SENTINEL SET 修改通知脚本/客户端重配置脚本
 sentinel deny-scripts-reconfig yes
 
 # 控制 Redis 实例在 无密码保护时是否限制访问。
@@ -3777,21 +3781,21 @@ sentinel resolve-hostnames yes
 </code></pre>
 <h2 id="六测试">六、测试</h2>
 <h3 id="1功能测试">1.功能测试</h3>
-<pre><code>redis-cli ping               # 应该返回 PONG
-redis-cli set test_key 123   # 设置一个 key
-redis-cli get test_key       # 应该返回 123
+<pre><code class="lang-bash">redis-cli ping               <span class="hljs-comment"># 应该返回 PONG</span>
+redis-cli <span class="hljs-built_in">set</span> test_key 123   <span class="hljs-comment"># 设置一个 key</span>
+redis-cli get test_key       <span class="hljs-comment"># 应该返回 123</span>
 </code></pre>
-<pre><code>redis-cli --raw JSON.SET doc $ '{"name":"Alice","age":30}'
-redis-cli --raw JSON.GET doc
-redis-cli --raw JSON.DEL doc
+<pre><code class="lang-bash">redis-cli <span class="hljs-attr">--raw</span> JSON.SET doc $ <span class="hljs-string">'{"name":"Alice","age":30}'</span>
+redis-cli <span class="hljs-attr">--raw</span> JSON.GET doc
+redis-cli <span class="hljs-attr">--raw</span> JSON.DEL doc
 </code></pre>
 <p>或使用 <code>redisinsight</code> 工具图形化查看 JSON 结构。</p>
 <h3 id="2性能测试">2.性能测试</h3>
-<pre><code># 默认测试100000次请求，50并发，GET/SET
-redis-benchmark -h &lt;host&gt; -p &lt;port&gt; -c 50 -n 100000
+<pre><code class="lang-bash"><span class="hljs-comment"># 默认测试100000次请求，50并发，GET/SET</span>
+redis-benchmark <span class="hljs-attr">-h</span> <span class="hljs-string">'&lt;host&gt;'</span> <span class="hljs-attr">-p</span> <span class="hljs-string">'&lt;port&gt;'</span> <span class="hljs-attr">-c</span> 50 <span class="hljs-attr">-n</span> 100000
 
-# 示例：测试 JSON 设置
-redis-benchmark -t set,get -n 10000 -d 256
+<span class="hljs-comment"># 示例：测试 JSON 设置</span>
+redis-benchmark <span class="hljs-attr">-t</span> <span class="hljs-built_in">set</span>,get <span class="hljs-attr">-n</span> 10000 <span class="hljs-attr">-d</span> 256
 </code></pre>
 <table>
 <thead>
@@ -3826,16 +3830,16 @@ redis-benchmark -t set,get -n 10000 -d 256
 </tr>
 </tbody></table>
 <h3 id="3高可用测试">3.高可用测试</h3>
-<pre><code># 人为停掉 master 容器/进程
+<pre><code class="lang-bash"><span class="hljs-comment"># 人为停掉 master 容器/进程</span>
 docker stop redis-master
 
-# Sentinel 日志应该有主从切换
+<span class="hljs-comment"># Sentinel 日志应该有主从切换</span>
 kubectl logs redis-sentinel-0
 
-# 验证新的 master 是否生效
-redis-cli -p 26379 sentinel get-master-addr-by-name mymaster
+<span class="hljs-comment"># 验证新的 master 是否生效</span>
+redis-cli <span class="hljs-attr">-p</span> 26379 sentinel get-master-addr-by-name mymaster
 
-redis-cli -p 26379 sentinel masters
+redis-cli <span class="hljs-attr">-p</span> 26379 sentinel masters
 </code></pre>
 <h3 id="4内存稳定性模块压力测试">4.内存/稳定性/模块压力测试</h3>
 <p><a href="https://github.com/RedisLabs/memtier_benchmark" target="_blank">memtier_benchmark</a>：支持更复杂的数据模型、JSON 结构、TLS 等</p>
@@ -3849,52 +3853,48 @@ r.<span class="hljs-title function_ invoke__">set</span>(<span class="hljs-strin
 <span class="hljs-built_in">print</span>(r.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-string">"username"</span>))  <span class="hljs-comment"># Alice</span>
 </code></pre>
 <p>redis事务</p>
-<pre><code>MULTI
-SET key "value"
-INCR counter
-EXEC
-</code></pre>
-<pre><code>MULTI         # 开启事务
+<pre><code class="lang-text">MULTI         # 开启事务
 SET key1 "A"  # 设置 key1=A
 SET key2 "B"  # 设置 key2=B
 INCR counter  # 递增 counter
 EXEC          # 执行事务
 </code></pre>
 <p>redis发布/订阅(Pub/Sub)</p>
-<pre><code>PUBLISH mychannel "Hello, World!"
+<pre><code class="lang-text">PUBLISH mychannel "Hello, World!"
 SUBSCRIBE mychannel
 </code></pre>
 <p>redis分布式锁</p>
-<pre><code>SET mylock "locked" EX 10 NX  # 10 秒自动过期
+<pre><code class="lang-text">SET mylock "locked" EX 10 NX  # 10 秒自动过期
 </code></pre>
-<pre><code>lock = r.set("mylock", "1", ex=10, nx=True)
-if lock:
-    print("获取锁成功")
-else:
-    print("锁已被占用")
+<pre><code class="lang-python">lock = r.<span class="hljs-title function_ invoke__">set</span>(<span class="hljs-string">"mylock"</span>, <span class="hljs-string">"1"</span>, ex=<span class="hljs-number">10</span>, nx=<span class="hljs-literal">True</span>)
+<span class="hljs-keyword">if</span> lock:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"获取锁成功"</span>)
+<span class="hljs-keyword">else</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"锁已被占用"</span>)
 </code></pre>
 <p>哨兵连接</p>
-<pre><code>redis:
-  enable: true
-  host: 127.0.0.1
-  sentinel:
-    - redis-sentinel-0.redis-sentinel-headless.default.svc.cluster.local
-    - redis-sentinel-1.redis-sentinel-headless.default.svc.cluster.local
-    - redis-sentinel-2.redis-sentinel-headless.default.svc.cluster.local
-  port: 26379
-  db: 0
-  masterSet: mymaster
-  max_connections: 1000
-  default_ttl: 60
-  socket_timeout: 3
-  socket_keepalive: true
-  health_check_interval: 30
-  refresh_on_read: true
-  retry_on_timeout: true
-
-
-sentinels = [
-    (host, port) for host in sentinel
+<p>应用配置（YAML）：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">redis:</span>
+  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">host:</span> <span class="hljs-number">127.0</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span>
+  <span class="hljs-attr">sentinel:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">redis-sentinel-0.redis-sentinel-headless.default.svc.cluster.local</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">redis-sentinel-1.redis-sentinel-headless.default.svc.cluster.local</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">redis-sentinel-2.redis-sentinel-headless.default.svc.cluster.local</span>
+  <span class="hljs-attr">port:</span> <span class="hljs-number">26379</span>
+  <span class="hljs-attr">db:</span> <span class="hljs-number">0</span>
+  <span class="hljs-attr">masterSet:</span> <span class="hljs-string">mymaster</span>
+  <span class="hljs-attr">max_connections:</span> <span class="hljs-number">1000</span>
+  <span class="hljs-attr">default_ttl:</span> <span class="hljs-number">60</span>
+  <span class="hljs-attr">socket_timeout:</span> <span class="hljs-number">3</span>
+  <span class="hljs-attr">socket_keepalive:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">health_check_interval:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">refresh_on_read:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">retry_on_timeout:</span> <span class="hljs-literal">true</span>
+</code></pre>
+<p>客户端代码片段（变量来自上面的配置；<code>await</code> 写法需使用 <code>redis.asyncio</code> 的 Sentinel，同步版去掉 await）：</p>
+<pre><code class="lang-python">sentinels = [
+    (host, port) <span class="hljs-keyword">for</span> host <span class="hljs-keyword">in</span> <span class="hljs-built_in">sentinel</span>
 ]
 sentinel_client = Sentinel(
     sentinels,
@@ -3902,8 +3902,8 @@ sentinel_client = Sentinel(
     retry_on_timeout=retry_on_timeout,
     health_check_interval=health_check_interval
 )
-redis_client = sentinel_client.master_for(master)
-response = await redis_client.ping()
+redis_client = sentinel_client.<span class="hljs-title function_ invoke__">master_for</span>(master)
+response = <span class="hljs-keyword">await</span> redis_client.<span class="hljs-title function_ invoke__">ping</span>()
 </code></pre>
 <h2 id="八实例化redis">八、实例化redis</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">__open__</span>(<span class="hljs-params">self</span>):
@@ -4024,7 +4024,7 @@ response = await redis_client.ping()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"next":{"title":"MySQL 部署与连接配置","level":"1.16.5","depth":2,"path":"notes/linux/mysql.md","ref":"notes/linux/mysql.md","articles":[]},"previous":{"title":"etcd 集群搭建与管理","level":"1.16.3","depth":2,"path":"notes/linux/etcd.md","ref":"notes/linux/etcd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/redis.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"next":{"title":"MySQL 部署与连接配置","level":"1.16.5","depth":2,"path":"notes/linux/mysql.md","ref":"notes/linux/mysql.md","articles":[]},"previous":{"title":"etcd 集群搭建与管理","level":"1.16.3","depth":2,"path":"notes/linux/etcd.md","ref":"notes/linux/etcd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/redis.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4047,8 +4047,8 @@ response = await redis_client.ping()
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

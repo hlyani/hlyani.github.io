@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,91 +3072,93 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="linux-网卡与路由配置">Linux 网卡与路由配置</h1>
-<p>修改地址前用 <code>ip -br addr</code>、<code>ip route</code> 和 <code>ip route get 目标地址</code> 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。</p>
+<p>修改地址前用 <code>ip -br addr</code>、<code>ip route</code> 和 <code>ip route get 目标地址</code> 记录当前链路与回程路由。先确认接口由 Netplan、NetworkManager 还是传统脚本管理，避免多套配置相互覆盖。网桥与绑定的完整示例见 <a href="net_bridge.html">Linux 网桥配置</a>、<a href="nic_bond.html">网卡绑定与链路聚合</a>。</p>
 <h2 id="一netplan">一、netplan</h2>
-<pre><code>vim /etc/netplan/01-netcfg.yaml 
-
-network:
-  ethernets:
-    enp1s0:
-      dhcp4: no
-      addresses: [192.168.0.84/24]
-      nameservers:
-        addresses: [8.8.8.8]
-      routes:
-      - to: default
-        via: 192.168.0.1
+<p><code>vim /etc/netplan/01-netcfg.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-attr">network:</span>
+  <span class="hljs-attr">ethernets:</span>
+    <span class="hljs-attr">enp1s0:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">addresses:</span> [<span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.84</span><span class="hljs-string">/24</span>]
+      <span class="hljs-attr">nameservers:</span>
+        <span class="hljs-attr">addresses:</span> [<span class="hljs-number">8.8</span><span class="hljs-number">.8</span><span class="hljs-number">.8</span>]
+      <span class="hljs-attr">routes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">to:</span> <span class="hljs-string">default</span>
+        <span class="hljs-attr">via:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span>
 </code></pre>
-<pre><code>netplan try
+<pre><code class="lang-bash">netplan try
 netplan apply
-netplan --debug apply
-netplan -d apply
+netplan <span class="hljs-attr">--debug</span> apply
 networkctl status
 </code></pre>
-<pre><code>network:
-    version: 2
-    renderer: networkd
-#    renderer: NetworkManager
-    ethernets:
-        enp0s3:
-            dhcp4: no
-    #        dhcp6: no
-        enp4s0:
-            dhcp4: true
+<p>指定渲染器：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">network:</span>
+    <span class="hljs-attr">version:</span> <span class="hljs-number">2</span>
+    <span class="hljs-attr">renderer:</span> <span class="hljs-string">networkd</span>
+<span class="hljs-comment">#    renderer: NetworkManager</span>
+    <span class="hljs-attr">ethernets:</span>
+        <span class="hljs-attr">enp0s3:</span>
+            <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+    <span class="hljs-comment">#        dhcp6: no</span>
+        <span class="hljs-attr">enp4s0:</span>
+            <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">true</span>
 </code></pre>
-<pre><code>bonds:
-    bond0:
-        dhcp4: yes
-        interfaces:
-            - enp3s0
-            - enp4s0
-        parameters:
-            mode: active-backup
-            primary: enp3s0
+<p>绑定（完整示例见 <a href="nic_bond.html">nic_bond</a>）：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">bonds:</span>
+    <span class="hljs-attr">bond0:</span>
+        <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">yes</span>
+        <span class="hljs-attr">interfaces:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">enp3s0</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">enp4s0</span>
+        <span class="hljs-attr">parameters:</span>
+            <span class="hljs-attr">mode:</span> <span class="hljs-string">active-backup</span>
+            <span class="hljs-attr">primary:</span> <span class="hljs-string">enp3s0</span>
 </code></pre>
-<pre><code>bridges:
-    br0:
-        dhcp4: yes
-        interfaces:
-            - enp3s0         
+<p>网桥（完整示例见 <a href="net_bridge.html">net_bridge</a>）：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">bridges:</span>
+    <span class="hljs-attr">br0:</span>
+        <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">yes</span>
+        <span class="hljs-attr">interfaces:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-string">enp3s0</span>
 </code></pre>
-<pre><code>vlans:
-    vdev:
-        id: 101
-        link: net1
-        addresses:
-            - 10.0.1.10/24
-    vprod:
-        id: 102
-        link: net2
-        addresses:
-            - 10.0.2.10/24
-    vtest:
-        id: 103
-        link: net3
-        addresses:
-            - 10.0.3.10/24
-    vmgmt:
-        id: 104
-        link: net4
-        addresses:
-            - 10.0.4.10/24
+<p>VLAN：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">vlans:</span>
+    <span class="hljs-attr">vdev:</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-number">101</span>
+        <span class="hljs-attr">link:</span> <span class="hljs-string">net1</span>
+        <span class="hljs-attr">addresses:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-number">10.0</span><span class="hljs-number">.1</span><span class="hljs-number">.10</span><span class="hljs-string">/24</span>
+    <span class="hljs-attr">vprod:</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-number">102</span>
+        <span class="hljs-attr">link:</span> <span class="hljs-string">net2</span>
+        <span class="hljs-attr">addresses:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-number">10.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span><span class="hljs-string">/24</span>
+    <span class="hljs-attr">vtest:</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-number">103</span>
+        <span class="hljs-attr">link:</span> <span class="hljs-string">net3</span>
+        <span class="hljs-attr">addresses:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-number">10.0</span><span class="hljs-number">.3</span><span class="hljs-number">.10</span><span class="hljs-string">/24</span>
+    <span class="hljs-attr">vmgmt:</span>
+        <span class="hljs-attr">id:</span> <span class="hljs-number">104</span>
+        <span class="hljs-attr">link:</span> <span class="hljs-string">net4</span>
+        <span class="hljs-attr">addresses:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-number">10.0</span><span class="hljs-number">.4</span><span class="hljs-number">.10</span><span class="hljs-string">/24</span>
 </code></pre>
 <h2 id="二network">二、network</h2>
-<pre><code>vim /etc/network/interfaces
-
-auto enp10s0
+<p>Debian/Ubuntu 传统 interfaces（dns-nameservers 多个地址用空格分隔）：</p>
+<p><code>vim /etc/network/interfaces</code></p>
+<pre><code class="lang-text">auto enp10s0
 iface enp10s0 inet static
 address 192.168.1.162
 netmask 255.255.255.0
 gateway 192.168.1.100
-dns-nameservers 1.0.0.1,1.1.1.1
-
-systemctl restart networking
+dns-nameservers 1.0.0.1 1.1.1.1
 </code></pre>
-<pre><code>vim /etc/sysconfig/network-scripts/ifcfg-ens33
-
-TYPE=Ethernet
+<pre><code class="lang-bash">systemctl restart networking
+</code></pre>
+<p>RHEL/CentOS network-scripts：</p>
+<p><code>vim /etc/sysconfig/network-scripts/ifcfg-ens33</code></p>
+<pre><code class="lang-text">TYPE=Ethernet
 PROXY_METHOD=none
 BROWSER_ONLY=no
 BOOTPROTO=static
@@ -3174,16 +3176,15 @@ IPADDR=192.168.1.22
 NETMASK=255.255.255.0
 GATEWAY=192.168.1.1
 DNS1=114.114.114.114
-
-systemctl restart network
+</code></pre>
+<pre><code class="lang-bash">systemctl restart network
 </code></pre>
 <h2 id="三networkmanager">三、NetworkManager</h2>
-<pre><code>nmcli
+<pre><code class="lang-bash">nmcli
 nmtui
 </code></pre>
-<pre><code class="lang-ini">cat /etc/NetworkManager/system-connections/eth1
-
-<span class="hljs-section">[connection]</span>
+<p><code>cat /etc/NetworkManager/system-connections/eth1</code>（旧版无扩展名，新版文件名为 <code>eth1.nmconnection</code>）</p>
+<pre><code class="lang-ini"><span class="hljs-section">[connection]</span>
 <span class="hljs-attr">id</span>=eth1
 <span class="hljs-attr">uuid</span>=<span class="hljs-number">31</span>b84fda-dc81-<span class="hljs-number">4871</span>-a5e3-da34a74d8cc3
 <span class="hljs-attr">type</span>=ethernet
@@ -3213,27 +3214,27 @@ nmtui
 .link 文件，当网络设备出现时，udev 将查找第一个匹配的.link文件</p>
 </blockquote>
 <blockquote>
-<p>[Match] 
+<p>[Match]
 Host= 主机名
 Virtualization= 检查是否运行于虚拟机中</p>
-<p>[NetDev] 
+<p>[NetDev]
 Name= 接口名称。必须提供
 Kind= 例如：bridge, bond, vlan, veth, sit，等等。必须提供</p>
 </blockquote>
-<pre><code class="lang-ini">cat 100-bind.network
-<span class="hljs-section">[Match]</span>
+<p><code>100-bind.network</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">Name</span>=eth0
 
 <span class="hljs-section">[Network]</span>
 <span class="hljs-attr">Bridge</span>=br0
-
-cat 100-br0.netdev
-<span class="hljs-section">[NetDev]</span>
+</code></pre>
+<p><code>100-br0.netdev</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[NetDev]</span>
 <span class="hljs-attr">Name</span>=br0
 <span class="hljs-attr">Kind</span>=bridge
-
-cat 100-br0.network
-<span class="hljs-section">[Match]</span>
+</code></pre>
+<p><code>100-br0.network</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">Name</span>=br0
 
 <span class="hljs-section">[Network]</span>
@@ -3241,27 +3242,27 @@ cat 100-br0.network
 <span class="hljs-attr">Gateway</span>=192.168.0.1
 <span class="hljs-attr">DNS</span>=114.114.114.114
 </code></pre>
-<pre><code class="lang-ini">/etc/systemd/network/MyDhcp.network
-<span class="hljs-section">[DHCPv4]</span>
-<span class="hljs-attr">UseHostname</span>=<span class="hljs-literal">false</span>
-</code></pre>
-<pre><code class="lang-ini">/etc/systemd/network/MyDhcp.network
-<span class="hljs-section">[Match]</span>
+<p><code>/etc/systemd/network/MyDhcp.network</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">Name</span>=en*
 
 <span class="hljs-section">[Network]</span>
 <span class="hljs-attr">DHCP</span>=ipv4
+
+<span class="hljs-section">[DHCPv4]</span>
+<span class="hljs-attr">UseHostname</span>=<span class="hljs-literal">false</span>
 </code></pre>
-<pre><code class="lang-ini">/etc/systemd/network/10-dhcp.network
-<span class="hljs-section">[Match]</span>
+<p><code>/etc/systemd/network/10-dhcp.network</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">Name</span>=enp*
+
 <span class="hljs-section">[Network]</span>
 <span class="hljs-attr">DHCP</span>=<span class="hljs-literal">yes</span>
-
-静态网络可以配置成
-/etc/systemd/network/20-static.network
-<span class="hljs-section">[Match]</span>
+</code></pre>
+<p>静态网络可以配置成 <code>/etc/systemd/network/20-static.network</code>：</p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">Name</span>=enp0s3
+
 <span class="hljs-section">[Network]</span>
 <span class="hljs-attr">Address</span>=192.168.0.22/<span class="hljs-number">24</span>
 <span class="hljs-attr">Gateway</span>=192.168.0.1
@@ -3269,14 +3270,16 @@ cat 100-br0.network
 </code></pre>
 <pre><code class="lang-bash">systemctl restart systemd-networkd
 </code></pre>
-<h3 id="mac地址冲突">mac地址冲突</h3>
+<h3 id="mac-地址策略与冲突">mac 地址策略与冲突</h3>
+<p>MACAddressPolicy 可选：</p>
 <blockquote>
 <p>persistent
 random
 none</p>
 </blockquote>
-<pre><code class="lang-ini">vim /lib/systemd/network/99-default.link
-<span class="hljs-section">[Match]</span>
+<p>persistent 由 machine-id 等派生稳定 MAC；克隆虚拟机因 machine-id 相同会得到相同 MAC，可改用 random 或重新生成 machine-id。</p>
+<p><code>vim /lib/systemd/network/99-default.link</code></p>
+<pre><code class="lang-ini"><span class="hljs-section">[Match]</span>
 <span class="hljs-attr">OriginalName</span>=*
 
 <span class="hljs-section">[Link]</span>
@@ -3287,26 +3290,29 @@ none</p>
 <h2 id="五网络扫描">五、网络扫描</h2>
 <pre><code class="lang-bash">apt install <span class="hljs-attr">-y</span> nmap
 </code></pre>
-<pre><code> nmap -sP 192.168.0.0/24
- nmap -sS 192.168.0.0/24
+<pre><code class="lang-bash"><span class="hljs-comment"># -sP 为旧写法，新版用 -sn（ping 扫描）</span>
+nmap <span class="hljs-attr">-sn</span> 192.168.0.0/24
+nmap <span class="hljs-attr">-sS</span> 192.168.0.0/24
 </code></pre>
 <h2 id="六ip命令">六、ip命令</h2>
-<pre><code>ip link add eth0 type dummy
-ip link add eth1 type dummy
+<pre><code class="lang-bash">ip <span class="hljs-built_in">link</span> add eth0 <span class="hljs-built_in">type</span> dummy
+ip <span class="hljs-built_in">link</span> add eth1 <span class="hljs-built_in">type</span> dummy
 
-ip link set eth0 up
-ip link set eth1 up
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> eth0 up
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> eth1 up
 
 ip addr add 192.168.0.1/24 dev eth0
 ip addr add 192.168.0.2/24 dev eth1
 
 brctl addbr br0
 
-ip link set br0 up
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> br0 up
 
-brctl addif br0 eth0 eth1
+<span class="hljs-comment"># brctl addif 一次只能加一个接口</span>
+brctl addif br0 eth0
+brctl addif br0 eth1
 
-ip addr add 192.168.100.100 dev br0
+ip addr add 192.168.100.100/24 dev br0
 
 ip route add default via 192.168.0.10 dev eth0
 
@@ -3341,7 +3347,7 @@ ip addr del 192.168.0.1/24 dev eth0
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 网卡与路由配置","level":"1.11.7","depth":2,"next":{"title":"Linux 网桥配置","level":"1.11.8","depth":2,"path":"notes/linux/net_bridge.md","ref":"notes/linux/net_bridge.md","articles":[]},"previous":{"title":"计算机网络基础","level":"1.11.6","depth":2,"path":"notes/other/computer_network_foundation.md","ref":"notes/other/computer_network_foundation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_network.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 网卡与路由配置","level":"1.11.7","depth":2,"next":{"title":"Linux 网桥配置","level":"1.11.8","depth":2,"path":"notes/linux/net_bridge.md","ref":"notes/linux/net_bridge.md","articles":[]},"previous":{"title":"计算机网络基础","level":"1.11.6","depth":2,"path":"notes/other/computer_network_foundation.md","ref":"notes/other/computer_network_foundation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_network.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3364,8 +3370,8 @@ ip addr del 192.168.0.1/24 dev eth0
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

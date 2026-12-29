@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3110,6 +3110,9 @@
   <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
+<blockquote>
+<p>Hadoop 3.x 的 NameNode HTTP 端口默认已改为 9870；此处显式配置为 50070，访问时以实际配置为准。</p>
+</blockquote>
 <h4 id="yarn-envsh">yarn-env.sh</h4>
 <p><code>yarn-env.sh</code></p>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> JAVA_HOME=/root/jdk1.8.0_221
@@ -3118,7 +3121,7 @@
 <p><code>yarn-site.xml</code></p>
 <pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.resoursemanager.hostname<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.resourcemanager.hostname<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>master<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
@@ -3126,7 +3129,7 @@
     <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>mapreduce_shuffle<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
   <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
       <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
-        <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.nodemanager.aux-services.mapreduce.shuffle.class<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.nodemanager.aux-services.mapreduce_shuffle.class<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>org.apache.hadoop.mapred.ShuffleHandler<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
@@ -3192,7 +3195,7 @@ node2
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h3 id="3启动">3、启动</h3>
-<pre><code>/root/hadoop-3.2.1/sbin/start-all.sh
+<pre><code class="lang-bash">/root/hadoop-3.2.1/sbin/start-all.sh
 </code></pre>
 <h2 id="三安装spark">三、安装spark</h2>
 <h3 id="1下载">1、下载</h3>
@@ -3204,9 +3207,9 @@ node2
 <span class="hljs-built_in">cp</span> slaves.template slaves
 </code></pre>
 <h4 id="spark-envsh">spark-env.sh</h4>
-<p><code>spark-env.conf</code></p>
+<p><code>spark-env.sh</code>（SPARK_MASTER_IP 为旧变量名，2.x 起推荐 SPARK_MASTER_HOST）</p>
 <pre><code class="lang-text">export JAVA_HOME=/root/jdk1.8.0_221
-export SPARK_MASTER_IP=192.168.0.128
+export SPARK_MASTER_IP=&lt;master 节点 IP&gt;
 </code></pre>
 <h4 id="slaves">slaves</h4>
 <p><code>slaves</code></p>
@@ -3223,19 +3226,21 @@ spark.executor.memory            7g
 spark.rpc.message.maxSize        1024
 </code></pre>
 <h3 id="3启动-1">3、启动</h3>
-<pre><code>/root/spark-2.4.4-bin-hadoop2.7/sbin/start-all.sh
+<pre><code class="lang-bash">/root/spark-2.4.4-bin-hadoop2.7/sbin/start-all.sh
 
 jps
 </code></pre>
 <h2 id="四使用">四、使用</h2>
 <h3 id="1使用示例代码">1、使用示例代码</h3>
-<pre><code>spark-submit  --class org.apache.spark.examples.JavaWordCount /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
+<pre><code class="lang-bash">spark-submit  <span class="hljs-attr">--class</span> org.apache.spark.examples.JavaWordCount /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
 </code></pre>
-<pre><code>spark-submit  --class org.apache.spark.examples.JavaSparkPi /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  /usr/local/src/spark/README.md
+<pre><code class="lang-bash"><span class="hljs-comment"># JavaSparkPi 的参数是切片数，不是输入文件</span>
+spark-submit  <span class="hljs-attr">--class</span> org.apache.spark.examples.JavaSparkPi /usr/local/src/spark/examples/jars/spark-examples_2.11-2.4.4.jar  10
 </code></pre>
-<pre><code>spark-submit /usr/local/src/spark/examples/src/main/python/pi.py 10
+<pre><code class="lang-bash">spark-submit /usr/local/src/spark/examples/src/main/python/pi.py 10
 </code></pre>
-<pre><code class="lang-console">cd spark-2.4.4-bin-hadoop2.7/
+<p>下面为 Python 2.7 环境的旧输出，新版 Spark 需使用 Python 3：</p>
+<pre><code class="lang-text">cd spark-2.4.4-bin-hadoop2.7/
 ./bin/spark-shell
 
 [root@master spark-2.4.4-bin-hadoop2.7]# ./bin/pyspark 
@@ -3265,20 +3270,20 @@ SparkSession available as 'spark'.
 spark.<span class="hljs-property">sparkContext</span>.<span class="hljs-title function_ invoke__">parallelize</span>(result, <span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">saveAsTextFile</span>(<span class="hljs-string">"/opt/hl"</span>)
 </code></pre>
 <p>下面的交互示例使用已创建的 <code>spark</code> 会话，先确认 <code>README.md</code> 对执行节点可见。</p>
-<pre><code>textFile = spark.read.text("README.md")
-textFile.count()
-textFile.first()
-linesWithSpark = textFile.filter(textFile.value.contains("Spark"))
-
-hadoop dfsadmin -safemode leave
-
-spark-submit --executor-memory 8G --num-executors 2 --master yarn --deploy-mode cluster --driver-memory 2G pie.py 10
-
-yarn logs -applicationId application_1571131648061_0016
+<pre><code class="lang-python">textFile = spark.<span class="hljs-property">read</span>.<span class="hljs-title function_ invoke__">text</span>(<span class="hljs-string">"README.md"</span>)
+textFile.<span class="hljs-title function_ invoke__">count</span>()
+textFile.<span class="hljs-title function_ invoke__">first</span>()
+linesWithSpark = textFile.<span class="hljs-title function_ invoke__">filter</span>(textFile.<span class="hljs-property">value</span>.<span class="hljs-title function_ invoke__">contains</span>(<span class="hljs-string">"Spark"</span>))
 </code></pre>
-<pre><code>8080 spark
+<pre><code class="lang-bash">hdfs dfsadmin <span class="hljs-attr">-safemode</span> leave
+
+spark-submit <span class="hljs-attr">--executor-memory</span> 8G <span class="hljs-attr">--num-executors</span> 2 <span class="hljs-attr">--master</span> yarn <span class="hljs-attr">--deploy-mode</span> cluster <span class="hljs-attr">--driver-memory</span> 2G pi.py 10
+
+yarn logs <span class="hljs-attr">-applicationId</span> application_1571131648061_0016
+</code></pre>
+<pre><code class="lang-text">8080 spark
 8088 yarn
-50070 handoop
+50070 hadoop（Hadoop 3.x 默认 9870）
 </code></pre>
 <h2 id="五资源配置">五、资源配置</h2>
 <p> <a href="https://blog.51cto.com/10120275/2364992" target="_blank">Spark任务的core，executor，memory资源配置方法</a> </p>
@@ -3286,7 +3291,7 @@ yarn logs -applicationId application_1571131648061_0016
 <ul>
 <li><strong>Partitions</strong> : 分区是大型分布式数据集的一小部分。 Spark使用分区来管理数据，这些分区有助于并行化数据处理，并且使executor之间的数据交换最小化</li>
 <li><strong>Task</strong>：任务是一个工作单元，可以在分布式数据集的分区上运行，并在单个Excutor上执行。并行执行的单位是任务级别。单个Stage中的Tasks可以并行执行</li>
-<li><strong>Executor</strong>：在一个worker节点上为应用程序创建的JVM，Executor将巡行task的数据保存在内存或者磁盘中。每个应用都有自己的一些executors，单个节点可以运行多个Executor，并且一个应用可以跨多节点。Executor始终伴随Spark应用执行过程，并且以多线程方式运行任务。spark应用的executor个数可以通过SparkConf或者命令行 –num-executor进行配置</li>
+<li><strong>Executor</strong>：在一个worker节点上为应用程序创建的JVM，Executor将运行task的数据保存在内存或者磁盘中。每个应用都有自己的一些executors，单个节点可以运行多个Executor，并且一个应用可以跨多节点。Executor始终伴随Spark应用执行过程，并且以多线程方式运行任务。spark应用的executor个数可以通过SparkConf或者命令行 --num-executors进行配置</li>
 <li><strong>Cores</strong>：CPU最基本的计算单元，一个CPU可以有一个或者多个core执行task任务，更多的core带来更高的计算效率，Spark中，cores决定了一个executor中并行task的个数</li>
 <li><strong>Cluster Manager</strong>：cluster manager负责从集群中请求资源</li>
 </ul>
@@ -3311,6 +3316,9 @@ yarn logs -applicationId application_1571131648061_0016
 <strong>memory</strong>，配置每个executor的内存，一个node，3 executor， 63G内存可用，所以每个executor可配置内存为63 / 3 = 21G
 从Spark的内存模型角度，Executor占用的内存分为两部分：ExecutorMemory和MemoryOverhead，预留出MemoryOverhead的内存量之后，才是ExecutorMemory的内存。
 MemoryOverhead的计算公式： max(384M, 0.07 × spark.executor.memory)</p>
+<blockquote>
+<p>版本注意：0.07 是 Spark 2.3 之前的默认系数；Spark 2.3 起（含本文的 2.4.4）默认为 max(384MiB, 0.10 × spark.executor.memory)，见官方配置文档 spark.executor.memoryOverhead。按 0.10 计算，21G 的 overhead 为 2.1G，executor 内存约配 18G。</p>
+</blockquote>
 <p>因此 MemoryOverhead值为0.07 × 21G = 1.47G &gt; 384M</p>
 <p>最终executor的内存配置值为 21G – 1.47 ≈ 19 GB</p>
 <p>至此， Cores = 5, Executors= 17, Executor Memory = 19 GB</p>
@@ -3320,18 +3328,18 @@ MemoryOverhead的计算公式： max(384M, 0.07 × spark.executor.memory)</p>
 <blockquote>
 <p> RDD 的转换操作是返回新的 RDD 的操作。转换出来的 RDD 是惰性求值的，只有在行动操作中用到这些 RDD 时才会被计算。 </p>
 </blockquote>
-<pre><code>rdd1={1, 2, 5, 3}，rdd2={3,4,5}
+<pre><code class="lang-text">rdd1={1, 2, 3, 3}，rdd2={3,4,5}
 </code></pre>
-<pre><code>rdd1.flatMap(x=&gt;x.to(3))
+<pre><code class="lang-text">rdd1.flatMap(x=&gt;x.to(3))
 1 -&gt; {1,2,3}
 2 -&gt; {2,3}
-3 -&gt; {}
 3 -&gt; {3}
-123233
+3 -&gt; {3}
+结果：{1,2,3,2,3,3,3}
 </code></pre>
-<pre><code>spark-shell
-var rdd1 = sc.makeRDD(Seq(10, 4, 2, 12, 3))
-rdd1.flatMap(x=&gt;x.to(4)).collect()
+<p>在 spark-shell 中验证：</p>
+<pre><code class="lang-scala"><span class="hljs-keyword">var</span> rdd1 = sc.makeRDD(<span class="hljs-type">Seq</span>(<span class="hljs-number">10</span>, <span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">12</span>, <span class="hljs-number">3</span>))
+rdd1.flatMap(x=&gt;x.to(<span class="hljs-number">4</span>)).collect()
 </code></pre>
 <table>
 <thead>
@@ -3345,7 +3353,7 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <tbody><tr>
 <td style="text-align:left">map()</td>
 <td style="text-align:left">将函数应用于 RDD 的每个元素，返回值是新的 RDD，有返回值</td>
-<td style="text-align:left">rdd1.map(x=&gt;x+l)</td>
+<td style="text-align:left">rdd1.map(x=&gt;x+1)</td>
 <td style="text-align:left">{2,3,4,4}</td>
 </tr>
 <tr>
@@ -3402,12 +3410,30 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <td style="text-align:left"></td>
 <td style="text-align:left"></td>
 </tr>
+<tr>
+<td style="text-align:left">reduceByKey()</td>
+<td style="text-align:left">键值对 RDD 按 key 聚合 value（转换操作，非行动操作）</td>
+<td style="text-align:left">rdd.reduceByKey((x,y)=&gt;x+y)</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">groupByKey()</td>
+<td style="text-align:left">根据key进行分组（转换操作，非行动操作）</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left">cogroup()</td>
+<td style="text-align:left">表示将多个rdd的同一个key对应的value组合到一起（转换操作，非行动操作）</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
 </tbody></table>
 <h3 id="2行动操作">2、行动操作</h3>
 <blockquote>
 <p> 行动操作用于执行计算并按指定的方式输出结果。行动操作接受 RDD，但是返回非 RDD，即输出一个值或者结果。在 RDD 执行过程中，真正的计算发生在行动操作 </p>
 </blockquote>
-<pre><code>rdd={1,2,3,3}
+<pre><code class="lang-text">rdd={1,2,3,3}
 </code></pre>
 <table>
 <thead>
@@ -3434,7 +3460,7 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <td style="text-align:left">countByValue()</td>
 <td style="text-align:left">各元素在 RDD 中的出现次数</td>
 <td style="text-align:left">rdd.countByValue()</td>
-<td style="text-align:left">{(1,1),(2,1),(3,2})}</td>
+<td style="text-align:left">{(1,1),(2,1),(3,2)}</td>
 </tr>
 <tr>
 <td style="text-align:left">take(num)</td>
@@ -3455,18 +3481,6 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <td style="text-align:left">9</td>
 </tr>
 <tr>
-<td style="text-align:left">reduceByKey()</td>
-<td style="text-align:left"></td>
-<td style="text-align:left"></td>
-<td style="text-align:left"></td>
-</tr>
-<tr>
-<td style="text-align:left">groupByKey()</td>
-<td style="text-align:left">根据key进行分组</td>
-<td style="text-align:left"></td>
-<td style="text-align:left"></td>
-</tr>
-<tr>
 <td style="text-align:left">fold(zero)(func)</td>
 <td style="text-align:left">和 reduce() 功能一样，但需要提供初始值</td>
 <td style="text-align:left">rdd.fold(0)((x,y)=&gt;x+y)</td>
@@ -3475,19 +3489,19 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <tr>
 <td style="text-align:left">foreach(func)</td>
 <td style="text-align:left">对 RDD 的每个元素都使用特定函数，没有返回值</td>
-<td style="text-align:left">rdd1.foreach(x=&gt;printIn(x))</td>
+<td style="text-align:left">rdd1.foreach(x=&gt;println(x))</td>
 <td style="text-align:left">打印每一个元素</td>
 </tr>
 <tr>
 <td style="text-align:left">saveAsTextFile(path)</td>
 <td style="text-align:left">将数据集的元素，以文本的形式保存到文件系统中</td>
-<td style="text-align:left">rdd1.saveAsTextFile(file://home/test)</td>
+<td style="text-align:left">rdd1.saveAsTextFile("file:///home/test")</td>
 <td style="text-align:left"></td>
 </tr>
 <tr>
 <td style="text-align:left">saveAsSequenceFile(path)</td>
 <td style="text-align:left">将数据集的元素，以顺序文件格式保存到指 定的目录下</td>
-<td style="text-align:left">saveAsSequenceFile(hdfs://home/test)</td>
+<td style="text-align:left">saveAsSequenceFile("hdfs:///home/test")</td>
 <td style="text-align:left"></td>
 </tr>
 <tr>
@@ -3495,12 +3509,6 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <td style="text-align:left">返回第一个元素</td>
 <td style="text-align:left">rdd1.first()</td>
 <td style="text-align:left">1</td>
-</tr>
-<tr>
-<td style="text-align:left">cogroup()</td>
-<td style="text-align:left">表示将多个rdd的同一个key对应的value组合到一起</td>
-<td style="text-align:left"></td>
-<td style="text-align:left"></td>
 </tr>
 </tbody></table>
 <h2 id="七示例代码">七、示例代码</h2>
@@ -3569,7 +3577,7 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 
     spark.<span class="hljs-title function_ invoke__">stop</span>()
 </code></pre>
-<h3 id="八pomxml">八、pom.xml</h3>
+<h2 id="八pomxml">八、pom.xml</h2>
 <pre><code class="lang-xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">"1.0"</span> encoding=<span class="hljs-string">"UTF-8"</span>?&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">project</span> <span class="hljs-attr">xmlns</span>=<span class="hljs-string">"http://maven.apache.org/POM/4.0.0"</span>
          <span class="hljs-attr">xmlns:xsi</span>=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
@@ -3597,7 +3605,7 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
 <blockquote>
 <p>VM options:</p>
 </blockquote>
-<pre><code>-Dspark.master=local
+<pre><code class="lang-text">-Dspark.master=local
 </code></pre>
 
                                 
@@ -3625,7 +3633,7 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Spark 部署与 PySpark 示例","level":"1.22.9","depth":2,"next":{"title":"Spark SQL 去重与分组","level":"1.22.10","depth":2,"path":"notes/bigdata/spark_sql.md","ref":"notes/bigdata/spark_sql.md","articles":[]},"previous":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/spark.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Spark 部署与 PySpark 示例","level":"1.22.9","depth":2,"next":{"title":"Spark SQL 去重与分组","level":"1.22.10","depth":2,"path":"notes/bigdata/spark_sql.md","ref":"notes/bigdata/spark_sql.md","articles":[]},"previous":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/spark.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3648,8 +3656,8 @@ rdd1.flatMap(x=&gt;x.to(4)).collect()
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

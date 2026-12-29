@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>Python 3 请求与 urllib2 旧例 · harley的技术笔记</title>
+        <title>Python 网页请求与 urllib2 旧例 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3058,7 +3058,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href="../.." >Python 3 请求与 urllib2 旧例</a>
+        <a href="../.." >Python 网页请求与 urllib2 旧例</a>
     </h1>
 </div>
 
@@ -3072,6 +3072,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="python-网页请求与-urllib2-旧例">Python 网页请求与 urllib2 旧例</h1>
+<blockquote>
+<p>历史示例仅适用于 Python 2：<code>urllib2</code> 在 Python 3 中已拆分为 <code>urllib.request</code>、<code>urllib.error</code> 等模块，新代码请使用下面的 Python 3 写法（<code>urllib.request</code>）。</p>
+</blockquote>
 <h2 id="python-3-请求及解码">Python 3 请求及解码</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">from</span> urllib.request <span class="hljs-keyword">import</span> Request, urlopen
 
@@ -3141,18 +3144,19 @@ tg_start = general.<span class="hljs-title function_ invoke__">count</span>(<spa
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">get_avarage</span>(<span class="hljs-params">num_list</span>):
     nsum = <span class="hljs-number">0</span>
     <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(num_list)):
-        nsum += i
+        nsum += num_list[i]
     <span class="hljs-keyword">return</span> nsum/<span class="hljs-built_in">len</span>(num_list)
 
 
 film_num = <span class="hljs-built_in">len</span>(names)
-max_rate = <span class="hljs-built_in">max</span>(rates
+max_rate = <span class="hljs-built_in">max</span>(rates)
 index_max_rate = rates.<span class="hljs-title function_ invoke__">index</span>(max_rate)
 avarage_rate = get_avarage(rates)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"film sum: %d"</span> % film_num)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"max rate: %f,film name is: %s"</span> % (max_rate, names[index_max_rate]))
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"avarage rate: %.2f"</span> % avarage_rate)
 </code></pre>
+<p>旧例中两处笔误已修正：<code>max(rates</code> 补全右括号；<code>get_avarage</code> 原误将下标 <code>i</code> 累加，改为累加列表元素 <code>num_list[i]</code>。</p>
 
                                 
                                 </section>
@@ -3179,7 +3183,7 @@ avarage_rate = get_avarage(rates)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 3 请求与 urllib2 旧例","level":"1.21.8","depth":2,"next":{"title":"XPath 选择器与节点查询","level":"1.21.9","depth":2,"path":"notes/python/xpath.md","ref":"notes/python/xpath.md","articles":[]},"previous":{"title":"网页数据提取与校验","level":"1.21.7","depth":2,"path":"notes/bigdata/reptile.md","ref":"notes/bigdata/reptile.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/urllib2.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 网页请求与 urllib2 旧例","level":"1.21.8","depth":2,"next":{"title":"XPath 选择器与节点查询","level":"1.21.9","depth":2,"path":"notes/python/xpath.md","ref":"notes/python/xpath.md","articles":[]},"previous":{"title":"网页数据提取与校验","level":"1.21.7","depth":2,"path":"notes/bigdata/reptile.md","ref":"notes/bigdata/reptile.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/urllib2.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3202,8 +3206,8 @@ avarage_rate = get_avarage(rates)
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

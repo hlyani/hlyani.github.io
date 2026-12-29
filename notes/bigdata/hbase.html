@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3084,78 +3084,83 @@
  2）数据存储在hdfs上，备份机制健全；
  3）通过zookeeper协调查找数据，访问速度快。</p>
 <h4 id="3hbase中的表一般有这样的特点">3、HBase中的表一般有这样的特点：</h4>
-<p>​    1、大：一个表可以有上亿行，上百万列</p>
-<p>​    2、面向列:面向列(族)的存储和权限控制，列(族)独立检索。</p>
-<p>​    3、稀疏:对于为空(null)的列，并不占用存储空间，因此，表可以设计的非常稀疏。</p>
+<p>1、大：一个表可以有上亿行，上百万列</p>
+<p>2、面向列:面向列(族)的存储和权限控制，列(族)独立检索。</p>
+<p>3、稀疏:对于为空(null)的列，并不占用存储空间，因此，表可以设计的非常稀疏。</p>
 <h2 id="二hbase使用">二、hbase使用</h2>
 <p><a href="http://blog.csdn.net/scutshuxue/article/details/6988348" target="_blank">hbase shell 常用命令</a></p>
-<pre><code>hbase shell
+<pre><code class="lang-bash">hbase shell
 </code></pre>
 <h3 id="1创建表">1、创建表</h3>
-<pre><code>create 'users','user_id','address','info'
+<pre><code class="lang-ruby">create <span class="hljs-string">'users'</span>,<span class="hljs-string">'user_id'</span>,<span class="hljs-string">'address'</span>,<span class="hljs-string">'info'</span>
 </code></pre>
 <blockquote>
 <p>说明:表users,有三个列族user_id,address,info</p>
 </blockquote>
 <h3 id="2列出全部表">2、列出全部表</h3>
-<pre><code>list  
+<pre><code class="lang-ruby">list  
 </code></pre>
 <h3 id="3得到表的描述">3、得到表的描述</h3>
-<pre><code>describe 'users'  
+<pre><code class="lang-ruby">describe <span class="hljs-string">'users'</span>  
 </code></pre>
-<h3 id="4创建表">4、创建表</h3>
-<pre><code>create 'users_tmp','user_id','address','info'  
+<h3 id="4创建临时表">4、创建临时表</h3>
+<pre><code class="lang-ruby">create <span class="hljs-string">'users_tmp'</span>,<span class="hljs-string">'user_id'</span>,<span class="hljs-string">'address'</span>,<span class="hljs-string">'info'</span>  
 </code></pre>
 <h3 id="5删除表">5、删除表</h3>
-<pre><code>disable 'users_tmp'  
-drop 'users_tmp'  
+<pre><code class="lang-ruby">disable <span class="hljs-string">'users_tmp'</span>  
+drop <span class="hljs-string">'users_tmp'</span>  
 </code></pre>
 <h3 id="6添加记录">6、添加记录</h3>
 <blockquote>
-<p>put ‘表名’,’行键(标识)’,’列族:字段’,’数值’</p>
+<p>put '表名','行键(标识)','列族:字段','数值'</p>
 </blockquote>
-<pre><code>put 'users','yani','info:age','24';  
+<pre><code class="lang-ruby">put <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:age'</span>,<span class="hljs-string">'24'</span>;  
 
-put 'users','yani','info:birthday','1987-06-17';  
+put <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:birthday'</span>,<span class="hljs-string">'1987-06-17'</span>;  
 </code></pre>
 <h3 id="7获取一条记录">7、获取一条记录</h3>
 <p>1.取得一个id的所有数据</p>
-<pre><code>get 'users','yani'  
+<pre><code class="lang-ruby">get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>  
 </code></pre>
 <p>2.获取一个id，一个列族的所有数据</p>
-<pre><code>get 'users','yani','info'  
+<pre><code class="lang-ruby">get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info'</span>  
 </code></pre>
 <p>3.获取一个id，一个列族中一个列的所有数据</p>
-<pre><code>get 'users','yani','info:age'  
+<pre><code class="lang-ruby">get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:age'</span>  
 </code></pre>
 <h3 id="8更新记录">8、更新记录</h3>
-<pre><code>put 'users','yani','info:age' ,'29'  
+<pre><code class="lang-ruby">put <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:age'</span> ,<span class="hljs-string">'29'</span>  
 
-get 'users','yani','info:age'  
+get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:age'</span>  
 </code></pre>
 <h3 id="9获取单元格数据的版本数据">9、获取单元格数据的版本数据</h3>
-<pre><code>get 'users','yani',{COLUMN=&gt;'info:age',VERSIONS=&gt;1}  
+<blockquote>
+<p>列族默认只保留 1 个版本；要读到历史版本，需在建表或修改列族时设置更大的 VERSIONS。</p>
+</blockquote>
+<pre><code class="lang-ruby">get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,{<span class="hljs-variable constant_">COLUMN</span>=&gt;<span class="hljs-string">'info:age'</span>,<span class="hljs-variable constant_">VERSIONS</span>=&gt;<span class="hljs-number">1</span>}  
 </code></pre>
 <h3 id="10获取单元格数据的某个版本数据">10、获取单元格数据的某个版本数据</h3>
-<pre><code>get 'users','yani',{COLUMN=&gt;'info:age',TIMESTAMP=&gt;1364874937056}  
+<pre><code class="lang-ruby">get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,{<span class="hljs-variable constant_">COLUMN</span>=&gt;<span class="hljs-string">'info:age'</span>,<span class="hljs-variable constant_">TIMESTAMP</span>=&gt;<span class="hljs-number">1364874937056</span>}  
 </code></pre>
 <h3 id="11全表扫描">11、全表扫描</h3>
-<pre><code>scan 'users'  
+<pre><code class="lang-ruby">scan <span class="hljs-string">'users'</span>  
 </code></pre>
 <h3 id="12删除yani值的infoage字段">12、删除yani值的'info:age'字段</h3>
-<pre><code>delete 'users','yani','info:age'  
+<pre><code class="lang-ruby">delete <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>,<span class="hljs-string">'info:age'</span>  
 
-get 'users','yani'  
+get <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>  
 </code></pre>
 <h3 id="13删除整行">13、删除整行</h3>
-<pre><code>deleteall 'users','yani'
+<pre><code class="lang-ruby">deleteall <span class="hljs-string">'users'</span>,<span class="hljs-string">'yani'</span>
 </code></pre>
 <h3 id="14统计表的行数">14、统计表的行数</h3>
-<pre><code>count 'users'  
+<pre><code class="lang-ruby">count <span class="hljs-string">'users'</span>  
 </code></pre>
 <h3 id="15清空表">15、清空表</h3>
-<pre><code>truncate 'users'  
+<pre><code class="lang-ruby">truncate <span class="hljs-string">'users'</span>  
 </code></pre>
+<h2 id="三部署">三、部署</h2>
+<p>分布式部署（hbase-env.sh、hbase-site.xml、regionservers）见<a href="hadoop_cluster.html">Hadoop 集群搭建</a>第 16 节（非 HA，HBase 1.2.3）或<a href="bigdata_deploy.html">大数据环境部署</a>（HA 环境，HBase 1.2.0）。</p>
 
                                 
                                 </section>
@@ -3182,7 +3187,7 @@ get 'users','yani'
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"next":{"title":"Spark 部署与 PySpark 示例","level":"1.22.9","depth":2,"path":"notes/bigdata/spark.md","ref":"notes/bigdata/spark.md","articles":[]},"previous":{"title":"Hive 安装与数据查询","level":"1.22.7","depth":2,"path":"notes/bigdata/hive.md","ref":"notes/bigdata/hive.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hbase.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"next":{"title":"Spark 部署与 PySpark 示例","level":"1.22.9","depth":2,"path":"notes/bigdata/spark.md","ref":"notes/bigdata/spark.md","articles":[]},"previous":{"title":"Hive 安装与数据查询","level":"1.22.7","depth":2,"path":"notes/bigdata/hive.md","ref":"notes/bigdata/hive.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hbase.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3205,8 +3210,8 @@ get 'users','yani'
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

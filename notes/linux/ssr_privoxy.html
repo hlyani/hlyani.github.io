@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3081,10 +3081,10 @@
 <span class="hljs-built_in">chmod</span> +x /usr/local/bin/ssr
 </code></pre>
 <h3 id="2安装">2、安装</h3>
-<pre><code>ssr install
+<pre><code class="lang-bash">ssr install
 ssr config
 </code></pre>
-<h3 id="3-配置文件路径-usrlocalshareshadowsocksrconfigjson">3、 配置文件路径 /usr/local/share/shadowsocksr/config.json</h3>
+<h3 id="3配置文件路径-usrlocalshareshadowsocksrconfigjson">3、配置文件路径 /usr/local/share/shadowsocksr/config.json</h3>
 <pre><code class="lang-json">{
     <span class="hljs-string">"server"</span>: <span class="hljs-string">"192.0.2.1"</span>,
     <span class="hljs-string">"server_ipv6"</span>: <span class="hljs-string">"::"</span>,
@@ -3110,51 +3110,53 @@ ssr config
 }
 </code></pre>
 <h3 id="4启动关闭">4、启动/关闭</h3>
-<pre><code>ssr start
+<pre><code class="lang-bash">ssr start
 ssr stop
 </code></pre>
 <h3 id="5卸载">5、卸载</h3>
-<pre><code>ssr uninstall
+<pre><code class="lang-bash">ssr uninstall
 </code></pre>
-<h3 id="6这里操作会删除usrlocalshareshadowsocksr">6、这里操作会删除/usr/local/share/shadowsocksr</h3>
+<h3 id="6注意事项">6、注意事项</h3>
+<p>卸载操作会删除 <code>/usr/local/share/shadowsocksr</code> 目录。</p>
 <p>以上，本地监听服务已经配置完成了，在填写的过程中，要注意你的本地监听地址和监听端口，默认是127.0.0.1:1080，如果你修改了设置，那么在后续配置中也要配合修改。</p>
 <h2 id="二privoxy-配置">二、Privoxy 配置</h2>
 <h3 id="1安装">1、安装</h3>
-<pre><code>CentOS
-yum install -y epel-release privoxy
+<pre><code class="lang-bash"><span class="hljs-comment"># CentOS</span>
+yum install <span class="hljs-attr">-y</span> epel-release privoxy
 
-Ubuntu
-apt install -y privoxy
+<span class="hljs-comment"># Ubuntu</span>
+apt install <span class="hljs-attr">-y</span> privoxy
 </code></pre>
 <h3 id="2全局模式">2、全局模式</h3>
-<pre><code>代理模式同其他平台上方式，将所有http/https请求走代理服务，如果需要全局代理的话按照如下操作即可，如果要使用PAC模式，请跳过此部分。
+<p>代理模式同其他平台上方式，将所有http/https请求走代理服务，如果需要全局代理的话按照如下操作即可，如果要使用PAC模式，请跳过此部分。</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># 添加本地ssr服务到配置文件</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'forward-socks5 / 127.0.0.1:1080 .'</span> &gt;&gt; /etc/privoxy/config
 
-# 添加本地ssr服务到配置文件
-echo 'forward-socks5 / 127.0.0.1:1080 .' &gt;&gt; /etc/privoxy/config
+<span class="hljs-comment"># Privoxy 默认监听端口是8118</span>
+<span class="hljs-built_in">export</span> http_proxy=http://127.0.0.1:8118
+<span class="hljs-built_in">export</span> https_proxy=http://127.0.0.1:8118
+<span class="hljs-built_in">export</span> ftp_proxy=http://127.0.0.1:8118
+<span class="hljs-built_in">export</span> no_proxy=localhost
 
-# Privoxy 默认监听端口是是8118
-export http_proxy=http://127.0.0.1:8118
-export https_proxy=http://127.0.0.1:8118
-export ftp_proxy=http://127.0.0.1:8118
-export no_proxy=localhost
-
-启动服务
+<span class="hljs-comment"># 启动服务</span>
 systemctl start privoxy.service
 </code></pre>
 <h3 id="3pac模式">3、PAC模式</h3>
-<pre><code>使用GFWList是由AutoProxy官方维护，由众多网民收集整理的一个中国大陆防火长城的屏蔽列表。
-cd gfwlist2privoxy/
+<p>使用GFWList是由AutoProxy官方维护，由众多网民收集整理的一个中国大陆防火长城的屏蔽列表。</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> gfwlist2privoxy/
 bash gfwlist2privoxy
-proxy(socks5): 127.0.0.1:1080        # 注意，如果你修改了ssr本地监听端口是需要设置对应的
+</code></pre>
+<p>脚本会交互式询问代理地址，并按生成结果写入动作文件：</p>
+<pre><code class="lang-text">proxy(socks5): 127.0.0.1:1080        # 注意，如果你修改了ssr本地监听端口是需要设置对应的
 {+forward-override{forward-socks5 127.0.0.1:1080 .}}
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">cp</span> <span class="hljs-attr">-af</span> gfw.action /etc/privoxy/
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'actionsfile gfw.action'</span> &gt;&gt; /etc/privoxy/config
 
-cp -af gfw.action /etc/privoxy/
-echo 'actionsfile gfw.action' &gt;&gt; /etc/privoxy/config
-
-# Privoxy 默认监听端口是是8118
-export http_proxy=http://127.0.0.1:8118
-export https_proxy=http://127.0.0.1:8118
-export no_proxy=localhost
+<span class="hljs-comment"># Privoxy 默认监听端口是8118</span>
+<span class="hljs-built_in">export</span> http_proxy=http://127.0.0.1:8118
+<span class="hljs-built_in">export</span> https_proxy=http://127.0.0.1:8118
+<span class="hljs-built_in">export</span> no_proxy=localhost
 </code></pre>
 <h3 id="4启动服务">4、启动服务</h3>
 <pre><code class="lang-bash">systemctl start privoxy.service
@@ -3177,53 +3179,52 @@ export no_proxy=localhost
 <span class="hljs-comment"># 如果使用 privoxy gfwlist模式，则应该显示本地公网 IP</span>
 </code></pre>
 <h3 id="7管理脚本">7、管理脚本</h3>
-<pre><code>在以上部署操作完成后，应该已经可以正常科学上网了，但是如果需要进行管理时，需要分别管理ssr和privoxy，为了方便管理，这里写了一个shell脚本方便管理: ssr_manager
-
-vim ssr_manager
-
-#!/bin/bash
-case $1 in
+<p>在以上部署操作完成后，应该已经可以正常科学上网了，但是如果需要进行管理时，需要分别管理ssr和privoxy，为了方便管理，这里写了一个shell脚本方便管理: ssr_manager</p>
+<pre><code class="lang-bash">vim ssr_manager
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-meta">#!/bin/bash</span>
+<span class="hljs-keyword">case</span> <span class="hljs-variable">$1</span> <span class="hljs-keyword">in</span>
     start)
         ssr start &amp;&gt; /var/log/ssr-local.log
         systemctl start privoxy.service
-        export http_proxy=http://127.0.0.1:8118
-        export https_proxy=http://127.0.0.1:8118
-        export no_proxy="localhost, ip.cn, chinaz.com"
+        <span class="hljs-built_in">export</span> http_proxy=http://127.0.0.1:8118
+        <span class="hljs-built_in">export</span> https_proxy=http://127.0.0.1:8118
+        <span class="hljs-built_in">export</span> no_proxy=<span class="hljs-string">"localhost, ip.cn, chinaz.com"</span>
         ;;
     stop)
-        unset http_proxy https_proxy no_proxy
+        <span class="hljs-built_in">unset</span> http_proxy https_proxy no_proxy
         systemctl stop privoxy.service
         ssr stop &amp;&gt; /var/log/ssr-log.log
         ;;
     autostart)
-        echo "ssr start" &gt;&gt; /etc/rc.local
-        systemctl enable privoxy.service
-        echo "http_proxy=http://127.0.0.1:8118" &gt;&gt; /etc/bashrc
-        echo "https_proxy=http://127.0.0.1:8118" &gt;&gt; /etc/bashrc
-        echo "no_proxy='localhost, ip.cn, chinaz.com'" &gt;&gt; /etc/bashrc
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">"ssr start"</span> &gt;&gt; /etc/rc.local
+        systemctl <span class="hljs-built_in">enable</span> privoxy.service
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">"export http_proxy=http://127.0.0.1:8118"</span> &gt;&gt; /etc/bashrc
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">"export https_proxy=http://127.0.0.1:8118"</span> &gt;&gt; /etc/bashrc
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">"export no_proxy='localhost, ip.cn, chinaz.com'"</span> &gt;&gt; /etc/bashrc
         ;;
     *)
-        echo "usage: source $0 start|stop|autostart"
-        exit 1
+        <span class="hljs-built_in">echo</span> <span class="hljs-string">"usage: source <span class="hljs-variable">$0</span> start|stop|autostart"</span>
+        <span class="hljs-built_in">exit</span> 1
         ;;
-esac
+<span class="hljs-keyword">esac</span>
 </code></pre>
 <h3 id="8使用">8、使用</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">mv</span> ssr_manager /usr/local/bin
-<span class="hljs-built_in">chmod</span> +x ssr_manager
+<span class="hljs-built_in">chmod</span> +x /usr/local/bin/ssr_manager
 </code></pre>
 <h3 id="9启动服务">9、启动服务</h3>
-<pre><code>ssr_manager start
+<pre><code class="lang-bash">ssr_manager start
 </code></pre>
 <h3 id="10关闭服务">10、关闭服务</h3>
-<pre><code>ssr_manager stop 
+<pre><code class="lang-bash">ssr_manager stop
 </code></pre>
-<h3 id="11-添加开机自启动">11、 添加开机自启动</h3>
-<pre><code>ssr_manager autostart
+<h3 id="11添加开机自启动">11、添加开机自启动</h3>
+<pre><code class="lang-bash">ssr_manager autostart
 </code></pre>
 <h3 id="12参考链接">12、参考链接</h3>
 <p><a href="https://www.zfl9.com/ss-local.html" target="_blank">https://www.zfl9.com/ss-local.html</a></p>
-<h3 id="13sockes5-代理">13、sockes5 代理</h3>
+<h3 id="13socks5-代理">13、socks5 代理</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> http_proxy=socks5://127.0.0.1:1080
 <span class="hljs-built_in">export</span> https_proxy=socks5://127.0.0.1:1080
 
@@ -3263,7 +3264,7 @@ git config <span class="hljs-attr">--global</span> https.proxy socks5://127.0.0.
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSR 与 Privoxy 旧环境记录","level":"1.11.5","depth":2,"next":{"title":"计算机网络基础","level":"1.11.6","depth":2,"path":"notes/other/computer_network_foundation.md","ref":"notes/other/computer_network_foundation.md","articles":[]},"previous":{"title":"proxychains-ng 代理工具","level":"1.11.4","depth":2,"path":"notes/linux/proxychains_ng.md","ref":"notes/linux/proxychains_ng.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssr_privoxy.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSR 与 Privoxy 旧环境记录","level":"1.11.5","depth":2,"next":{"title":"计算机网络基础","level":"1.11.6","depth":2,"path":"notes/other/computer_network_foundation.md","ref":"notes/other/computer_network_foundation.md","articles":[]},"previous":{"title":"proxychains-ng 代理工具","level":"1.11.4","depth":2,"path":"notes/linux/proxychains_ng.md","ref":"notes/linux/proxychains_ng.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssr_privoxy.md","mtime":"2026-12-29T05:58:30.450Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3286,8 +3287,8 @@ git config <span class="hljs-attr">--global</span> https.proxy socks5://127.0.0.
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

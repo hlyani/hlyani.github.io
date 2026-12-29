@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,7 +3072,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="java-基础集合与垃圾回收">Java 基础、集合与垃圾回收</h1>
-<p>建议把集合、并发与垃圾回收分开验证。复现 JVM 行为前先记录 <code>java -version</code> 和启用的收集器，后面的 CMS 与 G1 对比需要结合具体 JDK 版本阅读。</p>
+<p>建议把集合、并发与垃圾回收分开验证。复现 JVM 行为前先记录 <code>java -version</code> 和启用的收集器，后面的 CMS 与 G1 对比需要结合具体 JDK 版本阅读（CMS 在 JDK 9 起废弃、JDK 14 移除；G1 自 JDK 9 起为默认收集器）。</p>
 <ul>
 <li>数据结构</li>
 <li>算法题</li>
@@ -3090,89 +3090,89 @@
 <h2 id="数据结构">数据结构</h2>
 <ol>
 <li>讲一下 HashMap 中 put 方法过程？</li>
-<li>对 Key 求 Hash 值，然后再计算 下标。</li>
-<li>如果没有碰撞，直接放入桶中，</li>
-<li>如果碰撞了，以链表的方式链接到后面，</li>
-<li>如果链表长度超过阀值（TREEIFY_THRESHOLD == 8），就把链表转成红黑树。</li>
-<li>如果节点已经存在就替换旧值</li>
+<li>对 Key 求 Hash 值，然后再计算下标。</li>
+<li>如果没有碰撞，直接放入桶中。</li>
+<li>如果碰撞了，以链表的方式链接到后面。</li>
+<li>如果链表长度达到阈值（TREEIFY_THRESHOLD == 8）且数组长度 ≥ 64，就把链表转成红黑树；数组长度不足 64 时优先扩容。</li>
+<li>如果节点已经存在就替换旧值。</li>
 <li>如果桶满了（容量 * 加载因子），就需要 resize。</li>
-<li>HashMap 中 hash 函数怎么是是实现的？ 还有哪些 hash 的实现方式？</li>
-<li>高 16bit 不变，低 16bit 和高 16bit 做了一个异或</li>
-<li>（n - 1） &amp; hash --&gt; 得到下标</li>
-<li>还有哪些 Hash 实现方式：可以参考之前的博客 Effective Java 学习笔记 -- hashCode()</li>
-<li>HashMap 怎样解决冲突，讲一下扩容过程，假如一个值在原数组中，现在移动了新数组，位置肯定改变了，那是什么定位到在这个值新数组中的位置，</li>
-<li>将新节点加到链表后，</li>
+<li>HashMap 中 hash 函数是怎么实现的？还有哪些 hash 的实现方式？</li>
+<li>高 16bit 不变，低 16bit 和高 16bit 做了一个异或。</li>
+<li>（n - 1） &amp; hash --&gt; 得到下标。</li>
+<li>还有哪些 Hash 实现方式：可以参考之前的博客 Effective Java 学习笔记 -- hashCode()。</li>
+<li>HashMap 怎样解决冲突，讲一下扩容过程。假如一个值在原数组中，现在移动到了新数组，位置可能改变，那是怎么定位到这个值在新数组中的位置的？</li>
+<li>将新节点加到链表后。</li>
 <li>容量扩充为原来的两倍，然后对每个节点重新计算哈希值。</li>
 <li>这个值只可能在两个地方，一个是原下标的位置，另一种是在下标为 &lt;原下标+原容量&gt; 的位置。</li>
 <li>抛开 HashMap，hash 冲突有那些解决办法？</li>
-<li>开放定址，链地址法</li>
+<li>开放定址，链地址法。</li>
 <li>针对 HashMap 中某个 Entry 链太长，查找的时间复杂度可能达到 O(n)，怎么优化？</li>
-<li>将链表转为红黑树， JDK1.8 已经实现了。</li>
+<li>将链表转为红黑树，JDK1.8 已经实现了。</li>
 <li>数组和 ArrayList 的区别；</li>
-<li>数组可以包含基本类型和对象类型，ArrayList 只能包含对象类型</li>
-<li>数组大小固定，ArrayList 大小可以动态变化</li>
+<li>数组可以包含基本类型和对象类型，ArrayList 只能包含对象类型。</li>
+<li>数组大小固定，ArrayList 大小可以动态变化。</li>
 <li>ArrayList 提供了更多的特性（addAll、removeAll）。</li>
-<li>Arraylist 如何实现排序</li>
+<li>Arraylist 如何实现排序？</li>
 <li>Collections.sort(List<t> list);</t></li>
 <li>sort(List<t> list, Comparator&lt;? super T&gt; c);</t></li>
 <li>HashMap</li>
-<li>数组 + 链表方式存储</li>
-<li>默认容量： 16(2^n 为宜,若定义的初始容量不是 2^n，容量会定义为大于该初始容量的最小 2^n)</li>
-<li>例如：初始容量为 13，则真正的容量是 16.</li>
+<li>数组 + 链表方式存储。</li>
+<li>默认容量：16(2^n 为宜,若定义的初始容量不是 2^n，容量会定义为大于该初始容量的最小 2^n)。</li>
+<li>例如：初始容量为 13，则真正的容量是 16。</li>
 <li>put:</li>
-<li>索引计算 : ((key.hashCode() ^ (key.hashCode() &gt;&gt;&gt; 16)) &amp; (table.length - 1))</li>
+<li>索引计算 : ((key.hashCode() ^ (key.hashCode() &gt;&gt;&gt; 16)) &amp; (table.length - 1))。</li>
 <li>在链表中查找，并记录链表长度，若链表长度达到了 TREEIFY_THRESHOLD(8)，则将该链转成红黑树。</li>
-<li>若在链表中找到了，则替换旧值，若未找到则继续</li>
-<li>当总元素个数超过容量*加载因子时，扩容为原来 2 倍并重新散列</li>
-<li>(元素的下标要么不变，要么变为【原下标+原容量】)。</li>
-<li>将新元素加到链表尾部</li>
-<li>线程不安全</li>
-<li>HashTable</li>
-<li>数组 + 链表方式存储</li>
-<li>默认容量： 11(质数 为宜)</li>
-<li>put:</li>
-<li>索引计算 : （key.hashCode() &amp; 0x7FFFFFFF）% table.length</li>
-<li>若在链表中找到了，则替换旧值，若未找到则继续</li>
+<li>若在链表中找到了，则替换旧值，若未找到则继续。</li>
 <li>当总元素个数超过容量*加载因子时，扩容为原来 2 倍并重新散列。</li>
-<li>将新元素加到链表头部</li>
+<li>(元素的下标要么不变，要么变为【原下标+原容量】)。</li>
+<li>将新元素加到链表尾部。</li>
+<li>线程不安全。</li>
+<li>HashTable</li>
+<li>数组 + 链表方式存储。</li>
+<li>默认容量：11(质数为宜)。</li>
+<li>put:</li>
+<li>索引计算 : （key.hashCode() &amp; 0x7FFFFFFF）% table.length。</li>
+<li>若在链表中找到了，则替换旧值，若未找到则继续。</li>
+<li>当总元素个数超过容量*加载因子时，扩容为原来 2 倍 + 1 并重新散列。</li>
+<li>将新元素加到链表头部。</li>
 <li>对修改 Hashtable 内部共享数据的方法添加了 synchronized，保证线程安全。</li>
-<li>HashMap ，HashTable 区别</li>
+<li>HashMap，HashTable 区别</li>
 <li>默认容量不同。</li>
 <li>索引计算方式不同。</li>
 <li>HashMap 特有的将过长链表转换为红黑树。</li>
 <li>新元素的位置不同。</li>
-<li>线程安全性</li>
+<li>线程安全性。</li>
 <li>HashMap、ConcurrentHashMap 区别。</li>
-<li>索引计算消除了最高位的影响</li>
-<li>默认容量： 16(若定义了初始容量(c)，容量会定义为大于(c + (c &gt;&gt;&gt; 1) +1) 的最小 2^n)</li>
-<li>例如：初始容量为 13，则真正的容量是 32.</li>
-<li>线程安全，并发性能较好</li>
-<li>并发性能好的原因是 ConcurrentHashMap 并不是定义 synchronized 方法，而是在链表头上同步，不同的链表之间是互不影响的。</li>
+<li>索引计算消除了最高位的影响。</li>
+<li>默认容量：16(若定义了初始容量(c)，容量会定义为大于(c + (c &gt;&gt;&gt; 1) +1) 的最小 2^n)。</li>
+<li>例如：初始容量为 13，则真正的容量是 32。</li>
+<li>线程安全，并发性能较好。</li>
+<li>并发性能好的原因是 ConcurrentHashMap（JDK 8）并不是定义 synchronized 方法，而是在链表头节点上同步，不同的链表之间是互不影响的。</li>
 <li>ConcurrentHashMap 原理</li>
-<li>最大特点是引入了 CAS（借助 Unsafe 来实现【native code】）</li>
+<li>最大特点是引入了 CAS（借助 Unsafe 来实现【native code】）。</li>
 <li>CAS有3个操作数，内存值V，旧的预期值A，要修改的新值B。当且仅当预期值A和内存值V相同时，将内存值V修改为B，否则什么都不做。</li>
-<li>Unsafe 借助 CPU 指令 cmpxchg 来实现</li>
+<li>Unsafe 借助 CPU 指令 cmpxchg 来实现。</li>
 <li>使用实例：</li>
-<li>对 sizeCtl 的控制都是用 CAS 来实现的</li>
-<li>sizeCtl ：默认为0，用来控制 table 的初始化和扩容操作。</li>
-<li>-1 代表table正在初始化</li>
-<li>N 表示有 -N-1 个线程正在进行扩容操作</li>
+<li>对 sizeCtl 的控制都是用 CAS 来实现的。</li>
+<li>sizeCtl：默认为0，用来控制 table 的初始化和扩容操作。</li>
+<li>-1 代表table正在初始化。</li>
+<li>其他负值表示正在扩容，数值与参与扩容的线程数相关（resizeStamp 编码）。</li>
 <li>如果table未初始化，表示table需要初始化的大小。</li>
 <li>如果table初始化完成，表示table的容量，默认是table大小的0.75倍，居然用这个公式算0.75（n - (n &gt;&gt;&gt; 2)）。</li>
-<li>CAS 会出现的问题：ABA</li>
+<li>CAS 会出现的问题：ABA。</li>
 <li>对变量增加一个版本号，每次修改，版本号加 1，比较的时候比较版本号。</li>
 <li>TreeMap 和 TreeSet 区别和实现原理</li>
 <li>TreeSet 底层是 TreeMap，TreeMap 是基于红黑树来实现的。</li>
 <li>如果想实现一个线程安全的队列，可以怎么实现？</li>
-<li>知道 LRU 吗，20分钟基于 HashMap 实现一个 LRU 算法，面试官给个地址，进去写代码，面试官远程看</li>
+<li>知道 LRU 吗，20分钟基于 HashMap 实现一个 LRU 算法，面试官给个地址，进去写代码，面试官远程看。</li>
 <li>如何设计实现一个LRU Cache？</li>
-<li>二叉树的遍历方式，前序、中序、后序和层序</li>
+<li>二叉树的遍历方式，前序、中序、后序和层序。</li>
 <li>可以再写一篇了。。</li>
-<li>常见的排序算法时间复杂度（排序算法实现也要重点掌握）</li>
-<li>常见排序算法实现(Java)</li>
+<li>常见的排序算法时间复杂度（排序算法实现也要重点掌握）。</li>
+<li>常见排序算法实现(Java)。</li>
 <li>B+树的了解</li>
-<li>多分支结构有效降低了树的高度</li>
-<li>B 树的各种操作能使 B 树保持较低的高度，从而达到有效避免磁盘过于频繁的查找存取操作，从而有效提高查找效率</li>
+<li>多分支结构有效降低了树的高度。</li>
+<li>B 树的各种操作能使 B 树保持较低的高度，从而达到有效避免磁盘过于频繁的查找存取操作，从而有效提高查找效率。</li>
 </ol>
 <h2 id="算法题">算法题</h2>
 <ol>
@@ -3182,7 +3182,7 @@
 <li>在无序数组中找最大的K个数?</li>
 <li>给定n个数，寻找第k小的数，同时给出时间复杂度</li>
 <li>找一个数组中的第三大数</li>
-<li>找出数组中第一个出现2次的数，</li>
+<li>找出数组中第一个出现2次的数</li>
 <li>求 1-N 中数字 1 的个数。</li>
 <li>判断一个数是不是丑数；</li>
 <li>求第 K 个丑数；</li>
@@ -3198,7 +3198,7 @@
 <li>将M个平均长度为N的有序队列组合成一个有序队列</li>
 <li>10亿条短信，找出前一万条重复率高的</li>
 <li>对一万条数据排序，你认为最好的方式是什么</li>
-<li>假如有100万个玩家，需要对这100W个玩家的积分中前100名的积分，按照顺序显示在网站中，要求是实时更新的。积分可能由做的任务和获得的金钱决定。问如何对着100万个玩家前100名的积分进行实时更新？</li>
+<li>假如有100万个玩家，需要对这100W个玩家的积分中前100名的积分，按照顺序显示在网站中，要求是实时更新的。积分可能由做的任务和获得的金钱决定。问如何对这100万个玩家前100名的积分进行实时更新？</li>
 </ol>
 <ul>
 <li>除了前100名，后100W-100名玩家的积分，让变化的积分跟第100名比较，如果比第100名高，那就替换的原则。</li>
@@ -3221,12 +3221,12 @@
 <li>String 是否可以继承， “+” 怎样实现?</li>
 <li>String 是 final 类，不可继承。</li>
 <li>+ 是通过 StringBuilder（或 StringBuffer） 类，和 append 方法实现</li>
-<li>String，StringBuffer，StringBuilder，区别，项目中那里用到了 StringBuffer 或者 StringBuilder</li>
+<li>String，StringBuffer，StringBuilder，区别，项目中哪里用到了 StringBuffer 或者 StringBuilder</li>
 <li>String 不可变</li>
 <li>StringBuffer，可变，线程安全</li>
-<li>Stringbuilder，可变，线程不安全</li>
+<li>StringBuilder，可变，线程不安全</li>
 <li>String为啥不可变，在内存中的具体形态？</li>
-<li>String 使用 final char value[] 来存放字符序列。</li>
+<li>String 使用 final char value[] 来存放字符序列（JDK 8 及以前；JDK 9 起改为 byte[] 加 coder 标志，即紧凑字符串）。</li>
 <li>Comparable 接口和 Comparator 接口实现比较</li>
 <li>Comparable 是直接在"被比较"的类内部来实现的</li>
 <li>Comparator则是在被比较的类外部实现的</li>
@@ -3241,7 +3241,7 @@
 <li>Java 锁机制</li>
 <li>重入锁、对象锁、类锁的关系</li>
 <li>哪些方法实现线程安全？</li>
-<li>Java 中的同步机制，synchronized 关键字，锁（重入锁）机制，其他解决同步的方 volatile 关键字 ThreadLocal 类的实现原理要懂。</li>
+<li>Java 中的同步机制，synchronized 关键字，锁（重入锁）机制，其他解决同步的方式：volatile 关键字、ThreadLocal 类的实现原理要懂。</li>
 <li>Synchronized 和 lock 区别</li>
 <li>锁的优化策略</li>
 <li>读写分离</li>
@@ -3249,8 +3249,8 @@
 <li>减少锁持有的时间</li>
 <li>多个线程尽量以相同的顺序去获取资源</li>
 <li>Java线程阻塞调用 wait 函数和 sleep 区别和联系，还有函数 yield，notify 等的作用。</li>
-<li>sleep 时线程的方法（让出 CPU），wait 是对象的方法。</li>
-<li>谈谈的 Java 反射的理解，怎么通过反射访问某各类的私有属性</li>
+<li>sleep 是 Thread 的方法（让出 CPU），wait 是 Object 的方法。</li>
+<li>谈谈对 Java 反射的理解，怎么通过反射访问某个类的私有属性</li>
 <li>通过反射，我们可以获取类的运行时内部结构。</li>
 <li>反射 API 中有个方法 getDeclaredFields()</li>
 <li>动态代理的原理</li>
@@ -3261,72 +3261,119 @@
 <h2 id="java-高级">Java 高级</h2>
 <ol>
 <li>GC 算法，除了常见的复制算法，标记整理，标记清除算法，还有哪些？</li>
-<li>增量算法。主要思想是垃圾收集线程与用户线程交替执行。也可以说一边执行垃圾回收一遍执行用户代码。但是这种方法会造成系统吞吐量下降。</li>
+<li>增量算法。主要思想是垃圾收集线程与用户线程交替执行。也可以说一边执行垃圾回收一边执行用户代码。但是这种方法会造成系统吞吐量下降。</li>
 <li>分代收集。这种方法没有使用新算法，只是根据对象的特点将堆分为年轻代和老年代，年轻代使用复制算法，老年代使用标记整理算法。</li>
 <li>垃圾收集器</li>
-<li>收集器收集算法收集区域线程停顿特点serial复制算法新生代单线程收集时必须停顿其他所有工作线程简单高效serial old标记整理老年代单线程收集时必须停顿其他所有工作线程PerNew复制算法新生代多线程serial 的多线程版本Server 模式下首选parallel Scavenge复制算法新生代多线程收集时必须停顿其他所有工作线程注重吞吐量，适合后台计算多parallel old标记整理老年代多线程收集时必须停顿其他所有工作线程同 parallel Scavenge</li>
 </ol>
-<h2 id="cmsconcurrent-mark-sweep并发收集低停顿">CMS（concurrent mark sweep）并发收集、低停顿</h2>
+<table>
+<thead>
+<tr>
+<th>收集器</th>
+<th>收集算法</th>
+<th>收集区域</th>
+<th>线程</th>
+<th>停顿特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Serial</td>
+<td>复制算法</td>
+<td>新生代</td>
+<td>单线程</td>
+<td>收集时必须停顿其他所有工作线程，简单高效</td>
+</tr>
+<tr>
+<td>Serial Old</td>
+<td>标记整理</td>
+<td>老年代</td>
+<td>单线程</td>
+<td>收集时必须停顿其他所有工作线程</td>
+</tr>
+<tr>
+<td>ParNew</td>
+<td>复制算法</td>
+<td>新生代</td>
+<td>多线程</td>
+<td>Serial 的多线程版本，Server 模式下配合 CMS 的首选</td>
+</tr>
+<tr>
+<td>Parallel Scavenge</td>
+<td>复制算法</td>
+<td>新生代</td>
+<td>多线程</td>
+<td>收集时必须停顿其他所有工作线程，注重吞吐量，适合后台计算</td>
+</tr>
+<tr>
+<td>Parallel Old</td>
+<td>标记整理</td>
+<td>老年代</td>
+<td>多线程</td>
+<td>收集时必须停顿其他所有工作线程，同 Parallel Scavenge</td>
+</tr>
+</tbody></table>
+<h3 id="cmsconcurrent-mark-sweep并发收集低停顿">CMS（concurrent mark sweep）并发收集、低停顿</h3>
+<blockquote>
+<p>CMS 在 JDK 9 起被标记废弃，JDK 14 中移除，以下适用于旧版 JDK。</p>
+</blockquote>
 <ol>
 <li>初始标记（CMS initial mark）：仅仅只是标记一下GC Roots能直接关联到的对象，速度很快，需要“Stop The World”。</li>
 <li>并发标记（CMS concurrent mark）：进行GC Roots Tracing的过程，在整个过程中耗时最长。</li>
 <li>重新标记（CMS remark）：为了修正并发标记期间因用户程序继续运作而导致标记产生变动的那一部分对象的标记记录，这个阶段的停顿时间一般会比初始标记阶段稍长一些，但远比并发标记的时间短。此阶段也需要“Stop The World”。</li>
 <li>并发清除（CMS concurrent sweep）</li>
 </ol>
-<h2 id="g1">G1</h2>
+<h3 id="g1">G1</h3>
 <ol>
-<li><p>将整个Java堆划分为多个大小相等的独立区域（Region），虽然还保留新生代和老年代的概念，但新生代和老年代不再是物理隔离的了，而都是一部分Region（不需要连续）的集合。</p>
-</li>
-<li><p>整体使用标记整理，局部使用复制算法。</p>
-</li>
-<li><p>初始标记（Initial Marking） 仅仅只是标记一下GC Roots 能直接关联到的对象，并且修改TAMS（Nest Top Mark Start）的值，让下一阶段用户程序并发运行时，能在正确可以的Region中创建对象，此阶段需要停顿线程，但耗时很短。</p>
-</li>
-<li><p>并发标记（Concurrent Marking） 从GC Root 开始对堆中对象进行可达性分析，找到存活对象，此阶段耗时较长，但可与用户程序并发执行。</p>
-</li>
-<li><p>最终标记（Final Marking） 为了修正在并发标记期间因用户程序继续运作而导致标记产生变动的那一部分标记记录，虚拟机将这段时间对象变化记录在线程的Remembered Set Logs里面，最终标记阶段需要把Remembered Set Logs的数据合并到Remembered Set中，这阶段需要停顿线程，但是可并行执行。</p>
-</li>
-<li><p>筛选回收（Live Data Counting and Evacuation） 首先对各个Region中的回收价值和成本进行排序，根据用户所期望的GC 停顿是时间来制定回收计划。此阶段其实也可以做到与用户程序一起并发执行，但是因为只回收一部分Region，时间是用户可控制的，而且停顿用户线程将大幅度提高收集效率。</p>
-</li>
+<li>将整个Java堆划分为多个大小相等的独立区域（Region），虽然还保留新生代和老年代的概念，但新生代和老年代不再是物理隔离的了，而都是一部分Region（不需要连续）的集合。</li>
+<li>整体使用标记整理，局部使用复制算法。</li>
 </ol>
-<h2 id="g1-vs-cms">G1 vs CMS</h2>
+<p>G1 收集过程：</p>
+<ol>
+<li>初始标记（Initial Marking） 仅仅只是标记一下GC Roots 能直接关联到的对象，并且修改TAMS（Next Top Mark Start）的值，让下一阶段用户程序并发运行时，能在正确的Region中创建对象，此阶段需要停顿线程，但耗时很短。</li>
+<li>并发标记（Concurrent Marking） 从GC Root 开始对堆中对象进行可达性分析，找到存活对象，此阶段耗时较长，但可与用户程序并发执行。</li>
+<li>最终标记（Final Marking） 为了修正在并发标记期间因用户程序继续运作而导致标记产生变动的那一部分标记记录，虚拟机将这段时间对象变化记录在线程的Remembered Set Logs里面，最终标记阶段需要把Remembered Set Logs的数据合并到Remembered Set中，这阶段需要停顿线程，但是可并行执行。</li>
+<li>筛选回收（Live Data Counting and Evacuation） 首先对各个Region中的回收价值和成本进行排序，根据用户所期望的GC 停顿时间来制定回收计划。此阶段其实也可以做到与用户程序一起并发执行，但是因为只回收一部分Region，时间是用户可控制的，而且停顿用户线程将大幅度提高收集效率。</li>
+</ol>
+<h3 id="g1-vs-cms">G1 vs CMS</h3>
 <p>我们选择哪个收集器是由我们垃圾回收的目标来决定的，主要考虑以下几点：</p>
 <ol>
 <li>吞吐量</li>
 <li>停顿时间</li>
 <li>堆容量</li>
 </ol>
-<h3 id="两种收集器的取舍旧版-jdk">两种收集器的取舍（旧版 JDK）</h3>
+<h4 id="两种收集器的取舍旧版-jdk">两种收集器的取舍（旧版 JDK）</h4>
 <ol>
 <li>G1 基本不用配置，低停顿，用于大容量的堆。但是他牺牲了应用程序的吞吐量和部分堆空间。</li>
 <li>CMS 配置比较复杂，合理的低停顿，用于中等或更小的堆。</li>
 <li>所以当你觉得配置 CMS 太难了，或你的堆在 2 G 以上，或你想要显式的指定停顿时间那么你可以使用 G1。否则使用 CMS</li>
 </ol>
-<h2 id="java-内存模型">Java 内存模型</h2>
+<h3 id="java-内存模型">Java 内存模型</h3>
 <ol>
 <li>深入理解 Java 虚拟机</li>
 </ol>
-<h2 id="问-jvm-内存分代机制会问分为那几个代各个代特点分代回收的优点这个问了很多次">问 JVM 内存分代机制（会问分为那几个代，各个代特点），分代回收的优点（这个问了很多次）。</h2>
+<h3 id="jvm-内存分代机制与分代回收的优点">JVM 内存分代机制与分代回收的优点</h3>
+<p>（会问分为哪几个代，各个代特点；这个问了很多次）</p>
 <ol>
 <li>分为年轻代和老年代，年轻代中的对象生命周期短，基本是朝生夕死，所以需要频繁的回收；老年代中的对象一般都能熬过多次 GC 所以他们不需要频繁回收。分代收集利用了这种特点，年轻代使用复制算法，老年代使用标记整理算法，所以总的来说分代收集的效率相对还是不错的。</li>
 </ol>
-<h2 id="java-虚拟机类加载机制双亲委派模型">Java 虚拟机类加载机制，双亲委派模型</h2>
+<h3 id="java-虚拟机类加载机制双亲委派模型">Java 虚拟机类加载机制，双亲委派模型</h3>
 <ol>
 <li>深入理解 Java 虚拟机</li>
 </ol>
-<h2 id="gc-roots-不可达的对象是可以回收的">GC roots 不可达的对象是可以回收的。</h2>
+<h3 id="gc-roots不可达的对象是可以回收的">GC Roots：不可达的对象是可以回收的</h3>
+<p>可作为 GC Roots 的引用：</p>
 <ol>
 <li>栈中的引用的对象</li>
 <li>方法区常量引用的对象</li>
 <li>方法区静态域引用的对象</li>
 </ol>
-<h2 id="介绍一下-java-的强软弱虚四种引用问什么时候使用软引用">介绍一下 Java 的强软弱虚四种引用，问什么时候使用软引用</h2>
+<h3 id="java-的强软弱虚四种引用什么时候使用软引用">Java 的强软弱虚四种引用，什么时候使用软引用</h3>
 <ol>
 <li>一般 new 出来的对象都是强引用，GC 不会回收强引用的对象</li>
 <li>软引用：软引用的对象不那么重要，当内存不足时可以被回收。非常适合于创建缓存。</li>
 <li>弱引用：只是引用一个对象，若一个对象的所有引用都是弱引用的话，下次 GC 会回收该对象。一般用在集合类中，特别是哈希表。</li>
 <li>虚引用：一般用于对实现比较精细的内存使用控制。对于移动设备来说比较有意义</li>
 </ol>
-<h2 id="rpc-原理">RPC 原理</h2>
+<h3 id="rpc-原理">RPC 原理</h3>
 <ol>
 <li>你应该知道的 RPC 原理</li>
 </ol>
@@ -3348,96 +3395,94 @@
 <li>dispatcher Servlet 将请求转发到相应的 Controller</li>
 <li>通过 View Resolver 进行视图解析</li>
 <li>返回给用户</li>
-</ol>
-<p>7.SpringMVC 的设计模式</p>
-<p>8.Spring 的 annotation 如何实现</p>
-<p>9.Spring拦截器怎么使用，Controller是单例吗</p>
-<ol>
-<li><p>基于 XML 配置文件</p>
-</li>
-<li><p>基于注解</p>
-</li>
-<li><p>基于 Spring 定义的 MethodInterceptor 接口</p>
-</li>
+<li>SpringMVC 的设计模式</li>
+<li>Spring 的 annotation 如何实现</li>
+<li>Spring拦截器怎么使用，Controller是单例吗</li>
+<li>基于 XML 配置文件</li>
+<li>基于注解</li>
+<li>基于 Spring 定义的 MethodInterceptor 接口</li>
 </ol>
 <h2 id="数据库">数据库</h2>
-<p>1.SQL 优化方案
-2. 根据我目前的知识水平，大概分为两类：
-3. 多表连接时不直接连接表，而是先用 where 筛选出符合条件的记录然后进行连接。一般情况下，筛选一次会除去相当多的无效记录，这会极大的提高效率。
-4. 当前的 SQL 是否合理的使用了索引。如果设置的索引没有使用的话，会导致全表扫描。效率上会差很多。没有利用索引的情况一般有以下几种：
-5以“%”开头的LIKE语句，模糊匹配
-6. OR 语句前后没有同时使用索引
-7. 数据类型出现隐式转化（如varchar不加单引号的话可能会自动转换为int型）
-8. where 子句中对字段进行表达式操作
-9. 在where子句中对字段进行函数操作
-10. 索引有哪分别有什么特点？
-11. 从数据结构来划分的话，主要有两种：一种是基于 B+ 树的索引，一种是基于哈希表的索引。基于哈希表的索引在等值查询上有绝对的优势，但其他方面就不是很好了。B+ 树是一种多分支的树结构，相比二叉树来说高度降低了很多，能够有效的减少磁盘 IO，所以我们平时使用的都是基于 B+ 树的索引
-12. 索引为什么用 B不用二叉树，有什么好处？
-13. 基于 B 索引实现，降低了树的高度，减少了磁盘 IO 的次数。
-14. 数据库索引优点和缺点
-15. 优点：有效查询；
-16. 缺点：操作数据时需要对索引进行更新，效率上稍微差一点；索引需要占用一定的空间。
-17. 数据库事务的四个隔离，MySql 在哪一个级别</p>
+<ol>
+<li>SQL 优化方案</li>
+<li>根据我目前的知识水平，大概分为两类：</li>
+<li>多表连接时不直接连接表，而是先用 where 筛选出符合条件的记录然后进行连接。一般情况下，筛选一次会除去相当多的无效记录，这会极大的提高效率。</li>
+<li>当前的 SQL 是否合理的使用了索引。如果设置的索引没有使用的话，会导致全表扫描。效率上会差很多。没有利用索引的情况一般有以下几种：</li>
+<li>以“%”开头的LIKE语句，模糊匹配</li>
+<li>OR 语句前后没有同时使用索引</li>
+<li>数据类型出现隐式转化（如varchar不加单引号的话可能会自动转换为int型）</li>
+<li>where 子句中对字段进行表达式操作</li>
+<li>在where子句中对字段进行函数操作</li>
+<li>索引分别有什么特点？</li>
+<li>从数据结构来划分的话，主要有两种：一种是基于 B+ 树的索引，一种是基于哈希表的索引。基于哈希表的索引在等值查询上有绝对的优势，但其他方面就不是很好了。B+ 树是一种多分支的树结构，相比二叉树来说高度降低了很多，能够有效的减少磁盘 IO，所以我们平时使用的都是基于 B+ 树的索引</li>
+<li>索引为什么用 B+ 树不用二叉树，有什么好处？</li>
+<li>基于 B+ 树索引实现，降低了树的高度，减少了磁盘 IO 的次数。</li>
+<li>数据库索引优点和缺点</li>
+<li>优点：有效查询；</li>
+<li>缺点：操作数据时需要对索引进行更新，效率上稍微差一点；索引需要占用一定的空间。</li>
+<li>数据库事务的四个隔离级别，MySQL 在哪一个级别</li>
+</ol>
 <blockquote>
-<p>MyL 默认隔离级别为 Repeatable read</p>
+<p>MySQL（InnoDB）默认隔离级别为 Repeatable Read</p>
 </blockquote>
 <h2 id="操作系统">操作系统</h2>
 <ol>
-<li>进程和线程的区别. 进程是拥有资基本单位，线程是 CPU 调度的基本单位</li>
+<li>进程和线程的区别：进程是拥有资源的基本单位，线程是 CPU 调度的基本单位</li>
 <li>进程拥有独立的地址空间，同一个进程的线程共享该进程的地址空间</li>
 <li>进程上下文切换相对线程上下文切换会消耗更多的资源</li>
 <li>一个进程必须至少拥有一个线程</li>
 <li>一个线程死掉就等于整个进程死掉，所以多进程的程序相对于多线程的程序来说会更健壮</li>
 <li>通信方式不同，线程通过进程内的资源进行通信，进程的通信有多种方式，包括管道、共享内存、消息等等。</li>
-<li>进程间通信
-9.道（Pip及有名管道（named pipe）：管道可用于具有亲缘关系进程间的通信，有名管道克服了管道没有名字的限制，因此，除具有管道所具有的功能外，它还允许无亲缘关系进程间的通信；</li>
+<li>进程间通信</li>
+<li>管道（Pipe）及有名管道（named pipe）：管道可用于具有亲缘关系进程间的通信，有名管道克服了管道没有名字的限制，因此，除具有管道所具有的功能外，它还允许无亲缘关系进程间的通信；</li>
 <li>信号（Signal）：信号是比较复杂的通信方式，用于通知接受进程有某种事件发生，除了用于进程间通信外，进程还可以发送信号给进程本身；</li>
 <li>报文（Message）队列（消息队列）：消息队列是消息的链接表。有足够权限的进程可以向队列中添加消息，被赋予读权限的进程则可以读走队列中的消息。消息队列克服了信号承载信息量少，管道只能承载无格式字节流以及缓冲区大小受限等缺点。</li>
 <li>共享内存：使得多个进程可以访问同一块内存空间，是最快的可用IPC形式。是针对其他通信机制运行效率较低而设计的。往往与其它通信机制，如信号量结合使用，来达到进程间的同步及互斥。</li>
 <li>信号量（semaphore）：主要作为进程间以及同一进程不同线程之间的同步手段。</li>
 <li>套接口（Socket）：更为一般的进程间通信机制，可用于不同机器之间的进程间通信。</li>
-<li>在共享内存中如何使用utex</li>
-<li>selt 和 ell</li>
-<li>操作系哪几部分组进程结构</li>
-<li>多进程线程的区别</li>
-<li>什么时用多线程，时候使用多进程</li>
-<li>Jav多线程与操统线程的关系</li>
-<li>一般线守护线程的</li>
-<li>多线程线程的实现</li>
-<li>死锁的，死锁避免*</li>
-<li>互斥条件
-. 占有和等待条件</li>
+<li>在共享内存中如何使用 mutex</li>
+<li>select 和 epoll</li>
+<li>操作系统由哪几部分组成，进程结构</li>
+<li>多进程多线程的区别</li>
+<li>什么时候使用多线程，什么时候使用多进程</li>
+<li>Java多线程与操作系统线程的关系</li>
+<li>一般线程与守护线程的区别</li>
+<li>多线程的线程实现</li>
+<li>死锁的条件，死锁避免</li>
+<li>互斥条件</li>
+<li>占有和等待条件</li>
 <li>不剥夺条件</li>
 <li>循环等待</li>
-<li>linux中如何查看等命令</li>
-<li>不同进开了同一个，那么这两个进程得到的文件描述符（fd）相同吗</li>
-<li>不一定，因开文件有三个表，inode 表，系统文件描述符表，进程文件描述符表。不同进程的文件描述符的范围是一样的，有可能刚好相同，也有可能不相同</li>
+<li>linux中如何查看进程等命令</li>
+<li>不同进程打开了同一个文件，那么这两个进程得到的文件描述符（fd）相同吗</li>
+<li>不一定，因为打开文件有三个表，inode 表，系统文件描述符表，进程文件描述符表。不同进程的文件描述符的范围是一样的，有可能刚好相同，也有可能不相同</li>
 <li>两个线程如何同时监听端口。</li>
-<li>SO_REEPORT 参数。</li>
+<li>SO_REUSEPORT 参数。</li>
 </ol>
 <h2 id="计算机网络">计算机网络</h2>
+<p>各层协议与握手细节另见<a href="computer_network_foundation.html">计算机网络基础</a>。</p>
 <ol>
-<li>HTTP 状态码有哪一一解释含义</li>
-<li>1xx 
-3100 服务接收到部分请求，但是一旦服务器并没有拒绝该请求，客户端应该继续发送其余的请求。</li>
-<li>2xx 成功
-5200 OK求成功（其后是对GET和POST请求的应答文档。）</li>
-<li>3xx 重定向
- 304 NoModified 未修改的文档。客户端有缓冲的文档并发出了一个条件性的请求（一般是提供If-Modified-Since头表示客户只想比指定日期更新的文档）。服务器告诉客户，原来缓冲的文档还可以继续使用。</li>
+<li>HTTP 状态码有哪些，一一解释含义</li>
+<li>1xx 信息</li>
+<li>100 Continue：服务器已接收到部分请求，且尚未拒绝该请求，客户端应该继续发送其余的请求。</li>
+<li>2xx 成功</li>
+<li>200 OK：请求成功（其后是对GET和POST请求的应答文档。）</li>
+<li>3xx 重定向</li>
+<li>304 Not Modified：未修改的文档。客户端有缓冲的文档并发出了一个条件性的请求（一般是提供If-Modified-Since头表示客户只想比指定日期更新的文档）。服务器告诉客户，原来缓冲的文档还可以继续使用。</li>
 <li>4xx: 客户端错误</li>
-<li>400 BaRequest 服务器未能理解请求。</li>
-<li>404 Not Found 服务器无法找到被请求的页面。</li>
+<li>400 Bad Request：服务器未能理解请求。</li>
+<li>404 Not Found：服务器无法找到被请求的页面。</li>
 <li>5xx: 服务器错误</li>
-<li>500 Iernal Server Error 请求未完成。服务器遇到不可预知的情况。</li>
-<li>HTTP 请求头有哪介绍平时见过的，怎么利用这些信息来进行前后端调试</li>
-<li>Host,求的域名</li>
+<li>500 Internal Server Error：请求未完成。服务器遇到不可预知的情况。</li>
+<li>HTTP 请求头有哪些，介绍平时见过的，怎么利用这些信息来进行前后端调试</li>
+<li>Host，请求的域名</li>
 <li>User-Agent，用户的浏览器版本信息</li>
 <li>Accept，响应的内容类型</li>
-<li>Accept-Language, 接受的语言</li>
-<li>Accept-Encoding, 可接受的编码方式</li>
+<li>Accept-Language，接受的语言</li>
+<li>Accept-Encoding，可接受的编码方式</li>
 <li>Cookie，本地的 Cookie 信息</li>
-<li>if-Modified-Since, 本地有缓存，如果在那之后没有做修改，则可以直接使用本地缓存。</li>
-<li>TCP 和 UDP 别</li>
+<li>If-Modified-Since，本地有缓存，如果在那之后没有做修改，则可以直接使用本地缓存。</li>
+<li>TCP 和 UDP 区别</li>
 </ol>
 <table>
 <thead>
@@ -3468,53 +3513,54 @@
 <td style="text-align:center">快</td>
 </tr>
 </tbody></table>
-<ol>
+<ol start="22">
 <li>HTTP1.0 和 1.1 的区别</li>
 <li>最主要的区别1.1 支持持久连接。Connection 请求头的值为 Keep-Alive 时，客户端通知服务器返回本次请求结果后保持连接；Connection 请求头的值为 close 时，客户端通知服务器返回本次请求结果后关闭连接。</li>
 <li>1.1 支持断点续传。RANGE:bytes=XXX 表示要求服务器从文件 XXX 字节处开始传送</li>
 <li>还有一些其他的改进，有兴趣可以自行查阅相关资料</li>
-<li>HTTP 和 HTT 的主要区别</li>
-<li>安全。HTT直接与 TCP 通信，而 HTTPS 是先与 SSL（加密） 通信，然后再由 SSL 和 TCP 通信</li>
-<li>滑动窗口算法
-8又称回退 N（go-back-N）,发送方的窗口滑动是由接收方是否已成功收到数据包来决定的。即接收方的窗口向前滑动后发送方的窗口才会向前滑动。//TODO</li>
-<li>域名解析详细过程0. IP 分为几类，都代表什么，私网是哪些</li>
-<li>A：前 1yte 为网络标识，剩下的是主机标识</li>
+<li>HTTP 和 HTTPS 的主要区别</li>
+<li>安全。HTTP直接与 TCP 通信，而 HTTPS 是先与 SSL/TLS（加密） 通信，然后再由 SSL/TLS 和 TCP 通信</li>
+<li>滑动窗口算法</li>
+<li>又称回退 N（go-back-N）,发送方的窗口滑动是由接收方是否已成功收到数据包来决定的。即接收方的窗口向前滑动后发送方的窗口才会向前滑动。注意：TCP 实际使用累积确认，配合 SACK 可选择性重传，与纯 go-back-N 并不相同。</li>
+<li>域名解析详细过程</li>
+<li>IP 分为几类，都代表什么，私网是哪些</li>
+<li>A：前 1 byte 为网络标识，剩下的是主机标识</li>
 <li>B：前 2 bytes 为网络标识</li>
 <li>C：前 3 bytes 为网络标识</li>
 <li>D：为多播地址，最高位为 1110</li>
-<li>E：特殊 IP。例如 0.0.0.0，127.0.0.1,255.255.255.255 等等</li>
-<li>IP 头组成；
-. 计算机中的同步和</li>
-<li>发现百不去，怎么*</li>
-<li>查看 DN解析是否正确。若有错误，删除本地 DNS 缓存</li>
+<li>E：240.0.0.0–255.255.255.255，保留实验用。0.0.0.0、127.0.0.1、255.255.255.255 等为特殊用途地址，不属于 E 类</li>
+<li>IP 头组成；</li>
+<li>计算机中的同步和异步</li>
+<li>发现百度上不去，怎么办</li>
+<li>查看 DNS 解析是否正确。若有错误，删除本地 DNS 缓存</li>
 <li>若 DNS 没有问题，使用 traceroute 检测路径，若路径不通则说明网路阻塞，暂时就别上网了</li>
 <li>traceroute 没有问题，ping 也能通一般就是服务器端出问题了。</li>
 </ol>
 <h2 id="分布式集群等高级主题">分布式/集群等高级主题</h2>
 <ol>
-<li>负载均衡算法
-2随机：负载均法随机的把负载分配到各个可用的服务器上。</li>
+<li>负载均衡算法</li>
+<li>随机：负载均衡算法随机地把负载分配到各个可用的服务器上。</li>
 <li>轮询：按顺序将新的连接请求分配给下一个服务器</li>
 <li>加权轮询：每台服务器接受到的连接数按权重分配，一般是用在应用服务器的处理能力大小不同的情况下。</li>
 <li>最少连接：把新连接分配给当前连接最少的服务器</li>
-<li>BLABAL...</li>
-<li>分布式数据库
-8分布式数据库了原来集中式数据库不具备的高可用性和拓展能力</li>
+<li>等等</li>
+<li>分布式数据库</li>
+<li>分布式数据库提供了原来集中式数据库不具备的高可用性和拓展能力</li>
 </ol>
 <h2 id="技术开放题">技术开放题</h2>
 <ol>
-<li>如何设计一个高并发的</li>
-<li>数据库的优化括合理的事务隔离级别、SQL语句优化、索引的优化</li>
+<li>如何设计一个高并发的系统</li>
+<li>数据库的优化包括合理的事务隔离级别、SQL语句优化、索引的优化</li>
 <li>使用缓存，尽量减少数据库 IO</li>
 <li>分布式数据库、分布式缓存</li>
 <li>服务器的负载均衡</li>
 <li>现在一个网页响应速度变慢了，假如我把这个任务交给你，你怎么处理这个问题</li>
-<li>负载均衡题，数千负载部署到机器上，要求对问题进行抽象，建模，提出解决方案。</li>
-<li>美团面试到一个城试应聘者，面试有三天，每天面试官上午可以面试三场，下午可以面试四场，怎么设计面试系统，面试者可以选择面试日期，面试时间和面试官。</li>
-<li>有一些爬P不断的美团网站，现在美团设定一个IP5分钟之内访问美团网站超过100次，就判定为爬虫IP，怎么设计这个程序？如果100改成10000，怎么设计？</li>
-<li>假设在时刻由几万发请求同时产生，请设计一个方案来处理这种情况。</li>
-<li>问我简学校 oj台这个项目怎么实现1000人并发?并发的性能瓶颈在哪?</li>
-<li>因为还没完现处于开发阶段，只跟面试官说了下自己的构想，nginx+tomcat集群，性能瓶颈可能出现在网络io和java gc上，然后说了下jvm gc的优化，如何实现session共享。最后我问了下面试官这样设计可以吗，他说这样设计不行可能有问题，没有告诉我问题出现在哪里。</li>
+<li>负载均衡题：把数千个负载部署到机器上，要求对问题进行抽象，建模，提出解决方案。</li>
+<li>美团面试：一个城市的应聘者，面试有三天，每天面试官上午可以面试三场，下午可以面试四场，怎么设计面试系统，面试者可以选择面试日期，面试时间和面试官。</li>
+<li>有一些爬虫IP不断地访问美团网站，现在美团设定一个IP 5分钟之内访问美团网站超过100次，就判定为爬虫IP，怎么设计这个程序？如果100改成10000，怎么设计？</li>
+<li>假设在某一时刻有几万个请求同时产生，请设计一个方案来处理这种情况。</li>
+<li>问我简历中学校 OJ 平台这个项目怎么实现1000人并发?并发的性能瓶颈在哪?</li>
+<li>因为还没完成，现处于开发阶段，只跟面试官说了下自己的构想，nginx+tomcat集群，性能瓶颈可能出现在网络io和java gc上，然后说了下jvm gc的优化，如何实现session共享。最后我问了下面试官这样设计可以吗，他说这样设计不行可能有问题，没有告诉我问题出现在哪里。</li>
 </ol>
 
                                 
@@ -3542,7 +3588,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Java 基础、集合与垃圾回收","level":"1.23.2","depth":2,"next":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"previous":{"title":"Go 语法、并发与调试","level":"1.23.1","depth":2,"path":"notes/golang/go.md","ref":"notes/golang/go.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/java.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Java 基础、集合与垃圾回收","level":"1.23.2","depth":2,"next":{"title":"Node.js、npm 与前端构建","level":"1.23.3","depth":2,"path":"notes/nodejs.md","ref":"notes/nodejs.md","articles":[]},"previous":{"title":"Go 语法、并发与调试","level":"1.23.1","depth":2,"path":"notes/golang/go.md","ref":"notes/golang/go.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/java.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3565,8 +3611,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

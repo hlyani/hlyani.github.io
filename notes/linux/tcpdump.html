@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,11 +3074,11 @@
                                 <h1 id="tcpdump-抓包与过滤规则">tcpdump 抓包与过滤规则</h1>
 <p>抓取前先用 <code>ip route get 目标地址</code> 选接口，限制报文数量和采集范围。对外分享前检查报文是否包含业务数据、Cookie 或认证头。只排查连接建立时通常无需保留完整载荷。</p>
 <h2 id="一基础概念">一、基础概念</h2>
-<pre><code>tcpdump [option] [proto] [direction] [type]
+<pre><code class="lang-text">tcpdump [option] [proto] [direction] [type]
 </code></pre>
 <blockquote>
 <ul>
-<li>proto: ip, ip6, arp, rarp, atalk, aarp, decnet, sca, lat, mopdl,  moprc,  iso,  stp, ipx,  netbeui </li>
+<li>proto: ip, ip6, arp, rarp, atalk, aarp, decnet, sca, lat, mopdl,  moprc,  iso,  stp, ipx,  netbeui</li>
 <li>direction：src, dst</li>
 <li>type：host, net, port, portrange</li>
 </ul>
@@ -3106,15 +3106,16 @@
 <h3 id="4操作符">4、操作符</h3>
 <ul>
 <li>and / &amp;&amp;</li>
-<li>or / || </li>
+<li>or / ||</li>
 <li>not / !</li>
 <li>=</li>
 <li>==</li>
 <li>!=</li>
 </ul>
-<h3 id="5关键字接口">5、关键字接口</h3>
+<h3 id="5接口与进程关键字macosbsd-扩展">5、接口与进程关键字（macOS/BSD 扩展）</h3>
+<p>以下关键字来自 macOS/BSD 的 pktap 扩展，Linux 版 tcpdump 不支持：</p>
 <ul>
-<li>if：表示网卡接口名、</li>
+<li>if：表示网卡接口名</li>
 <li>proc：表示进程名</li>
 <li>pid：表示进程 id</li>
 <li>svc：表示 service class</li>
@@ -3122,10 +3123,10 @@
 <li>eproc：表示 effective process name</li>
 <li>epid：表示 effective process ID</li>
 </ul>
-<pre><code>tcpdump "( if=en0 and proc =nc ) || (if != en0 and dir=in)"
+<pre><code class="lang-bash">tcpdump <span class="hljs-string">"( if=en0 and proc =nc ) || (if != en0 and dir=in)"</span>
 </code></pre>
 <h3 id="6输出内容结构">6、输出内容结构</h3>
-<pre><code>21:26:49.013621 IP 172.20.20.1.15605 &gt; 172.20.20.2.5920: Flags [P.], seq 49:97, ack 106048, win 4723, length 48
+<pre><code class="lang-text">21:26:49.013621 IP 172.20.20.1.15605 &gt; 172.20.20.2.5920: Flags [P.], seq 49:97, ack 106048, win 4723, length 48
 </code></pre>
 <ol>
 <li>时分秒毫秒 21:26:49.013621</li>
@@ -3149,25 +3150,25 @@
 <ul>
 <li><code>-n</code>：不把ip转化成域名，直接显示  ip，避免执行 DNS lookups 的过程，速度会快很多</li>
 <li><code>-nn</code>：不把协议和端口号转化成名字，速度也会快很多。</li>
-<li><code>-N</code>：不打印出host 的域名部分.。比如,，如果设置了此选现，tcpdump 将会打印'nic' 而不是 'nic.ddn.mil'.</li>
+<li><code>-N</code>：不打印出host 的域名部分。比如，如果设置了此选项，tcpdump 将会打印'nic' 而不是 'nic.ddn.mil'.</li>
 </ul>
 <h4 id="2过滤结果输出到文件">2、过滤结果输出到文件</h4>
-<pre><code>tcpdump icmp -w icmp.pcap
+<pre><code class="lang-bash">tcpdump icmp <span class="hljs-attr">-w</span> icmp.pcap
 </code></pre>
 <h4 id="3从文件中读取数据包">3、从文件中读取数据包</h4>
-<pre><code>tcpdump icmp -r all.pcap
+<pre><code class="lang-bash">tcpdump icmp <span class="hljs-attr">-r</span> all.pcap
 </code></pre>
 <h4 id="4详细输出">4、详细输出</h4>
 <ul>
 <li><code>-v</code>：产生详细的输出. 比如包的TTL，id标识，数据包长度，以及IP包的一些选项。同时它还会打开一些附加的包完整性检测，比如对IP或ICMP包头部的校验和。</li>
 <li><code>-vv</code>：产生比-v更详细的输出. 比如NFS回应包中的附加域将会被打印, SMB数据包也会被完全解码。</li>
-<li><code>-vvv</code>：产生比-vv更详细的输出。比如 telent 时所使用的SB, SE 选项将会被打印, 如果telnet同时使用的是图形界面，其相应的图形选项将会以16进制的方式打印出来。</li>
+<li><code>-vvv</code>：产生比-vv更详细的输出。比如 telnet 时所使用的SB, SE 选项将会被打印, 如果telnet同时使用的是图形界面，其相应的图形选项将会以16进制的方式打印出来。</li>
 </ul>
 <h4 id="5时间显示">5、时间显示</h4>
 <ul>
 <li><code>-t</code>：在每行的输出中不输出时间</li>
-<li><code>-tt</code>：在每行的输出中会输出时间戳</li>
-<li><code>-ttt</code>：输出每两行打印的时间间隔(以毫秒为单位)</li>
+<li><code>-tt</code>：在每行的输出中输出自 Unix epoch 的时间戳</li>
+<li><code>-ttt</code>：输出每两行打印的时间间隔(以微秒为单位)</li>
 <li><code>-tttt</code>：在每行打印的时间戳之前添加日期的打印（此种选项，输出的时间最直观）</li>
 </ul>
 <h4 id="6显示数据包的头部">6、显示数据包的头部</h4>
@@ -3185,9 +3186,9 @@
 <ul>
 <li><code>-D</code> : 显示所有可用网络接口的列表</li>
 <li><code>-e</code> : 每行的打印输出中将包括数据包的数据链路层头部信息</li>
-<li><code>-E</code> : 揭秘IPSEC数据</li>
+<li><code>-E</code> : 解密IPSEC数据</li>
 <li><code>-L</code> ：列出指定网络接口所支持的数据链路层的类型后退出</li>
-<li><code>-Z</code>：后接用户名，在抓包时会受到权限的限制。如果以root用户启动tcpdump，tcpdump将会有超级用户权限。</li>
+<li><code>-Z</code>：后接用户名。以root启动tcpdump时，打开抓包设备后降权到指定用户运行，缩小权限暴露面。</li>
 <li><code>-d</code>：打印出易读的包匹配码</li>
 <li><code>-dd</code>：以C语言的形式打印出包匹配码.</li>
 <li><code>-ddd</code>：以十进制数的形式打印出包匹配码</li>
@@ -3198,57 +3199,58 @@
 <li><code>-l</code> : 基于行的输出，便于你保存查看，或者交给其它工具分析</li>
 <li><code>-q</code> : 简洁地打印输出。即打印很少的协议相关信息, 从而输出行都比较简短.</li>
 <li><code>-c</code> : 捕获 count 个包 tcpdump 就退出</li>
-<li><code>-s</code> :  tcpdump 默认只会截取前 <code>96</code> 字节的内容，要想截取所有的报文内容，可以使用 <code>-s number</code>， <code>number</code> 就是你要截取的报文字节数，如果是 0 的话，表示截取报文全部内容。</li>
+<li><code>-s</code> : 旧版 tcpdump 默认只截取前 <code>96</code> 字节；新版（4.0+）默认 snaplen 为 262144，基本等于完整报文。<code>-s number</code> 指定截取的报文字节数，<code>-s 0</code> 表示截取报文全部内容。</li>
 <li><code>-S</code> : 使用绝对序列号，而不是相对序列号</li>
 <li><code>-C</code>：file-size，tcpdump 在把原始数据包直接保存到文件中之前, 检查此文件大小是否超过file-size. 如果超过了, 将关闭此文件,另创一个文件继续用于原始数据包的记录. 新创建的文件名与-w 选项指定的文件名一致, 但文件名后多了一个数字.该数字会从1开始随着新创建文件的增多而增加. file-size的单位是百万字节(nt: 这里指1,000,000个字节,并非1,048,576个字节, 后者是以1024字节为1k, 1024k字节为1M计算所得, 即1M=1024 ＊ 1024 ＝ 1,048,576)</li>
 <li><code>-F</code>：使用file 文件作为过滤条件表达式的输入, 此时命令行上的输入将被忽略.</li>
 </ul>
 <h2 id="二示例">二、示例</h2>
 <h3 id="1基于网卡源ip地址过滤">1、基于网卡、源IP地址过滤</h3>
-<pre><code>tcpdump -i eth2 src 192.168.1.127
+<pre><code class="lang-bash">tcpdump <span class="hljs-attr">-i</span> eth2 src 192.168.1.127
 </code></pre>
 <blockquote>
 <p>所有网卡可用 <code>-i any</code></p>
 </blockquote>
 <h3 id="2基于源网段过滤">2、基于源、网段过滤</h3>
-<pre><code>tcpdump net 192.168.1.0/24
+<pre><code class="lang-bash">tcpdump net 192.168.1.0/24
 </code></pre>
-<pre><code>tcpdump src net 192.168
+<pre><code class="lang-bash">tcpdump src net 192.168
 </code></pre>
 <h3 id="3基于源端口过滤">3、基于源、端口过滤</h3>
-<pre><code>tcpdump src port 80 or 8088
+<pre><code class="lang-bash">tcpdump <span class="hljs-string">'src port 80 or src port 8088'</span>
 </code></pre>
-<pre><code>tcpdump src portrange 8000-8080
+<pre><code class="lang-bash">tcpdump src portrange 8000-8080
 </code></pre>
 <h3 id="4基于协议过滤">4、基于协议过滤</h3>
 <blockquote>
 <p>ip, ip6, arp, rarp, atalk, aarp, decnet, sca, lat, mopdl,  moprc,  iso,  stp, ipx, netbeui</p>
 </blockquote>
-<pre><code>tcpdump icmp
+<pre><code class="lang-bash">tcpdump icmp
 </code></pre>
 <h3 id="5基于ip协议的版本进行过滤">5、基于IP协议的版本进行过滤</h3>
 <blockquote>
 <p>6 表示tcp在ip报文中的编号</p>
 </blockquote>
 <p>ipv4</p>
-<pre><code>tcpdump 'ip proto tcp'
+<pre><code class="lang-bash">tcpdump <span class="hljs-string">'ip proto tcp'</span>
 tcpdump ip proto 6
-tcpdump 'ip protochain tcp'
+tcpdump <span class="hljs-string">'ip protochain tcp'</span>
 tcpdump ip protochain 6
 </code></pre>
 <p>ipv6</p>
-<pre><code>tcpdump 'ip6 proto tcp'
+<pre><code class="lang-bash">tcpdump <span class="hljs-string">'ip6 proto tcp'</span>
 tcpdump ip6 proto 6
-tcpdump 'ip6 protochain tcp'
+tcpdump <span class="hljs-string">'ip6 protochain tcp'</span>
 tcpdump ip6 protochain 6
 </code></pre>
 <h3 id="6基于包大小过滤">6、基于包大小过滤</h3>
-<pre><code>tcpdump less 32 
-tcpdump greater 64 
-tcpdump &lt;= 128
+<pre><code class="lang-bash">tcpdump less 32
+tcpdump greater 64
+<span class="hljs-comment"># &lt;= 等符号要加引号，否则被 shell 当作重定向</span>
+tcpdump <span class="hljs-string">'&lt;= 128'</span>
 </code></pre>
 <h3 id="7基于mac地址过滤">7、基于mac地址过滤</h3>
-<pre><code>tcpdump ether host [ehost]
+<pre><code class="lang-bash">tcpdump ether host [ehost]
 tcpdump ether dst    [ehost]
 tcpdump ether src    [ehost]
 </code></pre>
@@ -3256,27 +3258,27 @@ tcpdump ether src    [ehost]
 <p>ehost为记录在/etc/ethers里的name</p>
 </blockquote>
 <h3 id="8过滤通过指定网关的数据包">8、过滤通过指定网关的数据包</h3>
-<pre><code>tcpdump gateway [host]
+<pre><code class="lang-bash">tcpdump gateway [host]
 </code></pre>
 <h3 id="9过滤广播多播数据包">9、过滤广播/多播数据包</h3>
-<pre><code>tcpdump ether broadcast
+<pre><code class="lang-bash">tcpdump ether broadcast
 tcpdump ether multicast
 tcpdump ip broadcast
 tcpdump ip multicast
 tcpdump ip6 multicast
 </code></pre>
 <h3 id="10其他">10、其他</h3>
-<pre><code>tcpdump -i ens33 port 8080 and host node1
+<pre><code class="lang-bash">tcpdump <span class="hljs-attr">-i</span> ens33 port 8080 and host node1
 </code></pre>
-<pre><code>只抓192.168网段 10个包
-tcpdump -i ens33 -c 10 net 192.168
+<pre><code class="lang-bash"><span class="hljs-comment"># 只抓192.168网段 10个包</span>
+tcpdump <span class="hljs-attr">-i</span> ens33 <span class="hljs-attr">-c</span> 10 net 192.168
 </code></pre>
-<pre><code>tcpdump -c 5 -nn -i eth0 icmp and src 192.168.100.62
+<pre><code class="lang-bash">tcpdump <span class="hljs-attr">-c</span> 5 <span class="hljs-attr">-nn</span> <span class="hljs-attr">-i</span> eth0 icmp and src 192.168.100.62
 </code></pre>
-<pre><code>解析包数据
-tcpdump -c 2 -q -XX -vvv -nn -i ens33 tcp dst port 22
+<pre><code class="lang-bash"><span class="hljs-comment"># 解析包数据</span>
+tcpdump <span class="hljs-attr">-c</span> 2 <span class="hljs-attr">-q</span> <span class="hljs-attr">-XX</span> <span class="hljs-attr">-vvv</span> <span class="hljs-attr">-nn</span> <span class="hljs-attr">-i</span> ens33 tcp dst port 22
 </code></pre>
-<pre><code>tcpdump -i eth0 tcp port 80 and host 192.168.0.129
+<pre><code class="lang-bash">tcpdump <span class="hljs-attr">-i</span> eth0 tcp port 80 and host 192.168.0.129
 </code></pre>
 
                                 
@@ -3304,7 +3306,7 @@ tcpdump -c 2 -q -XX -vvv -nn -i ens33 tcp dst port 22
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"next":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"previous":{"title":"网卡绑定与链路聚合","level":"1.11.10","depth":2,"path":"notes/linux/nic_bond.md","ref":"notes/linux/nic_bond.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/tcpdump.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"next":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"previous":{"title":"网卡绑定与链路聚合","level":"1.11.10","depth":2,"path":"notes/linux/nic_bond.md","ref":"notes/linux/nic_bond.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/tcpdump.md","mtime":"2026-12-29T05:58:30.450Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3327,8 +3329,8 @@ tcpdump -c 2 -q -XX -vvv -nn -i ens33 tcp dst port 22
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

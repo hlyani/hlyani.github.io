@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,48 +3073,55 @@
                                 
                                 <h1 id="ftp-服务与用户权限">FTP 服务与用户权限</h1>
 <p>本文保留传统 FTP 的局域网配置。普通 FTP 明文传输账号和数据，跨不可信网络优先使用 SFTP。能登录但列目录超时时，核对被动数据端口及 NAT 地址。</p>
-<h2 id="1安装ftp">1、安装ftp</h2>
-<pre><code>apt-get update
+<h2 id="1安装-ftp">1、安装 ftp</h2>
+<pre><code class="lang-bash">apt-get update
 apt-get install vsftpd
 service vsftpd restart
 </code></pre>
 <h2 id="2新建homeuftp目录作为用户主目录">2、新建"/home/uftp"目录作为用户主目录</h2>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /home/uftp
 </code></pre>
-<h2 id="3新建用户uftp并设置密码">3、新建用户uftp并设置密码</h2>
-<pre><code>useradd -d /home/uftp -s /bin/bash uftp
+<h2 id="3新建用户-uftp-并设置密码">3、新建用户 uftp 并设置密码</h2>
+<pre><code class="lang-bash">useradd <span class="hljs-attr">-d</span> /home/uftp <span class="hljs-attr">-s</span> /bin/bash uftp
 passwd uftp
+<span class="hljs-comment"># 目录由 root 创建，必须改属主，否则登录用户无法写入（553）</span>
+<span class="hljs-built_in">chown</span> uftp:uftp /home/uftp
 </code></pre>
 <h2 id="4编辑配置文件etcvsftpdconf">4、编辑配置文件（/etc/vsftpd.conf）</h2>
 <p><code>/etc/vsftpd.conf</code></p>
-<pre><code class="lang-text">添加:
-userlist_deny=NO   //指定一个userlist，放允许ftp登陆的本地用户
+<pre><code class="lang-text"># 添加：
+userlist_deny=NO        # 与 userlist_enable 配合，仅允许名单内的本地用户登录
 userlist_enable=YES
-userlist_file=/etc/allowed_users  //记录允许本地登陆用户名的文件
-eccomp_sandbox=NO
+userlist_file=/etc/allowed_users   # 记录允许本地登录用户名的文件
+seccomp_sandbox=NO
 
-改：
+# 修改：
 local_enable=YES
 write_enable=YES
 </code></pre>
 <h2 id="5编辑其他文件">5、编辑其他文件</h2>
-<pre><code>vim /etc/allowed_users
-加入：uftp
+<pre><code class="lang-bash">vim /etc/allowed_users
+<span class="hljs-comment"># 加入：uftp</span>
 
-vim /etc/ftpusers   //记录不能访问FTP服务器的用户清单
-删uftp
+vim /etc/ftpusers   <span class="hljs-comment"># 记录不能访问FTP服务器的用户清单</span>
+<span class="hljs-comment"># 删掉 uftp</span>
 </code></pre>
 <h2 id="6重启服务">6、重启服务</h2>
-<pre><code>service vsftpd restart
+<pre><code class="lang-bash">service vsftpd restart
 </code></pre>
-<h3 id="7其他问题">7、其他问题</h3>
-<pre><code>* 用户名：uftp 密码：  端口21
-
-* 553 Could not create file. 
-
-setsebool -P ftpd_disable_trans 1
+<h2 id="7其他问题">7、其他问题</h2>
+<ul>
+<li><p>用户名：uftp，密码：第 3 步设置的密码，端口 21。</p>
+</li>
+<li><p><code>553 Could not create file.</code></p>
+<p>先核对 <code>write_enable=YES</code>、目录属主与权限（见第 3 步）。在启用 SELinux 的 RHEL 系上再检查 FTP 相关布尔值：</p>
+<pre><code class="lang-bash">getsebool <span class="hljs-attr">-a</span> | grep ftp
+<span class="hljs-comment"># 旧策略的 ftpd_disable_trans 已废弃；现行政策按需开启，例如：</span>
+setsebool <span class="hljs-attr">-P</span> ftpd_full_access on
 service vsftpd restart
 </code></pre>
+</li>
+</ul>
 
                                 
                                 </section>
@@ -3141,7 +3148,7 @@ service vsftpd restart
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"FTP 服务与用户权限","level":"1.17.12","depth":2,"next":{"title":"Synology DSM 安装记录","level":"1.17.13","depth":2,"path":"notes/linux/synology.md","ref":"notes/linux/synology.md","articles":[]},"previous":{"title":"Samba 文件共享","level":"1.17.11","depth":2,"path":"notes/linux/samba.md","ref":"notes/linux/samba.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ftp.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"FTP 服务与用户权限","level":"1.17.12","depth":2,"next":{"title":"Synology DSM 安装记录","level":"1.17.13","depth":2,"path":"notes/linux/synology.md","ref":"notes/linux/synology.md","articles":[]},"previous":{"title":"Samba 文件共享","level":"1.17.11","depth":2,"path":"notes/linux/samba.md","ref":"notes/linux/samba.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ftp.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3164,8 +3171,8 @@ service vsftpd restart
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

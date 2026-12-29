@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,7 +3075,7 @@
 <p><a href="https://kubernetes.io/docs/reference/scheduling/config/" target="_blank">https://kubernetes.io/docs/reference/scheduling/config/</a></p>
 <p><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/" target="_blank">https://kubernetes.io/docs/concepts/scheduling-eviction/scheduling-framework/</a></p>
 <p><a href="https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/" target="_blank">https://tanjunchen.github.io/post/2024-04-08-scheduler-framework-03/</a></p>
-<h2 id="插件">插件</h2>
+<h2 id="一默认插件">一、默认插件</h2>
 <ul>
 <li>ImageLocality: score</li>
 <li>TaintToleration: filter, preScore, score</li>
@@ -3099,7 +3099,10 @@
 <li>DefaultPreemption: postFilter</li>
 <li>CinderLimits: filter</li>
 </ul>
-<h2 id="扩展点">扩展点</h2>
+<blockquote>
+<p>EBSLimits、GCEPDLimits、AzureDiskLimits、CinderLimits 等 in-tree 云盘限制插件随 CSI 迁移逐步移除，CSI 场景由 NodeVolumeLimits 等处理。</p>
+</blockquote>
+<h2 id="二扩展点">二、扩展点</h2>
 <ul>
 <li>queueSort</li>
 <li>preFilter</li>
@@ -3112,12 +3115,14 @@
 <li>preBind</li>
 <li>bind</li>
 <li>postBind</li>
-<li>multiPoint</li>
 </ul>
-<h2 id="一调度插件">一、调度插件</h2>
+<blockquote>
+<p>multiPoint 不是扩展点，而是配置写法：在 <code>plugins.multiPoint</code> 中一次性为多个扩展点启用/禁用插件。</p>
+</blockquote>
+<h2 id="三重点插件说明">三、重点插件说明</h2>
 <h3 id="1defaultpreemption">1.DefaultPreemption</h3>
-<p>默认抢占机制，当调度器发现当前急群中的节点无法满足新Pod的资源需求时，可能会通过抢占低优先级的Pod，腾出足够的资源来满足高优先级Pod的需求。</p>
-<pre><code>spec.PreemptionPolicy
+<p>默认抢占机制，当调度器发现当前集群中的节点无法满足新Pod的资源需求时，可能会通过抢占低优先级的Pod，腾出足够的资源来满足高优先级Pod的需求。</p>
+<pre><code class="lang-text">spec.PreemptionPolicy
 PriorityClass
 </code></pre>
 <blockquote>
@@ -3125,7 +3130,7 @@ PriorityClass
 </blockquote>
 <h3 id="2interpodaffinity">2.InterPodAffinity</h3>
 <p>允许用户指定两个或多个 Pod 之间的亲和性要求，确保它们在特定条件下可以调度到相同或相关的节点上。</p>
-<pre><code>Affinity
+<pre><code class="lang-text">Affinity
 AntiAffinity
 </code></pre>
 <ul>
@@ -3134,22 +3139,22 @@ AntiAffinity
 <li><p>preferredDuringSchedulingIgnoredDuringExecution：表示这是一个软要求，调度器会尽量满足，但如果无法满足，也不会阻止调度。</p>
 </li>
 </ul>
-<h3 id="3nodeaffinity">3.<strong>NodeAffinity</strong></h3>
+<h3 id="3nodeaffinity">3.NodeAffinity</h3>
 <p>允许用户基于节点的标签来控制 Pod 的调度位置。</p>
-<pre><code>nodeSelector
+<pre><code class="lang-text">nodeSelector
 </code></pre>
 <h3 id="4noderesourcesbalancedallocation">4.NodeResourcesBalancedAllocation</h3>
-<p>在多个节点中选择资源分配更加均衡的节点来调度 Pod，通过评估节点的 CPU 和内存利用率，确保 Pod 不会集中在资源过度的使用的节点上，也不会导致某些节点的资源闲置不被利用。主要目的是在节点的 CPU 和内存使用之前取得平衡。</p>
+<p>在多个节点中选择资源分配更加均衡的节点来调度 Pod，通过评估节点的 CPU 和内存利用率，确保 Pod 不会集中在资源过度使用的节点上，也不会导致某些节点的资源闲置不被利用。主要目的是在节点的 CPU 和内存使用之间取得平衡。</p>
 <p>1.CPU 和内存使用的均衡性：根据资源利用率，优先选择资源更为均衡的节点。</p>
 <p>2.打分机制：节点的打分介于0到100分之间，得分越高表示资源分配越均衡。</p>
 <h3 id="5noderesourcesfit">5.NodeResourcesFit</h3>
-<p>根据接的可用资源（如 CPU 和内存）判断 Pod 是否可以调度该节点。确保每个 Pod 都能分配到满足其资源请求的节点。主要依据 requests 和节点的资源可用性来进行调度决策。</p>
+<p>根据节点的可用资源（如 CPU 和内存）判断 Pod 是否可以调度到该节点。确保每个 Pod 都能分配到满足其资源请求的节点。主要依据 requests 和节点的资源可用性来进行调度决策。</p>
 <h3 id="6podtopologyspread">6.PodTopologySpread</h3>
-<p>确保 Pods 在指定的拓扑域（例如可用区、区域或其他标签）之间均匀分布。该功能对与增强应用程序的弹性和可用性非常有用，因为可以防止  Pods 集中在单个故障域中。</p>
+<p>确保 Pods 在指定的拓扑域（例如可用区、区域或其他标签）之间均匀分布。该功能对于增强应用程序的弹性和可用性非常有用，因为可以防止 Pods 集中在单个故障域中。</p>
 <p>1.拓扑域：pods 应该分布的区域。包括不同的节点、可用区或区域。</p>
 <p>2.分布约束：可以定义约束，指定在每个拓扑域中可以存在多少 Pods。例如 ，可能希望在每个可用区中至少有一个 Pod。</p>
 <p>3.权重：可以为不同的拓扑域分配权重，从而允许优先考虑在某些域之间的分布。</p>
-<h2 id="示例">示例</h2>
+<h2 id="四部署示例">四、部署示例</h2>
 <p>此清单包含调度器的服务账号、集群角色、绑定和调度配置。检查绑定的 <code>roleRef.name</code>、主体命名空间与 Pod 的服务账号是否匹配。仅需读取节点的任务见 <a href="k8s_yaml.html#clusterrole">节点只读示例</a>。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">ServiceAccount</span>
@@ -3220,9 +3225,15 @@ AntiAffinity
       <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"k8s.io"</span>, <span class="hljs-string">"events.k8s.io"</span>]
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"scheduling.k8s.io"</span>]
     <span class="hljs-attr">resources:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">priorityclasses</span>
+    <span class="hljs-attr">verbs:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">list</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">watch</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"events.k8s.io"</span>]
+    <span class="hljs-attr">resources:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">events</span>
     <span class="hljs-attr">verbs:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">get</span>
@@ -3232,7 +3243,7 @@ AntiAffinity
       <span class="hljs-bullet">-</span> <span class="hljs-string">update</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">patch</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">delete</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"node"</span>]
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">apiGroups:</span> [<span class="hljs-string">"node.k8s.io"</span>]
     <span class="hljs-attr">resources:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">runtimeclasses</span>
     <span class="hljs-attr">verbs:</span>
@@ -3334,7 +3345,7 @@ AntiAffinity
     <span class="hljs-attr">spec:</span>
       <span class="hljs-attr">containers:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">multipoint-scheduler</span>
-        <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8</span>
+        <span class="hljs-attr">image:</span> <span class="hljs-string">easzlab.io.local:5000/k8s.gcr.io/kube-scheduler:v1.26.8</span>   <span class="hljs-comment"># k8s.gcr.io 已冻结，新镜像请用 registry.k8s.io</span>
         <span class="hljs-attr">imagePullPolicy:</span> <span class="hljs-string">IfNotPresent</span>
         <span class="hljs-attr">command:</span>
         <span class="hljs-bullet">-</span> <span class="hljs-string">kube-scheduler</span>
@@ -3381,6 +3392,7 @@ AntiAffinity
     - --leader-elect-resource-name=multipoint-scheduler
 </code></pre>
 </blockquote>
+<p>业务 Pod 通过 <code>schedulerName</code> 选择自定义调度器：</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
 <span class="hljs-attr">metadata:</span>
@@ -3427,7 +3439,7 @@ AntiAffinity
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"next":{"title":"Volcano 任务调度与队列","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"previous":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kube-scheduler.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"next":{"title":"Volcano 任务调度与队列","level":"1.14.2","depth":2,"path":"notes/docker/volcano.md","ref":"notes/docker/volcano.md","articles":[]},"previous":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kube-scheduler.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3450,8 +3462,8 @@ AntiAffinity
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

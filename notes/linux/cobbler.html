@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,33 +3073,39 @@
                                 
                                 <h1 id="cobbler-网络安装">Cobbler 网络安装</h1>
 <p>使用独立的 PXE 测试网段，确认只有预期的 DHCP 服务应答。先用一台空白虚拟机检查分配的地址、启动文件与安装源。自动安装可能清空磁盘，旧环境的防护设置不适合照搬。</p>
+<blockquote>
+<p>本文基于 CentOS 7 的 Cobbler 2.x（配置为 <code>/etc/cobbler/settings</code>）。Cobbler 3.x 改用 <code>/etc/cobbler/settings.yaml</code>，<code>cobbler get-loaders</code> 等命令已移除。文中 <code>192.0.2.x</code> 为文档保留的示例地址，替换为实际服务器地址。</p>
+</blockquote>
 <p><img src="../../imgs/cobbler.png" alt="cobbler"></p>
 <h2 id="一关闭selinux">一、关闭selinux</h2>
 <h3 id="1修改配置">1、修改配置</h3>
-<pre><code>vim /etc/selinux/config
-
-#SELINUX=enforcing
-#SELINUXTYPE=targeted
-SELINUX=disabled
+<pre><code class="lang-bash">vim /etc/selinux/config
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-comment">#SELINUX=enforcing</span>
+<span class="hljs-comment">#SELINUXTYPE=targeted</span>
+<span class="hljs-attr">SELINUX</span>=disabled
 </code></pre>
 <h3 id="2配置生效">2、配置生效</h3>
-<pre><code>setenforce 0
+<pre><code class="lang-bash">setenforce 0
 </code></pre>
+<blockquote>
+<p><code>SELINUX=disabled</code> 需重启后生效；<code>setenforce 0</code> 只是临时切换到 permissive。</p>
+</blockquote>
 <h2 id="二关闭防火墙">二、关闭防火墙</h2>
 <pre><code class="lang-bash">systemctl stop firewalld
 systemctl <span class="hljs-built_in">disable</span> firewalld
 </code></pre>
 <h2 id="三安装cobbler">三、安装Cobbler</h2>
-<h3 id="1安装最新的epel库">1.安装最新的epel库</h3>
+<h3 id="1安装最新的epel库">1、安装最新的epel库</h3>
 <pre><code class="lang-bash"><span class="hljs-comment">#rpm -Uvh https://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-8.noarch.rpm</span>
 rpm <span class="hljs-attr">-ivh</span> http://mirrors.aliyun.com/epel/epel-release-latest-7.noarch.rpm
 </code></pre>
-<h3 id="2安装cobbler以及相关的包">2.安装Cobbler以及相关的包</h3>
+<h3 id="2安装cobbler以及相关的包">2、安装Cobbler以及相关的包</h3>
 <pre><code class="lang-bash"><span class="hljs-comment">#yum install cobbler cobbler-web pykickstart xinetd dhcp dnsmasq syslinux -y</span>
 
 yum install cobbler cobbler-web pykickstart xinetd dhcp httpd tftp <span class="hljs-attr">-y</span>
 </code></pre>
-<h3 id="3启动cobbler及其他服务">3.启动Cobbler及其他服务</h3>
+<h3 id="3启动cobbler及其他服务">3、启动Cobbler及其他服务</h3>
 <pre><code class="lang-bash">systemctl <span class="hljs-built_in">enable</span> cobblerd
 systemctl start cobblerd
 systemctl <span class="hljs-built_in">enable</span> httpd
@@ -3108,35 +3114,34 @@ systemctl <span class="hljs-built_in">enable</span> xinetd
 systemctl start xinetd
 </code></pre>
 <blockquote>
-<p>Cobbler-Web提供了一个网站管理服务，默认用户名和密码都是"cobbler",Web浏览地址可以通过以下链接： <a href="https://172.18.50.30/cobbler_web" target="_blank">https://172.18.50.30/cobbler_web</a>  //注意是https</p>
+<p>Cobbler-Web提供了一个网站管理服务，默认用户名和密码都是"cobbler",Web浏览地址可以通过以下链接： <a href="https://192.0.2.30/cobbler_web" target="_blank">https://192.0.2.30/cobbler_web</a>  //注意是https</p>
 </blockquote>
-<p>##四、配置Cobbler</p>
+<h2 id="四配置cobbler">四、配置Cobbler</h2>
 <h3 id="1设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令">1、设置文件里的default_password_crypted控制在kickstart过程中的新系统的超级用户口令</h3>
-<pre><code>openssl passwd -1
-
-生成系统的root用户密码
-$1$Ve0a/FjX$GmL.ZpJYdvFPoYdpT1Zqb1
+<pre><code class="lang-bash">openssl passwd <span class="hljs-attr">-1</span>
+<span class="hljs-comment"># 按提示输入口令，生成 MD5 crypt 哈希，形如 $1$&lt;salt&gt;$&lt;hash&gt;</span>
 </code></pre>
 <h3 id="2修改etccobblersettings配置">2、修改/etc/cobbler/settings配置</h3>
-<pre><code>vim /etc/cobbler/settings
-
-default_password_crypted: "$1$Ve0a/FjX$GmL.ZpJYdvFPoYdpT1Zqb1"
-manage_dhcp: 1
-manage_dns: 1
-next_server: 172.168.50.30（主机名）
-pxe_just_once: 1
-server: 172.168.50.30（主机名）
+<pre><code class="lang-bash">vim /etc/cobbler/settings
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">default_password_crypted:</span> <span class="hljs-string">"&lt;openssl passwd -1 生成的哈希&gt;"</span>
+<span class="hljs-attr">manage_dhcp:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">manage_dns:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">next_server:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.30</span>  <span class="hljs-comment"># PXE/TFTP 服务器地址</span>
+<span class="hljs-attr">pxe_just_once:</span> <span class="hljs-number">1</span>
+<span class="hljs-attr">server:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.30</span>       <span class="hljs-comment"># Cobbler 服务器地址</span>
 </code></pre>
 <h3 id="3修改etcxinetddtftp配置">3、修改/etc/xinetd.d/tftp配置</h3>
-<pre><code>vim /etc/xinetd.d/tftp
-disable = no
+<pre><code class="lang-bash">vim /etc/xinetd.d/tftp
+</code></pre>
+<pre><code class="lang-text">disable = no
 </code></pre>
 <h3 id="4修改etccobblerdhcptemplate配置">4、修改/etc/cobbler/dhcp.template配置</h3>
-<pre><code>subnet 172.18.50.0 netmask 255.255.255.0 {
-     option routers             172.18.50.254;  #网关
+<pre><code class="lang-text">subnet 192.0.2.0 netmask 255.255.255.0 {
+     option routers             192.0.2.254;  #网关
      option domain-name-servers 61.139.2.69;   #DNS
      option subnet-mask         255.255.255.0;  #子网掩码
-     range dynamic-bootp        172.18.50.35 172.18.50.39;  #ip范围
+     range dynamic-bootp        192.0.2.35 192.0.2.39;  #ip范围
      default-lease-time         21600;
      max-lease-time             43200;
      next-server                $next_server;
@@ -3156,26 +3161,26 @@ disable = no
 }
 </code></pre>
 <h3 id="5修改etccobblerdnsmasqtemplate配置一个简单的dhcp-server">5、修改/etc/cobbler/dnsmasq.template配置一个简单的DHCP server</h3>
-<pre><code>vim /etc/cobbler/dnsmasq.template
-
-...
+<pre><code class="lang-bash">vim /etc/cobbler/dnsmasq.template
+</code></pre>
+<pre><code class="lang-text">...
 read-ethers
 addn-hosts = /var/lib/cobbler/cobbler_hosts
 
-dhcp-range=172.18.50.35,172.18.50.39
+dhcp-range=192.0.2.35,192.0.2.39
 dhcp-option=3,$next_server
 dhcp-lease-max=1000
 dhcp-authoritative
 dhcp-boot=pxelinux.0
 dhcp-boot=net:normalarch,pxelinux.0
 dhcp-boot=net:ia64,$elilo
+$insert_cobbler_system_definitions
 </code></pre>
-<p>$insert_cobbler_system_definitions</p>
 <h3 id="6检查及同步cobbler">6、检查及同步Cobbler</h3>
 <pre><code class="lang-bash">systemctl restart cobblerd
 </code></pre>
 <h3 id="7其他问题">7、其他问题</h3>
-<pre><code>cobbler check (这个命令帮助检测Cobbler配置目前仍然存在的问题，根据提示修改这些问题，然后重启cobbler即可)
+<pre><code class="lang-text">cobbler check (这个命令帮助检测Cobbler配置目前仍然存在的问题，根据提示修改这些问题，然后重启cobbler即可)
 
 注：这里cobbler check 遇到的有:
 
@@ -3186,44 +3191,44 @@ dhcp-boot=net:ia64,$elilo
     4 : enable and start rsyncd.service with systemctl
     5 : debmirror package is not installed, it will be required to manage debian deployments and repositories
     6 : fencing tools were not found, and are required to use the (optional) power management features. install cman or fence-agents to use them
-    
+
      解决：
     1、关闭selinux，前面已经改过，先忽略
-    
+
     2、yum install bind -y
-    
+
     3、cobbler get-loaders
-    
+
     4、systemctl enable rsyncd
        systemctl start rsyncd
-    
+
     5、rpm -Uvh ftp://rpmfind.net/linux/epel/6/x86_64/debmirror-2.14-2.el6.noarch.rpm  --nodeps --force
-    
+
        修改debmirror配置/etc/debmirror.conf
-    
+
        vim /etc/debmirror.conf
-    
+
        #@dists="sid";  #注释
        #@arches="i386";  #注释
-    
+
     6、yum install fence-agents -y
 
 systemctl restart cobblerd
 cobbler sync
 </code></pre>
 <h2 id="五导入distribution">五、导入Distribution</h2>
-<pre><code>mkdir /mnt/iso
-mount -o loop /dev/cdrom /mnt/iso   #也可以挂载iso文件
-cobbler import --arch=x86_64 --path=/mnt/iso --name=CentOS-7
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /mnt/iso
+mount <span class="hljs-attr">-o</span> loop /dev/cdrom /mnt/iso   <span class="hljs-comment">#也可以挂载iso文件</span>
+cobbler import <span class="hljs-attr">--arch</span>=x86_64 <span class="hljs-attr">--path</span>=/mnt/iso <span class="hljs-attr">--name</span>=CentOS-7
 cobbler distro list
 cobbler profile list
-cobbler distro report --name=CentOS-7-x86_64   #显示详细信息
+cobbler distro report <span class="hljs-attr">--name</span>=CentOS-7-x86_64   <span class="hljs-comment">#显示详细信息</span>
 </code></pre>
 <h2 id="六删除导入的系统">六、删除导入的系统</h2>
-<pre><code>cobbler profile find --distro=CentOS-7-x86_64 #查看配置是否存在
-cobbler profile remove --name=CentOS-7-x86_64 #删除配置文件
-cobbler distro remove --name=CentOS-7-x86_64 #删除distro
-cobbler profile find --distro=CentOS-7-x86_64 #再查看配置已无
+<pre><code class="lang-bash">cobbler profile find <span class="hljs-attr">--distro</span>=CentOS-7-x86_64 <span class="hljs-comment">#查看配置是否存在</span>
+cobbler profile remove <span class="hljs-attr">--name</span>=CentOS-7-x86_64 <span class="hljs-comment">#删除配置文件</span>
+cobbler distro remove <span class="hljs-attr">--name</span>=CentOS-7-x86_64 <span class="hljs-comment">#删除distro</span>
+cobbler profile find <span class="hljs-attr">--distro</span>=CentOS-7-x86_64 <span class="hljs-comment">#再查看配置已无</span>
 </code></pre>
 
                                 
@@ -3251,7 +3256,7 @@ cobbler profile find --distro=CentOS-7-x86_64 #再查看配置已无
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Cobbler 网络安装","level":"1.9.9","depth":2,"next":{"title":"CentOS ISO 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"previous":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/cobbler.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Cobbler 网络安装","level":"1.9.9","depth":2,"next":{"title":"CentOS ISO 镜像定制","level":"1.9.10","depth":2,"path":"notes/linux/diy_centos_iso.md","ref":"notes/linux/diy_centos_iso.md","articles":[]},"previous":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/cobbler.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3274,8 +3279,8 @@ cobbler profile find --distro=CentOS-7-x86_64 #再查看配置已无
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

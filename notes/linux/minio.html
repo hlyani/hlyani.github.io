@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,39 +3073,49 @@
                                 
                                 <h1 id="minio-对象存储">MinIO 对象存储</h1>
 <p>验证对象存储时，使用专用测试桶上传一个小文件，再下载到另一个路径并用 <code>cmp</code> 对比。控制台登录成功只验证管理入口，还需单独检查 S3 API 地址和桶权限。</p>
-<p><a href="https://github.com/minio/minio.git" target="_blank">https://github.com/minio/minio.git</a></p>
+<p>来源：<a href="https://github.com/minio/minio" target="_blank">minio/minio</a></p>
 <h2 id="一安装">一、安装</h2>
-<p><a href="https://github.com/minio/minio" target="_blank">https://github.com/minio/minio</a></p>
-<pre><code>docker run -p 9090:9000 --name minio \
-  -v /etc/localtime:/etc/localtime \
-  -v /data/minio/data:/data \
-  -v /data/minio/config:/root/.minio \
-  -d minio/minio server /data
+<p>新版 MinIO 的 S3 API 与 Web 控制台分端口监听，控制台端口需显式指定：</p>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> minio \
+  <span class="hljs-attr">-p</span> 9090:9000 <span class="hljs-attr">-p</span> 9091:9001 \
+  <span class="hljs-attr">-e</span> MINIO_ROOT_USER=&lt;access-key&gt; <span class="hljs-attr">-e</span> MINIO_ROOT_PASSWORD=&lt;secret-key&gt; \
+  <span class="hljs-attr">-v</span> /etc/localtime:/etc/localtime \
+  <span class="hljs-attr">-v</span> /data/minio/data:/data \
+  minio/minio server /data <span class="hljs-attr">--console-address</span> <span class="hljs-string">":9001"</span>
 </code></pre>
-<pre><code>http://127.0.0.1:9090/
-AccessKey: minioadmin SecretKey: minioadmin
+<pre><code class="lang-text">S3 API：  http://127.0.0.1:9090/
+控制台：  http://127.0.0.1:9091/
+未设置环境变量时默认账号：minioadmin / minioadmin（仅限本地试验，生产必须修改）
 </code></pre>
+<p>旧版示例把配置挂载到 <code>/root/.minio</code>、浏览器直接访问 API 端口，那是 2021 年前旧镜像的行为；新版用环境变量配置账号，控制台独立端口。</p>
 <h2 id="二使用">二、使用</h2>
-<pre><code>mc alias set local https://test.com:59000 username password
-mc admin info local
-mc ls local/aaa
-mc cp local/aaa/file1 .
-mc put ./test local/aaa
-mc get local/aaa/file1 ./
+<h3 id="1mc-别名与基本操作">1、mc 别名与基本操作</h3>
+<pre><code class="lang-bash">mc <span class="hljs-built_in">alias</span> <span class="hljs-built_in">set</span> <span class="hljs-built_in">local</span> <span class="hljs-string">'https://&lt;minio-host&gt;:&lt;port&gt;'</span> <span class="hljs-string">'&lt;access-key&gt;'</span> <span class="hljs-string">'&lt;secret-key&gt;'</span>
+mc admin info <span class="hljs-built_in">local</span>
+mc <span class="hljs-built_in">ls</span> <span class="hljs-built_in">local</span>/aaa
+mc <span class="hljs-built_in">cp</span> <span class="hljs-built_in">local</span>/aaa/file1 .
+mc <span class="hljs-built_in">cp</span> ./test <span class="hljs-built_in">local</span>/aaa
+mc <span class="hljs-built_in">cp</span> <span class="hljs-built_in">local</span>/aaa/file1 ./
 </code></pre>
-<pre><code class="lang-bash">curl https://test.com:59000/aaa/file1 <span class="hljs-attr">-o</span> file1
-curl <span class="hljs-attr">-k</span> <span class="hljs-attr">-C-</span> <span class="hljs-attr">-O</span> <span class="hljs-attr">--retry</span> 3 https://test.com:59000/aaa/file1
+<p>旧版 mc 的 <code>put</code>/<code>get</code> 子命令已并入 <code>cp</code>。</p>
+<h3 id="2curl-访问">2、curl 访问</h3>
+<p>匿名下载（需桶策略允许匿名下载，如 <code>mc anonymous set download local/aaa</code>）：</p>
+<pre><code class="lang-bash">curl <span class="hljs-string">'https://&lt;minio-host&gt;:&lt;port&gt;/aaa/file1'</span> <span class="hljs-attr">-o</span> file1
+curl <span class="hljs-attr">-k</span> <span class="hljs-attr">-C-</span> <span class="hljs-attr">-O</span> <span class="hljs-attr">--retry</span> 3 <span class="hljs-string">'https://&lt;minio-host&gt;:&lt;port&gt;/aaa/file1'</span>
 </code></pre>
-<pre><code>curl -X PUT -u "&lt;username&gt;:&lt;password&gt;" -T "example.txt" \
-     http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt
-curl -X GET -u "&lt;username&gt;:&lt;password&gt;" \
-     http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt -o "example.txt"
-curl -X DELETE -u "&lt;username&gt;:&lt;password&gt;" \
-     http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt
-curl -X GET -u "&lt;username&gt;:&lt;password&gt;" \
-     http://&lt;minio-host&gt;:&lt;port&gt;/mybucket?list-type=2
+<p>带认证的请求必须使用 AWS Signature V4 签名，MinIO S3 API 不接受 HTTP Basic 认证（<code>curl -u</code> 直接访问会失败）。curl 7.75+ 支持 <code>--aws-sigv4</code>：</p>
+<pre><code class="lang-bash">curl <span class="hljs-attr">--aws-sigv4</span> <span class="hljs-string">"aws:amz:us-east-1:s3"</span> <span class="hljs-attr">--user</span> <span class="hljs-string">"&lt;access-key&gt;:&lt;secret-key&gt;"</span> \
+     <span class="hljs-attr">-X</span> PUT <span class="hljs-attr">-T</span> <span class="hljs-string">"example.txt"</span> \
+     <span class="hljs-string">'http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt'</span>
+curl <span class="hljs-attr">--aws-sigv4</span> <span class="hljs-string">"aws:amz:us-east-1:s3"</span> <span class="hljs-attr">--user</span> <span class="hljs-string">"&lt;access-key&gt;:&lt;secret-key&gt;"</span> \
+     <span class="hljs-attr">-X</span> GET <span class="hljs-string">'http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt'</span> <span class="hljs-attr">-o</span> <span class="hljs-string">"example.txt"</span>
+curl <span class="hljs-attr">--aws-sigv4</span> <span class="hljs-string">"aws:amz:us-east-1:s3"</span> <span class="hljs-attr">--user</span> <span class="hljs-string">"&lt;access-key&gt;:&lt;secret-key&gt;"</span> \
+     <span class="hljs-attr">-X</span> DELETE <span class="hljs-string">'http://&lt;minio-host&gt;:&lt;port&gt;/mybucket/example.txt'</span>
+curl <span class="hljs-attr">--aws-sigv4</span> <span class="hljs-string">"aws:amz:us-east-1:s3"</span> <span class="hljs-attr">--user</span> <span class="hljs-string">"&lt;access-key&gt;:&lt;secret-key&gt;"</span> \
+     <span class="hljs-attr">-X</span> GET <span class="hljs-string">"http://&lt;minio-host&gt;:&lt;port&gt;/mybucket?list-type=2"</span>
 </code></pre>
-<p>mc 使用</p>
+<h3 id="3mc-命令速查">3、mc 命令速查</h3>
+<p>下表为旧版 mc 命令集，新版以 <code>mc --help</code> 为准（如 <code>policy</code>→<code>anonymous</code>、<code>config host</code>→<code>alias</code>、<code>put</code>/<code>get</code>→<code>cp</code>，<code>events</code>/<code>session</code>/<code>config</code> 等已移除或调整）。</p>
 <table>
 <thead>
 <tr>
@@ -3182,23 +3192,22 @@ curl -X GET -u "&lt;username&gt;:&lt;password&gt;" \
 <td>输出版本信息</td>
 </tr>
 </tbody></table>
-<p>运行 MinIO Client</p>
+<h3 id="4容器方式运行-minio-client">4、容器方式运行 MinIO Client</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--entrypoint</span>=/bin/sh minio/mc
 </code></pre>
-<pre><code>mc config host add minio http://172.20.32.232:9090 minioadmin minioadmin --api s3v4
-mc ls minio               //查看存储桶
-mc ls minio/test       //查看存储桶test中存在的文件
-mc mb minio/dnps                                       //创建一个名为dnps的存储桶
+<pre><code class="lang-bash">mc <span class="hljs-built_in">alias</span> <span class="hljs-built_in">set</span> minio <span class="hljs-string">'http://&lt;minio-host&gt;:9090'</span> minioadmin minioadmin <span class="hljs-attr">--api</span> s3v4
+mc <span class="hljs-built_in">ls</span> minio               <span class="hljs-comment"># 查看存储桶</span>
+mc <span class="hljs-built_in">ls</span> minio/test          <span class="hljs-comment"># 查看存储桶test中存在的文件</span>
+mc mb minio/dnps          <span class="hljs-comment"># 创建一个名为dnps的存储桶</span>
 
-mc share download minio/test/small.jpg       //共享test桶下small.jpg文件的下载路径
+mc share download minio/test/small.jpg   <span class="hljs-comment"># 共享test桶下small.jpg文件的下载路径</span>
 
-mc find minio/test --name "*.jpg"                    //查找test存储桶中的png文件
+mc find minio/test <span class="hljs-attr">--name</span> <span class="hljs-string">"*.jpg"</span>        <span class="hljs-comment"># 查找test存储桶中的jpg文件</span>
 
-mc policy set download minio/dnps/             //设置权限：none, download, upload, public
+mc anonymous <span class="hljs-built_in">set</span> download minio/dnps/    <span class="hljs-comment"># 设置匿名权限：none, download, upload, public（旧版为 mc policy set）</span>
+mc anonymous list minio/dnps/            <span class="hljs-comment"># 查看存储桶当前匿名权限（旧版为 mc policy list）</span>
 
-mc policy list minio/dnps/                              //查看存储桶当前权限
-
-mc cp minio/test/small.jpg   minio/dnps/        //拷贝文件和对象
+mc <span class="hljs-built_in">cp</span> minio/test/small.jpg minio/dnps/   <span class="hljs-comment"># 拷贝文件和对象</span>
 </code></pre>
 
                                 
@@ -3226,7 +3235,7 @@ mc cp minio/test/small.jpg   minio/dnps/        //拷贝文件和对象
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"next":{"title":"iSCSI 目标与客户端配置","level":"1.17.6","depth":2,"path":"notes/linux/iscsi.md","ref":"notes/linux/iscsi.md","articles":[]},"previous":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"path":"notes/docker/k8s_ceph.md","ref":"notes/docker/k8s_ceph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/minio.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"next":{"title":"iSCSI 目标与客户端配置","level":"1.17.6","depth":2,"path":"notes/linux/iscsi.md","ref":"notes/linux/iscsi.md","articles":[]},"previous":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"path":"notes/docker/k8s_ceph.md","ref":"notes/docker/k8s_ceph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/minio.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3249,8 +3258,8 @@ mc cp minio/test/small.jpg   minio/dnps/        //拷贝文件和对象
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>proxy 相关 · harley的技术笔记</title>
+        <title>Linux 与开发工具代理配置 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3058,7 +3058,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >proxy 相关</a>
+        <a href=".." >Linux 与开发工具代理配置</a>
     </h1>
 </div>
 
@@ -3072,6 +3072,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="linux-与开发工具代理配置">Linux 与开发工具代理配置</h1>
+<p>需要让不支持代理环境变量的命令走 SOCKS 代理时，见 <a href="linux/proxychains_ng.html">proxychains-ng</a>；旧的 SSR + Privoxy 组合记录见 <a href="linux/ssr_privoxy.html">SSR 与 Privoxy 旧环境记录</a>。</p>
+<blockquote>
+<p>文中 <code>192.0.2.x</code> 为文档保留的示例地址，使用时替换为实际代理服务器地址；<code>127.0.0.1</code> 表示本机代理。</p>
+</blockquote>
 <h2 id="linux-终端代理">Linux 终端代理</h2>
 <p>只为单次命令设置代理时，可以用 <code>https_proxy=http://127.0.0.1:1080 curl -I https://example.com</code>。需要当前终端持续使用时，先确认代理监听的协议和端口。</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> http_proxy=http://127.0.0.1:1080
@@ -3085,43 +3089,43 @@
 <span class="hljs-built_in">unset</span> ALL_PROXY HTTPS_PROXY HTTP_PROXY FTP_PROXY NO_PROXY
 </code></pre>
 <h2 id="curl-使用代理">curl 使用代理</h2>
-<pre><code class="lang-bash">curl <span class="hljs-attr">-O</span> XX <span class="hljs-attr">--socks5</span> 192.168.0.127:1080
+<pre><code class="lang-bash">curl <span class="hljs-attr">-O</span> <span class="hljs-attr">--socks5</span> 192.0.2.127:1080 https://example.com/file.tar.gz
 </code></pre>
 <h2 id="wget-使用代理">wget 使用代理</h2>
-<h5 id="1修改环境变量">1、修改环境变量</h5>
-<pre><code class="lang-bash"><span class="hljs-built_in">export</span> http_proxy=http://192.168.0.127:1080
+<h3 id="1修改环境变量">1、修改环境变量</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> http_proxy=http://192.0.2.127:1080
 </code></pre>
-<h5 id="2修改-etcwgetrc-或-wgetrc">2、修改 /etc/wgetrc 或 ~/.wgetrc</h5>
-<pre><code>#You can set the default proxies for Wget to use for http, https, and ftp.
-# They will override the value in the environment.
-https_proxy = http://192.168.0.127:1080/
-http_proxy = http://192.168.0.127:1080/
-ftp_proxy = http://192.168.0.127:1080/
+<h3 id="2修改-etcwgetrc-或-wgetrc">2、修改 /etc/wgetrc 或 ~/.wgetrc</h3>
+<pre><code class="lang-ini"><span class="hljs-comment">#You can set the default proxies for Wget to use for http, https, and ftp.</span>
+<span class="hljs-comment"># They will override the value in the environment.</span>
+<span class="hljs-attr">https_proxy</span> = http://192.0.2.127:<span class="hljs-number">1080</span>/
+<span class="hljs-attr">http_proxy</span> = http://192.0.2.127:<span class="hljs-number">1080</span>/
+<span class="hljs-attr">ftp_proxy</span> = http://192.0.2.127:<span class="hljs-number">1080</span>/
 
-# If you do not want to use proxy at all, set this to off.
-use_proxy = on
+<span class="hljs-comment"># If you do not want to use proxy at all, set this to off.</span>
+<span class="hljs-attr">use_proxy</span> = <span class="hljs-literal">on</span>
 </code></pre>
-<h5 id="3使用--e">3、使用 -e</h5>
-<pre><code class="lang-bash">wget <span class="hljs-attr">-e</span> <span class="hljs-string">"http_proxy=http://192.168.0.127:1080"</span>
+<h3 id="3使用--e">3、使用 -e</h3>
+<pre><code class="lang-bash">wget <span class="hljs-attr">-e</span> <span class="hljs-string">"http_proxy=http://192.0.2.127:1080"</span> https://example.com/file.tar.gz
 </code></pre>
-<h5 id="4安装-tsocks">4、安装 tsocks</h5>
+<h3 id="4安装-tsocks">4、安装 tsocks</h3>
 <pre><code class="lang-bash">apt-get <span class="hljs-attr">-y</span> install tsocks
+vim /etc/tsocks.conf
 </code></pre>
-<pre><code>vim /etc/tsocks.conf
-server = 192.168.0.127
-server_type = 5
-server_port = 1080
+<pre><code class="lang-ini"><span class="hljs-attr">server</span> = 192.0.2.127
+<span class="hljs-attr">server_type</span> = <span class="hljs-number">5</span>
+<span class="hljs-attr">server_port</span> = <span class="hljs-number">1080</span>
 </code></pre>
-<pre><code>tsocks wget http://*
+<pre><code class="lang-bash">tsocks wget https://example.com/file.tar.gz
 </code></pre>
 <h2 id="docker-使用代理">docker 使用代理</h2>
-<h5 id="proxy">proxy</h5>
-<pre><code>mkdir -p /etc/systemd/system/docker.service.d
+<h3 id="配置-systemd-代理">配置 systemd 代理</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/systemd/system/docker.service.d
 
-echo '[Service]
-Environment="HTTP_PROXY=http://192.168.0.127:1080"
-Environment="HTTPS_PROXY=http://192.168.0.127:1080"
-Environment="NO_PROXY=localhost,127.0.0.1"' | tee &gt; /etc/systemd/system/docker.service.d/http-proxy.conf
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'[Service]
+Environment="HTTP_PROXY=http://192.0.2.127:1080"
+Environment="HTTPS_PROXY=http://192.0.2.127:1080"
+Environment="NO_PROXY=localhost,127.0.0.1"'</span> | <span class="hljs-built_in">tee</span> /etc/systemd/system/docker.service.d/http-proxy.conf
 </code></pre>
 <pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart docker
@@ -3143,7 +3147,7 @@ systemctl restart docker
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/silenceshell/docker-wrapper.git
 <span class="hljs-built_in">cp</span> docker-wrapper/docker-wrapper.py /usr/local/bin/
 </code></pre>
-<pre><code>docker-wrapper pull registry.k8s.io/kube-apiserver:v1.14.1
+<pre><code class="lang-bash">docker-wrapper pull registry.k8s.io/kube-apiserver:v1.14.1
 </code></pre>
 <p><a href="https://github.com/xuxinkun/littleTools#azk8spull" target="_blank">azk8spull</a></p>
 <blockquote>
@@ -3154,23 +3158,24 @@ systemctl restart docker
 <span class="hljs-built_in">chmod</span> +x install.sh
 ./install.sh
 </code></pre>
-<pre><code>azk8spull quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
+<pre><code class="lang-bash">azk8spull quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
 </code></pre>
-<h2 id="containerd使用代理">containerd使用代理</h2>
-<pre><code>mkdir -p /etc/systemd/system/containerd.service.d
+<h2 id="containerd-使用代理">containerd 使用代理</h2>
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/systemd/system/containerd.service.d
 
-echo '[Service]
-Environment="HTTP_PROXY=http://192.168.0.127:1080"
-Environment="HTTPS_PROXY=http://192.168.0.127:1080"
-Environment="NO_PROXY=localhost,127.0.0.1"' | tee &gt; /etc/systemd/system/containerd.service.d/http_proxy.conf
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'[Service]
+Environment="HTTP_PROXY=http://192.0.2.127:1080"
+Environment="HTTPS_PROXY=http://192.0.2.127:1080"
+Environment="NO_PROXY=localhost,127.0.0.1"'</span> | <span class="hljs-built_in">tee</span> /etc/systemd/system/containerd.service.d/http_proxy.conf
 </code></pre>
 <pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart containerd
 </code></pre>
 <h2 id="git-代理">git 代理</h2>
-<pre><code class="lang-bash">git config <span class="hljs-attr">--global</span> http.proxy socks5://192.168.0.127:1080
-git config <span class="hljs-attr">--global</span> https.proxy socks5://192.168.0.127:1080
+<pre><code class="lang-bash">git config <span class="hljs-attr">--global</span> http.proxy socks5://192.0.2.127:1080
+git config <span class="hljs-attr">--global</span> https.proxy socks5://192.0.2.127:1080
 </code></pre>
+<p>下面的镜像重写与加速地址多为历史服务，可能已失效，使用前先确认可用性：</p>
 <pre><code class="lang-bash">git config <span class="hljs-attr">--global</span> url.<span class="hljs-string">"https://github.com/"</span>.insteadOf https://github.com.cnpmjs.org
 git config <span class="hljs-attr">--global</span> url.<span class="hljs-string">"https://github.com/"</span>.insteadOf https://git.sdut.me/
 </code></pre>
@@ -3184,23 +3189,24 @@ git config <span class="hljs-attr">--global</span> url.<span class="hljs-string"
 <h2 id="apt-代理">apt 代理</h2>
 <pre><code class="lang-bash">vim /etc/apt/apt.conf
 </code></pre>
-<pre><code>Acquire::http::proxy "http://192.168.0.127:1080";
-Acquire::https::proxy "http://192.168.0.127:1080";
+<pre><code class="lang-text">Acquire::http::proxy "http://192.0.2.127:1080";
+Acquire::https::proxy "http://192.0.2.127:1080";
 </code></pre>
-<pre><code>echo 'Acquire::http::Proxy "http://192.168.0.127:1080";' &gt; /etc/apt/apt.conf.d/proxy.conf
-echo 'Acquire::https::Proxy "http://192.168.0.127:1080";' &gt;&gt; /etc/apt/apt.conf.d/proxy.conf
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">'Acquire::http::Proxy "http://192.0.2.127:1080";'</span> &gt; /etc/apt/apt.conf.d/proxy.conf
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'Acquire::https::Proxy "http://192.0.2.127:1080";'</span> &gt;&gt; /etc/apt/apt.conf.d/proxy.conf
 </code></pre>
 <h2 id="yum-代理">yum 代理</h2>
 <pre><code class="lang-bash">vim /etc/yum.conf
 </code></pre>
-<pre><code># proxy=http://192.168.0.127:1080
-# proxy_username=username
-# proxy_password=password
+<pre><code class="lang-ini"><span class="hljs-comment"># proxy=http://192.0.2.127:1080</span>
+<span class="hljs-comment"># proxy_username=username</span>
+<span class="hljs-comment"># proxy_password=password</span>
 
-# proxy=http://username:password@proxy_ip:port/
-proxy=http://192.168.0.127:1080/
+<span class="hljs-comment"># proxy=http://username:password@proxy_ip:port/</span>
+<span class="hljs-attr">proxy</span>=http://192.0.2.127:<span class="hljs-number">1080</span>/
 </code></pre>
 <h2 id="go-代理">go 代理</h2>
+<p>本节只列公共 GOPROXY 代理；自建 Athens 模块代理见 <a href="golang/go_athens.html">Go Athens 模块代理</a>。</p>
 <pre><code class="lang-bash"><span class="hljs-comment"># 启用 Go Modules 功能</span>
 go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GO111MODULE=on
 
@@ -3208,6 +3214,7 @@ go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GO11
 <span class="hljs-comment"># go env -w GOPROXY=https://goproxy.io,direct</span>
 go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOPROXY=https://goproxy.cn,direct
 
+<span class="hljs-comment"># 其他可选代理（历史地址，使用前确认可用性）</span>
 <span class="hljs-built_in">export</span> GOPROXY=<span class="hljs-string">"https://athens.azurefd.net"</span>
 <span class="hljs-built_in">export</span> GOPROXY=<span class="hljs-string">"https://mirrors.tencent.com/go/"</span>
 <span class="hljs-built_in">export</span> GOPROXY=<span class="hljs-string">"https://mirrors.aliyun.com/goproxy/"</span>
@@ -3215,19 +3222,20 @@ go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOPR
 <h2 id="nodejsnpm-代理">nodejs/npm 代理</h2>
 <pre><code class="lang-bash">npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com
 npm config <span class="hljs-built_in">set</span> cache /root/.npm
-npm config <span class="hljs-built_in">set</span> proxy http://192.168.0.127:1080
-npm config <span class="hljs-built_in">set</span> https-proxy http://192.168.0.127:1080
+npm config <span class="hljs-built_in">set</span> proxy http://192.0.2.127:1080
+npm config <span class="hljs-built_in">set</span> https-proxy http://192.0.2.127:1080
 </code></pre>
 <h2 id="github">GitHub</h2>
 <blockquote>
-<p>以下是 GitHub 完全同步仓库</p>
+<p>以下是曾经使用的 GitHub 完全同步仓库，均为历史服务，可能已失效。</p>
 </blockquote>
-<pre><code>https://github.com.cnpmjs.org
+<pre><code class="lang-text">https://github.com.cnpmjs.org
 https://hub.fastgit.org
 </code></pre>
 <h2 id="systemd">systemd</h2>
-<pre><code class="lang-ini">vim /etc/systemd/system.conf
-<span class="hljs-section">[Manager]</span>
+<pre><code class="lang-bash">vim /etc/systemd/system.conf
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[Manager]</span>
 <span class="hljs-attr">DefaultEnvironment</span>=<span class="hljs-string">"http_proxy=http://proxy:port"</span> <span class="hljs-string">"https_proxy=http://proxy:port"</span>
 </code></pre>
 <h2 id="uv">uv</h2>
@@ -3251,7 +3259,7 @@ https://hub.fastgit.org
                 </a>
                 
                 
-                <a href="pip.html" class="navigation navigation-next " aria-label="Next page: pip 源相关">
+                <a href="pip.html" class="navigation navigation-next " aria-label="Next page: pip 与 uv 镜像源">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3260,7 +3268,7 @@ https://hub.fastgit.org
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"proxy 相关","level":"1.2","depth":1,"next":{"title":"pip 源相关","level":"1.3","depth":1,"path":"notes/pip.md","ref":"notes/pip.md","articles":[]},"previous":{"title":"首页","level":"1.1","depth":1,"path":"README.md","ref":"README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/proxy.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 与开发工具代理配置","level":"1.2","depth":1,"next":{"title":"pip 与 uv 镜像源","level":"1.3","depth":1,"path":"notes/pip.md","ref":"notes/pip.md","articles":[]},"previous":{"title":"首页","level":"1.1","depth":1,"path":"README.md","ref":"README.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/proxy.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
@@ -3283,8 +3291,8 @@ https://hub.fastgit.org
         
     
 
-    <script src="../styles/search.js?v=1798508361737" defer></script>
-    <script src="../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../styles/search.js?v=1798523920753" defer></script>
+    <script src="../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,18 +3076,17 @@
 <h2 id="一bgp-通信模型">一、BGP 通信模型</h2>
 <p>BGP 对等节点必须能互相到达，不要求所有节点都处在同一二层网络。先检查底层 IP 路由，再检查会话状态和对端学习到的 Pod 网段。</p>
 <h3 id="1bgp-peer小规模网络使用">1、BGP peer（小规模网络使用）</h3>
-<p>点对点BGP，如果一个网络中有10个BGP，即是1:9的通信模型，形成n*(n-1)个通信网络。</p>
+<p>点对点BGP，每个节点与其余 n-1 个节点建立会话（如 10 个节点即 1:9 的通信模型），全网共形成 n*(n-1)/2 条会话。</p>
 <p>所以在此模型下如果网络规模较大BGP路由学习报文会占据很大的网络带宽。</p>
 <p>BGP peer不存在单点问题，BGP peer宕机会有其他的进行替代。</p>
 <h3 id="2bgp-reflector大规模网络使用">2、BGP Reflector（大规模网络使用）</h3>
-<p>反射器模型，所有节点都将自己所有拥有的路由信息汇总给Reflector，由Reflector用1:n-1的方式向外进行反射。</p>
+<p>反射器模型，所有节点都将自己所拥有的路由信息汇总给Reflector，由Reflector用1:n-1的方式向外进行反射。</p>
 <p>BGP Reflector需要做冗余。</p>
 <h2 id="二overlay-network">二、Overlay Network</h2>
 <h3 id="1ipip">1、IPIP</h3>
 <p>用IP报文来封装IP报文，因此其开销更小。</p>
 <h3 id="2vxlan">2、VXLAN</h3>
-<p>类似于Flannel的VXLAN启动DirectRouting的网络模型，Calico也支持混合使用路由和叠加网络模型。</p>
-<p>如果节点在同一子网内使用BGP，如果跨子网则使用VXLAN。</p>
+<p>类似 Flannel VXLAN 的 DirectRouting 选项，Calico 也支持混合使用路由和叠加网络模型：节点在同一子网内使用 BGP 路由，跨子网则使用 VXLAN 封装。</p>
 <h2 id="三架构">三、架构</h2>
 <p>Flannel中host-gw模型使用veth-pair</p>
 <p>Calico使用内核Iptables和Routes表来完成其中部分功能。</p>
@@ -3101,7 +3100,7 @@
 </ul>
 <h4 id="2在节点之外需要运行组件">2.在节点之外需要运行组件：</h4>
 <ul>
-<li>etcd：Calico也会Flannel一样需要依靠etcd来保存一些自身的状态数据，也可以像Flannel一样将API Server当为自身的存储后端。大规模集群中建议额外部署etcd专用于Calico集群，以免和K8S性能上冲突。</li>
+<li>etcd：Calico 可以依靠 etcd 来保存自身的状态数据，也可以将 API Server 作为存储后端（Kubernetes 部署默认使用 Kubernetes API 数据存储）。大规模集群中建议额外部署etcd专用于Calico集群，以免和K8S性能上冲突。</li>
 <li>Route Reflector：路由反射器。</li>
 <li>Calico编排系统插件：Calico不仅支持给K8S提供虚拟网络，也支持OpenShift、OpenStack。所以Calico是一个通用的虚拟网络。要让Calico能适用于K8S，需要一个Calico的编排系统插件让etcd和Calico插件之间能双向转换通信。</li>
 </ul>
@@ -3111,23 +3110,23 @@
 <li>calico-kube-controller：运行于K8S集群上的中央控制系统。负责Calico和整个K8S的协同，也包括其他核心功能实现。</li>
 </ul>
 <h2 id="四部署">四、部署</h2>
-<p><a href="https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises" target="_blank">https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises</a></p>
+<p><a href="https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises" target="_blank">https://docs.projectcalico.org/getting-started/kubernetes/self-managed-onprem/onpremises</a>（旧域名，现重定向至 <a href="https://docs.tigera.io/calico/latest/getting-started/kubernetes/self-managed-onprem/onpremises" target="_blank">docs.tigera.io</a>）</p>
 <h3 id="1下载calico资源清单">1、下载calico资源清单</h3>
 <pre><code class="lang-bash">curl https://docs.projectcalico.org/manifests/calico.yaml <span class="hljs-attr">-O</span>
 </code></pre>
 <h3 id="2配置">2、配置</h3>
-<p>确保Pod的CIDR为192.168.0.0/16，如果非此网点则需要修改calico.yaml。</p>
+<p>确保Pod的CIDR为192.168.0.0/16，如果非此网段则需要修改calico.yaml。</p>
 <h3 id="3部署">3、部署</h3>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> calico.yaml
 </code></pre>
 <h3 id="4验证">4、验证</h3>
 <p>calico默认使用IPIP模型。</p>
-<pre><code># 查看路由信息
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看路由信息</span>
 ip r list
-
-blackhole 10.244.0.0/24 proto bird         # blackhole 表示当前节点。
+</code></pre>
+<pre><code class="lang-text">blackhole 10.244.0.0/24 proto bird         # blackhole 表示当前节点。
 10.244.0.4 dev cali5411bb555f9 scope link  # 此处可以看到 pod 的数据流出是直接到达内核的
-10.244.1.0/24 via 172.16.11.81 dev tunl0 proto bird onlink
+10.244.1.0/24 via 192.0.2.81 dev tunl0 proto bird onlink
 # 出现 tunl0 接口，现在报文发送时会发送给 tunl0 接口
 # tunl0 宿主机内核
 </code></pre>
@@ -3135,9 +3134,9 @@ blackhole 10.244.0.0/24 proto bird         # blackhole 表示当前节点。
 <pre><code class="lang-bash">kubectl get ippools <span class="hljs-attr">-o</span> yaml
 </code></pre>
 <p>验证ipip工作逻辑</p>
-<pre><code>tcpdump -i eth0 -nn ip host k8s-node01 and host k8s-node03
-
-02:33:55.805615 IP 172.16.11.81 &gt; 172.16.11.83: IP 10.244.1.16.49490 &gt; 10.244.3.16.10016: Flags [P.], seq 1133911456:1133911482, ack 3769557439, win 85, options [nop,nop,TS val 3535292140 ecr 2812652948], length 26 (ipip-proto-4)
+<pre><code class="lang-bash">tcpdump <span class="hljs-attr">-i</span> eth0 <span class="hljs-attr">-nn</span> ip host k8s-node01 and host k8s-node03
+</code></pre>
+<pre><code class="lang-text">02:33:55.805615 IP 192.0.2.81 &gt; 192.0.2.83: IP 10.244.1.16.49490 &gt; 10.244.3.16.10016: Flags [P.], seq 1133911456:1133911482, ack 3769557439, win 85, options [nop,nop,TS val 3535292140 ecr 2812652948], length 26 (ipip-proto-4)
 
 # 从以上抓包结果中可以看出 ipip 在通信时，分为外部 ip 和内部 ip 2层。
 # ipip-proto-4 表示此报文为 ipip 报文。
@@ -3145,24 +3144,24 @@ blackhole 10.244.0.0/24 proto bird         # blackhole 表示当前节点。
 <h2 id="五calicoctl">五、calicoctl</h2>
 <pre><code class="lang-bash"> curl <span class="hljs-attr">-o</span> /usr/bin/kubectl-calico <span class="hljs-attr">-O</span> <span class="hljs-attr">-L</span>  <span class="hljs-string">"https://github.com/projectcalico/calicoctl/releases/download/v3.21.5/calicoctl-linux-amd64"</span>
 </code></pre>
-<pre><code>kubectl-calico -h
+<pre><code class="lang-bash">kubectl-calico <span class="hljs-attr">-h</span>
 
-kubectl calico -h
+kubectl calico <span class="hljs-attr">-h</span>
 </code></pre>
-<pre><code>vim /etc/calico/calicoctl.cfg
-
-apiVersion: projectcalico.org/v3
-kind: CalicoAPIConfig
-metadata:
-spec:
-  datastoreType: "kubernetes" # 此处申明后端存储为kubernetes
-  kubeconfig: "/root/.kube/config"
+<pre><code class="lang-bash">vim /etc/calico/calicoctl.cfg
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">projectcalico.org/v3</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">CalicoAPIConfig</span>
+<span class="hljs-attr">metadata:</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">datastoreType:</span> <span class="hljs-string">"kubernetes"</span> <span class="hljs-comment"># 此处声明后端存储为kubernetes</span>
+  <span class="hljs-attr">kubeconfig:</span> <span class="hljs-string">"/root/.kube/config"</span>
 </code></pre>
 <p>获取节点</p>
 <pre><code class="lang-bash">kubectl calico get nodes
 </code></pre>
 <p>查看节点状态</p>
-<pre><code>kubectl-calico node status
+<pre><code class="lang-bash">kubectl-calico node status
 </code></pre>
 <p>获取地址池</p>
 <pre><code class="lang-bash">kubectl calico get ippool
@@ -3175,9 +3174,9 @@ kubectl calico get ippool <span class="hljs-attr">-o</span> yaml
 <pre><code class="lang-bash">kubectl calico ipam show <span class="hljs-attr">--show-blocks</span>
 </code></pre>
 <p>查看ipam配置信息</p>
-<pre><code>kubectl calico ipam show --show-configuration
-
-+--------------------+-------+
+<pre><code class="lang-bash">kubectl calico ipam show <span class="hljs-attr">--show-configuration</span>
+</code></pre>
+<pre><code class="lang-text">+--------------------+-------+
 |      PROPERTY      | VALUE |
 +--------------------+-------+
 | StrictAffinity     | false |   # pod被重建后是否使用原有地址
@@ -3222,8 +3221,10 @@ kubectl calico get ippool <span class="hljs-attr">-o</span> yaml
 <p>BGP生效再次查看路由信息</p>
 <pre><code class="lang-bash">ip route list
 </code></pre>
-<h2 id="其他">其他</h2>
-<h3 id="1在部署calico时发现网卡的过程通常涉及配置calico以正确识别和使用宿主机的网络接口">1、在部署Calico时，发现网卡的过程通常涉及配置Calico以正确识别和使用宿主机的网络接口。</h3>
+<p>纯 BGP 模式下路由直接指向对端节点 IP，不再出现 tunl0。</p>
+<h2 id="七其他">七、其他</h2>
+<h3 id="1网卡自动检测ip_autodetection_method">1、网卡自动检测（IP_AUTODETECTION_METHOD）</h3>
+<p>部署 Calico 时需要正确识别和使用宿主机的网络接口。</p>
 <ul>
 <li>IP自动检测机制：默认情况下，它可能会选择第一个找到的有效网卡。<ul>
 <li>first-found：列出所有网卡IP并选择第一个（忽略特定网卡如docker0和lo）。</li>
@@ -3232,18 +3233,18 @@ kubectl calico get ippool <span class="hljs-attr">-o</span> yaml
 <li>修改IP_AUTODETECTION_METHOD<ul>
 <li>can-reach：指定一个目标IP或域名，Calico将尝试从所有网卡中找到能够到达该目标IP的网卡，并使用其IP地址。can-reach=x.x.x.x：选择能够到达指定IP地址的网卡。</li>
 <li>interface：使用正则表达式来指定Calico应该使用的网卡名称。</li>
-<li>kubernetes-internal-ip：从Kubernetes API获取Pod的IP地址（适用于Kubernetes环境）。</li>
+<li>kubernetes-internal-ip：从Kubernetes API获取节点的 InternalIP（适用于Kubernetes环境）。</li>
 <li>first-found：列出所有网卡IP并选择第一个（忽略特定网卡如docker0和lo）。</li>
 </ul>
 </li>
 </ul>
-<pre><code>env:  
-- name: IP_AUTODETECTION_METHOD  
-  value: "interface=eth0"
+<pre><code class="lang-yaml"><span class="hljs-attr">env:</span>  
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">IP_AUTODETECTION_METHOD</span>  
+  <span class="hljs-attr">value:</span> <span class="hljs-string">"interface=eth0"</span>
 </code></pre>
-<pre><code>env:  
-- name: IP_AUTODETECTION_METHOD  
-  value: "first-found"  # 显式指定first-found方法，尽管这通常是默认行为 
+<pre><code class="lang-yaml"><span class="hljs-attr">env:</span>  
+<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">IP_AUTODETECTION_METHOD</span>  
+  <span class="hljs-attr">value:</span> <span class="hljs-string">"first-found"</span>  <span class="hljs-comment"># 显式指定first-found方法，尽管这通常是默认行为 </span>
 </code></pre>
 
                                 
@@ -3271,7 +3272,7 @@ kubectl calico get ippool <span class="hljs-attr">-o</span> yaml
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"next":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"previous":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/calico.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"next":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"previous":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/calico.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3294,8 +3295,8 @@ kubectl calico get ippool <span class="hljs-attr">-o</span> yaml
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

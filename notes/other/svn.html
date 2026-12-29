@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3077,83 +3077,98 @@
 <pre><code class="lang-bash">apt-get install subversion
 </code></pre>
 <h3 id="2-建立svn仓库">2. 建立svn仓库</h3>
-<pre><code>1). 建立svn目录：mkdir /home/.svn(使用隐藏目录）
-2). cd /home/.svn
-3). mkdir astar
-4). 创建仓库astar：svnadmin create /home/.svn/astar，执行完毕后astar目录有svnadmin创建的目录和文件
-5). mkdir test
-6). 创建仓库test：svnadmin create /home/.svn/test，执行完毕后test目录有svnadmin创建的目录和文件
+<pre><code class="lang-bash"><span class="hljs-comment"># 建立 svn 目录（使用隐藏目录）</span>
+<span class="hljs-built_in">mkdir</span> /home/.svn
+<span class="hljs-built_in">cd</span> /home/.svn
+
+<span class="hljs-comment"># 创建仓库 astar，执行完毕后目录中有 svnadmin 创建的目录和文件</span>
+<span class="hljs-built_in">mkdir</span> astar
+svnadmin create /home/.svn/astar
+
+<span class="hljs-comment"># 创建仓库 test</span>
+<span class="hljs-built_in">mkdir</span> <span class="hljs-built_in">test</span>
+svnadmin create /home/.svn/test
 </code></pre>
 <h3 id="3-配置和管理svn">3. 配置和管理svn</h3>
-<pre><code>1). 每个仓库的配置文件在$repos/conf/下，vi svnserve.conf，配置项在[general]下：
-anon-access：匿名用户的权限，可以为read，write和none，默认值read。不允许匿名用户访问：anon-access = none
-auth-access：认证用户的权限，可以为read，write和none，默认值write。
-password-db：密码数据库的路径，去掉前边的#
-authz-db：认证规则库的路径，去掉前边的#。
-注意：这些配置项的行都要顶格，否则会报错。修改配置后需要重启svn才能生效。
-2). 配置passwd文件
-这是每个用户的密码文件，比较简单，就是“用户名=密码”，采用的是明码。如allen=111111
-3). 配置authz文件
-1. [groups] section：为了便于管理，可以将一些用户放到一个组里边，比如：owner=allen,ellen
-2. groups下边的sections表示对一个目录的认证规则，比如对根目录的认证规则的section为[/]。设置单用户的认证规则时一个用户一行，如：
-[/]
-allen=rw　　#allen对根目录的权限为rw
-ellen=r　　  #ellen对根目录的权限为r
-如果使用group，需要在group名字前加@,如
-@owner=rw　　#group owner中的用户均为rw，等价于上边的两句话
-启动时如果从/home/.svn/astar启动，/就是astar目录，用如上方式以astar目录为根设置权限。
-如果从/home/.svn/启动，每个仓库根还是自己的起始目录。可以采用如上方式设置astar的权限，也可以采用如下方式：
-[astar:/]
+<p>每个仓库的配置文件在 <code>$repos/conf/</code> 下。编辑 svnserve.conf，配置项在 [general] 下：</p>
+<ul>
+<li>anon-access：匿名用户的权限，可以为 read、write 和 none，默认值 read。不允许匿名用户访问：<code>anon-access = none</code>。</li>
+<li>auth-access：认证用户的权限，可以为 read、write 和 none，默认值 write。</li>
+<li>password-db：密码数据库的路径，去掉前边的 #。</li>
+<li>authz-db：认证规则库的路径，去掉前边的 #。</li>
+</ul>
+<p>注意：这些配置项的行都要顶格，否则会报错。修改配置后需要重启 svn 才能生效。</p>
+<p>passwd 文件是每个用户的密码文件，格式为“用户名=密码”，采用明文存储，如 <code>allen=&lt;密码&gt;</code>。</p>
+<p>authz 文件：</p>
+<ul>
+<li>[groups] section：为了便于管理，可以将一些用户放到一个组里，比如 <code>owner=allen,ellen</code>。</li>
+<li>groups 下边的 sections 表示对一个目录的认证规则，比如对根目录的认证规则的 section 为 [/]。设置单用户的认证规则时一个用户一行：</li>
+</ul>
+<pre><code class="lang-text">[/]
+allen=rw    # allen 对根目录的权限为 rw
+ellen=r     # ellen 对根目录的权限为 r
+</code></pre>
+<p>如果使用 group，需要在 group 名字前加 @：</p>
+<pre><code class="lang-text">@owner=rw   # group owner 中的用户均为 rw，等价于上边的两句话
+</code></pre>
+<p>启动时如果从 /home/.svn/astar 启动，/ 就是 astar 目录，用如上方式以 astar 目录为根设置权限。如果从 /home/.svn/ 启动，每个仓库根还是自己的起始目录，可以采用如上方式设置 astar 的权限，也可以采用如下方式：</p>
+<pre><code class="lang-text">[astar:/]
 @owner=rw
-设置test的权限如下：
+
 [test:/]
-@harry_and_sally = rw
-简言之，每个仓库的根目录(/)就是自己的起始目录；[repos:/]这种方式只适用于多仓库的情况；[/]适合于单仓库和单仓库的方式。
-3. 不能跨越仓库设置权限。
+@harry_and_sally=rw
 </code></pre>
+<p>简言之，每个仓库的根目录 (/) 就是自己的起始目录；[repos:/] 这种方式只适用于多仓库的情况；[/] 适合于单仓库的方式。不能跨越仓库设置权限。</p>
 <h3 id="4-启动和停止svn">4. 启动和停止svn</h3>
-<pre><code>1). 启动（如：svnserve --listen-port 9999 -d -r /home/.svn）：
-1. 从astar目录启动，svnserve -d -r /home/.svn/astar，根目录(/)是astar，authz中规则的配置使用section[/]。访问方式为：
-svn://192.168.0.87/
-2. 从.svn目录启动，svnserve -d -r /home/.svn，根目录(/)是.svn，authz中对astar的配置使用section[astar:/] ,对test的配置使用section[test:/]。访问方式为：
-svn://192.168.0.87/astar
-svn://192.168.0.87/test
-如果需要svn自启动，把命令加入/etc/rc.local中
-2). 检查svn服务器是否已经启动（svn默认使用3690端口）：netstat -an | grep 3690
-3). 停止：killall svnserve
+<p>从 astar 目录启动，根目录 (/) 是 astar，authz 中规则的配置使用 section [/]：</p>
+<pre><code class="lang-bash">svnserve <span class="hljs-attr">-d</span> <span class="hljs-attr">-r</span> /home/.svn/astar
+<span class="hljs-comment"># 访问方式：svn://SVN_HOST/</span>
 </code></pre>
-<h3 id="5创建项目">5、创建项目</h3>
-<pre><code class="lang-ini">svnadmin create /var/opt/svn/TEST
+<p>从 .svn 目录启动，根目录 (/) 是 .svn，authz 中对 astar 的配置使用 section [astar:/]，对 test 的配置使用 section [test:/]：</p>
+<pre><code class="lang-bash">svnserve <span class="hljs-attr">--listen-port</span> 9999 <span class="hljs-attr">-d</span> <span class="hljs-attr">-r</span> /home/.svn
+<span class="hljs-comment"># 访问方式：svn://SVN_HOST:9999/astar 与 svn://SVN_HOST:9999/test</span>
+</code></pre>
+<p>如果需要 svn 自启动，把命令加入 /etc/rc.local 中。</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># 检查 svn 服务器是否已经启动（svn 默认使用 3690 端口）</span>
+netstat <span class="hljs-attr">-an</span> | grep 3690
 
-svn://192.168.0.127:3690/TEST
+<span class="hljs-comment"># 停止</span>
+killall svnserve
+</code></pre>
+<h3 id="5-创建项目">5. 创建项目</h3>
+<pre><code class="lang-bash">svnadmin create /var/opt/svn/TEST
+<span class="hljs-comment"># 访问地址：svn://SVN_HOST:3690/TEST</span>
+</code></pre>
+<pre><code class="lang-bash">vim conf/authz
+</code></pre>
+<pre><code class="lang-text">[groups]
+owner = svnuser
 
-vim conf/authz
-<span class="hljs-section">[groups]</span>
-<span class="hljs-attr">owner</span> = hl
+[/]
+svnuser=rw
+@owner=rw
 
-<span class="hljs-section">[/]</span>
-<span class="hljs-attr">hl</span>=rw
-@<span class="hljs-attr">owner</span>=rw
-
-<span class="hljs-section">[TEST:/]</span>
-<span class="hljs-attr">hl</span>=rw
-@<span class="hljs-attr">owner</span>=rw
-
-vim conf/password
-<span class="hljs-section">[users]</span>
-<span class="hljs-attr">hl</span> = hl
-
-vim conf/svnserve.conf
-<span class="hljs-attr">anon-access</span> = read
-<span class="hljs-attr">auth-access</span> = write
-<span class="hljs-attr">password-db</span> = passwd
-<span class="hljs-attr">authz-db</span> = authz
-<span class="hljs-attr">realm</span> = /var/opt/svn/TEST
+[TEST:/]
+svnuser=rw
+@owner=rw
+</code></pre>
+<pre><code class="lang-bash">vim conf/passwd
+</code></pre>
+<pre><code class="lang-text">[users]
+svnuser = &lt;PASSWORD&gt;
+</code></pre>
+<pre><code class="lang-bash">vim conf/svnserve.conf
+</code></pre>
+<pre><code class="lang-text">anon-access = read
+auth-access = write
+password-db = passwd
+authz-db = authz
+realm = /var/opt/svn/TEST
 </code></pre>
 <h3 id="6-svn-client-连接">6. svn client 连接</h3>
 <p>先读取仓库根目录，再检出到一个不存在的本地目录。以下 URL 假设 <code>svnserve</code> 将 <code>/var/opt/svn</code> 作为服务根目录。</p>
-<pre><code class="lang-bash">svn list svn://192.168.0.127:3690/TEST
-svn checkout svn://192.168.0.127:3690/TEST TEST-working
+<pre><code class="lang-bash">svn list svn://SVN_HOST:3690/TEST
+svn checkout svn://SVN_HOST:3690/TEST TEST-working
 svn info TEST-working
 </code></pre>
 <p>空仓库的 <code>svn list</code> 可以没有输出。以命令退出状态和 <code>svn info</code> 中的仓库地址、版本号为准。</p>
@@ -3183,7 +3198,7 @@ svn info TEST-working
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"next":{"title":"Ansible 主机清单与常用命令","level":"1.7.3","depth":2,"path":"notes/linux/ansible.md","ref":"notes/linux/ansible.md","articles":[]},"previous":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"path":"notes/linux/gitlab.md","ref":"notes/linux/gitlab.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/svn.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"next":{"title":"Ansible 主机清单与常用命令","level":"1.7.3","depth":2,"path":"notes/linux/ansible.md","ref":"notes/linux/ansible.md","articles":[]},"previous":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"path":"notes/linux/gitlab.md","ref":"notes/linux/gitlab.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/svn.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3206,8 +3221,8 @@ svn info TEST-working
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

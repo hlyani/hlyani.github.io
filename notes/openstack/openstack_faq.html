@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,34 +3076,35 @@
 <p>[TOC]</p>
 <h2 id="一配置ceilometer采集间隔">一、配置ceilometer采集间隔</h2>
 <h3 id="ceilometer相关配置">ceilometer相关配置</h3>
-<pre><code>1、修改ceilometer采集数据时间间隔。
-sed -i '/^-\ interval: /c -\ interval:\ 60' /etc/kolla/ceilometer-compute/polling.yaml
+<pre><code class="lang-bash"><span class="hljs-comment"># 1、修改ceilometer采集数据时间间隔（匹配模式按实际 polling.yaml 的缩进调整，改完做 YAML 解析校验）。</span>
+sed <span class="hljs-attr">-i</span> <span class="hljs-string">'/^-\ interval: /c -\ interval:\ 60'</span> /etc/kolla/ceilometer-compute/polling.yaml
 
 docker restart ceilometer_compute
 
-2、使用配置在重新部署kolla时依然生效。
-cp /etc/kolla/ceilometer-compute/polling.yaml /etc/kolla/config/
+<span class="hljs-comment"># 2、使用配置在重新部署kolla时依然生效。</span>
+<span class="hljs-built_in">cp</span> /etc/kolla/ceilometer-compute/polling.yaml /etc/kolla/config/
 </code></pre>
-<h3 id="gnocchi相关配置">gnocchi相关配置</h3>
-<pre><code>将基于low策略的metric更改基于medium：
-1，删除原有 policy-rule 。
+<h3 id="gnocchi-archive-policy-rule-调整">gnocchi archive-policy-rule 调整</h3>
+<p>将基于 low 策略的 metric 更改为基于 medium：</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># 1，删除原有 policy-rule 。</span>
 gnocchi archive-policy-rule delete default
-2，创建新的 policy-rule 。
-gnocchi archive-policy-rule create -a medium -m "*" default
--a 指明&lt;POLICY-NAME&gt;。
-3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。
-for i in `gnocchi metric list -c id -f value`; do gnocchi metric delete $i; done
+<span class="hljs-comment"># 2，创建新的 policy-rule 。-a 指明 &lt;POLICY-NAME&gt;。</span>
+gnocchi archive-policy-rule create <span class="hljs-attr">-a</span> medium <span class="hljs-attr">-m</span> <span class="hljs-string">"*"</span> default
+<span class="hljs-comment"># 3，删除所有metric，gnocchi会重新自动的建立基于新policy的metric 。</span>
+<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> `gnocchi metric list <span class="hljs-attr">-c</span> <span class="hljs-built_in">id</span> <span class="hljs-attr">-f</span> value`; <span class="hljs-keyword">do</span> gnocchi metric delete <span class="hljs-variable">$i</span>; <span class="hljs-keyword">done</span>
 </code></pre>
-<h3 id="gnocchi相关配置-1">gnocchi相关配置</h3>
-<pre><code>gnocchi archive-policy create -d granularity:0:03:00,points:3360 &lt;POLICY-NAME&gt;
-granularity为时间频率
-points为 保存周期/时间频率
+<h3 id="gnocchi-archive-policy-创建">gnocchi archive-policy 创建</h3>
+<pre><code class="lang-bash">gnocchi archive-policy create <span class="hljs-attr">-d</span> granularity:0:03:00,points:3360 &lt;POLICY-NAME&gt;
 </code></pre>
+<p>granularity 为时间频率（上例 0:03:00 即 3 分钟），points 为 保存周期/时间频率。</p>
 <h2 id="二ceph-bug虚拟机异常关机之后启动失败">二、ceph bug，虚拟机异常关机之后启动失败</h2>
 <blockquote>
 <p>由于 ceph版本过新，虚拟机异常关机之后导致启动失败，需要手动配置一下 caps，bug地址：<a href="https://bugs.launchpad.net/kolla-ansible/+bug/1760065" target="_blank">https://bugs.launchpad.net/kolla-ansible/+bug/1760065</a> 。</p>
 </blockquote>
-<pre><code>1、配置完成需要重启 osd, 首先将 osd 标记为 unout。
+<blockquote>
+<p>版本适用性：<code>osd blacklist</code> 命令自 Ceph Nautilus 起更名为 <code>osd blocklist</code>，新版本按对应命令调整。</p>
+</blockquote>
+<pre><code class="lang-text">1、配置完成需要重启 osd, 首先将 osd 标记为 noout。
 # docker exec ceph_mon ceph osd set noout
 
 noout is set
@@ -3138,10 +3139,10 @@ updated caps for client.cinder
 
 4、重启所有 ceph_mon, ceph_osd, ceph_mgr
 
-5、配置完成取消 osd 的 unout 标记
+5、配置完成取消 osd 的 noout 标记
 # docker exec ceph_mon ceph osd unset noout
 
-noout is set
+noout is unset
 
 6、如要重新部署或者更新组件需参照上面步骤，将“osd blacklist”权限移除。
 </code></pre>
@@ -3166,8 +3167,10 @@ noout is set
 </li>
 </ul>
 <h2 id="四loadbalancer状态始终处于pending_update">四、loadbalancer状态始终处于pending_update</h2>
-<pre><code>修改数据库
-update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9924-493e-a6c5-c4df5a8fd643';
+<blockquote>
+<p>直接改库只是把状态强行置回 ACTIVE，不会修复后端实际故障；先查 neutron-lbaas/Octavia 服务日志确认原因。neutron-lbaas 已停止维护并在 Victoria 版本移除，新环境使用 Octavia（<code>openstack loadbalancer</code> 命令）。</p>
+</blockquote>
+<pre><code class="lang-sql"><span class="hljs-keyword">update</span> lbaas_loadbalancers <span class="hljs-keyword">set</span> provisioning_status<span class="hljs-operator">=</span><span class="hljs-string">'ACTIVE'</span> <span class="hljs-keyword">where</span> id<span class="hljs-operator">=</span><span class="hljs-string">'c3b48167-9924-493e-a6c5-c4df5a8fd643'</span>;
 </code></pre>
 <h2 id="五虚拟机在线迁移失败">五、虚拟机在线迁移失败</h2>
 <blockquote>
@@ -3182,11 +3185,11 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 <blockquote>
 <p>原因如下：</p>
 </blockquote>
-<pre><code>                if six.PY2:
--                    params = {key: str(value) if isinstance(value, unicode)
--                                              else value
-+                    params = {key: encodeutils.to_utf8(value)
-+                              if isinstance(value, six.text_type) else value
+<pre><code class="lang-diff">                if six.PY2:
+<span class="hljs-deletion">-                    params = {key: str(value) if isinstance(value, unicode)</span>
+<span class="hljs-deletion">-                                              else value</span>
+<span class="hljs-addition">+                    params = {key: encodeutils.to_utf8(value)</span>
+<span class="hljs-addition">+                              if isinstance(value, six.text_type) else value</span>
                               for key, value in params.items()}
 
                 self._domain.migrateToURI3(
@@ -3226,12 +3229,13 @@ update lbaas_loadbalancers set provisioning_status='ACTIVE' where id='c3b48167-9
 <span class="hljs-attr">enable_force_upload</span> = <span class="hljs-literal">true</span>
 <span class="hljs-attr">verify_glance_signatures</span> = disabled
 </code></pre>
-<pre><code>enable_force_upload = true
-表示卷上传为镜像时，允许在 in-use 状态上传。
-
-verify_glance_signatures = disabled
-表示在创建虚拟机时选择创建新卷的方式，不检查镜像是否签名正确。 如果不增加该配置，从卷创建的镜像无法直接启动虚拟机，并且后端报错为无法创建硬盘（尝试多次均失败，无关键问题信息）。
-</code></pre>
+<ul>
+<li><code>enable_force_upload = true</code>：表示卷上传为镜像时，允许在 in-use 状态上传（布尔值，默认 false）。</li>
+<li><code>verify_glance_signatures = disabled</code>：表示在创建虚拟机时选择创建新卷的方式，不检查镜像是否签名正确。如果不增加该配置，从卷创建的镜像无法直接启动虚拟机，并且后端报错为无法创建硬盘（尝试多次均失败，无关键问题信息）。</li>
+</ul>
+<blockquote>
+<p>版本适用性：Train 起 <code>verify_glance_signatures</code> 为字符串取值 <code>enabled</code>/<code>disabled</code>（默认 enabled），早期版本为布尔值。关闭校验会掩盖镜像完整性问题，常规处理见上文“镜像验证问题”。Kolla 部署时该文件放在 <code>/etc/kolla/config/cinder.conf</code>，见 <a href="kolla_deploy.html">Kolla Ansible 部署</a>。</p>
+</blockquote>
 <h2 id="十nova-配置">十、nova 配置</h2>
 <blockquote>
 <p>nova.conf</p>
@@ -3240,68 +3244,44 @@ verify_glance_signatures = disabled
 <span class="hljs-attr">resize_confirm_window</span> = <span class="hljs-number">1</span>
 <span class="hljs-attr">allow_resize_to_same_host</span> = <span class="hljs-literal">true</span>
 </code></pre>
-<pre><code>resize_confirm_window = 1
-表示1s后自动确认修改。
-在 resize 虚拟机时，需要再次确认修改。增加该配置，无需手动确认。
-
-allow_resize_to_same_host = true
-允许 resize 虚拟机时，调度到同一台主机上。
-</code></pre>
-<pre><code>resize_confirm_window = 0
-自动确认时间
-0是禁用
-1代表1s后自动确认
-</code></pre>
+<ul>
+<li><code>resize_confirm_window</code>：resize 后自动确认的等待秒数。0 是禁用自动确认（需手动确认）；1 代表 1s 后自动确认。在 resize 虚拟机时，默认需要再次确认修改，增加该配置后无需手动确认。</li>
+<li><code>allow_resize_to_same_host = true</code>：允许 resize 虚拟机时，调度到同一台主机上（默认 False）。迁移互信等配套操作见 <a href="openstack.html">OpenStack 实例管理</a> 的 resize、迁移一节。</li>
+</ul>
 <h2 id="十一keystone-配置">十一、keystone 配置</h2>
-<pre><code>policy.yaml
-
-# 提权，让普通用户也可以查询角色信息。api 在登录时会向 openstack 查询权限信息，并返回给前端使用。
-# 如果登录时不反回角色信息，前端无法渲染合适的页面给多种角色。
-"identity:list_role_assignments": "(role:reader and system_scope:all) or (role:reader and domain_id:%(target.domain_id)s) or (role:__member__) or (role:member)"
+<p><code>policy.yaml</code>：</p>
+<pre><code class="lang-yaml"><span class="hljs-comment"># 提权，让普通用户也可以查询角色信息。api 在登录时会向 openstack 查询权限信息，并返回给前端使用。</span>
+<span class="hljs-comment"># 如果登录时不返回角色信息，前端无法渲染合适的页面给多种角色。</span>
+<span class="hljs-attr">"identity:list_role_assignments":</span> <span class="hljs-string">"(role:reader and system_scope:all) or (role:reader and domain_id:%(target.domain_id)s) or (role:__member__) or (role:member)"</span>
 </code></pre>
-<pre><code>用户、角色、项目，这三者共同协作实现了权限功能。
-一个用户在不同的项目下可以具有不同的角色，不同的角色对应着不同的行为。
-认证方式：
-
-project_id + 无作用域 token。出现此类认证方式是为了减少反复生成token，一份token可以无缝在多个项目下使用。
-有作用域的 token。 不建议采用此类方式
-用户名密码。不建议采用此类方式
-
-
-角色介绍
-openstack 内置了多个可用角色，目前常用角色为 admin、member。
-admin 角色： 在该项目下，用户具有超级管理员权限，可以管理所有项目的资源（不包含特殊资源，比如 swift、keypair）。
-member 角色： 在该项目下，用户具有项目管理员权限，可以管理该项目下的所有资源（不包含特殊资源，比如 keypair）。
-当前项目需求，增加一个新的角色，该角色权限低于 member。本意为只允许使用项目基本资源，而不能管理项目基本资源。
-junior_member 角色： 在该项目下，用户仅能使用基本资源，无法管理基本资源。
-角色是实际权限行为由 policy 中的规则控制。每个组件对应一个 policy，分别控制组件自身的权限。
-创建一个新的角色，通常意味着需要改写 policy 文件来生成对应的实际控制权限。
-
-policy 文件编写注意事项
-新创建的角色实际权限等同于member。
-通过网络组件进行测试，内置角色之间似乎存在继承的关系，因此改变一个内置角色的权限，可能会影响其它的内置角色。（未深究）
-在使用 kolla-ansible 进行部署时，注意不同版本支持的编写方式不同。当前 T 版本的 kolla-ansible 不支持 neutron policy.yaml，不支持 nova 的 policy 配置。
-
-junior_member 实际权限参考
-其它权限参考member。
-额外权限限制：
-网络
-禁止创建网络
-禁止修改网络
-禁止删除网络
-禁止创建子网
-禁止修改子网
-禁止删除子网
-路由
-禁止创建路由
-禁止修改路由
-禁止删除路由
-禁止更新外网
-禁止添加，删除子网
-浮动ip
-禁止创建浮动ip
-禁止删除浮动ip
-</code></pre>
+<p>用户、角色、项目，这三者共同协作实现了权限功能。一个用户在不同的项目下可以具有不同的角色，不同的角色对应着不同的行为。</p>
+<p>原环境前端的认证方式取舍：</p>
+<ul>
+<li>project_id + 无作用域 token：出现此类认证方式是为了减少反复生成 token，一份 token 可以无缝在多个项目下使用。</li>
+<li>有作用域的 token：原环境不建议采用此类方式。</li>
+<li>用户名密码：原环境不建议采用此类方式。</li>
+</ul>
+<p>角色介绍（原环境 policy 下的行为）：</p>
+<ul>
+<li>openstack 内置了多个可用角色，目前常用角色为 admin、member。</li>
+<li>admin 角色：在该项目下，用户具有超级管理员权限，可以管理所有项目的资源（不包含特殊资源，比如 swift、keypair）。</li>
+<li>member 角色：在该项目下，用户具有项目管理员权限，可以管理该项目下的所有资源（不包含特殊资源，比如 keypair）。</li>
+<li>当前项目需求，增加一个新的角色，该角色权限低于 member。本意为只允许使用项目基本资源，而不能管理项目基本资源。</li>
+<li>junior_member 角色：在该项目下，用户仅能使用基本资源，无法管理基本资源。</li>
+</ul>
+<p>角色的实际权限行为由 policy 中的规则控制。每个组件对应一个 policy，分别控制组件自身的权限。创建一个新的角色，通常意味着需要改写 policy 文件来生成对应的实际控制权限。</p>
+<p>policy 文件编写注意事项：</p>
+<ul>
+<li>新创建的角色实际权限等同于 member。</li>
+<li>通过网络组件进行测试，内置角色之间似乎存在继承的关系，因此改变一个内置角色的权限，可能会影响其它的内置角色。（未深究）</li>
+<li>在使用 kolla-ansible 进行部署时，注意不同版本支持的编写方式不同。当前 T 版本的 kolla-ansible 不支持 neutron policy.yaml，不支持 nova 的 policy 配置。</li>
+</ul>
+<p>junior_member 实际权限参考：其它权限参考 member，额外权限限制：</p>
+<ul>
+<li>网络：禁止创建网络、禁止修改网络、禁止删除网络、禁止创建子网、禁止修改子网、禁止删除子网。</li>
+<li>路由：禁止创建路由、禁止修改路由、禁止删除路由、禁止更新外网、禁止添加/删除子网。</li>
+<li>浮动 ip：禁止创建浮动 ip、禁止删除浮动 ip。</li>
+</ul>
 
                                 
                                 </section>
@@ -3328,7 +3308,7 @@ junior_member 实际权限参考
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 常见故障与处理记录","level":"1.19.2","depth":2,"next":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"previous":{"title":"OpenStack 实例管理","level":"1.19.1","depth":2,"path":"notes/openstack/openstack.md","ref":"notes/openstack/openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_faq.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 常见故障与处理记录","level":"1.19.2","depth":2,"next":{"title":"Kolla 网络规划","level":"1.19.3","depth":2,"path":"notes/openstack/kolla_network.md","ref":"notes/openstack/kolla_network.md","articles":[]},"previous":{"title":"OpenStack 实例管理","level":"1.19.1","depth":2,"path":"notes/openstack/openstack.md","ref":"notes/openstack/openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_faq.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3351,8 +3331,8 @@ junior_member 实际权限参考
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,35 +3074,35 @@
                                 <h1 id="xenserver-虚拟机管理">XenServer 虚拟机管理</h1>
 <p>操作前记录资源池、宿主机、VM 和存储库的 UUID。同名虚拟机或快照容易混淆。迁移前核对目标网络与存储库能否被目标主机访问。</p>
 <h2 id="1xenserver-xva-转-raw">1、xenserver xva 转 raw</h2>
-<pre><code>wget https://github.com/eriklax/xva-img/archive/master.zip
+<pre><code class="lang-bash">wget https://github.com/eriklax/xva-img/archive/master.zip
 unzip master.zip
-cd xva-img-master
-apt-get -y install build-essential libssl-dev
+<span class="hljs-built_in">cd</span> xva-img-master
+apt-get <span class="hljs-attr">-y</span> install build-essential libssl-dev
 cmake .
 make install
-mkdir my-virtual-machine 
-tar -xf &lt;.xva file&gt; -C my-virtual-machine 
-chmod -R 755 my-virtual-machine
-xva-img -p disk-export my-virtual-machine/Ref\:1/ disk.raw
-#dd if=win8.1.img of=/dev/desktop-xen/Win8.1 bs=64M
+<span class="hljs-built_in">mkdir</span> my-virtual-machine
+tar <span class="hljs-attr">-xf</span> &lt;.xva file&gt; <span class="hljs-attr">-C</span> my-virtual-machine
+<span class="hljs-built_in">chmod</span> <span class="hljs-attr">-R</span> 755 my-virtual-machine
+xva-img <span class="hljs-attr">-p</span> disk-export my-virtual-machine/Ref\:1/ disk.raw
+<span class="hljs-comment"># dd if=win8.1.img of=/dev/desktop-xen/Win8.1 bs=64M</span>
 </code></pre>
 <h2 id="2xenserver虚拟机开机自动启动">2、xenserver虚拟机开机自动启动</h2>
-<pre><code class="lang-console">查看所有的pool并设置pool自动启动： 
-1、xe pool-list 查看所有的pool：
-[root@xenserver ~]# xe pool-list
-uuid ( RO)                : c7d7a7e4-77ad-e6a6-c935-4cba102881a8
-          name-label ( RW): 
-    name-description ( RW): 
+<p>查看所有的 pool 并设置 pool 自动启动：</p>
+<pre><code class="lang-bash">xe pool-list
+</code></pre>
+<pre><code class="lang-text">uuid ( RO)                : c7d7a7e4-77ad-e6a6-c935-4cba102881a8
+          name-label ( RW):
+    name-description ( RW):
               master ( RO): b35d1618-ad4e-4830-89da-d93788e9f082
           default-SR ( RW): 85280950-f08d-9e4d-5e51-f0ec4e221a7a
-
-2、设置pool的自动启动：
-[root@xenserver ~]# xe pool-param-set uuid=c7d7a7e4-77ad-e6a6-c935-4cba102881a8 other-config:auto_poweron=true
-
-列出所有的虚拟机并设置自动启动： 
-1、xe vm-list 列出所有的虚拟机：
-[root@xenserver ~]# xe vm-list
-uuid ( RO)           : adad6140-1cc8-30e9-dc4d-05fb426eaf4e
+</code></pre>
+<p>设置 pool 的自动启动：</p>
+<pre><code class="lang-bash">xe pool-param-set uuid=c7d7a7e4-77ad-e6a6-c935-4cba102881a8 other-config:auto_poweron=<span class="hljs-literal">true</span>
+</code></pre>
+<p>列出所有的虚拟机：</p>
+<pre><code class="lang-bash">xe vm-list
+</code></pre>
+<pre><code class="lang-text">uuid ( RO)           : adad6140-1cc8-30e9-dc4d-05fb426eaf4e
      name-label ( RW): MYSQL-MASTER
     power-state ( RO): running
 uuid ( RO)           : 8e342f09-3a87-604e-11f4-96b37b8bcc40
@@ -3111,26 +3111,28 @@ uuid ( RO)           : 8e342f09-3a87-604e-11f4-96b37b8bcc40
 uuid ( RO)           : d7432a76-0486-492c-84f6-eab02c52af54
      name-label ( RW): Control domain on host: xenserver
     power-state ( RO): running
-2、设置所有虚拟机开机自动启动：
-[root@xenserver ~]# for i in `xe vm-list params=uuid --minimal|sed 's/,/ /g'`;do xe vm-param-set uuid=$i other-config:auto_poweron=true;done
-3、如果只需要设置单台虚拟机自动启动，则根据虚拟机的UUID来指定auto_poweron=true，例如我要指定上面MYSQL-MASTER这台虚拟机自动启动，则操作如下：
-[root@xenserver ~]# xe vm-param-set uuid=adad6140-1cc8-30e9-dc4d-05fb426eaf4e other-config:auto_poweron=true
 </code></pre>
-<h2 id="3xenserver-bongding-lacp">3、xenserver Bongding LACP</h2>
-<pre><code>bond45_uuid=`xe network-create name-label=bond45`
-host_uuids=`xe host-list|grep uuid|awk '{print $5}'`
+<p>设置所有虚拟机开机自动启动：</p>
+<pre><code class="lang-bash"><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> `xe vm-list params=uuid <span class="hljs-attr">--minimal</span>|sed <span class="hljs-string">'s/,/ /g'</span>`;<span class="hljs-keyword">do</span> xe vm-param-set uuid=<span class="hljs-variable">$i</span> other-config:auto_poweron=<span class="hljs-literal">true</span>;<span class="hljs-keyword">done</span>
+</code></pre>
+<p>如果只需要设置单台虚拟机自动启动，则根据虚拟机的 UUID 来指定 auto_poweron=true，例如指定上面 MYSQL-MASTER 这台虚拟机自动启动：</p>
+<pre><code class="lang-bash">xe vm-param-set uuid=adad6140-1cc8-30e9-dc4d-05fb426eaf4e other-config:auto_poweron=<span class="hljs-literal">true</span>
+</code></pre>
+<h2 id="3xenserver-bonding-lacp">3、xenserver Bonding LACP</h2>
+<pre><code class="lang-bash">bond45_uuid=`xe network-create name-label=bond45`
+host_uuids=`xe host-list|grep uuid|awk <span class="hljs-string">'{print $5}'</span>`
 
-for host_uuid in $(echo $host_uuids | awk '{print;}')
-do
-    host_eth4_pif=`xe pif-list host-uuid=$host_uuid device=eth4|grep -E '^uuid'|awk '{print $5}'`
-    host_eth5_pif=`xe pif-list host-uuid=$host_uuid device=eth5|grep -E '^uuid'|awk '{print $5}'`
-    xe bond-create network-uuid=$bond45_uuid pif-uuids=$host_eth4_pif,$host_eth5_pif mode=lacp
-done
+<span class="hljs-keyword">for</span> host_uuid <span class="hljs-keyword">in</span> $(<span class="hljs-built_in">echo</span> <span class="hljs-variable">$host_uuids</span> | awk <span class="hljs-string">'{print;}'</span>)
+<span class="hljs-keyword">do</span>
+    host_eth4_pif=`xe pif-list host-uuid=<span class="hljs-variable">$host_uuid</span> device=eth4|grep <span class="hljs-attr">-E</span> <span class="hljs-string">'^uuid'</span>|awk <span class="hljs-string">'{print $5}'</span>`
+    host_eth5_pif=`xe pif-list host-uuid=<span class="hljs-variable">$host_uuid</span> device=eth5|grep <span class="hljs-attr">-E</span> <span class="hljs-string">'^uuid'</span>|awk <span class="hljs-string">'{print $5}'</span>`
+    xe bond-create network-uuid=<span class="hljs-variable">$bond45_uuid</span> pif-uuids=<span class="hljs-variable">$host_eth4_pif</span>,<span class="hljs-variable">$host_eth5_pif</span> mode=lacp
+<span class="hljs-keyword">done</span>
 </code></pre>
 <h2 id="4为xenserver挂载磁盘">4、为xenserver挂载磁盘</h2>
-<pre><code>fdisk /dev/nvme0n1
-
-n    新建分区
+<h3 id="1-分区与-lvm">1) 分区与 LVM</h3>
+<p>fdisk 交互步骤（对 /dev/nvme0n1）：</p>
+<pre><code class="lang-text">n    新建分区
 p    分区类型为主分区
 enter
 enter
@@ -3139,82 +3141,87 @@ t    修改分区格式
 8e   类型改为8e LVM
 p    查看当前分区
 w    写入分区
+</code></pre>
+<pre><code class="lang-bash">fdisk /dev/nvme0n1
+partprobe    <span class="hljs-comment"># 使分区表生效，无需重启</span>
 
-partprobe    使分区表生效，无需重启
+pvcreate /dev/nvme0n1 <span class="hljs-attr">--config</span> global{metadata_read_only=0}  <span class="hljs-comment"># 使用pvcreate转换</span>
+pvdisplay    <span class="hljs-comment"># 查看已经存在的pv</span>
 
-pvcreate /dev/nvme0n1 --config global{metadata_read_only=0}  使用pvcreate转换
+vgcreate nvme0n1VG /dev/nvme0n1 <span class="hljs-attr">--config</span> global{metadata_read_only=0}  <span class="hljs-comment"># 创建VG，同一VG名下的一组PV构成一个VG</span>
+vgdisplay    <span class="hljs-comment"># 查看VG，创建完成VG之后，才能从VG中划分一个LV</span>
 
-pvdisplay    查看已经存在的pv
+lvcreate <span class="hljs-attr">-l</span> 100%FREE <span class="hljs-attr">-n</span> nvme0n1LV nvme0n1VG <span class="hljs-attr">--config</span> global{metadata_read_only=0}  <span class="hljs-comment"># 创建LV，并把VG所有剩余空间分给LV</span>
+lvdisplay    <span class="hljs-comment"># 显示LV的信息</span>
+</code></pre>
+<blockquote>
+<p>注意：上面按整盘 /dev/nvme0n1 创建 PV。若已按 fdisk 步骤分区，PV/VG 应建在分区（如 /dev/nvme0n1p1）上；整盘做 PV 时可跳过 fdisk 分区步骤。<code>--config global{metadata_read_only=0}</code> 用于绕过 XenServer 对 LVM 元数据的只读限制。</p>
+</blockquote>
+<h3 id="2-格式化与挂载">2) 格式化与挂载</h3>
+<pre><code class="lang-bash">mkfs.ext4 /dev/nvme0n1VG/nvme0n1LV    <span class="hljs-comment"># 对LV进行格式化，然后LV才能存储资料</span>
 
-vgcreate nvme0n1VG /dev/nvme0n1 --config global{metadata_read_only=0}  创建VG，可利用已经存在的VG名（myVG），同一VG名下的一组PV构成一个VG
+blkid /dev/nvme0n1VG/nvme0n1LV
 
-vgdisplay   查看VG  创建完成VG之后，才能从VG中划分一个LV
+<span class="hljs-built_in">mkdir</span> /nvme0n1
 
-lvcreate -l 100%FREE -n nvme0n1LV  nvme0n1VG --config global{metadata_read_only=0} 创建LV，并把VG所有剩余空间分给LV
+<span class="hljs-comment"># 用 blkid 查到的 UUID 追加一行到 fstab（注意是 &gt;&gt; 追加，原记录 &gt; 会清空 fstab）</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'UUID=a5d3a67a-aad4-4eea-91ce-1b1fc56ffe9f  /nvme0n1 ext4 defaults 0 0'</span> &gt;&gt;/etc/fstab
 
-lvdisplay   显示LV的信息
+mount <span class="hljs-attr">-a</span>
+<span class="hljs-comment"># 或手动挂载：mount /dev/nvme0n1VG/nvme0n1LV /nvme0n1</span>
 
-mkfs.ext4 /dev/nvme0n1VG/nvme0n1LV    对LV进行格式化（使用mksf进行格式化操作），然后LV才能存储资料
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-hP</span>
+</code></pre>
+<h3 id="3-创建-sr">3) 创建 SR</h3>
+<pre><code class="lang-bash">host_uuids=`xe host-list|grep uuid|awk <span class="hljs-string">'{print $5}'</span>`
 
-#blkid /dev/nvme0n1VG/nvme0n1LV
+xe sr-create content-type=user device-config:device=/dev/nvme0n1VG/nvme0n1LV host-uuid=12244cc8-1958-40e1-a4a3-24a1a3542293 name-label=<span class="hljs-string">"Local storage2"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
 
-#mkdir /nvme0n1
-
-#echo 'UUID=a5d3a67a-aad4-4eea-91ce-1b1fc56ffe9f  /nvme0n1 ext4 defaults 0 0' &gt;/etc/fstab
-
-#mount -a
-#mount /dev/nvme0n1VG/nvme0n1LV /nvme0n1
-
-#df -hP
-
-host_uuids=`xe host-list|grep uuid|awk '{print $5}'`
-
-xe sr-create content-type=user device-config:device=/dev/nvme0n1VG/nvme0n1LV host-uuid=12244cc8-1958-40e1-a4a3-24a1a3542293 name-label="Local storage2" shared=false type=lvm 
-
-df -h   检查linux服务器的文件系统的磁盘空间占用情况
-
-cat /proc/partitions
-
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-h</span>    <span class="hljs-comment"># 检查linux服务器的文件系统的磁盘空间占用情况</span>
+<span class="hljs-built_in">cat</span> /proc/partitions
 ll /dev/disk/by-id
+</code></pre>
+<p>按设备路径创建本地 LVM SR 的几种写法：</p>
+<pre><code class="lang-bash">xe sr-create content-type=user device-config:device=/dev/disk/by-id/&lt;scsi-xxxxxxxxxxxxxxxxxxxxxxxxx&gt; host-uuid=&lt;host-uuid&gt; name-label=<span class="hljs-string">"Local Storage 2"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
+<span class="hljs-comment"># 或</span>
+xe sr-create content-type=user device-config:device=/dev/disk/by-id/&lt;cciss-xxxxxxxxxxxxxxxxxxxxxxxxx&gt; host-uuid=&lt;host-uuid&gt; name-label=<span class="hljs-string">"Local Storage 2"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
+<span class="hljs-comment"># 或</span>
+xe sr-create content-type=user device-config:device=/dev/&lt;sdx&gt; host-uuid=&lt;host-uuid&gt; name-label=<span class="hljs-string">"Local Storage 2"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
+</code></pre>
+<p>原记录中的另外两条尝试（保留备查）：</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># 原记录缺 device= 键，已补全；device-config:device 应指向 LV 设备路径</span>
+xe sr-create content-type=user device-config:device=/dev/XSLocalEXT-83a61471-2405-72b3-a594-f1042329fd0b/83a61471-2405-72b3-a594-f1042329fd0b host-uuid=e2cde32e-aa28-4f25-8941-67fc0d398d3d name-label=<span class="hljs-string">"Local storage"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
 
-# xe sr-create content-type=user device-config:device=/dev/disk/by-id/&lt;scsi-xxxxxxxxxxxxxxxxxxxxxxxxx&gt; host-uuid=&lt;host-uuid&gt; name-label=”Local Storage 2” shared=false type=lvm  
-- Or -    
-# xe sr-create content-type=user device-config:device=/dev/disk/b y-id/&lt;cciss-xxxxxxxxxxxxxxxxxxxxxxxxx&gt; host-uuid=&lt;host-uuid&gt; name-label=”Local Storage 2” shared=false type=lvm    
-- Or -    
-# xe sr-create content-type=user device-config:device=/dev/&lt;sdx&gt; host-uuid=&lt;host-uuid&gt; name-label=”Local Storage 2” shared=false type=lvm
+xe sr-create content-type=user device-config:device=/dev/XSLocalEXT-37269b49-a03b-af83-5dc0-d298f7fa3a72/nvme0n1LV host-uuid=966b29da-7834-4438-a70e-b3eca14cea1e name-label=<span class="hljs-string">"Local Storage2"</span> shared=<span class="hljs-literal">false</span> <span class="hljs-built_in">type</span>=lvm
+</code></pre>
+<blockquote>
+<p>XSLocalEXT-* 是 ext 类型 SR 的 VG 命名；type=lvm 的 SR 应使用自建 VG 下的 LV 路径，混用 ext SR 的 VG 会破坏原有存储，操作前先 <code>vgdisplay</code>、<code>lvdisplay</code> 确认。</p>
+</blockquote>
+<h3 id="4-删除-sr">4) 删除 SR</h3>
+<pre><code class="lang-bash"><span class="hljs-comment"># 找到要删除的sr</span>
+xe sr-list
+xe pbd-list sr-uuid=&lt;sr-uuid&gt;
 
-xe sr-create content-type=user device-config:/dev/XSLocalEXT-83a61471-2405-72b3-a594-f1042329fd0b/83a61471-2405-72b3-a594-f1042329fd0b host-uuid=e2cde32e-aa28-4f25-8941-67fc0d398d3d name-label="Local storage" shared=false type=lvm  
+<span class="hljs-comment"># 断开连接</span>
+xe pbd-unplug uuid=&lt;pbd-uuid&gt;
 
-找到要删除的sr
-xe sr-list 
-xe pbd-list sr-uuid=sr-uuid
+<span class="hljs-comment"># 删除sr</span>
+xe sr-destroy uuid=&lt;sr-uuid&gt;
+<span class="hljs-comment"># 或仅从数据库移除记录</span>
+xe sr-forget uuid=&lt;sr-uuid&gt;
+</code></pre>
+<h3 id="5-iso-存储域">5) ISO 存储域</h3>
+<pre><code class="lang-bash">lvcreate <span class="hljs-attr">-L</span> 10GB <span class="hljs-attr">-n</span> localiso &lt;VG Name&gt; <span class="hljs-attr">--config</span> global{metadata_read_only=0}
 
-断开连接
-xe pbd-unplug uuid=pbd-uuid
+<span class="hljs-built_in">mkdir</span> /iso
 
-删除sr
-xe sr-destroy uuid=sr-uuid
-xe sr-forget uuid=sr-uuid
+mkfs.ext4 /dev/&lt;VG Name&gt;/localiso
+<span class="hljs-comment"># 用 blkid 查到的 UUID 追加一行到 fstab（&gt;&gt; 追加，勿用 &gt; 覆盖）</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'UUID=b92d4e6d-135d-498d-8e52-58f4f4002dee  /iso ext4 defaults 0 0'</span> &gt;&gt;/etc/fstab
 
-host_uuids=`xe host-list|grep uuid|awk '{print $5}'`
-lvdisplay
-
-xe sr-create content-type=user device-config:device=/dev/&lt;sdx&gt; host-uuid=&lt;host-uuid&gt; name-label="Local Storage" shared=false type=lvm
-
-xe sr-create content-type=user device-config:device=/dev/XSLocalEXT-37269b49-a03b-af83-5dc0-d298f7fa3a72/nvme0n1LV host-uuid=966b29da-7834-4438-a70e-b3eca14cea1e name-label="Local Storage2" shared=false type=lvm
-
-vgdisplay
-
-lvcreate -L 10GB -n localiso {VG Name} --config global{metadata_read_only=0}
-
-mkdir /iso
-
-mkfs.ext4 /dev/{VG Name}/localiso
-echo 'UUID=b92d4e6d-135d-498d-8e52-58f4f4002dee  /iso ext4 defaults 0 0' &gt;/etc/fstab
-
-mount -a
-df -hP
-xe sr-create name-label=iso_image type=iso device-config:location=/iso device-config:legacy_mode=true content-type=iso
+mount <span class="hljs-attr">-a</span>
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-hP</span>
+xe sr-create name-label=iso_image <span class="hljs-built_in">type</span>=iso device-config:location=/iso device-config:legacy_mode=<span class="hljs-literal">true</span> content-type=iso
 </code></pre>
 
                                 
@@ -3228,7 +3235,7 @@ xe sr-create name-label=iso_image type=iso device-config:location=/iso device-co
 
             
                 
-                <a href="ovirt_admin.html" class="navigation navigation-prev " aria-label="Previous page: oVirt 身份集成与运维">
+                <a href="ovirt_admin.html" class="navigation navigation-prev " aria-label="Previous page: oVirt 身份集成、备份和运维">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3242,7 +3249,7 @@ xe sr-create name-label=iso_image type=iso device-config:location=/iso device-co
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"XenServer 虚拟机管理","level":"1.18.11","depth":2,"next":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"previous":{"title":"oVirt 身份集成与运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/xenserver.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"XenServer 虚拟机管理","level":"1.18.11","depth":2,"next":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"previous":{"title":"oVirt 身份集成、备份和运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/xenserver.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3265,8 +3272,8 @@ xe sr-create name-label=iso_image type=iso device-config:location=/iso device-co
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

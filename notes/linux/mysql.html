@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,75 +3072,83 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="mysql-部署与连接配置">MySQL 部署与连接配置</h1>
-<p>连接异常先核对客户端来源、数据库监听地址和账号授权范围。登录后用 <code>SELECT USER(), CURRENT_USER(), DATABASE();</code> 比较连接身份、匹配的授权账号与当前数据库。远程应用使用独立的最小权限账号。</p>
+<p>连接异常先核对客户端来源、数据库监听地址和账号授权范围。登录后用 <code>SELECT USER(), CURRENT_USER(), DATABASE();</code> 比较连接身份、匹配的授权账号与当前数据库。远程应用使用独立的最小权限账号，不建议直接开放 root 远程登录。</p>
 <h2 id="1允许远程访问">1、允许远程访问</h2>
-<pre><code>use mysql;
-update db set host = '%' where user = 'root'; 
-flush privileges;
-grant all privileges on *.* to 'root'@'%' identified by '123456' with grant option;
+<p>MySQL 5.7 及以前可直接在 GRANT 中带密码；8.0 起 <code>GRANT ... IDENTIFIED BY</code> 已移除，要先建用户再授权。</p>
+<pre><code class="lang-sql"><span class="hljs-comment">-- MySQL 5.7 及以前</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">ALL</span> PRIVILEGES <span class="hljs-keyword">ON</span> <span class="hljs-operator">*</span>.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">'root'</span>@<span class="hljs-string">'%'</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">'&lt;密码&gt;'</span> <span class="hljs-keyword">WITH</span> <span class="hljs-keyword">GRANT</span> OPTION;
+FLUSH PRIVILEGES;
 
-#修改ip
-vim /etc/mysql/my.cnf
+<span class="hljs-comment">-- MySQL 8.0+</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">'root'</span>@<span class="hljs-string">'%'</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">'&lt;密码&gt;'</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">ALL</span> PRIVILEGES <span class="hljs-keyword">ON</span> <span class="hljs-operator">*</span>.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">'root'</span>@<span class="hljs-string">'%'</span> <span class="hljs-keyword">WITH</span> <span class="hljs-keyword">GRANT</span> OPTION;
+FLUSH PRIVILEGES;
+</code></pre>
+<p>再修改监听地址（默认常为 127.0.0.1）：</p>
+<pre><code class="lang-bash">vim /etc/mysql/my.cnf
+<span class="hljs-comment"># [mysqld] 段设置 bind-address = 0.0.0.0（或注释掉 bind-address = 127.0.0.1）</span>
 
-#重启服务
 service mysql restart
 </code></pre>
 <h2 id="2修改密码">2、修改密码</h2>
-<pre><code>1、连接数据库
-2、use mysql:
-3、update user set password=password("0127") where user="root";
-4、flush privileges;
-
-忘记roo密码
-
-1、关闭正在运行的MySQL服务。
-2、打开DOS窗口，转到mysql\bin目录。
-3、 输入mysqld --skip-grant-tables 回车。--skip-grant-tables 的意思是启动MySQL服务的时候跳过权限表认证。
-4、再开一个DOS窗口（因为刚才那个DOS窗口已经不能动了），输入mysql回车，如果成功，将出现MySQL提示符 &gt;。 
-6、连接权限数据库： use mysql; 。 
-7、改密码：update user set password=password("root") where user="root";（别忘了最后加分号） 。 
-8、刷新权限（必须步骤）：flush privileges;　。 
-9、退出  quit。
+<p>正常修改（5.7+ 推荐 ALTER USER；<code>password()</code> 函数与 user 表 password 列在 5.7/8.0 中已先后移除）：</p>
+<pre><code class="lang-sql"><span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">'root'</span>@<span class="hljs-string">'localhost'</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">'&lt;新密码&gt;'</span>;
+FLUSH PRIVILEGES;
 </code></pre>
-<h2 id="3使用docker创建mysql服务">3、使用docker创建mysql服务</h2>
-<pre><code>docker run -itd --name mariadb --restart=always -v /opt/mysql:/etc/mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 mariadb
-
-GRANT ALL PRIVILEGES ON *.* TO 'root'@'%'IDENTIFIED BY '123456' WITH GRANT OPTION;
-flush privileges;
-
-mysql -h 127.0.0.1 -u root -p123456
+<p>忘记 root 密码（旧文为 Windows 步骤，Linux 同理）：</p>
+<ol>
+<li>关闭正在运行的 MySQL 服务。</li>
+<li>以跳过权限表的方式启动：<code>mysqld --skip-grant-tables</code>（可加 <code>--skip-networking</code> 防止外部连入）。Windows 下在 mysql\bin 目录执行，该窗口会被占用。</li>
+<li>另开一个终端，输入 <code>mysql</code> 连接，出现 MySQL 提示符。</li>
+<li>先 <code>FLUSH PRIVILEGES;</code> 重新加载权限表，再改密码：<code>ALTER USER 'root'@'localhost' IDENTIFIED BY '&lt;新密码&gt;';</code>（5.6 及以前改为更新 mysql.user 表的 password 列，用 PASSWORD() 函数生成新密码哈希）。</li>
+<li><code>FLUSH PRIVILEGES;</code> 后 <code>quit</code> 退出，停掉临时进程并正常重启服务。</li>
+</ol>
+<h2 id="3使用-docker-创建-mysql-服务">3、使用 docker 创建 mysql 服务</h2>
+<p>下例实际运行的是 MariaDB（兼容 MySQL 协议，仍支持 GRANT 带密码写法）：</p>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/mysql:/etc/mysql <span class="hljs-attr">-p</span> 3306:3306 <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=<span class="hljs-string">'&lt;密码&gt;'</span> mariadb
 </code></pre>
-<h2 id="4mycnf常用配置">4、my.cnf常用配置</h2>
-<pre><code>[mysqld]
-    expire_logs_days=7
-    max_connection=1000
-    max_user_connections=500
-    wait_timeout=30
-    interactive_timeout=30
+<pre><code class="lang-sql"><span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">ALL</span> PRIVILEGES <span class="hljs-keyword">ON</span> <span class="hljs-operator">*</span>.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">'root'</span>@<span class="hljs-string">'%'</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">'&lt;密码&gt;'</span> <span class="hljs-keyword">WITH</span> <span class="hljs-keyword">GRANT</span> OPTION;
+FLUSH PRIVILEGES;
 </code></pre>
+<pre><code class="lang-bash">mysql <span class="hljs-attr">-h</span> 127.0.0.1 <span class="hljs-attr">-u</span> root <span class="hljs-attr">-p</span><span class="hljs-string">'&lt;密码&gt;'</span>
+</code></pre>
+<h2 id="4mycnf-常用配置">4、my.cnf 常用配置</h2>
+<pre><code class="lang-ini"><span class="hljs-section">[mysqld]</span>
+    <span class="hljs-attr">expire_logs_days</span>=<span class="hljs-number">7</span>
+    <span class="hljs-attr">max_connections</span>=<span class="hljs-number">1000</span>
+    <span class="hljs-attr">max_user_connections</span>=<span class="hljs-number">500</span>
+    <span class="hljs-attr">wait_timeout</span>=<span class="hljs-number">30</span>
+    <span class="hljs-attr">interactive_timeout</span>=<span class="hljs-number">30</span>
+</code></pre>
+<blockquote>
+<p><code>expire_logs_days</code> 在 MySQL 8.0 中已弃用，改用 <code>binlog_expire_logs_seconds</code>。<code>wait_timeout=30</code> 较激进，按业务连接空闲时间调整。</p>
+</blockquote>
 <h2 id="5数据库修复">5、数据库修复</h2>
-<pre><code>ib_logfile0和ib_logfile1PPH
-
-innodb_force_recovery=6
+<p>现象：<code>ib_logfile0</code>、<code>ib_logfile1</code> 损坏导致 InnoDB 无法启动。在 my.cnf 的 <code>[mysqld]</code> 段临时设置：</p>
+<pre><code class="lang-ini"><span class="hljs-section">[mysqld]</span>
+<span class="hljs-attr">innodb_force_recovery</span>=<span class="hljs-number">6</span>
 </code></pre>
+<blockquote>
+<p>警告：从 1 开始逐级尝试，能启动导出即止；4 及以上可能永久损坏数据，6 仅用于抢救性导出数据。导出后应重建实例并去掉该参数。</p>
+</blockquote>
 <h2 id="6命令">6、命令</h2>
-<pre><code>select*from tasks limit 10;
-show create table tasks;
-select count(*) from tasks;
+<pre><code class="lang-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> tasks LIMIT <span class="hljs-number">10</span>;
+<span class="hljs-keyword">SHOW</span> <span class="hljs-keyword">CREATE TABLE</span> tasks;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> tasks;
 </code></pre>
-<pre><code>SELECT
+<pre><code class="lang-sql"><span class="hljs-keyword">SELECT</span>
   JSON_UNQUOTE(
-    JSON_EXTRACT(CAST(tasks AS JSON), '$[*].task')
-  ) AS task_list
-FROM tasks
-WHERE id = 187;
+    JSON_EXTRACT(<span class="hljs-built_in">CAST</span>(tasks <span class="hljs-keyword">AS</span> JSON), <span class="hljs-string">'$[*].task'</span>)
+  ) <span class="hljs-keyword">AS</span> task_list
+<span class="hljs-keyword">FROM</span> tasks
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">187</span>;
 
-SELECT
+<span class="hljs-keyword">SELECT</span>
   JSON_LENGTH(
-    JSON_EXTRACT(CAST(tasks AS JSON), '$[*].task')
-  ) AS task_count
-FROM tasks
-WHERE id = 187;
+    JSON_EXTRACT(<span class="hljs-built_in">CAST</span>(tasks <span class="hljs-keyword">AS</span> JSON), <span class="hljs-string">'$[*].task'</span>)
+  ) <span class="hljs-keyword">AS</span> task_count
+<span class="hljs-keyword">FROM</span> tasks
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">187</span>;
 </code></pre>
 
                                 
@@ -3159,7 +3167,7 @@ WHERE id = 187;
                 </a>
                 
                 
-                <a href="../bigdata/elasticsearch.html" class="navigation navigation-next " aria-label="Next page: Elasticsearch 集群健康">
+                <a href="../bigdata/elasticsearch.html" class="navigation navigation-next " aria-label="Next page: Elasticsearch 集群健康检查">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3168,7 +3176,7 @@ WHERE id = 187;
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"MySQL 部署与连接配置","level":"1.16.5","depth":2,"next":{"title":"Elasticsearch 集群健康","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"previous":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"path":"notes/linux/redis.md","ref":"notes/linux/redis.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/mysql.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"MySQL 部署与连接配置","level":"1.16.5","depth":2,"next":{"title":"Elasticsearch 集群健康检查","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"previous":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"path":"notes/linux/redis.md","ref":"notes/linux/redis.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/mysql.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3191,8 +3199,8 @@ WHERE id = 187;
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3071,13 +3071,14 @@
     <div id="book-search-results">
                                 <section class="normal markdown-section">
                                 
-                                <p>单次 UnixBench 分数受并发度、CPU 频率和宿主机负载影响。记录 <code>lscpu</code>、内核版本与虚拟化环境，分别对比单任务和多任务结果，同一条件下多次运行取中位数。</p>
-<h1 id="unixbench-虚拟机性能测试工具">UnixBench 虚拟机性能测试工具</h1>
+                                <h1 id="unixbench-虚拟机性能测试工具">UnixBench 虚拟机性能测试工具</h1>
 <blockquote>
 <p><code>unixbench</code>是一个用于测试<code>unix</code>系统性能的工具，也是一个比较通用的<code>benchmark</code>， 此测试的目的是对类<code>Unix</code> 系统提供一个基本的性能指示，很多测试用于系统性能的不同方面，这些测试的结果是一个指数值（<code>index value</code>，如520），这个值是测试系统的测试结果与一个基线系统测试结果比较得到的指数值，这样比原始值更容易得到参考价值，测试集合里面所有的测试得到的指数值结合起来得到整个系统的指数值。</p>
 <p>各项的测试有得分，然后有一个综合的得分，这样可以很方便的通过分数去比较。</p>
 </blockquote>
+<p>单次 UnixBench 分数受并发度、CPU 频率和宿主机负载影响。记录 <code>lscpu</code>、内核版本与虚拟化环境，分别对比单任务和多任务结果，同一条件下多次运行取中位数。</p>
 <h2 id="1下载">1、下载</h2>
+<p>官方源码见 <a href="https://github.com/kdlucas/byte-unixbench" target="_blank">byte-unixbench</a>，以下为历史下载镜像：</p>
 <pre><code class="lang-bash">wget http://soft.laozuo.org/scripts/UnixBench5.1.3.tgz
 <span class="hljs-comment"># wget https://s3.amazonaws.com/cloudbench/software/UnixBench5.1.3.tgz</span>
 </code></pre>
@@ -3089,7 +3090,7 @@
 make
 </code></pre>
 <h2 id="4运行">4、运行</h2>
-<pre><code>./Run
+<pre><code class="lang-bash">./Run
 </code></pre>
 <h2 id="5测试项">5、测试项</h2>
 <table>
@@ -3146,14 +3147,19 @@ make
 <td>126.0lps</td>
 </tr>
 <tr>
-<td>Shell Scripts (8 concurrent)</td>
+<td>Shell Scripts (1 concurrent)</td>
 <td>测试一秒钟内一个进程可以并发地开始一个shell 脚本的 n 个拷贝的次数，n 一般取值1，2，4，8.</td>
 <td>42.4lpm</td>
 </tr>
 <tr>
+<td>Shell Scripts (8 concurrent)</td>
+<td>同上，8 个并发拷贝。</td>
+<td>6.0lpm</td>
+</tr>
+<tr>
 <td>System Call Overhead</td>
 <td>测试进入和离开操作系统内核的代价，即一次系统调用的代价。</td>
-<td>6.0lpm</td>
+<td>15000.0lps</td>
 </tr>
 </tbody></table>
 
@@ -3182,7 +3188,7 @@ make
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"UnixBench 虚拟机性能测试工具","level":"1.9.7","depth":2,"next":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"previous":{"title":"U-Boot 环境变量与启动命令","level":"1.9.6","depth":2,"path":"notes/linux/uboot.md","ref":"notes/linux/uboot.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/unixbench.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"UnixBench 虚拟机性能测试工具","level":"1.9.7","depth":2,"next":{"title":"CentOS 修改默认启动内核","level":"1.9.8","depth":2,"path":"notes/linux/change_centos_boot_kernel.md","ref":"notes/linux/change_centos_boot_kernel.md","articles":[]},"previous":{"title":"U-Boot 环境变量与启动命令","level":"1.9.6","depth":2,"path":"notes/linux/uboot.md","ref":"notes/linux/uboot.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/unixbench.md","mtime":"2026-12-29T05:58:30.450Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3205,8 +3211,8 @@ make
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

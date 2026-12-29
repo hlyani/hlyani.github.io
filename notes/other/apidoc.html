@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,16 +3079,17 @@
 <pre><code class="lang-bash">npm install apidoc <span class="hljs-attr">-g</span>
 </code></pre>
 <h2 id="3将-npm-bin-目录写入环境变量">3、将 npm bin 目录，写入环境变量</h2>
-<pre><code>echo -e "export PATH=$(npm prefix -g)/bin:$PATH" &gt;&gt; ~/.bashrc &amp;&amp; source ~/.bashrc
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-attr">-e</span> <span class="hljs-string">"export PATH=<span class="hljs-subst">$(npm prefix -g)</span>/bin:<span class="hljs-variable">$PATH</span>"</span> &gt;&gt; ~/.bashrc &amp;&amp; <span class="hljs-built_in">source</span> ~/.bashrc
 </code></pre>
-<h2 id="4在项目目录创建-apidocapi">4、在项目目录创建 apidoc.api</h2>
-<pre><code>cat apidoc.json 
-{
-  "name": "libvirtapi",
-  "version": "1.0.0",
-  "description": "libvirtapi 接口文档",
-  "title": "libvirtapi",
-  "url" : "http://YOUR_IP:8778"
+<h2 id="4在项目目录创建-apidocjson">4、在项目目录创建 apidoc.json</h2>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> apidoc.json
+</code></pre>
+<pre><code class="lang-json">{
+  <span class="hljs-string">"name"</span>: <span class="hljs-string">"libvirtapi"</span>,
+  <span class="hljs-string">"version"</span>: <span class="hljs-string">"1.0.0"</span>,
+  <span class="hljs-string">"description"</span>: <span class="hljs-string">"libvirtapi 接口文档"</span>,
+  <span class="hljs-string">"title"</span>: <span class="hljs-string">"libvirtapi"</span>,
+  <span class="hljs-string">"url"</span> : <span class="hljs-string">"http://YOUR_IP:8778"</span>
 }
 </code></pre>
 <h2 id="5请求方法后面写上注释">5、请求方法后面写上注释</h2>
@@ -3106,7 +3107,7 @@
     {
         "inventories": [
             {
-                "cluster": "http://192.168.0.244:8080",
+                "cluster": "http://CLUSTER_HOST:8080",
                 "createDate": "Jan 9, 2020 3:21:11 PM",
                 "description": "this is a vm",
                 "id": "1a72c328acfe4d5f86d630c1832b085c",
@@ -3131,7 +3132,7 @@
     """</span>
 </code></pre>
 <h2 id="6在项目目录执行以下命令生成文档">6、在项目目录执行以下命令，生成文档</h2>
-<pre><code>apidoc -i ./ -o apidoc
+<pre><code class="lang-bash">apidoc <span class="hljs-attr">-i</span> ./ <span class="hljs-attr">-o</span> apidoc
 </code></pre>
 
                                 
@@ -3159,7 +3160,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"apiDoc 接口文档生成","level":"1.23.6","depth":2,"next":{"title":"Stratos UI 构建与运行","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"previous":{"title":"WebSocket 本地收发测试","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/apidoc.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"apiDoc 接口文档生成","level":"1.23.6","depth":2,"next":{"title":"Stratos UI 构建与运行","level":"1.23.7","depth":2,"path":"notes/other/stratos_ui.md","ref":"notes/other/stratos_ui.md","articles":[]},"previous":{"title":"WebSocket 本地收发测试","level":"1.23.5","depth":2,"path":"notes/other/websocket.md","ref":"notes/other/websocket.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/apidoc.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3182,8 +3183,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

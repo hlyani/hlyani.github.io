@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,6 +3073,9 @@
                                 
                                 <h1 id="搭建离线-apt-仓库">搭建离线 APT 仓库</h1>
 <p>只需要换源时，参见<a href="../linux_source.html">客户端软件源配置</a>。</p>
+<blockquote>
+<p>文中 <code>192.0.2.x</code> 为文档保留的示例地址，使用时替换为实际服务器地址。</p>
+</blockquote>
 <h2 id="一国内常用镜像站地址">一、国内常用镜像站地址</h2>
 <table>
 <thead>
@@ -3099,7 +3102,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://mirrors.tuna.tsinghua.edu.cn/" target="_blank">https://mirrors.tuna.tsinghua.edu.cn/</a></td>
-<td style="text-align:left">清华大学开</td>
+<td style="text-align:left">清华大学开源软件镜像站</td>
 </tr>
 <tr>
 <td style="text-align:left"><a href="http://mirrors.pku.edu.cn/Mirrors" target="_blank">http://mirrors.pku.edu.cn/Mirrors</a></td>
@@ -3111,72 +3114,67 @@
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://chinanet.mirrors.ustc.edu.cn/" target="_blank">https://chinanet.mirrors.ustc.edu.cn/</a></td>
-<td style="text-align:left">中国科技技术大学</td>
+<td style="text-align:left">中国科学技术大学</td>
 </tr>
 </tbody></table>
 <h2 id="二apt-下载软件做离线源">二、apt 下载软件做离线源</h2>
 <h3 id="1拷贝所需安装软件包">1、拷贝所需安装软件包</h3>
-<pre><code>通过apt-get安装的软件都在/var/cache/apt/archives目录下
-cp /var/cache/apt/archives/* /home/package
+<p>通过 apt-get 安装的软件包缓存在 <code>/var/cache/apt/archives</code> 目录下：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cp</span> /var/cache/apt/archives/* /home/package
 </code></pre>
 <h3 id="2生成软件包信息含有重要的包的依赖关系">2、生成软件包信息（含有重要的包的依赖关系）</h3>
-<pre><code>apt-get install dpkg-dev
+<pre><code class="lang-bash">apt-get install dpkg-dev
 
-dpkg-scanpackages package  /dev/null  | gzip &gt; packs/Packages.gz
+dpkg-scanpackages package /dev/null | gzip &gt; packs/Packages.gz
 
 dpkg-scanpackages pools override &gt; dists/trusty/main/binary-i386/Packages
 
-dpkg-scanpackages pools override &gt; dists/trusty/main/binary-amd64/Packages  
-
-注：/dev/null位置的参数是指定一个文件，文件名不限，该文件的作用是用来重写覆盖deb软件包中控制文件的某些定义，它的第一行的格式，一行对应一个软件包：
-
-package priority section
-package指定你所要修改的软件包
-priority 有low,medium,high三个值
-section 用来指定软件包属于哪个section
-
-如果不需要对deb软件包做任何修改你就可以像例子中那样直接指定一个/dev/null文件。
+dpkg-scanpackages pools override &gt; dists/trusty/main/binary-amd64/Packages
 </code></pre>
+<p><code>/dev/null</code> 位置的参数用于指定一个 override 文件，文件名不限，作用是重写覆盖 deb 软件包中控制文件的某些定义。它的第一行格式如下，一行对应一个软件包：</p>
+<pre><code class="lang-text">package priority section
+</code></pre>
+<ul>
+<li>package 指定所要修改的软件包。</li>
+<li>priority 有 low、medium、high 三个值。</li>
+<li>section 用来指定软件包属于哪个 section。</li>
+</ul>
+<p>如果不需要对 deb 软件包做任何修改，就可以像例子中那样直接指定 <code>/dev/null</code> 文件。</p>
 <h3 id="3添加本地源">3、添加本地源</h3>
-<pre><code>apt命令每次都会读取/etc/apt/sources.list源列表(这个源列表可以添加好多源,每次都选中开头的有效源)，因此我们编辑该文件，在第一行添加我们自己的本地源，如：
-
-deb http://172.18.20.161/ packs/
+<p>apt 命令每次都会读取 <code>/etc/apt/sources.list</code> 源列表（可以添加多个源）。编辑该文件，在第一行添加自己的本地源，如：</p>
+<pre><code class="lang-text">deb http://192.0.2.161/ packs/
 
 # deb file:///home packs/
-
-要注意中间的空格
 </code></pre>
+<p>要注意中间的空格。</p>
 <h3 id="4打包本地源">4、打包本地源</h3>
-<pre><code>将/etc/apt/sources.list文件拷贝到packages目录下，将packages文件夹打包、备份，以便使用。
-</code></pre>
+<p>将 <code>/etc/apt/sources.list</code> 文件拷贝到 packages 目录下，将 packages 文件夹打包、备份，以便使用。</p>
 <h3 id="5如何使用本地源">5、如何使用本地源</h3>
-<pre><code>将packages压缩包放到/目录(该目录只要和添加的本地源路径一致即可，以便apt能找到源）下解压，备份本机的sources.list，将packages目录下的sources.list拷贝到/etc/apt/目录下。修改/etc/apt/sources.list 之后一般会运行下面两个命令进行更新升级：
-sudo apt-get update
-sudo apt-get dist-upgrade
-其中 ：
-update - 取回更新的软件包列表信息
-dist-upgrade - 发布版升级
-
-然后就可以离线安装了：apt-get install xxxx
-
-## deb file:///opt/chuandge /packs/
+<p>将 packages 压缩包放到 <code>/</code> 目录（该目录只要和添加的本地源路径一致即可，以便 apt 能找到源）下解压，备份本机的 sources.list，将 packages 目录下的 sources.list 拷贝到 <code>/etc/apt/</code> 目录下。修改 <code>/etc/apt/sources.list</code> 之后一般会运行下面两个命令进行更新升级：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> apt-get update
+<span class="hljs-built_in">sudo</span> apt-get dist-upgrade
 </code></pre>
+<p>其中：</p>
+<ul>
+<li>update：取回更新的软件包列表信息。</li>
+<li>dist-upgrade：发布版升级。</li>
+</ul>
+<p>然后就可以离线安装了：<code>apt-get install xxxx</code>。</p>
 <h2 id="三使用-apt-mirror-建立本地-ubuntu-源">三、使用 apt-mirror 建立本地 ubuntu 源</h2>
-<h3 id="1安装apt-mirror">1、安装apt-mirror</h3>
+<h3 id="1安装-apt-mirror">1、安装 apt-mirror</h3>
 <pre><code class="lang-bash">apt-get install apt-mirror
 </code></pre>
 <h3 id="2创建放镜像的文件夹">2、创建放镜像的文件夹</h3>
-<pre><code>例如将镜像等文件放在 /service/Ubuntu文件夹下：
-并新建以下文件夹（mirror.list里面提示要事先新建以下文件夹的）：
-/service/ubuntu
+<p>例如将镜像等文件放在 <code>/service/ubuntu</code> 文件夹下，并新建以下文件夹（mirror.list 里面提示要事先新建以下文件夹）：</p>
+<pre><code class="lang-text">/service/ubuntu
 /service/ubuntu/mirror
 /service/ubuntu/skel
 /service/ubuntu/var
 </code></pre>
-<h3 id="3配置apt-mirror">3、配置apt-mirror：</h3>
-<pre><code>vim /etc/apt/mirror.list
-
-############# config ##################
+<h3 id="3配置-apt-mirror">3、配置 apt-mirror</h3>
+<pre><code class="lang-bash">vim /etc/apt/mirror.list
+</code></pre>
+<pre><code class="lang-text">############# config ##################
 #
 # set base_path /var/spool/apt-mirror
 #
@@ -3200,79 +3198,84 @@ set _tilde 0
 #
 ############# end config ##############
 
-#我们把常用的软件同步过来就够用了
-deb-i386 http://archive.Ubuntu.com/ubuntu hardy main restricted universe multiverse
+#我们把常用的软件同步过来就够用了（示例为 Ubuntu 8.04 hardy，按实际发行版代号替换）
+deb-i386 http://archive.ubuntu.com/ubuntu hardy main restricted universe multiverse
 deb-i386 http://archive.ubuntu.com/ubuntu hardy-updates main restricted universe multiverse
 deb-i386 http://archive.ubuntu.com/ubuntu hardy-backports main restricted universe multiverse
 deb-i386 http://archive.ubuntu.com/ubuntu hardy-security main restricted universe multiverse
 deb-i386 http://archive.ubuntu.com/ubuntu hardy-proposed main restricted universe multiverse
 
-#当某些软件包在服务器端进行了升级，或者服务器端不再需要这些软件包时，我们使用了 apt-mirror与服务器同步后，会在本地的$var_path/下生成一个clean.sh的脚本，列出了遗留在本地的旧版本和无用的软件包，你可 以手动运行这个脚本来删除遗留在本地的且不需要用的软件包
+#当某些软件包在服务器端进行了升级，或者服务器端不再需要这些软件包时，我们使用了 apt-mirror与服务器同步后，会在本地的$var_path/下生成一个clean.sh的脚本，列出了遗留在本地的旧版本和无用的软件包，你可以手动运行这个脚本来删除遗留在本地的且不需要用的软件包
 clean http://archive.ubuntu.com/ubuntu
 </code></pre>
-<pre><code>如果用amd64位架构下的包，可以加上deb-amd64的标记
-如果什么都不加，直接使用deb http.....这种格式，则在同步时，只同步当前系统所使用的架构下的软件包。比如一个64位系统，直接debhttp....只同步64位的软件 包。如果还嫌麻烦，直接去改set defaultarch  &lt;running hostarchitecture&gt; 这个参数就好，比如改成set defaultarch i386，这样就使用debhttp.....这种格式，则在同步时，只同步i386的软件包了。
-如果你还想要源码，可以把源码也加到mirror.list里面同步过来，比如加上deb-src这样的标记。想要其他的东西也可以追加相应的标记来完成。
-</code></pre>
+<ul>
+<li>如果用 amd64 位架构下的包，可以加上 <code>deb-amd64</code> 的标记。</li>
+<li>如果什么都不加，直接使用 <code>deb http...</code> 这种格式，则在同步时只同步当前系统所使用的架构下的软件包。比如一个 64 位系统，直接 <code>deb http...</code> 只同步 64 位的软件包。如果还嫌麻烦，直接去改 <code>set defaultarch &lt;running host architecture&gt;</code> 这个参数就好，比如改成 <code>set defaultarch i386</code>，这样使用 <code>deb http...</code> 格式时只同步 i386 的软件包。</li>
+<li>如果你还想要源码，可以把源码也加到 mirror.list 里面同步过来，比如加上 <code>deb-src</code> 这样的标记。想要其他的东西也可以追加相应的标记来完成。</li>
+</ul>
 <h3 id="4配置好后指定的镜像进行同步">4、配置好后指定的镜像进行同步</h3>
-<pre><code>apt-mirror
+<pre><code class="lang-bash">apt-mirror
 </code></pre>
 <blockquote>
 <p>如果是第一次同步，官方镜像可能需要几天时间才能同步完整，如果与国内源进行同步，只同步常用软件，平均1秒钟网速1MB（Byte）要同步30G左右的数据，大概需要5-8小时的时间才能同步完整。</p>
 </blockquote>
-<h3 id="5清理无用软件包同步完成后我们可以利用cleansh清理无用软件包本文档以set-base_path-serverubuntu为例">5、清理无用软件包，同步完成后，我们可以利用clean.sh清理无用软件包（本文档以set base_path /server/ubuntu为例）：</h3>
+<h3 id="5清理无用软件包">5、清理无用软件包</h3>
+<p>同步完成后，可以利用 clean.sh 清理无用软件包（本文档以 <code>set base_path /service/ubuntu</code> 为例）：</p>
 <pre><code class="lang-bash">bash /service/ubuntu/var/clean.sh
 </code></pre>
-<h3 id="6更新完毕后使用apache发布源镜像了">6、更新完毕后，使用apache发布源镜像了。</h3>
-<h4 id="1配置apache2">1.配置apache2</h4>
-<pre><code>vim httpd.conf
-
-#&lt;Directory /&gt;
-#    AllowOverride none
-#    Require all denied
-#&lt;/Directory&gt;
-
-#改成
-&lt;Directory /&gt;
-    Options FollowSymLinks
-    AllowOverride None
-    Order deny,allow
-    allow from all
-&lt;/Directory&gt;
-
-#在&lt;IfModule alias_module&gt; 节点中增加虚拟目录
-&lt;IfModule alias_module&gt;
-    Alias /ubuntu /workspace/ubuntu/mirror/mirrors.163.com/ubuntu
-&lt;/IfModule&gt;
-#添加虚拟目录的权限
-&lt;Directory "/workspace/ubuntu/mirror/mirrors.163.com/ubuntu"&gt;
-      Options Indexes FollowSymLinks
-      AllowOverride None
-        Require all granted
-&lt;/Directory&gt;
-
-#由于有opengrok 做了个tomcat的端口转发
-ProxyPass /source http://localhost:8081/source
-ProxyPassReverse /source http://localhost:8081/source
+<h3 id="6使用-apache-发布源镜像">6、使用 Apache 发布源镜像</h3>
+<h4 id="1配置-apache2">1、配置 apache2</h4>
+<pre><code class="lang-bash">vim httpd.conf
 </code></pre>
-<h4 id="2重启apache">2.重启apache</h4>
-<pre><code>service apache2 restart
-</code></pre>
-<h4 id="3客户端配置sourcelist">3.客户端配置source.list</h4>
-<pre><code>vim /etc/source.list
+<pre><code class="lang-apache"><span class="hljs-comment">#&lt;Directory /&gt;</span>
+<span class="hljs-comment">#    AllowOverride none</span>
+<span class="hljs-comment">#    Require all denied</span>
+<span class="hljs-comment">#&lt;/Directory&gt;</span>
 
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty main restricted
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-updates main restricted
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty universe
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-updates universe
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty multiverse
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-updates multiverse
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-backports main restricted universe multiverse
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security main restricted
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security universe
-deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
+<span class="hljs-comment">#改成</span>
+<span class="hljs-section">&lt;Directory /&gt;</span>
+    <span class="hljs-attribute">Options</span> FollowSymLinks
+    <span class="hljs-attribute">AllowOverride</span> None
+    <span class="hljs-attribute">Order</span> <span class="hljs-literal">deny</span>,<span class="hljs-literal">allow</span>
+    <span class="hljs-attribute">allow</span> from <span class="hljs-literal">all</span>
+<span class="hljs-section">&lt;/Directory&gt;</span>
+
+<span class="hljs-comment">#在&lt;IfModule alias_module&gt; 节点中增加虚拟目录</span>
+<span class="hljs-section">&lt;IfModule alias_module&gt;</span>
+    <span class="hljs-attribute">Alias</span> /ubuntu /workspace/ubuntu/mirror/mirrors.<span class="hljs-number">163</span>.com/ubuntu
+<span class="hljs-section">&lt;/IfModule&gt;</span>
+<span class="hljs-comment">#添加虚拟目录的权限</span>
+<span class="hljs-section">&lt;Directory <span class="hljs-string">"/workspace/ubuntu/mirror/mirrors.163.com/ubuntu"</span>&gt;</span>
+      <span class="hljs-attribute">Options</span> Indexes FollowSymLinks
+      <span class="hljs-attribute">AllowOverride</span> None
+        <span class="hljs-attribute">Require</span> <span class="hljs-literal">all</span> granted
+<span class="hljs-section">&lt;/Directory&gt;</span>
+
+<span class="hljs-comment">#由于有opengrok 做了个tomcat的端口转发</span>
+<span class="hljs-attribute">ProxyPass</span> /source http://localhost:<span class="hljs-number">8081</span>/source
+<span class="hljs-attribute">ProxyPassReverse</span> /source http://localhost:<span class="hljs-number">8081</span>/source
 </code></pre>
-<h4 id="4更新源">4.更新源</h4>
+<blockquote>
+<p><code>Order deny,allow</code> / <code>allow from all</code> 是 Apache 2.2 的访问控制语法，<code>Require all granted</code> 是 2.4 的语法，按实际版本选用，不要混用。</p>
+</blockquote>
+<h4 id="2重启-apache">2、重启 apache</h4>
+<pre><code class="lang-bash">service apache2 restart
+</code></pre>
+<h4 id="3客户端配置-sourceslist">3、客户端配置 sources.list</h4>
+<pre><code class="lang-bash">vim /etc/apt/sources.list
+</code></pre>
+<pre><code class="lang-text">deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty main restricted
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-updates main restricted
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty universe
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-updates universe
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty multiverse
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-updates multiverse
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-backports main restricted universe multiverse
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-security main restricted
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-security universe
+deb [arch=amd64] http://192.0.2.184/ubuntu/ trusty-security multiverse
+</code></pre>
+<h4 id="4更新源">4、更新源</h4>
 <pre><code class="lang-bash">apt-get update
 </code></pre>
 
@@ -3292,7 +3295,7 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
                 </a>
                 
                 
-                <a href="yum_install_conf.html" class="navigation navigation-next " aria-label="Next page: YUM 安装文件冲突">
+                <a href="yum_install_conf.html" class="navigation navigation-next " aria-label="Next page: YUM 安装时的文件冲突">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3301,7 +3304,7 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"next":{"title":"YUM 安装文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"previous":{"title":"挖矿进程与 CPU 异常排查记录","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_source.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"搭建离线 APT 仓库","level":"1.10.1","depth":2,"next":{"title":"YUM 安装时的文件冲突","level":"1.10.2","depth":2,"path":"notes/linux/yum_install_conf.md","ref":"notes/linux/yum_install_conf.md","articles":[]},"previous":{"title":"挖矿进程与 CPU 异常排查记录","level":"1.9.13","depth":2,"path":"notes/other/be_mined.md","ref":"notes/other/be_mined.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/linux_source.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3324,8 +3327,8 @@ deb [arch=amd64] http://192.168.19.184/ubuntu/ trusty-security multiverse
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

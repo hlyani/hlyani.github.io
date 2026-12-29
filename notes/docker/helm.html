@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3100,10 +3100,10 @@ helm search repo goharbor/harbor <span class="hljs-attr">--versions</span>
 <p>老记录中出现过 <code>stable</code>、<code>aliyuncs</code>、<code>az</code>、<code>bitnami</code> 和 <code>emqx</code>。这些是本机别名，在其他机器上未必指向同一仓库。先对照 <code>helm repo list</code> 和项目文档核对来源。</p>
 <h3 id="4核对安装条件">4、核对安装条件</h3>
 <p>例如旧命令 <code>helm search repo tomcat</code> 只会查已加入的索引。查到结果后用 <code>helm show values 仓库名/Chart名</code> 核对镜像、存储和服务类型，再选择版本。以下旧版安装片段沿用当时的仓库名称。</p>
-<h3 id="5直接从-chart-在线安装需要实现创建动态存储卷等">5、直接从 Chart 在线安装，需要实现创建动态存储卷等。</h3>
+<h3 id="5直接从-chart-在线安装需要预先创建动态存储卷等">5、直接从 Chart 在线安装，需要预先创建动态存储卷等。</h3>
 <pre><code class="lang-bash">helm install my-tomcat aliyuncs/tomcat
 </code></pre>
-<pre><code>NAME: my-tomcat
+<pre><code class="lang-text">NAME: my-tomcat
 LAST DEPLOYED: Thu Dec  5 13:56:04 2019
 NAMESPACE: default
 STATUS: deployed
@@ -3130,9 +3130,9 @@ NOTES:
 <pre><code class="lang-bash">helm pull aliyuncs/tomcat
 </code></pre>
 <p>解压</p>
-<pre><code>tar -zxvf tomcat-6.0.5.tgz 
-
-tomcat/Chart.yaml
+<pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> tomcat-6.0.5.tgz 
+</code></pre>
+<pre><code class="lang-text">tomcat/Chart.yaml
 tomcat/values.yaml
 tomcat/templates/NOTES.txt
 tomcat/templates/_helpers.tpl
@@ -3144,33 +3144,22 @@ tomcat/templates/svc.yaml
 tomcat/.helmignore
 </code></pre>
 <p>修改 tomcat/values.yaml，改为 NodePort 方式，并取消动态存储卷配置。</p>
-<pre><code>vim tomcat/values.yaml
- 
-service:
-  type: LoadBalancer
-  # HTTP Port
-  port: 80
- 
-改为
- 
-service:
-  type: NodePort
-  # HTTP Port
-  port: 80
- 
-##########################
-persistence:
-  enabled: true
- 
-改为
- 
-persistence:
-  enabled: false
+<pre><code class="lang-bash">vim tomcat/values.yaml
+</code></pre>
+<p>service 由 LoadBalancer 改为 NodePort：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">service:</span>
+  <span class="hljs-attr">type:</span> <span class="hljs-string">NodePort</span>
+  <span class="hljs-comment"># HTTP Port</span>
+  <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
+</code></pre>
+<p>persistence 由 enabled: true 改为 false：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">persistence:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span>
 </code></pre>
 <p>离线安装 tomcat</p>
-<pre><code>helm install my-tomcat tomcat
-
-NAME: my-tomcat
+<pre><code class="lang-bash">helm install my-tomcat tomcat
+</code></pre>
+<pre><code class="lang-text">NAME: my-tomcat
 LAST DEPLOYED: Thu Dec  5 14:06:40 2019
 NAMESPACE: default
 STATUS: deployed
@@ -3232,23 +3221,24 @@ docker pull goharbor/harbor-core:v1.9.3
 docker pull goharbor/harbor-portal:v1.9.3
 </code></pre>
 <h3 id="61安装-harbor-关闭数据卷挂载并使用-nodeport-方式进行访问">6.1、安装 harbor， 关闭数据卷挂载，并使用 NodePort 方式进行访问。</h3>
-<pre><code>helm -n test install harbor goharbor/harbor \
---set persistence.enabled=false \
---set expose.type=nodePort \
---set expose.tls.enabled=false \
---set externalURL=http://192.168.0.11:30002
+<pre><code class="lang-bash">helm <span class="hljs-attr">-n</span> <span class="hljs-built_in">test</span> install harbor goharbor/harbor \
+<span class="hljs-attr">--set</span> persistence.enabled=<span class="hljs-literal">false</span> \
+<span class="hljs-attr">--set</span> expose.type=nodePort \
+<span class="hljs-attr">--set</span> expose.tls.enabled=<span class="hljs-literal">false</span> \
+<span class="hljs-attr">--set</span> externalURL=http://&lt;HARBOR_IP&gt;:30002
 </code></pre>
 <p>参数说明：</p>
 <ul>
 <li>persistence.enabled=false 关闭存储，为了方便操作，真实使用时需要挂在存储</li>
 <li>expose.type=nodePort 使用 NodePort 访问</li>
 <li>expose.tls.enabled=false 关闭tls</li>
-<li>externalURL=<a href="http://192.168.0.11:30002" target="_blank">http://192.168.0.11:30002</a> 设置登录 harbor 的外部链接</li>
+<li>externalURL=http://&lt;HARBOR_IP&gt;:30002 设置登录 harbor 的外部链接</li>
 </ul>
 <h3 id="62配置-harbor-使用--ceph-持续存储根据情况可选">6.2、配置 harbor 使用  Ceph 持续存储（根据情况可选）</h3>
 <h4 id="查看已有的-storageclasses">查看已有的 storageclasses</h4>
-<pre><code>kubectl get sc
-NAME       PROVISIONER    AGE
+<pre><code class="lang-bash">kubectl get sc
+</code></pre>
+<pre><code class="lang-text">NAME       PROVISIONER    AGE
 ceph-rbd   ceph.com/rbd   8h
 </code></pre>
 <h4 id="下载-harbor">下载 harbor</h4>
@@ -3258,16 +3248,16 @@ ceph-rbd   ceph.com/rbd   8h
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> harbor-1.2.3.tgz
 </code></pre>
 <h4 id="vim-harborvaluesyaml">vim harbor/values.yaml</h4>
-<pre><code>expose:
-    type: nodePort
-    tls:
-        enabled: false
-externalURL: http://192.168.0.11:30002
-persistence:
-    persistentVolumeClaim:
-        registry:
-            # 所有 storageClass 都修改为以下内容
-            storageClass: "ceph-rbd"
+<pre><code class="lang-yaml"><span class="hljs-attr">expose:</span>
+  <span class="hljs-attr">type:</span> <span class="hljs-string">nodePort</span>
+  <span class="hljs-attr">tls:</span>
+    <span class="hljs-attr">enabled:</span> <span class="hljs-literal">false</span>
+<span class="hljs-attr">externalURL:</span> <span class="hljs-string">http://&lt;HARBOR_IP&gt;:30002</span>
+<span class="hljs-attr">persistence:</span>
+  <span class="hljs-attr">persistentVolumeClaim:</span>
+    <span class="hljs-attr">registry:</span>
+      <span class="hljs-comment"># 所有 storageClass 都修改为以下内容</span>
+      <span class="hljs-attr">storageClass:</span> <span class="hljs-string">"ceph-rbd"</span>
 </code></pre>
 <h4 id="部署">部署</h4>
 <pre><code class="lang-bash">helm install harbor harbor/
@@ -3275,7 +3265,7 @@ persistence:
 <h3 id="7准备-harbor-项目及访问权限">7、准备 Harbor 项目及访问权限</h3>
 <p>在 Harbor 控制台创建私有项目 <code>chart_repo</code>。推送账号只授予该项目需要的权限，部署账号只读。以下 <code>chartrepo</code> 地址对应旧版 ChartMuseum，使用 OCI 的仓库请看后面的 registry 示例。</p>
 <h3 id="81添加-repo-到-helm">8.1、添加 repo 到 helm</h3>
-<pre><code class="lang-bash">helm repo add hl http://192.168.0.11:30002/chartrepo/chart_repo
+<pre><code class="lang-bash">helm repo add hl http://&lt;HARBOR_IP&gt;:30002/chartrepo/chart_repo
 </code></pre>
 <h3 id="82访问私有仓库">8.2、访问私有仓库</h3>
 <p><a href="harbor.html">Harbor 仓库配置</a> 集中记录了证书、登录和推送步骤。旧版 ChartMuseum 插件的命令与 OCI 推送方式不同，先确认服务端的仓库类型。</p>
@@ -3285,7 +3275,7 @@ persistence:
 <h3 id="2helm-官网">2、helm 官网</h3>
 <p><a href="https://v3.helm.sh/docs/" target="_blank">https://v3.helm.sh/docs/</a></p>
 <h3 id="3通过-curl-创建仓库">3、通过 curl 创建仓库</h3>
-<pre><code class="lang-bash">curl <span class="hljs-attr">-u</span> <span class="hljs-string">"user:password"</span> <span class="hljs-attr">-H</span> <span class="hljs-string">"Content-Type: application/json"</span> <span class="hljs-attr">-X</span> POST <span class="hljs-attr">-d</span> <span class="hljs-string">'{"project_name": "test", "public": true}'</span> https://192.168.0.127:5000/api/v2.0/projects <span class="hljs-attr">-k</span>
+<pre><code class="lang-bash">curl <span class="hljs-attr">-u</span> <span class="hljs-string">"user:password"</span> <span class="hljs-attr">-H</span> <span class="hljs-string">"Content-Type: application/json"</span> <span class="hljs-attr">-X</span> POST <span class="hljs-attr">-d</span> <span class="hljs-string">'{"project_name": "test", "public": true}'</span> https://&lt;HARBOR_IP&gt;:5000/api/v2.0/projects <span class="hljs-attr">-k</span>
 </code></pre>
 <h3 id="4registry相关操作">4、registry相关操作</h3>
 <p>1.登录</p>
@@ -3300,20 +3290,20 @@ persistence:
 <pre><code class="lang-bash">helm pull oci://my.harbor.com:5000/test/template <span class="hljs-attr">--version</span> 1.0.0
 </code></pre>
 <h3 id="5部署">5、部署</h3>
-<pre><code>helm upgrade --install --create-namespace \
--n hl \
---set-json 'image={"repository":"gradiant/jupyter","tag":"6.0.3"}' \
---set replicaCount=1 \
---set-json 'resource={"requests":{"cpu":"100m","memory":"128Mi"},"limits":{"cpu":"100m","memory":"128Mi"}}' \
---set-json 'containerPorts=[{"name":"http","port":80}]' \
---set-json 'service={"type":"ClusterIP","ports":[{"name":"http","port":80,"targetPort":"http"}]}' \
---set-json 'ingress={"enabled":true,"hosts":[{"host":"hl.test.ingress","paths":[{"path":"/","port":80}]}]}' \
+<pre><code class="lang-bash">helm upgrade <span class="hljs-attr">--install</span> <span class="hljs-attr">--create-namespace</span> \
+<span class="hljs-attr">-n</span> hl \
+<span class="hljs-attr">--set-json</span> <span class="hljs-string">'image={"repository":"gradiant/jupyter","tag":"6.0.3"}'</span> \
+<span class="hljs-attr">--set</span> replicaCount=1 \
+<span class="hljs-attr">--set-json</span> <span class="hljs-string">'resources={"requests":{"cpu":"100m","memory":"128Mi"},"limits":{"cpu":"100m","memory":"128Mi"}}'</span> \
+<span class="hljs-attr">--set-json</span> <span class="hljs-string">'containerPorts=[{"name":"http","port":80}]'</span> \
+<span class="hljs-attr">--set-json</span> <span class="hljs-string">'service={"type":"ClusterIP","ports":[{"name":"http","port":80,"targetPort":"http"}]}'</span> \
+<span class="hljs-attr">--set-json</span> <span class="hljs-string">'ingress={"enabled":true,"hosts":[{"host":"hl.test.ingress","paths":[{"path":"/","port":80}]}]}'</span> \
 hl \
-oci://my.harbor.com:5000/test/template --version 1.0.0
+oci://my.harbor.com:5000/test/template <span class="hljs-attr">--version</span> 1.0.0
 </code></pre>
 <pre><code class="lang-bash">helm pull oci://my.harbor.com:5000/test/gradiant/jupyter <span class="hljs-attr">--version</span> 6.0.3
-helm upgrade <span class="hljs-attr">--install</span> <span class="hljs-attr">-n</span> {NAMESPACE} sagflow .
-helm install <span class="hljs-attr">-n</span> {NAMESPACE} <span class="hljs-attr">-f</span> values.yaml jupyter jupyter-6.0.3.tgz
+helm upgrade <span class="hljs-attr">--install</span> <span class="hljs-attr">-n</span> &lt;NAMESPACE&gt; sagflow .
+helm install <span class="hljs-attr">-n</span> &lt;NAMESPACE&gt; <span class="hljs-attr">-f</span> values.yaml jupyter jupyter-6.0.3.tgz
 </code></pre>
 
                                 
@@ -3341,7 +3331,7 @@ helm install <span class="hljs-attr">-n</span> {NAMESPACE} <span class="hljs-att
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Helm 安装与 Chart 管理","level":"1.14.5","depth":2,"next":{"title":"ChartMuseum 仓库管理","level":"1.14.6","depth":2,"path":"notes/docker/chartmuseum.md","ref":"notes/docker/chartmuseum.md","articles":[]},"previous":{"title":"Kubeflow 与 TFJob 训练任务","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/helm.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Helm 安装与 Chart 管理","level":"1.14.5","depth":2,"next":{"title":"ChartMuseum 仓库管理","level":"1.14.6","depth":2,"path":"notes/docker/chartmuseum.md","ref":"notes/docker/chartmuseum.md","articles":[]},"previous":{"title":"Kubeflow 与 TFJob 训练任务","level":"1.14.4","depth":2,"path":"notes/docker/kubeflow.md","ref":"notes/docker/kubeflow.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/helm.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3364,8 +3354,8 @@ helm install <span class="hljs-attr">-n</span> {NAMESPACE} <span class="hljs-att
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

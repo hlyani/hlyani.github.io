@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3083,7 +3083,7 @@
     apt clean &amp;&amp; \
     sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/#PermitRootLogin prohibit-password/PermitRootLogin yes/g"</span> /etc/ssh/sshd_config &amp;&amp; \
     sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/#PasswordAuthentication yes/PasswordAuthentication yes/g"</span> /etc/ssh/sshd_config &amp;&amp; \
-    <span class="hljs-built_in">echo</span> <span class="hljs-string">"root:123"</span> | chpasswd &amp;&amp; \
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"root:&lt;root密码&gt;"</span> | chpasswd &amp;&amp; \
     <span class="hljs-built_in">touch</span> /entrypoint.sh &amp;&amp; \
     <span class="hljs-built_in">chmod</span> +x /entrypoint.sh &amp;&amp; \
     <span class="hljs-built_in">echo</span> <span class="hljs-string">"service ssh start"</span> &gt;&gt; /entrypoint.sh &amp;&amp; \
@@ -3091,22 +3091,28 @@
 
 <span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/usr/bin/sh"</span>, <span class="hljs-string">"-c"</span>, <span class="hljs-string">"/entrypoint.sh"</span>]</span>
 </code></pre>
-<pre><code>RUN apt update &amp;&amp; apt install -y perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 &amp;&amp; apt clean
+<blockquote>
+<p>构建容器内的 <code>127.0.0.1</code> 指向容器自身，代理地址需改为构建环境可达的主机地址。</p>
+</blockquote>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">RUN</span><span class="language-bash"> apt update &amp;&amp; apt install <span class="hljs-attr">-y</span> perftest iperf3 infiniband-diags net-tools iputils-ping wrk vim iproute2 &amp;&amp; apt clean</span>
 </code></pre>
 <h2 id="二安装">二、安装</h2>
 <h3 id="1rocket">1、rocket</h3>
 <p><a href="https://docs.rocket.chat/docs/deploy-with-docker-docker-compose" target="_blank">Rocket.Chat 的 Docker 部署说明</a>
 <a href="https://rocket.chat/install" target="_blank">https://rocket.chat/install</a></p>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> rocketchat-mongo mongo:4.0.10 <span class="hljs-attr">--smallfiles</span> <span class="hljs-attr">--oplogSize</span> 128 <span class="hljs-attr">--replSet</span> rs1 <span class="hljs-attr">--storageEngine</span>=mmapv1
+<blockquote>
+<p>旧版记录：mmapv1 引擎与 <code>--smallfiles</code> 仅适用于 MongoDB 4.0 及更早版本（4.2 起移除）。副本集名称统一为 rs01。</p>
+</blockquote>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> rocketchat-mongo mongo:4.0.10 <span class="hljs-attr">--smallfiles</span> <span class="hljs-attr">--oplogSize</span> 128 <span class="hljs-attr">--replSet</span> rs01 <span class="hljs-attr">--storageEngine</span>=mmapv1
 </code></pre>
 <pre><code class="lang-bash">docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-d</span> rocketchat-mongo bash <span class="hljs-attr">-c</span> <span class="hljs-string">'echo -e "replication:\n replSetName: \"rs01\"" | tee -a /etc/mongod.conf &amp;&amp; mongo --eval "printjson(rs.initiate())"'</span>
 </code></pre>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> rocketchat <span class="hljs-attr">--link</span> rocketchat-mongo <span class="hljs-attr">-e</span> <span class="hljs-string">"MONGO_URL=mongodb://rocketchat-mongo:27017/rocketchat"</span> <span class="hljs-attr">-e</span> MONGO_OPLOG_URL=mongodb://rocketchat-mongo:27017/local?replSet=rs01 <span class="hljs-attr">-e</span> ROOT_URL=http://192.168.21.87:3001 <span class="hljs-attr">-p</span> 3001:3000 rocketchat/rocket.chat:1.2.1
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> rocketchat <span class="hljs-attr">--link</span> rocketchat-mongo <span class="hljs-attr">-e</span> <span class="hljs-string">"MONGO_URL=mongodb://rocketchat-mongo:27017/rocketchat"</span> <span class="hljs-attr">-e</span> MONGO_OPLOG_URL=mongodb://rocketchat-mongo:27017/local?replSet=rs01 <span class="hljs-attr">-e</span> ROOT_URL=http://&lt;host-ip&gt;:3001 <span class="hljs-attr">-p</span> 3001:3000 rocketchat/rocket.chat:1.2.1
 </code></pre>
 <h3 id="2samba">2、samba</h3>
 <p><a href="https://github.com/dperson/samba" target="_blank">https://github.com/dperson/samba</a></p>
 <blockquote>
-<pre><code>-s "&lt;name;/path&gt;[;browse;readonly;guest;users;admins;writelist;comment]"
+<pre><code class="lang-text">-s "&lt;name;/path&gt;[;browse;readonly;guest;users;admins;writelist;comment]"
     Configure a share
     required arg: "&lt;name&gt;;&lt;/path&gt;"
     &lt;name&gt; is how it's called for clients
@@ -3122,50 +3128,54 @@
     [comment] description of share
 </code></pre>
 </blockquote>
-<pre><code>docker run -it --name samba -p 139:139 -p 445:445 \
-  --restart always \
-  -e TZ=EST5EDT \
-  -v /fs/samba:/mount \
-  -d dperson/samba -p \
-  -s "samba;/mount/;yes;no;yes;all;all;all;all"
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--name</span> samba <span class="hljs-attr">-p</span> 139:139 <span class="hljs-attr">-p</span> 445:445 \
+  <span class="hljs-attr">--restart</span> always \
+  <span class="hljs-attr">-e</span> TZ=EST5EDT \
+  <span class="hljs-attr">-v</span> /fs/samba:/mount \
+  <span class="hljs-attr">-d</span> dperson/samba <span class="hljs-attr">-p</span> \
+  <span class="hljs-attr">-s</span> <span class="hljs-string">"samba;/mount/;yes;no;yes;all;all;all;all"</span>
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /opt/test
 <span class="hljs-built_in">chmod</span> 777 <span class="hljs-attr">-R</span> /opt/test
 </code></pre>
-<pre><code>docker run -it -p 139:139 -p 445:445 --name samba -v /opt/test:/mount -d dperson/samba \
-            -u "test;qwe" \
-            -s "test;/mount/;yes;no;yes;all;all;all" \
-            -w "WORKGROUP" \
-            -g "force user= test" \
-            -g "guest account= test"
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">-p</span> 139:139 <span class="hljs-attr">-p</span> 445:445 <span class="hljs-attr">--name</span> samba <span class="hljs-attr">-v</span> /opt/test:/mount <span class="hljs-attr">-d</span> dperson/samba \
+            <span class="hljs-attr">-u</span> <span class="hljs-string">"test;&lt;密码&gt;"</span> \
+            <span class="hljs-attr">-s</span> <span class="hljs-string">"test;/mount/;yes;no;yes;all;all;all"</span> \
+            <span class="hljs-attr">-w</span> <span class="hljs-string">"WORKGROUP"</span> \
+            <span class="hljs-attr">-g</span> <span class="hljs-string">"force user= test"</span> \
+            <span class="hljs-attr">-g</span> <span class="hljs-string">"guest account= test"</span>
 </code></pre>
-<pre><code># 查看正在运行的配置参数
-testparm -v
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看正在运行的配置参数</span>
+testparm <span class="hljs-attr">-v</span>
 </code></pre>
 <h3 id="3gitlab">3、gitlab</h3>
 <p><a href="https://docs.gitlab.com/install/docker/installation/" target="_blank">在 Docker 中安装 GitLab</a></p>
-<pre><code>docker run --detach \
-  --hostname gitlab.example.com \
-  --publish 8443:443 --publish 8080:80 --publish 8022:22 \
-  --name gitlab \
-  --restart always \
-  --volume /srv/gitlab/config:/etc/gitlab \
-  --volume /srv/gitlab/logs:/var/log/gitlab \
-  --volume /srv/gitlab/data:/var/opt/gitlab \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">--detach</span> \
+  <span class="hljs-attr">--hostname</span> gitlab.example.com \
+  <span class="hljs-attr">--publish</span> 8443:443 <span class="hljs-attr">--publish</span> 8080:80 <span class="hljs-attr">--publish</span> 8022:22 \
+  <span class="hljs-attr">--name</span> gitlab \
+  <span class="hljs-attr">--restart</span> always \
+  <span class="hljs-attr">--volume</span> /srv/gitlab/config:/etc/gitlab \
+  <span class="hljs-attr">--volume</span> /srv/gitlab/logs:/var/log/gitlab \
+  <span class="hljs-attr">--volume</span> /srv/gitlab/data:/var/opt/gitlab \
   gitlab/gitlab-ce:latest
 </code></pre>
 <blockquote>
 <p>默认帐户的用户名是root，第一次访问时，将被重定向到密码重置屏幕,登录后，您可以更改用户名。</p>
 </blockquote>
-<pre><code>gitlab-ctl reconfigure
+<pre><code class="lang-bash">gitlab-ctl reconfigure
 gitlab-ctl restart
 gitlab-ctl status
 gitlab-ctl stop
-gitlab-ctl tail                                  
+gitlab-ctl <span class="hljs-built_in">tail</span>                                  
 gitlab-ctl stop unicorn
-gitlab-ctl stop sideki
+gitlab-ctl stop sidekiq
 </code></pre>
+<blockquote>
+<p>新版 GitLab 已用 puma 取代 unicorn，按实际版本选择服务名。</p>
+</blockquote>
 <p>FAQ</p>
+<p>（第一条 orm engine 报错来自 Grafana，顺带记录）</p>
 <blockquote>
 <p>fail to initialize orm engine: Sqlstore::Migration failed err: unable to open database file</p>
 </blockquote>
@@ -3174,25 +3184,25 @@ gitlab-ctl stop sideki
 <blockquote>
 <p>2020-10-15_07:07:14.07056 time="2020-10-15T07:07:14Z" level=fatal msg="find gitaly" error="open /var/opt/gitlab/gitaly/gitaly.pid: permission denied" wrapper=3997</p>
 </blockquote>
-<pre><code>chown 998 gitaly.pid
-chgrp 988 gitaly.pid
+<pre><code class="lang-bash"><span class="hljs-comment"># uid/gid 以镜像内实际用户为准</span>
+<span class="hljs-built_in">chown</span> 998:998 gitaly.pid
 </code></pre>
 <h3 id="4wiki">4、wiki</h3>
 <p><a href="https://www.dokuwiki.org/dokuwiki" target="_blank">https://www.dokuwiki.org/dokuwiki</a></p>
 <blockquote>
 <p>以下是旧 Bitnami 镜像的部署记录。原仓库已无法公开访问，使用前请核对镜像来源和版本。</p>
 </blockquote>
-<pre><code>docker run -d -p 9080:8080 -p 9443:8443 --restart=always --name dokuwiki \
- -e DOKUWIKI_USERNAME=admin \
- -e DOKUWIKI_PASSWORD=qwe \
- -e ALLOW_EMPTY_PASSWORD=yes \
- -v /fs/wiki/data:/bitnami/dokuwiki \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">-p</span> 9080:8080 <span class="hljs-attr">-p</span> 9443:8443 <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">--name</span> dokuwiki \
+ <span class="hljs-attr">-e</span> DOKUWIKI_USERNAME=admin \
+ <span class="hljs-attr">-e</span> DOKUWIKI_PASSWORD=&lt;密码&gt; \
+ <span class="hljs-attr">-e</span> ALLOW_EMPTY_PASSWORD=<span class="hljs-built_in">yes</span> \
+ <span class="hljs-attr">-v</span> /fs/wiki/data:/bitnami/dokuwiki \
  bitnami/dokuwiki:latest
 </code></pre>
 <blockquote>
 <p>可用参数</p>
 </blockquote>
-<pre><code>DOKUWIKI_USERNAME: Dokuwiki application username. Default: user
+<pre><code class="lang-text">DOKUWIKI_USERNAME: Dokuwiki application username. Default: user
 DOKUWIKI_FULL_NAME: Dokuwiki application user full name. Default: Full Name
 DOKUWIKI_PASSWORD: Dokuwiki application password. Default: bitnami1
 DOKUWIKI_EMAIL: Dokuwiki application email. Default: user@example.com
@@ -3217,7 +3227,7 @@ docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</spa
 </blockquote>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> some-mysql <span class="hljs-attr">--network</span> some-network <span class="hljs-attr">-e</span> MYSQL_USER=redmine <span class="hljs-attr">-e</span> MYSQL_PASSWORD=secret <span class="hljs-attr">-e</span> MYSQL_DATABASE=redmine <span class="hljs-attr">-e</span> MYSQL_RANDOM_ROOT_PASSWORD=1 mysql:5.7
 
-docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> some-redmine <span class="hljs-attr">--network</span> some-network <span class="hljs-attr">-e</span> REDMINE_DB_POSTGRES=some-postgres <span class="hljs-attr">-e</span> REDMINE_DB_USERNAME=redmine <span class="hljs-attr">-e</span> REDMINE_DB_PASSWORD=secret redmine
+docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> some-redmine <span class="hljs-attr">--network</span> some-network <span class="hljs-attr">-e</span> REDMINE_DB_MYSQL=some-mysql <span class="hljs-attr">-e</span> REDMINE_DB_USERNAME=redmine <span class="hljs-attr">-e</span> REDMINE_DB_PASSWORD=secret redmine
 </code></pre>
 <h3 id="6vsftpd">6、vsftpd</h3>
 <blockquote>
@@ -3226,72 +3236,73 @@ docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</spa
 <blockquote>
 <p>生成秘钥</p>
 </blockquote>
-<pre><code>openssl req -x509 -nodes -days 3650 -newkey rsa:1024 -keyout /opt/pub/vsftpd.pem -out /opt/pub/vsftpd.pem
+<pre><code class="lang-bash">openssl req <span class="hljs-attr">-x509</span> <span class="hljs-attr">-nodes</span> <span class="hljs-attr">-days</span> 3650 <span class="hljs-attr">-newkey</span> rsa:2048 <span class="hljs-attr">-keyout</span> /opt/pub/vsftpd.pem <span class="hljs-attr">-out</span> /opt/pub/vsftpd.pem
 </code></pre>
 <blockquote>
 <p>运行容器</p>
 </blockquote>
-<pre><code>docker run -d \
-    -p 21:21 -p 4559-4564:4559-4564 \
-    -e FTP_USER=root -e FTP_PASSWORD=qwe \
-    -v /home/vsftpd:/home/vsftpd \
-    -v /var/log/ftp:/var/log \
-    -v /opt/pub/vsftpd.pem:/etc/ssl/certs/vsftpd.crt:ro \
-    -v /opt/pub/vsftpd.pem:/etc/ssl/private/vsftpd.key:ro \
-    -v /home/vsftpd:/srv \
-    --restart=always \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+    <span class="hljs-attr">-p</span> 21:21 <span class="hljs-attr">-p</span> 4559-4564:4559-4564 \
+    <span class="hljs-attr">-e</span> FTP_USER=root <span class="hljs-attr">-e</span> FTP_PASSWORD=&lt;密码&gt; \
+    <span class="hljs-attr">-v</span> /home/vsftpd:/home/vsftpd \
+    <span class="hljs-attr">-v</span> /var/log/ftp:/var/log \
+    <span class="hljs-attr">-v</span> /opt/pub/vsftpd.pem:/etc/ssl/certs/vsftpd.crt:ro \
+    <span class="hljs-attr">-v</span> /opt/pub/vsftpd.pem:/etc/ssl/private/vsftpd.key:ro \
+    <span class="hljs-attr">-v</span> /home/vsftpd:/srv \
+    <span class="hljs-attr">--restart</span>=always \
     docker.io/panubo/vsftpd vsftpd /etc/vsftpd_ssl.conf
 </code></pre>
 <h3 id="7jenkins">7、jenkins</h3>
 <p><a href="https://www.jenkins.io/doc/book/installing/docker/" target="_blank">https://www.jenkins.io/doc/book/installing/docker/</a></p>
-<pre><code>docker network create jenkins
+<pre><code class="lang-bash">docker network create jenkins
 
-docker run -d  \
-  --restart always \
-  --network host \
-  --network-alias docker \
-  --name jenkins -u root \
-  -p 8080:8080  \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v /opt/jenkins:/var/jenkins_home  \
+docker run <span class="hljs-attr">-d</span>  \
+  <span class="hljs-attr">--restart</span> always \
+  <span class="hljs-attr">--network</span> jenkins \
+  <span class="hljs-attr">--network-alias</span> docker \
+  <span class="hljs-attr">--name</span> jenkins <span class="hljs-attr">-u</span> root \
+  <span class="hljs-attr">-p</span> 8080:8080  \
+  <span class="hljs-attr">-v</span> /var/run/docker.sock:/var/run/docker.sock \
+  <span class="hljs-attr">-v</span> /opt/jenkins:/var/jenkins_home  \
   jenkinsci/blueocean:1.25.2
 </code></pre>
-<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /jenkins/secrets/initialAdminPassword 
+<pre><code class="lang-bash">docker <span class="hljs-built_in">exec</span> jenkins <span class="hljs-built_in">cat</span> /var/jenkins_home/secrets/initialAdminPassword
 </code></pre>
 <p><strong>1.webhook</strong></p>
 <blockquote>
 <p>需要安装插件</p>
 </blockquote>
-<pre><code>GitLab
+<pre><code class="lang-text">GitLab
 Multibranch Scan Webhook Trigger
 Docker
 </code></pre>
 <blockquote>
 <p>git配置</p>
 </blockquote>
-<pre><code>http://192.168.0.190:8080/multibranch-webhook-trigger/invoke?token=mytoken
+<pre><code class="lang-text">http://&lt;gitlab-host&gt;:8080/multibranch-webhook-trigger/invoke?token=&lt;trigger-token&gt;
 </code></pre>
 <blockquote>
 <p> Url is blocked: Requests to the local network are not allowed</p>
 </blockquote>
-<pre><code>Admin Area &gt; Settings &gt; Network &gt; Outbound requests
+<pre><code class="lang-text">Admin Area &gt; Settings &gt; Network &gt; Outbound requests
 Allow requests to the local network from web hooks and services
 Allow requests to the local network from system hooks
 </code></pre>
 <blockquote>
 <p>jenkins配置</p>
 </blockquote>
-<pre><code>Scan by webhook
+<pre><code class="lang-text">Scan by webhook
 Trigger token
-mytoken
+&lt;trigger-token&gt;
 </code></pre>
 <p><strong>2.新加节点</strong></p>
 <blockquote>
 <p>安装</p>
 <p><a href="https://gitee.com/hlyani/apps/blob/master/jenkins_agent/Dockerfile" target="_blank">https://gitee.com/hlyani/apps/blob/master/jenkins_agent/Dockerfile</a></p>
 </blockquote>
-<pre><code>mkdir /opt/Jenkins
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /opt/Jenkins
 
+<span class="hljs-comment"># Debian/Ubuntu 与 Alpine 按发行版二选一</span>
 apt install openjdk-11-jdk
 
 apk add docker openssh openjdk11 git
@@ -3299,19 +3310,13 @@ apk add docker openssh openjdk11 git
 <h3 id="8harbor">8、harbor</h3>
 <p><a href="https://github.com/goharbor/harbor" target="_blank">https://github.com/goharbor/harbor</a></p>
 <p><a href="harbor.html">Harbor 证书与仓库配置</a></p>
-<pre><code>./prepare
-./install.sh --with-chartmuseum
-
-docker-compose down -v
-docker-compose up -d
-docker-compose stop -v
-</code></pre>
+<p>部署与重装命令见 <a href="harbor.html">Harbor 镜像与 Helm Chart</a> 的「部署harbor」「重装」小节，此处不再重复。注意 <code>docker-compose stop</code> 没有 <code>-v</code> 参数，<code>down -v</code> 会删除数据卷。</p>
 <h3 id="9nextcloud">9、nextcloud</h3>
-<pre><code>docker run -d \
-    --restart always \
-    --name nextcloud \
-    -p 8000:80 \
-    -v /data/nextcloud:/var/www/html \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+    <span class="hljs-attr">--restart</span> always \
+    <span class="hljs-attr">--name</span> nextcloud \
+    <span class="hljs-attr">-p</span> 8000:80 \
+    <span class="hljs-attr">-v</span> /data/nextcloud:/var/www/html \
     nextcloud
 </code></pre>
 <h3 id="10svn">10、svn</h3>
@@ -3319,23 +3324,26 @@ docker-compose stop -v
 </code></pre>
 <pre><code class="lang-bash">docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-it</span> svn /bin/sh
 </code></pre>
-<pre><code>svnadmin create svn
+<pre><code class="lang-bash">svnadmin create svn
 </code></pre>
-<pre><code>vim svnserve.conf
-anon-access = none             # 匿名用户不可读写，也可设置为只读 read
-auth-access = write            # 授权用户可写
-password-db = passwd           # 密码文件路径，相对于当前目录
-authz-db = authz               # 访问控制文件
-realm = /var/opt/svn/svn       # 认证命名空间，会在认证提示界面显示，并作为凭证缓存的关键字，可以写仓库名称比如svn
+<pre><code class="lang-bash">vim svnserve.conf
 </code></pre>
-<pre><code>vim passwd
-[users]
-# harry = harryssecret
-# sally = sallyssecret
-admin = 123456
+<pre><code class="lang-ini"><span class="hljs-attr">anon-access</span> = none             <span class="hljs-comment"># 匿名用户不可读写，也可设置为只读 read</span>
+<span class="hljs-attr">auth-access</span> = write            <span class="hljs-comment"># 授权用户可写</span>
+<span class="hljs-attr">password-db</span> = passwd           <span class="hljs-comment"># 密码文件路径，相对于当前目录</span>
+<span class="hljs-attr">authz-db</span> = authz               <span class="hljs-comment"># 访问控制文件</span>
+<span class="hljs-attr">realm</span> = /var/opt/svn/svn       <span class="hljs-comment"># 认证命名空间，会在认证提示界面显示，并作为凭证缓存的关键字，可以写仓库名称比如svn</span>
 </code></pre>
-<pre><code class="lang-ini">vim authz
-<span class="hljs-section">[groups]</span>
+<pre><code class="lang-bash">vim passwd
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[users]</span>
+<span class="hljs-comment"># harry = harryssecret</span>
+<span class="hljs-comment"># sally = sallyssecret</span>
+<span class="hljs-attr">admin</span> = &lt;密码&gt;
+</code></pre>
+<pre><code class="lang-bash">vim authz
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[groups]</span>
 <span class="hljs-attr">owner</span> = admin
 <span class="hljs-section">[/]</span>               <span class="hljs-comment"># / 表示所有仓库</span>
 <span class="hljs-attr">admin</span> = rw        <span class="hljs-comment"># 用户 admin 在所有仓库拥有读写权限</span>
@@ -3346,7 +3354,7 @@ admin = 123456
 </code></pre>
 <h3 id="11mariadb">11、mariadb</h3>
 <pre><code class="lang-bash">docker pull mariadb:10.4
-docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">-name</span> mariadb <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=qwe <span class="hljs-attr">-p</span> 3306:3306 mariadb:10.4
+docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=&lt;root密码&gt; <span class="hljs-attr">-p</span> 3306:3306 mariadb:10.4
 </code></pre>
 <h3 id="12redis">12、redis</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> redis <span class="hljs-attr">-p</span> 6379:6379 redis
@@ -3368,47 +3376,47 @@ wget https://cdn.jsdelivr.net/gh/Dreamacro/maxmind-geoip@release/Country.mmdb
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--net</span>=host <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">--name</span> clash clash:1.0.0
 </code></pre>
 <h3 id="15easyconnect">15、easyconnect</h3>
-<pre><code>docker run -d \
---device /dev/net/tun \
---cap-add NET_ADMIN \
---name easyconnect \
---restart=always \
--p 127.0.0.1:1080:1080 \
--p 127.0.0.1:8888:8888 \
--e EC_VER=7.6.3 \
--e CLI_OPTS="-d https://aa.com -u hl -p 123" \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+<span class="hljs-attr">--device</span> /dev/net/tun \
+<span class="hljs-attr">--cap-add</span> NET_ADMIN \
+<span class="hljs-attr">--name</span> easyconnect \
+<span class="hljs-attr">--restart</span>=always \
+<span class="hljs-attr">-p</span> 127.0.0.1:1080:1080 \
+<span class="hljs-attr">-p</span> 127.0.0.1:8888:8888 \
+<span class="hljs-attr">-e</span> EC_VER=7.6.3 \
+<span class="hljs-attr">-e</span> CLI_OPTS=<span class="hljs-string">"-d https://&lt;vpn-server&gt; -u &lt;用户名&gt; -p &lt;密码&gt;"</span> \
 hagb/docker-easyconnect:cli
 </code></pre>
 <h3 id="16redis-stack">16、redis-stack</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--restart</span> always <span class="hljs-attr">--name</span> redis-stack <span class="hljs-attr">-p</span> 6379:6379 redis/redis-stack:latest
 </code></pre>
 <h3 id="17memos">17、memos</h3>
-<pre><code>docker run -d \
- --name memos \
- -p 5230:5230 \
- -v ~/.memos/:/var/opt/memos \
- -e MEMOS_DATA=/var/opt/memos \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+ <span class="hljs-attr">--name</span> memos \
+ <span class="hljs-attr">-p</span> 5230:5230 \
+ <span class="hljs-attr">-v</span> ~/.memos/:/var/opt/memos \
+ <span class="hljs-attr">-e</span> MEMOS_DATA=/var/opt/memos \
  neosmemo/memos:stable
 </code></pre>
-<pre><code>docker run -d \
- --name memos \
- -p 5230:5230 \
- -v ~/.memos/:/var/opt/memos \
- -e MEMOS_S3_ENDPOINT=http://10.0.0.127:9000 \
- -e MEMOS_S3_BUCKET=memos \
- -e MEMOS_S3_ACCESS_KEY=NSfl77weyzAvzO7FkLuv \
- -e MEMOS_S3_SECRET_KEY=KEk35c5ffkvgG4FEy0cSKQgGMmdvgDAszzEcAVn6 \
- -e MEMOS_S3_REGION=us-east-1 \
- -e MEMOS_S3_USE_SSL=false \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+ <span class="hljs-attr">--name</span> memos \
+ <span class="hljs-attr">-p</span> 5230:5230 \
+ <span class="hljs-attr">-v</span> ~/.memos/:/var/opt/memos \
+ <span class="hljs-attr">-e</span> MEMOS_S3_ENDPOINT=http://&lt;s3-host&gt;:9000 \
+ <span class="hljs-attr">-e</span> MEMOS_S3_BUCKET=memos \
+ <span class="hljs-attr">-e</span> MEMOS_S3_ACCESS_KEY=&lt;access-key&gt; \
+ <span class="hljs-attr">-e</span> MEMOS_S3_SECRET_KEY=&lt;secret-key&gt; \
+ <span class="hljs-attr">-e</span> MEMOS_S3_REGION=us-east-1 \
+ <span class="hljs-attr">-e</span> MEMOS_S3_USE_SSL=<span class="hljs-literal">false</span> \
  neosmemo/memos:stable
 </code></pre>
 <h3 id="18minio">18、minio</h3>
-<pre><code>docker run -d \
-  --name minio \
-  -p 9000:9000 -p 9001:9001 \
-  -e MINIO_ROOT_USER=admin \
-  -e MINIO_ROOT_PASSWORD=12345678 \
-  mexiaow/minio:latest server /data --console-address ":9001"
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> \
+  <span class="hljs-attr">--name</span> minio \
+  <span class="hljs-attr">-p</span> 9000:9000 <span class="hljs-attr">-p</span> 9001:9001 \
+  <span class="hljs-attr">-e</span> MINIO_ROOT_USER=admin \
+  <span class="hljs-attr">-e</span> MINIO_ROOT_PASSWORD=&lt;密码，至少8位&gt; \
+  mexiaow/minio:latest server /data <span class="hljs-attr">--console-address</span> <span class="hljs-string">":9001"</span>
 </code></pre>
 
                                 
@@ -3436,7 +3444,7 @@ hagb/docker-easyconnect:cli
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"常用软件的容器部署","level":"1.12.5","depth":2,"next":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"previous":{"title":"Docker Swarm 集群管理","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/usual_software.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"常用软件的容器部署","level":"1.12.5","depth":2,"next":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"previous":{"title":"Docker Swarm 集群管理","level":"1.12.4","depth":2,"path":"notes/docker/docker_swarm.md","ref":"notes/docker/docker_swarm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/usual_software.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3459,8 +3467,8 @@ hagb/docker-easyconnect:cli
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

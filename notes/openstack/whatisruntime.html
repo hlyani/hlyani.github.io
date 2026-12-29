@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,37 +3074,37 @@
                                 <h1 id="区分当前系统运行环境">区分当前系统运行环境</h1>
 <p>在使用 systemd 的 Linux 上先运行 <code>systemd-detect-virt</code>。如需分别检查虚拟机和容器，可加 <code>--vm</code> 或 <code>--container</code>。<code>dmidecode</code> 读取固件提供的 SMBIOS 信息，产品名只能作为线索。共享输出前去掉序列号。</p>
 <h2 id="一物理机">一、物理机</h2>
-<pre><code>dmidecode -s system-product-name
+<pre><code class="lang-text">dmidecode -s system-product-name
 
 X10DRH
 </code></pre>
 <h2 id="二虚拟机">二、虚拟机</h2>
 <h3 id="1kvm">1、kvm</h3>
-<pre><code>dmidecode -s system-product-name
+<pre><code class="lang-text">dmidecode -s system-product-name
 
 KVM
 </code></pre>
 <h3 id="2openstack">2、OpenStack</h3>
-<pre><code>dmidecode -s system-product-name
+<pre><code class="lang-text">dmidecode -s system-product-name
 
 OpenStack Nova
 </code></pre>
-<h4 id="3vmware">3、VMware</h4>
-<pre><code>dmidecode -s system-product-name
+<h3 id="3vmware">3、VMware</h3>
+<pre><code class="lang-text">dmidecode -s system-product-name
 
 VMware Virtual Platform
 </code></pre>
 <h3 id="4virtualbox">4、VirtualBox</h3>
-<pre><code>dmidecode -s system-product-name
+<pre><code class="lang-text">dmidecode -s system-product-name
 
 VirtualBox
 </code></pre>
 <h2 id="三容器">三、容器</h2>
 <h3 id="1docker">1、docker</h3>
 <blockquote>
-<p>docker 容器通常会在"/"目录下有个一个dockerenv文件。老版本可能是dockerinit文件。</p>
+<p>docker 容器通常会在 <code>/</code> 目录下有一个 <code>.dockerenv</code> 文件，老版本可能是 <code>.dockerinit</code> 文件。该文件只是线索：部分 containerd/CRI-O 环境也可能保留或缺失此文件，需结合 cgroup 判断。</p>
 </blockquote>
-<pre><code>ls /*docker*
+<pre><code class="lang-text">ls /*docker*
 
 /.dockerenv
 </code></pre>
@@ -3117,15 +3117,18 @@ VirtualBox
 <blockquote>
 <p>查看环境变量</p>
 </blockquote>
-<pre><code>env | grep KUBE
+<pre><code class="lang-bash"><span class="hljs-built_in">env</span> | grep KUBE
 </code></pre>
 <blockquote>
-<p>如果有根目录下有docker文件，且env有k8s环境变量说明容器运行时使用docker，否则是containerd。可通过cgroup进一步确认。</p>
+<p>原环境的经验：根目录有 docker 标记文件且 env 有 k8s 环境变量时，容器运行时多为 docker，否则可能是 containerd。此判断不绝对，以 cgroup 中的运行时字段为准。</p>
 </blockquote>
-<pre><code>cat /proc/1/cgroup|grep docker
+<pre><code class="lang-text">cat /proc/1/cgroup|grep docker
 
 11:pids:/kubepods.slice/kubepods-burstable.slice/kubepods-burstable-pod10cb94c2_305c_4edd_99d0_09428515a8c7.slice/cri-containerd-272a744e650bf5f6e13a3f83ee21f9f8bb4d8a527d3656db057e1f21b10b0871.scope
 </code></pre>
+<blockquote>
+<p>上例 cgroup 路径中出现 <code>cri-containerd</code>，说明该 Pod 的容器运行时是 containerd 而不是 docker。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -3152,7 +3155,7 @@ VirtualBox
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"区分当前系统运行环境","level":"1.18.1","depth":2,"next":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"previous":{"title":"Synology DSM 安装记录","level":"1.17.13","depth":2,"path":"notes/linux/synology.md","ref":"notes/linux/synology.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/whatisruntime.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"区分当前系统运行环境","level":"1.18.1","depth":2,"next":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"path":"notes/linux/libvirt.md","ref":"notes/linux/libvirt.md","articles":[]},"previous":{"title":"Synology DSM 安装记录","level":"1.17.13","depth":2,"path":"notes/linux/synology.md","ref":"notes/linux/synology.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/whatisruntime.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3175,8 +3178,8 @@ VirtualBox
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

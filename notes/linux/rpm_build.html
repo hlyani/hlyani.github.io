@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,7 +3074,7 @@
                                 <h1 id="python-应用的-rpm-打包">Python 应用的 RPM 打包</h1>
 <p>构建前用 <code>rpm --eval '%{_topdir}'</code> 确认工作目录。产物可用 <code>rpm -qpl 文件.rpm</code> 检查文件清单，用 <code>rpm -qpR 文件.rpm</code> 核对依赖，再在干净环境中试装。</p>
 <h2 id="1编写程序首先将实现python源代码包括如下目录和文件">1、编写程序，首先将实现python源代码,包括如下目录和文件：</h2>
-<pre><code>Filebackup-1.0.0
+<pre><code class="lang-text">Filebackup-1.0.0
 ├── Filebackup
 │   ├── backup.py
 │   ├── Filebackup.py
@@ -3087,9 +3087,9 @@
 └── setup.py
 </code></pre>
 <h2 id="2查看setuppy文件内容">2、查看setup.py文件内容</h2>
-<pre><code class="lang-python">cat setup.<span class="hljs-property">py</span>
-
-<span class="hljs-keyword">from</span> setuptools <span class="hljs-keyword">import</span> setup, find_packages
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> setup.py
+</code></pre>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> setuptools <span class="hljs-keyword">import</span> setup, find_packages
 
 setup(name=<span class="hljs-string">'Filebackup'</span>,  
       version=<span class="hljs-string">'1.0'</span>,  
@@ -3108,9 +3108,9 @@ setup(name=<span class="hljs-string">'Filebackup'</span>,
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zcvf</span> Filebackup-1.0.0.tar.gz Filebackup-1.0.0
 </code></pre>
 <h2 id="4创建systemd-service文件">4、创建systemd service文件</h2>
-<pre><code class="lang-ini">cat Filebackup.service 
-
-<span class="hljs-section">[Unit]</span>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> Filebackup.service
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[Unit]</span>
 <span class="hljs-attr">Description</span>=File backup and synchronize application
 <span class="hljs-attr">After</span>=network-<span class="hljs-literal">on</span>line.target docker.service
 <span class="hljs-attr">Wants</span>=network-<span class="hljs-literal">on</span>line.target
@@ -3127,14 +3127,17 @@ setup(name=<span class="hljs-string">'Filebackup'</span>,
 <span class="hljs-attr">WantedBy</span>=multi-user.target
 </code></pre>
 <h2 id="5使用rpmbuild打包首先安装rpmbuild并生成打包目录">5、使用rpmbuild打包，首先安装rpmbuild,并生成打包目录：</h2>
-<pre><code>yum install -y rpm-build
-yum install -y rpmdevtools pcre-devel gcc make
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> rpm-build
+yum install <span class="hljs-attr">-y</span> rpmdevtools pcre-devel gcc make
 rpmdev-setuptree
 
-此时会生成rpmbuild目录
+<span class="hljs-comment"># 此时会在用户家目录生成 rpmbuild 目录</span>
 </code></pre>
 <h2 id="6编写spec文件">6、编写*.spec文件：</h2>
-<pre><code>%define _unpackaged_files_terminate_build 0
+<blockquote>
+<p>该 spec 由 consul-template 的 spec 改写而来，changelog 仍保留模板原记录，实际打包时应替换为自己的记录。</p>
+</blockquote>
+<pre><code class="lang-text">%define _unpackaged_files_terminate_build 0
 %if 0%{?_version:1}
 %define         _verstr      %{_version}
 %else
@@ -3144,7 +3147,7 @@ rpmdev-setuptree
 Name:           Filebackup
 Version:        %{_verstr}
 Release:        1%{?dist}
-Summary:        consul-template watches a series of templates on the file system, writing new changes when Consul is updated. It runs until an interrupt is received unless the -once flag is specified.
+Summary:        File backup and synchronize application for gitlab, redmine and wiki
 
 Group:          System Environment/Daemons
 License:        MPLv2.0
@@ -3162,7 +3165,7 @@ Requires:       systemd
 Requires(pre): docker
 
 %description
-Filebackup is a service that bakcup remove and sync gitlab,wiki and redmine data files.
+Filebackup is a service that backup remove and sync gitlab,wiki and redmine data files.
 
 %prep
 %setup -q
@@ -3235,7 +3238,7 @@ rm -rf %{buildroot}
 - Created new spec file to build Filebackup for rhel7
 </code></pre>
 <h2 id="7将文件放入rpmbuild打包目录">7、将文件放入rpmbuild打包目录：</h2>
-<pre><code class="lang-console">[root@leon ~]# tree rpmbuild/
+<pre><code class="lang-text">[root@leon ~]# tree rpmbuild/
 rpmbuild/
 ├── BUILD
 ├── BUILDROOT
@@ -3259,13 +3262,13 @@ rpmbuild/
 └── SRPMS
 </code></pre>
 <h2 id="8进入specs目录并执行打包命令">8、进入SPECS目录，并执行打包命令：</h2>
-<pre><code>cd /root/rpmbuild/SPECS
-rpmbuild -bb Filebackup.spec
-执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /root/rpmbuild/SPECS
+rpmbuild <span class="hljs-attr">-bb</span> Filebackup.spec
+<span class="hljs-comment"># 执行完成以上命令以后，rpm生成并存放在/root/rpmbuild/RPMS目录下面。</span>
 </code></pre>
 <h2 id="9其他specs文件">9、其他specs文件</h2>
-<pre><code class="lang-console">[root@delta SPECS]# cat grafana.spec
-<span class="hljs-meta prompt_">%</span><span class="language-bash">global debug_package   %{nil}</span>
+<pre><code class="lang-text">[root@delta SPECS]# cat grafana.spec
+%global debug_package   %{nil}
 
 Name:             grafana
 Version:          5.1.3
@@ -3283,19 +3286,19 @@ BuildRequires:    phantomjs
 Requires(post):   systemd
 Requires(preun):  systemd
 Requires(postun): systemd
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">description</span>
+
+%description
 Grafana is an open source, feature rich metrics dashboard and graph editor for
 Graphite, InfluxDB &amp; OpenTSDB.
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">prep</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">setup <span class="hljs-attr">-n</span> grafana-5.1.3</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">build</span>
+
+%prep
+%setup -n grafana-5.1.3
+
+%build
 export GOPATH=%{_builddir}
 mkdir -p %{_builddir}/src/github.com/grafana/grafana
-<span class="hljs-meta prompt_">#</span><span class="language-bash"><span class="hljs-built_in">cp</span> <span class="hljs-attr">-rf</span> /root/rpmbuild/gopath/src/* %{_builddir}/src/</span>
-<span class="hljs-meta prompt_">#</span><span class="language-bash"><span class="hljs-built_in">cp</span> <span class="hljs-attr">-rf</span> /root/rpmbuild/gopath/pkg/* %{_builddir}/pkg/</span>
+#cp -rf /root/rpmbuild/gopath/src/* %{_builddir}/src/
+#cp -rf /root/rpmbuild/gopath/pkg/* %{_builddir}/pkg/
 cd %{_builddir}/src/github.com/grafana/grafana
 
 go run build.go setup
@@ -3303,8 +3306,8 @@ go run build.go build
 npm install -g yarn
 yarn install --pure-lockfile
 npm run dev
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">install</span>
+
+%install
 cd %{_builddir}/src/github.com/grafana/grafana
 install -d -p %{buildroot}%{_datadir}/%{name}
 cp -pav *.md %{buildroot}%{_datadir}/%{name}
@@ -3328,46 +3331,46 @@ install -d -p %{buildroot}/var/log/%{name}
 mkdir -p %{buildroot}%{_datadir}/%{name}/vendor/phantomjs
 install -p tools/phantomjs/render.js %{buildroot}%{_datadir}/%{name}/vendor/phantomjs
 ln -s /usr/bin/phantomjs %{buildroot}%{_datadir}/%{name}/vendor/phantomjs/phantomjs
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">files</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0755, root, root) %{_sbindir}/%{name}-server</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0755, root, root) %{_sbindir}/%{name}-cli</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0755, root, grafana) %<span class="hljs-built_in">dir</span> %{_sysconfdir}/%{name}</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0640, root, grafana) %{_sysconfdir}/%{name}/defaults.ini</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0640, root, grafana) %{_sysconfdir}/%{name}/sample.ini</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0640, root, grafana) %{_sysconfdir}/%{name}/ldap.toml</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0755, grafana, grafana) %<span class="hljs-built_in">dir</span> %{_sharedstatedir}/%{name}</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(0755, grafana, grafana) %<span class="hljs-built_in">dir</span> /var/log/%{name}</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %{_unitdir}/grafana-server.service</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %{_sysconfdir}/sysconfig/grafana-server</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %{_datadir}/%{name}</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">exclude %{_datadir}/%{name}/*.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">exclude %{_datadir}/%{name}/docs</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/CHANGELOG.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/LICENSE.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/NOTICE.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/README.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/ROADMAP.md</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">attr(-, root, root) %doc %{_datadir}/%{name}/docs</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">pre</span>
+
+%files
+%attr(0755, root, root) %{_sbindir}/%{name}-server
+%attr(0755, root, root) %{_sbindir}/%{name}-cli
+%attr(0755, root, grafana) %dir %{_sysconfdir}/%{name}
+%attr(0640, root, grafana) %{_sysconfdir}/%{name}/defaults.ini
+%attr(0640, root, grafana) %{_sysconfdir}/%{name}/sample.ini
+%attr(0640, root, grafana) %{_sysconfdir}/%{name}/ldap.toml
+%attr(0755, grafana, grafana) %dir %{_sharedstatedir}/%{name}
+%attr(0755, grafana, grafana) %dir /var/log/%{name}
+%attr(-, root, root) %{_unitdir}/grafana-server.service
+%attr(-, root, root) %{_sysconfdir}/sysconfig/grafana-server
+%attr(-, root, root) %{_datadir}/%{name}
+%exclude %{_datadir}/%{name}/*.md
+%exclude %{_datadir}/%{name}/docs
+%attr(-, root, root) %doc %{_datadir}/%{name}/CHANGELOG.md
+%attr(-, root, root) %doc %{_datadir}/%{name}/LICENSE.md
+%attr(-, root, root) %doc %{_datadir}/%{name}/NOTICE.md
+%attr(-, root, root) %doc %{_datadir}/%{name}/README.md
+%attr(-, root, root) %doc %{_datadir}/%{name}/ROADMAP.md
+%attr(-, root, root) %doc %{_datadir}/%{name}/docs
+
+%pre
 getent group grafana &gt;/dev/null || groupadd -r grafana
 getent passwd grafana &gt;/dev/null || \
     useradd -r -g grafana -d /etc/grafana -s /sbin/nologin \
     -c "Grafana Dashboard" grafana
 exit 0
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">post</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">systemd_post grafana.service</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">preun</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">systemd_preun grafana.service</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">postun</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">systemd_postun grafana.service</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">changelog</span>
+
+%post
+%systemd_post grafana.service
+
+%preun
+%systemd_preun grafana.service
+
+%postun
+%systemd_postun grafana.service
+
+%changelog
 * Wed May 24 2018 hl &lt;helei@tmp.com&gt; 5.1.3-7
 - Bump 5.1.3-7
 - change build step
@@ -3380,12 +3383,12 @@ exit 0
 * Wed May 23 2018 hl &lt;helei@tmp.com&gt; 5.1.3-5
 - Bump 5.1.3-4
 </code></pre>
-<pre><code class="lang-console">[root@delta SPECS]# cat openstack-kolla.spec 
-<span class="hljs-meta prompt_">%</span><span class="language-bash">global milestone .0rc1</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{!?upstream_version: %global upstream_version %{version}%{?milestone}}</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">global common_desc \
-Templates and tools from the Kolla project to build OpenStack container images.</span>
+<pre><code class="lang-text">[root@delta SPECS]# cat openstack-kolla.spec 
+%global milestone .0rc1
+%{!?upstream_version: %global upstream_version %{version}%{?milestone}}
+
+%global common_desc \
+Templates and tools from the Kolla project to build OpenStack container images.
 
 Name:       openstack-kolla
 Version:    6.0.0
@@ -3395,11 +3398,11 @@ Summary:    Build OpenStack container images
 License:    ASL 2.0
 URL:        https://pypi.org/project/kolla/
 Source0:    https://tarballs.openstack.org/kolla/kolla-%{upstream_version}.tar.gz
-<span class="hljs-meta prompt_">
-#</span><span class="language-bash">
-<span class="hljs-comment"># patches_base=6.0.0.0rc1</span></span>
-<span class="hljs-meta prompt_">#</span><span class="language-bash">
-</span>
+
+#
+# patches_base=6.0.0.0rc1
+#
+
 BuildArch:  noarch
 BuildRequires:  python2-setuptools
 BuildRequires:  python2-devel
@@ -3417,54 +3420,54 @@ Requires:   python2-oslo-config &gt;= 2:5.1.0
 Requires:   python2-oslo-utils &gt;= 3.33.0
 Requires:   python2-cryptography &gt;= 1.7.2
 Requires:   python2-netaddr
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">description</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{common_desc}</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">prep</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">setup <span class="hljs-attr">-q</span> <span class="hljs-attr">-n</span> kolla-%{upstream_version}</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">build</span>
+
+%description
+%{common_desc}
+
+%prep
+%setup -q -n kolla-%{upstream_version}
+
+%build
 PYTHONPATH=. oslo-config-generator --config-file=etc/oslo-config-generator/kolla-build.conf
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">py2_build</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">install</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">py2_install</span>
+
+%py2_build
+
+%install
+%py2_install
 
 mkdir -p %{buildroot}%{_datadir}/kolla/docker
 cp -vr docker/ %{buildroot}%{_datadir}/kolla
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">setup.cfg required <span class="hljs-keyword">for</span> kolla-build to discover the version</span>
+
+# setup.cfg required for kolla-build to discover the version
 install -p -D -m 644 setup.cfg %{buildroot}%{_datadir}/kolla/setup.cfg
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">remove tests</span>
+
+# remove tests
 rm -fr %{buildroot}%{python2_sitelib}/kolla/tests
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash">remove tools</span>
+
+# remove tools
 rm -fr %{buildroot}%{_datadir}/kolla/tools
 
 install -d -m 755 %{buildroot}%{_sysconfdir}/kolla
 crudini --set %{buildroot}%{_datadir}/kolla/etc_examples/kolla/kolla-build.conf DEFAULT tag %{version}-%{release}
 cp -v %{buildroot}%{_datadir}/kolla/etc_examples/kolla/kolla-build.conf %{buildroot}%{_sysconfdir}/kolla
 rm -fr %{buildroot}%{_datadir}/kolla/etc_examples
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">files</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">doc README.rst</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">doc %{_datadir}/kolla/doc</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">license LICENSE</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{_bindir}/kolla-build</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{python2_sitelib}/kolla*</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{_datadir}/kolla</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{_sysconfdir}/kolla</span>
-<span class="hljs-meta prompt_">
-%</span><span class="language-bash">changelog</span>
+
+%files
+%doc README.rst
+%doc %{_datadir}/kolla/doc
+%license LICENSE
+%{_bindir}/kolla-build
+%{python2_sitelib}/kolla*
+%{_datadir}/kolla
+%{_sysconfdir}/kolla
+
+%changelog
 * Thu Mar 01 2018 RDO &lt;dev@lists.rdoproject.org&gt; 6.0.0-0.1.0rc1
 - Update to 6.0.0.0rc1
 </code></pre>
-<pre><code class="lang-console">[root@delta SPECS]# cat deltaclient.spec 
-<span class="hljs-meta prompt_">%</span><span class="language-bash">define     userpath /etc/deltaclient</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">define     binpath /usr/bin</span>
+<pre><code class="lang-text">[root@delta SPECS]# cat deltaclient.spec 
+%define     userpath /etc/deltaclient
+%define     binpath /usr/bin
 
 Name:         deltaclient    
 Version:        1.0.0    
@@ -3477,35 +3480,35 @@ URL:        http://www.tmp.com
 Source0:    %{name}-%{version}.tar.gz
 
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">description</span>
+
+%description
 deltaclient
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">prep</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">setup <span class="hljs-attr">-c</span></span>
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">install</span>
+%prep
+%setup -c
+
+
+%install
 install  -d $RPM_BUILD_ROOT%{userpath}
 install  -d $RPM_BUILD_ROOT%{binpath}
 
 cp -r %{name}-%{version}/resources/*   $RPM_BUILD_ROOT%{userpath}
 cp  %{name}-%{version}/bin/*   $RPM_BUILD_ROOT%{binpath}
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">files</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">defattr(-,root,root)</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{userpath}</span>
-<span class="hljs-meta prompt_">%</span><span class="language-bash">{binpath}</span>
-<span class="hljs-meta prompt_">
 
-%</span><span class="language-bash">changelog</span>
+%files
+%defattr(-,root,root)
+%{userpath}
+%{binpath}
+
+
+%changelog
 * Tue May 8  2018 hl &lt;helei@tmp.com&gt; -1.0.0
 - init
 </code></pre>
-<pre><code>%define        userpath /usr/share/
+<pre><code class="lang-text">%define        userpath /usr/share/
 
 Name:        tmp
 Version:    1.0.0
@@ -3544,7 +3547,7 @@ rm -rf $RPM_BUILD_DIR/%{name}-%{version}
 
 %changelog
 </code></pre>
-<pre><code>Name:           deltaclient
+<pre><code class="lang-text">Name:           deltaclient
 Version:        1.1.1.0
 Release:        1%{?dist}
 Summary:        deltaclient
@@ -3623,7 +3626,7 @@ chmod -R 777 %{buildroot}/var/log/deltaclient.log
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 应用的 RPM 打包","level":"1.10.5","depth":2,"next":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"previous":{"title":"PyPI 软件包构建与发布","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/rpm_build.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 应用的 RPM 打包","level":"1.10.5","depth":2,"next":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"previous":{"title":"PyPI 软件包构建与发布","level":"1.10.4","depth":2,"path":"notes/linux/build_pypi.md","ref":"notes/linux/build_pypi.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/rpm_build.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3646,8 +3649,8 @@ chmod -R 777 %{buildroot}/var/log/deltaclient.log
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

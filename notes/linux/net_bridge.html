@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,13 +3072,14 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="linux-网桥配置">Linux 网桥配置</h1>
-<p>先用 <code>bridge link</code> 确认哪些接口已经加入网桥。宿主机需要通过网桥联网时，管理地址及默认路由一般配置在桥接口上。操作前保留带外控制台，防止迁移地址时断开连接。</p>
+<p>先用 <code>bridge link</code> 确认哪些接口已经加入网桥。宿主机需要通过网桥联网时，管理地址及默认路由一般配置在桥接口上。操作前保留带外控制台，防止迁移地址时断开连接。命名空间互联见 <a href="netns.html">netns</a>，多网卡绑定见 <a href="nic_bond.html">网卡绑定与链路聚合</a>。</p>
 <h2 id="一centos">一、CentOS</h2>
+<p>适用于 CentOS 7 的 network-scripts；CentOS 8+/RHEL 8+ 建议改用 NetworkManager（nmcli）。</p>
 <h3 id="1安装网桥相关依赖">1、安装网桥相关依赖</h3>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install tunctl bridge-utils
 </code></pre>
 <h3 id="2创建网桥配置文件">2、创建网桥配置文件</h3>
-<pre><code>cat &lt;&lt;EOF &gt; /etc/sysconfig/network-scripts/ifcfg-br0
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; /etc/sysconfig/network-scripts/ifcfg-br0
 TYPE=Bridge
 DEVICE=br0
 ONBOOT=yes
@@ -3087,57 +3088,60 @@ IPADDR=192.168.0.10
 NETMASK=255.255.255.0
 GATEWAY=192.168.0.1
 DNS1=114.114.114.114
-EOF
+EOF</span>
 </code></pre>
 <h3 id="3修改原有网卡配置文件">3、修改原有网卡配置文件</h3>
-<pre><code>cat &lt;&lt;EOF &gt; /etc/sysconfig/network-scripts/ifcfg-eth0
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; /etc/sysconfig/network-scripts/ifcfg-eth0
 TYPE=Ethernet
 DEVICE=eth0
 ONBOOT=yes
-BRIDGE=br0           
-EOF
+BRIDGE=br0
+EOF</span>
 </code></pre>
 <h3 id="4重启网络">4、重启网络</h3>
 <pre><code class="lang-bash">systemctl restart network
 </code></pre>
 <h3 id="5网桥显示">5、网桥显示</h3>
-<pre><code>brctl show
+<pre><code class="lang-bash">brctl show
 </code></pre>
 <h2 id="二ubuntu">二、Ubuntu</h2>
 <h3 id="1安装依赖">1、安装依赖</h3>
 <pre><code class="lang-bash">apt <span class="hljs-attr">-y</span> install tunctl bridge-utils
 </code></pre>
 <h3 id="2配置">2、配置</h3>
-<pre><code>vim /etc/netplan/00-installer-config.yaml
-# This is the network config written by 'subiquity'
-network:
-  ethernets:
-    eno1:
-      dhcp4: no
-      dhcp6: no
-      #      addresses:
-      #      - 192.168.0.241/24
-      #      gateway4: 192.168.0.1
-      #      nameservers:
-      #        addresses:
-      #        - 114.114.114.114
-    eno2:
-      dhcp4: no
-      dhcp6: no
-  version: 2
-  bridges:
-    br0:
-      interfaces: [eno1]
-      addresses: [192.168.0.241/24]
-      gateway4: 192.168.0.1
-      nameservers:
-        addresses: [114.114.114.114]
+<p><code>vim /etc/netplan/00-installer-config.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-comment"># This is the network config written by 'subiquity'</span>
+<span class="hljs-attr">network:</span>
+  <span class="hljs-attr">ethernets:</span>
+    <span class="hljs-attr">eno1:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">dhcp6:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-comment">#      addresses:</span>
+      <span class="hljs-comment">#      - 192.168.0.241/24</span>
+      <span class="hljs-comment">#      gateway4: 192.168.0.1</span>
+      <span class="hljs-comment">#      nameservers:</span>
+      <span class="hljs-comment">#        addresses:</span>
+      <span class="hljs-comment">#        - 114.114.114.114</span>
+    <span class="hljs-attr">eno2:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">dhcp6:</span> <span class="hljs-literal">no</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">bridges:</span>
+    <span class="hljs-attr">br0:</span>
+      <span class="hljs-attr">interfaces:</span> [<span class="hljs-string">eno1</span>]
+      <span class="hljs-attr">addresses:</span> [<span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.241</span><span class="hljs-string">/24</span>]
+      <span class="hljs-attr">routes:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">to:</span> <span class="hljs-string">default</span>
+          <span class="hljs-attr">via:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span>
+      <span class="hljs-attr">nameservers:</span>
+        <span class="hljs-attr">addresses:</span> [<span class="hljs-number">114.114</span><span class="hljs-number">.114</span><span class="hljs-number">.114</span>]
 </code></pre>
+<p>旧版 netplan 用 <code>gateway4: 192.168.0.1</code>，该键已弃用，新版改用上面的 <code>routes</code> 写法。</p>
 <h3 id="3应用">3、应用</h3>
-<pre><code>netplan apply
+<pre><code class="lang-bash">netplan apply
 </code></pre>
 <h3 id="4查看状态">4、查看状态</h3>
-<pre><code>networkctl status br0
+<pre><code class="lang-bash">networkctl status br0
 </code></pre>
 
                                 
@@ -3165,7 +3169,7 @@ network:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 网桥配置","level":"1.11.8","depth":2,"next":{"title":"netns 网络命名空间","level":"1.11.9","depth":2,"path":"notes/linux/netns.md","ref":"notes/linux/netns.md","articles":[]},"previous":{"title":"Linux 网卡与路由配置","level":"1.11.7","depth":2,"path":"notes/linux/linux_network.md","ref":"notes/linux/linux_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/net_bridge.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 网桥配置","level":"1.11.8","depth":2,"next":{"title":"netns 网络命名空间","level":"1.11.9","depth":2,"path":"notes/linux/netns.md","ref":"notes/linux/netns.md","articles":[]},"previous":{"title":"Linux 网卡与路由配置","level":"1.11.7","depth":2,"path":"notes/linux/linux_network.md","ref":"notes/linux/linux_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/net_bridge.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3188,8 +3192,8 @@ network:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

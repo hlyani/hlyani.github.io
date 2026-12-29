@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,14 +3073,17 @@
                                 
                                 <h1 id="gitlabrunner-与-ci">GitLab、Runner 与 CI</h1>
 <p>仓库推送成功但流水线没有启动时，先在 GitLab 的 CI Lint 中校验配置，再检查当前分支是否匹配规则。已创建但一直等待的作业，重点对照 Runner 的状态、标签和受保护分支设置。日常仓库操作见 <a href="../git.html">Git 命令</a>。</p>
+<blockquote>
+<p>文中 <code>gitlab.example.com</code>、<code>registry.example.com</code>、<code>192.0.2.x</code> 为占位地址，替换为实际环境地址。</p>
+</blockquote>
 <p><a href="https://docs.gitlab.com/ee/" target="_blank">https://docs.gitlab.com/ee/</a></p>
 <h2 id="一安装">一、安装</h2>
 <h3 id="1通过docker安装">1、通过docker安装</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> config logs data
 </code></pre>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">--detach</span> \
-  <span class="hljs-attr">--hostname</span> 192.168.0.10 \
-  <span class="hljs-attr">--env</span> GITLAB_OMNIBUS_CONFIG=<span class="hljs-string">"external_url 'http://192.168.0.10:30'; gitlab_rails['lfs_enabled'] = true; gitlab_rails['gitlab_shell_ssh_port'] = 22"</span> \
+  <span class="hljs-attr">--hostname</span> gitlab.example.com \
+  <span class="hljs-attr">--env</span> GITLAB_OMNIBUS_CONFIG=<span class="hljs-string">"external_url 'http://gitlab.example.com:30'; gitlab_rails['lfs_enabled'] = true; gitlab_rails['gitlab_shell_ssh_port'] = 22"</span> \
   <span class="hljs-attr">--publish</span> 16443:443 <span class="hljs-attr">--publish</span> 30:30 <span class="hljs-attr">--publish</span> 1622:22 \
   <span class="hljs-attr">--name</span> gitlab \
   <span class="hljs-attr">--restart</span> always \
@@ -3107,12 +3110,13 @@ docker <span class="hljs-built_in">exec</span> gitlab update-permissions
 </blockquote>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-L</span> <span class="hljs-attr">--output</span> /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64
 </code></pre>
-<pre><code>gitlab-runner register
+<p>注册交互示例（token 从 GitLab 管理界面获取）：</p>
+<pre><code class="lang-text">gitlab-runner register
               
 Enter the GitLab instance URL (for example, https://gitlab.com/):
-http://192.168.0.10:30/
+http://gitlab.example.com:30/
 Enter the registration token: (从gitlab管理界面获取token)
-GR1348951A12mTBjNFzr9FXcH8sR1
+&lt;REGISTRATION_TOKEN&gt;
 Enter a description for the runner:
 [runner]: vm
 Enter tags for the runner (comma-separated):
@@ -3123,30 +3127,31 @@ shell
 Runner registered successfully. Feel free to start it, but if it's running already the config should be automatically reloaded!
 Configuration (with the authentication token) was saved in "/etc/gitlab-runner/config.toml" 
 </code></pre>
-<pre><code>cat /etc/gitlab-runner/config.toml
+<p>下面的 config.toml 以 ssh executor 为例（注册时选 shell 则没有 [runners.ssh] 段）：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/gitlab-runner/config.toml
+</code></pre>
+<pre><code class="lang-toml"><span class="hljs-attr">concurrent</span> = <span class="hljs-number">1</span>
+<span class="hljs-attr">check_interval</span> = <span class="hljs-number">0</span>
+<span class="hljs-attr">shutdown_timeout</span> = <span class="hljs-number">0</span>
 
-concurrent = 1
-check_interval = 0
-shutdown_timeout = 0
+<span class="hljs-section">[session_server]</span>
+  <span class="hljs-attr">session_timeout</span> = <span class="hljs-number">1800</span>
 
-[session_server]
-  session_timeout = 1800
-
-[[runners]]
-  name = "vm22"
-  url = "http://192.168.0.10:30/"
-  id = 4
-  token = "asdsad"
-  token_obtained_at = 2023-12-15T03:23:09Z
-  token_expires_at = 0001-01-01T00:00:00Z
-  executor = "ssh"
-  [runners.cache]
-    MaxUploadedArchiveSize = 0
-  [runners.ssh]
-    user = "root"
-    password = "123"
-    host = "192.168.0.20"
-    port = "22"
+<span class="hljs-section">[[runners]]</span>
+  <span class="hljs-attr">name</span> = <span class="hljs-string">"vm22"</span>
+  <span class="hljs-attr">url</span> = <span class="hljs-string">"http://gitlab.example.com:30/"</span>
+  <span class="hljs-attr">id</span> = <span class="hljs-number">4</span>
+  <span class="hljs-attr">token</span> = <span class="hljs-string">"&lt;RUNNER_TOKEN&gt;"</span>
+  <span class="hljs-attr">token_obtained_at</span> = <span class="hljs-number">2023</span>-<span class="hljs-number">12</span>-<span class="hljs-number">15</span>T03:<span class="hljs-number">23</span>:<span class="hljs-number">09</span>Z
+  <span class="hljs-attr">token_expires_at</span> = <span class="hljs-number">0001</span>-<span class="hljs-number">01</span>-<span class="hljs-number">01</span>T00:<span class="hljs-number">00</span>:<span class="hljs-number">00</span>Z
+  <span class="hljs-attr">executor</span> = <span class="hljs-string">"ssh"</span>
+  <span class="hljs-section">[runners.cache]</span>
+    <span class="hljs-attr">MaxUploadedArchiveSize</span> = <span class="hljs-number">0</span>
+  <span class="hljs-section">[runners.ssh]</span>
+    <span class="hljs-attr">user</span> = <span class="hljs-string">"root"</span>
+    <span class="hljs-attr">password</span> = <span class="hljs-string">"&lt;密码&gt;"</span>
+    <span class="hljs-attr">host</span> = <span class="hljs-string">"192.0.2.20"</span>
+    <span class="hljs-attr">port</span> = <span class="hljs-string">"22"</span>
 </code></pre>
 <h3 id="2runner-依赖安装">2、runner 依赖安装</h3>
 <blockquote>
@@ -3166,81 +3171,81 @@ shutdown_timeout = 0
 <p>gitlab 管理界面   CI/CD -&gt; Runners -&gt; 编辑（铅笔图标） -&gt; Run untagged jobs （勾选）</p>
 </blockquote>
 <h2 id="三编写-gitlab-ciyml">三、编写 .gitlab-ci.yml</h2>
-<pre><code>stages:
-  - build
-  - upload
-  - release
+<pre><code class="lang-yaml"><span class="hljs-attr">stages:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">build</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">upload</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-string">release</span>
 
-variables:
-  PACKAGE_VERSION: ${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}
-  REGISTRY: "192.168.0.10:3000"
-  AMD64_TAR: "aaa-amd64.tar.gz"
-  ARM64_TAR: "aaa-arm64.tar.gz"
-  INSTALL: "install.sh"
-  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/Release/${PACKAGE_VERSION}"
+<span class="hljs-attr">variables:</span>
+  <span class="hljs-attr">PACKAGE_VERSION:</span> <span class="hljs-string">${CI_COMMIT_BRANCH}-${CI_COMMIT_SHORT_SHA}</span>
+  <span class="hljs-attr">REGISTRY:</span> <span class="hljs-string">"registry.example.com:3000"</span>
+  <span class="hljs-attr">AMD64_TAR:</span> <span class="hljs-string">"aaa-amd64.tar.gz"</span>
+  <span class="hljs-attr">ARM64_TAR:</span> <span class="hljs-string">"aaa-arm64.tar.gz"</span>
+  <span class="hljs-attr">INSTALL:</span> <span class="hljs-string">"install.sh"</span>
+  <span class="hljs-attr">PACKAGE_REGISTRY_URL:</span> <span class="hljs-string">"${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/Release/${PACKAGE_VERSION}"</span>
 
-build-job:
-  image: ${REGISTRY}/cicd/build-base:v1.0.1
-  stage: build
-  except: 
-    - tags
-  # rules:
-  #   - if: $CI_COMMIT_TAG # Do not run this job when a tag is created manually
-  #     when: never
-  #   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # Run this job when commits are pushed or merged to the default branch
-  script:
-    - echo "running build-job for ${PACKAGE_VERSION}"
-    - make
-  artifacts:
-    untracked: false
-    when: on_success
-    expire_in: 30 days
-    paths:
-      - bin/${AMD64_TAR}
-      - bin/${ARM64_TAR}
-      - bin/${INSTALL}
+<span class="hljs-attr">build-job:</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">${REGISTRY}/cicd/build-base:v1.0.1</span>
+  <span class="hljs-attr">stage:</span> <span class="hljs-string">build</span>
+  <span class="hljs-attr">except:</span> 
+    <span class="hljs-bullet">-</span> <span class="hljs-string">tags</span>
+  <span class="hljs-comment"># rules:</span>
+  <span class="hljs-comment">#   - if: $CI_COMMIT_TAG # Do not run this job when a tag is created manually</span>
+  <span class="hljs-comment">#     when: never</span>
+  <span class="hljs-comment">#   - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH # Run this job when commits are pushed or merged to the default branch</span>
+  <span class="hljs-attr">script:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">"running build-job for ${PACKAGE_VERSION}"</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">make</span>
+  <span class="hljs-attr">artifacts:</span>
+    <span class="hljs-attr">untracked:</span> <span class="hljs-literal">false</span>
+    <span class="hljs-attr">when:</span> <span class="hljs-string">on_success</span>
+    <span class="hljs-attr">expire_in:</span> <span class="hljs-number">30</span> <span class="hljs-string">days</span>
+    <span class="hljs-attr">paths:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">bin/${AMD64_TAR}</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">bin/${ARM64_TAR}</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">bin/${INSTALL}</span>
 
-upload-job:
-  stage: upload
-  image: ${REGISTRY}/cicd/curl:latest
-  needs:
-    - job: build-job
-      artifacts: true
-  script:
-    - echo "running upload-job for ${PACKAGE_VERSION}"
-    - |
+<span class="hljs-attr">upload-job:</span>
+  <span class="hljs-attr">stage:</span> <span class="hljs-string">upload</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">${REGISTRY}/cicd/curl:latest</span>
+  <span class="hljs-attr">needs:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">job:</span> <span class="hljs-string">build-job</span>
+      <span class="hljs-attr">artifacts:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">script:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">"running upload-job for ${PACKAGE_VERSION}"</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">|
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file bin/${AMD64_TAR} "${PACKAGE_REGISTRY_URL}/${AMD64_TAR}"
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file bin/${ARM64_TAR} "${PACKAGE_REGISTRY_URL}/${ARM64_TAR}"
       curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file bin/install.sh "${PACKAGE_REGISTRY_URL}/${INSTALL}"
-    - echo ${PACKAGE_REGISTRY_URL}/${AMD64_TAR}
-    - echo ${PACKAGE_REGISTRY_URL}/${ARM64_TAR}
-    - echo ${PACKAGE_REGISTRY_URL}/${INSTALL}
+</span>    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">${PACKAGE_REGISTRY_URL}/${AMD64_TAR}</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">${PACKAGE_REGISTRY_URL}/${ARM64_TAR}</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">${PACKAGE_REGISTRY_URL}/${INSTALL}</span>
 
-release-job:
-  stage: release
-  image: ${REGISTRY}/cicd/release-cli:latest
-  needs:
-    - job: upload-job
-  script:
-    - echo "running release-job for ${PACKAGE_VERSION}"
-  release:
-    name: ${PACKAGE_VERSION}
-    tag_name: ${PACKAGE_VERSION}
-    description:  ${PACKAGE_VERSION}
-    assets:
-      links:
-        - name: ${AMD64_TAR}
-          url: "${PACKAGE_REGISTRY_URL}/${AMD64_TAR}"
-          filepath: "/${AMD64_TAR}"
-          link_type: package
-        - name: ${ARM64_TAR}
-          url: "${PACKAGE_REGISTRY_URL}/${ARM64_TAR}"
-          filepath: "/${ARM64_TAR}"
-          link_type: package
-        - name: ${INSTALL}
-          url: "${PACKAGE_REGISTRY_URL}/${INSTALL}"
-          filepath: "/${INSTALL}"
-          link_type: package
+<span class="hljs-attr">release-job:</span>
+  <span class="hljs-attr">stage:</span> <span class="hljs-string">release</span>
+  <span class="hljs-attr">image:</span> <span class="hljs-string">${REGISTRY}/cicd/release-cli:latest</span>
+  <span class="hljs-attr">needs:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">job:</span> <span class="hljs-string">upload-job</span>
+  <span class="hljs-attr">script:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">echo</span> <span class="hljs-string">"running release-job for ${PACKAGE_VERSION}"</span>
+  <span class="hljs-attr">release:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">${PACKAGE_VERSION}</span>
+    <span class="hljs-attr">tag_name:</span> <span class="hljs-string">${PACKAGE_VERSION}</span>
+    <span class="hljs-attr">description:</span>  <span class="hljs-string">${PACKAGE_VERSION}</span>
+    <span class="hljs-attr">assets:</span>
+      <span class="hljs-attr">links:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">${AMD64_TAR}</span>
+          <span class="hljs-attr">url:</span> <span class="hljs-string">"${PACKAGE_REGISTRY_URL}/${AMD64_TAR}"</span>
+          <span class="hljs-attr">filepath:</span> <span class="hljs-string">"/${AMD64_TAR}"</span>
+          <span class="hljs-attr">link_type:</span> <span class="hljs-string">package</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">${ARM64_TAR}</span>
+          <span class="hljs-attr">url:</span> <span class="hljs-string">"${PACKAGE_REGISTRY_URL}/${ARM64_TAR}"</span>
+          <span class="hljs-attr">filepath:</span> <span class="hljs-string">"/${ARM64_TAR}"</span>
+          <span class="hljs-attr">link_type:</span> <span class="hljs-string">package</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">${INSTALL}</span>
+          <span class="hljs-attr">url:</span> <span class="hljs-string">"${PACKAGE_REGISTRY_URL}/${INSTALL}"</span>
+          <span class="hljs-attr">filepath:</span> <span class="hljs-string">"/${INSTALL}"</span>
+          <span class="hljs-attr">link_type:</span> <span class="hljs-string">package</span>
 </code></pre>
 <h2 id="四按-id-清理-gitlab-流水线">四、按 ID 清理 GitLab 流水线</h2>
 <p>删除流水线会同时移除关联的作业、日志和产物。先在项目页核对 ID 并保存需要的产物。下面的脚本默认只查看目标流水线，只有显式确认同一个 ID 才会删除。通过受保护的环境变量注入 <code>GITLAB_TOKEN</code>，不要将令牌写进文件或终端历史。</p>
@@ -3264,7 +3269,7 @@ request | jq <span class="hljs-string">'{id, ref, status, web_url}'</span>
 <p><a href="https://docs.gitlab.com/api/pipelines/" target="_blank">GitLab Pipelines API</a></p>
 <h2 id="五faq">五、FAQ</h2>
 <h3 id="1-no-newline-at-end-of-file">1、”\ No newline at end of file“</h3>
-<pre><code>vim
+<pre><code class="lang-text">vim
 
 :set binary noeol
 </code></pre>
@@ -3280,7 +3285,7 @@ request | jq <span class="hljs-string">'{id, ref, status, web_url}'</span>
 
             
                 
-                <a href="../skills.html" class="navigation navigation-prev " aria-label="Previous page: skills">
+                <a href="../skills.html" class="navigation navigation-prev " aria-label="Previous page: 桌面系统与办公技巧">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3294,7 +3299,7 @@ request | jq <span class="hljs-string">'{id, ref, status, web_url}'</span>
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"next":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"path":"notes/other/svn.md","ref":"notes/other/svn.md","articles":[]},"previous":{"title":"skills","level":"1.6","depth":1,"path":"notes/skills.md","ref":"notes/skills.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/gitlab.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"next":{"title":"SVN 仓库与客户端配置","level":"1.7.2","depth":2,"path":"notes/other/svn.md","ref":"notes/other/svn.md","articles":[]},"previous":{"title":"桌面系统与办公技巧","level":"1.6","depth":1,"path":"notes/skills.md","ref":"notes/skills.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/gitlab.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3317,8 +3322,8 @@ request | jq <span class="hljs-string">'{id, ref, status, web_url}'</span>
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

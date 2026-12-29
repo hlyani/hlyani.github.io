@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3078,78 +3078,81 @@
 <p>x86_64_aarch64</p>
 </blockquote>
 <p>Dockerfile</p>
-<pre><code>From ubuntu:22.04
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> ubuntu:<span class="hljs-number">22.04</span>
 
-ARG http_proxy=http://192.168.0.55:1080
-ARG https_proxy=$http_proxy
-ARG no_proxy=$no_proxy
-ENV http_proxy=$http_proxy
-ENV https_proxy=$https_proxy
-ENV no_proxy=$no_proxy
+<span class="hljs-keyword">ARG</span> http_proxy=http://<span class="hljs-number">192.0</span>.<span class="hljs-number">2.55</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> https_proxy=$http_proxy
+<span class="hljs-keyword">ARG</span> no_proxy=$no_proxy
+<span class="hljs-keyword">ENV</span> http_proxy=$http_proxy
+<span class="hljs-keyword">ENV</span> https_proxy=$https_proxy
+<span class="hljs-keyword">ENV</span> no_proxy=$no_proxy
 
-ENV PATH=$PATH:/opt/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu/bin
-ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu/lib
+<span class="hljs-keyword">ENV</span> PATH=$PATH:/opt/gcc-linaro-<span class="hljs-number">7.5</span>.<span class="hljs-number">0</span>-<span class="hljs-number">2019.12</span>-x86_64_aarch64-linux-gnu/bin
+<span class="hljs-keyword">ENV</span> LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/gcc-linaro-<span class="hljs-number">7.5</span>.<span class="hljs-number">0</span>-<span class="hljs-number">2019.12</span>-x86_64_aarch64-linux-gnu/lib
 
-WORKDIR /opt
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /opt</span>
 
-RUN sed -i s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list &amp;&amp; \
+<span class="hljs-keyword">RUN</span><span class="language-bash"> sed <span class="hljs-attr">-i</span> s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list &amp;&amp; \
     apt update &amp;&amp; \
-    DEBIAN_FRONTEND=noninteractive apt install --no-install-recommends --no-install-suggests -y dracut git make libncurses-dev libelf-dev bison flex libssl-dev bc u-boot-tools vim wget xz-utils &amp;&amp; \
-    rm -rf /var/lib/apt/lists/* &amp;&amp; \
-    ln -s /usr/bin/python3 /usr/bin/python &amp;&amp; \
-    wget --no-check-certificate https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz &amp;&amp; \
-    tar -xf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz &amp;&amp; \
-    rm -rf gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz &amp;&amp; \
-    alias make='make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-'
+    DEBIAN_FRONTEND=noninteractive apt install <span class="hljs-attr">--no-install-recommends</span> <span class="hljs-attr">--no-install-suggests</span> <span class="hljs-attr">-y</span> dracut git make libncurses-dev libelf-dev bison flex libssl-dev bc u-boot-tools vim wget xz-utils &amp;&amp; \
+    <span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /var/lib/apt/lists/* &amp;&amp; \
+    <span class="hljs-built_in">ln</span> <span class="hljs-attr">-s</span> /usr/bin/python3 /usr/bin/python &amp;&amp; \
+    wget <span class="hljs-attr">--no-check-certificate</span> https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz &amp;&amp; \
+    tar <span class="hljs-attr">-xf</span> gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz &amp;&amp; \
+    <span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz</span>
 </code></pre>
+<blockquote>
+<p>RUN 中的 alias 不会保留到后续命令或交互 shell，编译时显式传 <code>ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-</code>（见第二节）。<code>192.0.2.x</code> 为文档保留示例地址，替换为实际代理。</p>
+</blockquote>
 <pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> gcc-linaro-7.5.0:1.0.0 .
 </code></pre>
 <h2 id="二容器内编译内核">二、容器内编译内核</h2>
 <h3 id="1直接编译">1、直接编译</h3>
-<pre><code>docker run -it --rm --privileged -v $PWD/../:/kernel -w /kernel /gcc-linaro-7.5.0:1.0.0 /bin/sh -c "sh &lt;&lt; EOF
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> <span class="hljs-attr">--privileged</span> <span class="hljs-attr">-v</span> <span class="hljs-variable">$PWD</span>/../:/kernel <span class="hljs-attr">-w</span> /kernel gcc-linaro-7.5.0:1.0.0 /bin/sh <span class="hljs-attr">-c</span> <span class="hljs-string">"sh &lt;&lt; EOF
 make config
 make oldconfig
 make
-EOF"
+EOF"</span>
 </code></pre>
 <h3 id="2编译bootimg">2、编译boot.img</h3>
 <pre><code class="lang-bash">make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- rockchip_linux_defconfig
-<span class="hljs-built_in">cp</span> <span class="hljs-built_in">arch</span>/arm64/configs/rockchip_linux_defconfig .config
-make menuconfig
+<span class="hljs-comment"># defconfig 已生成 .config，不要再拷贝原始 defconfig 覆盖它</span>
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- menuconfig
 make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- rk3399-firefly-linux.img <span class="hljs-attr">-j</span> $(<span class="hljs-built_in">nproc</span>)
 <span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ../out/
 <span class="hljs-built_in">cp</span> boot.img ../out/
 </code></pre>
 <h3 id="3检查内核是否支持容器相关功能">3、检查内核是否支持容器相关功能</h3>
-<pre><code>wget https://raw.githubusercontent.com/moby/moby/master/contrib/check-config.sh
-chmod +x check-config.sh
+<pre><code class="lang-bash">wget https://raw.githubusercontent.com/moby/moby/master/contrib/check-config.sh
+<span class="hljs-built_in">chmod</span> +x check-config.sh
 ./check-config.sh .config
 </code></pre>
 <h2 id="三安装依赖">三、安装依赖</h2>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> make ncurses-devel elfutils-libelf-devel bison flex openssl-devel bc gcc-c++ gcc
 </code></pre>
 <h3 id="1gcc-源码编译">1、gcc 源码编译</h3>
-<pre><code>wget https://mirrors.ustc.edu.cn/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.gz
+<pre><code class="lang-bash">wget https://mirrors.ustc.edu.cn/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.gz
 
-mkdir -p /usr/local/gcc
-tar -xvf /hl/gcc-7.3.0.tar.gz -C /usr/local/gcc/
-cd /usr/local/gcc/gcc-7.3.0/
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /usr/local/gcc
+tar <span class="hljs-attr">-xvf</span> gcc-7.3.0.tar.gz <span class="hljs-attr">-C</span> /usr/local/gcc/
+<span class="hljs-built_in">cd</span> /usr/local/gcc/gcc-7.3.0/
 ./contrib/download_prerequisites 
-HTTPS_PROXY=192.168.0.103:1080 ./contrib/download_prerequisites 
-mkdir gcc-build-7.3.0
-cd gcc-build-7.3.0/
-yum install -y gmp-devel mpfr-devel libmpc-devel
-../configure --enable-languages=c,c++ --disable-multilib
-make -j8
-make install -j8
+<span class="hljs-comment"># 需要代理时（示例地址替换为实际代理）：</span>
+HTTPS_PROXY=http://192.0.2.103:1080 ./contrib/download_prerequisites
+<span class="hljs-built_in">mkdir</span> gcc-build-7.3.0
+<span class="hljs-built_in">cd</span> gcc-build-7.3.0/
+yum install <span class="hljs-attr">-y</span> gmp-devel mpfr-devel libmpc-devel
+../configure <span class="hljs-attr">--enable-languages</span>=c,c++ <span class="hljs-attr">--disable-multilib</span>
+make <span class="hljs-attr">-j8</span>
+make install <span class="hljs-attr">-j8</span>
 
-rpm -q gcc
-rpm -q gcc-c++
-rpm -e gcc-4.8.5-28.el7_5.1.aarch64
-rpm -e gcc-c++-4.8.5-28.el7_5.1.aarch64
+rpm <span class="hljs-attr">-q</span> gcc
+rpm <span class="hljs-attr">-q</span> gcc-c++
+rpm <span class="hljs-attr">-e</span> gcc-4.8.5-28.el7_5.1.aarch64
+rpm <span class="hljs-attr">-e</span> gcc-c++-4.8.5-28.el7_5.1.aarch64
 </code></pre>
 <h3 id="2下载源码">2、下载源码</h3>
-<pre><code>yumdownloader --source kernel
+<pre><code class="lang-bash">yumdownloader <span class="hljs-attr">--source</span> kernel
 </code></pre>
 <pre><code class="lang-bash">apt install linux-source-4.18.0
 <span class="hljs-built_in">cd</span> /usr/src/linux-source-4.18.0
@@ -3183,9 +3186,10 @@ make install <span class="hljs-attr">-j8</span>
 <span class="hljs-comment">#update-initramfs -c -k 5.4.50</span>
 <span class="hljs-comment">#update-grub</span>
 </code></pre>
-<pre><code>vim /boot/efi/EFI/centos/grub.cfg
-
-menuentry 'DeltaLinux LFS 3.19.37 (aarch64)' --class centos --class gnu-linux --class gnu --class os --unrestricted  {
+<p>手动改 grub.cfg 会被 grub2-mkconfig 覆盖，自定义条目建议写入 /etc/grub.d/40_custom 后重新生成：</p>
+<pre><code class="lang-bash">vim /boot/efi/EFI/centos/grub.cfg
+</code></pre>
+<pre><code class="lang-text">menuentry 'DeltaLinux LFS 3.19.37 (aarch64)' --class centos --class gnu-linux --class gnu --class os --unrestricted  {
         load_video
         set gfxpayload=keep
         insmod gzio
@@ -3201,15 +3205,15 @@ menuentry 'DeltaLinux LFS 3.19.37 (aarch64)' --class centos --class gnu-linux --
         initrd /initramfs-4.19.37.img
 }
 </code></pre>
-<pre><code>update-ca-trust force-enable
+<pre><code class="lang-bash">update-ca-trust force-enable
 update-ca-trust extract
-openssl s_client -showcerts -connect github.com:443 &lt;/dev/null 2&gt;/dev/null|openssl x509 -outform PEM &gt;mycertfile.pem
-cp mycertfile.pem /etc/pki/ca-trust/source/anchors/
+openssl s_client <span class="hljs-attr">-showcerts</span> <span class="hljs-attr">-connect</span> github.com:443 &lt;/dev/null 2&gt;/dev/null|openssl x509 <span class="hljs-attr">-outform</span> PEM &gt;mycertfile.pem
+<span class="hljs-built_in">cp</span> mycertfile.pem /etc/pki/ca-trust/source/anchors/
 update-ca-trust extract
 </code></pre>
-<pre><code>objdump -tT libatlasutil.so
+<pre><code class="lang-bash">objdump <span class="hljs-attr">-tT</span> libatlasutil.so
 </code></pre>
-<pre><code>make config 基于文本模式的交互配置
+<pre><code class="lang-text">make config 基于文本模式的交互配置
 make menuconfig 基于文本模式的菜单模式
 make oldconfig
 make defconfig
@@ -3218,7 +3222,7 @@ make clean
 make distclean
 </code></pre>
 <h2 id="五内核操作">五、内核操作</h2>
-<pre><code>lsmod
+<pre><code class="lang-bash">lsmod
 
 modprobe vxlan
 
@@ -3227,27 +3231,26 @@ insmod ./kernel/drivers/net/vxlan.ko
 modinfo ./kernel/drivers/net/vxlan.ko
 </code></pre>
 <h2 id="六内核镜像操作">六、内核镜像操作</h2>
-<pre><code>mv initramfs-4.19.37-rt19.img.arm64 initramfs-4.19.37-rt19.img.arm64.gz
-gzip -d initramfs-4.19.37-rt19.img.arm64.gz
-cpio -id &lt; initramfs-4.19.37-rt19.img.arm64
+<pre><code class="lang-bash"><span class="hljs-built_in">mv</span> initramfs-4.19.37-rt19.img.arm64 initramfs-4.19.37-rt19.img.arm64.gz
+gzip <span class="hljs-attr">-d</span> initramfs-4.19.37-rt19.img.arm64.gz
+cpio <span class="hljs-attr">-id</span> &lt; initramfs-4.19.37-rt19.img.arm64
 
-xz -dc initrd.img |cpio -id
-kubernetes
-find . |cpio -c -o |xz -9 --format=lzma &gt; initrd.img
+xz <span class="hljs-attr">-dc</span> initrd.img |cpio <span class="hljs-attr">-id</span>
+find . |cpio <span class="hljs-attr">-c</span> <span class="hljs-attr">-o</span> |xz <span class="hljs-attr">-9</span> <span class="hljs-attr">--format</span>=lzma &gt; initrd.img
 
-mksquashfs /mnt /root/install.img –all-root -noF
+mksquashfs /mnt /root/install.img <span class="hljs-attr">-all-root</span> <span class="hljs-attr">-noF</span>
 unsquashfs squashfs.img
 </code></pre>
 <h2 id="七faq">七、FAQ</h2>
 <blockquote>
 <p>chromium</p>
 </blockquote>
-<pre><code>Kernel Features -&gt; Page size -&gt; 4KB
+<pre><code class="lang-text">Kernel Features -&gt; Page size -&gt; 4KB
 </code></pre>
 <blockquote>
 <p>atlas</p>
 </blockquote>
-<pre><code>VDEV
+<pre><code class="lang-text">VDEV
 ARM64_VA_BITS_48 
 
 &gt; CONFIG_ARM64_PAGE_SHIFT=16
@@ -3293,7 +3296,7 @@ vim arch/arm64/Kconfig
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 内核编译与交叉编译","level":"1.9.5","depth":2,"next":{"title":"U-Boot 环境变量与启动命令","level":"1.9.6","depth":2,"path":"notes/linux/uboot.md","ref":"notes/linux/uboot.md","articles":[]},"previous":{"title":"Alpine 容器镜像","level":"1.9.4","depth":2,"path":"notes/linux/alpine.md","ref":"notes/linux/alpine.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/kernel_make.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 内核编译与交叉编译","level":"1.9.5","depth":2,"next":{"title":"U-Boot 环境变量与启动命令","level":"1.9.6","depth":2,"path":"notes/linux/uboot.md","ref":"notes/linux/uboot.md","articles":[]},"previous":{"title":"Alpine 容器镜像","level":"1.9.4","depth":2,"path":"notes/linux/alpine.md","ref":"notes/linux/alpine.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/kernel_make.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3316,8 +3319,8 @@ vim arch/arm64/Kconfig
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

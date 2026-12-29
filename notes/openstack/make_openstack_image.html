@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3093,17 +3093,18 @@
 </ul>
 <p><a href="https://cloudbase-init.readthedocs.io/en/latest/" target="_blank">Cloudbase-Init 文档</a></p>
 <h3 id="2封装系统sysprep">2、封装系统sysprep</h3>
-<pre><code>C:\Windows\System32\Sysprep
+<p>在该目录运行 <code>sysprep.exe</code>，选择“进入系统全新体验(OOBE)”并勾选“通用”，完成后关机再捕获镜像。</p>
+<pre><code class="lang-text">C:\Windows\System32\Sysprep
 </code></pre>
-<h3 id="3-压缩镜像的稀疏文件">3、# 压缩镜像的稀疏文件。</h3>
-<pre><code>bsdtar -zcvf win10.qcow2.tar.gz win10.qcow2
+<h3 id="3压缩镜像的稀疏文件">3、压缩镜像的稀疏文件</h3>
+<pre><code class="lang-bash">bsdtar <span class="hljs-attr">-zcvf</span> win10.qcow2.tar.gz win10.qcow2
 </code></pre>
-<h3 id="4-解压镜像">4、# 解压镜像。</h3>
+<h3 id="4解压镜像">4、解压镜像</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-xvSf</span> win10.qcow2.tar.gz
 </code></pre>
 <h3 id="5压缩镜像">5、压缩镜像</h3>
-<pre><code>qemu-img convert -c -O qcow2 source.qcow2 shrunk.qcow2
-virt-sparsify /path/to/source.qcow2 --compress /path/to/output.qcow2
+<pre><code class="lang-bash">qemu-img convert <span class="hljs-attr">-c</span> <span class="hljs-attr">-O</span> qcow2 source.qcow2 shrunk.qcow2
+virt-sparsify /path/to/source.qcow2 <span class="hljs-attr">--compress</span> /path/to/output.qcow2
 </code></pre>
 <h3 id="6转换镜像格式为raw">6、转换镜像格式为raw。</h3>
 <pre><code class="lang-bash">qemu-img convert  <span class="hljs-attr">-O</span> raw win10.qcow2 win10.raw
@@ -3154,7 +3155,7 @@ python3 <span class="hljs-attr">-m</span> venv venv3
 <p>build-ubuntu.sh</p>
 </blockquote>
 <pre><code class="lang-bash"><span class="hljs-meta">#!/usr/bin/env bash</span>
-  
+
 <span class="hljs-built_in">set</span> <span class="hljs-attr">-eux</span>
 
 <span class="hljs-built_in">echo</span> <span class="hljs-string">"deb http://mirrors.aliyun.com/ubuntu/ DIB_RELEASE main restricted universe multiverse
@@ -3183,7 +3184,7 @@ sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/DIB_RELEASE/<
 <span class="hljs-built_in">export</span> DIB_CLOUD_INIT_DATASOURCES=<span class="hljs-string">"ConfigDrive, OpenStack"</span> <span class="hljs-comment"># cloud-init datasource is ConfigDrive, OpenStack</span>
 <span class="hljs-comment">#export DIB_CLOUD_INIT_ALLOW_SSH_PWAUTH="yes"</span>
 <span class="hljs-built_in">export</span> DIB_DEV_USER_USERNAME=<span class="hljs-string">"ubuntu"</span>
-<span class="hljs-built_in">export</span> DIB_DEV_USER_PASSWORD=<span class="hljs-string">"qwe"</span>
+<span class="hljs-built_in">export</span> DIB_DEV_USER_PASSWORD=<span class="hljs-string">"&lt;口令&gt;"</span>
 <span class="hljs-built_in">export</span> DIB_DEV_USER_PWDLESS_SUDO=<span class="hljs-string">"yes"</span>
 <span class="hljs-built_in">export</span> DIB_DEV_USER_SHELL=<span class="hljs-string">"/bin/bash"</span>
 
@@ -3193,12 +3194,11 @@ DATE=$(<span class="hljs-built_in">date</span> +%Y%m%d)
 
 disk-image-create <span class="hljs-attr">-x</span> ubuntu vm apt-sources cloud-init-datasources cloud-init selinux-permissive devuser <span class="hljs-attr">-o</span> ubuntu-server-<span class="hljs-variable">${DIB_RELEASE}</span>-x86_64-<span class="hljs-variable">${DATE}</span>.raw <span class="hljs-attr">-t</span> raw <span class="hljs-attr">--checksum</span> <span class="hljs-attr">-x</span> <span class="hljs-attr">--logfile</span> /tmp/image.log
 
-virt-sysprep <span class="hljs-attr">--root-password</span> password:qwe <span class="hljs-attr">-a</span> ubuntu-server-<span class="hljs-variable">${DIB_RELEASE}</span>-x86_64-<span class="hljs-variable">${DATE}</span>.raw
+virt-sysprep <span class="hljs-attr">--root-password</span> password:&lt;口令&gt; <span class="hljs-attr">-a</span> ubuntu-server-<span class="hljs-variable">${DIB_RELEASE}</span>-x86_64-<span class="hljs-variable">${DATE}</span>.raw
 
 <span class="hljs-comment"># openstack image create --disk-format qcow2 --container-format bare --public --property os_type=linux --file cirros-0.5.2-x86_64-disk.img cirros</span>
 
-<span class="hljs-comment"># glance image-create --visibility public --property os_type=linux--file build-ubuntu-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name ubuntu-server-7.5-x8</span>
-6_64-20180920 <span class="hljs-attr">--progress</span>   
+<span class="hljs-comment"># glance image-create --visibility public --property os_type=linux --file build-ubuntu-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name ubuntu-server-7.5-x86_64-20180920 --progress</span>
 </code></pre>
 <pre><code class="lang-bash">bash build-ubuntu.sh
 </code></pre>
@@ -3208,8 +3208,8 @@ virt-sysprep <span class="hljs-attr">--root-password</span> password:qwe <span c
 <p>如：CentOS-7-x86_64-GenericCloud-1808.qcow2</p>
 </blockquote>
 <p><a href="https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-1808.qcow2.xz" target="_blank">centos-7-1808</a></p>
-<pre><code>wget https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
-xz -d CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
+<pre><code class="lang-bash">wget https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
+xz <span class="hljs-attr">-d</span> CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
 </code></pre>
 <blockquote>
 <p>build-centos.sh</p>
@@ -3220,12 +3220,12 @@ xz -d CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
 
 <span class="hljs-comment">#export ELEMENTS_PATH=tripleo-image-elements/elements:heat-agents:appcenter-config/elements</span>
 <span class="hljs-comment">#export DIB_RELEASE=xenial</span>
-<span class="hljs-built_in">export</span> DIB_LOCAL_IMAGE=<span class="hljs-string">"CentOS-7-x86_64-GenericCloud-1808.qcow2"</span> 
+<span class="hljs-built_in">export</span> DIB_LOCAL_IMAGE=<span class="hljs-string">"CentOS-7-x86_64-GenericCloud-1808.qcow2"</span>
 <span class="hljs-built_in">export</span> DIB_CLOUD_INIT_DATASOURCES=<span class="hljs-string">"OpenStack"</span>  <span class="hljs-comment"># <span class="hljs-doctag">FIXME:</span> we have not use config drive?</span>
 <span class="hljs-built_in">export</span> DIB_DISTRIBUTION_MIRROR=http://mirrors.163.com/centos
 <span class="hljs-comment">#export DIB_CLOUD_INIT_ALLOW_SSH_PWAUTH="yes"</span>
 <span class="hljs-comment">#export DIB_DEV_USER_USERNAME="centos"</span>
-<span class="hljs-comment">#export DIB_DEV_USER_PASSWORD="123456"  # <span class="hljs-doctag">FIXME:</span> weak password</span>
+<span class="hljs-comment">#export DIB_DEV_USER_PASSWORD="&lt;口令&gt;"</span>
 <span class="hljs-comment">#export DIB_DEV_USER_PWDLESS_SUDO="yes"</span>
 <span class="hljs-comment">#export DIB_DEV_USER_SHELL="/bin/bash"</span>
 
@@ -3233,161 +3233,166 @@ xz -d CentOS-7-x86_64-GenericCloud-1808.qcow2.xz
 
 disk-image-create <span class="hljs-attr">-x</span> centos7 vm cloud-init-datasources cloud-init selinux-permissive <span class="hljs-attr">-o</span> centos-server-7.5-x86_64-$(<span class="hljs-built_in">date</span> +%Y%m%d).raw <span class="hljs-attr">-t</span> raw <span class="hljs-attr">--checksum</span> <span class="hljs-attr">-x</span> <span class="hljs-attr">--logfile</span> /tmp/image.log
 
-<span class="hljs-comment">#glance image-create --visibility public --property os_type=linux--file build-centos-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name centos-server-7.5-x86_64-20180920 --progress</span>
+<span class="hljs-comment">#glance image-create --visibility public --property os_type=linux --file build-centos-server-7.5-x86_64-20180920.raw --container-format bare --disk-format raw --name centos-server-7.5-x86_64-20180920 --progress</span>
 </code></pre>
 <pre><code class="lang-bash">bash build-centos.sh
 </code></pre>
 <h2 id="三使用qemu-img制作镜像">三、使用qemu-img制作镜像</h2>
 <h3 id="1制作centos">1）、制作centos</h3>
 <h4 id="1创建磁盘等">1、创建磁盘等</h4>
-<pre><code># qemu-img create -f qcow2 /tmp/centos.qcow2 10G
-# virt-install --virt-type kvm --name centos --ram 1024 \
-  --disk /tmp/centos.qcow2,format=qcow2 \
-  --network network=default \
-  --graphics vnc,listen=0.0.0.0 --noautoconsole \
-  --os-type=linux --os-variant=centos7.0 \
-  --location=/data/isos/CentOS-7-x86_64-NetInstall-1611.iso
+<pre><code class="lang-bash"><span class="hljs-comment"># qemu-img create -f qcow2 /tmp/centos.qcow2 10G</span>
+<span class="hljs-comment"># virt-install --virt-type kvm --name centos --ram 1024 \</span>
+  <span class="hljs-attr">--disk</span> /tmp/centos.qcow2,format=qcow2 \
+  <span class="hljs-attr">--network</span> network=default \
+  <span class="hljs-attr">--graphics</span> vnc,listen=0.0.0.0 <span class="hljs-attr">--noautoconsole</span> \
+  <span class="hljs-attr">--os-type</span>=linux <span class="hljs-attr">--os-variant</span>=centos7.0 \
+  <span class="hljs-attr">--location</span>=/data/isos/CentOS-7-x86_64-NetInstall-1611.iso
 </code></pre>
 <h4 id="2安装acpi让hypervisor可以重启和关闭虚拟机">2、安装ACPI、让hypervisor可以重启和关闭虚拟机</h4>
-<pre><code># yum install -y acpid
-# systemctl enable acpid
+<pre><code class="lang-bash"><span class="hljs-comment"># yum install -y acpid</span>
+<span class="hljs-comment"># systemctl enable acpid</span>
 </code></pre>
 <h4 id="3安装cloud-init">3、安装cloud-init</h4>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> cloud-init
 </code></pre>
 <p><code>/etc/cloud/cloud.cfg</code></p>
-<pre><code class="lang-text"># The top level settings are used as module
-# and system configuration.
+<blockquote>
+<p>以下为 Ubuntu 的 cloud.cfg 示例（default_user 为 ubuntu）；CentOS 下默认用户与模块列表不同，按发行版调整。示例口令已替换为占位符。</p>
+</blockquote>
+<pre><code class="lang-yaml"><span class="hljs-comment"># The top level settings are used as module</span>
+<span class="hljs-comment"># and system configuration.</span>
 
-# A set of users which may be applied and/or used by various modules
-# when a 'default' entry is found it will reference the 'default_user'
-# from the distro configuration specified below
-users:
-   - default
+<span class="hljs-comment"># A set of users which may be applied and/or used by various modules</span>
+<span class="hljs-comment"># when a 'default' entry is found it will reference the 'default_user'</span>
+<span class="hljs-comment"># from the distro configuration specified below</span>
+<span class="hljs-attr">users:</span>
+   <span class="hljs-bullet">-</span> <span class="hljs-string">default</span>
 
-# If this is set, 'root' will not be able to ssh in and they 
-# will get a message to login instead as the above $user (ubuntu)
-disable_root: true
+<span class="hljs-comment"># If this is set, 'root' will not be able to ssh in and they</span>
+<span class="hljs-comment"># will get a message to login instead as the above $user (ubuntu)</span>
+<span class="hljs-attr">disable_root:</span> <span class="hljs-literal">true</span>
 
-# This will cause the set+update hostname module to not operate (if true)
-preserve_hostname: false
+<span class="hljs-comment"># This will cause the set+update hostname module to not operate (if true)</span>
+<span class="hljs-attr">preserve_hostname:</span> <span class="hljs-literal">false</span>
 
-# Example datasource config
-# datasource: 
-#    Ec2: 
-#      metadata_urls: [ 'blah.com' ]
-#      timeout: 5 # (defaults to 50 seconds)
-#      max_wait: 10 # (defaults to 120 seconds)
+<span class="hljs-comment"># Example datasource config</span>
+<span class="hljs-comment"># datasource:</span>
+<span class="hljs-comment">#    Ec2:</span>
+<span class="hljs-comment">#      metadata_urls: [ 'blah.com' ]</span>
+<span class="hljs-comment">#      timeout: 5 # (defaults to 50 seconds)</span>
+<span class="hljs-comment">#      max_wait: 10 # (defaults to 120 seconds)</span>
 
-# The modules that run in the 'init' stage
-cloud_init_modules:
- - migrator
- - seed_random
- - bootcmd
- - write-files
- - growpart
- - resizefs
- - set_hostname
- - update_hostname
- - update_etc_hosts
- - ca-certs
- - rsyslog
- - users-groups
- - ssh
+<span class="hljs-comment"># The modules that run in the 'init' stage</span>
+<span class="hljs-attr">cloud_init_modules:</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">migrator</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">seed_random</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">bootcmd</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">write-files</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">growpart</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">resizefs</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">set_hostname</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">update_hostname</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">update_etc_hosts</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">ca-certs</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">rsyslog</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">users-groups</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">ssh</span>
 
-# The modules that run in the 'config' stage
-cloud_config_modules:
-# Emit the cloud config ready event
-# this can be used by upstart jobs for 'start on cloud-config'.
- - emit_upstart
- - disk_setup
- - mounts
- - ssh-import-id
- - locale
- - set-passwords
- - grub-dpkg
- - apt-pipelining
- - apt-configure
- - package-update-upgrade-install
- - landscape
- - timezone
- - salt-minion
- - mcollective
- - disable-ec2-metadata
- - runcmd
- - byobu
+<span class="hljs-comment"># The modules that run in the 'config' stage</span>
+<span class="hljs-attr">cloud_config_modules:</span>
+<span class="hljs-comment"># Emit the cloud config ready event</span>
+<span class="hljs-comment"># this can be used by upstart jobs for 'start on cloud-config'.</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">emit_upstart</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">disk_setup</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">mounts</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">ssh-import-id</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">locale</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">set-passwords</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">grub-dpkg</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">apt-pipelining</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">apt-configure</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">package-update-upgrade-install</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">landscape</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">timezone</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">salt-minion</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">mcollective</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">disable-ec2-metadata</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">runcmd</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">byobu</span>
 
-# The modules that run in the 'final' stage
-cloud_final_modules:
- - rightscale_userdata
- - scripts-per-once
- - scripts-vendor
- - scripts-per-once
- - scripts-per-boot
- - scripts-per-instance
- - scripts-user
- - phone-home
- - final-message
- - power-state-change
+<span class="hljs-comment"># The modules that run in the 'final' stage</span>
+<span class="hljs-attr">cloud_final_modules:</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">rightscale_userdata</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">scripts-per-once</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">scripts-vendor</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">scripts-per-boot</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">scripts-per-instance</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">scripts-user</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">phone-home</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">final-message</span>
+ <span class="hljs-bullet">-</span> <span class="hljs-string">power-state-change</span>
 
-# System and/or distro specific settings
-# (not accessible to handlers/transforms)
-system_info:
-   # This will affect which distro class gets used
-   distro: ubuntu
-   # Default user name + that default users groups (if added/used)
-   default_user:
-     name: ubuntu
-     lock_passwd: false
-     plain_text_passwd: '123456'
-     gecos: Ubuntu
-     groups: [adm, audio, cdrom, dialout, dip, floppy, netdev, plugdev, sudo, video]
-     sudo: ["ALL=(ALL) NOPASSWD:ALL"]
-     shell: /bin/bash
-   ssh_svcname: ssh
+<span class="hljs-comment"># System and/or distro specific settings</span>
+<span class="hljs-comment"># (not accessible to handlers/transforms)</span>
+<span class="hljs-attr">system_info:</span>
+   <span class="hljs-comment"># This will affect which distro class gets used</span>
+   <span class="hljs-attr">distro:</span> <span class="hljs-string">ubuntu</span>
+   <span class="hljs-comment"># Default user name + that default users groups (if added/used)</span>
+   <span class="hljs-attr">default_user:</span>
+     <span class="hljs-attr">name:</span> <span class="hljs-string">ubuntu</span>
+     <span class="hljs-attr">lock_passwd:</span> <span class="hljs-literal">false</span>
+     <span class="hljs-attr">plain_text_passwd:</span> <span class="hljs-string">'&lt;口令&gt;'</span>
+     <span class="hljs-attr">gecos:</span> <span class="hljs-string">Ubuntu</span>
+     <span class="hljs-attr">groups:</span> [<span class="hljs-string">adm</span>, <span class="hljs-string">audio</span>, <span class="hljs-string">cdrom</span>, <span class="hljs-string">dialout</span>, <span class="hljs-string">dip</span>, <span class="hljs-string">floppy</span>, <span class="hljs-string">netdev</span>, <span class="hljs-string">plugdev</span>, <span class="hljs-string">sudo</span>, <span class="hljs-string">video</span>]
+     <span class="hljs-attr">sudo:</span> [<span class="hljs-string">"ALL=(ALL) NOPASSWD:ALL"</span>]
+     <span class="hljs-attr">shell:</span> <span class="hljs-string">/bin/bash</span>
+   <span class="hljs-attr">ssh_svcname:</span> <span class="hljs-string">ssh</span>
 </code></pre>
-<h4 id="3安装cloud-utils-growpart来允许分区来调整大小">3、安装cloud-utils-growpart来允许分区来调整大小</h4>
+<h4 id="4安装cloud-utils-growpart来允许分区来调整大小">4、安装cloud-utils-growpart来允许分区来调整大小</h4>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> cloud-utils-growpart
 </code></pre>
-<h4 id="4为了虚拟机能进入metadata服务器禁用默认的zeroconf-route">4、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route</h4>
-<pre><code># echo "NOZEROCONF=yes" &gt;&gt; /etc/sysconfig/network
+<h4 id="5为了虚拟机能进入metadata服务器禁用默认的zeroconf-route">5、为了虚拟机能进入metadata服务器，禁用默认的zeroconf route</h4>
+<pre><code class="lang-bash"><span class="hljs-comment"># echo "NOZEROCONF=yes" &gt;&gt; /etc/sysconfig/network</span>
 </code></pre>
-<h4 id="5配置控制台编辑etcdefaultgrub中的grub_cmdlime_linux选择删除-rhgb-quiet-并且添加-consoletty0-consolettys0115200n8">5、配置控制台，编辑/etc/default/grub中的GRUB_CMDLIME_LINUX选择。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8</h4>
-<pre><code>...
+<h4 id="6配置控制台编辑etcdefaultgrub中的grub_cmdline_linux删除-rhgb-quiet-并且添加-consoletty0-consolettys0115200n8">6、配置控制台，编辑/etc/default/grub中的GRUB_CMDLINE_LINUX。删除 rhgb quiet 并且添加 console=tty0 console=ttyS0,115200n8</h4>
+<pre><code class="lang-text">...
 GRUB_CMDLINE_LINUX="crashkernel=auto rd.lvm.lv=cl/root rd.lvm.lv=cl/swap console=tty0 console=ttyS0,115200n8"
 </code></pre>
-<pre><code>grub2-mkconfig -o /boot/grub2/grub.cfg
+<pre><code class="lang-bash">grub2-mkconfig <span class="hljs-attr">-o</span> /boot/grub2/grub.cfg
 </code></pre>
-<h4 id="6关机">6、关机</h4>
-<pre><code>poweroff
+<h4 id="7关机">7、关机</h4>
+<pre><code class="lang-bash">poweroff
 </code></pre>
-<h4 id="7清除mac地址等详细信息">7、清除MAC地址等详细信息</h4>
+<h4 id="8清除mac地址等详细信息">8、清除MAC地址等详细信息</h4>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install libguestfs-tools
 </code></pre>
-<pre><code>virt-sysprep -d centos
+<pre><code class="lang-bash">virt-sysprep <span class="hljs-attr">-d</span> centos
 </code></pre>
-<h4 id="8取消libvirt-domain-的定义">8、取消libvirt domain 的定义</h4>
+<h4 id="9取消libvirt-domain-的定义">9、取消libvirt domain 的定义</h4>
 <pre><code class="lang-bash">virsh undefine centos
 </code></pre>
 <h3 id="2其他">2）、其他</h3>
-<pre><code>apt-get install kvm
+<blockquote>
+<p><code>kvm</code> 是旧过渡包名，现安装 <code>qemu-kvm</code>。新版 virt-install 用 <code>--osinfo</code> 取代 <code>--os-type/--os-variant</code>，旧参数仍兼容但会告警。</p>
+</blockquote>
+<pre><code class="lang-bash">apt-get install qemu-kvm
 
-qemu-img create -f raw /root/ubuntu16.04.1.raw 20G
+qemu-img create <span class="hljs-attr">-f</span> raw /root/ubuntu16.04.1.raw 20G
 
-virt-install --virt-type kvm --name ubuntu16.04.1 --ram 10240 \
-  --cdrom=/root/ubuntu-16.04.1-server-amd64.iso \
-  --disk /root/ubuntu16.04.1.raw,format=raw \
-  --network network=default \
-  --graphics vnc,listen=0.0.0.0 --noautoconsole \
-  --os-type=linux --os-variant=ubuntutrusty
+virt-install <span class="hljs-attr">--virt-type</span> kvm <span class="hljs-attr">--name</span> ubuntu16.04.1 <span class="hljs-attr">--ram</span> 10240 \
+  <span class="hljs-attr">--cdrom</span>=/root/ubuntu-16.04.1-server-amd64.iso \
+  <span class="hljs-attr">--disk</span> /root/ubuntu16.04.1.raw,format=raw \
+  <span class="hljs-attr">--network</span> network=default \
+  <span class="hljs-attr">--graphics</span> vnc,listen=0.0.0.0 <span class="hljs-attr">--noautoconsole</span> \
+  <span class="hljs-attr">--os-type</span>=linux <span class="hljs-attr">--os-variant</span>=ubuntu16.04
 
-virsh list --all
+virsh list <span class="hljs-attr">--all</span>
 
 virsh vncdisplay ubuntu16.04.1
 
-virsh start trusty --paused
+virsh start ubuntu16.04.1 <span class="hljs-attr">--paused</span>
 
-virsh attach-disk --type cdrom --mode readonly ubuntu16.04.1 "" hdc
+virsh attach-disk <span class="hljs-attr">--type</span> cdrom <span class="hljs-attr">--mode</span> <span class="hljs-built_in">readonly</span> ubuntu16.04.1 <span class="hljs-string">""</span> hdc
 
 virsh resume ubuntu16.04.1
 
@@ -3395,46 +3400,48 @@ apt-get install cloud-init
 
 dpkg-reconfigure cloud-init
 
-/sbin/shutdown -h now
+/sbin/shutdown <span class="hljs-attr">-h</span> now
 
-virt-sysprep -d ubuntu16.04.1
+virt-sysprep <span class="hljs-attr">-d</span> ubuntu16.04.1
 
-# rm -rf /etc/udev/rules.d/70-persistent-net.rules
+<span class="hljs-comment"># rm -rf /etc/udev/rules.d/70-persistent-net.rules</span>
 
-GRUB_CMDLINE_LINUX_DEFAULT="text console=tty0 console=ttyS0,115200n8"
+<span class="hljs-comment"># /etc/default/grub 中设置：</span>
+GRUB_CMDLINE_LINUX_DEFAULT=<span class="hljs-string">"text console=tty0 console=ttyS0,115200n8"</span>
 
 update-grub
 
-openstack image create "cirros" --file cirros-0.3.4-x86_64-disk.img --disk-format qcow2 --container-format bare --public
+openstack image create <span class="hljs-string">"cirros"</span> <span class="hljs-attr">--file</span> cirros-0.3.4-x86_64-disk.img <span class="hljs-attr">--disk-format</span> qcow2 <span class="hljs-attr">--container-format</span> bare <span class="hljs-attr">--public</span>
 
-qemu-img convert -f qcow2 -O raw precise-cloudimg.img precise-cloudimg.raw
+qemu-img convert <span class="hljs-attr">-f</span> qcow2 <span class="hljs-attr">-O</span> raw precise-cloudimg.img precise-cloudimg.raw
 
-# 其他
+<span class="hljs-comment"># 其他</span>
 
-virt-install --virt-type kvm --name centos --ram 10240 \
-  --disk /root/CentOS7.raw,format=raw \
-  --network network=default \
-  --graphics vnc,listen=0.0.0.0 --noautoconsole \
-  --os-type=linux --os-variant=rhel7 \
-  --location=/root/CentOS-7-x86_64-DVD-1511.iso
+virt-install <span class="hljs-attr">--virt-type</span> kvm <span class="hljs-attr">--name</span> centos <span class="hljs-attr">--ram</span> 10240 \
+  <span class="hljs-attr">--disk</span> /root/CentOS7.raw,format=raw \
+  <span class="hljs-attr">--network</span> network=default \
+  <span class="hljs-attr">--graphics</span> vnc,listen=0.0.0.0 <span class="hljs-attr">--noautoconsole</span> \
+  <span class="hljs-attr">--os-type</span>=linux <span class="hljs-attr">--os-variant</span>=rhel7 \
+  <span class="hljs-attr">--location</span>=/root/CentOS-7-x86_64-DVD-1511.iso
 
-qemu-img create -f qcow2 win7.qcow2 20G
+qemu-img create <span class="hljs-attr">-f</span> qcow2 win7.qcow2 20G
 
-virt-install --connect qemu:///system \
-  --name win7 --ram 10240 --vcpus 4 \
-  --network network=default,model=virtio \
-  --disk path=/root/win7/win7.qcow2,format=qcow2,device=disk,bus=virtio \
-  --cdrom /root/win7/cn_windows_7_ultimate_x64_dvd_x15-66043.iso \
-  --disk path=/root/win7/virtio-win-0.1.126.iso,device=cdrom \
-  --vnc --os-type windows --os-variant win2k8
+virt-install <span class="hljs-attr">--connect</span> qemu:///system \
+  <span class="hljs-attr">--name</span> win7 <span class="hljs-attr">--ram</span> 10240 <span class="hljs-attr">--vcpus</span> 4 \
+  <span class="hljs-attr">--network</span> network=default,model=virtio \
+  <span class="hljs-attr">--disk</span> path=/root/win7/win7.qcow2,format=qcow2,device=disk,bus=virtio \
+  <span class="hljs-attr">--cdrom</span> /root/win7/cn_windows_7_ultimate_x64_dvd_x15-66043.iso \
+  <span class="hljs-attr">--disk</span> path=/root/win7/virtio-win-0.1.126.iso,device=cdrom \
+  <span class="hljs-attr">--vnc</span> <span class="hljs-attr">--os-type</span> windows <span class="hljs-attr">--os-variant</span> win7
 </code></pre>
-<h2 id="三faq">三、FAQ</h2>
-<h3 id="1禁用cloud-init网络">1、禁用cloud-init网络</h3>
-<pre><code>cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
+<h2 id="四faq">四、FAQ</h2>
+<h3 id="1禁用cloud-init网络配置">1、禁用cloud-init网络配置</h3>
+<p>写入配置：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"network: {config: disabled}"</span> &gt; /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+</code></pre>
+<p>核对内容：</p>
+<pre><code class="lang-text">cat /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
 network: {config: disabled}
-</code></pre>
-<h3 id="2disable-cloud-init-networking">2、disable cloud init networking</h3>
-<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"network: {config: disabled}"</span> &gt; /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 
 </code></pre>
 
                                 
@@ -3462,7 +3469,7 @@ network: {config: disabled}
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 镜像制作与属性配置","level":"1.19.9","depth":2,"next":{"title":"给虚拟机添加网卡","level":"1.19.10","depth":2,"path":"notes/openstack/add_nic_to_vm.md","ref":"notes/openstack/add_nic_to_vm.md","articles":[]},"previous":{"title":"Open vSwitch 网桥与端口调试","level":"1.19.8","depth":2,"path":"notes/openstack/ovs.md","ref":"notes/openstack/ovs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/make_openstack_image.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 镜像制作与属性配置","level":"1.19.9","depth":2,"next":{"title":"给虚拟机添加网卡","level":"1.19.10","depth":2,"path":"notes/openstack/add_nic_to_vm.md","ref":"notes/openstack/add_nic_to_vm.md","articles":[]},"previous":{"title":"Open vSwitch 网桥与端口调试","level":"1.19.8","depth":2,"path":"notes/openstack/ovs.md","ref":"notes/openstack/ovs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/make_openstack_image.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3485,8 +3492,8 @@ network: {config: disabled}
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

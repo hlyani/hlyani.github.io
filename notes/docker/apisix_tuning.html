@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>APISIX 限速、压测与调优 · harley的技术笔记</title>
+        <title>APISIX 限速、压测与 Nginx 调优 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3058,7 +3058,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href="../.." >APISIX 限速、压测与调优</a>
+        <a href="../.." >APISIX 限速、压测与 Nginx 调优</a>
     </h1>
 </div>
 
@@ -3111,7 +3111,7 @@
     <span class="hljs-comment">--return 203, conf.limit_rate_after</span>
 <span class="hljs-keyword">end</span>
 
-<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">_M.header_filter</span><span class="hljs-params">(ctx)</span></span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">_M.header_filter</span><span class="hljs-params">(conf, ctx)</span></span>
     core.response.add_header(<span class="hljs-string">"X-Custom-Header"</span>, <span class="hljs-string">"hlyani"</span>)
 <span class="hljs-keyword">end</span>
 
@@ -3246,7 +3246,7 @@ make
 <p>--latency   Print latency statistics</p>
 </blockquote>
 <p>以下为原实验参数，存在大量超时，不能据此认定系统可以稳定承受该吞吐量。复测时先降低并发和时长，观察错误率、延迟与资源占用。</p>
-<pre><code class="lang-text">wrk -t10 -c1000 -d1h --latency http://apisix.ingress.org:30962/index.html
+<pre><code class="lang-bash">wrk <span class="hljs-attr">-t10</span> <span class="hljs-attr">-c1000</span> <span class="hljs-attr">-d1h</span> <span class="hljs-attr">--latency</span> http://apisix.ingress.org:30962/index.html
 </code></pre>
 <blockquote>
 <p>Avg 平均值</p>
@@ -3258,7 +3258,7 @@ make
 <p>Requests/sec 平均每秒处理完成请求个数</p>
 <p>Transfer/sec 平均每秒读取数据量</p>
 </blockquote>
-<pre><code>Running 60m test @ http://apisix.ingress.org:30962/index.html
+<pre><code class="lang-text">Running 60m test @ http://apisix.ingress.org:30962/index.html
   10 threads and 1000 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
     Latency    48.95ms   78.86ms   2.00s    90.06%
@@ -3281,76 +3281,79 @@ Transfer/sec:  63.24MB
 <p><a href="https://gist.github.com/denji/8359866" target="_blank">https://gist.github.com/denji/8359866</a></p>
 <p><a href="https://www.cloudpanel.io/blog/nginx-performance/" target="_blank">https://www.cloudpanel.io/blog/nginx-performance/</a></p>
 <p><a href="https://nginx.org/en/docs/" target="_blank">https://nginx.org/en/docs/</a></p>
-<pre><code>events {
-        use epoll;
-        worker_connections 6000;
+<p>原生 nginx.conf 示例：</p>
+<pre><code class="lang-nginx"><span class="hljs-section">events</span> {
+        <span class="hljs-attribute">use</span> <span class="hljs-literal">epoll</span>;
+        <span class="hljs-attribute">worker_connections</span> <span class="hljs-number">6000</span>;
 }
 
-http {
-    include       mime.types;
-    default_type  application/octet-stream;
-    access_log /usr/local/nginx/logs/access.log;
-    error_log  /usr/local/nginx/logs/error.log;
-    proxy_connect_timeout    900;
-    proxy_read_timeout       900;
-    proxy_send_timeout       900;
-    proxy_cache_path /var/cache/nginx keys_zone=a_cache:10m inactive=10m max_size=10g;
-    gzip on;
-    gzip_static on;
-    gzip_buffers 40 4K;
-    gzip_comp_level 7;
-    gzip_min_length 1k;
-    gzip_types text/plain application/javascript application/x-javascript text/css application/xml text/javascript application/x-httpd-php image/jpeg image/gif image/png application/vnd.ms-fontobject font/ttf font/opentype font/x-woff image/svg+xml;
-    gzip_disable "MSIE [1-6]\.";
-    gzip_vary on;
-    sendfile on;
-    tcp_nopush on;
-    tcp_nodelay on;
-    keepalive_timeout 65;
-    types_hash_max_size 2048;
-    client_max_body_size 500M;
+<span class="hljs-section">http</span> {
+    <span class="hljs-attribute">include</span>       mime.types;
+    <span class="hljs-attribute">default_type</span>  application/octet-stream;
+    <span class="hljs-attribute">access_log</span> /usr/local/nginx/logs/access.log;
+    <span class="hljs-attribute">error_log</span>  /usr/local/nginx/logs/<span class="hljs-literal">error</span>.log;
+    <span class="hljs-attribute">proxy_connect_timeout</span>    <span class="hljs-number">900</span>;
+    <span class="hljs-attribute">proxy_read_timeout</span>       <span class="hljs-number">900</span>;
+    <span class="hljs-attribute">proxy_send_timeout</span>       <span class="hljs-number">900</span>;
+    <span class="hljs-attribute">proxy_cache_path</span> /var/cache/nginx keys_zone=a_cache:<span class="hljs-number">10m</span> inactive=<span class="hljs-number">10m</span> max_size=<span class="hljs-number">10g</span>;
+    <span class="hljs-attribute">gzip</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">gzip_static</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">gzip_buffers</span> <span class="hljs-number">40</span> <span class="hljs-number">4K</span>;
+    <span class="hljs-attribute">gzip_comp_level</span> <span class="hljs-number">7</span>;
+    <span class="hljs-attribute">gzip_min_length</span> <span class="hljs-number">1k</span>;
+    <span class="hljs-attribute">gzip_types</span> text/plain application/javascript application/x-javascript text/css application/xml text/javascript application/x-httpd-php image/jpeg image/gif image/png application/vnd.ms-fontobject font/ttf font/opentype font/x-woff image/svg+xml;
+    <span class="hljs-attribute">gzip_disable</span> <span class="hljs-string">"MSIE [1-6]\."</span>;
+    <span class="hljs-attribute">gzip_vary</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">sendfile</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">tcp_nopush</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">tcp_nodelay</span> <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">keepalive_timeout</span> <span class="hljs-number">65</span>;
+    <span class="hljs-attribute">types_hash_max_size</span> <span class="hljs-number">2048</span>;
+    <span class="hljs-attribute">client_max_body_size</span> <span class="hljs-number">500M</span>;
 }
 
- location  / {
-    proxy_http_version 1.1;
-    proxy_set_header Host $host:$server_port;
-    proxy_set_header X-Referer $http_referer;
-    proxy_set_header Upgrade $http_upgrade;
-    proxy_set_header Connection "Upgrade";
-    proxy_set_header Origin "";
-    client_body_buffer_size 128k;
-    client_max_body_size 500M;
-    proxy_connect_timeout 90;
-    proxy_send_timeout 90;
-    proxy_read_timeout 90;
-    proxy_buffer_size 4k;
-    proxy_buffers 32 4k;
-    proxy_busy_buffers_size 64k;
+ <span class="hljs-section">location</span>  / {
+    <span class="hljs-attribute">proxy_http_version</span> <span class="hljs-number">1</span>.<span class="hljs-number">1</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>:<span class="hljs-variable">$server_port</span>;
+    <span class="hljs-attribute">proxy_set_header</span> X-Referer <span class="hljs-variable">$http_referer</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Upgrade <span class="hljs-variable">$http_upgrade</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Connection <span class="hljs-string">"Upgrade"</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Origin <span class="hljs-string">""</span>;
+    <span class="hljs-attribute">client_body_buffer_size</span> <span class="hljs-number">128k</span>;
+    <span class="hljs-attribute">client_max_body_size</span> <span class="hljs-number">500M</span>;
+    <span class="hljs-attribute">proxy_connect_timeout</span> <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_send_timeout</span> <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_read_timeout</span> <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_buffer_size</span> <span class="hljs-number">4k</span>;
+    <span class="hljs-attribute">proxy_buffers</span> <span class="hljs-number">32</span> <span class="hljs-number">4k</span>;
+    <span class="hljs-attribute">proxy_busy_buffers_size</span> <span class="hljs-number">64k</span>;
 }
 </code></pre>
+<p>ingress-nginx ConfigMap 示例：</p>
 <pre><code class="lang-json">{
     <span class="hljs-string">"client-max-body-size"</span>: <span class="hljs-string">"500m"</span>,
-    <span class="hljs-string">"default-server-return"</span>: <span class="hljs-string">"https://192.168.0.127/error"</span>,
+    <span class="hljs-string">"default-server-return"</span>: <span class="hljs-string">"https://&lt;ERROR_PAGE_HOST&gt;/error"</span>,
     <span class="hljs-string">"keepalive-requests"</span>: <span class="hljs-string">"3000"</span>,
     <span class="hljs-string">"keepalive-timeout"</span>: <span class="hljs-string">"65s"</span>,
     <span class="hljs-string">"location-snippets"</span>: <span class="hljs-string">"proxy_set_header Origin \"\";\ngzip_static on;\nproxy_set_header Accept-Encoding gzip;\n"</span>,
     <span class="hljs-string">"proxy-connect-timeout"</span>: <span class="hljs-string">"900s"</span>,
     <span class="hljs-string">"proxy-read-timeout"</span>: <span class="hljs-string">"900s"</span>,
-    <span class="hljs-string">"proxy_send_timeout"</span>: <span class="hljs-string">"900s"</span>,
+    <span class="hljs-string">"proxy-send-timeout"</span>: <span class="hljs-string">"900s"</span>,
     <span class="hljs-string">"worker-connections"</span>: <span class="hljs-string">"3000"</span>
 }
 </code></pre>
-<pre><code>  nginx:
-    workerRlimitNofile: "204800"
-    workerConnections: "204800"
-    workerProcesses: auto
-    enableCPUAffinity: true
-    keepaliveTimeout: 30
-    clientMaxBodySize: 500M
-    logs:
-      enableAccessLog: false
-    configurationSnippet:
-      httpStart: |
+<p>ingress-nginx Helm values 示例：</p>
+<pre><code class="lang-yaml">  <span class="hljs-attr">nginx:</span>
+    <span class="hljs-attr">workerRlimitNofile:</span> <span class="hljs-string">"204800"</span>
+    <span class="hljs-attr">workerConnections:</span> <span class="hljs-string">"204800"</span>
+    <span class="hljs-attr">workerProcesses:</span> <span class="hljs-string">auto</span>
+    <span class="hljs-attr">enableCPUAffinity:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">keepaliveTimeout:</span> <span class="hljs-number">30</span>
+    <span class="hljs-attr">clientMaxBodySize:</span> <span class="hljs-string">500M</span>
+    <span class="hljs-attr">logs:</span>
+      <span class="hljs-attr">enableAccessLog:</span> <span class="hljs-literal">false</span>
+    <span class="hljs-attr">configurationSnippet:</span>
+      <span class="hljs-attr">httpStart:</span> <span class="hljs-string">|
         access_log off;
         open_file_cache_valid 30s;
         open_file_cache_min_uses 2;
@@ -3386,12 +3389,12 @@ http {
         keepalive_requests 100000;
         client_body_buffer_size 128k;
         client_header_buffer_size 3m;
-      httpSrvLocation: |
+</span>      <span class="hljs-attr">httpSrvLocation:</span> <span class="hljs-string">|
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
-</code></pre>
-<p>final</p>
-<pre><code>  config.yaml: |-
+</span></code></pre>
+<p>APISIX 完整 config.yaml 示例：</p>
+<pre><code class="lang-yaml">  <span class="hljs-attr">config.yaml:</span> <span class="hljs-string">|-
     #
     # Licensed to the Apache Software Foundation (ASF) under one or more
     # contributor license agreements.  See the NOTICE file distributed with
@@ -3526,7 +3529,6 @@ http {
           keepalive_requests: 1000
           keepalive_timeout: 60s
       http_configuration_snippet:      |
-        access_log on;
         proxy_connect_timeout 900;
         proxy_read_timeout 900;
         proxy_send_timeout 900;
@@ -3553,7 +3555,7 @@ http {
           text/plain
           text/x-component
           application/javascript
-          pplication/x-javascript
+          application/x-javascript
           application/json
           application/xml
           application/rss+xml
@@ -3577,7 +3579,7 @@ http {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_intercept_errors on;
-        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://10.15.200.50:58043/notebook/error;
+        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://&lt;ERROR_PAGE_HOST&gt;/notebook/error;
     plugins:    # plugin list
       - cors
       - proxy-rewrite
@@ -3589,7 +3591,6 @@ http {
       - redirect
       - response-rewrite
       - prometheus
-      - limit-rate
     plugin_attr:
       prometheus:
         export_addr:
@@ -3605,7 +3606,7 @@ http {
       admin:
         allow_admin:    # http://nginx.org/en/docs/http/ngx_http_access_module.html#allow
           - 127.0.0.1/24
-          - 0.0.0.0/0
+          - 0.0.0.0/0    # 测试记录放开了所有来源，生产必须收紧
         #   - "::/64"
         admin_listen:
           ip: 0.0.0.0
@@ -3625,35 +3626,34 @@ http {
             role: viewer
       etcd:
         host:                          # it's possible to define multiple etcd hosts addresses of the same etcd cluster.
-          - "http://192.168.0.127:2379"             # multiple etcd address
+          - "http://&lt;ETCD_IP&gt;:2379"             # multiple etcd address
         timeout: 30
         watch_timeout: 50
         resync_delay: 5
         health_check_timeout: 10
         startup_retry: 2
         prefix: "/apisix"    # configuration prefix in etcd
-        timeout: 30    # 30 seconds
-</code></pre>
+</span></code></pre>
 <h2 id="默认错误响应">默认错误响应</h2>
-<pre><code>      httpSrv: |
+<pre><code class="lang-yaml">      <span class="hljs-attr">httpSrv:</span> <span class="hljs-string">|
         location = /default-server-return {
-           proxy_pass https://192.168.0.127/error;
+           proxy_pass https://&lt;ERROR_PAGE_HOST&gt;/error;
         }
 
         location /error-forward/ {
-          proxy_pass https://10.15.200.50:58043;
+          proxy_pass https://&lt;ERROR_PAGE_HOST&gt;;
         }
-
-      httpSrvLocation: |
+</span>
+      <span class="hljs-attr">httpSrvLocation:</span> <span class="hljs-string">|
         proxy_intercept_errors on;
         error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 /default-server-return;
-</code></pre>
+</span></code></pre>
 <p><a href="https://github.com/apache/apisix/issues/7987" target="_blank">https://github.com/apache/apisix/issues/7987</a></p>
-<pre><code>  configurationSnippet:
-    # Based on
-    # - https://blog.adriaan.io/one-nginx-error-page-to-rule-them-all.html
-    # - https://gist.github.com/lextoumbourou/d6221deb818da4f342ea
-    httpStart: |
+<pre><code class="lang-yaml">  <span class="hljs-attr">configurationSnippet:</span>
+    <span class="hljs-comment"># Based on</span>
+    <span class="hljs-comment"># - https://blog.adriaan.io/one-nginx-error-page-to-rule-them-all.html</span>
+    <span class="hljs-comment"># - https://gist.github.com/lextoumbourou/d6221deb818da4f342ea</span>
+    <span class="hljs-attr">httpStart:</span> <span class="hljs-string">|
       more_clear_headers Server;
 
       map $status $status_text {
@@ -3703,7 +3703,7 @@ http {
         default html;
         ~*application/json json;
       }
-    httpSrv: |
+</span>    <span class="hljs-attr">httpSrv:</span> <span class="hljs-string">|
       error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 @error_$extension;
 
       location @error_json {
@@ -3714,11 +3714,11 @@ http {
         types { } default_type "text/html; charset=utf-8";
         echo '&lt;html&gt;&lt;head&gt;&lt;title&gt;$status $status_text&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;center&gt;&lt;h1&gt;$status $status_text&lt;/h1&gt;&lt;/center&gt;&lt;/html&gt;';
       }
-</code></pre>
-<pre><code>      httpSrvLocation: |
+</span></code></pre>
+<pre><code class="lang-yaml">      <span class="hljs-attr">httpSrvLocation:</span> <span class="hljs-string">|
         proxy_intercept_errors on;
-        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://192.168.0.127/error;
-</code></pre>
+        error_page 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 421 422 423 424 425 426 428 429 431 451 500 501 502 503 504 505 506 507 508 510 511 = https://&lt;ERROR_PAGE_HOST&gt;/error;
+</span></code></pre>
 
                                 
                                 </section>
@@ -3745,7 +3745,7 @@ http {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"APISIX 限速、压测与调优","level":"1.15.3","depth":2,"next":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"previous":{"title":"APISIX 安装与路由验证","level":"1.15.2","depth":2,"path":"notes/docker/apisix.md","ref":"notes/docker/apisix.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/apisix_tuning.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"APISIX 限速、压测与 Nginx 调优","level":"1.15.3","depth":2,"next":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"previous":{"title":"APISIX 安装与路由验证","level":"1.15.2","depth":2,"path":"notes/docker/apisix.md","ref":"notes/docker/apisix.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/apisix_tuning.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3768,8 +3768,8 @@ http {
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

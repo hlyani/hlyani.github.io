@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,7 +3072,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="网卡绑定与链路聚合">网卡绑定与链路聚合</h1>
-<p>用 <code>cat /proc/net/bonding/bond0</code> 查看实际模式、活动成员和链路状态。主备模式关注故障切换，802.3ad 还要核对交换机聚合组与 LACP 协商结果。</p>
+<p>用 <code>cat /proc/net/bonding/bond0</code> 查看实际模式、活动成员和链路状态。主备模式关注故障切换，802.3ad 还要核对交换机聚合组与 LACP 协商结果。绑定之上再做网桥见 <a href="net_bridge.html">Linux 网桥配置</a>。</p>
 <blockquote>
 <p>mode=0 (balance-rr)
 mode=1 (active-backup)
@@ -3084,42 +3084,46 @@ mode=6 (balance-alb)</p>
 </blockquote>
 <h2 id="一bond-配置">一、bond 配置</h2>
 <h3 id="1netplan-网卡-bond-配置">1、netplan 网卡 bond 配置</h3>
-<pre><code>cat /etc/netplan/00-installer-config.yaml
-network:
-  ethernets:
-    enp65s0f0:
-      addresses: []
-    enp65s0f1:
-      addresses: []
-  bonds:
-    eth0:
-      addresses: [192.168.0.61/24]
-      gateway4: 192.168.0.1
-      nameservers:
-        addresses: [114.114.114.114]
-      interfaces:
-        - enp65s0f0
-        - enp65s0f1
-      parameters:
-        mode: 802.3ad
-        mii-monitor-interval: 100
-        lacp-rate: fast
-        transmit-hash-policy: layer3+4
+<p><code>/etc/netplan/00-installer-config.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-attr">network:</span>
+  <span class="hljs-attr">ethernets:</span>
+    <span class="hljs-attr">enp65s0f0:</span>
+      <span class="hljs-attr">addresses:</span> []
+    <span class="hljs-attr">enp65s0f1:</span>
+      <span class="hljs-attr">addresses:</span> []
+  <span class="hljs-attr">bonds:</span>
+    <span class="hljs-attr">eth0:</span>
+      <span class="hljs-attr">addresses:</span> [<span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.61</span><span class="hljs-string">/24</span>]
+      <span class="hljs-attr">routes:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">to:</span> <span class="hljs-string">default</span>
+          <span class="hljs-attr">via:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span>
+      <span class="hljs-attr">nameservers:</span>
+        <span class="hljs-attr">addresses:</span> [<span class="hljs-number">114.114</span><span class="hljs-number">.114</span><span class="hljs-number">.114</span>]
+      <span class="hljs-attr">interfaces:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">enp65s0f0</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">enp65s0f1</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-attr">mode:</span> <span class="hljs-number">802.</span><span class="hljs-string">3ad</span>
+        <span class="hljs-attr">mii-monitor-interval:</span> <span class="hljs-number">100</span>
+        <span class="hljs-attr">lacp-rate:</span> <span class="hljs-string">fast</span>
+        <span class="hljs-attr">transmit-hash-policy:</span> <span class="hljs-string">layer3+4</span>
 </code></pre>
+<p>旧版 netplan 用 <code>gateway4: 192.168.0.1</code>，该键已弃用，新版改用上面的 <code>routes</code> 写法。</p>
 <h3 id="2交换机配置">2、交换机配置</h3>
-<pre><code>sys
+<p>华为 VRP 示例（Eth-Trunk 的 LACP 模式为 <code>lacp-static</code>）：</p>
+<pre><code class="lang-text">sys
 display current-configuration
 
 interface GigabitEthernet 0/0/3
 undo port link-type
 undo port default vlan
 
-nterface GigabitEthernet 0/0/4
+interface GigabitEthernet 0/0/4
 undo port link-type
 undo port default vlan
 
 interface Eth-Trunk 1
-mode lacp
+mode lacp-static
 port link-type access
 port default vlan 20
 max active-linknumber 2
@@ -3128,7 +3132,7 @@ interface GigabitEthernet 0/0/3
 eth-trunk 1
 lacp priority 100
 
-nterface GigabitEthernet 0/0/4
+interface GigabitEthernet 0/0/4
 eth-trunk 1
 lacp priority 100
 
@@ -3138,30 +3142,28 @@ display eth-trunk 1
 <h3 id="3查看-bond-网卡">3、查看 bond 网卡</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /proc/net/bonding/eth0
 </code></pre>
-<h2 id="三其他">三、其他</h2>
-<h3 id="1centos网卡绑定">1、centos网卡绑定</h3>
-<pre><code>/etc/sysconfig/network-scripts/ifcfg-eth0
-
-TYPE=Ethernet
+<h2 id="二其他">二、其他</h2>
+<h3 id="1centos-网卡绑定">1、centos 网卡绑定</h3>
+<p><code>/etc/sysconfig/network-scripts/ifcfg-eth0</code></p>
+<pre><code class="lang-text">TYPE=Ethernet
 BOOTPROTO=none
 NAME=eth0
 DEVICE=eth0
 ONBOOT=yes
 MASTER=bond0
 SLAVE=yes
-
-/etc/sysconfig/network-scripts/ifcfg-eth1
-
-TYPE=Ethernet
+</code></pre>
+<p><code>/etc/sysconfig/network-scripts/ifcfg-eth1</code></p>
+<pre><code class="lang-text">TYPE=Ethernet
 BOOTPROTO=none
 NAME=eth1
 DEVICE=eth1
 ONBOOT=yes
 MASTER=bond0
 SLAVE=yes
-
-/etc/sysconfig/network-scripts/ifcfg-bond0
-TYPE=Bond
+</code></pre>
+<p><code>/etc/sysconfig/network-scripts/ifcfg-bond0</code></p>
+<pre><code class="lang-text">TYPE=Bond
 BOOTPROTO=none
 NAME=bond0
 DEVICE=bond0
@@ -3172,44 +3174,29 @@ IPADDR=10.10.10.12
 NETMASK=255.255.255.0
 GATEWAY=10.10.10.1
 DNS1=114.114.114.114
-
-systemctl restart network
+</code></pre>
+<pre><code class="lang-bash">systemctl restart network
 </code></pre>
 <blockquote>
-<p>其他方式</p>
-</blockquote>
-<pre><code>配置 bond0 绑定模式
-创建 /etc/modprobe.d/bonding.conf，加入以下内容
-alias bond0 bonding
+<p>其他方式（旧式 modprobe 配置，CentOS 7 推荐直接用上面的 BONDING_OPTS）：</p>
+<p>配置 bond0 绑定模式，创建 /etc/modprobe.d/bonding.conf，加入以下内容：</p>
+<pre><code class="lang-text">alias bond0 bonding
 options bond0 miimon=100 mode=1
-
-载入 bonding 模块，重启 network 服务
-modprob bonding
+</code></pre>
+<p>载入 bonding 模块，重启 network 服务：</p>
+<pre><code class="lang-bash">modprobe bonding
 systemctl restart network
 </code></pre>
-<h3 id="2ubuntu网卡绑定">2、ubuntu网卡绑定</h3>
-<pre><code>network:
-  ethernets:
-    enp1s0:
-      addresses: []
-    enp6s0:
-      addresses: []
-  bonds:
-    eth0:
-      addresses: [192.168.0.127/24]
-      gateway4: 192.168.0.1
-      nameservers:
-        addresses: [114.114.114.114]
-      interfaces:
-        - enp1s0
-        - enp6s0
+</blockquote>
+<h3 id="2ubuntu-网卡绑定">2、ubuntu 网卡绑定</h3>
+<p>netplan 方式见上文「一、1」。以下为旧式 ifenslave 方式（地址为占位符）：</p>
+<pre><code class="lang-bash">apt-get install ifenslave
+
+vim /etc/modules
+<span class="hljs-comment"># 加一行 bonding</span>
 </code></pre>
-<pre><code>apt-get install ifenslave
-
-vim /etc/module
-加bonding
-
-source /etc/network/interfaces.d/*
+<p><code>/etc/network/interfaces</code>：</p>
+<pre><code class="lang-text">source /etc/network/interfaces.d/*
 
 # The loopback network interface
 auto lo
@@ -3226,18 +3213,19 @@ bond-master bond0
 
 auto bond0
 iface bond0 inet static
-        address 172.20.31.1
+        address &lt;bond0-ip&gt;
         netmask 255.255.255.0
-        network 172.20.31.0
-        broadcast 172.20.31.255
-        gateway 172.20.31.254
+        network &lt;网段地址&gt;
+        broadcast &lt;广播地址&gt;
+        gateway &lt;网关IP&gt;
         dns-nameservers 61.139.2.69
         bond-mode 4
         bond-miimon 100
         bond-lacp-rate 1
         bond-slaves enp2s0f0 enp2s0f1
-
-auto lo
+</code></pre>
+<p>另一台主机的混合配置示例（普通口与绑定共存，地址为占位符）：</p>
+<pre><code class="lang-text">auto lo
 iface lo inet loopback
 
 # The primary network interface
@@ -3249,7 +3237,7 @@ iface p1p2 inet manual
 
 #auto em1
 #iface em1 inet manual
-#up ip link set $IFACE promisc on 
+#up ip link set $IFACE promisc on
 #down ip link set $IFACE promisc off
 #mtu 9000
 
@@ -3259,9 +3247,9 @@ up ip link set $IFACE promisc on
 #post-up ifenslave bond0 p1p1 p1p2
 down ip link set $IFACE promisc off
 #post-down ifenslave -d bond0 p1p1 p1p2
-address 172.18.20.1
+address &lt;本机IP&gt;
 netmask 255.255.255.0
-gateway 172.18.20.254
+gateway &lt;网关IP&gt;
 dns-nameservers 61.139.2.69
 </code></pre>
 
@@ -3290,7 +3278,7 @@ dns-nameservers 61.139.2.69
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"网卡绑定与链路聚合","level":"1.11.10","depth":2,"next":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"path":"notes/linux/tcpdump.md","ref":"notes/linux/tcpdump.md","articles":[]},"previous":{"title":"netns 网络命名空间","level":"1.11.9","depth":2,"path":"notes/linux/netns.md","ref":"notes/linux/netns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nic_bond.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"网卡绑定与链路聚合","level":"1.11.10","depth":2,"next":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"path":"notes/linux/tcpdump.md","ref":"notes/linux/tcpdump.md","articles":[]},"previous":{"title":"netns 网络命名空间","level":"1.11.9","depth":2,"path":"notes/linux/netns.md","ref":"notes/linux/netns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nic_bond.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3313,8 +3301,8 @@ dns-nameservers 61.139.2.69
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

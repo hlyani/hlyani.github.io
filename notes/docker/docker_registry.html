@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3078,9 +3078,9 @@
 <pre><code class="lang-bash">docker pull registry
 </code></pre>
 <h3 id="2启动registry镜像">2、启动registry镜像</h3>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> registry <span class="hljs-attr">-p</span> 4000:5000 <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/registry/:/var/lib/registry/docker/registry registry:latest
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> registry <span class="hljs-attr">-p</span> 4000:5000 <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/registry/:/var/lib/registry registry:latest
 </code></pre>
-<h3 id="3测试拉取busybox镜像push到registy中">3、测试，拉取busybox镜像，push到registy中</h3>
+<h3 id="3测试拉取busybox镜像push到registry中">3、测试，拉取busybox镜像，push到registry中</h3>
 <pre><code class="lang-bash">docker pull busybox
 docker tag busybox 127.0.0.1:4000/busybox
 docker push 127.0.0.1:4000/busybox
@@ -3095,10 +3095,10 @@ curl http://127.0.0.1:4000/v2/kolla/centos-source-nova-api/tags/list
 
 curl http://127.0.0.1:4000/v2/flannel/manifests/latest
 </code></pre>
-<h3 id="5配置docker-registy">5、配置docker registy</h3>
-<pre><code>tee /etc/docker/daemon.json &lt;&lt;-'EOF'
+<h3 id="5配置docker-registry">5、配置docker registry</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">tee</span> /etc/docker/daemon.json &lt;&lt;-<span class="hljs-string">'EOF'</span>
 {
-  "insecure-registries": ["127.0.0.1:4000"]
+  <span class="hljs-string">"insecure-registries"</span>: [<span class="hljs-string">"127.0.0.1:4000"</span>]
 }
 EOF
 
@@ -3111,41 +3111,41 @@ systemctl restart docker
 <h3 id="7再次使用">7、再次使用</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> registry-20190618.tar.gz <span class="hljs-attr">-C</span> /opt/
 
-docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> registry <span class="hljs-attr">-p</span> 4000:5000 <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/registry/:/var/lib/registry/docker/registry registry:latest
+docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> registry <span class="hljs-attr">-p</span> 4000:5000 <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/registry/:/var/lib/registry registry:latest
 </code></pre>
 <h2 id="二docker-harbor">二、docker harbor</h2>
 <p>这是 Harbor 1.5 的安装记录。其他版本请参考 <a href="https://goharbor.io/docs/" target="_blank">Harbor 文档</a> 和<a href="harbor.html">证书配置示例</a>。</p>
 <h3 id="1安装dockerdocker-compose">1、安装docker、docker-compose</h3>
-<pre><code>yum -y install yum-utils device-mapper-persistent-data lvm2
-yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-yum -y install docker-ce
+<pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install yum-utils device-mapper-persistent-data lvm2
+yum-config-manager <span class="hljs-attr">--add-repo</span> https://download.docker.com/linux/centos/docker-ce.repo
+yum <span class="hljs-attr">-y</span> install docker-ce
 systemctl start docker
-systemctl enable docker
-curl -L https://github.com/docker/compose/releases/download/1.22.0/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
-chmod +x /usr/local/bin/docker-compose
+systemctl <span class="hljs-built_in">enable</span> docker
+curl <span class="hljs-attr">-L</span> https://github.com/docker/compose/releases/download/1.22.0/docker-compose-$(<span class="hljs-built_in">uname</span> <span class="hljs-attr">-s</span>)-$(<span class="hljs-built_in">uname</span> <span class="hljs-attr">-m</span>) <span class="hljs-attr">-o</span> /usr/local/bin/docker-compose
+<span class="hljs-built_in">chmod</span> +x /usr/local/bin/docker-compose
 </code></pre>
 <h3 id="2下载harbor-offline-installer-v152tgz">2、下载harbor-offline-installer-v1.5.2.tgz</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-xvf</span> harbor-offline-installer-v1.5.2.tgz
 <span class="hljs-built_in">cd</span> harbor
 </code></pre>
 <h3 id="3编辑配置文件-harborcfg">3、编辑配置文件 harbor.cfg</h3>
-<pre><code>hostname = 192.168.21.232
-customize_crt = off
-harbor_admin_password = admin
+<pre><code class="lang-ini"><span class="hljs-attr">hostname</span> = &lt;harbor-host&gt;
+<span class="hljs-attr">customize_crt</span> = <span class="hljs-literal">off</span>
+<span class="hljs-attr">harbor_admin_password</span> = &lt;管理员密码&gt;
 </code></pre>
 <h3 id="4安装">4、安装</h3>
-<pre><code>./install.sh
+<pre><code class="lang-bash">./install.sh
 </code></pre>
 <h3 id="5使用">5、使用</h3>
 <p><a href="harbor.html">Harbor 镜像与 Chart 管理</a></p>
-<pre><code>浏览器登陆 192.168.21.232
+<pre><code class="lang-text">浏览器登录 &lt;harbor-host&gt;
 
-创建项目公开项目 test
+创建公开项目 test
 
 客户端配置
 tee /etc/docker/daemon.json &lt;&lt;-'EOF'
 {
-  "insecure-registries": ["192.168.21.232"]
+  "insecure-registries": ["&lt;harbor-host&gt;"]
 }
 EOF
 
@@ -3180,7 +3180,7 @@ push image 先 login
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker Registry 私有仓库","level":"1.12.12","depth":2,"next":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"previous":{"title":"overlay2 镜像分层与存储","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_registry.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker Registry 私有仓库","level":"1.12.12","depth":2,"next":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"previous":{"title":"overlay2 镜像分层与存储","level":"1.12.11","depth":2,"path":"notes/docker/overlay2.md","ref":"notes/docker/overlay2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker_registry.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3203,8 +3203,8 @@ push image 先 login
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

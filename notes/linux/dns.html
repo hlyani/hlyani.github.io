@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,14 +3072,14 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="dnsmasq-本地-dns-服务">dnsmasq 本地 DNS 服务</h1>
-<p>先在服务端运行 <code>dnsmasq --test</code>，再从客户端用 <code>dig @192.168.0.127 你的域名</code> 直接查询示例服务器。直接查询成功而系统解析失败时，检查客户端实际使用的解析器及缓存。</p>
+<p>先在服务端运行 <code>dnsmasq --test</code>，再从客户端用 <code>dig @192.0.2.127 你的域名</code> 直接查询示例服务器。直接查询成功而系统解析失败时，检查客户端实际使用的解析器及缓存。在 Kubernetes 中以 ConfigMap/Helm 部署 dnsmasq 见 <a href="../docker/k8s_yaml.html">Kubernetes 工作负载与 YAML 清单</a>。</p>
 <h2 id="一简要配置">一、简要配置</h2>
-<h3 id="1dns-节点如1921680127">1.dns 节点(如192.168.0.127)</h3>
+<h3 id="1dns-节点如19202127">1、dns 节点(如192.0.2.127)</h3>
 <blockquote>
 <p>确保53端口不被占用</p>
 </blockquote>
-<pre><code>vim /etc/dnsmasq.conf
-no-hosts
+<p><code>vim /etc/dnsmasq.conf</code></p>
+<pre><code class="lang-text">no-hosts
 no-resolv
 no-poll
 neg-ttl=3600
@@ -3091,7 +3091,7 @@ log-facility=/var/log/dnsmasq.log
 all-servers
 server=114.114.114.114
 server=8.8.8.8
-address=/hl.cn/10.0.0.127
+address=/&lt;内部域名&gt;/198.51.100.127
 </code></pre>
 <pre><code class="lang-bash">systemctl restart dnsmasq
 </code></pre>
@@ -3109,15 +3109,15 @@ address=/hl.cn/10.0.0.127
 <p>log-async=10            # 异步写日志，10 行合并写入一次，减少 I/O 压力</p>
 <p>log-facility=/var/log/dnsmasq.log  # 日志输出路径，可按需调整</p>
 </blockquote>
-<pre><code># 配置测试
-dnsmasq --test
+<pre><code class="lang-bash"><span class="hljs-comment"># 配置测试</span>
+dnsmasq <span class="hljs-attr">--test</span>
 </code></pre>
-<h3 id="2使用节点">2.使用节点</h3>
+<h3 id="2使用节点">2、使用节点</h3>
 <blockquote>
 <p>永久修改，需修改网卡 dns</p>
 </blockquote>
-<pre><code>vim /etc/resolv.conf
-nameserver 192.168.0.127
+<p><code>vim /etc/resolv.conf</code></p>
+<pre><code class="lang-text">nameserver 192.0.2.127
 # 每次查询的超时时间为 1 秒
 # 每个服务器的重试次数为 3 次
 # 启用 DNS 轮询，按顺序使用多个 nameserver
@@ -3126,70 +3126,74 @@ options timeout:1 attempts:3 rotate
 <h2 id="二测试">二、测试</h2>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> dnsperf
 </code></pre>
-<pre><code>cat domains.txt 
-hl.cn A
+<pre><code class="lang-text">cat domains.txt
+&lt;内部域名&gt; A
 xxx.yyy A
 </code></pre>
-<pre><code>dnsperf -s 192.168.0.127 -p 53 -d domains.txt -c 256 -l 10
+<pre><code class="lang-bash">dnsperf <span class="hljs-attr">-s</span> 192.0.2.127 <span class="hljs-attr">-p</span> 53 <span class="hljs-attr">-d</span> domains.txt <span class="hljs-attr">-c</span> 256 <span class="hljs-attr">-l</span> 10
 </code></pre>
 <h2 id="三其他">三、其他</h2>
+<p>本节为基于上游 resolv-file 的传统配置，与「一」的 no-resolv 方案二选一，不要同时混用。</p>
 <h3 id="1安装">1、安装</h3>
-<pre><code>yum方式安装，如下：
-yum -y install dnsmasq
-dnsmasq -v
+<pre><code class="lang-bash"><span class="hljs-comment"># yum方式安装，如下：</span>
+yum <span class="hljs-attr">-y</span> install dnsmasq
+dnsmasq <span class="hljs-attr">-v</span>
 
-apt-get方式安装，如下：
-apt-get -y install dnsmasq
-dnsmasq -v
+<span class="hljs-comment"># apt-get方式安装，如下：</span>
+apt-get <span class="hljs-attr">-y</span> install dnsmasq
+dnsmasq <span class="hljs-attr">-v</span>
 </code></pre>
 <h3 id="2编辑配置文件">2、编辑配置文件</h3>
-<pre><code>vim /etc/dnsmasq.conf
-resolv-file=/etc/resolv.dnsmasq.conf
-strict-order
+<pre><code class="lang-bash">vim /etc/dnsmasq.conf
+<span class="hljs-comment"># 加入：</span>
+<span class="hljs-comment"># resolv-file=/etc/resolv.dnsmasq.conf</span>
+<span class="hljs-comment"># strict-order</span>
 
-echo 'resolv-file=/etc/dnsmasq.d/resolv.dnsmasq.conf' &gt;&gt; /etc/dnsmasq.conf
-echo 'addn-hosts=/etc/dnsmasq.d/dnsmasq.hosts' &gt;&gt; /etc/dnsmasq.conf
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'resolv-file=/etc/dnsmasq.d/resolv.dnsmasq.conf'</span> &gt;&gt; /etc/dnsmasq.conf
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'addn-hosts=/etc/dnsmasq.d/dnsmasq.hosts'</span> &gt;&gt; /etc/dnsmasq.conf
 </code></pre>
-<h3 id="3添加开机启动">3、添加开机启动</h3>
-<pre><code>/etc/init.d/dnsmasq restart
+<h3 id="3设置开机启动并重启">3、设置开机启动并重启</h3>
+<pre><code class="lang-bash">systemctl <span class="hljs-built_in">enable</span> dnsmasq
+systemctl restart dnsmasq
 </code></pre>
 <h3 id="4检查是否启动">4、检查是否启动</h3>
-<pre><code class="lang-bash">netstat <span class="hljs-attr">-tunlp</span>|grep 53
+<pre><code class="lang-bash">netstat <span class="hljs-attr">-tunlp</span> | grep 53
 </code></pre>
-<h3 id="5使用dns加快解析速度打开etcdnsmasqconf文件server后面可以添加指定的dns例如不同的网站使用不同的dns">5、使用DNS加快解析速度。打开/etc/dnsmasq.conf文件，server=后面可以添加指定的DNS，例如不同的网站使用不同的DNS。</h3>
+<h3 id="5使用dns加快解析速度">5、使用DNS加快解析速度</h3>
+<p>打开/etc/dnsmasq.conf文件，server=后面可以添加指定的DNS，例如不同的网站使用不同的DNS。</p>
 <ul>
 <li>国内指定DNS</li>
 </ul>
-<pre><code>server=/cn/114.114.114.114
+<pre><code class="lang-text">server=/cn/114.114.114.114
 server=/taobao.com/114.114.114.114
 server=/taobaocdn.com/114.114.114.114
 </code></pre>
 <ul>
 <li>指定DNS</li>
 </ul>
-<pre><code>server=/google.com/223.5.5.5
+<pre><code class="lang-text">server=/google.com/223.5.5.5
 </code></pre>
 <ul>
 <li>屏蔽网站/广告</li>
 </ul>
-<pre><code>vim /etc/dnsmasq.conf
-address=/ad.youku.com/127.0.0.1
+<p><code>vim /etc/dnsmasq.conf</code></p>
+<pre><code class="lang-text">address=/ad.youku.com/127.0.0.1
 address=/ad.iqiyi.com/127.0.0.1
 </code></pre>
 <blockquote>
-<p>指定域名解析到特定的IP上。这个功能可以让你控制一些网站的访问，非法的DNS就经常把一些正规的网站解析到不正确IP上。
-address=/olinux.org.cn/123.123.123.123</p>
+<p>指定域名解析到特定的IP上。这个功能可以让你控制一些网站的访问，非法的DNS就经常把一些正规的网站解析到不正确IP上。例如 <code>address=/olinux.org.cn/123.123.123.123</code>。</p>
 </blockquote>
 <blockquote>
 <p>内网DNS(DNS劫持)。首先将局域网中的所有的设备的本地DNS设置为已经安装Dnsmasq的服务器IP地址。然后修改已经安装Dnsmasq的服务器Hosts文件：/etc/hosts，指定域名到特定的IP中。</p>
 </blockquote>
 <h3 id="6其他电脑配置dns检查测试缓存">6、其他电脑配置dns，检查测试缓存</h3>
-<pre><code>dig www.baidu.com
+<pre><code class="lang-bash">dig www.baidu.com
 </code></pre>
 <h3 id="7dnsmasq小结">7、Dnsmasq小结</h3>
-<pre><code>     1、Dnsmasq作为本地DNS服务器安装方便，操作简单，改动的地方也不是很多，如果用VPS来搭建本地DNS，响应的速度会更快，也更稳定。
-     2、Dnsmasq的功能强大，反DNS劫持、加快解析速度、屏蔽广告、控制内网DNS、强制域名跳转到特定IP上等这些功能在我们的实际的生活中都是很有用的。
-</code></pre>
+<ol>
+<li>Dnsmasq作为本地DNS服务器安装方便，操作简单，改动的地方也不是很多，如果用VPS来搭建本地DNS，响应的速度会更快，也更稳定。</li>
+<li>Dnsmasq的功能强大，反DNS劫持、加快解析速度、屏蔽广告、控制内网DNS、强制域名跳转到特定IP上等这些功能在我们的实际的生活中都是很有用的。</li>
+</ol>
 
                                 
                                 </section>
@@ -3216,7 +3220,7 @@ address=/olinux.org.cn/123.123.123.123</p>
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"next":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"path":"notes/linux/ib.md","ref":"notes/linux/ib.md","articles":[]},"previous":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"path":"notes/linux/tcpdump.md","ref":"notes/linux/tcpdump.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/dns.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"next":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"path":"notes/linux/ib.md","ref":"notes/linux/ib.md","articles":[]},"previous":{"title":"tcpdump 抓包与过滤规则","level":"1.11.11","depth":2,"path":"notes/linux/tcpdump.md","ref":"notes/linux/tcpdump.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/dns.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3239,8 +3243,8 @@ address=/olinux.org.cn/123.123.123.123</p>
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

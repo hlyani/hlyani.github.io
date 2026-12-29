@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3080,11 +3080,11 @@
 <pre><code class="lang-bash">pip install Flask
 </code></pre>
 <h3 id="2测试">2、测试</h3>
-<pre><code>python -c "import flask"
-flask --version
+<pre><code class="lang-bash">python <span class="hljs-attr">-c</span> <span class="hljs-string">"import flask"</span>
+flask <span class="hljs-attr">--version</span>
 </code></pre>
 <h3 id="3一般flask项目的目录结构">3、一般flask项目的目录结构</h3>
-<pre><code>flask-demo/
+<pre><code class="lang-text">flask-demo/
   ├ run.py           # 应用启动程序
   ├ config.py        # 环境配置
   ├ requirements.txt # 列出应用程序依赖的所有Python包
@@ -3117,7 +3117,7 @@ app = Flask(__name__)
     app.<span class="hljs-title function_ invoke__">run</span>(host=<span class="hljs-string">"0.0.0.0"</span>)
 </code></pre>
 <h3 id="2运行">2、运行</h3>
-<pre><code>python hello.py
+<pre><code class="lang-text">python hello.py
 
  * Running on http://0.0.0.0:5000/
 </code></pre>
@@ -3144,18 +3144,18 @@ app = Flask(__name__)
 <blockquote>
 <p>编辑 hello.py</p>
 </blockquote>
-<pre><code>from  flask import  Flask
-from  flask import  render_template
+<pre><code class="lang-python"><span class="hljs-keyword">from</span>  flask <span class="hljs-keyword">import</span>  Flask
+<span class="hljs-keyword">from</span>  flask <span class="hljs-keyword">import</span>  render_template
 
 app  =  Flask(__name__)
-@app.route('/hello')
-@app.route('/hello/&lt;name&gt;')
+<span class="hljs-meta">@app.route(<span class="hljs-params"><span class="hljs-string">'/hello'</span></span>)</span>
+<span class="hljs-meta">@app.route(<span class="hljs-params"><span class="hljs-string">'/hello/&lt;name&gt;'</span></span>)</span>
 
-def  hello(name=None):
-    return  render_template('hello.html',  name=name)
+<span class="hljs-keyword">def</span>  <span class="hljs-title function_">hello</span>(<span class="hljs-params">name=<span class="hljs-literal">None</span></span>):
+    <span class="hljs-keyword">return</span>  render_template(<span class="hljs-string">'hello.html'</span>,  name=name)
 
-if  __name__  ==  '__main__':
-    app.run(host='0.0.0.0',  debug=True)
+<span class="hljs-keyword">if</span>  __name__  ==  <span class="hljs-string">'__main__'</span>:
+    app.<span class="hljs-title function_ invoke__">run</span>(host=<span class="hljs-string">'0.0.0.0'</span>,  debug=<span class="hljs-literal">True</span>)
 </code></pre>
 <blockquote>
 <p>浏览器访问： <a href="http://192.168.1.1:5000/hello/man" target="_blank">http://192.168.1.1:5000/hello/man</a> </p>
@@ -3178,12 +3178,12 @@ if  __name__  ==  '__main__':
 <blockquote>
 <p>修改之前的 hello.html</p>
 </blockquote>
-<pre><code>{%  extends  "layout.html" %}
+<pre><code class="lang-html">{%  extends  "layout.html" %}
 {%  block  body  %}
 {%  if  name  %}
-&lt;h1&gt;Hello {{ name }}!&lt;/h1&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Hello {{ name }}!<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
 {% else %}
-&lt;h1&gt;Hello World!&lt;/h1&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Hello World!<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
 {%  endif  %}
 {%  endblock  %}
 </code></pre>
@@ -3194,24 +3194,28 @@ if  __name__  ==  '__main__':
 <blockquote>
 <p>打开页面，你会看到”Hello Flask”字样，而且”Flask”是斜体的，因为我们加了”em”标签。但有时我们并不想让这些HTML标签自动转义，特别是传递表单参数时，很容易导致HTML注入的漏洞。我们把上面的代码改下，引入”Markup”类：</p>
 </blockquote>
-<pre><code>from  flask import  Flask,  Markup
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> flask <span class="hljs-keyword">import</span> Flask
+<span class="hljs-keyword">from</span> markupsafe <span class="hljs-keyword">import</span> Markup
 
 app  =  Flask(__name__)
 
-@app.route('/')
+<span class="hljs-meta">@app.route(<span class="hljs-params"><span class="hljs-string">'/'</span></span>)</span>
 
-def  index():
-    return  Markup('&lt;div&gt;Hello %s&lt;/div&gt;')  %  '&lt;em&gt;Flask&lt;/em&gt;'
+<span class="hljs-keyword">def</span>  <span class="hljs-title function_">index</span>():
+    <span class="hljs-keyword">return</span>  Markup(<span class="hljs-string">'&lt;div&gt;Hello %s&lt;/div&gt;'</span>)  %  <span class="hljs-string">'&lt;em&gt;Flask&lt;/em&gt;'</span>
 </code></pre>
+<blockquote>
+<p>Flask 2.2 起弃用 <code>from flask import Markup</code>，2.3 起移除（2.3.1 曾短暂恢复）；新代码应像上例一样从 markupsafe 导入。Markup 只用于包装可信的 HTML 片段，用户输入仍应走自动转义。</p>
+</blockquote>
 <h3 id="6request-对象">6、request 对象</h3>
 <p>沿用第 4 节的 <code>layout.html</code>，把下面的登录表单放在同一个 <code>templates</code> 目录中。</p>
 <h4 id="loginhtml">login.html</h4>
-<pre><code>{% extends "layout.html" %}
+<pre><code class="lang-html">{% extends "layout.html" %}
 {% block body %}
-&lt;form name="login" action="/login" method="post"&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"login"</span> <span class="hljs-attr">action</span>=<span class="hljs-string">"/login"</span> <span class="hljs-attr">method</span>=<span class="hljs-string">"post"</span>&gt;</span>
 Hello {{ title }}, please login by:
-&lt;input type="text" name="user" /&gt;
-&lt;/form&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">"text"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"user"</span> /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
 {% endblock %}
 </code></pre>
 <pre><code class="lang-python"><span class="hljs-keyword">from</span> flask <span class="hljs-keyword">import</span> Flask,url_for,request,render_template
@@ -3314,7 +3318,7 @@ app = Flask(__name__)
 <span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">"__main__"</span>:
     app.<span class="hljs-title function_ invoke__">run</span>(debug=<span class="hljs-literal">True</span>)
 </code></pre>
-<pre><code class="lang-python"><span class="hljs-keyword">from</span> flask <span class="hljs-keyword">import</span> Flask,abort
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> flask <span class="hljs-keyword">import</span> Flask, abort, render_template
 
 app = Flask(__name__)
 
@@ -3380,9 +3384,10 @@ app = Flask(__name__)
 <ol>
 <li>watchdog</li>
 </ol>
-<pre><code class="lang-python">pip install watchdog
-
-<span class="hljs-keyword">import</span> json
+<pre><code class="lang-bash">pip install watchdog
+</code></pre>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> json
+<span class="hljs-keyword">import</span> time
 <span class="hljs-keyword">from</span> watchdog.observers <span class="hljs-keyword">import</span> Observer
 <span class="hljs-keyword">from</span> watchdog.events <span class="hljs-keyword">import</span> FileSystemEventHandler
 
@@ -3408,7 +3413,7 @@ observer.<span class="hljs-title function_ invoke__">start</span>()
 
 <span class="hljs-keyword">try</span>:
     <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
-        <span class="hljs-keyword">pass</span>
+        time.<span class="hljs-title function_ invoke__">sleep</span>(<span class="hljs-number">1</span>)  <span class="hljs-comment"># 避免空转占满 CPU</span>
 <span class="hljs-keyword">except</span> KeyboardInterrupt:
     observer.<span class="hljs-title function_ invoke__">stop</span>()
 observer.<span class="hljs-title function_ invoke__">join</span>()
@@ -3429,14 +3434,14 @@ observer.<span class="hljs-title function_ invoke__">join</span>()
 <ol start="3">
 <li>inotify-tools</li>
 </ol>
-<pre><code>apk add inotify-tools  # Alpine
-apt-get update &amp;&amp; apt-get install -y inotify-tools  # Debian/Ubuntu
+<pre><code class="lang-bash">apk add inotify-tools  <span class="hljs-comment"># Alpine</span>
+apt-get update &amp;&amp; apt-get install <span class="hljs-attr">-y</span> inotify-tools  <span class="hljs-comment"># Debian/Ubuntu</span>
 
-while inotifywait -e modify /conf/app.conf; do
-    echo "Config file changed, reloading..."
-    # 在这里可以执行重载命令，比如：
-    # nginx -s reload
-done
+<span class="hljs-keyword">while</span> inotifywait <span class="hljs-attr">-e</span> modify /conf/app.conf; <span class="hljs-keyword">do</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"Config file changed, reloading..."</span>
+    <span class="hljs-comment"># 在这里可以执行重载命令，比如：</span>
+    <span class="hljs-comment"># nginx -s reload</span>
+<span class="hljs-keyword">done</span>
 </code></pre>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
@@ -3458,8 +3463,11 @@ done
   <span class="hljs-attr">volumes:</span>
   <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">config-volume</span>
     <span class="hljs-attr">configMap:</span>
-      <span class="hljs-attr">name:</span> <span class="hljs-string">my-config</span>    
+      <span class="hljs-attr">name:</span> <span class="hljs-string">my-config</span>
 </code></pre>
+<blockquote>
+<p>注意：busybox 镜像默认不带 inotifywait，sidecar 需使用安装了 inotify-tools 的自定义镜像；<code>kill -HUP 1</code> 只作用于本容器的 PID 1，默认不共享进程命名空间时通知不到应用容器，可设置 <code>shareProcessNamespace: true</code> 或改用其他重载机制。</p>
+</blockquote>
 <h3 id="13gunicorn">13、gunicorn</h3>
 <blockquote>
 <p>gunicorn_config.py</p>
@@ -3610,14 +3618,14 @@ client_urls_prefix = [
 <blockquote>
 <p>entrypoint.sh</p>
 </blockquote>
-<pre><code>host=0.0.0.0
+<pre><code class="lang-bash">host=0.0.0.0
 port=9380
 
-while [ 1 -eq 1 ];do
-    python3 -m gunicorn -w 2 -k gevent -b $host:$port -c /api/gunicorn_config.py api.apps:app
-done
+<span class="hljs-keyword">while</span> [ 1 <span class="hljs-attr">-eq</span> 1 ];<span class="hljs-keyword">do</span>
+    python3 <span class="hljs-attr">-m</span> gunicorn <span class="hljs-attr">-w</span> 2 <span class="hljs-attr">-k</span> gevent <span class="hljs-attr">-b</span> <span class="hljs-variable">$host</span>:<span class="hljs-variable">$port</span> <span class="hljs-attr">-c</span> /api/gunicorn_config.py api.apps:app
+<span class="hljs-keyword">done</span>
 
-wait;
+<span class="hljs-built_in">wait</span>;
 </code></pre>
 <p><strong>进程生命周期钩子</strong></p>
 <table>
@@ -3651,7 +3659,7 @@ wait;
 <tr>
 <td><code>when_ready(server)</code></td>
 <td><strong>主进程完成启动</strong></td>
-<td>适用于 Gunicorn <strong>完成所有 worker 进程初始化后</strong>，可以用来发送通知</td>
+<td>主进程初始化完成、fork worker 之前触发，可用来发送通知</td>
 </tr>
 <tr>
 <td><code>on_exit(server)</code></td>
@@ -3680,7 +3688,7 @@ wait;
 </tr>
 <tr>
 <td><code>worker_int(worker)</code></td>
-<td><strong>Worker 进程收到 <code>SIGINT</code></strong></td>
+<td><strong>Worker 进程收到 <code>SIGINT</code>/<code>SIGQUIT</code> 退出后</strong></td>
 <td>适合做 Worker 进程内的清理，如关闭数据库连接</td>
 </tr>
 <tr>
@@ -3694,55 +3702,55 @@ wait;
 <td>可以用于释放资源，比如关闭数据库连接、缓存等</td>
 </tr>
 <tr>
-<td><code>worker_ready(server, worker)</code></td>
-<td><strong>Worker 进程初始化完成</strong></td>
-<td>Worker 完成启动后触发</td>
+<td><code>post_worker_init(worker)</code></td>
+<td><strong>Worker 初始化应用完成</strong></td>
+<td>Worker 加载完应用后触发（Gunicorn 没有 worker_ready 钩子）</td>
 </tr>
 <tr>
-<td><code>nanny_callback(server, worker)</code></td>
-<td><strong>Worker 进程异常时触发</strong></td>
-<td>适用于健康检查、异常恢复</td>
+<td><code>child_exit(server, worker)</code></td>
+<td><strong>Worker 子进程退出后</strong></td>
+<td>在主进程触发，适合统计与清理（Gunicorn 没有 nanny_callback 钩子）</td>
 </tr>
 </tbody></table>
 <h3 id="14uv">14、uv</h3>
 <blockquote>
-<p><code>uv</code> 是一个比 <code>pip</code> 更快的 Python 依赖管理工具的命令</p>
+<p><code>uv</code> 是用 Rust 编写的 Python 包与项目管理工具，命令用法类似 pip，但解析和安装更快。镜像源与 <code>uv pip</code> 接口另见 <a href="../pip.html">pip 与 uv 镜像源</a>。</p>
 </blockquote>
-<pre><code>pip3 config set global.index-url https://mirrors.aliyun.com/pypi/simple &amp;&amp; \
-pip3 config set global.trusted-host mirrors.aliyun.com; \
-mkdir -p /etc/uv &amp;&amp; \
-echo "[[index]]" &gt; /etc/uv/uv.toml &amp;&amp; \
-echo 'url = "https://mirrors.aliyun.com/pypi/simple"' &gt;&gt; /etc/uv/uv.toml &amp;&amp; \
-echo "default = true" &gt;&gt; /etc/uv/uv.toml; \
+<pre><code class="lang-bash">pip3 config <span class="hljs-built_in">set</span> global.index-url https://mirrors.aliyun.com/pypi/simple &amp;&amp; \
+pip3 config <span class="hljs-built_in">set</span> global.trusted-host mirrors.aliyun.com; \
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/uv &amp;&amp; \
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"[[index]]"</span> &gt; /etc/uv/uv.toml &amp;&amp; \
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'url = "https://mirrors.aliyun.com/pypi/simple"'</span> &gt;&gt; /etc/uv/uv.toml &amp;&amp; \
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"default = true"</span> &gt;&gt; /etc/uv/uv.toml; \
 pipx install uv
 </code></pre>
 <p><strong>pyproject.toml</strong></p>
-<pre><code>uv init
+<pre><code class="lang-bash">uv init
 </code></pre>
 <blockquote>
 <p><code>pyproject.toml</code> 取代了 <code>setup.py</code> 和 <code>requirements.txt</code>，让 Python 项目更加标准化。</p>
 </blockquote>
-<pre><code>uv add requests
+<pre><code class="lang-bash">uv add requests
 </code></pre>
 <p><strong>uv.lock</strong></p>
 <blockquote>
 <p> 重新解析 <code>pyproject.toml</code> 并更新 <code>uv.lock</code></p>
 </blockquote>
-<pre><code>uv resolve
+<pre><code class="lang-bash">uv lock
 </code></pre>
 <blockquote>
 <p>遇到依赖冲突，可以删除 uv.lock 并重新解析：</p>
 </blockquote>
-<pre><code>rm uv.lock
-uv resolve
+<pre><code class="lang-bash"><span class="hljs-built_in">rm</span> uv.lock
+uv lock
 </code></pre>
 <blockquote>
 <p>用于<strong>在 Python 3.10 环境下，根据 <code>uv.lock</code> 严格安装锁定版本的依赖</strong>，不会重新解析 <code>pyproject.toml</code></p>
 </blockquote>
-<pre><code>uv sync --python 3.10 --frozen
+<pre><code class="lang-bash">uv <span class="hljs-built_in">sync</span> <span class="hljs-attr">--python</span> 3.10 <span class="hljs-attr">--frozen</span>
 </code></pre>
 <blockquote>
-<p><code>--frozen</code>：严格按照锁定文件（如 <code>requirements.txt</code> 或 <code>poetry.lock</code> / <code>pipenv.lock</code> / <code>uv.lock</code>）中的版本安装，<strong>不做版本解析</strong>（类似于 <code>pip install --require-hashes</code>）。</p>
+<p><code>--frozen</code>：不检查 <code>uv.lock</code> 是否与 <code>pyproject.toml</code> 一致，直接按 <code>uv.lock</code> 中的锁定版本安装，<strong>不做版本解析</strong>。uv 只读取 <code>uv.lock</code>，不识别 poetry.lock / pipenv.lock；<code>pip install --require-hashes</code> 是校验哈希，两者并不等价。</p>
 </blockquote>
 <table>
 <thead>
@@ -3879,42 +3887,42 @@ uv resolve
 </tr>
 </tbody></table>
 <p>sync</p>
-<pre><code># 同步所有依赖（包括dev）
-uv sync
+<pre><code class="lang-bash"><span class="hljs-comment"># 同步所有依赖（包括dev）</span>
+uv <span class="hljs-built_in">sync</span>
 
-# 仅同步生产依赖
-uv sync --production
+<span class="hljs-comment"># 排除 dev 组（仅生产依赖）</span>
+uv <span class="hljs-built_in">sync</span> <span class="hljs-attr">--no-dev</span>
 
-# 同步并清理多余包
-uv sync --clean
+<span class="hljs-comment"># uv sync 默认精确同步，会自动移除多余包；要保留多余包用 --inexact</span>
+uv <span class="hljs-built_in">sync</span>
 </code></pre>
 <p>lock</p>
-<pre><code># 生成新锁定文件
+<pre><code class="lang-bash"><span class="hljs-comment"># 生成新锁定文件</span>
 uv lock
 
-# 检查更新但不写入（dry-run）
-uv lock --check
+<span class="hljs-comment"># 检查锁文件是否与 pyproject.toml 一致（不写入）</span>
+uv lock <span class="hljs-attr">--check</span>
 
-# 强制重新解析
-uv lock --update
+<span class="hljs-comment"># 在约束范围内升级到最新版本（也可 --upgrade-package 指定单个包）</span>
+uv lock <span class="hljs-attr">--upgrade</span>
 </code></pre>
 <p>tree</p>
-<pre><code># 显示完整依赖树
+<pre><code class="lang-bash"><span class="hljs-comment"># 显示完整依赖树</span>
 uv tree
 
-# 仅显示指定包的依赖路径
+<span class="hljs-comment"># 仅显示指定包的依赖路径</span>
 uv tree flask
 
-# 反向追溯依赖（谁依赖了这个包）
-uv tree --reverse sqlalchemy
+<span class="hljs-comment"># 反向追溯依赖（谁依赖了这个包；--reverse 是 --invert 的别名）</span>
+uv tree <span class="hljs-attr">--reverse</span> sqlalchemy
 
-# 输出为JSON格式
-uv tree --format json
+<span class="hljs-comment"># 输出为JSON格式</span>
+uv tree <span class="hljs-attr">--format</span> json
 </code></pre>
 <p>创建虚拟环境</p>
-<pre><code>uv venv -p 3.12
+<pre><code class="lang-bash">uv venv <span class="hljs-attr">-p</span> 3.12
 
-uv pip install -e .
+uv pip install <span class="hljs-attr">-e</span> .
 </code></pre>
 <p>uv python</p>
 <table>
@@ -3950,7 +3958,7 @@ uv pip install -e .
 </tr>
 </tbody></table>
 <h3 id="15skywalking">15、skywalking</h3>
-<pre><code>uv pip install apache-skywalking==1.1.0
+<pre><code class="lang-bash">uv pip install apache-skywalking==1.1.0
 </code></pre>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">register_skywalking_server</span>():
     services = os.<span class="hljs-property">environ</span>.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-string">'SW_AGENT_COLLECTOR_BACKEND_SERVICES'</span>)
@@ -3964,12 +3972,13 @@ uv pip install -e .
             logging.<span class="hljs-title function_ invoke__">error</span>(<span class="hljs-string">"Failed to register to skywalking: %s"</span>, e)
 </code></pre>
 <h3 id="16logging">16、logging</h3>
-<pre><code>logging.getLogger("nacos").setLevel(logging.WARNING)
+<pre><code class="lang-python">logging.<span class="hljs-title function_ invoke__">getLogger</span>(<span class="hljs-string">"nacos"</span>).<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">WARNING</span>)
 
-logging.getLogger("nacos").disabled = True
+logging.<span class="hljs-title function_ invoke__">getLogger</span>(<span class="hljs-string">"nacos"</span>).<span class="hljs-property">disabled</span> = <span class="hljs-literal">True</span>
 
-logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
+logging.<span class="hljs-title function_ invoke__">getLogger</span>(<span class="hljs-string">"nacos.heartbeat"</span>).<span class="hljs-title function_ invoke__">setLevel</span>(logging.<span class="hljs-property">WARNING</span>)
 </code></pre>
+<p>这里只是压低第三方库的日志噪音。logging 的级别、处理器与配置文件用法见 <a href="python_logging.html">Python logging</a>。</p>
 
                                 
                                 </section>
@@ -3996,7 +4005,7 @@ logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Flask 路由、模板与请求处理","level":"1.20.10","depth":2,"next":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"previous":{"title":"Python 正则表达式与匹配示例","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/flask.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Flask 路由、模板与请求处理","level":"1.20.10","depth":2,"next":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"previous":{"title":"Python 正则表达式与匹配示例","level":"1.20.9","depth":2,"path":"notes/python/regular_expression.md","ref":"notes/python/regular_expression.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/flask.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4019,8 +4028,8 @@ logging.getLogger("nacos.heartbeat").setLevel(logging.WARNING)
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,9 +3072,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="guestfish-离线查看虚拟机镜像">guestfish 离线查看虚拟机镜像</h1>
-<p>检查镜像内容优先使用 <code>guestfish --ro</code> 打开离线副本。先识别分区和逻辑卷，再挂载需要查看的文件系统。不要对运行中虚拟机使用可写方式打开同一磁盘。</p>
+<p>检查镜像内容优先使用 <code>guestfish --ro</code> 打开离线副本。先识别分区和逻辑卷，再挂载需要查看的文件系统。不要对运行中虚拟机使用可写方式打开同一磁盘。本篇讲 libguestfs 离线查看与修改；从零制作 OpenStack 镜像（virt-install、cloud-init 等）见 <a href="../openstack/make_openstack_image.html">OpenStack 镜像制作与属性配置</a>。</p>
+<p>virt-* 工具用 <code>-a 镜像文件</code> 指定磁盘镜像，或 <code>-d 域名</code> 指定 libvirt 虚拟机。</p>
 <h2 id="1安装相关软件">1、安装相关软件</h2>
-<pre><code class="lang-bash">yum install  <span class="hljs-attr">-y</span> libguestfs-tools
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> libguestfs-tools
 </code></pre>
 <blockquote>
 <p>注意：默认安装是不安装windows系统支持的，如果需要修改windows系统镜像，需要再运行如下命令。</p>
@@ -3082,75 +3083,76 @@
 <pre><code class="lang-bash">yum install libguestfs-winsupport
 </code></pre>
 <h2 id="2查看镜像中的文件">2、查看镜像中的文件</h2>
-<pre><code>virt-cat tmp-CentOS7.4_x86_64-20171128.img /etc/hosts
+<pre><code class="lang-bash">virt-cat <span class="hljs-attr">-a</span> tmp-CentOS7.4_x86_64-20171128.img /etc/hosts
 </code></pre>
 <h2 id="3镜像磁盘空间使用查看">3、镜像磁盘空间使用查看</h2>
-<pre><code>virt-df
+<pre><code class="lang-bash">virt-df <span class="hljs-attr">-a</span> 镜像文件
+<span class="hljs-comment"># 或 virt-df -d 域名</span>
 </code></pre>
 <h2 id="4列出指定目录内文件">4、列出指定目录内文件</h2>
-<pre><code>virt-ls
+<pre><code class="lang-bash">virt-ls <span class="hljs-attr">-a</span> 镜像文件 /目录
 </code></pre>
 <h2 id="5显示指定文件内容">5、显示指定文件内容</h2>
-<pre><code>virt-cat
+<pre><code class="lang-bash">virt-cat <span class="hljs-attr">-a</span> 镜像文件 /文件路径
 </code></pre>
 <h2 id="6编辑指定文件">6、编辑指定文件</h2>
-<pre><code>virt-edit
+<pre><code class="lang-bash">virt-edit <span class="hljs-attr">-a</span> 镜像文件 /文件路径
 </code></pre>
 <h2 id="7将文件拷贝到虚拟机内部">7、将文件拷贝到虚拟机内部</h2>
-<pre><code>virt-copy-in
+<pre><code class="lang-bash">virt-copy-in <span class="hljs-attr">-a</span> 镜像文件 本地文件 /目标目录
 </code></pre>
 <h2 id="8将虚拟机内部文件拷贝出来">8、将虚拟机内部文件拷贝出来</h2>
-<pre><code>virt-copy-out
+<pre><code class="lang-bash">virt-copy-out <span class="hljs-attr">-a</span> 镜像文件 /源路径 本地目录
 </code></pre>
 <h2 id="9tar压缩文件拷贝进虚拟机并解压">9、tar压缩文件拷贝进虚拟机并解压</h2>
-<pre><code>virt-tar-in
+<pre><code class="lang-bash">virt-tar-in <span class="hljs-attr">-a</span> 镜像文件 archive.tar /目标目录
 </code></pre>
 <h2 id="10镜像内指定目录文件拷贝并压缩">10、镜像内指定目录文件拷贝并压缩</h2>
-<pre><code>virt-tar-out
+<pre><code class="lang-bash">virt-tar-out <span class="hljs-attr">-a</span> 镜像文件 /源目录 archive.tar
 </code></pre>
 <h2 id="11解压或者上传文件到虚拟机">11、解压或者上传文件到虚拟机</h2>
-<pre><code>virt-tar
+<pre><code class="lang-bash">virt-tar <span class="hljs-attr">-a</span> 镜像文件 <span class="hljs-attr">-x</span> /目录   <span class="hljs-comment"># 解包导出；-u 上传</span>
 </code></pre>
+<p><code>virt-tar</code> 为旧式合并工具，建议改用 <code>virt-tar-in</code>/<code>virt-tar-out</code>。</p>
 <h2 id="12交互的shell">12、交互的shell</h2>
-<pre><code>guestfish --rw -a CentOS-6-x86_64-GenericCloud.qcow2 
+<pre><code class="lang-text">guestfish --rw -a CentOS-6-x86_64-GenericCloud.qcow2
 
 &gt;&lt;fs&gt; run
 &gt;&lt;fs&gt; list-filesystems
-&gt;/dev/sda1: ext4
+/dev/sda1: ext4
 &gt;&lt;fs&gt; mount /dev/sda1 /
 &gt;&lt;fs&gt; edit /etc/fstab
 &gt;&lt;fs&gt; umount /
 &gt;&lt;fs&gt; exit
 </code></pre>
-<h2 id="13guestfish修改镜像格式和大小修改镜像格式和大小主要使用以下命令">13、guestfish修改镜像格式和大小，修改镜像格式和大小主要使用以下命令</h2>
-<pre><code>virt-convert - convert virtual machines between formats
+<h2 id="13格式转换工具-virt-convert">13、格式转换工具 virt-convert</h2>
+<pre><code class="lang-text">virt-convert - convert virtual machines between formats
 </code></pre>
-<h2 id="14转化虚拟机镜像格式">14、转化虚拟机镜像格式</h2>
-<pre><code>virt-resize - Resize a virtual machine disk
+<p>新版 libguestfs 中 virt-convert 已弃用，格式/平台转换建议用 virt-v2v 或 qemu-img convert。</p>
+<h2 id="14磁盘扩容工具-virt-resize">14、磁盘扩容工具 virt-resize</h2>
+<pre><code class="lang-text">virt-resize - Resize a virtual machine disk
 </code></pre>
-<h2 id="15修改虚拟机镜像磁盘">15、修改虚拟机镜像磁盘</h2>
-<pre><code>raw转qcow2格式
-需要先用qemu-img命令创建一个一样大小的空qcow2格式镜像文件，然后使用virt-convert命令，原始镜像可以是 vmware镜像vmx，kvm进行，ovf的镜像。
-virt-convert -i raw -o qcow2 old.img new.qcow2
+<h2 id="15修改虚拟机镜像磁盘示例">15、修改虚拟机镜像磁盘示例</h2>
+<pre><code class="lang-bash"><span class="hljs-comment"># raw转qcow2格式</span>
+<span class="hljs-comment"># 需要先用qemu-img命令创建一个不小于原盘的空qcow2格式镜像文件，然后使用virt-resize命令。</span>
+<span class="hljs-comment"># 原始镜像可以是 vmware镜像vmdk、kvm镜像、ovf的镜像。</span>
+qemu-img create <span class="hljs-attr">-f</span> qcow2 newdisk.qcow2 15G
+virt-resize <span class="hljs-attr">--expand</span> /dev/sda2 old.img newdisk.qcow2
 
-将指定的分区扩大5G，创建一个新的镜像，比原来大5G，然后扩展
-virt-resize --expand /dev/sda2 olddisk newdisk
+<span class="hljs-comment"># 将指定的分区扩大5G，创建一个新的镜像，比原来大5G，然后扩展</span>
+virt-resize <span class="hljs-attr">--expand</span> /dev/sda2 olddisk newdisk
 
-将boot增加200M，剩下的空间扩充给/dev/sda2
-virt-resize --resize /dev/sda1=+200M --expand /dev/sda2 \
+<span class="hljs-comment"># 将boot增加200M，剩下的空间扩充给/dev/sda2</span>
+virt-resize <span class="hljs-attr">--resize</span> /dev/sda1=+200M <span class="hljs-attr">--expand</span> /dev/sda2 \
 olddisk newdisk
 
-lv扩展
-virt-resize --expand /dev/sda2 --LV-expand /dev/vg_guest/lv_root \
+<span class="hljs-comment"># lv扩展</span>
+virt-resize <span class="hljs-attr">--expand</span> /dev/sda2 <span class="hljs-attr">--LV-expand</span> /dev/vg_guest/lv_root \
 olddisk newdisk
-
-扩展分区，并将raw格式转化成qcow2格式
-qemu-img create -f qcow2 newdisk.qcow2 15G
-virt-resize --expand /dev/sda2 olddisk newdisk.qcow2
 </code></pre>
 <blockquote>
 <p>注意：
-1、如果是扩展分区，目标磁盘文件必须大于原生磁盘；
+1、如果是扩展分区，目标磁盘文件必须大于原磁盘；
 2、磁盘缩小比较复杂，一般要求缩小到的空间远大于文件系统的大小。</p>
 </blockquote>
 
@@ -3179,7 +3181,7 @@ virt-resize --expand /dev/sda2 olddisk newdisk.qcow2
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"guestfish 离线查看虚拟机镜像","level":"1.18.7","depth":2,"next":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"previous":{"title":"QEMU Guest Agent 配置","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/guestfish.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"guestfish 离线查看虚拟机镜像","level":"1.18.7","depth":2,"next":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"previous":{"title":"QEMU Guest Agent 配置","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/guestfish.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3202,8 +3204,8 @@ virt-resize --expand /dev/sda2 olddisk newdisk.qcow2
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3077,115 +3077,117 @@
 <p><img src="../../imgs/forward_proxy.jpg" alt="forward_proxy"></p>
 <h3 id="反向代理">反向代理</h3>
 <p><img src="../../imgs/reverse_proxy.jpg" alt="reverse_proxy"></p>
-<p>由于不能直接访问google，那么可以借助NPV来实现，这就是一个简单的正向代理的例子。可以发现，正向代理“代理”的是客户端，而且客户端是知道目标的，而目标是不知道客户端是通过NPV访问的。</p>
+<p>由于不能直接访问google，那么可以借助VPN来实现，这就是一个简单的正向代理的例子。可以发现，正向代理“代理”的是客户端，而且客户端是知道目标的，而目标是不知道客户端是通过VPN访问的。</p>
 <p>当我们在外网访问百度的时候，其实会进行一个转发，代理到内网去，这就是所谓的反向代理，即反向代理“代理”的是服务器端，而且这一个过程对于客户端而言是透明的。</p>
-<h3 id="1启动ngnx">1、启动ngnx</h3>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">-p</span> 192.168.21.32:80:80 <span class="hljs-attr">--name</span> nginx nginx
+<h3 id="1启动-nginx">1、启动 nginx</h3>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">-p</span> 80:80 <span class="hljs-attr">--name</span> nginx nginx
 </code></pre>
-<h3 id="2下面四种情况分别用http19216814proxytesthtml-进行访问">2、下面四种情况分别用<a href="http://192.168.1.4/proxy/test.html" target="_blank">http://192.168.1.4/proxy/test.html</a> 进行访问。</h3>
+<h3 id="2proxy_pass-末尾斜杠的四种写法">2、proxy_pass 末尾斜杠的四种写法</h3>
+<p>下面四种情况分别用 <code>http://&lt;nginx-host&gt;/proxy/test.html</code> 进行访问。</p>
 <ul>
 <li><p>第一种：</p>
-<pre><code>location /proxy/ {
-     proxy_pass http://127.0.0.1:81/;
+<pre><code class="lang-nginx"><span class="hljs-section">location</span> /proxy/ {
+     <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:81/;
 }
-会被代理到http://127.0.0.1:81/test.html 这个url
+<span class="hljs-comment"># 会被代理到http://127.0.0.1:81/test.html 这个url</span>
 </code></pre>
 </li>
 <li><p>第二种(相对于第一种，最后少一个 /)</p>
-<pre><code>location /proxy/ {
-     proxy_pass http://127.0.0.1:81;
+<pre><code class="lang-nginx"><span class="hljs-section">location</span> /proxy/ {
+     <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:81;
 }
-会被代理到http://127.0.0.1:81/proxy/test.html 这个url
+<span class="hljs-comment"># 会被代理到http://127.0.0.1:81/proxy/test.html 这个url</span>
 </code></pre>
 </li>
 <li><p>第三种：</p>
-<pre><code>location /proxy/ {
-     proxy_pass http://127.0.0.1:81/ftlynx/;
+<pre><code class="lang-nginx"><span class="hljs-section">location</span> /proxy/ {
+     <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:81/ftlynx/;
 }
-会被代理到http://127.0.0.1:81/ftlynx/test.html 这个url。
+<span class="hljs-comment"># 会被代理到http://127.0.0.1:81/ftlynx/test.html 这个url。</span>
 </code></pre>
 </li>
 <li><p>第四种情况(相对于第三种，最后少一个 / )：</p>
-<pre><code>location /proxy/ {
-     proxy_pass http://127.0.0.1:81/ftlynx;
+<pre><code class="lang-nginx"><span class="hljs-section">location</span> /proxy/ {
+     <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:81/ftlynx;
 }
-会被代理到http://127.0.0.1:81/ftlynxtest.html 这个url
+<span class="hljs-comment"># 会被代理到http://127.0.0.1:81/ftlynxtest.html 这个url</span>
 </code></pre>
 </li>
 </ul>
-<h3 id="3配置实例nginx">3、配置实例nginx</h3>
-<pre><code>server {
-    listen 80;
-    server_name  192.168.21.33;
-#access_log  logs/quancha.access.log  main;
-#error_log  logs/quancha.error.log;
-#root   html;
-#index  index.html index.htm index.php;
+<h3 id="3配置实例-nginx">3、配置实例 nginx</h3>
+<p>后端地址为占位符：</p>
+<pre><code class="lang-nginx"><span class="hljs-section">server</span> {
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span>  &lt;server-name&gt;;
+<span class="hljs-comment">#access_log  logs/quancha.access.log  main;</span>
+<span class="hljs-comment">#error_log  logs/quancha.error.log;</span>
+<span class="hljs-comment">#root   html;</span>
+<span class="hljs-comment">#index  index.html index.htm index.php;</span>
 
-## send request back to apache ##
-location / {
-    proxy_pass  http://192.168.21.100:80;
+<span class="hljs-comment">## send request back to apache ##</span>
+<span class="hljs-section">location</span> / {
+    <span class="hljs-attribute">proxy_pass</span>  http://&lt;backend-ip&gt;:80;
 
-    #Proxy Settings
-    proxy_redirect     off;
-    proxy_set_header   Host             $host;
-    proxy_set_header   X-Real-IP        $remote_addr;
-    proxy_set_header   X-Forwarded-For  $proxy_add_x_forwarded_for;
-    proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 http_504;
-    proxy_max_temp_file_size 0;
-    proxy_connect_timeout      90;
-    proxy_send_timeout         90;
-    proxy_read_timeout         90;
-    proxy_buffer_size          4k;
-    proxy_buffers              4 32k;
-    proxy_busy_buffers_size    64k;
-    proxy_temp_file_write_size 64k;
+    <span class="hljs-comment">#Proxy Settings</span>
+    <span class="hljs-attribute">proxy_redirect</span>     <span class="hljs-literal">off</span>;
+    <span class="hljs-attribute">proxy_set_header</span>   Host             <span class="hljs-variable">$host</span>;
+    <span class="hljs-attribute">proxy_set_header</span>   X-Real-IP        <span class="hljs-variable">$remote_addr</span>;
+    <span class="hljs-attribute">proxy_set_header</span>   X-Forwarded-For  <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;
+    <span class="hljs-attribute">proxy_next_upstream</span> <span class="hljs-literal">error</span> timeout invalid_header http_500 http_502 http_503 http_504;
+    <span class="hljs-attribute">proxy_max_temp_file_size</span> <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">proxy_connect_timeout</span>      <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_send_timeout</span>         <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_read_timeout</span>         <span class="hljs-number">90</span>;
+    <span class="hljs-attribute">proxy_buffer_size</span>          <span class="hljs-number">4k</span>;
+    <span class="hljs-attribute">proxy_buffers</span>              <span class="hljs-number">4</span> <span class="hljs-number">32k</span>;
+    <span class="hljs-attribute">proxy_busy_buffers_size</span>    <span class="hljs-number">64k</span>;
+    <span class="hljs-attribute">proxy_temp_file_write_size</span> <span class="hljs-number">64k</span>;
        }
 }
 </code></pre>
-<pre><code>server
+<pre><code class="lang-nginx"><span class="hljs-section">server</span>
 {
-    listen 80;
-    server_name xxx123.tk;
-    location / {
-        proxy_redirect off;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_pass http://192.168.10.38:3000;
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span> xxx123.tk;
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_redirect</span> <span class="hljs-literal">off</span>;
+        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Forwarded-For <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;
+        <span class="hljs-attribute">proxy_pass</span> http://&lt;backend-a&gt;:3000;
     }
-    access_log logs/xxx123.tk_access.log;
+    <span class="hljs-attribute">access_log</span> logs/xxx123.tk_access.log;
 }
 </code></pre>
-<pre><code>server
+<pre><code class="lang-nginx"><span class="hljs-section">server</span>
 {
-    listen 80;
-    server_name xxx456.tk;
-    location / {
-        proxy_redirect off;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_pass http://192.168.10.40:80;
+    <span class="hljs-attribute">listen</span> <span class="hljs-number">80</span>;
+    <span class="hljs-attribute">server_name</span> xxx456.tk;
+    <span class="hljs-section">location</span> / {
+        <span class="hljs-attribute">proxy_redirect</span> <span class="hljs-literal">off</span>;
+        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;
+        <span class="hljs-attribute">proxy_set_header</span> X-Forwarded-For <span class="hljs-variable">$proxy_add_x_forwarded_for</span>;
+        <span class="hljs-attribute">proxy_pass</span> http://&lt;backend-b&gt;:80;
     }
-    access_log logs/xxx456.tk_access.log;
+    <span class="hljs-attribute">access_log</span> logs/xxx456.tk_access.log;
 }
 </code></pre>
 <h2 id="二使用">二、使用</h2>
 <h3 id="1常用配置">1、常用配置</h3>
-<pre><code>autoindex on;# 显示目录
-autoindex_exact_size on;# 显示文件大小
-autoindex_localtime on;# 显示文件时间
+<pre><code class="lang-nginx"><span class="hljs-attribute">autoindex</span> <span class="hljs-literal">on</span>;<span class="hljs-comment"># 显示目录</span>
+<span class="hljs-attribute">autoindex_exact_size</span> <span class="hljs-literal">on</span>;<span class="hljs-comment"># 显示文件大小</span>
+<span class="hljs-attribute">autoindex_localtime</span> <span class="hljs-literal">on</span>;<span class="hljs-comment"># 显示文件时间</span>
 </code></pre>
 <h3 id="2rewrite">2、rewrite</h3>
-<pre><code>location /aa {
-    rewrite "^/aa/(.*)$" /$1 break;
-    proxy_pass http://127.0.0.1:1027;
-    proxy_http_version 1.1;
-    proxy_set_header  Host             $host;
-    proxy_set_header  X-Real-IP        $remote_addr;
-    proxy_set_header X-Forwarded-scheme $scheme;
-    proxy_buffering off;
+<pre><code class="lang-nginx"><span class="hljs-section">location</span> /aa {
+    <span class="hljs-attribute">rewrite</span> <span class="hljs-string">"^/aa/(.*)$"</span> /<span class="hljs-variable">$1</span> <span class="hljs-literal">break</span>;
+    <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:1027;
+    <span class="hljs-attribute">proxy_http_version</span> <span class="hljs-number">1</span>.<span class="hljs-number">1</span>;
+    <span class="hljs-attribute">proxy_set_header</span>  Host             <span class="hljs-variable">$host</span>;
+    <span class="hljs-attribute">proxy_set_header</span>  X-Real-IP        <span class="hljs-variable">$remote_addr</span>;
+    <span class="hljs-attribute">proxy_set_header</span> X-Forwarded-scheme <span class="hljs-variable">$scheme</span>;
+    <span class="hljs-attribute">proxy_buffering</span> <span class="hljs-literal">off</span>;
 }
 </code></pre>
 <h2 id="三在-kubernetes-中验证-nginx">三、在 Kubernetes 中验证 NGINX</h2>
@@ -3216,54 +3218,54 @@ autoindex_localtime on;# 显示文件时间
 </tbody></table>
 <p>原单副本试验把 <code>nodeName</code> 写死为 <code>master</code>。复现时先核对节点存在且符合调度要求。若要比较两个路径的返回值，用 <a href="../docker/gateway_demo.html">网关测试应用</a>。</p>
 <h2 id="四文件访问">四、文件访问</h2>
-<pre><code>cat /etc/nginx/nginx.conf
-user nginx;
-worker_processes auto;
-error_log /var/log/nginx/error.log;
-pid /run/nginx.pid;
+<p><code>/etc/nginx/nginx.conf</code>：</p>
+<pre><code class="lang-nginx"><span class="hljs-attribute">user</span> nginx;
+<span class="hljs-attribute">worker_processes</span> auto;
+<span class="hljs-attribute">error_log</span> /var/log/nginx/<span class="hljs-literal">error</span>.log;
+<span class="hljs-attribute">pid</span> /run/nginx.pid;
 
-include /usr/share/nginx/modules/*.conf;
+<span class="hljs-attribute">include</span> /usr/share/nginx/modules/<span class="hljs-regexp">*.conf</span>;
 
-events {
-    worker_connections 1024;
+<span class="hljs-section">events</span> {
+    <span class="hljs-attribute">worker_connections</span> <span class="hljs-number">1024</span>;
 }
 
-http {
-    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
-                      '$status $body_bytes_sent "$http_referer" '
-                      '"$http_user_agent" "$http_x_forwarded_for"';
+<span class="hljs-section">http</span> {
+    <span class="hljs-attribute">log_format</span>  main  <span class="hljs-string">'<span class="hljs-variable">$remote_addr</span> - <span class="hljs-variable">$remote_user</span> [<span class="hljs-variable">$time_local</span>] "<span class="hljs-variable">$request</span>" '</span>
+                      <span class="hljs-string">'<span class="hljs-variable">$status</span> <span class="hljs-variable">$body_bytes_sent</span> "<span class="hljs-variable">$http_referer</span>" '</span>
+                      <span class="hljs-string">'"<span class="hljs-variable">$http_user_agent</span>" "<span class="hljs-variable">$http_x_forwarded_for</span>"'</span>;
 
-    access_log  /var/log/nginx/access.log  main;
+    <span class="hljs-attribute">access_log</span>  /var/log/nginx/access.log  main;
 
-    sendfile            on;
-    tcp_nopush          on;
-    tcp_nodelay         on;
-    keepalive_timeout   65;
-    types_hash_max_size 4096;
+    <span class="hljs-attribute">sendfile</span>            <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">tcp_nopush</span>          <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">tcp_nodelay</span>         <span class="hljs-literal">on</span>;
+    <span class="hljs-attribute">keepalive_timeout</span>   <span class="hljs-number">65</span>;
+    <span class="hljs-attribute">types_hash_max_size</span> <span class="hljs-number">4096</span>;
 
-    include             /etc/nginx/mime.types;
-    default_type        application/octet-stream;
+    <span class="hljs-attribute">include</span>             /etc/nginx/mime.types;
+    <span class="hljs-attribute">default_type</span>        application/octet-stream;
 
-    include /etc/nginx/conf.d/*.conf;
+    <span class="hljs-attribute">include</span> /etc/nginx/conf.d/<span class="hljs-regexp">*.conf</span>;
 
-    server {
-        listen       80;
-        listen       [::]:80;
-        server_name  _;
-        root         /usr/share/nginx/html;
+    <span class="hljs-section">server</span> {
+        <span class="hljs-attribute">listen</span>       <span class="hljs-number">80</span>;
+        <span class="hljs-attribute">listen</span>       [::]:<span class="hljs-number">80</span>;
+        <span class="hljs-attribute">server_name</span>  _;
+        <span class="hljs-attribute">root</span>         /usr/share/nginx/html;
 
-        include /etc/nginx/default.d/*.conf;
+        <span class="hljs-attribute">include</span> /etc/nginx/default.d/<span class="hljs-regexp">*.conf</span>;
 
-        error_page 404 /404.html;
-        location = /404.html {
+        <span class="hljs-attribute">error_page</span> <span class="hljs-number">404</span> /<span class="hljs-number">404</span>.html;
+        <span class="hljs-section">location</span> = /<span class="hljs-number">404</span>.html {
         }
 
-        error_page 500 502 503 504 /50x.html;
-        location = /50x.html {
+        <span class="hljs-attribute">error_page</span> <span class="hljs-number">500</span> <span class="hljs-number">502</span> <span class="hljs-number">503</span> <span class="hljs-number">504</span> /50x.html;
+        <span class="hljs-section">location</span> = /50x.html {
         }
 
-        location / {
-            autoindex on;
+        <span class="hljs-section">location</span> / {
+            <span class="hljs-attribute">autoindex</span> <span class="hljs-literal">on</span>;
         }
 
     }
@@ -3281,7 +3283,7 @@ http {
 
             
                 
-                <a href="../docker/apisix_tuning.html" class="navigation navigation-prev " aria-label="Previous page: APISIX 限速、压测与调优">
+                <a href="../docker/apisix_tuning.html" class="navigation navigation-prev " aria-label="Previous page: APISIX 限速、压测与 Nginx 调优">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3295,7 +3297,7 @@ http {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"next":{"title":"HAProxy 配置检查与调试","level":"1.15.5","depth":2,"path":"notes/linux/haproxy.md","ref":"notes/linux/haproxy.md","articles":[]},"previous":{"title":"APISIX 限速、压测与调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nginx.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"next":{"title":"HAProxy 配置检查与调试","level":"1.15.5","depth":2,"path":"notes/linux/haproxy.md","ref":"notes/linux/haproxy.md","articles":[]},"previous":{"title":"APISIX 限速、压测与 Nginx 调优","level":"1.15.3","depth":2,"path":"notes/docker/apisix_tuning.md","ref":"notes/docker/apisix_tuning.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/nginx.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3318,8 +3320,8 @@ http {
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

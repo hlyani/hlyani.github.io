@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3085,7 +3085,7 @@
 <blockquote>
 <p>操作系统支持PTP被分开在kernel和user space，比如Redhat或者CentOS，内核支持PTP时钟，由网络驱动提供（硬件PTP依赖物理网卡提供硬件时钟），可以手动检查网卡是否支持PTP</p>
 </blockquote>
-<pre><code>ethtool -T eth0
+<pre><code class="lang-bash">ethtool <span class="hljs-attr">-T</span> eth0
 </code></pre>
 <blockquote>
 <p>实现协议是linuxptp，PTPv2的实现是根据linux的1588v2标准。</p>
@@ -3100,18 +3100,17 @@
 <ol>
 <li>加载kvm ptp驱动</li>
 </ol>
-<pre><code>modprobe kvm_ptp
+<pre><code class="lang-bash">modprobe ptp_kvm
 
-#lsmod | grep ptp
-#modprobe -r raid1
+<span class="hljs-comment"># lsmod | grep ptp</span>
 </code></pre>
 <p>2)将下面内容添加到chrony的配置文件中(/etc/chrony.conf)</p>
-<pre><code>refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
+<pre><code class="lang-text">refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
 </code></pre>
 <ol start="3">
 <li>确认ptp设备是否在时间源列表里</li>
 </ol>
-<pre><code>chronyc sources
+<pre><code class="lang-bash">chronyc sources
 </code></pre>
 <p><img src="../../imgs/ptp.jpg" alt="ptp"></p>
 <p>1）网络（PTP）驱动是一个公共的支持硬件PTP的linux网络驱动（如：ixgbe.ko），使用'ethtool -T eth0'来检查硬件网络是否支持PTP。</p>
@@ -3132,17 +3131,17 @@
 <ol>
 <li>PTP硬件接口名称</li>
 </ol>
-<pre><code>PtpInterface: 'nic1'
+<pre><code class="lang-yaml"><span class="hljs-attr">PtpInterface:</span> <span class="hljs-string">'nic1'</span>
 </code></pre>
 <ol start="2">
 <li>配置PTP时钟为从模式</li>
 </ol>
-<pre><code>PtpSlaveMode: 1
+<pre><code class="lang-yaml"><span class="hljs-attr">PtpSlaveMode:</span> <span class="hljs-number">1</span>
 </code></pre>
 <ol start="3">
 <li>配置PTP消息传输协议</li>
 </ol>
-<pre><code>PtpMessageTransport: 'UDPv4'
+<pre><code class="lang-yaml"><span class="hljs-attr">PtpMessageTransport:</span> <span class="hljs-string">'UDPv4'</span>
 </code></pre>
 <blockquote>
 <p>第一个参数是'PtpInterface'，这是我们通常在物理接口上配置ptp服务最重要的一个参数，与软件时间戳相比，它给我们提供了更准确的时间。</p>
@@ -3192,23 +3191,26 @@
 </blockquote>
 <h3 id="1在主机中执行">（1）在主机中执行</h3>
 <h4 id="1查看网卡是否支持ptp">1、查看网卡是否支持ptp</h4>
-<pre><code>ethtool -T eth0
+<pre><code class="lang-bash">ethtool <span class="hljs-attr">-T</span> eth0
 </code></pre>
 <h4 id="2安装ptp4l和phc2sys">2、安装ptp4l和phc2sys</h4>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install linuxptp
 </code></pre>
 <h4 id="3启动ptp4l">3、启动ptp4l</h4>
-<pre><code>service ptp4l start
+<pre><code class="lang-bash">service ptp4l start
 </code></pre>
 <h4 id="4选择eth0作为ptp时钟网卡上的时钟同步到主设备时从ptp4l输出的示例">4、选择eth0作为ptp时钟，网卡上的时钟同步到主设备时从ptp4l输出的示例</h4>
-<pre><code>ptp4l -i eth0 -m -S
+<pre><code class="lang-bash">ptp4l <span class="hljs-attr">-i</span> eth0 <span class="hljs-attr">-m</span> <span class="hljs-attr">-S</span>
 </code></pre>
+<blockquote>
+<p><code>-S</code> 表示软件时间戳；使用网卡硬件时间戳时去掉 <code>-S</code>（默认 <code>-H</code>）。</p>
+</blockquote>
 <h4 id="5phc2sys程序是用来同步网卡上的系统时钟和ptp硬件时钟phc可选">5、phc2sys程序是用来同步网卡上的系统时钟和ptp硬件时钟（PHC）（可选）</h4>
-<pre><code>vim /etc/sysconfig/phc2sys
-
-OPTIONS="-a-r"
-
-service phc2sys restart
+<pre><code class="lang-bash">vim /etc/sysconfig/phc2sys
+</code></pre>
+<pre><code class="lang-text">OPTIONS="-a -r"
+</code></pre>
+<pre><code class="lang-bash">service phc2sys restart
 </code></pre>
 <ul>
 <li>-a选项使phc2sys读取要从ptp4l应用程序同步的时钟。</li>
@@ -3217,45 +3219,54 @@ service phc2sys restart
 <li>-r系统时钟有资格成为时间源。</li>
 </ul>
 <h4 id="6当不想启动phc2sys作为一个系统服务可以在命令行启动">6、当不想启动phc2sys作为一个系统服务，可以在命令行启动</h4>
-<pre><code>phc2sys -a -r
+<pre><code class="lang-bash">phc2sys <span class="hljs-attr">-a</span> <span class="hljs-attr">-r</span>
 </code></pre>
 <blockquote>
 <p>使用-s选项将系统时钟与特定接口的PTP硬件时钟同步。</p>
 <p> -w选项等待正在运行的ptp4l应用程序同步PTP时钟，然后从ptp4l检索TAI到UTC的偏移量。</p>
 </blockquote>
-<pre><code>phc2sys -s eth0 -w
+<pre><code class="lang-bash">phc2sys <span class="hljs-attr">-s</span> eth0 <span class="hljs-attr">-w</span>
 </code></pre>
 <blockquote>
-<p>PTP以国际原子时（TAI）时间刻度运行，而系统时钟保持协调世界时（UTC）。 TAI和UTC时间尺度之间的当前偏移量为36秒。 插入或删除闰秒时，偏移量会发生变化，这通常每隔几年就会发生一次。 当不使用-w时，需要使用-O选项手动设置此偏移量，如下所示：</p>
+<p>PTP以国际原子时（TAI）时间刻度运行，而系统时钟保持协调世界时（UTC）。 TAI 与 UTC 的偏移量自 2017-01-01 起为 37 秒（原记录写作 36 秒，为更早的数值）。插入或删除闰秒时偏移量会变化，以 IERS 公告为准。当不使用 -w 时，需要用 -O 选项手动设置此偏移量，如下所示：</p>
 </blockquote>
-<pre><code>phc2sys -s eth0 -O -36
+<pre><code class="lang-bash">phc2sys <span class="hljs-attr">-s</span> eth0 <span class="hljs-attr">-O</span> <span class="hljs-attr">-37</span>
 </code></pre>
 <h3 id="2在虚拟机中执行">（2）在虚拟机中执行</h3>
 <h4 id="1deltaos6">1、deltaos6</h4>
-<pre><code>gettime
+<pre><code class="lang-bash">gettime
 </code></pre>
 <h4 id="2centos7">2、centos7</h4>
-<pre><code>1、查看是否支持ptp
-ethtool -T eth0
+<ol>
+<li>查看是否支持ptp：</li>
+</ol>
+<pre><code class="lang-bash">ethtool <span class="hljs-attr">-T</span> eth0
+</code></pre>
+<ol start="2">
+<li>加载kvm ptp驱动：</li>
+</ol>
+<pre><code class="lang-bash">modprobe ptp_kvm
+</code></pre>
+<ol start="3">
+<li>添加配置到chrony配置文件（/etc/chrony.conf）：</li>
+</ol>
+<pre><code class="lang-text">refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
+</code></pre>
+<ol start="4">
+<li>确认ptp设备在时钟源列表中：</li>
+</ol>
+<pre><code class="lang-bash">chronyc sources <span class="hljs-attr">-v</span>
 
-2、加载kvm ptp驱动
-modprobe ptp_kvm
-
-3、添加配置到chrony配置文件（/etc/chrony.conf）
-refclock PHC /dev/ptp0 poll 3 dpoll -2 offset 0
-
-4、确认ptp设备在时钟源列表中
-chronyc sources -v
-
-for f in `seq 1 100`; do chronyc sources | grep PHC0 ; sleep 1s; done
+<span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> `<span class="hljs-built_in">seq</span> 1 100`; <span class="hljs-keyword">do</span> chronyc sources | grep PHC0 ; <span class="hljs-built_in">sleep</span> 1s; <span class="hljs-keyword">done</span>
 </code></pre>
 <h2 id="三参考链接">三、参考链接</h2>
-<p><a href="https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/" target="_blank">https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/</a>
-<a href="https://events.static.linuxfound.org/sites/events/files/slides/lcjp14_ichikawa_0.pdf" target="_blank">https://events.static.linuxfound.org/sites/events/files/slides/lcjp14_ichikawa_0.pdf</a>
-<a href="https://opensource.com/article/17/6/timekeeping-linux-vms" target="_blank">https://opensource.com/article/17/6/timekeeping-linux-vms</a>
-<a href="https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/" target="_blank">https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/</a>
-<a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-starting_ptp4l" target="_blank">https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-starting_ptp4l</a>
-<a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-synchronizing_the_clocks" target="_blank">https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-synchronizing_the_clocks</a></p>
+<ul>
+<li><a href="https://zshisite.wordpress.com/2017/10/25/sync-your-cloud-with-ptp/" target="_blank">Sync your cloud with PTP</a></li>
+<li><a href="https://events.static.linuxfound.org/sites/events/files/slides/lcjp14_ichikawa_0.pdf" target="_blank">Linux Foundation Japan 2014：KVM virtual PTP driver</a></li>
+<li><a href="https://opensource.com/article/17/6/timekeeping-linux-vms" target="_blank">Timekeeping in Linux virtual machines</a></li>
+<li><a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-starting_ptp4l" target="_blank">RHEL 6：Starting ptp4l</a></li>
+<li><a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s1-synchronizing_the_clocks" target="_blank">RHEL 6：Synchronizing the clocks</a></li>
+</ul>
 
                                 
                                 </section>
@@ -3282,7 +3293,7 @@ for f in `seq 1 100`; do chronyc sources | grep PHC0 ; sleep 1s; done
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"PTP 时钟同步","level":"1.11.14","depth":2,"next":{"title":"虚拟机路由与网络转发","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"previous":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"path":"notes/linux/ib.md","ref":"notes/linux/ib.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ptp.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"PTP 时钟同步","level":"1.11.14","depth":2,"next":{"title":"虚拟机路由与网络转发","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"previous":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"path":"notes/linux/ib.md","ref":"notes/linux/ib.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ptp.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3305,8 +3316,8 @@ for f in `seq 1 100`; do chronyc sources | grep PHC0 ; sleep 1s; done
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

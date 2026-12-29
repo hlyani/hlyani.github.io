@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,8 +3075,8 @@
 <p><code>ovs-vsctl show</code> 展示配置里的桥和端口，流表则描述报文处理规则。实例网络不通时，先把 Neutron 端口 ID 与接口上的 <code>external_ids</code> 对应起来，再沿网桥逐段检查。</p>
 <h2 id="一ovs调试">一、OVS调试</h2>
 <h3 id="1ovs-vsctl-show">1、ovs-vsctl show</h3>
-<pre><code>96a55a7e-f49c-4dbe-b359-bafdff2ccad7
-    Manager "ptcp:6640:92.0.0.12"
+<pre><code class="lang-text">96a55a7e-f49c-4dbe-b359-bafdff2ccad7
+    Manager "ptcp:6640:192.0.2.12"
     Bridge br-tun
         Controller "tcp:127.0.0.1:6633"
             is_connected: true
@@ -3084,10 +3084,10 @@
         Port br-tun
             Interface br-tun
                 type: internal
-        Port "vxlan-5c00000b"
-            Interface "vxlan-5c00000b"
+        Port "vxlan-c000020b"
+            Interface "vxlan-c000020b"
                 type: vxlan
-                options: {df_default="true", in_key=flow, local_ip="92.0.0.12", out_key=flow, remote_ip="92.0.0.11"}
+                options: {df_default="true", in_key=flow, local_ip="192.0.2.12", out_key=flow, remote_ip="192.0.2.11"}
         Port patch-int
             Interface patch-int
                 type: patch
@@ -3125,37 +3125,36 @@
                 type: internal
 </code></pre>
 <h3 id="2网桥查询">2、网桥查询</h3>
-<pre><code>ovs-vsctl list-br
+<pre><code class="lang-text">ovs-vsctl list-br
 
 br-ex
 br-int
 br-tun
 </code></pre>
 <h3 id="3端口查询">3、端口查询</h3>
-<pre><code>ovs-vsctl list-ports br-tun
+<pre><code class="lang-text">ovs-vsctl list-ports br-tun
 
 patch-int
-vxlan-5c00000b
+vxlan-c000020b
 </code></pre>
 <h3 id="4接口查询">4、接口查询</h3>
-<pre><code>ovs-vsctl list-ifaces br-tun
+<pre><code class="lang-text">ovs-vsctl list-ifaces br-tun
 
 patch-int
-vxlan-5c00000b
+vxlan-c000020b
 </code></pre>
 <h3 id="5端口接口归属查询">5、端口、接口归属查询</h3>
-<pre><code>ovs-vsctl port-to-br vxlan-5c00000b
+<pre><code class="lang-text">ovs-vsctl port-to-br vxlan-c000020b
 
 br-tun
 
-ovs-vsctl iface-to-br vxlan-5c00000b
+ovs-vsctl iface-to-br vxlan-c000020b
 
 br-tun
-ovs-ofctl
 </code></pre>
 <h3 id="6查询网桥流表">6、查询网桥流表</h3>
 <h4 id="样例">样例</h4>
-<pre><code># ovs-ofctl dump-flows br-tun
+<pre><code class="lang-text"># ovs-ofctl dump-flows br-tun
 
 NXST_FLOW reply (xid=0x4):
 
@@ -3204,7 +3203,7 @@ NXST_FLOW reply (xid=0x4):
   cookie=0x0, duration=10968.912s, table=21, n_packets=2, n_bytes=148, idle_age=689, priority=0 actions=drop
 </code></pre>
 <h3 id="7查询网桥信息">7、查询网桥信息</h3>
-<pre><code># ovs-ofctl show br-tun
+<pre><code class="lang-text"># ovs-ofctl show br-tun
 
 OFPT_FEATURES_REPLY (xid=0x2): dpid:000096d30367a84a
 n_tables:254, n_buffers:256
@@ -3214,7 +3213,7 @@ actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_d
      config:     0
      state:      0
      speed: 0 Mbps now, 0 Mbps max
- 6(vxlan-5c00000b): addr:ca:48:f4:a1:7e:cb
+ 6(vxlan-c000020b): addr:ca:48:f4:a1:7e:cb
      config:     0
      state:      0
      speed: 0 Mbps now, 0 Mbps max
@@ -3223,10 +3222,10 @@ actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_d
      state:      LINK_DOWN
      speed: 0 Mbps now, 0 Mbps max
 OFPT_GET_CONFIG_REPLY (xid=0x4): frags=normal miss_send_len=0
-ovs-dpctl
-Datapath统计信息查询：hit表示datapath命中数，missed未命中，lost表示没有传递到用户空间就丢弃了
 </code></pre>
-<pre><code># ovs-dpctl show
+<h3 id="8ovs-dpctl-查询-datapath-统计">8、ovs-dpctl 查询 datapath 统计</h3>
+<p>hit表示datapath命中数，missed未命中，lost表示没有传递到用户空间就丢弃了。</p>
+<pre><code class="lang-text"># ovs-dpctl show
 
 system@ovs-system:
     lookups: hit:99183 missed:37588 lost:1
@@ -3239,9 +3238,9 @@ system@ovs-system:
     port 4: br-tun (internal)
     port 5: qvo4fab3e51-fc
     port 6: vxlan_sys_4789 (vxlan)
-查询端口详细统计信息
-
-# ovs-dpctl show -s
+</code></pre>
+<p>查询端口详细统计信息：</p>
+<pre><code class="lang-text"># ovs-dpctl show -s
 system@ovs-system:
     lookups: hit:99202 missed:37594 lost:1
     flows: 5
@@ -3281,57 +3280,41 @@ system@ovs-system:
         TX packets:0 errors:? dropped:? aborted:? carrier:?
         collisions:?
         RX bytes:0  TX bytes:0
-查询指定端口统计信息
-
-# ovs-ofctl dump-ports br-tun 6
+</code></pre>
+<p>查询指定端口统计信息：</p>
+<pre><code class="lang-text"># ovs-ofctl dump-ports br-tun 6
 OFPST_PORT reply (xid=0x2): 1 ports
   port  6: rx pkts=0, bytes=0, drop=?, errs=?, frame=?, over=?, crc=?
            tx pkts=0, bytes=0, drop=?, errs=?, coll=?
-ovs-appctl
-查询网桥转发规则
-
-# ovs-appctl fdb/show br-tun
+</code></pre>
+<h3 id="9ovs-appctl-查询网桥转发规则">9、ovs-appctl 查询网桥转发规则</h3>
+<pre><code class="lang-text"># ovs-appctl fdb/show br-tun
  port  VLAN  MAC                Age
-调试
-日志查询
-
-### 可使用 ps -ef|grep ovsdb-server 查询conf.db的具体路径
-
-# ovsdb-tool show-log -m /var/lib/openvswitch/conf.db
-
-端口抓包（方式一）
-
-### 通过进入设备OVS端口所在的网络空间进行监听，例如监听br-tun的patch-int端口
-
-# ip netns list
-
-# ip netns exec [NAME] bash
-
-# ip addr show
-
-# tcpdump -i [DEV]
-
-端口抓包(方式二)
-
-### 通过设置端口镜像来抓取没有具体设备的OVS端口，例如监听br-tun的patch-int端口
-
-# ip link add name snooper0 type dummy
-
-# ip link set dev snooper0 up
-
-# ovs-vsctl add-port br-tun snooper0
-
-# ovs-vsctl -- set Bridge br-tun mirrors=@m  -- --id=@snooper0   get Port snooper0  -- --id=@patch-int get Port patch-int   -- --id=@m create Mirror name=mymirror select-dst-port=@patch-int   select-src-port=@patch-int output-port=@snooper0 select_all=1
-
-# ovs-vsctl clear Bridge br-tun mirrors
-
-# ovs-vsctl del-port br-tun snooper0
-
-# ip link delete dev snooper0
-
-流表匹配
-
-# ovs-appctl ofproto/trace br-tun dl_vlan=1
+</code></pre>
+<h2 id="二调试">二、调试</h2>
+<h3 id="1日志查询">1、日志查询</h3>
+<p>可使用 <code>ps -ef|grep ovsdb-server</code> 查询 conf.db 的具体路径。</p>
+<pre><code class="lang-bash">ovsdb-tool show-log <span class="hljs-attr">-m</span> /var/lib/openvswitch/conf.db
+</code></pre>
+<h3 id="2端口抓包方式一网络命名空间">2、端口抓包（方式一：网络命名空间）</h3>
+<p>通过进入设备 OVS 端口所在的网络空间进行监听，例如监听 br-tun 的 patch-int 端口。</p>
+<pre><code class="lang-bash">ip netns list
+ip netns <span class="hljs-built_in">exec</span> [NAME] bash
+ip addr show
+tcpdump <span class="hljs-attr">-i</span> [DEV]
+</code></pre>
+<h3 id="3端口抓包方式二端口镜像">3、端口抓包（方式二：端口镜像）</h3>
+<p>通过设置端口镜像来抓取没有具体设备的 OVS 端口，例如监听 br-tun 的 patch-int 端口。抓包结束后按最后三条命令清理镜像与 dummy 接口。</p>
+<pre><code class="lang-bash">ip <span class="hljs-built_in">link</span> add name snooper0 <span class="hljs-built_in">type</span> dummy
+ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span> dev snooper0 up
+ovs-vsctl add-port br-tun snooper0
+ovs-vsctl <span class="hljs-attr">--</span> <span class="hljs-built_in">set</span> Bridge br-tun mirrors=@m  <span class="hljs-attr">--</span> <span class="hljs-attr">--id</span>=@snooper0   get Port snooper0  <span class="hljs-attr">--</span> <span class="hljs-attr">--id</span>=@patch-int get Port patch-int   <span class="hljs-attr">--</span> <span class="hljs-attr">--id</span>=@m create Mirror name=mymirror select-dst-port=@patch-int   select-src-port=@patch-int output-port=@snooper0 select_all=1
+ovs-vsctl clear Bridge br-tun mirrors
+ovs-vsctl del-port br-tun snooper0
+ip <span class="hljs-built_in">link</span> delete dev snooper0
+</code></pre>
+<h3 id="4流表匹配">4、流表匹配</h3>
+<pre><code class="lang-bash">ovs-appctl ofproto/trace br-tun dl_vlan=1
 </code></pre>
 
                                 
@@ -3359,7 +3342,7 @@ ovs-appctl
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Open vSwitch 网桥与端口调试","level":"1.19.8","depth":2,"next":{"title":"OpenStack 镜像制作与属性配置","level":"1.19.9","depth":2,"path":"notes/openstack/make_openstack_image.md","ref":"notes/openstack/make_openstack_image.md","articles":[]},"previous":{"title":"Heat 编排模板与资源关系","level":"1.19.7","depth":2,"path":"notes/openstack/heat.md","ref":"notes/openstack/heat.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/ovs.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Open vSwitch 网桥与端口调试","level":"1.19.8","depth":2,"next":{"title":"OpenStack 镜像制作与属性配置","level":"1.19.9","depth":2,"path":"notes/openstack/make_openstack_image.md","ref":"notes/openstack/make_openstack_image.md","articles":[]},"previous":{"title":"Heat 编排模板与资源关系","level":"1.19.7","depth":2,"path":"notes/openstack/heat.md","ref":"notes/openstack/heat.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/ovs.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3382,8 +3365,8 @@ ovs-appctl
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

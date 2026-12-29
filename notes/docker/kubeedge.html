@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,7 +3073,7 @@
                                 
                                 <h1 id="kubeedge-云边部署">KubeEdge 云边部署</h1>
 <h2 id="一要求">一、要求</h2>
-<pre><code>云端环境：
+<pre><code class="lang-text">云端环境：
 
 OS: Ubuntu Server 20.04.1 LTS 64bit
 Kubernetes: v1.19.8
@@ -3090,13 +3090,13 @@ cgroupDriver: systemd
 </code></pre>
 <h2 id="二安装k8s">二、安装k8s</h2>
 <p>原实验依赖上表中的 Kubernetes 与 KubeEdge 版本组合。使用 <code>kubectl get nodes -o wide</code> 确认控制平面可用。边缘节点另行检查时间同步和到云端的网络连通性。</p>
-<h2 id="三安装golang">三、安装golang</h2>
-<pre><code>wget -O /usr/local/go1.16.4.linux-amd64.tar.gz https://golang.org/dl/go1.16.4.linux-amd64.tar.gz
-tar -C /usr/local -zxvf /usr/local/go1.16.4.linux-amd64.tar.gz
-echo "export PATH=$PATH:/usr/local/go/bin" |tee &gt;&gt; /etc/profile
-source /etc/profile
+<h2 id="三安装-golang-与-keadm">三、安装 golang 与 keadm</h2>
+<pre><code class="lang-bash">wget <span class="hljs-attr">-O</span> /usr/local/go1.16.4.linux-amd64.tar.gz https://golang.org/dl/go1.16.4.linux-amd64.tar.gz
+tar <span class="hljs-attr">-C</span> /usr/local <span class="hljs-attr">-zxvf</span> /usr/local/go1.16.4.linux-amd64.tar.gz
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"export PATH=<span class="hljs-variable">$PATH</span>:/usr/local/go/bin"</span> |<span class="hljs-built_in">tee</span> &gt;&gt; /etc/profile
+<span class="hljs-built_in">source</span> /etc/profile
 </code></pre>
-<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-attr">-b</span> v1.8.2 <span class="hljs-attr">--deph</span> 1 https://github.com/kubeedge/kubeedge.git
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-attr">-b</span> v1.8.2 <span class="hljs-attr">--depth</span> 1 https://github.com/kubeedge/kubeedge.git
 </code></pre>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> https://github.com/kubeedge/kubeedge/releases/download/v1.8.2/kubeedge-v1.8.2-linux-amd64.tar.gz
 </code></pre>
@@ -3104,17 +3104,18 @@ source /etc/profile
 </code></pre>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> https://github.com/kubeedge/kubeedge/releases/download/v1.8.2/edgesite-v1.8.2-linux-amd64.tar.gz
 </code></pre>
-<pre><code>keadm init --kube-config=$KUBECONFIG --advertise-address=10.0.0.19
-keadm init --kube-config=./config --advertise-address=10.0.0.19
+<pre><code class="lang-bash">keadm init <span class="hljs-attr">--kube-config</span>=<span class="hljs-variable">$KUBECONFIG</span> <span class="hljs-attr">--advertise-address</span>=&lt;CLOUD_IP&gt;
+keadm init <span class="hljs-attr">--kube-config</span>=./config <span class="hljs-attr">--advertise-address</span>=&lt;CLOUD_IP&gt;
 </code></pre>
-<pre><code>export https_proxy=http://192.168.0.184:1080
-export http_proxy=http://192.168.0.184:1080
-export HTTPS_PROXY=http://192.168.0.184:1080
-export HTTP_PROXY=http://192.168.0.184:1080
-keadm init --kube-config=/root/.kube/config --advertise-address=10.0.0.119 --kubeedge-version=1.8.2
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> https_proxy=http://&lt;PROXY_IP&gt;:1080
+<span class="hljs-built_in">export</span> http_proxy=http://&lt;PROXY_IP&gt;:1080
+<span class="hljs-built_in">export</span> HTTPS_PROXY=http://&lt;PROXY_IP&gt;:1080
+<span class="hljs-built_in">export</span> HTTP_PROXY=http://&lt;PROXY_IP&gt;:1080
+keadm init <span class="hljs-attr">--kube-config</span>=/root/.kube/config <span class="hljs-attr">--advertise-address</span>=&lt;CLOUD_IP&gt; <span class="hljs-attr">--kubeedge-version</span>=1.8.2
 </code></pre>
-<pre><code>./keadm init --advertise-address="10.0.0.119"
-Kubernetes version verification passed, KubeEdge installation will start...
+<pre><code class="lang-bash">./keadm init <span class="hljs-attr">--advertise-address</span>=<span class="hljs-string">"&lt;CLOUD_IP&gt;"</span>
+</code></pre>
+<pre><code class="lang-text">Kubernetes version verification passed, KubeEdge installation will start...
 W1109 10:42:45.450270  168278 warnings.go:70] apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; use apiextensions.k8s.io/v1 CustomResourceDefinition
 W1109 10:46:17.975017  168278 warnings.go:70] apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; use apiextensions.k8s.io/v1 CustomResourceDefinition
 W1109 10:46:18.762340  168278 warnings.go:70] apiextensions.k8s.io/v1beta1 CustomResourceDefinition is deprecated in v1.16+, unavailable in v1.22+; use apiextensions.k8s.io/v1 CustomResourceDefinition
@@ -3144,54 +3145,55 @@ systemctl daemon-reload
 systemctl <span class="hljs-built_in">enable</span> cloudcore 
 systemctl start cloudcore
 </code></pre>
-<h2 id="cloudcore">cloudcore</h2>
+<h2 id="四cloudcore">四、cloudcore</h2>
 <p>按 <a href="docker.html">Docker 安装说明</a> 准备容器运行环境。</p>
-<pre><code>cp docker/* /usr/bin/
-cp containerd.service /lib/systemd/system/
-cp docker.service /lib/systemd/system/
-cp docker.socket /lib/systemd/system/    
-echo "docker:x:998:" &gt;&gt; /etc/group
+<pre><code class="lang-bash"><span class="hljs-built_in">cp</span> docker/* /usr/bin/
+<span class="hljs-built_in">cp</span> containerd.service /lib/systemd/system/
+<span class="hljs-built_in">cp</span> docker.service /lib/systemd/system/
+<span class="hljs-built_in">cp</span> docker.socket /lib/systemd/system/    
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"docker:x:998:"</span> &gt;&gt; /etc/group
 
 systemctl daemon-reload
-systemctl enable docker
+systemctl <span class="hljs-built_in">enable</span> docker
 systemctl start docker
 </code></pre>
-<pre><code>mkdir -p /etc/kubeedge
-cp -r cloudcore/crds /etc/kubeedge/
-cp cloudcore/cloudcore /etc/kubeedge/
-cp cloudcore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
-cp cloudcore/keadm /usr/bin
-cp cloudcore/cloudcore.service /etc/systemd/system/
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/kubeedge
+<span class="hljs-built_in">cp</span> <span class="hljs-attr">-r</span> cloudcore/crds /etc/kubeedge/
+<span class="hljs-built_in">cp</span> cloudcore/cloudcore /etc/kubeedge/
+<span class="hljs-built_in">cp</span> cloudcore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
+<span class="hljs-built_in">cp</span> cloudcore/keadm /usr/bin
+<span class="hljs-built_in">cp</span> cloudcore/cloudcore.service /etc/systemd/system/
 
-mkdir/root/.kube/
-cp /etc/rancher/k3s/k3s.yaml /root/.kube/config
-sed -i "s/127.0.0.1/10.0.0.122/g" /root/.kube/config
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /root/.kube/
+<span class="hljs-built_in">cp</span> /etc/rancher/k3s/k3s.yaml /root/.kube/config
+sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/127.0.0.1/&lt;CLOUD_IP&gt;/g"</span> /root/.kube/config
 
-keadm init --kube-config=/root/.kube/config --advertise-address=10.0.0.122 --kubeedge-version=1.8.2
+keadm init <span class="hljs-attr">--kube-config</span>=/root/.kube/config <span class="hljs-attr">--advertise-address</span>=&lt;CLOUD_IP&gt; <span class="hljs-attr">--kubeedge-version</span>=1.8.2
 
 systemctl daemon-reload 
-systemctl enable cloudcore 
+systemctl <span class="hljs-built_in">enable</span> cloudcore 
 systemctl start cloudcore
 </code></pre>
-<pre><code>keadm gettoken
+<pre><code class="lang-bash">keadm gettoken
 </code></pre>
-<h2 id="edge">edge</h2>
+<h2 id="五edge">五、edge</h2>
 <p>按 <a href="docker.html">Docker 安装说明</a> 准备容器运行环境。</p>
-<pre><code>#apt-add-repository ppa:mosquitto-dev/mosquitto-ppa &amp;&amp; apt install -y mosquitto
+<p>此处仅安装 edgecore 依赖的 mosquitto；MQTT 服务部署与消息订阅测试见 <a href="../other/mqtt.html">MQTT 服务与消息订阅</a>。</p>
+<pre><code class="lang-bash"><span class="hljs-comment">#apt-add-repository ppa:mosquitto-dev/mosquitto-ppa &amp;&amp; apt install -y mosquitto</span>
 </code></pre>
 <pre><code class="lang-bash">apt-get install <span class="hljs-attr">-y</span> <span class="hljs-attr">--allow-change-held-packages</span> <span class="hljs-attr">--allow-downgrades</span> mosquitto
 </code></pre>
-<pre><code>dpkg -i edgecore/mosquitto/*.deb
+<pre><code class="lang-bash">dpkg <span class="hljs-attr">-i</span> edgecore/mosquitto/*.deb
 </code></pre>
-<pre><code>mkdir -p /etc/kubeedge
-cp edgecore/keadm /usr/local/bin/
-cp edgecore/edgecore /etc/kubeedge/
-cp edgecore/edgecore.service /etc/kubeedge/
-cp edgecore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /etc/kubeedge
+<span class="hljs-built_in">cp</span> edgecore/keadm /usr/local/bin/
+<span class="hljs-built_in">cp</span> edgecore/edgecore /etc/kubeedge/
+<span class="hljs-built_in">cp</span> edgecore/edgecore.service /etc/kubeedge/
+<span class="hljs-built_in">cp</span> edgecore/kubeedge-v1.8.2-linux-amd64.tar.gz /etc/kubeedge/
 
-keadm join --cloudcore-ipport=10.0.0.122:10000 --edgenode-name=node2 --kubeedge-version=1.8.2 --token="${KUBEEDGE_TOKEN:?请设置入群令牌}"
+keadm <span class="hljs-built_in">join</span> <span class="hljs-attr">--cloudcore-ipport</span>=&lt;CLOUD_IP&gt;:10000 <span class="hljs-attr">--edgenode-name</span>=node2 <span class="hljs-attr">--kubeedge-version</span>=1.8.2 <span class="hljs-attr">--token</span>=<span class="hljs-string">"<span class="hljs-variable">${KUBEEDGE_TOKEN:?请设置入群令牌}</span>"</span>
 </code></pre>
-<pre><code>kubeedge-v1.8.2-linux-amd64.tar.gz checksum: 
+<pre><code class="lang-text">kubeedge-v1.8.2-linux-amd64.tar.gz checksum: 
 checksum_kubeedge-v1.8.2-linux-amd64.tar.gz.txt content: 
 [Run as service] start to download service file for edgecore
 [Run as service] success to download service file for edgecore
@@ -3211,61 +3213,62 @@ KubeEdge edgecore is running, For logs visit: journalctl -u edgecore.service -b
 </code></pre>
 <p>开启使用kubectl logs</p>
 <p>master执行</p>
-<pre><code>cp kubeedge/build/tools/certgen.sh /etc/kubeedge/ 
-cd /etc/kubeedge/ 
+<pre><code class="lang-bash"><span class="hljs-built_in">cp</span> kubeedge/build/tools/certgen.sh /etc/kubeedge/ 
+<span class="hljs-built_in">cd</span> /etc/kubeedge/ 
 /etc/kubeedge/certgen.sh stream 
 
-export CLOUDCOREIPS="10.0.0.119" 
+<span class="hljs-built_in">export</span> CLOUDCOREIPS=<span class="hljs-string">"&lt;CLOUD_IP&gt;"</span>
 
-iptables -t nat -A OUTPUT -p tcp --dport 10350 -j DNAT --to $CLOUDCOREIPS:10003 
+iptables <span class="hljs-attr">-t</span> nat <span class="hljs-attr">-A</span> OUTPUT <span class="hljs-attr">-p</span> tcp <span class="hljs-attr">--dport</span> 10350 <span class="hljs-attr">-j</span> DNAT <span class="hljs-attr">--to</span> <span class="hljs-variable">$CLOUDCOREIPS</span>:10003 
 </code></pre>
-<pre><code>vi /etc/kubeedge/config/edgecore.yaml
-
-edgeStream:
-  enable: true
-  handshakeTimeout: 30
-  readDeadline: 15
-  server: 10.0.0.119:10004
-  tlsTunnelCAFile: /etc/kubeedge/ca/rootCA.crt
-  tlsTunnelCertFile: /etc/kubeedge/certs/server.crt
-  tlsTunnelPrivateKeyFile: /etc/kubeedge/certs/server.key
-  writeDeadline: 15
+<pre><code class="lang-bash">vi /etc/kubeedge/config/edgecore.yaml
 </code></pre>
-<pre><code>vi /etc/kubeedge/edgecore.service
-Environment="CHECK_EDGECORE_ENVIRONMENT=false"
+<pre><code class="lang-yaml"><span class="hljs-attr">edgeStream:</span>
+  <span class="hljs-attr">enable:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">handshakeTimeout:</span> <span class="hljs-number">30</span>
+  <span class="hljs-attr">readDeadline:</span> <span class="hljs-number">15</span>
+  <span class="hljs-attr">server:</span> <span class="hljs-string">&lt;CLOUD_IP&gt;:10004</span>
+  <span class="hljs-attr">tlsTunnelCAFile:</span> <span class="hljs-string">/etc/kubeedge/ca/rootCA.crt</span>
+  <span class="hljs-attr">tlsTunnelCertFile:</span> <span class="hljs-string">/etc/kubeedge/certs/server.crt</span>
+  <span class="hljs-attr">tlsTunnelPrivateKeyFile:</span> <span class="hljs-string">/etc/kubeedge/certs/server.key</span>
+  <span class="hljs-attr">writeDeadline:</span> <span class="hljs-number">15</span>
 </code></pre>
-<h2 id="四example">四、example</h2>
+<pre><code class="lang-bash">vi /etc/kubeedge/edgecore.service
+</code></pre>
+<pre><code class="lang-text">Environment="CHECK_EDGECORE_ENVIRONMENT=false"
+</code></pre>
+<h2 id="六example">六、example</h2>
 <blockquote>
 <p>云边协同计数器demo
 在中心云部署Web管理应用和控制后台应用。通过中心云部署应用到边缘计算节点，包含计数应用和伪计数设备。</p>
 <p>通过浏览器登录Web，启动计数，控制后台应用将请求转发到相应边缘计算节点的计数应用中，计数应用收到请求调用伪计数设备进行计数并将结果输出到计数应用的容器日志中。</p>
 <p>Web管理应用也可点击停止计数，即将停止请求发送到边缘计算平台的计数应用中，计数应用停止调用伪计数设备，停止计数。</p>
 </blockquote>
-<pre><code>vim /etc/sysctl.conf
+<pre><code class="lang-bash">vim /etc/sysctl.conf
 net.ipv4.ip_forward=1
 
 systemctl restart network
 sysctl net.ipv4.ip_forward
 </code></pre>
-<pre><code>cd examples/kubeedge-counter-demo/crds
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> examples/kubeedge-counter-demo/crds
 
-#创建device model
-kubectl create -f kubeedge-counter-model.yaml
+<span class="hljs-comment">#创建device model</span>
+kubectl create <span class="hljs-attr">-f</span> kubeedge-counter-model.yaml
 
-#创建model
+<span class="hljs-comment">#创建model</span>
 vim kubeedge-counter-instance.yaml
-- key: 'kubernetes.io/hostname'
+- key: <span class="hljs-string">'kubernetes.io/hostname'</span>
   values:
-    - edge0 # 边缘节点名称
+    - edge0 <span class="hljs-comment"># 边缘节点名称</span>
         
-kubectl create -f examples/kubeedge-counter-demo/crds/kubeedge-counter-instance.yaml
+kubectl create <span class="hljs-attr">-f</span> examples/kubeedge-counter-demo/crds/kubeedge-counter-instance.yaml
 </code></pre>
-<pre><code>cloud
+<pre><code class="lang-bash">cloud
 
-cd samples/kubeedge-counter-demo/web-controller-app
+<span class="hljs-built_in">cd</span> samples/kubeedge-counter-demo/web-controller-app
 
 vim main.go
-beego.Run(":8089")
+beego.Run(<span class="hljs-string">":8089"</span>)
 
 make all
 make docker
@@ -3273,33 +3276,34 @@ make docker
 vim kubeedge-web-controller-app.yaml
 nodeName: node1
 
-kubectl create -f examples/kubeedge-counter-demo/crds/kubeedge-web-controller-app.yaml
+kubectl create <span class="hljs-attr">-f</span> examples/kubeedge-counter-demo/crds/kubeedge-web-controller-app.yaml
 </code></pre>
-<pre><code>edge
+<pre><code class="lang-bash">edge
 
-cd examples/kubeedge-counter-demo/counter-mapper
+<span class="hljs-built_in">cd</span> examples/kubeedge-counter-demo/counter-mapper
 
 vim Makefile
-GOARCH=amd64 go build -o pi-counter-app main.go
+GOARCH=amd64 go build <span class="hljs-attr">-o</span> pi-counter-app main.go
 make all
 make docker
 
-kubectl apply -f examples/kubeedge-counter-demo/crds/kubeedge-pi-counter-app.yaml
+kubectl apply <span class="hljs-attr">-f</span> examples/kubeedge-counter-demo/crds/kubeedge-pi-counter-app.yaml
 
 docker save kubeedge/kubeedge-pi-counter:v1.0.0 &gt; kubeedge-pi-counter_v1.0.0_images_amd64.tar
 scp kubeedge-pi-counter_v1.0.0_images_amd64.tar node2:/root/
-docker load -i kubeedge-pi-counter_v1.0.0_images_amd64.tar
-docker logs -f counter-container-id
+docker load <span class="hljs-attr">-i</span> kubeedge-pi-counter_v1.0.0_images_amd64.tar
+docker logs <span class="hljs-attr">-f</span> counter-container-id
 </code></pre>
-<pre><code>http://192.168.0.127:8089
+<pre><code class="lang-text">http://&lt;WEB_IP&gt;:8089
 </code></pre>
 <pre><code class="lang-bash">ctr <span class="hljs-attr">-n</span>=k8s.io c <span class="hljs-built_in">ls</span>
 </code></pre>
-<h2 id="五重新编译跳过校验检查">五、重新编译，跳过校验检查</h2>
-<pre><code>vim kubeedge/keadm/cmd/keadm/app/cmd/util/common.go
-        if _, err = os.Stat(filePath); err == nil {
-                fmt.Printf("Expected or Default KubeEdge version %v is already downloaded and will checksum for it. \n", version)
-        /*      if success, _ := checkSum(filename, checksumFilename, version, options.TarballPath); !success {
+<h2 id="七重新编译跳过校验检查">七、重新编译，跳过校验检查</h2>
+<pre><code class="lang-bash">vim kubeedge/keadm/cmd/keadm/app/cmd/util/common.go
+</code></pre>
+<pre><code class="lang-go">        <span class="hljs-keyword">if</span> _, err = os.Stat(filePath); err == <span class="hljs-literal">nil</span> {
+                fmt.Printf(<span class="hljs-string">"Expected or Default KubeEdge version %v is already downloaded and will checksum for it. \n"</span>, version)
+        <span class="hljs-comment">/*      if success, _ := checkSum(filename, checksumFilename, version, options.TarballPath); !success {
                         fmt.Printf("%v in your path checksum failed and do you want to delete this file and try to download again? \n", filename)
                         for {
                                 confirm, err := askForconfirm()
@@ -3323,31 +3327,36 @@ docker logs -f counter-container-id
                         }
                 } else {
                         fmt.Println("Expected or Default KubeEdge version", version, "is already downloaded")
-                }*/
-        } else if !os.IsNotExist(err) {
-                return err
-        } else {
-                if err := retryDownload(filename, checksumFilename, version, options.TarballPath); err != nil {
-                        return err
+                }*/</span>
+        } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> !os.IsNotExist(err) {
+                <span class="hljs-keyword">return</span> err
+        } <span class="hljs-keyword">else</span> {
+                <span class="hljs-keyword">if</span> err := retryDownload(filename, checksumFilename, version, options.TarballPath); err != <span class="hljs-literal">nil</span> {
+                        <span class="hljs-keyword">return</span> err
                 }
         }
 </code></pre>
-<pre><code>vim kubeedge/keadm/cmd/keadm/app/cmd/util/rpminstaller.go
-
-        //      "yum -y install epel-release",
-        //      "yum -y install mosquitto",
+<pre><code class="lang-bash">vim kubeedge/keadm/cmd/keadm/app/cmd/util/rpminstaller.go
+</code></pre>
+<pre><code class="lang-go">        <span class="hljs-comment">//      "yum -y install epel-release",</span>
+        <span class="hljs-comment">//      "yum -y install mosquitto",</span>
 </code></pre>
 <pre><code class="lang-bash">make all WHAT=keadm
 </code></pre>
-<pre><code class="lang-bash">go build <span class="hljs-attr">-o</span> /opt/_output/local/bin/edgesite-agent <span class="hljs-attr">-gcflags</span>= <span class="hljs-attr">-ldflags</span>
+<pre><code class="lang-text">go build -o /opt/_output/local/bin/edgesite-agent -gcflags= -ldflags
 </code></pre>
-<pre><code>CGO_ENABLED=1 GO111MODULE=off go build -v -o /usr/local/bin/edgecore -ldflags="${GO_LDFLAGS} -w -s -extldflags -static" \
+<blockquote>
+<p>上一条为原记录的不完整片段（-ldflags 缺参数），仅作追溯。</p>
+</blockquote>
+<pre><code class="lang-bash">CGO_ENABLED=1 GO111MODULE=off go build <span class="hljs-attr">-v</span> <span class="hljs-attr">-o</span> /usr/local/bin/edgecore <span class="hljs-attr">-ldflags</span>=<span class="hljs-string">"<span class="hljs-variable">${GO_LDFLAGS}</span> -w -s -extldflags -static"</span> \
 </code></pre>
-<pre><code>./cloudcore  --version
-KubeEdge v1.9.1-1+aedc2e42be2203
+<pre><code class="lang-bash">./cloudcore  <span class="hljs-attr">--version</span>
 </code></pre>
-<pre><code>vim hack/lib/golang.sh
-goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version::ldflags)"
+<pre><code class="lang-text">KubeEdge v1.9.1-1+aedc2e42be2203
+</code></pre>
+<pre><code class="lang-bash">vim hack/lib/golang.sh
+</code></pre>
+<pre><code class="lang-bash">goldflags=<span class="hljs-string">"<span class="hljs-variable">${GOLDFLAGS=-s -w -extldflags -static -buildid=}</span> <span class="hljs-subst">$(kubeedge::version::ldflags)</span>"</span>
 </code></pre>
 <pre><code class="lang-bash">git describe <span class="hljs-attr">--tags</span>
 </code></pre>
@@ -3377,7 +3386,7 @@ goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"next":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"previous":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeedge.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"next":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"path":"notes/docker/openshift.md","ref":"notes/docker/openshift.md","articles":[]},"previous":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeedge.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3400,8 +3409,8 @@ goldflags="${GOLDFLAGS=-s -w -extldflags -static -buildid=} $(kubeedge::version:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

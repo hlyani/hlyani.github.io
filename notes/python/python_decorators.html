@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,120 +3076,124 @@
 <blockquote>
 <p>装饰器本质上是一个Python函数，它可以让其他函数在不需要做任何代码变动的前提下增加额外功能，装饰器的返回值也是一个函数对象。它经常用于有切面需求的场景，比如：插入日志、性能测试、事务处理、缓存、权限校验等场景。装饰器是解决这类问题的绝佳设计，有了装饰器，我们就可以抽离出大量与函数功能本身无关的雷同代码并继续重用。</p>
 </blockquote>
+<blockquote>
+<p>下文示例已统一为 Python 3 的 <code>print()</code> 写法（原文为 Python 2 的 print 语句）；<code>@</code> 语法糖自 Python 2.4 引入。</p>
+</blockquote>
 <p><a href="https://www.cnblogs.com/cicaday/p/python-decorator.html" target="_blank">https://www.cnblogs.com/cicaday/p/python-decorator.html</a></p>
-<h2 id="1python-24之前实现函数添加额外功能">1、python 2.4之前实现，函数添加额外功能</h2>
+<h2 id="1python-24-之前手动给函数添加功能">1、Python 2.4 之前：手动给函数添加功能</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">debug</span>(<span class="hljs-params">func</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>():
-        <span class="hljs-built_in">print</span> <span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>))
         <span class="hljs-keyword">return</span> func()
     <span class="hljs-keyword">return</span> wrapper
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say_hello</span>():
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"hello!"</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"hello!"</span>)
 
 say_hello = debug(say_hello)
 </code></pre>
 <h2 id="2支持语法糖后">2、支持@语法糖后</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">debug</span>(<span class="hljs-params">func</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>():
-        <span class="hljs-built_in">print</span> <span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>))
         <span class="hljs-keyword">return</span> func()
     <span class="hljs-keyword">return</span> wrapper
 
 <span class="hljs-meta">@debug</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say_hello</span>():
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"hello!"</span>
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"hello!"</span>)
 </code></pre>
 <h2 id="3被装饰函数传入参数">3、被装饰函数传入参数</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">debug</span>(<span class="hljs-params">func</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">something</span>):  <span class="hljs-comment"># 指定一毛一样的参数</span>
-        <span class="hljs-built_in">print</span> <span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>))
         <span class="hljs-keyword">return</span> func(something)
     <span class="hljs-keyword">return</span> wrapper  <span class="hljs-comment"># 返回包装过函数</span>
 
 <span class="hljs-meta">@debug</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"hello {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"hello {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 </code></pre>
 <h2 id="4被装饰函数传入可变参数">4、被装饰函数传入可变参数</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">debug</span>(<span class="hljs-params">func</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):  <span class="hljs-comment"># 指定宇宙无敌参数</span>
-        <span class="hljs-built_in">print</span> <span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>)
-        <span class="hljs-built_in">print</span> <span class="hljs-string">'Prepare and say...'</span>,
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">"[DEBUG]: enter {}()"</span>.<span class="hljs-title function_ invoke__">format</span>(func.<span class="hljs-property">__name__</span>))
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">'Prepare and say...'</span>)
         <span class="hljs-keyword">return</span> func(*args, **kwargs)
     <span class="hljs-keyword">return</span> wrapper  <span class="hljs-comment"># 返回</span>
 
 <span class="hljs-meta">@debug</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"hello {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"hello {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 </code></pre>
 <h2 id="5装饰器传入参数">5、装饰器传入参数</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">logging</span>(<span class="hljs-params">level</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">func</span>):
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">inner_wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
-            <span class="hljs-built_in">print</span> <span class="hljs-string">"[{level}]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">"[{level}]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
                 level=level,
-                func=func.<span class="hljs-property">__name__</span>)
+                func=func.<span class="hljs-property">__name__</span>))
             <span class="hljs-keyword">return</span> func(*args, **kwargs)
         <span class="hljs-keyword">return</span> inner_wrapper
     <span class="hljs-keyword">return</span> wrapper
 
 <span class="hljs-meta">@logging(<span class="hljs-params">level=<span class="hljs-string">'INFO'</span></span>)</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 
 <span class="hljs-comment"># 如果没有使用@语法，等同于</span>
 <span class="hljs-comment"># say = logging(level='INFO')(say)</span>
 
 <span class="hljs-meta">@logging(<span class="hljs-params">level=<span class="hljs-string">'DEBUG'</span></span>)</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">do</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"do {}..."</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"do {}..."</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 
 <span class="hljs-keyword">if</span> __name__ == <span class="hljs-string">'__main__'</span>:
     say(<span class="hljs-string">'hello'</span>)
     do(<span class="hljs-string">"my work"</span>)
 </code></pre>
-<h2 id="6基于类实现的装饰器让类的构造函数__init__接受一个函数然后重载__call__并返回一个函数也可以达到装饰器函数的效果">6、基于类实现的装饰器，让类的构造函数__init__()接受一个函数，然后重载__call__()并返回一个函数，也可以达到装饰器函数的效果。</h2>
+<h2 id="6基于类实现的装饰器">6、基于类实现的装饰器</h2>
+<p>让类的构造函数 <code>__init__()</code> 接受一个函数，然后重载 <code>__call__()</code> 并返回一个函数，也可以达到装饰器函数的效果。</p>
 <pre><code class="lang-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">logging</span>(<span class="hljs-title class_ inherited__">object</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, func</span>):
         <span class="hljs-variable language_">self</span>.<span class="hljs-property">func</span> = func
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__call__</span>(<span class="hljs-params">self, *args, **kwargs</span>):
-        <span class="hljs-built_in">print</span> <span class="hljs-string">"[DEBUG]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
-            func=<span class="hljs-variable language_">self</span>.<span class="hljs-property">func</span>.<span class="hljs-property">__name__</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">"[DEBUG]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
+            func=<span class="hljs-variable language_">self</span>.<span class="hljs-property">func</span>.<span class="hljs-property">__name__</span>))
         <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.<span class="hljs-title function_ invoke__">func</span>(*args, **kwargs)
+
 <span class="hljs-meta">@logging</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 </code></pre>
 <h2 id="7带参数的类装饰器">7、带参数的类装饰器</h2>
 <pre><code class="lang-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">logging</span>(<span class="hljs-title class_ inherited__">object</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, level=<span class="hljs-string">'INFO'</span></span>):
         <span class="hljs-variable language_">self</span>.<span class="hljs-property">level</span> = level
-        
+
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__call__</span>(<span class="hljs-params">self, func</span>): <span class="hljs-comment"># 接受函数</span>
         <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
-            <span class="hljs-built_in">print</span> <span class="hljs-string">"[{level}]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
+            <span class="hljs-built_in">print</span>(<span class="hljs-string">"[{level}]: enter function {func}()"</span>.<span class="hljs-title function_ invoke__">format</span>(
                 level=<span class="hljs-variable language_">self</span>.<span class="hljs-property">level</span>,
-                func=func.<span class="hljs-property">__name__</span>)
-            func(*args, **kwargs)
+                func=func.<span class="hljs-property">__name__</span>))
+            <span class="hljs-keyword">return</span> func(*args, **kwargs)  <span class="hljs-comment"># 原例漏了 return，会丢失被装饰函数的返回值</span>
         <span class="hljs-keyword">return</span> wrapper  <span class="hljs-comment">#返回函数</span>
 
 <span class="hljs-meta">@logging(<span class="hljs-params">level=<span class="hljs-string">'INFO'</span></span>)</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">something</span>):
-    <span class="hljs-built_in">print</span> <span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something)
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"say {}!"</span>.<span class="hljs-title function_ invoke__">format</span>(something))
 </code></pre>
 <h2 id="8装饰器-property">8、装饰器 @property</h2>
-<p>@property</p>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">getx</span>(<span class="hljs-params">self</span>):
     <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">_x</span>
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">setx</span>(<span class="hljs-params">self, value</span>):
     <span class="hljs-variable language_">self</span>.<span class="hljs-property">_x</span> = value
-    
+
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">delx</span>(<span class="hljs-params">self</span>):
-   <span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">_x</span>
-   
+    <span class="hljs-keyword">del</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">_x</span>
+
 x = <span class="hljs-built_in">property</span>(getx, setx, delx, <span class="hljs-string">"I am doc for x property"</span>)
 
 <span class="hljs-meta">@property</span>
@@ -3204,86 +3208,85 @@ x = <span class="hljs-built_in">property</span>(x)
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
     <span class="hljs-variable language_">self</span>.<span class="hljs-property">_role_id</span> = <span class="hljs-literal">None</span>
 
-<span class="hljs-meta">@property    </span>
+<span class="hljs-meta">@property</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">role_id</span>(<span class="hljs-params">self</span>):
     <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">_role_id</span>:
-        <span class="hljs-variable language_">self</span>.<span class="hljs-property">_role_id</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-property">keystone</span>.<span class="hljs-property">roles</span>.<span class="hljs-title function_ invoke__">find</span>(name = <span class="hljs-string">'_member_'</span>).<span class="hljs-property">id</span>
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">_role_id</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-property">keystone</span>.<span class="hljs-property">roles</span>.<span class="hljs-title function_ invoke__">find</span>(name=<span class="hljs-string">'_member_'</span>).<span class="hljs-property">id</span>
     <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.<span class="hljs-property">_role_id</span>
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">_grant_role</span>(<span class="hljs-params">self,openstack_user</span>):
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">_grant_role</span>(<span class="hljs-params">self, openstack_user</span>):
     <span class="hljs-variable language_">self</span>.<span class="hljs-property">keystone</span>.<span class="hljs-property">roles</span>.<span class="hljs-title function_ invoke__">grant</span>(
-        <span class="hljs-variable language_">self</span>.<span class="hljs-property">role_id</span>, 
-        user = openstack_user.<span class="hljs-property">id</span>, 
-        project = <span class="hljs-variable language_">self</span>.<span class="hljs-property">default_project</span>)
+        <span class="hljs-variable language_">self</span>.<span class="hljs-property">role_id</span>,
+        user=openstack_user.<span class="hljs-property">id</span>,
+        project=<span class="hljs-variable language_">self</span>.<span class="hljs-property">default_project</span>)
 </code></pre>
 <h2 id="9wraps-作用">9、wraps 作用</h2>
-<pre><code class="lang-python"><span class="hljs-comment"># wraps作用 https://blog.csdn.net/hqzxsc2006/article/details/50337865</span>
-Python装饰器（decorator）在实现的时候，被装饰后的函数其实已经是另外一个函数了（函数名等函数属性会发生改变），为了不影响，Python的functools包中提供了一个叫wraps的decorator来消除这样的副作用。写一个decorator的时候，最好在实现之前加上functools的wrap，它能保留原有函数的名称和docstring。
+<p>Python装饰器（decorator）在实现的时候，被装饰后的函数其实已经是另外一个函数了（函数名等函数属性会发生改变），为了不影响，Python的functools包中提供了一个叫wraps的decorator来消除这样的副作用。写一个decorator的时候，最好在实现之前加上functools的wraps，它能保留原有函数的名称和docstring。</p>
+<p>来源：<a href="https://blog.csdn.net/hqzxsc2006/article/details/50337865" target="_blank">https://blog.csdn.net/hqzxsc2006/article/details/50337865</a></p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps
 
-<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps   
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">my_decorator</span>(<span class="hljs-params">func</span>):
 <span class="hljs-meta">    @wraps(<span class="hljs-params">func</span>)</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params">*args, **kwargs</span>):
         <span class="hljs-string">'''decorator'''</span>
         <span class="hljs-built_in">print</span>(<span class="hljs-string">'Calling decorated function...'</span>)
         <span class="hljs-keyword">return</span> func(*args, **kwargs)
-    <span class="hljs-keyword">return</span> wrapper  
+    <span class="hljs-keyword">return</span> wrapper
 
-<span class="hljs-meta">@my_decorator </span>
+<span class="hljs-meta">@my_decorator</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">example</span>():
-    <span class="hljs-string">"""Docstring"""</span> 
+    <span class="hljs-string">"""Docstring"""</span>
     <span class="hljs-built_in">print</span>(<span class="hljs-string">'Called example function'</span>)
+
 <span class="hljs-built_in">print</span>(example.<span class="hljs-property">__name__</span>, example.<span class="hljs-property">__doc__</span>)
+</code></pre>
+<pre><code class="lang-text"># 不使用wraps结果
+('wrapper', 'decorator')
 
-<span class="hljs-comment"># 不使用wraps结果</span>
-(<span class="hljs-string">'wrapper'</span>, <span class="hljs-string">'decorator'</span>)
-
-<span class="hljs-comment"># 使用wraps结果</span>
-(<span class="hljs-string">'example'</span>, <span class="hljs-string">'Docstring'</span>)
-
-<span class="hljs-comment"># 例子</span>
+# 使用wraps结果
+('example', 'Docstring')
+</code></pre>
+<pre><code class="lang-python"><span class="hljs-comment"># 例子</span>
 <span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> wraps
- 
+
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">logit</span>(<span class="hljs-params">func</span>):
 <span class="hljs-meta">    @wraps(<span class="hljs-params">func</span>)</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">with_logging</span>(<span class="hljs-params">*args, **kwargs</span>):
         <span class="hljs-built_in">print</span>(func.<span class="hljs-property">__name__</span> + <span class="hljs-string">" was called"</span>)
         <span class="hljs-keyword">return</span> func(*args, **kwargs)
     <span class="hljs-keyword">return</span> with_logging
- 
+
 <span class="hljs-meta">@logit</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">addition_func</span>(<span class="hljs-params">x</span>):
-   <span class="hljs-string">"""Do some math."""</span>
-   <span class="hljs-keyword">return</span> x + x
- 
+    <span class="hljs-string">"""Do some math."""</span>
+    <span class="hljs-keyword">return</span> x + x
+
 result = addition_func(<span class="hljs-number">4</span>)
 </code></pre>
 <h2 id="10装饰器-staticmethod">10、装饰器 @staticmethod</h2>
-<pre><code>返回函数的静态方法,无需实例化就可以使用。
- 
-class C(object):
-    @staticmethod
-    def f():
-        print('runoob');
- 
-C.f();          # 静态方法无需实例化
+<p>返回函数的静态方法，无需实例化就可以使用。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">C</span>(<span class="hljs-title class_ inherited__">object</span>):
+<span class="hljs-meta">    @staticmethod</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>():
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">'runoob'</span>)
+
+C.<span class="hljs-title function_ invoke__">f</span>()           <span class="hljs-comment"># 静态方法无需实例化</span>
 cobj = C()
-cobj.f()        # 也可以实例化后调用
+cobj.<span class="hljs-title function_ invoke__">f</span>()        <span class="hljs-comment"># 也可以实例化后调用</span>
 </code></pre>
 <h2 id="11装饰器-classmethod">11、装饰器 @classmethod</h2>
-<pre><code>classmethod 修饰符对应的函数不需要实例化，不需要 self 参数，但第一个参数需要是表示自身类的 cls 参数，可以来调用类的属性，类的方法，实例化对象等。
+<p>classmethod 修饰符对应的函数不需要实例化，不需要 self 参数，但第一个参数需要是表示自身类的 cls 参数，可以来调用类的属性，类的方法，实例化对象等。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">A</span>(<span class="hljs-title class_ inherited__">object</span>):
+    bar = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">func1</span>(<span class="hljs-params">self</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">'foo'</span>)
+<span class="hljs-meta">    @classmethod</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">func2</span>(<span class="hljs-params">cls</span>):
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">'func2'</span>)
+        <span class="hljs-built_in">print</span>(cls.<span class="hljs-property">bar</span>)
+        cls().<span class="hljs-title function_ invoke__">func1</span>()   <span class="hljs-comment"># 调用 foo 方法</span>
 
-class A(object):
-    bar = 1
-    def func1(self):  
-        print ('foo') 
-    @classmethod
-    def func2(cls):
-        print ('func2')
-        print (cls.bar)
-        cls().func1()   # 调用 foo 方法
- 
-A.func2()               # 不需要实例化
+A.<span class="hljs-title function_ invoke__">func2</span>()               <span class="hljs-comment"># 不需要实例化</span>
 </code></pre>
 <h2 id="12闭包">12、闭包</h2>
 <blockquote>
@@ -3294,7 +3297,7 @@ A.func2()               # 不需要实例化
 </blockquote>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">make_printer</span>(<span class="hljs-params">msg</span>):
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">printer</span>():
-        <span class="hljs-built_in">print</span> msg  <span class="hljs-comment"># 夹带私货（外部变量）</span>
+        <span class="hljs-built_in">print</span>(msg)  <span class="hljs-comment"># 夹带私货（外部变量）</span>
     <span class="hljs-keyword">return</span> printer  <span class="hljs-comment"># 返回的是函数，带私货的函数</span>
 
 printer = make_printer(<span class="hljs-string">'Foo!'</span>)
@@ -3327,7 +3330,7 @@ printer()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 装饰器","level":"1.20.7","depth":2,"next":{"title":"Python 生成器与 yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"previous":{"title":"Python logging 日志配置","level":"1.20.6","depth":2,"path":"notes/python/python_logging.md","ref":"notes/python/python_logging.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_decorators.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 装饰器","level":"1.20.7","depth":2,"next":{"title":"Python 生成器与 yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"previous":{"title":"Python logging 日志配置","level":"1.20.6","depth":2,"path":"notes/python/python_logging.md","ref":"notes/python/python_logging.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_decorators.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3350,8 +3353,8 @@ printer()
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

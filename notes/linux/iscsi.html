@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3080,53 +3080,65 @@ systemctl start target
 systemctl <span class="hljs-built_in">enable</span> target
 </code></pre>
 <h3 id="2create-a-backstore">2、Create a Backstore</h3>
-<pre><code>targetcli
+<pre><code class="lang-text">targetcli
 /backstores/fileio create file1 /tmp/disk1.img 200M write_back=false
 /backstores/block create name=block_backend dev=/dev/sdb
 /backstores/pscsi/ create name=pscsi_backend dev=/dev/sr0
 /backstores/ramdisk/ create name=rd_backend size=1GB
 </code></pre>
 <h3 id="3create-an-iscsi-target">3、Create an iSCSI Target</h3>
-<pre><code>targetcli
-iscsi/
-create //create iqn.2006-04.com.example:444
+<pre><code class="lang-text">targetcli
+cd /iscsi
+create
 </code></pre>
+<p>不带参数执行 <code>create</code> 会生成默认 IQN（如 <code>iqn.2006-04.com.example:444</code>）；也可以 <code>create iqn.2016-02.local.example:disk1</code> 显式指定。</p>
 <h3 id="4configure-an-iscsi-portal">4、Configure an iSCSI Portal</h3>
-<pre><code>iqn.2006-04.example:444/tpg1/
+<pre><code class="lang-text">cd /iscsi/iqn.2006-04.com.example:444/tpg1
 portals/ create
-portals/ create 192.168.122.137
+portals/ create &lt;服务端IP&gt;
 </code></pre>
-<h3 id="5-configure-acls">5、 Configure ACLs</h3>
-<pre><code>/iscsi/iqn.20...mple:444/tpg1&gt; acls/
-create iqn.2006-04.com.example.foo:888
+<p><code>portals/ create</code> 不带地址时默认创建 <code>0.0.0.0:3260</code>。</p>
+<h3 id="5configure-acls">5、Configure ACLs</h3>
+<pre><code class="lang-text">cd /iscsi/iqn.2006-04.com.example:444/tpg1
+acls/ create iqn.2006-04.com.example.foo:888
 </code></pre>
+<p>ACL 的 IQN 必须与客户端 InitiatorName 一致（见客户端第 2 步）。</p>
 <h3 id="6configure-luns">6、Configure LUNs</h3>
-<pre><code>luns/ create /backstores/ramdisk/rd_backend 
-/iscsi/iqn.2016-02.local.itzgeek.server:disk1/tpg1/
-set attribute generate_node_acls=1
-set attribute authentication=0
-clearconfig confirm=True
+<pre><code class="lang-text">luns/ create /backstores/ramdisk/rd_backend
 </code></pre>
+<p>仅测试环境可不做 ACL 限制，改用演示模式（在 tpg1 目录下）：</p>
+<pre><code class="lang-text">set attribute authentication=0
+set attribute generate_node_acls=1
+set attribute demo_mode_write_protect=0
+</code></pre>
+<blockquote>
+<p>警告：<code>clearconfig confirm=True</code> 会清空全部 targetcli 配置，只用于重置实验环境，不要混入正常配置流程。</p>
+</blockquote>
+<h3 id="7targetcli-全局选项可选">7、targetcli 全局选项（可选）</h3>
+<pre><code class="lang-text">set global auto_add_mapped_luns=false
+set global auto_cd_after_create=false
+</code></pre>
+<p>前者让新建 LUN 不自动映射到已有 ACL，后者让创建对象后不自动切换目录。</p>
 <h2 id="二客户端">二、客户端</h2>
-<h3 id="1安装客户端在需要连接iscsi的主机中操作">1、安装客户端（在需要连接iscsi的主机中操作）</h3>
+<h3 id="1安装客户端在需要连接-iscsi-的主机中操作">1、安装客户端（在需要连接 iscsi 的主机中操作）</h3>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install iscsi-initiator-utils
 </code></pre>
-<h3 id="2设置授权客户端的iqn编辑etciscsiinitiatornameiscsi要和服务端提供iscsi的服务器acls配置一致">2、设置授权客户端的iqn，编辑/etc/iscsi/initiatorname.iscsi要和服务端（提供iscsi的服务器）acls配置一致</h3>
-<pre><code>vim /etc/iscsi/initiatorname.iscsi
-InitiatorName=iqn.2003-01.org.linux-iscsi.hl.x8664:sn.18da323b85e7
-systemctl restart iscsid
+<h3 id="2设置授权客户端的-iqn">2、设置授权客户端的 iqn</h3>
+<p>编辑 <code>/etc/iscsi/initiatorname.iscsi</code>，要和服务端（提供 iscsi 的服务器）acls 配置一致：</p>
+<pre><code class="lang-text">InitiatorName=iqn.2006-04.com.example.foo:888
 </code></pre>
-<h3 id="3发现并登陆iscsi服务器-t-senbtargets表示发布的target我这上面缩写为-t-st选项-p-ipport--用来指定服务器ip地址-m-node选项表示管理目标节点选项-l表示登录连接--login-也可以">3、发现并登陆iscsi服务器-t senbtargets”表示发布的target（我这上面缩写为“-t st”），选项“-p ”ip：port  用来指定服务器IP地址。“-m node”选项表示管理目标节点，选项“-l”表示登录连接（--login 也可以）</h3>
-<pre><code>iscsiadm -m discovery -t st -p 192.168.21.33 -l
+<pre><code class="lang-bash">systemctl restart iscsid
+</code></pre>
+<h3 id="3发现并登录-iscsi-服务器">3、发现并登录 iscsi 服务器</h3>
+<p><code>-t st</code> 是 <code>--type sendtargets</code> 的缩写，表示发现发布的 target；<code>-p IP[:port]</code> 指定服务器地址；<code>-m node</code> 管理目标节点；<code>-l</code>（<code>--login</code>）登录，<code>-u</code>（<code>--logout</code>）登出，<code>-L all</code>/<code>-U all</code> 登录/登出全部节点。</p>
+<pre><code class="lang-bash">iscsiadm <span class="hljs-attr">-m</span> discovery <span class="hljs-attr">-t</span> st <span class="hljs-attr">-p</span> <span class="hljs-string">'&lt;服务端IP&gt;'</span> <span class="hljs-attr">-l</span>
 lsblk
 blkid
-iscsiadm -m node -L all
-iscsiadm -m node -U all
-Optionally, set auto_cd_after_create to false to prevent targetcli from automatically changing object contexts after the creation of a new object:
-set global auto_add_mapped_luns=false
+iscsiadm <span class="hljs-attr">-m</span> node <span class="hljs-attr">-L</span> all
+iscsiadm <span class="hljs-attr">-m</span> node <span class="hljs-attr">-U</span> all
 </code></pre>
 <h3 id="4设置开机自动登录">4、设置开机自动登录</h3>
-<pre><code>sudo iscsiadm -m node -o update -n node.startup -v automatic 
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> iscsiadm <span class="hljs-attr">-m</span> node <span class="hljs-attr">-o</span> update <span class="hljs-attr">-n</span> node.startup <span class="hljs-attr">-v</span> automatic
 </code></pre>
 
                                 
@@ -3154,7 +3166,7 @@ set global auto_add_mapped_luns=false
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"iSCSI 目标与客户端配置","level":"1.17.6","depth":2,"next":{"title":"LVM 逻辑卷管理","level":"1.17.7","depth":2,"path":"notes/linux/lvm.md","ref":"notes/linux/lvm.md","articles":[]},"previous":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/iscsi.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"iSCSI 目标与客户端配置","level":"1.17.6","depth":2,"next":{"title":"LVM 逻辑卷管理","level":"1.17.7","depth":2,"path":"notes/linux/lvm.md","ref":"notes/linux/lvm.md","articles":[]},"previous":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/iscsi.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3177,8 +3189,8 @@ set global auto_add_mapped_luns=false
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

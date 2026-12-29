@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,36 +3073,39 @@
                                 
                                 <h1 id="mqtt-服务与消息订阅">MQTT 服务与消息订阅</h1>
 <p>在独立测试主题先启动订阅端，再发送带时间戳的消息。若刚订阅就收到旧值，先核对保留消息标志。多客户端同时连接时要为每个连接分配独立的 Client ID。</p>
+<blockquote>
+<p>本文以 EMQ X 2.3（emqttd）旧版为例，镜像与下载地址多为历史地址；新版 EMQ X 的配置项和端口已有变化，以 <a href="https://www.emqx.io/docs/zh/latest/" target="_blank">EMQ X 官方文档</a> 为准。下文 IP 均为示例地址（192.0.2.0/24 文档保留段），部署时替换为实际规划。</p>
+</blockquote>
 <h2 id="一mqtt-安装">一、MQTT 安装</h2>
 <h3 id="1下载">1、下载</h3>
-<pre><code>wget https://emqx.io/static/brokers/emqttd-docker-v2.3.11.zip --no-check-certificate
+<pre><code class="lang-bash">wget https://emqx.io/static/brokers/emqttd-docker-v2.3.11.zip <span class="hljs-attr">--no-check-certificate</span>
 
 unzip emqttd-docker-v2.3.11.zip
-docker load emqttd-docker-v2.3.11
-
-https://github.com/emqx/emqx-docker
-docker pull devicexx/emqttd
-
-http://emqtt.com/downloads
+docker load <span class="hljs-attr">-i</span> emqttd-docker-v2.3.11
 </code></pre>
+<p>其他来源（历史地址）：</p>
+<ul>
+<li><a href="https://github.com/emqx/emqx-docker" target="_blank">emqx/emqx-docker</a>：<code>docker pull devicexx/emqttd</code></li>
+<li>旧下载页 <a href="http://emqtt.com/downloads" target="_blank">http://emqtt.com/downloads</a>（已失效）</li>
+</ul>
 <h3 id="2启动mqtt">2、启动mqtt</h3>
-<p>####### 1.直接容器启动</p>
-<pre><code>docker run -tid --name emqtt -p 1883:1883 -p 8083:8083 -p 8883:8883 -p 8084:8084 -p 18083:18083 emqttd-docker-v2.3.11
+<h4 id="1-直接容器启动">1) 直接容器启动</h4>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-tid</span> <span class="hljs-attr">--name</span> emqtt <span class="hljs-attr">-p</span> 1883:1883 <span class="hljs-attr">-p</span> 8083:8083 <span class="hljs-attr">-p</span> 8883:8883 <span class="hljs-attr">-p</span> 8084:8084 <span class="hljs-attr">-p</span> 18083:18083 emqttd-docker-v2.3.11
 
-docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-6100:6000-6100 \
-    -e EMQ_NAME="emq1" \
-    -e EMQ_HOST="172.17.0.3" \
-    -e EMQ_LISTENER__TCP__EXTERNAL=1883 \
-    -e EMQ_JOIN_CLUSTER="emq@172.17.0.2" \
+docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">-ti</span> <span class="hljs-attr">--name</span> emq <span class="hljs-attr">-p</span> 18083:18083 <span class="hljs-attr">-p</span> 1883:1883 <span class="hljs-attr">-p</span> 4369:4369 <span class="hljs-attr">-p</span> 6000-6100:6000-6100 \
+    <span class="hljs-attr">-e</span> EMQ_NAME=<span class="hljs-string">"emq1"</span> \
+    <span class="hljs-attr">-e</span> EMQ_HOST=<span class="hljs-string">"172.17.0.3"</span> \
+    <span class="hljs-attr">-e</span> EMQ_LISTENER__TCP__EXTERNAL=1883 \
+    <span class="hljs-attr">-e</span> EMQ_JOIN_CLUSTER=<span class="hljs-string">"emq@172.17.0.2"</span> \
     emq
 </code></pre>
-<p>####### 2.docker swarm 启动
-<code>docker-compose.yaml</code></p>
+<h4 id="2-docker-swarm-启动">2) docker swarm 启动</h4>
+<p><code>docker-compose.yaml</code></p>
 <pre><code class="lang-yaml"><span class="hljs-attr">version:</span> <span class="hljs-string">'3.5'</span>
 
 <span class="hljs-attr">configs:</span>
   <span class="hljs-attr">haproxy_config:</span>
-    <span class="hljs-attr">file:</span> <span class="hljs-string">/tmp/tmpxzqwwynp</span>
+    <span class="hljs-attr">file:</span> <span class="hljs-string">./haproxy.cfg</span>
 <span class="hljs-attr">networks:</span>
   <span class="hljs-attr">emq_net_a0087c90-78ac-420a-86cd-b5f1a1720625:</span>
     <span class="hljs-attr">driver:</span> <span class="hljs-string">overlay</span>
@@ -3119,7 +3122,7 @@ docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-
     <span class="hljs-attr">environment:</span>
       <span class="hljs-attr">MQTT_ADDRS:</span> <span class="hljs-string">my_mqtt1.emq.tt</span> <span class="hljs-string">my_mqtt2.emq.tt</span> <span class="hljs-string">my_mqtt3.emq.tt</span>
     <span class="hljs-attr">hostname:</span> <span class="hljs-string">haproxy</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/haproxy:1.9</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/haproxy:1.9</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.mqtt.role=haproxy</span>
     <span class="hljs-attr">networks:</span>
@@ -3150,7 +3153,7 @@ docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-
       <span class="hljs-bullet">-</span> <span class="hljs-string">localhost</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'1883'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
     <span class="hljs-attr">networks:</span>
       <span class="hljs-attr">emq_net_a0087c90-78ac-420a-86cd-b5f1a1720625:</span>
         <span class="hljs-attr">aliases:</span>
@@ -3173,7 +3176,7 @@ docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-
       <span class="hljs-bullet">-</span> <span class="hljs-string">localhost</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'1883'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
     <span class="hljs-attr">networks:</span>
       <span class="hljs-attr">emq_net_a0087c90-78ac-420a-86cd-b5f1a1720625:</span>
         <span class="hljs-attr">aliases:</span>
@@ -3196,37 +3199,37 @@ docker run --rm -ti --name emq -p 18083:18083 -p 1883:1883 -p 4369:4369 -p 6000-
       <span class="hljs-bullet">-</span> <span class="hljs-string">localhost</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'1883'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/emqttd:2.3.11</span>
     <span class="hljs-attr">networks:</span>
       <span class="hljs-attr">emq_net_a0087c90-78ac-420a-86cd-b5f1a1720625:</span>
         <span class="hljs-attr">aliases:</span>
         <span class="hljs-bullet">-</span> <span class="hljs-string">my_mqtt3.emq.tt</span>
 </code></pre>
-<p>启动</p>
-<pre><code>docker stack deploy -c docker-compose.yml mqtt
+<p>启动：</p>
+<pre><code class="lang-bash">docker stack deploy <span class="hljs-attr">-c</span> docker-compose.yaml mqtt
 
 docker config create site-v2.conf site.conf
 
-docker service create --name emqtt -p 1883:1883 -p 8083:8083 -p 8883:8883 -p 8084:8084 -p 8080:8080 -p 18083:18083 --config src=emq.conf,target=/opt/emqttd/etc/emq.conf emq
+docker service create <span class="hljs-attr">--name</span> emqtt <span class="hljs-attr">-p</span> 1883:1883 <span class="hljs-attr">-p</span> 8083:8083 <span class="hljs-attr">-p</span> 8883:8883 <span class="hljs-attr">-p</span> 8084:8084 <span class="hljs-attr">-p</span> 8080:8080 <span class="hljs-attr">-p</span> 18083:18083 <span class="hljs-attr">--config</span> src=emq.conf,target=/opt/emqttd/etc/emq.conf emq
 
-docker service update --config-rm emq.conf --config-add source=emq1,target=/opt/emqttd/etc/emq.conf emqtt
+docker service update <span class="hljs-attr">--config-rm</span> emq.conf <span class="hljs-attr">--config-add</span> <span class="hljs-built_in">source</span>=emq1,target=/opt/emqttd/etc/emq.conf emqtt
 
 docker service update \
-  --config-rm 405a57ac-616f-448d-b103-7cfc3a8734e0_haproxy_config \
-  --config-add source=haproxy,target=/usr/local/etc/haproxy/haproxy.cfg \
+  <span class="hljs-attr">--config-rm</span> 405a57ac-616f-448d-b103-7cfc3a8734e0_haproxy_config \
+  <span class="hljs-attr">--config-add</span> <span class="hljs-built_in">source</span>=haproxy,target=/usr/local/etc/haproxy/haproxy.cfg \
   7kwtrjr320s6
 
 docker network create \
-  --driver overlay \
-  --ingress \
-  --subnet=10.10.10.0/24 \
-  --opt com.docker.network.driver.mtu=1500 \
+  <span class="hljs-attr">--driver</span> overlay \
+  <span class="hljs-attr">--ingress</span> \
+  <span class="hljs-attr">--subnet</span>=10.10.10.0/24 \
+  <span class="hljs-attr">--opt</span> com.docker.network.driver.mtu=1500 \
   myingress
-  
-docker run -tid --name emqtt_hl -p 31883:1883 -p 38083:18083 --network u8idzog4wrw6 emqttd-docker-v2.3.11
+
+docker run <span class="hljs-attr">-tid</span> <span class="hljs-attr">--name</span> emqtt_test <span class="hljs-attr">-p</span> 31883:1883 <span class="hljs-attr">-p</span> 38083:18083 <span class="hljs-attr">--network</span> u8idzog4wrw6 emqttd-docker-v2.3.11
 </code></pre>
 <h3 id="3haproxy配置">3、haproxy配置</h3>
-<pre><code>global
+<pre><code class="lang-text">global
   daemon
   log 127.0.0.1 local0 info
   stats socket /usr/local/etc/haproxy/haproxy.sock
@@ -3245,7 +3248,7 @@ defaults
   timeout server 10h
   maxconn 2000000
 
-listen dashborad
+listen dashboard
   bind *:18083
   balance source
   http-request del-header X-Forwarded-Proto if { ssl_fc }
@@ -3253,50 +3256,72 @@ listen dashborad
   server mqtt2.emq.tt mqtt2.emq.tt:18083 check inter 10000 fall 2 rise 5 weight 1
   server mqtt3.emq.tt mqtt3.emq.tt:18083 check inter 10000 fall 2 rise 5 weight 1
 
-listen api
+listen mqtt
   bind *:1883
   mode tcp
   option tcplog
   balance source
-  http-request del-header X-Forwarded-Proto if { ssl_fc }
   server mqtt1.emq.tt mqtt1.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
   server mqtt2.emq.tt mqtt2.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
   server mqtt3.emq.tt mqtt3.emq.tt:1883 check inter 10000 fall 2 rise 5 weight 1
 </code></pre>
+<blockquote>
+<p>MQTT 是长连接，connect/client/server 超时设为 10h 是有意为之。1883 段为 TCP 模式，原记录中的 <code>http-request del-header</code> 在 TCP 模式下无效，已删除；该 listen 段原名 api，改为更贴切的 mqtt。</p>
+</blockquote>
 <h3 id="4mqtt端口相关">4、mqtt端口相关</h3>
-<pre><code>18083 Dashboard 管理控制台端口
-1883 MQTT 协议端口
-8083 MQTT/WebSocket 端口
-
-1883    MQTT Port
-8883    MQTT/SSL Port
-8083    MQTT/WebSocket Port
-8084    MQTT/WebSocket/SSL Port
-8080    HTTP Management API Port
-</code></pre>
+<table>
+<thead>
+<tr>
+<th>端口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1883</td>
+<td>MQTT 协议端口</td>
+</tr>
+<tr>
+<td>8883</td>
+<td>MQTT/SSL 端口</td>
+</tr>
+<tr>
+<td>8083</td>
+<td>MQTT/WebSocket 端口</td>
+</tr>
+<tr>
+<td>8084</td>
+<td>MQTT/WebSocket/SSL 端口</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>HTTP Management API 端口</td>
+</tr>
+<tr>
+<td>18083</td>
+<td>Dashboard 管理控制台端口</td>
+</tr>
+</tbody></table>
 <h3 id="5常用命令">5、常用命令</h3>
-<pre><code>#查看状态
-docker exec -itu0 emqtt1 ./bin/emqttd_ctl status
-#加入集群
-docker run -itd --name emqtt2 --link emqtt1 devicexx/emqttd
-#离开集群
-docker exec -itu0 emqtt2  ./bin/emqttd_ctl cluster leave
-#emqttd1 节点下删除 emqttd2:
-docker exec -itu0 emqtt1 ./bin/emqttd_ctl cluster remove emqttd2@127.0.0.1
-#修改密码
-docker exec -itu0 emqtt1 ./bin/emqttd_ctl admins passwd admin 123456
-
-使用文档
-http://emqtt.com/docs/v2/getstarted.html
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看状态</span>
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-itu0</span> emqtt1 ./bin/emqttd_ctl status
+<span class="hljs-comment"># 加入集群</span>
+docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> emqtt2 <span class="hljs-attr">--link</span> emqtt1 devicexx/emqttd
+<span class="hljs-comment"># 离开集群</span>
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-itu0</span> emqtt2  ./bin/emqttd_ctl cluster leave
+<span class="hljs-comment"># emqttd1 节点下删除 emqttd2:</span>
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-itu0</span> emqtt1 ./bin/emqttd_ctl cluster remove emqttd2@127.0.0.1
+<span class="hljs-comment"># 修改 Dashboard 管理员密码（NEW_PASSWORD 替换为新密码）</span>
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-itu0</span> emqtt1 ./bin/emqttd_ctl admins passwd admin NEW_PASSWORD
 </code></pre>
-<h4 id="6编译mqtt镜像">6、编译mqtt镜像</h4>
+<p>使用文档（历史地址）：<a href="http://emqtt.com/docs/v2/getstarted.html" target="_blank">http://emqtt.com/docs/v2/getstarted.html</a></p>
+<h3 id="6编译mqtt镜像">6、编译mqtt镜像</h3>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-attr">-b</span> v2.3.11 https://github.com/emqtt/emq_docker.git
 <span class="hljs-built_in">cd</span> emq_docker
 docker build <span class="hljs-attr">-t</span> emq:latest .
 </code></pre>
 <h3 id="7服务器优化">7、服务器优化</h3>
-<pre><code>cat &lt;&lt; EOF &gt;&gt; /etc/sysctl.conf
-fs.file-max=2097152 
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt; <span class="hljs-string">EOF &gt;&gt; /etc/sysctl.conf
+fs.file-max=2097152
 fs.nr_open=2097152
 net.core.somaxconn=32768
 net.ipv4.tcp_max_syn_backlog=16384
@@ -3314,108 +3339,102 @@ net.netfilter.nf_conntrack_max=1000000
 net.netfilter.nf_conntrack_tcp_timeout_time_wait=30
 net.ipv4.tcp_max_tw_buckets=1048576
 net.ipv4.tcp_fin_timeout = 15
-EOF
+EOF</span>
 
-cat &lt;&lt; EOF &gt;&gt;/etc/security/limits.conf
+<span class="hljs-built_in">cat</span> &lt;&lt; <span class="hljs-string">EOF &gt;&gt;/etc/security/limits.conf
 *      soft   nofile      1048576
 *      hard   nofile      1048576
-EOF
- 
-echo DefaultLimitNOFILE=1048576 &gt;&gt;/etc/systemd/system.conf
-echo 5097152 &gt; /proc/sys/fs/nr_open
+EOF</span>
 
-sysctl -w kernel.msgmnb=65536
-sysctl -w kernel.msgmax=65536
-sysctl -w kernel.shmmax=68719476736
-sysctl -w kernel.shmall=4294967296
-sysctl -w net.ipv4.tcp_fin_timeout=30
-sysctl -w fs.nr_open=5097152
-sysctl -w fs.file-max=5097152
-sysctl -w net.ipv4.tcp_tw_recycle=1
-sysctl -w net.ipv4.tcp_tw_reuse=1
-sysctl -w net.core.rmem_default=524288
-sysctl -w net.core.wmem_default=524288
-sysctl -w net.core.rmem_max=67108864
-sysctl -w net.core.wmem_max=67108864
-sysctl -w net.core.optmem_max=67108864
-sysctl -w net.ipv4.tcp_rmem='4096 87380 16777216'
-sysctl -w net.ipv4.tcp_wmem='4096 65536 16777216'
-sysctl -w net.ipv4.ip_local_port_range='1024 65535'
-sysctl -w net.core.somaxconn=32768
-sysctl -w net.ipv4.tcp_max_syn_backlog=16384
-sysctl -w net.core.netdev_max_backlog=16384
-sysctl -w net.nf_conntrack_max=1000000
-sysctl -w net.netfilter.nf_conntrack_max=1000000
-sysctl -w net.netfilter.nf_conntrack_tcp_timeout_time_wait=30
-sysctl -w net.ipv4.tcp_fin_timeout=15
+<span class="hljs-built_in">echo</span> DefaultLimitNOFILE=1048576 &gt;&gt;/etc/systemd/system.conf
+<span class="hljs-built_in">echo</span> 5097152 &gt; /proc/sys/fs/nr_open
 
-ulimit -n 200000
+sysctl <span class="hljs-attr">-w</span> kernel.msgmnb=65536
+sysctl <span class="hljs-attr">-w</span> kernel.msgmax=65536
+sysctl <span class="hljs-attr">-w</span> kernel.shmmax=68719476736
+sysctl <span class="hljs-attr">-w</span> kernel.shmall=4294967296
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_fin_timeout=30
+sysctl <span class="hljs-attr">-w</span> fs.nr_open=5097152
+sysctl <span class="hljs-attr">-w</span> fs.file-max=5097152
+<span class="hljs-comment"># tcp_tw_recycle 在 Linux 4.12+ 已移除，且 NAT 环境下会导致连接失败，不要开启</span>
+<span class="hljs-comment"># sysctl -w net.ipv4.tcp_tw_recycle=1</span>
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_tw_reuse=1
+sysctl <span class="hljs-attr">-w</span> net.core.rmem_default=524288
+sysctl <span class="hljs-attr">-w</span> net.core.wmem_default=524288
+sysctl <span class="hljs-attr">-w</span> net.core.rmem_max=67108864
+sysctl <span class="hljs-attr">-w</span> net.core.wmem_max=67108864
+sysctl <span class="hljs-attr">-w</span> net.core.optmem_max=67108864
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_rmem=<span class="hljs-string">'4096 87380 16777216'</span>
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_wmem=<span class="hljs-string">'4096 65536 16777216'</span>
+sysctl <span class="hljs-attr">-w</span> net.ipv4.ip_local_port_range=<span class="hljs-string">'1024 65535'</span>
+sysctl <span class="hljs-attr">-w</span> net.core.somaxconn=32768
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_max_syn_backlog=16384
+sysctl <span class="hljs-attr">-w</span> net.core.netdev_max_backlog=16384
+sysctl <span class="hljs-attr">-w</span> net.nf_conntrack_max=1000000
+sysctl <span class="hljs-attr">-w</span> net.netfilter.nf_conntrack_max=1000000
+sysctl <span class="hljs-attr">-w</span> net.netfilter.nf_conntrack_tcp_timeout_time_wait=30
+sysctl <span class="hljs-attr">-w</span> net.ipv4.tcp_fin_timeout=15
+
+<span class="hljs-built_in">ulimit</span> <span class="hljs-attr">-n</span> 200000
 </code></pre>
 <h2 id="二mqtt使用与测试">二、MQTT使用与测试</h2>
 <h3 id="1使用">1、使用</h3>
-<pre><code>1.安装
-yum install -y mosquitto
+<p>安装 mosquitto 客户端（KubeEdge 场景下的安装见 <a href="../docker/kubeedge.html">KubeEdge</a>）：</p>
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> mosquitto
 systemctl start mosquitto
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># emqttd1节点上订阅x</span>
+mosquitto_sub <span class="hljs-attr">-t</span> x <span class="hljs-attr">-q</span> 1 <span class="hljs-attr">-p</span> 1883
 
-2.使用
-# emqttd1节点上订阅x
-mosquitto_sub -t x -q 1 -p 1883
-
-# emqttd2节点上向x发布消息
-mosquitto_pub -t x -q 1 -p 1883 -m hello
+<span class="hljs-comment"># emqttd2节点上向x发布消息</span>
+mosquitto_pub <span class="hljs-attr">-t</span> x <span class="hljs-attr">-q</span> 1 <span class="hljs-attr">-p</span> 1883 <span class="hljs-attr">-m</span> hello
 </code></pre>
 <h3 id="2测试">2、测试</h3>
-<pre><code>https://github.com/emqtt/emqtt_benchmark
-
-netstat -nat|grep -i "1883"|wc -l
-
-1.安装
-yum -y install gcc gcc-c++ glibc-devel make ncurses-devel openssl-devel autoconf java-1.8.0-openjdk-devel git
-git clone https://github.com/erlang/otp.git
-cd otp
+<p>压测工具：<a href="https://github.com/emqtt/emqtt_benchmark" target="_blank">emqtt/emqtt_benchmark</a></p>
+<pre><code class="lang-bash">netstat <span class="hljs-attr">-nat</span>|grep <span class="hljs-attr">-i</span> <span class="hljs-string">"1883"</span>|<span class="hljs-built_in">wc</span> <span class="hljs-attr">-l</span>
+</code></pre>
+<ol>
+<li>安装依赖并编译 Erlang/OTP 与 rebar3：</li>
+</ol>
+<pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install gcc gcc-c++ glibc-devel make ncurses-devel openssl-devel autoconf java-1.8.0-openjdk-devel git
+git <span class="hljs-built_in">clone</span> https://github.com/erlang/otp.git
+<span class="hljs-built_in">cd</span> otp
 ./otp_build autoconf
 ./configure
 make
 make install
 
-git clone https://github.com/erlang/rebar3.git
-cd rebar3
+git <span class="hljs-built_in">clone</span> https://github.com/erlang/rebar3.git
+<span class="hljs-built_in">cd</span> rebar3
 ./bootstrap
-cp rebar3 /usr/local/bin
+<span class="hljs-built_in">cp</span> rebar3 /usr/local/bin
 
-git clone https://github.com/emqtt/emqtt_benchmark.git
+git <span class="hljs-built_in">clone</span> https://github.com/emqtt/emqtt_benchmark.git
 make
-
-2.使用
-./emqtt_bench_pub -t bench/%i  -h 192.168.21.204 -p 20155 -c 2300
-./emqtt_bench_sub -t bench/%i -h 192.168.21.204 -p 20155 -c 2000
-
-3.参数解释
-//服务器ip地址
--h, --host       mqtt server hostname or IP address [default: localhost]
-//服务器端口号
--p, --port       mqtt server port number [default: 1883]
-//最大连接客户端数量 默认200
--c, --count      max count of clients [default: 200]
-//客户端连接间隔时间，默认10毫秒
--i, --interval   interval of connecting to the broker [default: 10]
-//订阅的主题 %i=自增长序号
--t, --topic      topic subscribe, support %u, %c, %i variables
-//消息服务qos等级，
-//0=最多一次 服务器与 客户端 交互1次
-//1=至少一次 服务器与 客户端 交互2次
-//2=仅有一次 服务器与 客户端 交互4次
--q, --qos        subscribe qos [default: 0]
-//客户端用户名
--u, --username   username for connecting to server
-//用户端密码
--P, --password   password for connecting to server
-//维持客户端活跃的时间 默认300秒
--k, --keepalive  keep alive in seconds [default: 300]
-//客户端断开后是否清除session 默认true
--C, --clean      clean session [default: true]
-//代理ip接口
---ifaddr         local ipaddress or interface address
+</code></pre>
+<ol start="2">
+<li>使用：</li>
+</ol>
+<pre><code class="lang-bash">./emqtt_bench_pub <span class="hljs-attr">-t</span> bench/%i <span class="hljs-attr">-h</span> 192.0.2.204 <span class="hljs-attr">-p</span> 20155 <span class="hljs-attr">-c</span> 2300
+./emqtt_bench_sub <span class="hljs-attr">-t</span> bench/%i <span class="hljs-attr">-h</span> 192.0.2.204 <span class="hljs-attr">-p</span> 20155 <span class="hljs-attr">-c</span> 2000
+</code></pre>
+<ol start="3">
+<li>参数解释：</li>
+</ol>
+<pre><code class="lang-text">-h, --host       mqtt server hostname or IP address [default: localhost]  //服务器ip地址
+-p, --port       mqtt server port number [default: 1883]                  //服务器端口号
+-c, --count      max count of clients [default: 200]                      //最大连接客户端数量，默认200
+-i, --interval   interval of connecting to the broker [default: 10]       //客户端连接间隔时间，默认10毫秒
+-t, --topic      topic subscribe, support %u, %c, %i variables            //订阅的主题，%i=自增长序号
+-q, --qos        subscribe qos [default: 0]                               //消息服务qos等级
+                 //0=最多一次 服务器与客户端交互1次
+                 //1=至少一次 服务器与客户端交互2次
+                 //2=仅有一次 服务器与客户端交互4次
+-u, --username   username for connecting to server                        //客户端用户名
+-P, --password   &lt;password&gt;                                                 //用户端密码
+-k, --keepalive  keep alive in seconds [default: 300]                     //维持客户端活跃的时间，默认300秒
+-C, --clean      clean session [default: true]                            //客户端断开后是否清除session，默认true
+--ifaddr         local ipaddress or interface address                     //本地ip或接口地址
 </code></pre>
 
                                 
@@ -3443,7 +3462,7 @@ make
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"MQTT 服务与消息订阅","level":"1.16.8","depth":2,"next":{"title":"Ceph 集群部署与故障排查","level":"1.17.1","depth":2,"path":"notes/ceph/ceph.md","ref":"notes/ceph/ceph.md","articles":[]},"previous":{"title":"Kafka 部署与消息收发","level":"1.16.7","depth":2,"path":"notes/other/kafka.md","ref":"notes/other/kafka.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/mqtt.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"MQTT 服务与消息订阅","level":"1.16.8","depth":2,"next":{"title":"Ceph 集群部署与故障排查","level":"1.17.1","depth":2,"path":"notes/ceph/ceph.md","ref":"notes/ceph/ceph.md","articles":[]},"previous":{"title":"Kafka 部署与消息收发","level":"1.16.7","depth":2,"path":"notes/other/kafka.md","ref":"notes/other/kafka.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/mqtt.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3466,8 +3485,8 @@ make
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

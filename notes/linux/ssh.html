@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3081,22 +3081,22 @@
 <p>端口转发示例见 <a href="ssh_forwading.html">本地、远程和动态转发</a>。</p>
 <h2 id="一免密登录">一、免密登录</h2>
 <p><img src="../../imgs/ssh.PNG" alt="ssh"></p>
-<pre><code>ssh-keygen
-
+<pre><code class="lang-bash">ssh-keygen
 ssh-copy-id root@IP
-
-PreferredAuthentications publickey,password
+</code></pre>
+<p><code>~/.ssh/config</code> 示例（主机名为占位符）：</p>
+<pre><code class="lang-text">PreferredAuthentications publickey,password
 #PreferredAuthentications password
 StrictHostKeyChecking no
 ServerAliveInterval 15
 ServerAliveCountMax 3
 
-Host bosh 
-    hostname bosh
+Host bosh
+    hostname &lt;bosh-host&gt;
     user ubuntu
 
 Host hl
-    hostname hl
+    hostname &lt;hl-host&gt;
     user centos
 
 Host ep
@@ -3104,18 +3104,26 @@ Host ep
     user root
     port 50010
 </code></pre>
-<h2 id="二使用pptpd">二、使用pptpd</h2>
-<pre><code>apt-get install pptpd
-pptpsetup -create pptpd -server 222.209.209.209 -username node2 -password 123456  -encrypt -start
-如果断开了在机器上执行pon pptpd
+<blockquote>
+<p>注意：<code>StrictHostKeyChecking no</code> 会自动接受未知主机指纹，有中间人风险；OpenSSH 7.6+ 建议改用 <code>accept-new</code>，仅首次自动接受。</p>
+</blockquote>
+<h2 id="二使用-pptpd">二、使用 pptpd</h2>
+<p>PPTP 客户端工具由 <code>pptp-linux</code> 提供（<code>pptpd</code> 是服务端）；<code>pon</code>/<code>poff</code> 来自 ppp 包。PPTP 加密已被认为不安全，仅限遗留环境，优先改用 SSH 隧道或 WireGuard。</p>
+<pre><code class="lang-bash">apt-get install pptp-linux ppp
+pptpsetup <span class="hljs-attr">--create</span> pptpd <span class="hljs-attr">--server</span> <span class="hljs-string">'&lt;PPTP服务器IP&gt;'</span> <span class="hljs-attr">--username</span> <span class="hljs-string">'&lt;用户名&gt;'</span> <span class="hljs-attr">--password</span> <span class="hljs-string">'&lt;密码&gt;'</span> <span class="hljs-attr">--encrypt</span> <span class="hljs-attr">--start</span>
+<span class="hljs-comment"># 如果断开了在机器上执行</span>
+pon pptpd
 </code></pre>
 <h2 id="三sshpass">三、sshpass</h2>
-<pre><code>yum install -y sshpass
-# apt install -y sshpass
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> sshpass
+<span class="hljs-comment"># apt install -y sshpass</span>
 
-sshpass -p 123456 ssh -p 1000 root@192.168.11.11
-sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24:/tmp/
+sshpass <span class="hljs-attr">-p</span> <span class="hljs-string">'&lt;密码&gt;'</span> ssh <span class="hljs-attr">-p</span> 1000 root@192.168.11.11
+sshpass <span class="hljs-attr">-p</span> <span class="hljs-string">'&lt;密码&gt;'</span> scp <span class="hljs-attr">-o</span> StrictHostKeyChecking=no <span class="hljs-attr">-r</span> ../run.sh root@192.168.0.24:/tmp/
 </code></pre>
+<blockquote>
+<p>注意：<code>-p</code> 会把密码暴露在命令行和进程列表里，脚本中建议改用 <code>-f 密码文件</code> 或 <code>SSHPASS</code> 环境变量加 <code>-e</code>。</p>
+</blockquote>
 <h2 id="四常见问题">四、常见问题</h2>
 <p>1、Write failed: Broken pipe</p>
 <blockquote>
@@ -3124,40 +3132,30 @@ sshpass -p 123456 scp -o StrictHostKeyChecking=no -r ../run.sh root@192.168.0.24
 <p>Write failed: Broken pipe</p>
 <p>只能重新用 ssh 命令进行连接。</p>
 </blockquote>
-<blockquote>
-<p>解决方法</p>
-<p>方法一：如果您有多台服务器，不想在每台服务器上设置，只需在客户端的 ~/.ssh/ 文件夹中添加 config 文件，并添加下面的配置：</p>
-<p>ServerAliveInterval 60</p>
-<p>方法二：如果您有多个人管理服务器，不想在每个客户端进行设置，只需在服务器的 /etc/ssh/sshd_config 中添加如下的配置：</p>
-<p>ClientAliveInterval 60</p>
-<p>方法三：如果您只想让当前的 ssh 保持连接，可以使用以下的命令：</p>
-<p>$ ssh -o ServerAliveInterval=60 user@sshserver</p>
-<p>ssh连接超时问题解决方案：
-1.修改server端的etc/ssh/sshd_config
-ClientAliveInterval 60 ＃server每隔60秒发送一次请求给client，然后client响应，从而保持连接
-ClientAliveCountMax 3 ＃server发出请求后，客户端没有响应得次数达到3，就自动断开连接，正常情况下，client不会不响应</p>
-<p>2.修改client端的etc/ssh/ssh_config添加以下：（在没有权限改server配置的情形下）
-ServerAliveInterval 60 ＃client每隔60秒发送一次请求给server，然后server响应，从而保持连接
-ServerAliveCountMax 3  ＃client发出请求后，服务器端没有响应得次数达到3，就自动断开连接，正常情况下，server不会不响应</p>
-</blockquote>
+<p>处理方法即开头「连接保活」一节的三种方式：</p>
+<ol>
+<li>客户端 <code>~/.ssh/config</code> 加 <code>ServerAliveInterval 60</code>（客户端每隔 60 秒向服务端发探测，服务端响应从而保持连接）。</li>
+<li>服务端 <code>/etc/ssh/sshd_config</code> 加 <code>ClientAliveInterval 60</code> 与 <code>ClientAliveCountMax 3</code>（服务端每隔 60 秒探测客户端，连续 3 次无响应才断开；正常情况下客户端都会响应）。无权限改服务端时，也可改客户端全局 <code>/etc/ssh/ssh_config</code>。</li>
+<li>仅当前会话：<code>ssh -o ServerAliveInterval=60 user@sshserver</code>。</li>
+</ol>
 <h2 id="五ssh-权限限制">五、ssh 权限限制</h2>
-<p>cat /etc/security/access.conf</p>
-<pre><code>#允许所有用户配置atd和cron服务
+<p><code>cat /etc/security/access.conf</code>（主机名为占位符）：</p>
+<pre><code class="lang-text">#允许所有用户配置atd和cron服务
 + : ALL : atd cron
 #允许本地root用户通过ssh访问自己
-+ : root : 127.0.0.1 localhost imgr7 hostname
++ : root : 127.0.0.1 localhost &lt;本机主机名&gt;
 
 + : root : test01 test02
-+ : root : 192.168.0.1 192.168.0.2 
++ : root : 192.168.0.1 192.168.0.2
 
 # All other users should be denied to get access from all sources.
 #-:ALL:ALL
-- : root : ALL    
+- : root : ALL
 </code></pre>
 <pre><code class="lang-bash">systemctl restart sshd
 </code></pre>
-<p>cat /etc/pam.d/sshd</p>
-<pre><code>#%PAM-1.0
+<p><code>cat /etc/pam.d/sshd</code>：</p>
+<pre><code class="lang-text">#%PAM-1.0
 auth       required     pam_sepermit.so
 auth       include      password-auth
 account    sufficient   pam_listfile.so item=user sense=allow onerr=fail file=/etc/ssh/allowed_users
@@ -3188,6 +3186,9 @@ session    required     pam_mkhomedir.so
 </code></pre>
 <pre><code class="lang-bash">systemctl restart sshd
 </code></pre>
+<blockquote>
+<p>注意：access.conf 依赖 PAM 的 <code>pam_access.so</code>（见上面 account 行），且 sshd 需 <code>UsePAM yes</code>；规则按先后顺序匹配，<code>- : root : ALL</code> 放在最后兜底。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -3214,7 +3215,7 @@ session    required     pam_mkhomedir.so
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"next":{"title":"SSH 端口转发","level":"1.11.2","depth":2,"path":"notes/linux/ssh_forwading.md","ref":"notes/linux/ssh_forwading.md","articles":[]},"previous":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssh.md","mtime":"2026-12-29T01:39:13.468Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"next":{"title":"SSH 端口转发","level":"1.11.2","depth":2,"path":"notes/linux/ssh_forwading.md","ref":"notes/linux/ssh_forwading.md","articles":[]},"previous":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"path":"notes/golang/go_athens.md","ref":"notes/golang/go_athens.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ssh.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3237,8 +3238,8 @@ session    required     pam_mkhomedir.so
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

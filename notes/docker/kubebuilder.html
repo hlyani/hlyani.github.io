@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3088,7 +3088,7 @@ docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-it</span
 <h3 id="4编译环境可选">4、编译环境（可选）</h3>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> golang:<span class="hljs-number">1.17</span>.<span class="hljs-number">6</span>
 
-<span class="hljs-keyword">ARG</span> http_proxy=http://<span class="hljs-number">192.168</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> http_proxy=http://&lt;PROXY_IP&gt;:<span class="hljs-number">1080</span>
 <span class="hljs-keyword">ENV</span> http_proxy=$http_proxy
 <span class="hljs-keyword">ENV</span> https_proxy=$http_proxy
 
@@ -3101,7 +3101,7 @@ docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-it</span
 <pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> crd_dev_golang1.17.6:1.0.0 .
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-comment">## 开发环境</span>
-docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> crd_dev <span class="hljs-attr">-w</span> /go/src <span class="hljs-attr">-v</span> /crd_rtc:/go/src/ 192.168.0.90:3000/amd64/crd_dev_golang1.17.6:1.0.0
+docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> crd_dev <span class="hljs-attr">-w</span> /go/src <span class="hljs-attr">-v</span> /crd_rtc:/go/src/ &lt;REGISTRY_IP&gt;:3000/amd64/crd_dev_golang1.17.6:1.0.0
 docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-it</span> crd_dev bash
 
 <span class="hljs-comment">## 运行</span>
@@ -3114,73 +3114,74 @@ kubectl apply <span class="hljs-attr">-f</span> rt.yaml
 </code></pre>
 <h2 id="二开发">二、开发</h2>
 <h3 id="1初始化项目">1、初始化项目</h3>
-<pre><code>go mod init rtcontainer
-kubebuilder init --domain rtcontainer.io
-kubebuilder create api --group rt --version v1 --kind RTContainer
+<pre><code class="lang-bash">go mod init rtcontainer
+kubebuilder init <span class="hljs-attr">--domain</span> rtcontainer.io
+kubebuilder create api <span class="hljs-attr">--group</span> rt <span class="hljs-attr">--version</span> v1 <span class="hljs-attr">--kind</span> RTContainer
 </code></pre>
 <h3 id="2添加类型">2、添加类型</h3>
 <blockquote>
 <p>api/v1/rtcontainer_types.go</p>
 </blockquote>
-<pre><code>type RootAgent struct {
-    IP   string `json:"ip,omitempty"`
-    Port string `json:"port,omitempty"`
-    NFS  string `json:"nfs,omitempty"`
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> RootAgent <span class="hljs-keyword">struct</span> {
+    IP   <span class="hljs-type">string</span> <span class="hljs-string">`json:"ip,omitempty"`</span>
+    Port <span class="hljs-type">string</span> <span class="hljs-string">`json:"port,omitempty"`</span>
+    NFS  <span class="hljs-type">string</span> <span class="hljs-string">`json:"nfs,omitempty"`</span>
 }
 
-type RTContainerSpec struct {
-    RootAgent []RootAgent `json:"rootagent,omitempty"`
-    Action    string      `json:"action,omitempty"`
-    Image     string      `json:"image,omitempty"`
-    Name      string      `json:"name,omitempty"`
-    Replicas  *int32      `json:"replicas,omitempty"`
+<span class="hljs-keyword">type</span> RTContainerSpec <span class="hljs-keyword">struct</span> {
+    RootAgent []RootAgent <span class="hljs-string">`json:"rootagent,omitempty"`</span>
+    Action    <span class="hljs-type">string</span>      <span class="hljs-string">`json:"action,omitempty"`</span>
+    Image     <span class="hljs-type">string</span>      <span class="hljs-string">`json:"image,omitempty"`</span>
+    Name      <span class="hljs-type">string</span>      <span class="hljs-string">`json:"name,omitempty"`</span>
+    Replicas  *<span class="hljs-type">int32</span>      <span class="hljs-string">`json:"replicas,omitempty"`</span>
 }
 </code></pre>
 <h3 id="3编写controller">3、编写controller</h3>
 <blockquote>
 <p>delete ？</p>
 </blockquote>
-<pre><code>// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers,verbs=get;list;watch;create;update;patch;delete
-// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers/status,verbs=get;update;patch
-// +kubebuilder:rbac:groups=crd.crd.RTContainer.io,resources=RTContainers/finalizers,verbs=update
+<p>RBAC 标记的 group 与 resources 需与 CRD 一致（小写复数资源名）：</p>
+<pre><code class="lang-go"><span class="hljs-comment">// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers,verbs=get;list;watch;create;update;patch;delete</span>
+<span class="hljs-comment">// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers/status,verbs=get;update;patch</span>
+<span class="hljs-comment">// +kubebuilder:rbac:groups=rt.rtcontainer.io,resources=rtcontainers/finalizers,verbs=update</span>
 </code></pre>
 <blockquote>
 <p>add</p>
 </blockquote>
-<pre><code>    appsv1 "k8s.io/api/apps/v1"
-    corev1 "k8s.io/api/core/v1"
-    metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-    rtv1 "rtcontainer/api/v1"
+<pre><code class="lang-go">    appsv1 <span class="hljs-string">"k8s.io/api/apps/v1"</span>
+    corev1 <span class="hljs-string">"k8s.io/api/core/v1"</span>
+    metav1 <span class="hljs-string">"k8s.io/apimachinery/pkg/apis/meta/v1"</span>
+    rtv1 <span class="hljs-string">"rtcontainer/api/v1"</span>
 
-func (r *RTContainerReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(r *RTContainerReconciler)</span> <span class="hljs-title">Reconcile</span><span class="hljs-params">(ctx context.Context, req ctrl.Request)</span></span> (ctrl.Result, <span class="hljs-type">error</span>) {
     _ = log.FromContext(ctx)
 
-    // TODO(user): your logic here
+    <span class="hljs-comment">// TODO(user): your logic here</span>
 
     RTContainer := &amp;rtv1.RTContainer{}
-    if err := r.Client.Get(ctx, req.NamespacedName, RTContainer); err != nil {
-        if errors.IsNotFound(err) {
-            log.Log.Info("RTContainer resource not found, skipping reconcile")
-            return ctrl.Result{}, nil
+    <span class="hljs-keyword">if</span> err := r.Client.Get(ctx, req.NamespacedName, RTContainer); err != <span class="hljs-literal">nil</span> {
+        <span class="hljs-keyword">if</span> errors.IsNotFound(err) {
+            log.Log.Info(<span class="hljs-string">"RTContainer resource not found, skipping reconcile"</span>)
+            <span class="hljs-keyword">return</span> ctrl.Result{}, <span class="hljs-literal">nil</span>
         }
-        return ctrl.Result{}, nil
+        <span class="hljs-keyword">return</span> ctrl.Result{}, <span class="hljs-literal">nil</span>
     }
 
-    //资源标记为删除
-    if RTContainer.DeletionTimestamp != nil {
-        log.Log.Info("RTContainer in deleting", "name", req.String())
-        return ctrl.Result{}, nil
+    <span class="hljs-comment">//资源标记为删除</span>
+    <span class="hljs-keyword">if</span> RTContainer.DeletionTimestamp != <span class="hljs-literal">nil</span> {
+        log.Log.Info(<span class="hljs-string">"RTContainer in deleting"</span>, <span class="hljs-string">"name"</span>, req.String())
+        <span class="hljs-keyword">return</span> ctrl.Result{}, <span class="hljs-literal">nil</span>
     }
 
-    if err := r.CreateDeployRTContainer(ctx, RTContainer); err != nil {
-        log.Log.Error(err, "failed to Create rtcontainer", "name", req.String())
-        return ctrl.Result{}, nil
+    <span class="hljs-keyword">if</span> err := r.CreateDeployRTContainer(ctx, RTContainer); err != <span class="hljs-literal">nil</span> {
+        log.Log.Error(err, <span class="hljs-string">"failed to Create rtcontainer"</span>, <span class="hljs-string">"name"</span>, req.String())
+        <span class="hljs-keyword">return</span> ctrl.Result{}, <span class="hljs-literal">nil</span>
     }
 
-    return ctrl.Result{}, nil
+    <span class="hljs-keyword">return</span> ctrl.Result{}, <span class="hljs-literal">nil</span>
 }
 
-func (r *RTContainerReconciler) CreateDeployRTContainer(ctx context.Context, obj *rtv1.RTContainer) error {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(r *RTContainerReconciler)</span> <span class="hljs-title">CreateDeployRTContainer</span><span class="hljs-params">(ctx context.Context, obj *rtv1.RTContainer)</span></span> <span class="hljs-type">error</span> {
     logger := log.FromContext(ctx)
 
     RTContainer := obj.DeepCopy()
@@ -3188,18 +3189,18 @@ func (r *RTContainerReconciler) CreateDeployRTContainer(ctx context.Context, obj
         Namespace: RTContainer.Namespace,
         Name:      RTContainer.Name,
     }
-    // 构造owner
+    <span class="hljs-comment">// 构造owner</span>
     owner := []metav1.OwnerReference{
         {
             APIVersion:         RTContainer.APIVersion,
             Kind:               RTContainer.Kind,
             Name:               RTContainer.Name,
-            Controller:         pointer.BoolPtr(true),
-            BlockOwnerDeletion: pointer.BoolPtr(true),
+            Controller:         pointer.BoolPtr(<span class="hljs-literal">true</span>),
+            BlockOwnerDeletion: pointer.BoolPtr(<span class="hljs-literal">true</span>),
             UID:                RTContainer.UID,
         },
     }
-    labels := map[string]string{"app": obj.Name}
+    labels := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">string</span>{<span class="hljs-string">"app"</span>: obj.Name}
     selector := &amp;metav1.LabelSelector{MatchLabels: labels}
 
     meta := metav1.ObjectMeta{
@@ -3208,11 +3209,11 @@ func (r *RTContainerReconciler) CreateDeployRTContainer(ctx context.Context, obj
         Labels:          labels,
         OwnerReferences: owner,
     }
-    // 获取对应deployment, 如不存在则创建
+    <span class="hljs-comment">// 获取对应deployment, 如不存在则创建</span>
     deploy := &amp;appsv1.Deployment{}
-    if err := r.Get(ctx, name, deploy); err != nil {
-        if !errors.IsNotFound(err) {
-            return err
+    <span class="hljs-keyword">if</span> err := r.Get(ctx, name, deploy); err != <span class="hljs-literal">nil</span> {
+        <span class="hljs-keyword">if</span> !errors.IsNotFound(err) {
+            <span class="hljs-keyword">return</span> err
         }
 
         deploy = &amp;appsv1.Deployment{
@@ -3231,16 +3232,16 @@ func (r *RTContainerReconciler) CreateDeployRTContainer(ctx context.Context, obj
             },
         }
 
-        if err := r.Create(ctx, deploy); err != nil {
-            return err
+        <span class="hljs-keyword">if</span> err := r.Create(ctx, deploy); err != <span class="hljs-literal">nil</span> {
+            <span class="hljs-keyword">return</span> err
         }
-        logger.Info("Create deployment successfully.", "name", name.String())
+        logger.Info(<span class="hljs-string">"Create deployment successfully."</span>, <span class="hljs-string">"name"</span>, name.String())
     }
-    return nil
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">nil</span>
 }
 
-func newContainers(app *rtv1.RTContainer) []corev1.Container {
-    return []corev1.Container{
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">newContainers</span><span class="hljs-params">(app *rtv1.RTContainer)</span></span> []corev1.Container {
+    <span class="hljs-keyword">return</span> []corev1.Container{
         {
             Name:            app.Name,
             Image:           app.Spec.Image,
@@ -3249,6 +3250,9 @@ func newContainers(app *rtv1.RTContainer) []corev1.Container {
     }
 }
 </code></pre>
+<blockquote>
+<p>示例在出错时返回 <code>ctrl.Result{}, nil</code>，不会触发重试；生产代码应返回 err，让控制器按退避策略重新入队。<code>pointer.BoolPtr</code> 为旧写法，新版 k8s.io/utils 用 <code>ptr.To</code>。</p>
+</blockquote>
 <h3 id="4编译crd更新字段">4、编译CRD，更新字段</h3>
 <pre><code class="lang-bash">make manifests
 </code></pre>
@@ -3271,9 +3275,9 @@ make run
   <span class="hljs-attr">name:</span> <span class="hljs-string">rt1</span>
 <span class="hljs-attr">spec:</span>
   <span class="hljs-attr">rootagent:</span>
-  <span class="hljs-bullet">-</span>  <span class="hljs-attr">ip:</span> <span class="hljs-string">"192.168.2.2"</span>
+  <span class="hljs-bullet">-</span>  <span class="hljs-attr">ip:</span> <span class="hljs-string">"192.0.2.2"</span>
      <span class="hljs-attr">port:</span> <span class="hljs-string">"8888"</span>
-     <span class="hljs-attr">nfs:</span> <span class="hljs-string">"/mount/fatfs_C/nfs_root"</span>
+     <span class="hljs-attr">nfs:</span> <span class="hljs-string">"/data/nfs_root"</span>
   <span class="hljs-attr">action:</span> <span class="hljs-string">"Create"</span>
   <span class="hljs-attr">image:</span> <span class="hljs-string">vm1:1.0</span>
   <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
@@ -3304,7 +3308,7 @@ make run
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"next":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"previous":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubebuilder.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"next":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"previous":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"path":"notes/docker/rancher.md","ref":"notes/docker/rancher.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubebuilder.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3327,8 +3331,8 @@ make run
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

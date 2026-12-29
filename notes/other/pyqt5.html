@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,32 +3074,31 @@
                                 <h1 id="pyqt5-界面开发与打包">PyQt5 界面开发与打包</h1>
 <p>Qt Designer 生成的是界面描述文件。将信号绑定与业务逻辑放在独立模块，重新生成界面代码时就不会丢失改动。打包后在没有开发环境的机器上核对图标、字体和平台插件。</p>
 <h2 id="1qt-creator">1、Qt Creator</h2>
-<p>qt-creator-opensource-windows-x86_64-4.5.0
-<a href="http://blog.csdn.net/Angelasan/article/details/44917283" target="_blank">http://blog.csdn.net/Angelasan/article/details/44917283</a>
-designer.exe</p>
-<p>把form.ui文件编译为form.py文件
-到之前保存form.ui的目录，shift+右键，在当前路径打开控制台，执行如下命令</p>
-<pre><code>pyuic5 form.ui -o form.py
+<p>记录使用的版本为 qt-creator-opensource-windows-x86_64-4.5.0，其中的 designer.exe 可单独用于设计 <code>.ui</code> 界面。安装参考旧文 <a href="http://blog.csdn.net/Angelasan/article/details/44917283" target="_blank">CSDN：Qt Creator</a>。</p>
+<p>把 form.ui 文件编译为 form.py 文件：到保存 form.ui 的目录，Shift+右键，在当前路径打开控制台，执行：</p>
+<pre><code class="lang-bash">pyuic5 form.ui <span class="hljs-attr">-o</span> form.py
 </code></pre>
 <h2 id="2安装pyqt5">2、安装pyqt5</h2>
 <pre><code class="lang-bash">pip install PyQt5
 </code></pre>
 <h2 id="3打包工具">3、打包工具</h2>
-<p><a href="http://blog.csdn.net/lqzdreamer/article/details/77917493" target="_blank">http://blog.csdn.net/lqzdreamer/article/details/77917493</a></p>
-<pre><code>pip install pyinstaller
+<p>参考旧文 <a href="http://blog.csdn.net/lqzdreamer/article/details/77917493" target="_blank">CSDN：PyInstaller 打包</a> 与 <a href="http://legendtkl.com/2015/11/06/pyinstaller/" target="_blank">legendtkl：PyInstaller</a>。</p>
+<p>PyInstaller：</p>
+<pre><code class="lang-bash">pip install pyinstaller
 pyinstaller YOUR_APP.py
 
-http://legendtkl.com/2015/11/06/pyinstaller/
-
-打包成一个文件,可以用onefile参数将所有文件打包到一个可执行文件中。
-pyinstaller --onefile  --noconsole script.py
-pyinstaller -F -w script.py
+<span class="hljs-comment"># 打包成一个文件并隐藏控制台窗口：--onefile 与 -F、--noconsole 与 -w 等价</span>
+pyinstaller <span class="hljs-attr">--onefile</span> <span class="hljs-attr">--noconsole</span> script.py
+pyinstaller <span class="hljs-attr">-F</span> <span class="hljs-attr">-w</span> script.py
 </code></pre>
+<p>py2exe（仅 Windows）：</p>
 <pre><code class="lang-bash">pip install py2exe
 </code></pre>
-<pre><code class="lang-python">pip install cx_Freeze
-
-<span class="hljs-keyword">import</span> sys
+<p>cx_Freeze：</p>
+<pre><code class="lang-bash">pip install cx_Freeze
+</code></pre>
+<p>setup.py 示例：</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> sys
 <span class="hljs-keyword">from</span> cx_Freeze <span class="hljs-keyword">import</span> setup, Executable
 
 <span class="hljs-comment"># Dependencies are automatically detected, but it might need fine tuning.</span>
@@ -3111,36 +3110,29 @@ base = <span class="hljs-literal">None</span>
 <span class="hljs-keyword">if</span> sys.<span class="hljs-property">platform</span> == <span class="hljs-string">"win32"</span>:
     base = <span class="hljs-string">"Win32GUI"</span>
 
-setup(  name = <span class="hljs-string">"test"</span>,
-        version = <span class="hljs-string">"1.0"</span>,
-        description = <span class="hljs-string">"My GUI application!"</span>,
-        options = {<span class="hljs-string">"build_exe"</span>: build_exe_options},
-        executables = [Executable(<span class="hljs-string">"test.py"</span>, base=base)])
-
-python setup.<span class="hljs-property">py</span> build
+setup(name=<span class="hljs-string">"test"</span>,
+      version=<span class="hljs-string">"1.0"</span>,
+      description=<span class="hljs-string">"My GUI application!"</span>,
+      options={<span class="hljs-string">"build_exe"</span>: build_exe_options},
+      executables=[Executable(<span class="hljs-string">"test.py"</span>, base=base)])
+</code></pre>
+<pre><code class="lang-bash">python setup.py build
 </code></pre>
 <h2 id="4pyqt相关问题">4、pyqt相关问题</h2>
-<pre><code>#禁止最大化按钮  
-MainWindow.setWindowFlags(QtCore.Qt.WindowMinimizeButtonHint) 
+<p>窗口按钮与大小控制：</p>
+<pre><code class="lang-python"><span class="hljs-comment"># 禁止最大化按钮（只保留最小化）</span>
+MainWindow.<span class="hljs-title function_ invoke__">setWindowFlags</span>(QtCore.<span class="hljs-property">Qt</span>.<span class="hljs-property">WindowMinimizeButtonHint</span>)
 
-#禁止拉伸窗口大小  
-MainWindow.setFixedSize(MainWindow.width(), MainWindow.height());   
+<span class="hljs-comment"># 禁止拉伸窗口大小</span>
+MainWindow.<span class="hljs-title function_ invoke__">setFixedSize</span>(MainWindow.<span class="hljs-title function_ invoke__">width</span>(), MainWindow.<span class="hljs-title function_ invoke__">height</span>())
 
-#设置最小化与最大化按钮
-self.setWindowFlags(QtCore.Qt.Window)
-
-Win10上Python3通过pip安装时出现UnicodeDecodeError
-解决方法：
-打开 
-c:\program files\python36\lib\site-packages\pip\compat\__init__.py 约75行 
-return s.decode('utf_8') 改为return s.decode('cp936')
-
-原因： 
-编码问题，虽然py3统一用utf-8了。但win下的终端显示用的还是gbk编码。
-
-pyqt5学习地址
-http://code.py40.com/face
+<span class="hljs-comment"># 恢复默认窗口标志（含最小化与最大化按钮）</span>
+<span class="hljs-variable language_">self</span>.<span class="hljs-title function_ invoke__">setWindowFlags</span>(QtCore.<span class="hljs-property">Qt</span>.<span class="hljs-property">Window</span>)
 </code></pre>
+<p>Win10 上 Python3 通过 pip 安装时出现 UnicodeDecodeError（旧版 pip 的问题，新版已修复）：</p>
+<p>打开 <code>c:\program files\python36\lib\site-packages\pip\compat\__init__.py</code> 约 75 行，把 <code>return s.decode('utf_8')</code> 改为 <code>return s.decode('cp936')</code>。</p>
+<p>原因：编码问题。虽然 py3 统一用 utf-8，但 Windows 中文终端显示用的还是 GBK（cp936）编码。</p>
+<p>学习地址：<a href="http://code.py40.com/face" target="_blank">py40 PyQt5 教程</a>。</p>
 
                                 
                                 </section>
@@ -3167,7 +3159,7 @@ http://code.py40.com/face
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"PyQt5 界面开发与打包","level":"1.20.15","depth":2,"next":{"title":"Jupyter Notebook 本地使用","level":"1.21.1","depth":2,"path":"notes/other/jupyter.md","ref":"notes/other/jupyter.md","articles":[]},"previous":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"path":"notes/python/python_obfuscated_code.md","ref":"notes/python/python_obfuscated_code.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/pyqt5.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"PyQt5 界面开发与打包","level":"1.20.15","depth":2,"next":{"title":"Jupyter Notebook 本地使用","level":"1.21.1","depth":2,"path":"notes/other/jupyter.md","ref":"notes/other/jupyter.md","articles":[]},"previous":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"path":"notes/python/python_obfuscated_code.md","ref":"notes/python/python_obfuscated_code.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/pyqt5.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3190,8 +3182,8 @@ http://code.py40.com/face
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

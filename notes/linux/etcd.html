@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,61 +3073,62 @@
                                 
                                 <h1 id="etcd-集群搭建与管理">etcd 集群搭建与管理</h1>
 <p>用相同的端点和证书参数对照 <code>etcdctl endpoint status --cluster -w table</code> 与 <code>etcdctl member list -w table</code>，检查成员、Leader 和 Raft 进度。变更成员前确认多数派可用，并验证快照能恢复。</p>
+<p>示例镜像 <code>quay.io/coreos/etcd</code> 未固定版本标签，复现时请固定版本；v2 API 在 etcd 3.5 中已弃用、3.6 起移除，下文 v2 命令仅适用于旧版本。</p>
 <h2 id="一搭建">一、搭建</h2>
 <h3 id="1创建单独的网络">1、创建单独的网络</h3>
 <pre><code class="lang-bash">docker network create etcd <span class="hljs-attr">--subnet</span> 172.19.0.0/16
 </code></pre>
-<h2 id="2运行etcd0">2、运行etcd0</h2>
-<pre><code>docker run -d --name etcd0 --network etcd --ip 172.19.1.10 quay.io/coreos/etcd etcd \
--name etcd0 \
--advertise-client-urls http://172.19.1.10:2379,http://172.19.1.10:4001 \
--listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
--initial-advertise-peer-urls http://172.19.1.10:2380 \
--listen-peer-urls http://0.0.0.0:2380 \
--initial-cluster-token etcd-cluster-1 \
--initial-cluster etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
--initial-cluster-state new
+<h3 id="2运行-etcd0">2、运行 etcd0</h3>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> etcd0 <span class="hljs-attr">--network</span> etcd <span class="hljs-attr">--ip</span> 172.19.1.10 quay.io/coreos/etcd etcd \
+<span class="hljs-attr">-name</span> etcd0 \
+<span class="hljs-attr">-advertise-client-urls</span> http://172.19.1.10:2379,http://172.19.1.10:4001 \
+<span class="hljs-attr">-listen-client-urls</span> http://0.0.0.0:2379,http://0.0.0.0:4001 \
+<span class="hljs-attr">-initial-advertise-peer-urls</span> http://172.19.1.10:2380 \
+<span class="hljs-attr">-listen-peer-urls</span> http://0.0.0.0:2380 \
+<span class="hljs-attr">-initial-cluster-token</span> etcd-cluster-1 \
+<span class="hljs-attr">-initial-cluster</span> etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
+<span class="hljs-attr">-initial-cluster-state</span> new
 </code></pre>
-<h2 id="3运行etcd1">3、运行etcd1</h2>
-<pre><code>docker run -d --name etcd1 --network etcd --ip 172.19.1.11 quay.io/coreos/etcd etcd \
--name etcd1 \
--advertise-client-urls http://172.19.1.11:2379,http://172.19.1.11:4001 \
--listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
--initial-advertise-peer-urls http://172.19.1.11:2380 \
--listen-peer-urls http://0.0.0.0:2380 \
--initial-cluster-token etcd-cluster-1 \
--initial-cluster etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
--initial-cluster-state new
+<h3 id="3运行-etcd1">3、运行 etcd1</h3>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> etcd1 <span class="hljs-attr">--network</span> etcd <span class="hljs-attr">--ip</span> 172.19.1.11 quay.io/coreos/etcd etcd \
+<span class="hljs-attr">-name</span> etcd1 \
+<span class="hljs-attr">-advertise-client-urls</span> http://172.19.1.11:2379,http://172.19.1.11:4001 \
+<span class="hljs-attr">-listen-client-urls</span> http://0.0.0.0:2379,http://0.0.0.0:4001 \
+<span class="hljs-attr">-initial-advertise-peer-urls</span> http://172.19.1.11:2380 \
+<span class="hljs-attr">-listen-peer-urls</span> http://0.0.0.0:2380 \
+<span class="hljs-attr">-initial-cluster-token</span> etcd-cluster-1 \
+<span class="hljs-attr">-initial-cluster</span> etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
+<span class="hljs-attr">-initial-cluster-state</span> new
 </code></pre>
-<h2 id="4运行etcd2">4、运行etcd2</h2>
-<pre><code>docker run -d --name etcd2 --network etcd --ip 172.19.1.12 quay.io/coreos/etcd etcd \
--name etcd2 \
--advertise-client-urls http://172.19.1.12:2379,http://172.19.1.12:4001 \
--listen-client-urls http://0.0.0.0:2379,http://0.0.0.0:4001 \
--initial-advertise-peer-urls http://172.19.1.12:2380 \
--listen-peer-urls http://0.0.0.0:2380 \
--initial-cluster-token etcd-cluster-1 \
--initial-cluster etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
--initial-cluster-state new
+<h3 id="4运行-etcd2">4、运行 etcd2</h3>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> etcd2 <span class="hljs-attr">--network</span> etcd <span class="hljs-attr">--ip</span> 172.19.1.12 quay.io/coreos/etcd etcd \
+<span class="hljs-attr">-name</span> etcd2 \
+<span class="hljs-attr">-advertise-client-urls</span> http://172.19.1.12:2379,http://172.19.1.12:4001 \
+<span class="hljs-attr">-listen-client-urls</span> http://0.0.0.0:2379,http://0.0.0.0:4001 \
+<span class="hljs-attr">-initial-advertise-peer-urls</span> http://172.19.1.12:2380 \
+<span class="hljs-attr">-listen-peer-urls</span> http://0.0.0.0:2380 \
+<span class="hljs-attr">-initial-cluster-token</span> etcd-cluster-1 \
+<span class="hljs-attr">-initial-cluster</span> etcd0=http://172.19.1.10:2380,etcd1=http://172.19.1.11:2380,etcd2=http://172.19.1.12:2380 \
+<span class="hljs-attr">-initial-cluster-state</span> new
 </code></pre>
 <h2 id="二使用">二、使用</h2>
 <h3 id="1进入容器">1、进入容器</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--name</span> client <span class="hljs-attr">--network</span> etcd quay.io/coreos/etcd sh
 </code></pre>
-<h3 id="2etcd2">2、etcd2</h3>
-<pre><code>etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 set /foo bar
-etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get /foo
+<h3 id="2v2-api-读写旧版本">2、v2 API 读写（旧版本）</h3>
+<pre><code class="lang-bash">ETCDCTL_API=2 etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 <span class="hljs-built_in">set</span> /foo bar
+ETCDCTL_API=2 etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get /foo
 </code></pre>
-<h3 id="3etcd3">3、etcd3</h3>
-<pre><code>ETCDCTL_API=3 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 put foo bar
-ETCDCTL_API=3 etcdctl --endpoints http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get foo
+<h3 id="3v3-api-读写">3、v3 API 读写</h3>
+<pre><code class="lang-bash">ETCDCTL_API=3 etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 put foo bar
+ETCDCTL_API=3 etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379,http://172.19.1.11:2379,http://172.19.1.12:2379 get foo
 </code></pre>
 <h3 id="4查看状态">4、查看状态</h3>
-<pre><code>etcdctl --endpoints http://172.19.1.10:2379 endpoint status
-etcdctl --endpoints http://172.19.1.10:2379 endpoint status -w table
-etcdctl --endpoints http://172.19.1.10:2379 endpoint health
-etcdctl --endpoints http://172.19.1.10:2379 endpoint health -w table
-etcdctl --endpoints http://172.19.1.10:2379 member list -w table
+<pre><code class="lang-bash">etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379 endpoint status
+etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379 endpoint status <span class="hljs-attr">-w</span> table
+etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379 endpoint health
+etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379 endpoint health <span class="hljs-attr">-w</span> table
+etcdctl <span class="hljs-attr">--endpoints</span> http://172.19.1.10:2379 member list <span class="hljs-attr">-w</span> table
 </code></pre>
 
                                 
@@ -3141,7 +3142,7 @@ etcdctl --endpoints http://172.19.1.10:2379 member list -w table
 
             
                 
-                <a href="loki.html" class="navigation navigation-prev " aria-label="Previous page: Loki 日志与超时排查">
+                <a href="loki.html" class="navigation navigation-prev " aria-label="Previous page: Loki 日志查询与排查">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3155,7 +3156,7 @@ etcdctl --endpoints http://172.19.1.10:2379 member list -w table
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"etcd 集群搭建与管理","level":"1.16.3","depth":2,"next":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"path":"notes/linux/redis.md","ref":"notes/linux/redis.md","articles":[]},"previous":{"title":"Loki 日志与超时排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/etcd.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"etcd 集群搭建与管理","level":"1.16.3","depth":2,"next":{"title":"Redis 高可用与常用命令","level":"1.16.4","depth":2,"path":"notes/linux/redis.md","ref":"notes/linux/redis.md","articles":[]},"previous":{"title":"Loki 日志查询与排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/etcd.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3178,8 +3179,8 @@ etcdctl --endpoints http://172.19.1.10:2379 member list -w table
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

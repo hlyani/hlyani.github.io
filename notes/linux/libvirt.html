@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,7 +3075,7 @@
 <p>用 <code>virsh uri</code> 确认当前连接。<code>qemu:///session</code> 与 <code>qemu:///system</code> 管理的实例范围不同，同一台宿主机上使用不同账号可能看到不同的虚拟机列表。</p>
 <p>服务配置文件示例路径为 <code>/etc/sysconfig/libvirtd</code>。</p>
 <h2 id="一安装相关">一、安装相关</h2>
-<h3 id="1安装libvrit-python">1、安装libvrit-python</h3>
+<h3 id="1安装-libvirt-python">1、安装 libvirt-python</h3>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> libvirt-devel gcc-c++ qemu-kvm
 
 pip install libvirt-python
@@ -3083,13 +3083,13 @@ pip install libvirt-python
 <span class="hljs-comment"># 测试</span>
 python <span class="hljs-attr">-c</span> <span class="hljs-string">'import libvirt'</span>
 </code></pre>
-<h3 id="2安装libvirt客户端">2、安装libvirt客户端</h3>
+<h3 id="2安装-libvirt-客户端">2、安装 libvirt 客户端</h3>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> libvirt-client
 
 <span class="hljs-comment"># 测试</span>
 virsh list
 </code></pre>
-<h2 id="二libvirt-python-api连接">二、libvirt python api连接</h2>
+<h2 id="二libvirt-python-api-连接">二、libvirt python api 连接</h2>
 <p><a href="https://libvirt.org/python.html" target="_blank">libvirt Python 接口</a></p>
 <h3 id="1本地连接">1、本地连接</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> sys
@@ -3102,58 +3102,50 @@ conn = libvirt.<span class="hljs-title function_ invoke__">open</span>(<span cla
 conn.<span class="hljs-title function_ invoke__">close</span>()
 exit(<span class="hljs-number">0</span>)
 </code></pre>
-<h3 id="2远程tcp免密连接">2、远程tcp免密连接</h3>
+<h3 id="2远程-tcp-免密连接">2、远程 tcp 免密连接</h3>
 <blockquote>
-<p>1、修改 /etc/libvirt/libvirtd.conf</p>
+<p>警告：<code>auth_tcp = "none"</code> 完全无认证，仅限隔离测试网络；生产用 TLS/SASL 或 <code>qemu+ssh://</code> 隧道。以下步骤适用于旧版 libvirtd（如 CentOS 7）；新版 libvirt 改用 systemd socket 激活（<code>systemctl enable --now libvirtd-tcp.socket</code>），不再使用 <code>--listen</code> 参数。</p>
 </blockquote>
-<pre><code>listen_tls = 0
+<p>1、修改 /etc/libvirt/libvirtd.conf</p>
+<pre><code class="lang-text">listen_tls = 0
 listen_tcp = 1
 listen_addr = "0.0.0.0"
 auth_tcp = "none"
 </code></pre>
-<blockquote>
-<p>2、修改/etc/sysconfig/libvirtd，注释掉LIBVIRTD_ARGS="--listen"</p>
-</blockquote>
-<pre><code>#LIBVIRTD_ARGS="--listen"
+<p>2、修改 /etc/sysconfig/libvirtd，取消注释（启用）LIBVIRTD_ARGS="--listen"</p>
+<pre><code class="lang-text">LIBVIRTD_ARGS="--listen"
 </code></pre>
-<blockquote>
-<p>3、重启libvirtd</p>
-</blockquote>
+<p>3、重启 libvirtd</p>
 <pre><code class="lang-bash">systemctl restart libvirtd
 </code></pre>
-<blockquote>
 <p>4、查看进程和端口</p>
-</blockquote>
-<pre><code>ps aux | grep libvirtd
+<pre><code class="lang-text">ps aux | grep libvirtd
 
 root     17419  0.0  0.0 2494136 50312 ?       Ssl  Oct22   0:01 /usr/sbin/libvirtd --listen
 </code></pre>
-<pre><code>netstat -lntp | grep libvirtd
+<pre><code class="lang-text">netstat -lntp | grep libvirtd
 
 tcp        0      0 0.0.0.0:16509           0.0.0.0:*               LISTEN      17419/libvirtd
 </code></pre>
-<blockquote>
 <p>5、连接测试</p>
-</blockquote>
-<pre><code class="lang-python">python
-
-<span class="hljs-keyword">import</span> libvirt
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> libvirt
 conn = libvirt.<span class="hljs-title function_ invoke__">open</span>(<span class="hljs-string">"qemu+tcp://192.168.0.1/system"</span>)
 conn.<span class="hljs-title function_ invoke__">listDefinedDomains</span>()
 conn.<span class="hljs-title function_ invoke__">listDomainsID</span>()
 </code></pre>
 <h2 id="三隔离-cpuisolcpus">三、隔离 CPU（isolcpus）</h2>
 <blockquote>
-<p> <code>isolcpus=2,3</code>，禁止普通进程运行在编号为2,3的cpu上 </p>
+<p><code>isolcpus=2,3</code>，禁止普通进程运行在编号为2,3的cpu上</p>
 </blockquote>
 <h3 id="1修改配置-etcdefaultgrub">1、修改配置 /etc/default/grub</h3>
-<pre><code>GRUB_CMDLINE_LINUX="... isolcpus=2,3"
-
-# 使生效
-grub2-mkconfig -o /boot/grub2/grub.cfg
+<pre><code class="lang-text">GRUB_CMDLINE_LINUX="... isolcpus=2,3"
 </code></pre>
-<p>或</p>
-<pre><code>df -h
+<pre><code class="lang-bash"><span class="hljs-comment"># 使生效（BIOS 启动路径；UEFI 系统按发行版输出到对应路径，</span>
+<span class="hljs-comment"># 如 CentOS 7 为 /boot/efi/EFI/centos/grub.cfg，写错路径不会生效）</span>
+grub2-mkconfig <span class="hljs-attr">-o</span> /boot/grub2/grub.cfg
+</code></pre>
+<p>或先确认实际布局与引导文件：</p>
+<pre><code class="lang-text">df -h
 ...
 /dev/sdb2                1014M   72M  943M   8% /boot
 /dev/sdb1                 200M   12M  189M   6% /boot/efi
@@ -3171,21 +3163,21 @@ linuxefi /vmlinuz-4.19.31-rt18 root=/dev/mapper/deltaos-root ro crashkernel=auto
 ...
 </code></pre>
 <h3 id="2查看">2、查看</h3>
-<pre><code>cat /boot/grub2/grub.cfg |grep isolcpus
-或
-cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /boot/grub2/grub.cfg | grep isolcpus
+<span class="hljs-comment"># 或</span>
+<span class="hljs-built_in">cat</span> /boot/efi/EFI/centos/grub.cfg | grep isolcpus
 </code></pre>
 <h3 id="3重启服务器并查看">3、重启服务器，并查看</h3>
-<pre><code class="lang-console">[root@dao8 ~]# ps -eLo psr|grep 0|wc -l
+<pre><code class="lang-text">[root@dao8 ~]# ps -eLo psr | awk '$1==0' | wc -l
 74
 
-[root@dao8 ~]# ps -eLo psr|grep 3|wc -l
+[root@dao8 ~]# ps -eLo psr | awk '$1==2' | wc -l
 12
 </code></pre>
 <blockquote>
-<p> 具体查看这12个进程 </p>
+<p>具体查看这12个进程</p>
 </blockquote>
-<pre><code class="lang-console">[root@dao8 ~]# ps -eLo psr,ruser,pid,lwp,args|awk '{if($1==2)print $0}'
+<pre><code class="lang-text">[root@dao8 ~]# ps -eLo psr,ruser,pid,lwp,args|awk '{if($1==2)print $0}'
   2 root        15    15 [kswork]
   2 root        28    28 [cpuhp/2]
   2 root        29    29 [migration/2]
@@ -3219,13 +3211,13 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
   2 root       171   171 [scsi_eh_4]
 </code></pre>
 <blockquote>
-<p> 其中：<code>migration</code>用于进程在不通cpu间迁移,两个<code>kworker</code>用户处理<code>workqueues</code>，<code>ksoftirqd</code>用户调度CPU软中断的进程，也就说没有普通进程，说明CPU隔离生效了 </p>
+<p>其中：<code>migration</code>用于进程在不同cpu间迁移,<code>kworker</code>用于处理<code>workqueues</code>，<code>ksoftirqd</code>用于调度CPU软中断，也就是说没有普通进程，说明CPU隔离生效了</p>
 </blockquote>
-<h3 id="4把某线程固定到某cpu上">4、把某线程固定到某CPU上</h3>
-<pre><code>taskset -p 0x4 3497
+<h3 id="4把某线程固定到某-cpu-上">4、把某线程固定到某 CPU 上</h3>
+<pre><code class="lang-bash">taskset <span class="hljs-attr">-p</span> 0x4 3497
 </code></pre>
 <blockquote>
-<p> 注：<code>0x4</code>二进制是<code>0100</code>，可知是CPU2，<code>3497</code>是线程号<code>lwp</code> 如果是<code>0x3</code>，即<code>0011</code>，那么可能绑定到cpu0或cpu1</p>
+<p>注：<code>0x4</code>二进制是<code>0100</code>，可知是CPU2，<code>3497</code>是线程号<code>lwp</code> 如果是<code>0x3</code>，即<code>0011</code>，那么可能绑定到cpu0或cpu1</p>
 </blockquote>
 
                                 
@@ -3253,7 +3245,7 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"next":{"title":"virt-manager 安装与连接","level":"1.18.3","depth":2,"path":"notes/linux/virt_manager.md","ref":"notes/linux/virt_manager.md","articles":[]},"previous":{"title":"区分当前系统运行环境","level":"1.18.1","depth":2,"path":"notes/openstack/whatisruntime.md","ref":"notes/openstack/whatisruntime.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/libvirt.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"libvirt 虚拟机管理","level":"1.18.2","depth":2,"next":{"title":"virt-manager 安装与连接","level":"1.18.3","depth":2,"path":"notes/linux/virt_manager.md","ref":"notes/linux/virt_manager.md","articles":[]},"previous":{"title":"区分当前系统运行环境","level":"1.18.1","depth":2,"path":"notes/openstack/whatisruntime.md","ref":"notes/openstack/whatisruntime.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/libvirt.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3276,8 +3268,8 @@ cat /boot/efi/EFI/centos/grub.cfg |grep isolcpus
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

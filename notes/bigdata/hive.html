@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3080,55 +3080,61 @@
 <a href="http://blog.csdn.net/seven_zhao/article/details/46520229" target="_blank">http://blog.csdn.net/seven_zhao/article/details/46520229</a></p>
 <h2 id="二安装">二、安装</h2>
 <h3 id="1获取主机相关信息">1、获取主机相关信息</h3>
-<pre><code class="lang-bash"><span class="hljs-built_in">export</span> password=<span class="hljs-string">'qwe'</span>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> password=<span class="hljs-string">'&lt;数据库密码&gt;'</span>
 <span class="hljs-built_in">export</span> your_ip=$(ip ad|grep inet|grep <span class="hljs-attr">-v</span> inet6|grep <span class="hljs-attr">-v</span> 127.0.0.1|awk <span class="hljs-string">'{print $2}'</span>|<span class="hljs-built_in">cut</span> <span class="hljs-attr">-d</span>/ <span class="hljs-attr">-f1</span>)
 <span class="hljs-built_in">export</span> your_hosts=$(<span class="hljs-built_in">cat</span> /etc/hosts |grep $(<span class="hljs-built_in">echo</span> <span class="hljs-variable">$your_ip</span>)|awk <span class="hljs-string">'{print $2}'</span>)
 </code></pre>
 <h3 id="2安装mysql">2、安装mysql</h3>
-<pre><code>echo "mysql-server-5.5 mysql-server/root_password password $password" | debconf-set-selections
-echo "mysql-server-5.5 mysql-server/root_password_again password $password" | debconf-set-selections
+<blockquote>
+<p>注意：下面两行 debconf 预置针对 mysql-server-5.5，而实际安装的是 mariadb-server，预置对 MariaDB 不生效（原文如此，待核实）；MariaDB 的 root 密码需另行初始化。</p>
+</blockquote>
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"mysql-server-5.5 mysql-server/root_password password <span class="hljs-variable">$password</span>"</span> | debconf-set-selections
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"mysql-server-5.5 mysql-server/root_password_again password <span class="hljs-variable">$password</span>"</span> | debconf-set-selections
 
-apt-get -y install mariadb-server python-pymysql --force-yes
+apt-get <span class="hljs-attr">-y</span> install mariadb-server python-pymysql <span class="hljs-attr">--force-yes</span>
 
-echo "[mysqld]
-bind-address = $your_ip
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"[mysqld]
+bind-address = <span class="hljs-variable">$your_ip</span>
 default-storage-engine = innodb
 innodb_file_per_table
 max_connections = 4096
 collation-server = utf8_general_ci
-character-set-server = utf8" | tee &gt; /etc/mysql/conf.d/openstack.cnf
+character-set-server = utf8"</span> | <span class="hljs-built_in">tee</span> &gt; /etc/mysql/conf.d/openstack.cnf
 
-sed -i "s/127.0.0.1/0.0.0.0/g" /etc/mysql/mariadb.conf.d/50-server.cnf
+sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/127.0.0.1/0.0.0.0/g"</span> /etc/mysql/mariadb.conf.d/50-server.cnf
 
 service mysql restart
 </code></pre>
 <h3 id="3创建hive用户和赋予权限">3、创建hive用户和赋予权限</h3>
-<pre><code>mysql -uroot -p$password &lt;&lt;EOF 
+<pre><code class="lang-bash">mysql <span class="hljs-attr">-uroot</span> <span class="hljs-attr">-p</span><span class="hljs-variable">$password</span> &lt;&lt;<span class="hljs-string">EOF 
 CREATE DATABASE hive;
 CREATE USER 'hive' IDENTIFIED BY "$password";
 GRANT ALL PRIVILEGES ON  *.* TO 'hive'@'%' WITH GRANT OPTION;
 flush privileges;
-EOF
+EOF</span>
 </code></pre>
 <h3 id="4增加hive环境变量">4、增加hive环境变量</h3>
-<pre><code>hive_flag=$(grep "hive" /etc/profile)
-if [ ! -n "$hive_flag" ]; then
-    sed -i "s/\$PATH:/\$PATH:\/opt\/apache-hive-2.3.2-bin\/bin:/g" /etc/profile
-else
-    echo "Already exist!"
-fi
+<pre><code class="lang-bash">hive_flag=$(grep <span class="hljs-string">"hive"</span> /etc/profile)
+<span class="hljs-keyword">if</span> [ ! <span class="hljs-attr">-n</span> <span class="hljs-string">"<span class="hljs-variable">$hive_flag</span>"</span> ]; <span class="hljs-keyword">then</span>
+    sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/\$PATH:/\$PATH:\/opt\/apache-hive-2.3.2-bin\/bin:/g"</span> /etc/profile
+<span class="hljs-keyword">else</span>
+    <span class="hljs-built_in">echo</span> <span class="hljs-string">"Already exist!"</span>
+<span class="hljs-keyword">fi</span>
 </code></pre>
 <h3 id="5使脚本中环境变量生效">5、使脚本中环境变量生效</h3>
 <pre><code class="lang-bash"><span class="hljs-built_in">source</span> /etc/profile
 </code></pre>
 <h3 id="6修改hive配置">6、修改hive配置</h3>
-<pre><code>echo "$(grep "JAVA_HOME=" /etc/profile)
-$(grep "HADOOP_HOME=" /etc/profile)
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"<span class="hljs-subst">$(grep <span class="hljs-string">"JAVA_HOME="</span> /etc/profile)</span>
+<span class="hljs-subst">$(grep <span class="hljs-string">"HADOOP_HOME="</span> /etc/profile)</span>
 export HIVE_HOME=/opt/apache-hive-2.3.2-bin
-export HIVE_CONF_DIR=/opt/apache-hive-2.3.2-bin/conf" |tee &gt;&gt; /opt/apache-hive-2.3.2-bin/conf/hive-env.sh
+export HIVE_CONF_DIR=/opt/apache-hive-2.3.2-bin/conf"</span> |<span class="hljs-built_in">tee</span> &gt;&gt; /opt/apache-hive-2.3.2-bin/conf/hive-env.sh
 
-sed -i "s/hadoop3/$your_hosts/g" /opt/apache-hive-2.3.2-bin/conf/hive-site.xml
+sed <span class="hljs-attr">-i</span> <span class="hljs-string">"s/hadoop3/<span class="hljs-variable">$your_hosts</span>/g"</span> /opt/apache-hive-2.3.2-bin/conf/hive-site.xml
 </code></pre>
+<blockquote>
+<p>本节假定已有 hive-site.xml 模板；其中元数据库连接（javax.jdo.option.*）的配置示例见<a href="bigdata_deploy.html">大数据环境部署</a>的“配置 hive”一节。</p>
+</blockquote>
 <h3 id="7在hdfs-中创建下面的目录-并赋予所有权限">7、在hdfs 中创建下面的目录 ，并赋予所有权限</h3>
 <pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-mkdir</span> <span class="hljs-attr">-p</span> /user/hive/warehouse
 hdfs dfs <span class="hljs-attr">-mkdir</span> <span class="hljs-attr">-p</span> /user/hive/tmp
@@ -3140,17 +3146,17 @@ hdfs dfs <span class="hljs-attr">-chmod</span> <span class="hljs-attr">-R</span>
 <span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> /user/hive/tmp
 </code></pre>
 <h3 id="8初始化hive">8、初始化hive</h3>
-<pre><code>schematool -dbType mysql -initSchema
+<pre><code class="lang-bash">schematool <span class="hljs-attr">-dbType</span> mysql <span class="hljs-attr">-initSchema</span>
 </code></pre>
 <h2 id="三使用">三、使用</h2>
-<pre><code>hive
+<pre><code class="lang-bash">hive
 </code></pre>
 <h3 id="1查看数据库使用数据库">1、查看数据库，使用数据库</h3>
 <pre><code class="lang-sql"><span class="hljs-keyword">show</span> databases;
 use <span class="hljs-keyword">default</span>;
 </code></pre>
 <h3 id="2查看表">2、查看表</h3>
-<pre><code>show tables;
+<pre><code class="lang-sql"><span class="hljs-keyword">show</span> tables;
 </code></pre>
 <h3 id="3创建hive表">3、创建hive表</h3>
 <blockquote>
@@ -3179,76 +3185,81 @@ STORED <span class="hljs-keyword">AS</span> TEXTFILE;
 <p>以下是完整一点儿的电影信息</p>
 <p> <a href="https://github.com/hlyani/demo/blob/master/film.csv" target="_blank">https://github.com/hlyani/demo/blob/master/film.csv</a> </p>
 </blockquote>
-<pre><code>echo "电影名称;上映时间;闭映时间;出品公司;导演;主角;影片类型;票房/万;评分;
+<blockquote>
+<p>注意：date 列要求 yyyy-MM-dd 格式，示例中的 2014.1.17 这类点分日期会解析为 NULL；首行示例字段不全，缺失列同样为 NULL。</p>
+</blockquote>
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"电影名称;上映时间;闭映时间;出品公司;导演;主角;影片类型;票房/万;评分;
 《熊出没之夺宝熊兵》;2014.1.17;2014.2.23;深圳华强数字动漫有限公司;丁亮;熊大，熊二，;
 《菜鸟》;2015.3.27;2015.4.12;麒麟影业公司;项华祥;柯有伦，崔允素，张艾青，刘亚鹏，张星宇;爱情/动作/喜剧;192.0 ;4.5 ;
 《栀子花开》;2015.7.10;2015.8.23;世纪百年影业，文投基金，华谊兄弟，千和影业，剧角映画，合一影业等;何炅;李易峰，张慧雯，蒋劲夫，张予曦，魏大勋，李心艾，杜天皓，宋轶，王佑硕，柴格，张云龙;青春，校园，爱情;37900.8 ;4.0 ;
 《我是大明星》;2015.12.20;2016.1.31;北京中艺博悦传媒;张艺飞;高天，刘波，谭皓，龙梅子;爱情 励志 喜剧;9.8 ;2.5 ;
-《天将雄师》;2015.2.19;2015.4.6;耀莱文化，华谊兄弟，上海电影集团;李仁港;成龙，约翰·库萨克，阿德里安·布劳迪，崔始源 ，林鹏，王若心，筷子兄弟，西蒙子，冯绍峰，朱佳煜;动作，古装，剧情，历史;74430.2 ;5.9 ;" &gt; /root/film.csv
+《天将雄师》;2015.2.19;2015.4.6;耀莱文化，华谊兄弟，上海电影集团;李仁港;成龙，约翰·库萨克，阿德里安·布劳迪，崔始源 ，林鹏，王若心，筷子兄弟，西蒙子，冯绍峰，朱佳煜;动作，古装，剧情，历史;74430.2 ;5.9 ;"</span> &gt; /root/film.csv
 </code></pre>
 <blockquote>
 <p>overwrite 覆盖之前数据</p>
 </blockquote>
-<pre><code>load data local inpath '/root/film.csv' overwrite into table film; 
+<pre><code class="lang-sql">load data <span class="hljs-keyword">local</span> inpath <span class="hljs-string">'/root/film.csv'</span> overwrite <span class="hljs-keyword">into</span> <span class="hljs-keyword">table</span> film; 
 </code></pre>
 <h3 id="5将hdfs中数据导入hive">5、将hdfs中数据导入hive</h3>
-<pre><code>hdfs dfs -put /root/film.csv /home
-hdfs dfs -cat /home/film.csv
-load data inpath '/home/film.csv'into table film;
+<pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-put</span> /root/film.csv /home
+hdfs dfs <span class="hljs-attr">-cat</span> /home/film.csv
+</code></pre>
+<pre><code class="lang-sql">load data inpath <span class="hljs-string">'/home/film.csv'</span><span class="hljs-keyword">into</span> <span class="hljs-keyword">table</span> film;
 </code></pre>
 <h3 id="6从-hive-导出到本地文件系统">6、从 hive 导出到本地文件系统</h3>
-<pre><code>insert overwrite local directory '/root/hl' select * from film;
+<pre><code class="lang-sql"><span class="hljs-keyword">insert</span> overwrite <span class="hljs-keyword">local</span> directory <span class="hljs-string">'/root/hl'</span> <span class="hljs-keyword">select</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">from</span> film;
 </code></pre>
 <blockquote>
 <p>或直接在shell中执行</p>
 </blockquote>
-<pre><code>hive -e "select * from film" &gt;&gt; film1.csv  
+<pre><code class="lang-bash">hive <span class="hljs-attr">-e</span> <span class="hljs-string">"select * from film"</span> &gt;&gt; film1.csv  
 </code></pre>
 <blockquote>
 <p>或者是以下命令， 其中文件sql.q写入你想要执行的查询语句</p>
 </blockquote>
-<pre><code>hive -f sql.q &gt;&gt; film1.csv  
+<pre><code class="lang-bash">hive <span class="hljs-attr">-f</span> sql.q &gt;&gt; film1.csv  
 </code></pre>
 <h3 id="7从-hive-导出到-hdfs-中">7、从 hive 导出到 hdfs 中</h3>
 <blockquote>
 <p>注意，和导出文件到本地文件系统的HQL少一个local，数据的存放路径就不一样了。</p>
 </blockquote>
-<pre><code>insert overwrite directory '/root/hl' select * from film;
+<pre><code class="lang-sql"><span class="hljs-keyword">insert</span> overwrite directory <span class="hljs-string">'/root/hl'</span> <span class="hljs-keyword">select</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">from</span> film;
 </code></pre>
 <h3 id="8hive-中使用dfs命令">8、hive 中使用dfs命令</h3>
-<pre><code>hive&gt; dfs -ls /user;
+<pre><code class="lang-text">hive&gt; dfs -ls /user;
 </code></pre>
 <h3 id="9查看表结构信息">9、查看表结构信息</h3>
 <ul>
 <li>格式化查看表结构</li>
 </ul>
-<pre><code>desc formatted film;
+<pre><code class="lang-sql"><span class="hljs-keyword">desc</span> formatted film;
 </code></pre>
 <ul>
 <li>查看表详细信息</li>
 </ul>
-<pre><code>desc film;
+<pre><code class="lang-sql"><span class="hljs-keyword">desc</span> film;
 </code></pre>
 <h3 id="10查看表信息">10、查看表信息</h3>
 <pre><code class="lang-sql"><span class="hljs-keyword">select</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">from</span> film;
 
-# 查看前十项
+<span class="hljs-comment">-- 查看前十项</span>
 <span class="hljs-keyword">select</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">from</span> film limit <span class="hljs-number">10</span>;
 
 <span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(price) <span class="hljs-keyword">from</span> film;
-# <span class="hljs-keyword">distinct</span> 去重
+<span class="hljs-comment">-- distinct 去重</span>
 <span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(<span class="hljs-keyword">distinct</span>  price) <span class="hljs-keyword">from</span> film;
 <span class="hljs-keyword">select</span> <span class="hljs-built_in">sum</span>(price) <span class="hljs-keyword">from</span> film;
 <span class="hljs-keyword">select</span> <span class="hljs-built_in">avg</span>(price) <span class="hljs-keyword">from</span> film;
 </code></pre>
 <h3 id="11将提取到的数据保存到临时表中">11、将提取到的数据保存到临时表中</h3>
-<pre><code>insert overwrite table movies
-
-本地加载  load data local inpath '/Users/tifa/Desktop/1.txt' into table test;
-
-从hdfs上加载数据  load data inpath '/user/hadoop/1.txt' into table test_external;  
- 抹掉之前的数据重写  load data inpath '/user/hadoop/1.txt' overwrite into table test_external; 
+<pre><code class="lang-sql"><span class="hljs-comment">-- 后接 SELECT 查询，把查询结果写入 movies</span>
+<span class="hljs-keyword">insert</span> overwrite <span class="hljs-keyword">table</span> movies
 </code></pre>
+<ul>
+<li>本地加载：<code>load data local inpath '/path/to/1.txt' into table test;</code></li>
+<li>从hdfs上加载数据：<code>load data inpath '/user/hadoop/1.txt' into table test_external;</code></li>
+<li>抹掉之前的数据重写：<code>load data inpath '/user/hadoop/1.txt' overwrite into table test_external;</code></li>
+</ul>
 <pre><code class="lang-sql"><span class="hljs-keyword">CREATE TABLE</span> movies(
     name string,
     data string,
@@ -3258,7 +3269,7 @@ load data inpath '/home/film.csv'into table film;
 load data <span class="hljs-keyword">local</span> inpath <span class="hljs-string">'dat0204.log'</span> <span class="hljs-keyword">into</span> <span class="hljs-keyword">table</span> movies;
 </code></pre>
 <h3 id="12删除表">12、删除表</h3>
-<pre><code>DROP TABLE if exists film;
+<pre><code class="lang-sql"><span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> if <span class="hljs-keyword">exists</span> film;
 </code></pre>
 
                                 
@@ -3286,7 +3297,7 @@ load data <span class="hljs-keyword">local</span> inpath <span class="hljs-strin
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hive 安装与数据查询","level":"1.22.7","depth":2,"next":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"previous":{"title":"PyHDFS 文件操作","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hive.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hive 安装与数据查询","level":"1.22.7","depth":2,"next":{"title":"HBase 数据模型与部署","level":"1.22.8","depth":2,"path":"notes/bigdata/hbase.md","ref":"notes/bigdata/hbase.md","articles":[]},"previous":{"title":"PyHDFS 文件操作","level":"1.22.6","depth":2,"path":"notes/bigdata/pyhdfs.md","ref":"notes/bigdata/pyhdfs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hive.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3309,8 +3320,8 @@ load data <span class="hljs-keyword">local</span> inpath <span class="hljs-strin
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

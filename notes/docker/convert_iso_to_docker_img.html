@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3082,26 +3082,25 @@
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> squashfs-tools
 </code></pre>
 <h3 id="3创建两个目录">3、创建两个目录</h3>
-<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> rootfs unquashfs
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> rootfs unsquashfs
 </code></pre>
 <h3 id="4挂载-iso">4、挂载 iso</h3>
 <pre><code class="lang-bash">mount <span class="hljs-attr">-o</span> loop ubuntu-16.04.6-desktop-amd64.iso rootfs
 </code></pre>
-<h3 id="5找到-filesystemsquashfsfile-文件路径">5、找到 filesystem.squashfs.file 文件路径</h3>
+<h3 id="5找到-filesystemsquashfs-文件路径">5、找到 filesystem.squashfs 文件路径</h3>
 <pre><code class="lang-bash">find . <span class="hljs-attr">-type</span> f | grep filesystem.squashfs
 </code></pre>
-<pre><code>find . -type f | grep filesystem.squashfs
-./rootfs/casper/filesystem.squashfs
+<pre><code class="lang-text">./rootfs/casper/filesystem.squashfs
 ./rootfs/casper/filesystem.squashfs.gpg
 </code></pre>
 <h3 id="6使用-unsquashfs-解压-filesystemsquashfs-到-unsquashfs-文件夹">6、使用 unsquashfs 解压 filesystem.squashfs 到 unsquashfs 文件夹</h3>
-<pre><code>unsquashfs -f -d unsquashfs/ rootfs/casper/filesystem.squashfs
+<pre><code class="lang-bash">unsquashfs <span class="hljs-attr">-f</span> <span class="hljs-attr">-d</span> unsquashfs/ rootfs/casper/filesystem.squashfs
 </code></pre>
 <h3 id="7压缩并导入到-docker">7、压缩并导入到 docker</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-C</span> unsquashfs <span class="hljs-attr">-c</span> . | docker import - ubuntu/myimg
 </code></pre>
 <h3 id="8查看">8、查看</h3>
-<pre><code class="lang-bash">docker images|grep <span class="hljs-string">"ubuntu/mying"</span>
+<pre><code class="lang-bash">docker images | grep <span class="hljs-string">"ubuntu/myimg"</span>
 </code></pre>
 <h2 id="二安装桌面">二、安装桌面</h2>
 <h3 id="1clone-以下项目">1、clone 以下项目</h3>
@@ -3136,6 +3135,10 @@
 <p>vnc://<host>:5901</host></p>
 <p>password: password</p>
 </blockquote>
+<pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> my-ubuntu-desktop .
+docker run <span class="hljs-attr">-dp</span> 5901:5901 my-ubuntu-desktop
+</code></pre>
+<p>上游预构建镜像也可直接运行：</p>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-dp</span> 5901:5901 queeno/ubuntu-desktop
 </code></pre>
 
@@ -3164,7 +3167,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"从 ISO 提取 Docker 镜像","level":"1.12.14","depth":2,"next":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"previous":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/convert_iso_to_docker_img.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"从 ISO 提取 Docker 镜像","level":"1.12.14","depth":2,"next":{"title":"Docker 挂载 USB 设备","level":"1.12.15","depth":2,"path":"notes/docker/mount_usb_to_docker.md","ref":"notes/docker/mount_usb_to_docker.md","articles":[]},"previous":{"title":"Harbor 镜像与 Helm Chart","level":"1.12.13","depth":2,"path":"notes/docker/harbor.md","ref":"notes/docker/harbor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/convert_iso_to_docker_img.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3187,8 +3190,8 @@
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

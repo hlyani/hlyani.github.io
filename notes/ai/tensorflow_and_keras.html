@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,6 +3073,9 @@
                                 
                                 <h1 id="tensorflow-与-keras-环境配置">TensorFlow 与 Keras 环境配置</h1>
 <p>先在独立环境里用 <code>python -c "import tensorflow as tf; print(tf.__version__)"</code> 核对导入版本。训练前取一个小批次，比较输入形状、类别数和损失函数要求的标签格式。数据见 <a href="cifar_10.html">CIFAR-10</a>。</p>
+<blockquote>
+<p>版本提示：本文的 Session/图示例与 CUDA 9.0 环境搭建记录适用于 TensorFlow 1.x。TensorFlow 2.x 默认启用 eager execution，不再需要 <code>tf.Session</code>；GPU 环境请按所用 TF 版本对照官方 CUDA/cuDNN 支持矩阵选择。</p>
+</blockquote>
 <h2 id="一tensorflow-相关">一、tensorflow 相关</h2>
 <blockquote>
 <p>TensorFlow 是一个编程系统, 使用图 (graph) 来表示计算任务。
@@ -3081,58 +3084,70 @@
 通过 变量 (Variable) 维护状态。
 使用 feed 和 fetch 可以为任意的操作(arbitrary operation) 赋值或者从其中获取数据。</p>
 </blockquote>
-<pre><code class="lang-python">$ python
+<p>以下 REPL 记录与变量示例均为 TensorFlow 1.x 写法：</p>
+<pre><code class="lang-text">$ python
 
-<span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
-<span class="hljs-meta">&gt;&gt;&gt; </span>hello = tf.<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-string">'Hello, TensorFlow!'</span>)
-<span class="hljs-meta">&gt;&gt;&gt; </span>sess = tf.<span class="hljs-title function_ invoke__">Session</span>()
-<span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-built_in">print</span>(sess.<span class="hljs-title function_ invoke__">run</span>(hello))
+&gt;&gt;&gt; import tensorflow as tf
+&gt;&gt;&gt; hello = tf.constant('Hello, TensorFlow!')
+&gt;&gt;&gt; sess = tf.Session()
+&gt;&gt;&gt; print(sess.run(hello))
 Hello, TensorFlow!
-<span class="hljs-meta">&gt;&gt;&gt; </span>a = tf.<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">10</span>)
-<span class="hljs-meta">&gt;&gt;&gt; </span>b = tf.<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">32</span>)
-<span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-built_in">print</span>(sess.<span class="hljs-title function_ invoke__">run</span>(a+b))
-<span class="hljs-number">42</span>
+&gt;&gt;&gt; a = tf.constant(10)
+&gt;&gt;&gt; b = tf.constant(32)
+&gt;&gt;&gt; print(sess.run(a+b))
+42
 
-<span class="hljs-keyword">import</span> tensorflow <span class="hljs-keyword">as</span> tf
-<span class="hljs-comment"># 创建一个变量, 初始化为标量 0.</span>
-state = tf.<span class="hljs-title function_ invoke__">Variable</span>(<span class="hljs-number">0</span>, name=<span class="hljs-string">"counter"</span>)
+import tensorflow as tf
+# 创建一个变量, 初始化为标量 0.
+state = tf.Variable(0, name="counter")
 
-<span class="hljs-comment"># 创建一个 op, 其作用是使 state 增加 1</span>
+# 创建一个 op, 其作用是使 state 增加 1
 
-one = tf.<span class="hljs-title function_ invoke__">constant</span>(<span class="hljs-number">1</span>)
-new_value = tf.<span class="hljs-title function_ invoke__">add</span>(state, one)
-update = tf.<span class="hljs-title function_ invoke__">assign</span>(state, new_value)
+one = tf.constant(1)
+new_value = tf.add(state, one)
+update = tf.assign(state, new_value)
 
-<span class="hljs-comment"># 启动图后, 变量必须先经过`初始化` (init) op 初始化,</span>
-<span class="hljs-comment"># 首先必须增加一个`初始化` op 到图中.</span>
-init_op = tf.<span class="hljs-title function_ invoke__">initialize_all_variables</span>()
+# 启动图后, 变量必须先经过`初始化` (init) op 初始化,
+# 首先必须增加一个`初始化` op 到图中.
+init_op = tf.initialize_all_variables()
+# 注：tf.initialize_all_variables() 是 TF 1.x 早期 API，1.x 后期已更名为 tf.global_variables_initializer()
 
-<span class="hljs-comment"># 启动图, 运行 op</span>
-<span class="hljs-keyword">with</span> tf.<span class="hljs-title function_ invoke__">Session</span>() <span class="hljs-keyword">as</span> sess:
-  <span class="hljs-comment"># 运行 'init' op</span>
-  sess.<span class="hljs-title function_ invoke__">run</span>(init_op)
-  <span class="hljs-comment"># 打印 'state' 的初始值</span>
-  <span class="hljs-built_in">print</span>(sess.<span class="hljs-title function_ invoke__">run</span>(state))
-  <span class="hljs-comment"># 运行 op, 更新 'state', 并打印 'state'</span>
-  <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
-    sess.<span class="hljs-title function_ invoke__">run</span>(update)
-    <span class="hljs-built_in">print</span>(sess.<span class="hljs-title function_ invoke__">run</span>(state))
+# 启动图, 运行 op
+with tf.Session() as sess:
+  # 运行 'init' op
+  sess.run(init_op)
+  # 打印 'state' 的初始值
+  print(sess.run(state))
+  # 运行 op, 更新 'state', 并打印 'state'
+  for _ in range(3):
+    sess.run(update)
+    print(sess.run(state))
 </code></pre>
 <h3 id="1安装-tensorflow">1、安装 tensorflow</h3>
-<pre><code>pip install tensorflow
-
-pip install tensorflow # Python 2.7; CPU support (no GPU support) 
-pip install tensorflow-gpu # Python 2.7; GPU support 
-
-[win10安装tensorflow]
-https://www.jianshu.com/p/1fad663dabc3
-https://zhuanlan.zhihu.com/p/35717544
+<pre><code class="lang-bash">pip install tensorflow
 </code></pre>
+<p>TensorFlow 1.x 时代区分 CPU/GPU 包（下为旧记录）；自 TensorFlow 2.1 起 GPU 支持并入 <code>tensorflow</code> 包，<code>tensorflow-gpu</code> 已停止更新，新环境直接安装 <code>tensorflow</code> 即可。</p>
+<pre><code class="lang-bash">pip install tensorflow      <span class="hljs-comment"># TF 1.x；CPU support (no GPU support)</span>
+pip install tensorflow-gpu  <span class="hljs-comment"># TF 1.x；GPU support</span>
+</code></pre>
+<p>win10 安装 tensorflow 参考：</p>
+<ul>
+<li><a href="https://www.jianshu.com/p/1fad663dabc3" target="_blank">简书：win10安装tensorflow</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/35717544" target="_blank">知乎：win10安装tensorflow</a></li>
+</ul>
 <h3 id="2测试是否安装成功">2、测试是否安装成功</h3>
+<p>TensorFlow 1.x：</p>
 <pre><code class="lang-bash">python <span class="hljs-attr">-c</span> <span class="hljs-string">"import tensorflow as tf; tf.enable_eager_execution(); print(tf.reduce_sum(tf.random_normal([1000, 1000])))"</span>
 </code></pre>
+<p>TensorFlow 2.x（默认 eager，无需手动开启）：</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-c</span> <span class="hljs-string">"import tensorflow as tf; print(tf.reduce_sum(tf.random.normal([1000, 1000])))"</span>
+</code></pre>
 <h3 id="3测试是否支持gpu">3、测试是否支持GPU</h3>
+<p>TensorFlow 1.x：</p>
 <pre><code class="lang-bash">python <span class="hljs-attr">-c</span> <span class="hljs-string">"import tensorflow as tf; tf.Session(config=tf.ConfigProto(log_device_placement=True))"</span>
+</code></pre>
+<p>TensorFlow 2.x：</p>
+<pre><code class="lang-bash">python <span class="hljs-attr">-c</span> <span class="hljs-string">"import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"</span>
 </code></pre>
 <h3 id="4相关博客">4、相关博客</h3>
 <blockquote>
@@ -3152,6 +3167,7 @@ https://zhuanlan.zhihu.com/p/35717544
 <h3 id="1安装keras">1、安装keras</h3>
 <pre><code class="lang-bash">pip install keras
 </code></pre>
+<p>TensorFlow 2.x 已内置 <code>tf.keras</code>，可不单独安装；独立发行的 Keras 3 支持 TensorFlow/PyTorch/JAX 多后端。</p>
 <h3 id="2相关博客">2、相关博客</h3>
 <p><a href="https://keras.io/" target="_blank">Keras 官方文档</a></p>
 <p><a href="http://www.feiguyunai.com/index.php/2017/11/25/pythonai-dl-facerecong01/" target="_blank">face recognise</a></p>
@@ -3159,58 +3175,61 @@ https://zhuanlan.zhihu.com/p/35717544
 <h2 id="三tensorboard-相关">三、tensorboard 相关</h2>
 <h3 id="1tensorboard相关">1、tensorboard相关</h3>
 <p><a href="https://www.cnblogs.com/tengge/p/6376073.html" target="_blank">tensorboard</a></p>
-<pre><code>tensorboard
-执行上述代码，会在“当前路径/logs”目录下生成一个events.out.tfevents.{time}.{machine-name}的文件。在当前目录新建“查看训练过程.bat”，里面输入。
-
-tensorboard --logdir=K:\AI\content\test\hl
-
-python /home/bids/.local/lib/python2.7/site-packages/tensorboard/tensorboard.py --logdir='/tmp/keras_log'
+<p>events 文件（<code>events.out.tfevents.{time}.{machine-name}</code>）由训练代码写入 summary 时生成（如 <code>tf.summary</code> 或 Keras 的 TensorBoard 回调），TensorBoard 本身只负责读取和展示。启动时把 <code>--logdir</code> 指向训练日志目录：</p>
+<pre><code class="lang-bash">tensorboard <span class="hljs-attr">--logdir</span>=/path/to/logs
+</code></pre>
+<p>旧环境（Python 2.7）也可直接调用安装目录下的入口脚本：</p>
+<pre><code class="lang-bash">python /home/&lt;user&gt;/.local/lib/python2.7/site-packages/tensorboard/tensorboard.py <span class="hljs-attr">--logdir</span>=<span class="hljs-string">'/tmp/keras_log'</span>
 </code></pre>
 <h2 id="四其他">四、其他</h2>
 <h3 id="1其他常用库安装">1、其他常用库安装</h3>
 <pre><code class="lang-bash">pip install matplotlib numpy
 </code></pre>
 <h2 id="五tensorflow-gpu训练环境搭建">五、TensorFlow GPU训练环境搭建</h2>
-<h3 id="1安装nvidia显卡驱动">1.安装NVIDIA显卡驱动</h3>
+<blockquote>
+<p>本节记录于 CUDA 9.0 / cuDNN 7.4 时代，适用于 TensorFlow 1.x（如 1.12）；新版 TensorFlow 请按官方 GPU 支持矩阵选择 CUDA/cuDNN 版本。</p>
+</blockquote>
+<h3 id="1安装nvidia显卡驱动">1、安装NVIDIA显卡驱动</h3>
 <ol>
 <li>禁用nouveau，在终端（Ctrl-Alt+T）输入：</li>
 </ol>
-<pre><code>sudo gedit /etc/modprobe.d/blacklist.conf
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> gedit /etc/modprobe.d/blacklist.conf
 </code></pre>
 <p>在最后一行添加：</p>
-<pre><code>blacklist nouveau
+<pre><code class="lang-text">blacklist nouveau
 </code></pre>
 <p>保存退出，在终端（Ctrl-Alt+T）执行命令：</p>
-<pre><code>sudo update-initramfs -u
-重启之后执行
-lsmod | grep nouveau #没有输出则说明配置成功
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> update-initramfs <span class="hljs-attr">-u</span>
+</code></pre>
+<p>重启之后执行：</p>
+<pre><code class="lang-bash">lsmod | grep nouveau <span class="hljs-comment">#没有输出则说明配置成功</span>
 </code></pre>
 <ol start="2">
 <li>安装驱动，Ctrl-Alt+F1进入命令行界面之后输入用户名和密码登录 ，找到驱动文件NVIDIA_xxx.run所在目录（默认为当前用户目录的Downloads目录下）并赋予该文件可执行权限，然后进行安装：</li>
 </ol>
-<pre><code>cd Downloads
-sudo chmod a+x NVIDIA_xxx.run
-sudo service lightdm stop #关闭图形界面
-sudo ./xxx.run -no-nouveau-check -no-opengl-files
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> Downloads
+<span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> a+x NVIDIA_xxx.run
+<span class="hljs-built_in">sudo</span> service lightdm stop <span class="hljs-comment">#关闭图形界面</span>
+<span class="hljs-built_in">sudo</span> ./NVIDIA_xxx.run <span class="hljs-attr">-no-nouveau-check</span> <span class="hljs-attr">-no-opengl-files</span>
 </code></pre>
 <p>完成后重启。</p>
-<h3 id="2安装nvidia-cuda-toolkit-90">2.安装NVIDIA CUDA Toolkit 9.0</h3>
+<h3 id="2安装nvidia-cuda-toolkit-90">2、安装NVIDIA CUDA Toolkit 9.0</h3>
 <ol>
 <li>Ctrl-Alt+F1进入命令行界面之后输入用户名和密码登录 ，找到CUDA9.0文件cuda_xxx.run所在目录（默认为当前用户目录的Downloads目录下）并赋予该文件可执行权限，然后进行安装：</li>
 </ol>
-<pre><code>cd Downloads
-sudo chmod a+x cuda_xxx.run
-sudo service lightdm stop #关闭图形界面
-sudo ./xxx.run
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> Downloads
+<span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> a+x cuda_xxx.run
+<span class="hljs-built_in">sudo</span> service lightdm stop <span class="hljs-comment">#关闭图形界面</span>
+<span class="hljs-built_in">sudo</span> ./cuda_xxx.run
 </code></pre>
 <p>注意：安装过程中当询问是否安装显卡驱动时选n，因为先前已安装完显卡驱动无需再进行安装。</p>
 <ol start="2">
 <li>配置环境变量：</li>
 </ol>
-<pre><code>sudo service lightdm start #开启图形界面
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> service lightdm start <span class="hljs-comment">#开启图形界面</span>
 </code></pre>
 <p>登录系统，打开终端（Ctrl-Alt+T）：</p>
-<pre><code>sudo gedit /etc/profile
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> gedit /etc/profile
 </code></pre>
 <p>在最后添加：</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> PATH=/usr/local/cuda-9.0/bin<span class="hljs-variable">${PATH:+:<span class="hljs-variable">${PATH}</span>}</span>
@@ -3223,14 +3242,14 @@ sudo ./xxx.run
 <ol start="3">
 <li>验证CUDA，打开终端（Ctrl-Alt+T）输入：</li>
 </ol>
-<pre><code>nvcc -V
+<pre><code class="lang-bash">nvcc <span class="hljs-attr">-V</span>
 </code></pre>
 <p>出现相应版本号信息则说明安装成功。</p>
-<h3 id="3安装nvidia-cudnn-74">3.安装NVIDIA cuDNN 7.4</h3>
+<h3 id="3安装nvidia-cudnn-74">3、安装NVIDIA cuDNN 7.4</h3>
 <p>1.打开终端（Ctrl-Alt+T），找到cuDNN文件libcudnn7_xxx.deb、libcudnn7-dev_xxx.deb、libcudnn7-doc_xxx.deb所在目录（默认为当前用户目录的Downloads目录下），进行安装：</p>
-<pre><code>sudo dpkg -i libcudnn7_xxx.deb
-sudo dpkg -i libcudnn7-dev_xxx.deb
-sudo dpkg -i libcudnn7-doc_xxx.deb
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> dpkg <span class="hljs-attr">-i</span> libcudnn7_xxx.deb
+<span class="hljs-built_in">sudo</span> dpkg <span class="hljs-attr">-i</span> libcudnn7-dev_xxx.deb
+<span class="hljs-built_in">sudo</span> dpkg <span class="hljs-attr">-i</span> libcudnn7-doc_xxx.deb
 </code></pre>
 <p>若不报错则说明安装成功。</p>
 <ol start="2">
@@ -3245,10 +3264,10 @@ sudo dpkg -i libcudnn7-doc_xxx.deb
 <pre><code class="lang-bash">make clean &amp;&amp; make
 </code></pre>
 <p>运行该测试样本：</p>
-<pre><code>./mnistCUDNN
+<pre><code class="lang-bash">./mnistCUDNN
 </code></pre>
 <p>若cuDNN安装并可正常运行则会出现：</p>
-<pre><code>Test passed!
+<pre><code class="lang-text">Test passed!
 </code></pre>
 
                                 
@@ -3276,7 +3295,7 @@ sudo dpkg -i libcudnn7-doc_xxx.deb
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"TensorFlow 与 Keras 环境配置","level":"1.8.8","depth":2,"next":{"title":"CIFAR-10 数据集与加载示例","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"previous":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"path":"notes/ai/ML.md","ref":"notes/ai/ML.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/tensorflow_and_keras.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"TensorFlow 与 Keras 环境配置","level":"1.8.8","depth":2,"next":{"title":"CIFAR-10 数据集与加载示例","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"previous":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"path":"notes/ai/ML.md","ref":"notes/ai/ML.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/tensorflow_and_keras.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3299,8 +3318,8 @@ sudo dpkg -i libcudnn7-doc_xxx.deb
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

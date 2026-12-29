@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,7 +3072,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="hadoop-集群搭建">Hadoop 集群搭建</h1>
-<p>示例沿用 Hadoop 2.x。若只有一台机器，按<a href="hadoop_single.html">单机伪分布式部署</a>操作。这里的副本数 <code>1</code> 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。</p>
+<p>示例沿用 Hadoop 2.x（非 HA）。若只有一台机器，按<a href="hadoop_single.html">单机伪分布式部署</a>操作。这里的副本数 <code>1</code> 仅供实验，多节点需结合可用 DataNode 数量和容错要求配置。主机名和地址应在各节点一致。需要 NameNode/ResourceManager 高可用及 Hive 时，参见<a href="bigdata_deploy.html">大数据环境部署</a>（另一套版本与目录，勿混用）。</p>
 <h2 id="1解压相关软件包">1、解压相关软件包</h2>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> jdk1.8.0_111.tar.gz
 tar <span class="hljs-attr">-zxvf</span> hadoop-2.7.3.tar.gz
@@ -3081,15 +3081,17 @@ tar <span class="hljs-attr">-zxvf</span> hbase-1.2.3.tar.gz
 </code></pre>
 <h2 id="2增加环境变量">2、增加环境变量</h2>
 <pre><code class="lang-bash">vim /etc/profile
-<span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
 <span class="hljs-built_in">export</span> HADOOP_HOME=/opt/hadoop-2.7.3
 <span class="hljs-built_in">export</span> ZOOKEEPER_HOME=/opt/zookeeper-3.4.9
 <span class="hljs-built_in">export</span> HBASE_HOME=/opt/hbase-1.2.3
 <span class="hljs-built_in">export</span> PATH=<span class="hljs-variable">$PATH</span>:<span class="hljs-variable">$JAVA_HOME</span>/bin:<span class="hljs-variable">$HADOOP_HOME</span>/bin:<span class="hljs-variable">$HADOOP_HOME</span>/sbin:<span class="hljs-variable">$ZOOKEEPER_HOME</span>/bin:<span class="hljs-variable">$HBASE_HOME</span>/bin
 </code></pre>
 <h2 id="3编辑hosts">3、编辑hosts</h2>
-<pre><code>vim /etc/hosts
-192.168.1.1 hadoop1
+<pre><code class="lang-bash">vim /etc/hosts
+</code></pre>
+<pre><code class="lang-text">&lt;hadoop1 的 IP&gt; hadoop1
 </code></pre>
 <h2 id="4配置hadoop">4、配置hadoop</h2>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> hadoop-2.7.3/etc/hadoop
@@ -3100,81 +3102,83 @@ tar <span class="hljs-attr">-zxvf</span> hbase-1.2.3.tar.gz
 <span class="hljs-string">"<span class="hljs-variable">$JAVA_HOME</span>/bin/java"</span> <span class="hljs-attr">-version</span>
 </code></pre>
 <h2 id="6将-slave-的主机名写入到该文件">6、将 slave 的主机名写入到该文件</h2>
-<pre><code>vim slaves
-hadoop2
+<pre><code class="lang-bash">vim slaves
+</code></pre>
+<pre><code class="lang-text">hadoop2
 hadoop3
 </code></pre>
 <h2 id="7编辑core-sitexml">7、编辑core-site.xml</h2>
-<pre><code>vim core-site.xml
-
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;fs.defaultFS&lt;/name&gt;
-    &lt;value&gt;hdfs://hadoop1:9000&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;        
-    &lt;name&gt;hadoop.tmp.dir&lt;/name&gt;
-    &lt;value&gt;file:/usr/local/hadoop/tmp&lt;/value&gt;
-    &lt;description&gt;Abase for other temporary directories.&lt;/description&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<pre><code class="lang-bash">vim core-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>fs.defaultFS<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hdfs://hadoop1:9000<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>        
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>hadoop.tmp.dir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>file:/usr/local/hadoop/tmp<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">description</span>&gt;</span>Abase for other temporary directories.<span class="hljs-tag">&lt;/<span class="hljs-name">description</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h2 id="8编辑hdfs-sitexml">8、编辑hdfs-site.xml</h2>
-<pre><code>vim hdfs-site.xml
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.http-address&lt;/name&gt;
-      &lt;value&gt;hadoop1:50070&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.secondary.http-address&lt;/name&gt;
-      &lt;value&gt;hadoop1:50090&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.replication&lt;/name&gt;
-      &lt;value&gt;1&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.namenode.name.dir&lt;/name&gt;
-      &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/name&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;dfs.datanode.data.dir&lt;/name&gt;
-      &lt;value&gt;file:/usr/local/hadoop/tmp/dfs/data&lt;/value&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<pre><code class="lang-bash">vim hdfs-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.namenode.http-address<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1:50070<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.namenode.secondary.http-address<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1:50090<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.replication<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.namenode.name.dir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>file:/usr/local/hadoop/tmp/dfs/name<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.datanode.data.dir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>file:/usr/local/hadoop/tmp/dfs/data<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h2 id="9编辑mapred-sitexml">9、编辑mapred-site.xml</h2>
-<pre><code>vim mapred-site.xml
-
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;mapreduce.framework.name&lt;/name&gt;
-    &lt;value&gt;yarn&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;mapreduce.jobhistory.address&lt;/name&gt;
-    &lt;value&gt;hadoop1:10020&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;mapreduce.jobhistory.webapp.address&lt;/name&gt;
-    &lt;value&gt;hadoop1:19888&lt;/value&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<pre><code class="lang-bash">vim mapred-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>mapreduce.framework.name<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>yarn<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>mapreduce.jobhistory.address<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1:10020<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>mapreduce.jobhistory.webapp.address<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1:19888<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h2 id="10编辑yarn-sitexml">10、编辑yarn-site.xml</h2>
-<pre><code>vim yarn-site.xml
-
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;yarn.resoursemanager.hostname&lt;/name&gt;
-    &lt;value&gt;hadoop1&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
-    &lt;value&gt;mapreduce_shuffle&lt;/value&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<pre><code class="lang-bash">vim yarn-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.resourcemanager.hostname<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.nodemanager.aux-services<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>mapreduce_shuffle<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h2 id="11拷贝hadoop所有配置到所有其他节点">11、拷贝hadoop所有配置到所有其他节点</h2>
 <h2 id="12启动hadoop">12、启动hadoop</h2>
@@ -3189,15 +3193,17 @@ hadoop3
 <blockquote>
 <p>完成 Hadoop 格式化后，在 namenode 节点上启动 Hadoop 各个服务</p>
 </blockquote>
-<pre><code>start-dfs.sh
---------------
+<pre><code class="lang-bash">start-dfs.sh
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 58993 NameNode
 59601 Jps
 59459 SecondaryNameNode
 59304 DataNode
 </code></pre>
-<pre><code>start-yarn.sh
---------------
+<pre><code class="lang-bash">start-yarn.sh
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 58993 NameNode
 59649 ResourceManager
 59459 SecondaryNameNode
@@ -3205,8 +3211,9 @@ hadoop3
 59767 NodeManager
 59304 DataNode
 </code></pre>
-<pre><code>mr-jobhistory-daemon.sh start historyserver
---------------------
+<pre><code class="lang-bash">mr-jobhistory-daemon.sh start historyserver
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 58993 NameNode
 59649 ResourceManager
 60147 Jps
@@ -3229,38 +3236,36 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 <li>SecondaryNameNode    <a href="http://hadoop1:50090" target="_blank">http://hadoop1:50090</a></li>
 </ul>
 <h2 id="13系统启动正常后跑个程序试试">13、系统启动正常后，跑个程序试试</h2>
-<pre><code>$mkdir input
-$cd input
-$echo "hello world"&gt;test1.txt
-$echo "hello hadoop"&gt;test2.txt
-$cd ..
-$bin/hadoop dfs -put input in
-$bin/hadoop jar build/hadoop-0.20.2-examples.jar wordcount in out
-$bin/hadoop dfs -cat out/*
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> input
+<span class="hljs-built_in">cd</span> input
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"hello world"</span>&gt;test1.txt
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"hello hadoop"</span>&gt;test2.txt
+<span class="hljs-built_in">cd</span> ..
+hdfs dfs <span class="hljs-attr">-put</span> input <span class="hljs-keyword">in</span>
+hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar wordcount <span class="hljs-keyword">in</span> out
+hdfs dfs <span class="hljs-attr">-cat</span> out/*
 </code></pre>
+<p>原文此处使用 Hadoop 0.20.2 的示例 jar 和已废弃的 <code>hadoop dfs</code> 命令，已按本文 2.7.3 环境更正。更多 HDFS 操作见<a href="hadoop_single.html">单机伪分布式部署</a>第 18 节。</p>
 <h2 id="14hadoop配置文件说明">14、Hadoop配置文件说明</h2>
-<blockquote>
-<p>Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取配置文件），因此如果需要从伪分布式模式切换回非分布式模式，需要删除 core-site.xml 中的配置项。</p>
-</blockquote>
-<blockquote>
-<p>此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。</p>
-</blockquote>
+<p>运行方式由配置文件决定；<code>hadoop.tmp.dir</code> 未配置时默认落在 /tmp 下，重启可能被清理导致需要重新 format。完整说明见<a href="hadoop_single.html">单机伪分布式部署</a>第 16 节的“Hadoop配置文件说明”。</p>
 <h2 id="15配置zookeeper">15、配置zookeeper</h2>
-<pre><code>cd zookeeper-3.4.9/conf
-mv zoo_sample.cfg zoo.cfg
-dataDir=/opt/zookeeper-3.4.9/data
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> zookeeper-3.4.9/conf
+<span class="hljs-built_in">mv</span> zoo_sample.cfg zoo.cfg
+</code></pre>
+<p>编辑 <code>zoo.cfg</code>（vim zoo.cfg），设置数据目录并登记集群成员：</p>
+<pre><code class="lang-properties"><span class="hljs-attr">dataDir</span>=<span class="hljs-string">/opt/zookeeper-3.4.9/data</span>
 
-server.0=hadoop1:2888:3888
-server.1=hadoop2:2888:3888
-server.2=hadoop3:2888:3888
+<span class="hljs-attr">server.0</span>=<span class="hljs-string">hadoop1:2888:3888</span>
+<span class="hljs-attr">server.1</span>=<span class="hljs-string">hadoop2:2888:3888</span>
+<span class="hljs-attr">server.2</span>=<span class="hljs-string">hadoop3:2888:3888</span>
 </code></pre>
 <blockquote>
 <p>接下来分别在 hadoop1、hadoop2、hadoop3 节点上的/opt/zookeeper-3.4.9/data 目录下创建一
 个名为 myid 的文件，并在hadoop1节点上的 myid 文件里输入 0，在hadoop2节点上的myid输入
 1，在hadoop3节点上的 myid 文件里输入 2</p>
 </blockquote>
-<pre><code>mkdir /opt/zookeeper-3.4.9/data
-echo 0 &gt;&gt; /opt/zookeeper-3.4.9/data/myid
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /opt/zookeeper-3.4.9/data
+<span class="hljs-built_in">echo</span> 0 &gt;&gt; /opt/zookeeper-3.4.9/data/myid
 </code></pre>
 <blockquote>
 <p>拷贝zookeeper配置到所有其他节点</p>
@@ -3268,8 +3273,9 @@ echo 0 &gt;&gt; /opt/zookeeper-3.4.9/data/myid
 <blockquote>
 <p>每个节点启动zkserver</p>
 </blockquote>
-<pre><code>zkServer.sh start
----------------------
+<pre><code class="lang-bash">zkServer.sh start
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 5089 QuorumPeerMain
 5107 Jps
 4468 SecondaryNameNode
@@ -3280,37 +3286,43 @@ echo 0 &gt;&gt; /opt/zookeeper-3.4.9/data/myid
 <blockquote>
 <p>验证 ZooKeeper 服务，三台节点必须是 1 个 leader 2 个 follower 的状态才算配置正确</p>
 </blockquote>
-<pre><code>zkServer.sh status 
+<pre><code class="lang-bash">zkServer.sh status 
 </code></pre>
 <h2 id="16配置hbase">16、配置hbase</h2>
+<blockquote>
+<p>本节为非 HA 环境下的 HBase 1.2.3 配置；HA 环境（HBase 1.2.0）见<a href="bigdata_deploy.html">大数据环境部署</a>。HBase shell 常用命令见<a href="hbase.html">HBase 数据模型与部署</a>。</p>
+</blockquote>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> hbase-1.2.3/conf
 </code></pre>
 <pre><code class="lang-bash">vim hbase-env.sh
-<span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
 <span class="hljs-built_in">export</span> HBASE_MANAGES_ZK=<span class="hljs-literal">false</span>
 </code></pre>
-<pre><code>vim hbase-site.xml
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;hbase.rootdir&lt;/name&gt;
-    &lt;value&gt;hdfs://hadoop1:9000/hbase&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;hbase.cluster.distributed&lt;/name&gt;
-    &lt;value&gt;true&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;hbase.zookeeper.quorum&lt;/name&gt;
-    &lt;value&gt;hadoop1,hadoop2,hadoop3&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;property&gt;
-    &lt;name&gt;hbase.zookeeper.property.dataDir&lt;/name&gt;
-    &lt;value&gt;/opt/zookeeper-3.4.9/data/&lt;/value&gt;
-  &lt;/property&gt;
-&lt;/configuration&gt;
+<pre><code class="lang-bash">vim hbase-site.xml
 </code></pre>
-<pre><code>vim regionservers
-hadoop1
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>hbase.rootdir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hdfs://hadoop1:9000/hbase<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>hbase.cluster.distributed<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>true<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>hbase.zookeeper.quorum<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>hadoop1,hadoop2,hadoop3<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>hbase.zookeeper.property.dataDir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>/opt/zookeeper-3.4.9/data/<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
+</code></pre>
+<pre><code class="lang-bash">vim regionservers
+</code></pre>
+<pre><code class="lang-text">hadoop1
 hadoop2
 hadoop3
 </code></pre>
@@ -3321,8 +3333,9 @@ hadoop3
 <p>启动 HBase 时需要确保 hdfs 已经启动，使用命令 hdfs dfsadmin -report 查看以下 HDFS
 集群是否正常，如果正常，在 master 节点上执行以下命令启动 HBase 集群:</p>
 </blockquote>
-<pre><code>start-hbase.sh 
------------------------------
+<pre><code class="lang-bash">start-hbase.sh 
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 5089 QuorumPeerMain
 4468 SecondaryNameNode
 4932 JobHistoryServer
@@ -3332,7 +3345,7 @@ hadoop3
 4634 ResourceManager
 4254 NameNode
 </code></pre>
-<pre><code>http://hadoop1:16010
+<pre><code class="lang-text">http://hadoop1:16010
 </code></pre>
 
                                 
@@ -3360,7 +3373,7 @@ hadoop3
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"next":{"title":"Hadoop Streaming 与 Python MapReduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"previous":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"path":"notes/bigdata/hadoop_single.md","ref":"notes/bigdata/hadoop_single.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_cluster.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"next":{"title":"Hadoop Streaming 与 Python MapReduce","level":"1.22.5","depth":2,"path":"notes/bigdata/mapreduce.md","ref":"notes/bigdata/mapreduce.md","articles":[]},"previous":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"path":"notes/bigdata/hadoop_single.md","ref":"notes/bigdata/hadoop_single.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_cluster.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3383,8 +3396,8 @@ hadoop3
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

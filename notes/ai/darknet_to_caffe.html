@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>Darknet to Caffe · harley的技术笔记</title>
+        <title>Darknet 转 Caffe 与 Ascend OM 模型转换 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3058,7 +3058,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href="../.." >Darknet to Caffe</a>
+        <a href="../.." >Darknet 转 Caffe 与 Ascend OM 模型转换</a>
     </h1>
 </div>
 
@@ -3071,7 +3071,7 @@
     <div id="book-search-results">
                                 <section class="normal markdown-section">
                                 
-                                <h1 id="darknet-to-caffe">Darknet to Caffe</h1>
+                                <h1 id="darknet-转-caffe-与-ascend-om-模型转换">Darknet 转 Caffe 与 Ascend OM 模型转换</h1>
 <h2 id="一darknet-to-caffex86_64">一、Darknet to Caffe（X86_64）</h2>
 <blockquote>
 <p>caffe 不支持 shortcut、route、upsample、yolo等这些yolov3的层</p>
@@ -3096,7 +3096,7 @@
 pip install torch future <span class="hljs-attr">-i</span> https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
 <h3 id="3修改caffe环境">3、修改caffe环境</h3>
-<pre><code>cp upsample_layer.hpp /opt/caffe/include/caffe/layers/
+<pre><code class="lang-text">cp upsample_layer.hpp /opt/caffe/include/caffe/layers/
 cp upsample_layer.cpp upsample_layer.cu /opt/caffe/src/caffe/layers/
 
 vim /opt/caffe/src/caffe/proto/caffe.proto
@@ -3118,6 +3118,12 @@ message UpsampleParameter{
 </code></pre>
 <h3 id="4重新编译-caffe">4、重新编译 caffe</h3>
 <p><a href="https://github.com/hlyani/caffe/blob/master/docker/gpu/Dockerfile" target="_blank">参考Dockerfile</a></p>
+<p><code>bvlc/caffe:cpu</code> 是 CPU 镜像，不含 CUDA/cuDNN；<code>-DUSE_CUDNN=1</code> 只适用于 GPU 环境（如上面的 GPU Dockerfile）。在 CPU 镜像内编译应改用：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /opt/caffe/build
+cmake <span class="hljs-attr">-DCPU_ONLY</span>=1 ..
+make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hljs-subst">$(nproc)</span>"</span>
+</code></pre>
+<p>GPU 环境下的原记录：</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /opt/caffe/build
 cmake <span class="hljs-attr">-DUSE_CUDNN</span>=1 <span class="hljs-attr">-DUSE_NCCL</span>=0 ..
 make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hljs-subst">$(nproc)</span>"</span>
@@ -3126,11 +3132,11 @@ make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hl
 <p><a href="https://github.com/ChenYingpeng/darknet2caffe" target="_blank">darknet2caffe</a></p>
 <pre><code class="lang-bash">python darknet2caffe.py voc.cfg yolov3_tiny.weights yolov3-tiny.prototxt yolov3-tiny.caffemodel
 </code></pre>
-<h3 id="转换边界与结果核对">转换边界与结果核对</h3>
+<h3 id="6转换边界与结果核对">6、转换边界与结果核对</h3>
 <p>原记录未完成 YOLO 检测层转换。先固定一张输入图和预处理参数，对比转换前后相同中间层的形状与数值。若检测头未导出，需另外实现解码和非极大值抑制，不能仅凭模型文件生成就判定转换成功。</p>
 <h2 id="二caffemodel-to-om">二、.caffemodel to .om</h2>
 <h3 id="1安装环境">1、安装环境</h3>
-<pre><code>参考：Atlas 300 编译、部署、使用手册-20210826.docx
+<pre><code class="lang-text">参考：Atlas 300 编译、部署、使用手册-20210826.docx
 </code></pre>
 <p>原手册存放在旧示例仓库，公开访问已不可用。相关操作可参考 <a href="../other/build_atlas.html">Atlas 驱动构建</a>。</p>
 <p><a href="https://github.com/hlyani/detection" target="_blank">https://github.com/hlyani/detection</a></p>
@@ -3138,7 +3144,7 @@ make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hl
 <blockquote>
 <p>使用上面转换的.caffemodel</p>
 </blockquote>
-<pre><code>atc --model=yolov3-tiny.prototxt --weight=yolov3-tiny.caffemodel --framework=0 --output=yolov3-tiny.om --soc_version=Ascend310
+<pre><code class="lang-bash">atc <span class="hljs-attr">--model</span>=yolov3-tiny.prototxt <span class="hljs-attr">--weight</span>=yolov3-tiny.caffemodel <span class="hljs-attr">--framework</span>=0 <span class="hljs-attr">--output</span>=yolov3-tiny.om <span class="hljs-attr">--soc_version</span>=Ascend310
 </code></pre>
 <h3 id="3运行-sample">3、运行 sample</h3>
 <p>旧示例地址为 <code>git@github.com:hlyani/darknet2caffe_sample.git</code>，需要确认仓库权限。</p>
@@ -3175,7 +3181,7 @@ make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hl
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Darknet to Caffe","level":"1.8.10","depth":2,"next":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"previous":{"title":"CIFAR-10 数据集与加载示例","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/darknet_to_caffe.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Darknet 转 Caffe 与 Ascend OM 模型转换","level":"1.8.10","depth":2,"next":{"title":"Atlas 驱动构建","level":"1.8.11","depth":2,"path":"notes/other/build_atlas.md","ref":"notes/other/build_atlas.md","articles":[]},"previous":{"title":"CIFAR-10 数据集与加载示例","level":"1.8.9","depth":2,"path":"notes/ai/cifar_10.md","ref":"notes/ai/cifar_10.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/darknet_to_caffe.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3198,8 +3204,8 @@ make <span class="hljs-attr">-j</span><span class="hljs-string">"<span class="hl
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

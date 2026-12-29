@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,7 +3073,7 @@
                                 
                                 <h1 id="mcp-与函数调用">MCP 与函数调用</h1>
 <p>模型通过函数调用给出工具名和参数，应用负责校验并执行。MCP 约定客户端如何发现和调用服务器提供的工具。两者可以配合，应用把 MCP 工具描述传给模型，再把经过检查的请求交给 MCP 客户端。</p>
-<h2 id="调用前的检查">调用前的检查</h2>
+<h2 id="一调用前的检查">一、调用前的检查</h2>
 <p>以查询天气为例，模型提出城市名，客户端核对工具是否在允许列表、城市是否为字符串，再执行查询。遇到空值、未知工具、超时或服务不可用时返回明确错误。涉及写入或删除操作时单独确认目标和权限。</p>
 <table>
 <thead>
@@ -3096,19 +3096,19 @@
 </tr>
 </tbody></table>
 <p>本地子进程通常使用 stdio，标准输出留给协议消息，诊断信息写到标准错误。远程服务先核对双方支持的传输和鉴权方式，下面的 SSE 示例适用于旧项目。参考 <a href="https://modelcontextprotocol.io/specification/latest/basic/transports" target="_blank">MCP 传输规范</a>。</p>
-<h2 id="新建练习项目">新建练习项目</h2>
+<h2 id="二新建练习项目">二、新建练习项目</h2>
 <pre><code class="lang-bash">uv init mcp-demo <span class="hljs-attr">-p</span> 3.10
 <span class="hljs-built_in">cd</span> mcp-demo
 uv add <span class="hljs-string">"mcp[cli]"</span> httpx pypinyin openai lxml
 uv run python <span class="hljs-attr">-c</span> <span class="hljs-string">"import mcp, httpx; print('ready')"</span>
 </code></pre>
 <p>看到 <code>ready</code> 表示本地依赖导入成功。下面使用独立的示例仓库，请回到上级目录再克隆。配置中的相对路径以启动客户端时的工作目录为基准，桌面端可替换为自己的绝对路径。</p>
-<h2 id="天气工具示例">天气工具示例</h2>
+<h2 id="三天气工具示例">三、天气工具示例</h2>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://gitee.com/hlyani/mcp.git
 </code></pre>
 <h3 id="stdio">stdio</h3>
-<pre><code>cd mcp
-uv --directory weather/client run stdio.py
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> mcp
+uv <span class="hljs-attr">--directory</span> weather/client run stdio.py
 </code></pre>
 <pre><code class="lang-json">{
     <span class="hljs-string">"mcpServers"</span>: {
@@ -3160,7 +3160,7 @@ uv --directory weather/client run stdio.py
                 </a>
                 
                 
-                <a href="langgraph.html" class="navigation navigation-next " aria-label="Next page: LangGraph">
+                <a href="langgraph.html" class="navigation navigation-next " aria-label="Next page: LangGraph 开发环境">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3169,7 +3169,7 @@ uv --directory weather/client run stdio.py
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"next":{"title":"LangGraph","level":"1.8.5","depth":2,"path":"notes/ai/langgraph.md","ref":"notes/ai/langgraph.md","articles":[]},"previous":{"title":"OpenClaw 安装与配置","level":"1.8.3","depth":2,"path":"notes/ai/openclaw.md","ref":"notes/ai/openclaw.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/mcp_functioncall.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"next":{"title":"LangGraph 开发环境","level":"1.8.5","depth":2,"path":"notes/ai/langgraph.md","ref":"notes/ai/langgraph.md","articles":[]},"previous":{"title":"OpenClaw 安装与配置","level":"1.8.3","depth":2,"path":"notes/ai/openclaw.md","ref":"notes/ai/openclaw.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/mcp_functioncall.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3192,8 +3192,8 @@ uv --directory weather/client run stdio.py
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

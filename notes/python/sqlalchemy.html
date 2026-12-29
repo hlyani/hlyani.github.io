@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,9 +3073,15 @@
                                 
                                 <h1 id="sqlalchemy-数据库连接与-orm">SQLAlchemy 数据库连接与 ORM</h1>
 <p>先用 <code>SELECT 1</code> 验证数据库连接，再确认连接的库和表。将一次业务写入放在明确的事务边界内。下面保留早期驱动与 ORM 写法，升级前先确认 SQLAlchemy 主版本。</p>
+<blockquote>
+<p>主体示例为 Python 2 / SQLAlchemy 1.x 时代的历史记录（print 语句、easy_install、MySQL-python 等）。SQLAlchemy 1.4/2.0 的主要变化：原始 SQL 需用 <code>text()</code> 包裹；<code>query.get()</code> 改用 <code>session.get()</code>；<code>declarative_base</code> 移入 <code>sqlalchemy.orm</code>；字符串形式的过滤条件被移除。新项目参考文末「四、现代写法对照」一节。</p>
+</blockquote>
 <h2 id="一安装">一、安装</h2>
 <pre><code class="lang-bash">pip install sqlalchemy
 </code></pre>
+<blockquote>
+<p>下面的 apt/easy_install 步骤为旧 Debian / Python 2 时代记录：easy_install 已废弃，改用 pip；MySQL-python 只支持 Python 2，Python 3 可用 PyMySQL 或 mysqlclient；<code>libmysqlclient15-dev</code> 为旧包名，现行 Debian/Ubuntu 对应 <code>default-libmysqlclient-dev</code>。</p>
+</blockquote>
 <h3 id="1安装mysql">1、安装mysql</h3>
 <pre><code class="lang-bash">apt-get install mysql-server
 apt-get install mysql-client
@@ -3089,46 +3095,47 @@ apt-get install libmysqlclient15-dev
 python ez_setup.py
 </code></pre>
 <h3 id="4mysql-python">4、MySQL-python</h3>
-<pre><code>easy_install MySQL-Python
+<pre><code class="lang-bash">easy_install MySQL-Python
 </code></pre>
 <h3 id="5sqlalchemy">5、SQLAlchemy</h3>
-<pre><code>easy_install SQLAlchemy
+<pre><code class="lang-bash">easy_install SQLAlchemy
 </code></pre>
 <h3 id="6导包测试">6、导包测试</h3>
-<pre><code class="lang-python">vim test.<span class="hljs-property">py</span>
-
-<span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
+<pre><code class="lang-bash">vim test.py
+</code></pre>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
 <span class="hljs-keyword">from</span> sqlalchemy.orm <span class="hljs-keyword">import</span> sessionmaker
 </code></pre>
+<h2 id="二连接与建表">二、连接与建表</h2>
 <blockquote>
 <p>DB_CONNECT_STRING 连接数据库的路径，mysql+mysqldb 指定使用MySQL-Python来连接，“ooxx”是使用的数据库名（可省略），“charset”指定了连接时使用的字符集（可省略）。</p>
 </blockquote>
-<pre><code>DB_CONNECT_STRING = 'mysql+mysqldb://root:123@localhost/ooxx?charset=utf8'
+<pre><code class="lang-python">DB_CONNECT_STRING = <span class="hljs-string">'mysql+mysqldb://root:&lt;password&gt;@localhost/ooxx?charset=utf8'</span>
 </code></pre>
 <blockquote>
 <p>create_engine() 会返回一个数据库引擎，echo 参数为 True 时，会显示每条执行的 SQL 语句，生产环境下可关闭。</p>
 </blockquote>
-<pre><code>engine = create_engine(DB_CONNECT_STRING, echo=True)
+<pre><code class="lang-python">engine = create_engine(DB_CONNECT_STRING, echo=<span class="hljs-literal">True</span>)
 </code></pre>
 <blockquote>
 <p>sessionmaker() 会生成一个数据库会话类。这个类的实例可以当成一个数据库连接，它同时还记录了一些查询的数据，并决定什么时候执行 SQL 语句。由于 SQLAlchemy 自己维护了一个数据库连接池（默认 5 个连接），因此初始化一个会话的开销并不大。对 Tornado 而言，可以在 BaseHandler 的 initialize() 里初始化：</p>
 </blockquote>
-<pre><code>DB_Session = sessionmaker(bind=engine)
+<pre><code class="lang-python">DB_Session = sessionmaker(bind=engine)
 session = DB_Session()
 </code></pre>
-<p>代码如下:</p>
-<pre><code>session.execute('create database abc')
-print session.execute('show databases').fetchall()
-session.execute('use abc')
-建 user 表的过程略
+<p>历史示例（Python 2 / SQLAlchemy 1.x；1.4/2.0 中原始 SQL 需写成 <code>session.execute(text('...'))</code>）：</p>
+<pre><code class="lang-python">session.<span class="hljs-title function_ invoke__">execute</span>(<span class="hljs-string">'create database abc'</span>)
+<span class="hljs-built_in">print</span> session.<span class="hljs-title function_ invoke__">execute</span>(<span class="hljs-string">'show databases'</span>).<span class="hljs-title function_ invoke__">fetchall</span>()
+session.<span class="hljs-title function_ invoke__">execute</span>(<span class="hljs-string">'use abc'</span>)
+<span class="hljs-comment"># 建 user 表的过程略</span>
 
-print session.execute('select * from user where id = 1').first()
-print session.execute('select * from user where id = :id', {'id': 1}).first()
+<span class="hljs-built_in">print</span> session.<span class="hljs-title function_ invoke__">execute</span>(<span class="hljs-string">'select * from user where id = 1'</span>).<span class="hljs-title function_ invoke__">first</span>()
+<span class="hljs-built_in">print</span> session.<span class="hljs-title function_ invoke__">execute</span>(<span class="hljs-string">'select * from user where id = :id'</span>, {<span class="hljs-string">'id'</span>: <span class="hljs-number">1</span>}).<span class="hljs-title function_ invoke__">first</span>()
 </code></pre>
-<h3 id="定义一个表">定义一个表：</h3>
+<h3 id="1定义一个表">1、定义一个表</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> Column
 <span class="hljs-keyword">from</span> sqlalchemy.types <span class="hljs-keyword">import</span> CHAR, Integer, String
-<span class="hljs-keyword">from</span> sqlalchemy.ext.declarative <span class="hljs-keyword">import</span> declarative_base
+<span class="hljs-keyword">from</span> sqlalchemy.ext.declarative <span class="hljs-keyword">import</span> declarative_base  <span class="hljs-comment"># 1.4 起推荐 from sqlalchemy.orm import declarative_base</span>
 
 BaseModel = declarative_base()
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">init_db</span>():
@@ -3147,9 +3154,9 @@ init_db()
 <span class="hljs-keyword">from</span> sqlalchemy.orm <span class="hljs-keyword">import</span> sessionmaker
 <span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine
 
-<span class="hljs-comment"># DB_CONNECT_STRING = 'mysql_mysqldb://root:0127@localhost/ooxx?charset=utf8'</span>
+<span class="hljs-comment"># DB_CONNECT_STRING = 'mysql+mysqldb://root:&lt;password&gt;@localhost/ooxx?charset=utf8'</span>
 
-DB_CONNECT_STRING = <span class="hljs-string">'mysql+mysqldb://root:0127@172.18.50.7/test'</span>
+DB_CONNECT_STRING = <span class="hljs-string">'mysql+mysqldb://root:&lt;password&gt;@&lt;db-host&gt;/test'</span>
 engine = create_engine(DB_CONNECT_STRING,echo=<span class="hljs-literal">True</span>)
 DB_Session = sessionmaker(bind=engine)
 session = DB_Session()
@@ -3159,44 +3166,45 @@ Base = declarative_base()
 <span class="hljs-comment"># BaseModel.metadata.create_all(engine) 会找到 BaseModel 的所有子类，并在数据库中建立这些表</span>
 
 <span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span>(<span class="hljs-title class_ inherited__">Base</span>):
-
-<span class="hljs-comment"># __tablename__ 属性就是数据库中该表的名称</span>
-
+  <span class="hljs-comment"># __tablename__ 属性就是数据库中该表的名称</span>
   __tablename__ = <span class="hljs-string">'user'</span>
   <span class="hljs-built_in">id</span> = Column(Integer,primary_key=<span class="hljs-literal">True</span>)
   name = Column(String)
   fullname = Column(String(<span class="hljs-number">30</span>))
   password = Column(String(<span class="hljs-number">30</span>))
 
-<span class="hljs-comment"># name = Column(CHAR(30)) </span>
+<span class="hljs-comment"># name = Column(CHAR(30))</span>
 
-ed_user = User(name=<span class="hljs-string">'ll'</span>,fullname=<span class="hljs-string">'lil'</span>,password=<span class="hljs-string">'0829'</span>)
+ed_user = User(name=<span class="hljs-string">'ll'</span>,fullname=<span class="hljs-string">'lil'</span>,password=<span class="hljs-string">'&lt;password&gt;'</span>)
 
 session.<span class="hljs-title function_ invoke__">add</span>(ed_user)
 session.<span class="hljs-title function_ invoke__">commit</span>()
 
 query = session.<span class="hljs-title function_ invoke__">query</span>(User)
 </code></pre>
-<h3 id="显示sql-语句">显示SQL 语句</h3>
-<pre><code>print(query)
+<h2 id="三查询与增删改">三、查询与增删改</h2>
+<h3 id="1显示sql-语句">1、显示SQL 语句</h3>
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(query)            <span class="hljs-comment"># 查询对象</span>
+<span class="hljs-built_in">print</span>(query.<span class="hljs-property">statement</span>)  <span class="hljs-comment"># 对应的 SQL 语句</span>
 </code></pre>
-<h3 id="显示sql-语句-1">显示SQL 语句</h3>
-<pre><code>print(query.statement)
+<h3 id="2遍历时查询">2、遍历时查询</h3>
+<pre><code class="lang-python"><span class="hljs-keyword">for</span> user <span class="hljs-keyword">in</span> query:
+    <span class="hljs-built_in">print</span>(user.<span class="hljs-property">name</span>)
 </code></pre>
-<h3 id="遍历时查询">遍历时查询</h3>
-<pre><code>for user in query:
-  print(user.name)
-</code></pre>
-<h3 id="返回的是一个类似列表的对象">返回的是一个类似列表的对象</h3>
-<pre><code>print(query.all())
+<h3 id="3返回的是一个类似列表的对象">3、返回的是一个类似列表的对象</h3>
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(query.<span class="hljs-title function_ invoke__">all</span>())
 
-print(query.first().name) # 记录不存在时，first() 会返回 None
+<span class="hljs-built_in">print</span>(query.<span class="hljs-title function_ invoke__">first</span>().<span class="hljs-property">name</span>) <span class="hljs-comment"># 记录不存在时，first() 会返回 None</span>
 </code></pre>
-<pre><code class="lang-python"><span class="hljs-comment"># print(query.one().name) # 不存在，或有多行记录时会抛出异常</span>
+<h3 id="4常用查询操作历史写法">4、常用查询操作（历史写法）</h3>
+<p>以下为 Python 2 / SQLAlchemy 1.x 写法。字符串条件（如 <code>filter('id = 2')</code>）、<code>query.get()</code>、<code>session.query('id')</code> 在 2.0 已移除，分别改用列表达式、<code>session.get(User, 2)</code>、<code>select(User.id)</code>。</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> or_, not_, func
+
+<span class="hljs-comment"># print(query.one().name) # 不存在，或有多行记录时会抛出异常</span>
 
 <span class="hljs-built_in">print</span> query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">id</span> == <span class="hljs-number">2</span>).<span class="hljs-title function_ invoke__">first</span>().<span class="hljs-property">name</span>
 <span class="hljs-built_in">print</span> query.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-number">2</span>).<span class="hljs-property">name</span> <span class="hljs-comment"># 以主键获取，等效于上句</span>
-<span class="hljs-built_in">print</span> query.<span class="hljs-title function_ invoke__">filter</span>(<span class="hljs-string">'id = 2'</span>).<span class="hljs-title function_ invoke__">first</span>().<span class="hljs-property">name</span> <span class="hljs-comment"># 支持字符串</span>
+<span class="hljs-built_in">print</span> query.<span class="hljs-title function_ invoke__">filter</span>(<span class="hljs-string">'id = 2'</span>).<span class="hljs-title function_ invoke__">first</span>().<span class="hljs-property">name</span> <span class="hljs-comment"># 支持字符串（2.0 已移除）</span>
 query2 = session.<span class="hljs-title function_ invoke__">query</span>(User.<span class="hljs-property">name</span>)
 <span class="hljs-built_in">print</span> query2.<span class="hljs-title function_ invoke__">all</span>() <span class="hljs-comment"># 每行是个元组</span>
 <span class="hljs-built_in">print</span> query2.<span class="hljs-title function_ invoke__">limit</span>(<span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">all</span>() <span class="hljs-comment"># 最多返回 1 条记录</span>
@@ -3243,35 +3251,53 @@ session.<span class="hljs-title function_ invoke__">rollback</span>()
 query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">id</span> == <span class="hljs-number">1</span>).<span class="hljs-title function_ invoke__">delete</span>()
 session.<span class="hljs-title function_ invoke__">commit</span>()
 <span class="hljs-built_in">print</span> query.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-number">1</span>)
-
-通过Session的query()方法创建一个查询对象。这个函数的参数数量是可变的，参数可以是任何类或者是类的描述的集合。下面是一个迭代输出User类的例子：
-
-<span class="hljs-keyword">for</span> instance <span class="hljs-keyword">in</span> session.<span class="hljs-title function_ invoke__">query</span>(User).<span class="hljs-title function_ invoke__">order_by</span>(User.<span class="hljs-property">id</span>):
-  <span class="hljs-built_in">print</span> instance.<span class="hljs-property">name</span>,instance.<span class="hljs-property">fullname</span>
-
-Query也支持ORM描述作为参数。任何时候，多个类的实体或者是基于列的实体表达都可以作为query()函数的参数，返回类型是元组：
-
-<span class="hljs-keyword">for</span> name, fullname <span class="hljs-keyword">in</span> session.<span class="hljs-title function_ invoke__">query</span>(User.<span class="hljs-property">name</span>,User.<span class="hljs-property">fullname</span>): 
-  <span class="hljs-built_in">print</span> name, fullname
-
-使用关键字变量过滤查询结果，<span class="hljs-built_in">filter</span> 和 filter_by都适用。【<span class="hljs-number">2</span>】使用很简单，下面列出几个常用的操作：
-
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-string">'ed'</span>) <span class="hljs-comment">#equals</span>
+</code></pre>
+<h3 id="5query-的参数与迭代">5、query() 的参数与迭代</h3>
+<p>通过Session的query()方法创建一个查询对象。这个函数的参数数量是可变的，参数可以是任何类或者是类的描述的集合。下面是一个迭代输出User类的例子：</p>
+<pre><code class="lang-python"><span class="hljs-keyword">for</span> instance <span class="hljs-keyword">in</span> session.<span class="hljs-title function_ invoke__">query</span>(User).<span class="hljs-title function_ invoke__">order_by</span>(User.<span class="hljs-property">id</span>):
+    <span class="hljs-built_in">print</span>(instance.<span class="hljs-property">name</span>, instance.<span class="hljs-property">fullname</span>)
+</code></pre>
+<p>Query也支持ORM描述作为参数。任何时候，多个类的实体或者是基于列的实体表达都可以作为query()函数的参数，返回类型是元组：</p>
+<pre><code class="lang-python"><span class="hljs-keyword">for</span> name, fullname <span class="hljs-keyword">in</span> session.<span class="hljs-title function_ invoke__">query</span>(User.<span class="hljs-property">name</span>, User.<span class="hljs-property">fullname</span>):
+    <span class="hljs-built_in">print</span>(name, fullname)
+</code></pre>
+<h3 id="6常用过滤操作">6、常用过滤操作</h3>
+<p>使用关键字变量过滤查询结果，filter 和 filter_by都适用。使用很简单，下面列出几个常用的操作：</p>
+<pre><code class="lang-python">query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-string">'ed'</span>) <span class="hljs-comment">#equals</span>
 query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> != <span class="hljs-string">'ed'</span>) <span class="hljs-comment">#not equals</span>
 query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">like</span>(<span class="hljs-string">'%ed%'</span>)) <span class="hljs-comment">#LIKE</span>
-uery.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>([<span class="hljs-string">'ed'</span>,<span class="hljs-string">'wendy'</span>, <span class="hljs-string">'jack'</span>])) <span class="hljs-comment">#IN</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>(session.<span class="hljs-title function_ invoke__">query</span>(User.<span class="hljs-property">name</span>).<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">like</span>(<span class="hljs-string">'%ed%'</span>))<span class="hljs-comment">#IN</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(~User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>([<span class="hljs-string">'ed'</span>,<span class="hljs-string">'wendy'</span>, <span class="hljs-string">'jack'</span>]))<span class="hljs-comment">#not IN</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-literal">None</span>)<span class="hljs-comment">#is None</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> != <span class="hljs-literal">None</span>)<span class="hljs-comment">#not None</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>([<span class="hljs-string">'ed'</span>,<span class="hljs-string">'wendy'</span>, <span class="hljs-string">'jack'</span>])) <span class="hljs-comment">#IN</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>(session.<span class="hljs-title function_ invoke__">query</span>(User.<span class="hljs-property">name</span>).<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">like</span>(<span class="hljs-string">'%ed%'</span>)))) <span class="hljs-comment">#IN（子查询，原例漏了右括号）</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(~User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">in_</span>([<span class="hljs-string">'ed'</span>,<span class="hljs-string">'wendy'</span>, <span class="hljs-string">'jack'</span>])) <span class="hljs-comment">#not IN</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-literal">None</span>) <span class="hljs-comment">#is None</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> != <span class="hljs-literal">None</span>) <span class="hljs-comment">#not None</span>
 <span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> and_
 query.<span class="hljs-title function_ invoke__">filter</span>(and_(User.<span class="hljs-property">name</span> ==<span class="hljs-string">'ed'</span>,User.<span class="hljs-property">fullname</span> ==<span class="hljs-string">'Ed Jones'</span>)) <span class="hljs-comment"># and</span>
 query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-string">'ed'</span>,User.<span class="hljs-property">fullname</span> ==<span class="hljs-string">'Ed Jones'</span>) <span class="hljs-comment"># and</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-string">'ed'</span>).<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">fullname</span> == <span class="hljs-string">'Ed Jones'</span>)<span class="hljs-comment"># and</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span> == <span class="hljs-string">'ed'</span>).<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">fullname</span> == <span class="hljs-string">'Ed Jones'</span>) <span class="hljs-comment"># and</span>
 <span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> or_
 query.<span class="hljs-title function_ invoke__">filter</span>(or_(User.<span class="hljs-property">name</span> ==<span class="hljs-string">'ed'</span>, User.<span class="hljs-property">name</span> ==<span class="hljs-string">'wendy'</span>)) <span class="hljs-comment">#or</span>
-query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">match</span>(<span class="hljs-string">'wendy'</span>)) <span class="hljs-comment">#match</span>
+query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class="hljs-property">name</span>.<span class="hljs-title function_ invoke__">match</span>(<span class="hljs-string">'wendy'</span>)) <span class="hljs-comment">#match（全文匹配，取决于数据库支持）</span>
 </code></pre>
+<h2 id="四现代写法对照sqlalchemy-2x--python-3">四、现代写法对照（SQLAlchemy 2.x / Python 3）</h2>
+<pre><code class="lang-bash">pip install SQLAlchemy PyMySQL
+</code></pre>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> sqlalchemy <span class="hljs-keyword">import</span> create_engine, text
+<span class="hljs-keyword">from</span> sqlalchemy.orm <span class="hljs-keyword">import</span> declarative_base, sessionmaker
+
+engine = create_engine(
+    <span class="hljs-string">"mysql+pymysql://root:&lt;password&gt;@localhost/ooxx?charset=utf8mb4"</span>, echo=<span class="hljs-literal">True</span>
+)
+DB_Session = sessionmaker(bind=engine)
+session = DB_Session()
+
+<span class="hljs-keyword">with</span> engine.<span class="hljs-title function_ invoke__">connect</span>() <span class="hljs-keyword">as</span> conn:
+    <span class="hljs-built_in">print</span>(conn.<span class="hljs-title function_ invoke__">execute</span>(text(<span class="hljs-string">"SELECT 1"</span>)).<span class="hljs-title function_ invoke__">scalar</span>())
+
+Base = declarative_base()
+<span class="hljs-comment"># 按主键取行：session.get(User, 2)（替代 query.get(2)）</span>
+</code></pre>
+<p><a href="https://docs.sqlalchemy.org/" target="_blank">SQLAlchemy 官方文档</a></p>
 
                                 
                                 </section>
@@ -3298,7 +3324,7 @@ query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"next":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"path":"notes/python/python_obfuscated_code.md","ref":"notes/python/python_obfuscated_code.md","articles":[]},"previous":{"title":"Jinja2 模板渲染","level":"1.20.12","depth":2,"path":"notes/python/jinja2.md","ref":"notes/python/jinja2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/sqlalchemy.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"next":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"path":"notes/python/python_obfuscated_code.md","ref":"notes/python/python_obfuscated_code.md","articles":[]},"previous":{"title":"Jinja2 模板渲染","level":"1.20.12","depth":2,"path":"notes/python/jinja2.md","ref":"notes/python/jinja2.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/sqlalchemy.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3321,8 +3347,8 @@ query.<span class="hljs-title function_ invoke__">filter</span>(User.<span class
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

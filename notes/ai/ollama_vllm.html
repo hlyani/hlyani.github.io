@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,14 +3079,14 @@
 <li>资源占用 ： Ollama在单机环境下资源占用更低，启动更快；vLLM需要更多初始配置但能更好地利用多卡资源。</li>
 <li>延迟 ： Ollama在实时响应场景中延迟更低，而vLLM通过批处理优化可平衡延迟与吞吐。</li>
 </ol>
-<h2 id="ollama">Ollama</h2>
+<h2 id="一ollama">一、Ollama</h2>
 <h3 id="一部署">一、部署</h3>
 <p><a href="https://ollama.com" target="_blank">https://ollama.com</a></p>
 <h4 id="1部署">1.部署</h4>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-fsSL</span> https://ollama.com/install.sh | sh
 </code></pre>
 <h4 id="2基本命令">2.基本命令</h4>
-<pre><code>Usage:
+<pre><code class="lang-text">Usage:
   ollama [flags]
   ollama [command]
 
@@ -3098,26 +3098,26 @@ Available Commands:
   stop        停止正在运行的模型
   pull        从注册表拉取一个模型
   push        将一个模型推送到注册表
-  list        列出所有可用的模型
+  list        列出本地已安装的模型
   ps          列出当前正在运行的模型
   cp          复制一个模型
   rm          删除一个模型
   help        获取关于任何命令的帮助信息
 
 Flags:
-  -h, --help      helpfor ollama
+  -h, --help      help for ollama
   -v, --version   Show version information
 </code></pre>
 <h4 id="3拉取模型">3.拉取模型</h4>
 <p><a href="https://ollama.com/library/deepseek-r1:7b" target="_blank">https://ollama.com/library/deepseek-r1:7b</a></p>
-<pre><code>ollama pull deepseek-r1:7b
+<pre><code class="lang-bash">ollama pull deepseek-r1:7b
 </code></pre>
 <h4 id="4启动模型">4.启动模型</h4>
-<pre><code>ENV OLLAMA_HOST=0.0.0.0:11434 ollama serve
+<pre><code class="lang-bash">OLLAMA_HOST=0.0.0.0:11434 ollama serve
 </code></pre>
-<pre><code>ollama run deepseek-r1:7b
+<pre><code class="lang-bash">ollama run deepseek-r1:7b
 </code></pre>
-<h2 id="vllm">vLLM</h2>
+<h2 id="二vllm">二、vLLM</h2>
 <h3 id="一部署-1">一、部署</h3>
 <p><a href="https://docs.vllm.ai" target="_blank">https://docs.vllm.ai</a></p>
 <h4 id="1安装uv">1.安装uv</h4>
@@ -3126,39 +3126,40 @@ Flags:
 </code></pre>
 <h4 id="2安装vllm">2.安装vLLM</h4>
 <p><a href="https://docs.vllm.ai/en/latest/getting_started/installation.html" target="_blank">https://docs.vllm.ai/en/latest/getting_started/installation.html</a></p>
-<pre><code>uv venv vllm --python 3.12 --seed
-source vllm/bin/activate
+<pre><code class="lang-bash">uv venv vllm <span class="hljs-attr">--python</span> 3.12 <span class="hljs-attr">--seed</span>
+<span class="hljs-built_in">source</span> vllm/bin/activate
 uv pip install vllm
 </code></pre>
 <h4 id="3启动">3.启动</h4>
 <p><a href="https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B?local-app=vllm" target="_blank">https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B?local-app=vllm</a></p>
-<pre><code>env OPENAI_API_KEY=123456  vllm serve "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+<p>服务端鉴权使用 <code>--api-key</code> 或环境变量 <code>VLLM_API_KEY</code>（<code>OPENAI_API_KEY</code> 是客户端侧变量，不会开启服务端鉴权）：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">env</span> VLLM_API_KEY=123456 vllm serve <span class="hljs-string">"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"</span>
 </code></pre>
 <h4 id="4访问">4.访问</h4>
-<p><a href="http://0.0.0.0:8000/docs" target="_blank">http://0.0.0.0:8000/docs</a></p>
-<h2 id="客户端工具">客户端工具</h2>
+<p>本机访问 <code>http://localhost:8000/docs</code>；远程访问把 localhost 换成服务器 IP（0.0.0.0 是监听地址，不能作为客户端访问地址）。</p>
+<h2 id="三客户端工具">三、客户端工具</h2>
 <ul>
 <li><strong>CherryStudio</strong> (<a href="https://docs.cherry-ai.com/cherrystudio/download" target="_blank">https://docs.cherry-ai.com/cherrystudio/download</a>)</li>
 <li><strong>open-webui</strong> (<a href="https://github.com/open-webui/open-webui" target="_blank">https://github.com/open-webui/open-webui</a>)</li>
 </ul>
 <h3 id="一open-webui">一、open-webui</h3>
-<pre><code>version: '3'
+<pre><code class="lang-yaml"><span class="hljs-attr">version:</span> <span class="hljs-string">'3'</span>
 
-services:
-  open-webui:
-    image: ghcr.io/open-webui/open-webui:main # 镜像略大，下载情况根据你网速
-    ports:
-      - "3000:8080"
-    environment:
-      - OPENAI_API_KEY=123456  # api key
-      - OPENAI_API_BASE_URL=http://你服务器地址:8000/v1/  # vllm服务地址
-    volumes:
-      - ./data:/app/backend/data  # 挂载数据卷（根据项目需求调整路径）
-    restart: always
+<span class="hljs-attr">services:</span>
+  <span class="hljs-attr">open-webui:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">ghcr.io/open-webui/open-webui:main</span> <span class="hljs-comment"># 镜像略大，下载情况根据你网速</span>
+    <span class="hljs-attr">ports:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">"3000:8080"</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">OPENAI_API_KEY=123456</span>  <span class="hljs-comment"># api key</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">OPENAI_API_BASE_URL=http://你服务器地址:8000/v1/</span>  <span class="hljs-comment"># vllm服务地址</span>
+    <span class="hljs-attr">volumes:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">./data:/app/backend/data</span>  <span class="hljs-comment"># 挂载数据卷（根据项目需求调整路径）</span>
+    <span class="hljs-attr">restart:</span> <span class="hljs-string">always</span>
 </code></pre>
 <pre><code class="lang-bash">docker-compose up <span class="hljs-attr">-d</span>
 </code></pre>
-<p><a href="http://0.0.0.0:3000" target="_blank">http://0.0.0.0:3000</a></p>
+<p>本机访问 <code>http://localhost:3000</code>，远程访问替换为服务器 IP。</p>
 
                                 
                                 </section>
@@ -3171,7 +3172,7 @@ services:
 
             
                 
-                <a href="langgraph.html" class="navigation navigation-prev " aria-label="Previous page: LangGraph">
+                <a href="langgraph.html" class="navigation navigation-prev " aria-label="Previous page: LangGraph 开发环境">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3185,7 +3186,7 @@ services:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ollama 与 vLLM 模型服务","level":"1.8.6","depth":2,"next":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"path":"notes/ai/ML.md","ref":"notes/ai/ML.md","articles":[]},"previous":{"title":"LangGraph","level":"1.8.5","depth":2,"path":"notes/ai/langgraph.md","ref":"notes/ai/langgraph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/ollama_vllm.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Ollama 与 vLLM 模型服务","level":"1.8.6","depth":2,"next":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"path":"notes/ai/ML.md","ref":"notes/ai/ML.md","articles":[]},"previous":{"title":"LangGraph 开发环境","level":"1.8.5","depth":2,"path":"notes/ai/langgraph.md","ref":"notes/ai/langgraph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/ollama_vllm.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3208,8 +3209,8 @@ services:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

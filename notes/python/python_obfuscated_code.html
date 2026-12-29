@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,42 +3073,48 @@
                                 
                                 <h1 id="python-代码混淆">Python 代码混淆</h1>
 <p>混淆、打包和编译会改变程序的分发形式，无法保护硬编码的密钥。需要认证时从受控配置读取凭据，交付前检查产物中是否包含本机配置或调试数据。</p>
-<h2 id="1字符串加密">1、字符串加密</h2>
+<h2 id="1字符串编码base64">1、字符串编码（base64）</h2>
+<p>base64 只是可逆编码，不是加密，拿到字符串即可还原，只能算最弱的混淆。</p>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> base64
 
-<span class="hljs-comment"># 加密</span>
-a=base64.<span class="hljs-title function_ invoke__">b64encode</span>(<span class="hljs-string">b'cat /sys/class/dmi/id/product_uuid'</span>）
+<span class="hljs-comment"># 编码</span>
+a = base64.<span class="hljs-title function_ invoke__">b64encode</span>(<span class="hljs-string">b'cat /sys/class/dmi/id/product_uuid'</span>)
 
-<span class="hljs-comment">#解密</span>
-b=<span class="hljs-built_in">bytes</span>.<span class="hljs-title function_ invoke__">decode</span>(base64.<span class="hljs-title function_ invoke__">b64decode</span>(<span class="hljs-string">'Y2F0IC9zeXMvY2xhc3MvZG1pL2lkL3Byb2R1Y3RfdXVpZA=='</span>))
+<span class="hljs-comment"># 解码</span>
+b = <span class="hljs-built_in">bytes</span>.<span class="hljs-title function_ invoke__">decode</span>(base64.<span class="hljs-title function_ invoke__">b64decode</span>(<span class="hljs-string">'Y2F0IC9zeXMvY2xhc3MvZG1pL2lkL3Byb2R1Y3RfdXVpZA=='</span>))
 </code></pre>
 <h2 id="2在线方法变量混淆">2、在线方法，变量混淆</h2>
-<p><a href="http://pyob.oxyry.com/" target="_blank">http://pyob.oxyry.com/</a></p>
+<p><a href="http://pyob.oxyry.com/" target="_blank">http://pyob.oxyry.com/</a>（在线变量名混淆服务，可用性随时间变化）</p>
 <h2 id="3nuitka">3、nuitka</h2>
-<pre><code>pip install nuitka
-nuitka3 --module register.py
+<pre><code class="lang-bash">pip install nuitka
+nuitka3 <span class="hljs-attr">--module</span> register.py
+<span class="hljs-comment"># 通用写法（nuitka3 是部分发行版的命令名）：</span>
+python <span class="hljs-attr">-m</span> nuitka <span class="hljs-attr">--module</span> register.py
 </code></pre>
-<h2 id="4-cython">4、 Cython</h2>
-<pre><code class="lang-python">pip install Cython
-
-cat setup.<span class="hljs-property">py</span> 
-
-<span class="hljs-keyword">from</span> distutils.core <span class="hljs-keyword">import</span> setup
+<h2 id="4cython">4、Cython</h2>
+<pre><code class="lang-bash">pip install Cython
+python setup.py build_ext <span class="hljs-attr">--inplace</span>
+</code></pre>
+<p>setup.py 内容：</p>
+<pre><code class="lang-python"><span class="hljs-keyword">from</span> setuptools <span class="hljs-keyword">import</span> setup
 <span class="hljs-keyword">from</span> Cython.Build <span class="hljs-keyword">import</span> cythonize
 
 setup(
-   ext_modules=cythonize(<span class="hljs-string">"hello.py"</span>)
+    ext_modules=cythonize(<span class="hljs-string">"hello.py"</span>)
 )
-
-python setup.<span class="hljs-property">py</span> build_ext --inplace
 </code></pre>
+<blockquote>
+<p>原例使用 <code>from distutils.core import setup</code>；distutils 在 Python 3.12 已移除，改用 setuptools。</p>
+</blockquote>
 <h2 id="5变量混淆">5、变量混淆</h2>
-<pre><code>pip install pyminifier
-pyminifier -O register.py
+<pre><code class="lang-bash">pip install pyminifier
+pyminifier <span class="hljs-attr">-O</span> register.py
 </code></pre>
+<p><code>-O</code>（<code>--obfuscate</code>）混淆函数、变量和类名。pyminifier 更新缓慢，使用前先确认与当前 Python 版本兼容。</p>
 <h2 id="6python编译">6、python编译</h2>
 <pre><code class="lang-bash">python <span class="hljs-attr">-m</span> compileall controllers.py
 </code></pre>
+<p>compileall 只生成 <code>.pyc</code> 字节码，可被反编译还原，不构成保护。</p>
 
                                 
                                 </section>
@@ -3135,7 +3141,7 @@ pyminifier -O register.py
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"next":{"title":"PyQt5 界面开发与打包","level":"1.20.15","depth":2,"path":"notes/other/pyqt5.md","ref":"notes/other/pyqt5.md","articles":[]},"previous":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_obfuscated_code.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 代码混淆","level":"1.20.14","depth":2,"next":{"title":"PyQt5 界面开发与打包","level":"1.20.15","depth":2,"path":"notes/other/pyqt5.md","ref":"notes/other/pyqt5.md","articles":[]},"previous":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python_obfuscated_code.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3158,8 +3164,8 @@ pyminifier -O register.py
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

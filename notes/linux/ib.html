@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3081,14 +3081,14 @@
 <h2 id="三测试">三、测试</h2>
 <h3 id="1查看状态">1、查看状态</h3>
 <h4 id="确认-ib--网卡硬件设备是否正常识别">确认 IB  网卡硬件设备是否正常识别</h4>
-<pre><code>ip a|grep ib
+<pre><code class="lang-text">ip a|grep ib
 
 6: ib0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 2044 qdisc mq state UP group default qlen 256
     link/infiniband 00:00:10:29:fe:80:00:00:00:00:00:00:04:3f:72:03:00:da:21:30 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
-    inet 192.168.1.11/8 brd 11.255.255.255 scope global ib0
+    inet 192.168.1.11/24 brd 192.168.1.255 scope global ib0
 </code></pre>
 <h4 id="查看-ib-网卡状态">查看 IB 网卡状态</h4>
-<pre><code>ibstat
+<pre><code class="lang-text">ibstat
 
 CA 'mlx5_0'
     CA type: MT4119
@@ -3130,14 +3130,14 @@ CA 'mlx5_0'
 </ul>
 </blockquote>
 <h4 id="查看所有-infiniband-设备">查看所有 InfiniBand 设备</h4>
-<pre><code>ibv_devices
+<pre><code class="lang-text">ibv_devices
 
     device                 node GUID
     ------              ----------------
     mlx5_0              043f720300da2130
 </code></pre>
 <h4 id="详细检查设备信息">详细检查设备信息</h4>
-<pre><code>ibv_devinfo
+<pre><code class="lang-text">ibv_devinfo
 
 hca_id:    mlx5_0
     transport:            InfiniBand (0)
@@ -3159,12 +3159,12 @@ hca_id:    mlx5_0
             link_layer:        InfiniBand
 </code></pre>
 <h4 id="查看-pci-设备">查看 PCI 设备</h4>
-<pre><code>lspci | grep -i mellanox
+<pre><code class="lang-text">lspci | grep -i mellanox
 
 61:00.0 Infiniband controller: Mellanox Technologies MT27800 Family [ConnectX-5]
 </code></pre>
 <h4 id="检测内核驱动">检测内核驱动</h4>
-<pre><code>lsmod | grep mlx
+<pre><code class="lang-text">lsmod | grep mlx
 
 mlx5_ib               375821  0 
 ib_uverbs             132749  2 mlx5_ib,rdma_ucm
@@ -3180,19 +3180,19 @@ ptp                    19231  3 igb,i40e,mlx5_core
 <blockquote>
 <p>iperf3 可以用于测试 InfiniBand 组网的性能和带宽。为此，需要在 InfiniBand 网络中确认 InfiniBand 适配器已启用 <code>IPoIB</code> 功能。<code>IPoIB</code>是一种在<code>InfiniBand</code>网络上传输<code>IP数据</code>的方法，它允许使用标准的<code>TCP/IP</code>协议栈和网络应用程序。</p>
 </blockquote>
-<h4 id="1-在启用ipoib之前确保已正确配置infiniband适配器和子网管理器sm">1 在启用<code>IPoIB</code>之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。</h4>
-<pre><code>lsmod | grep ib_ipoib
+<h4 id="1在启用ipoib之前确保已正确配置infiniband适配器和子网管理器sm">1、在启用<code>IPoIB</code>之前，确保已正确配置InfiniBand适配器和子网管理器(SM)。</h4>
+<pre><code class="lang-bash">lsmod | grep ib_ipoib
 modprobe  ib_ipoib
 </code></pre>
-<h4 id="2-给ib卡配置ip">2 给IB卡配置IP</h4>
-<pre><code class="lang-bash">ip a add 192.168.1.11/8 dev ib0
+<h4 id="2给ib卡配置ip">2、给IB卡配置IP</h4>
+<pre><code class="lang-bash">ip a add 192.168.1.11/24 dev ib0
 ip l <span class="hljs-built_in">set</span> ib0 up
 </code></pre>
-<pre><code> ping 192.168.1.11
- ping 192.168.1.11 -I ib0
+<pre><code class="lang-bash"> ping 192.168.1.11
+ ping 192.168.1.11 <span class="hljs-attr">-I</span> ib0
 </code></pre>
-<h4 id="3-使用-iperf3-测试">3 使用 iperf3 测试</h4>
-<pre><code>iperf3 -s
+<h4 id="3使用-iperf3-测试">3、使用 iperf3 测试</h4>
+<pre><code class="lang-text">iperf3 -s
 
 ------------------------------------------------------------
 Server listening on TCP port 5001
@@ -3203,9 +3203,9 @@ TCP window size: 85.3 KByte (default)
 [  4]  0.0-10.0 sec  14.7 GBytes  12.6 Gbits/sec
 </code></pre>
 <blockquote>
-<p>5201</p>
+<p>注意：上面记录的是 iperf2 格式输出（端口 5001）；iperf3 默认端口为 5201，输出含 sender/receiver 汇总行。</p>
 </blockquote>
-<pre><code>iperf3 -c 192.168.1.11
+<pre><code class="lang-text">iperf3 -c 192.168.1.11
 
 ------------------------------------------------------------
 Client connecting to 192.168.1.11, TCP port 5001
@@ -3233,7 +3233,7 @@ TCP window size:  408 KByte (default)
 </code></pre>
 <pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> test.com:5000/k8s/perftest .
 </code></pre>
-<pre><code>cat &lt;&lt;EOF |kubectl apply -f -  
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF |kubectl apply -f -  
 apiVersion: v1
 kind: Pod
 metadata:
@@ -3325,10 +3325,10 @@ spec:
       capabilities:
         add:
         - IPC_LOCK
-EOF
+EOF</span>
 </code></pre>
 <h4 id="带宽测试-ib_send_bw--在server端执行">带宽测试 <code>ib_send_bw</code>  ,在server端执行</h4>
-<pre><code>ib_send_bw -a -c UD -d mlx5_0 -i 1
+<pre><code class="lang-text">ib_send_bw -a -c UD -d mlx5_0 -i 1
 
 ************************************
 * Waiting for client to connect... *
@@ -3370,14 +3370,14 @@ EOF
 </code></pre>
 <blockquote>
 <ul>
-<li><code>-a</code>：这个选项通常用于自动选择最佳的包大小来进行测试。</li>
+<li><code>-a</code>：遍历所有消息大小（2 字节到 2^23）逐一测试。</li>
 <li><code>-c UD</code>：指定使用 Unreliable Datagram (UD) 传输类型进行测试。UD 是一种无连接、不可靠的数据报服务，它适用于那些不需要保证数据可靠传输的场景，例如一些高性能计算或大数据处理任务。</li>
 <li><code>-d mlx5_0</code>：指定使用 mlx5_0这个 InfiniBand 设备来进行测试。mlx5_0是 InfiniBand 设备的名称，通常与特定的硬件适配器相关联。</li>
-<li><code>-i </code>1：这个选项指定了迭代次数，即测试会运行 1 次。</li>
+<li><code>-i 1</code>：指定使用设备的 1 号端口（迭代次数用 <code>-n</code>，默认 1000）。</li>
 </ul>
 </blockquote>
 <h4 id="在client端执行">在client端执行</h4>
-<pre><code>ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
+<pre><code class="lang-text">ib_send_bw -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
  Changing to this MTU
@@ -3416,7 +3416,7 @@ EOF
 </code></pre>
 <h3 id="4延时测试">4、延时测试</h3>
 <h4 id="延时测试-ib_send_lat-在server端执行">延时测试 <code>ib_send_lat</code>, 在server端执行</h4>
-<pre><code>ib_send_lat -a -c UD -d mlx5_0 -i 1
+<pre><code class="lang-text">ib_send_lat -a -c UD -d mlx5_0 -i 1
 
 ************************************
 * Waiting for client to connect... *
@@ -3456,7 +3456,7 @@ EOF
 ---------------------------------------------------------------------------------------
 </code></pre>
 <h4 id="在client端执行-1">在client端执行</h4>
-<pre><code>ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
+<pre><code class="lang-text">ib_send_lat -a -c UD -d mlx5_0 -i 1 192.168.1.11
 
  Max msg size in UD is MTU 4096
  Changing to this MTU
@@ -3496,8 +3496,8 @@ EOF
 <blockquote>
 <p>Conflicting CPU frequency values detected: 1200.000000 != 2000.000000. CPU Frequency is not max.</p>
 </blockquote>
-<pre><code>cat /proc/cpuinfo | grep "cpu MHz"
-lscpu | grep "CPU MHz"
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /proc/cpuinfo | grep <span class="hljs-string">"cpu MHz"</span>
+lscpu | grep <span class="hljs-string">"CPU MHz"</span>
 </code></pre>
 <p>Linux 内核提供了多种调度器（governors）来动态调整 CPU 频率，基于负载和功耗进行优化。常见的 CPU governor 包括：</p>
 <ul>
@@ -3507,13 +3507,13 @@ lscpu | grep "CPU MHz"
 <li><strong>conservative</strong>：类似于 <code>ondemand</code>，但调整频率的步骤更小。</li>
 <li><strong>userspace</strong>：允许用户手动设置频率。</li>
 </ul>
-<pre><code># 查看
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看</span>
 cpupower frequency-info
-cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+<span class="hljs-built_in">cat</span> /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 </code></pre>
-<pre><code>cpupower frequency-set --governor performance
+<pre><code class="lang-bash">cpupower frequency-set <span class="hljs-attr">--governor</span> performance
 </code></pre>
-<pre><code># 检查 CPU 频率调节驱动
+<pre><code class="lang-bash"><span class="hljs-comment"># 检查 CPU 频率调节驱动</span>
 lsmod | grep acpi_cpufreq
 modprobe acpi_cpufreq
 </code></pre>
@@ -3521,21 +3521,23 @@ modprobe acpi_cpufreq
 <span class="hljs-built_in">echo</span> <span class="hljs-string">"performance"</span> | <span class="hljs-built_in">tee</span> /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
 </code></pre>
 <h3 id="6其他命令">6、其他命令</h3>
-<pre><code>ibstat
+<pre><code class="lang-bash">ibstat
 ibstatus
 ibv_devinfo
 ibv_devices
-rdma link
-mlnx_perf -i ib0 | grep rdma
-ibstat: 查询 InfiniBand 设备的基本状态
-ibstatus： 网卡信息
-ibv_devinfo：网卡设备信息（ibv_devinfo -d mlx5_0 -v）
-ibv_devices：查看本主机的 infiniband 设备
-ibnodes：查看网络中的 infiniband 设备
-show_gids：看看网卡支持的 roce 版本
-show_counters: 网卡端口统计数据，比如发送接受数据大小
-mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
+rdma <span class="hljs-built_in">link</span>
+mlnx_perf <span class="hljs-attr">-i</span> ib0 | grep rdma
 </code></pre>
+<ul>
+<li>ibstat: 查询 InfiniBand 设备的基本状态</li>
+<li>ibstatus： 网卡信息</li>
+<li>ibv_devinfo：网卡设备信息（ibv_devinfo -d mlx5_0 -v）</li>
+<li>ibv_devices：查看本主机的 infiniband 设备</li>
+<li>ibnodes：查看网络中的 infiniband 设备</li>
+<li>show_gids：看看网卡支持的 roce 版本</li>
+<li>show_counters: 网卡端口统计数据，比如发送接受数据大小</li>
+<li>mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）</li>
+</ul>
 <p><strong>perftest 工具集</strong>：</p>
 <ul>
 <li>包括 <code>ib_read_bw</code>、<code>ib_write_bw</code>、<code>ib_send_bw</code> 等，用于 RDMA 的点对点测试。</li>
@@ -3545,67 +3547,63 @@ mlxconfig: 网卡配置（mlxconfig -d mlx5_1 q 查询网卡配置信息）
 <ul>
 <li><code>-d &lt;dev_name&gt;</code>：指定 RDMA 设备（如 <code>mlx5_0</code>）。</li>
 <li><code>-i &lt;port&gt;</code>：指定设备端口号（如 1）。</li>
-<li><code>-R</code>：使用 RDMA 读写模式。</li>
-<li><code>-F</code>：强制使用 TCP 连接的 IB 地址。</li>
+<li><code>-R</code>：使用 rdma_cm 建立连接。</li>
+<li><code>-F</code>：忽略 CPU 频率检查警告（cpufreq 不在最高频时不告警）。</li>
 </ul>
 <h3 id="消息大小"><strong>消息大小</strong></h3>
 <ul>
-<li><code>-s &lt;size&gt;</code>：设置数据包大小（默认 2KB）。可以测试特定消息大小的带宽性能。</li>
-<li><code>--range &lt;min&gt;:&lt;max&gt;</code>：设置消息大小的范围，测试多种消息大小的性能。</li>
+<li><code>-s &lt;size&gt;</code>：设置消息大小（带宽测试默认 65536 字节，时延测试默认 2 字节）。</li>
+<li><code>-a</code>：遍历所有消息大小（2 到 2^23）逐一测试。</li>
 </ul>
 <h3 id="测试控制"><strong>测试控制</strong></h3>
 <ul>
-<li><code>-n &lt;iters&gt;</code>：设置发送消息的迭代次数（默认 1000）。</li>
-<li><code>-t &lt;duration&gt;</code>：设置测试时长（秒），可以让测试持续更长时间。</li>
-<li><code>-x &lt;sl&gt;</code>：设置服务等级（Service Level）。</li>
+<li><code>-n &lt;iters&gt;</code>：设置发送消息的迭代次数（write 默认 5000，其余默认 1000）。</li>
+<li><code>-D &lt;duration&gt;</code>：按测试时长（秒）运行。</li>
+<li><code>-t &lt;depth&gt;</code>：发送队列深度 tx-depth（带宽默认 128）。</li>
+<li><code>-S &lt;sl&gt;</code>：设置服务等级（Service Level）。</li>
+<li><code>-x &lt;index&gt;</code>：指定 GID index（RoCE 场景常用）。</li>
 </ul>
 <h3 id="性能优化"><strong>性能优化</strong></h3>
 <ul>
-<li><code>--cpu_util</code>：启用 CPU 使用率统计。</li>
-<li><code>--report_gbps</code>：结果以 Gbps 为单位报告。</li>
+<li><code>--cpu_util</code>：启用 CPU 使用率统计（仅 Duration 模式有效）。</li>
+<li><code>--report_gbits</code>：结果以 Gbit/sec 为单位报告（默认 MiB/sec）。</li>
 </ul>
 <h3 id="结果输出"><strong>结果输出</strong></h3>
 <ul>
-<li><code>-o &lt;file&gt;</code>：将测试结果保存到指定文件。</li>
-<li><code>--report_format &lt;format&gt;</code>：指定输出格式，例如 CSV。</li>
+<li><code>--out_json</code> / <code>--out_json_file=&lt;file&gt;</code>：将结果保存为 JSON 文件。</li>
+<li><code>--output=&lt;units&gt;</code>：设置输出内容（bandwidth、message_rate、latency）。</li>
 </ul>
 </blockquote>
+<p>参数对照 <a href="https://manpages.debian.org/testing/perftest/ib_send_bw.1.en.html" target="_blank">perftest man 页</a>。</p>
 <h3 id="7pod中使用">7、pod中使用</h3>
 <h4 id="步骤一安装和配置infiniband硬件和驱动">步骤一：安装和配置InfiniBand硬件和驱动</h4>
 <p>在物理机上安装InfiniBand网卡，并安装相应的驱动程序。</p>
-<h4 id="步骤二部署infiniband-cni插件">步骤二：部署InfiniBand CNI插件</h4>
-<p>首先，在Kubernetes集群中安装InfiniBand CNI插件，例如<code>rdma-cni</code>插件。</p>
-<pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> https://raw.githubusercontent.com/Mellanox/rdma-cni/master/k8s-rdma-cni.yaml
-</code></pre>
-<h4 id="步骤三创建ib网络资源">步骤三：创建IB网络资源</h4>
-<p>创建一个IB网络资源，例如名为<code>ib-network</code>的网络。</p>
-<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">"rdma.cni.k8s.io/v1"</span>
-<span class="hljs-attr">kind:</span> <span class="hljs-string">RDMAConfiguration</span>
-<span class="hljs-attr">metadata:</span>
-<span class="hljs-attr">name:</span> <span class="hljs-string">ib-network</span>
-<span class="hljs-attr">spec:</span>
-<span class="hljs-attr">ibDevices:</span> [<span class="hljs-string">"mlx5_1"</span>]
-</code></pre>
-<p>保存为<code>ib-network.yaml</code>文件，并执行以下命令：</p>
-<pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> ib-network.yaml
-</code></pre>
-<h4 id="步骤四部署pod并指定使用ib网络">步骤四：部署Pod并指定使用IB网络</h4>
-<p>创建一个Pod，并在Pod的配置中指定使用<code>ib-network</code>网络资源。</p>
+<h4 id="步骤二部署-rdma-共享设备插件">步骤二：部署 RDMA 共享设备插件</h4>
+<p>在 Kubernetes 集群中部署 <a href="https://github.com/Mellanox/k8s-rdma-shared-dev-plugin" target="_blank">k8s-rdma-shared-dev-plugin</a>（ConfigMap + DaemonSet，清单以仓库为准）。插件配置中的 <code>resourcePrefix</code>/<code>resourceName</code> 决定资源名，例如 <code>rdma/rdma_shared_device_a</code>（与上文带宽测试 Pod 一致），<code>selectors.ifNames</code> 指定共享的 IB 网卡（如 ib0）。需要把 RDMA 设备独占移入 Pod 网络命名空间时，再配合 <a href="https://github.com/Mellanox/rdma-cni" target="_blank">rdma-cni</a>。</p>
+<h4 id="步骤三部署pod并申请rdma资源">步骤三：部署Pod并申请RDMA资源</h4>
+<p>创建一个Pod，申请插件暴露的 RDMA 资源，并加 <code>IPC_LOCK</code> 能力（注册内存需要）：</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
 <span class="hljs-attr">metadata:</span>
-<span class="hljs-attr">name:</span> <span class="hljs-string">ib-pod</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">ib-pod</span>
 <span class="hljs-attr">spec:</span>
-<span class="hljs-attr">containers:</span>
-<span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">ib-container</span>
-<span class="hljs-attr">image:</span> <span class="hljs-string">nginx</span>
-<span class="hljs-attr">resources:</span>
-<span class="hljs-attr">limits:</span>
-<span class="hljs-attr">rdma/ib-network:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">containers:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">ib-container</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">nginx</span>
+    <span class="hljs-attr">resources:</span>
+      <span class="hljs-attr">limits:</span>
+        <span class="hljs-attr">rdma/rdma_shared_device_a:</span> <span class="hljs-number">1</span>
+    <span class="hljs-attr">securityContext:</span>
+      <span class="hljs-attr">capabilities:</span>
+        <span class="hljs-attr">add:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">IPC_LOCK</span>
 </code></pre>
 <p>保存为<code>ib-pod.yaml</code>文件，并执行以下命令：</p>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> ib-pod.yaml
 </code></pre>
+<blockquote>
+<p>原文的 <code>rdma-cni</code> 一键清单与 <code>RDMAConfiguration</code> CRD 写法与主流部署不符，已按共享设备插件方式改写；具体资源名以插件 ConfigMap 为准。</p>
+</blockquote>
 <h3 id="8修改设备名">8、修改设备名</h3>
 <p>临时修改</p>
 <pre><code class="lang-bash">ip <span class="hljs-built_in">link</span> property del dev ibp178s0 altname ibs4
@@ -3617,7 +3615,7 @@ ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span
 <blockquote>
 <p>查看ib卡信息</p>
 </blockquote>
-<pre><code>udevadm info -a -p /sys/class/net/ibp178s0
+<pre><code class="lang-text">udevadm info -a -p /sys/class/net/ibp178s0
 ...
   looking at device '/devices/pci0000:a3/0000:a3:01.0/0000:a4:00.0/0000:a5:0c.0/0000:af:00.0/0000:b0:10.0/0000:b2:00.0/net/ibp178s0':
     KERNEL=="ibp178s0"
@@ -3639,7 +3637,7 @@ ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span
     ATTR{umcast}=="0"
 ...
 </code></pre>
-<pre><code>ip l|grep ib
+<pre><code class="lang-text">ip l|grep ib
 
 8: ibp178s0: &lt;BROADCAST,MULTICAST&gt; mtu 4092 qdisc noop state DOWN mode DEFAULT group default qlen 256
     link/infiniband 00:00:02:d7:fe:80:00:00:00:00:00:00:94:6d:ae:03:00:9c:e3:f8 brd 00:ff:ff:ff:ff:12:40:1b:ff:ff:00:00:00:00:00:00:ff:ff:ff:ff
@@ -3647,51 +3645,50 @@ ip <span class="hljs-built_in">link</span> <span class="hljs-built_in">set</span
 <blockquote>
 <p>创建 udev 规则</p>
 </blockquote>
-<pre><code>vim /etc/udev/rules.d/70-persistent-net.rules
-ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="32", ATTR{address}=="?*00:94:6d:ae:03:00:9c:e3:f8", NAME="ib0"
+<p><code>vim /etc/udev/rules.d/70-persistent-net.rules</code></p>
+<pre><code class="lang-text">ACTION=="add", SUBSYSTEM=="net", DRIVERS=="?*", ATTR{type}=="32", ATTR{address}=="?*00:94:6d:ae:03:00:9c:e3:f8", NAME="ib0"
 </code></pre>
 <blockquote>
 <p>配置网络</p>
 </blockquote>
-<pre><code>vim /etc/netplan/01-network-manager-all.yaml
-network:
-  version: 2
-  ethernets:
-    ens8f0np0:
-      dhcp4: no
-      optional: true
-    ens8f0np1:
-      dhcp4: no
-      optional: true
-  bonds:
-    bond0:
-      dhcp4: no
-      addresses:
-        - 10.1.6.27/24
-      nameservers:
-        addresses:
-          - 114.114.114.114
-      interfaces:
-        - ens8f0np0
-        - ens8f0np1
-      parameters:
-        mode: 802.3ad
-        mii-monitor-interval: 100
-        lacp-rate: fast
-        transmit-hash-policy: layer3+4
-      routes:
-        - to: 0.0.0.0/0
-          via: 10.1.6.254
-          on-link: true
-  ethernets:
-    ib0:
-      addresses: [12.1.6.27/16]
+<p><code>vim /etc/netplan/01-network-manager-all.yaml</code>（地址为占位符；ib0 合并进同一个 ethernets 键，YAML 不允许重复键。bond 参数与交换机配置详解见 <a href="nic_bond.html">网卡绑定与链路聚合</a>）</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">network:</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-number">2</span>
+  <span class="hljs-attr">ethernets:</span>
+    <span class="hljs-attr">ens8f0np0:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">optional:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">ens8f0np1:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">optional:</span> <span class="hljs-literal">true</span>
+    <span class="hljs-attr">ib0:</span>
+      <span class="hljs-attr">addresses:</span> [<span class="hljs-string">&lt;ib0-ip&gt;/16</span>]
+  <span class="hljs-attr">bonds:</span>
+    <span class="hljs-attr">bond0:</span>
+      <span class="hljs-attr">dhcp4:</span> <span class="hljs-literal">no</span>
+      <span class="hljs-attr">addresses:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">&lt;bond0-ip&gt;/24</span>
+      <span class="hljs-attr">nameservers:</span>
+        <span class="hljs-attr">addresses:</span>
+          <span class="hljs-bullet">-</span> <span class="hljs-number">114.114</span><span class="hljs-number">.114</span><span class="hljs-number">.114</span>
+      <span class="hljs-attr">interfaces:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">ens8f0np0</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-string">ens8f0np1</span>
+      <span class="hljs-attr">parameters:</span>
+        <span class="hljs-attr">mode:</span> <span class="hljs-number">802.</span><span class="hljs-string">3ad</span>
+        <span class="hljs-attr">mii-monitor-interval:</span> <span class="hljs-number">100</span>
+        <span class="hljs-attr">lacp-rate:</span> <span class="hljs-string">fast</span>
+        <span class="hljs-attr">transmit-hash-policy:</span> <span class="hljs-string">layer3+4</span>
+      <span class="hljs-attr">routes:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">to:</span> <span class="hljs-number">0.0</span><span class="hljs-number">.0</span><span class="hljs-number">.0</span><span class="hljs-string">/0</span>
+          <span class="hljs-attr">via:</span> <span class="hljs-string">&lt;网关IP&gt;</span>
+          <span class="hljs-attr">on-link:</span> <span class="hljs-literal">true</span>
 </code></pre>
 <blockquote>
 <p>重启</p>
 </blockquote>
-<pre><code>#udevadm control --reload-rules
-#udevadm trigger
+<pre><code class="lang-bash"><span class="hljs-comment">#udevadm control --reload-rules</span>
+<span class="hljs-comment">#udevadm trigger</span>
 
 reboot
 </code></pre>
@@ -3721,7 +3718,7 @@ reboot
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"next":{"title":"PTP 时钟同步","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"previous":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ib.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"InfiniBand 安装与链路测试","level":"1.11.13","depth":2,"next":{"title":"PTP 时钟同步","level":"1.11.14","depth":2,"path":"notes/other/ptp.md","ref":"notes/other/ptp.md","articles":[]},"previous":{"title":"dnsmasq 本地 DNS 服务","level":"1.11.12","depth":2,"path":"notes/linux/dns.md","ref":"notes/linux/dns.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/ib.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3744,8 +3741,8 @@ reboot
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

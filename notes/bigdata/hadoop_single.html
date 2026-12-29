@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,6 +3072,9 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="hadoop-单机伪分布式部署">Hadoop 单机伪分布式部署</h1>
+<blockquote>
+<p>示例基于 Hadoop 2.7.3 + JDK 8。Hadoop 3.x 中 NameNode/SecondaryNameNode 的默认 HTTP 端口改为 9870/9868（2.x 为 50070/50090），<code>slaves</code> 文件也更名为 <code>workers</code>。</p>
+</blockquote>
 <h2 id="1安装软件如果没有">1、安装软件（如果没有）</h2>
 <pre><code class="lang-bash">apt update
 apt <span class="hljs-attr">-y</span> install vim openssh-server
@@ -3080,9 +3083,9 @@ apt <span class="hljs-attr">-y</span> install vim openssh-server
 <blockquote>
 <p>修改ssh配置文件</p>
 </blockquote>
-<pre><code>vim /etc/ssh/sshd_config
-
-...
+<pre><code class="lang-bash">vim /etc/ssh/sshd_config
+</code></pre>
+<pre><code class="lang-text">...
 PasswordAuthentication yes
 ....
 PermitRootLogin yes
@@ -3091,17 +3094,17 @@ PermitRootLogin yes
 <blockquote>
 <p>重启ssh服务</p>
 </blockquote>
-<pre><code>service ssh restart
+<pre><code class="lang-bash">service ssh restart
 </code></pre>
 <blockquote>
 <p>生成秘钥对（根据提示回车）</p>
 </blockquote>
-<pre><code>ssh-keygen
+<pre><code class="lang-bash">ssh-keygen
 </code></pre>
 <blockquote>
 <p>将公钥拷贝到免密节点</p>
 </blockquote>
-<pre><code>ssh-copy-id hadoop1
+<pre><code class="lang-bash">ssh-copy-id hadoop1
 </code></pre>
 <blockquote>
 <p>验证（ssh连接如果没提示输入密码，则免密成功）</p>
@@ -3109,68 +3112,64 @@ PermitRootLogin yes
 <pre><code class="lang-bash">ssh hadoop1
 </code></pre>
 <h2 id="3解压相关包">3、解压相关包</h2>
-<pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> jdk1.8.0_111.tar.gz
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /opt
+tar <span class="hljs-attr">-zxvf</span> jdk1.8.0_111.tar.gz
 tar <span class="hljs-attr">-zxvf</span> hadoop-2.7.3.tar.gz
 </code></pre>
 <h2 id="4修改环境变量">4、修改环境变量</h2>
 <pre><code class="lang-bash">vim ~/.bashrc
-<span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
 <span class="hljs-built_in">export</span> HADOOP_HOME=/opt/hadoop-2.7.3
 <span class="hljs-built_in">export</span> PATH=<span class="hljs-variable">$PATH</span>:<span class="hljs-variable">$JAVA_HOME</span>/bin:<span class="hljs-variable">$HADOOP_HOME</span>/bin:<span class="hljs-variable">$HADOOP_HOME</span>/sbin
 </code></pre>
 <blockquote>
-<p>使添加环境变量生效</p>
+<p>使添加环境变量生效（写入的是 ~/.bashrc，就 source 同一文件）</p>
 </blockquote>
-<pre><code class="lang-bash"><span class="hljs-built_in">source</span> /etc/profile
+<pre><code class="lang-bash"><span class="hljs-built_in">source</span> ~/.bashrc
 </code></pre>
 <h2 id="5验证">5、验证</h2>
-<pre><code>jps
-hadoop version
-java -version
+<pre><code class="lang-bash">jps
+java <span class="hljs-attr">-version</span>
 hadoop version
 </code></pre>
 <h2 id="6单机版hadoop测试">6、单机版hadoop测试</h2>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> input
 hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep input output <span class="hljs-string">'dfs[a-z.]+'</span>
-hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep /root/hp output <span class="hljs-string">'hello'</span>
 <span class="hljs-built_in">cat</span> output/*
+
+<span class="hljs-comment"># 输出目录不能已存在，再跑一次要换一个输出目录</span>
+hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep input output2 <span class="hljs-string">'hello'</span>
+<span class="hljs-built_in">cat</span> output2/*
 </code></pre>
 <h2 id="7编辑hostshostname">7、编辑hosts、hostname</h2>
-<pre><code>vim /etc/hosts
-...
-192.169.1.1 hadoop1
-...
-
-vim /etc/hostname
-hp
-
-hostnamectl set-hostname hp 或者 reboot
+<pre><code class="lang-bash">vim /etc/hosts
 </code></pre>
-<h2 id="8解压相关软件包">8、解压相关软件包</h2>
-<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /opt
-tar <span class="hljs-attr">-zxvf</span> jdk1.8.0_111.tar.gz
-tar <span class="hljs-attr">-zxvf</span> hadoop-2.7.3.tar.gz
+<pre><code class="lang-text">&lt;hadoop1 的 IP&gt; hadoop1
 </code></pre>
-<h2 id="9配置hadoop">9、配置hadoop</h2>
-<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> hadoop-2.7.3/etc/hadoop
+<pre><code class="lang-bash">vim /etc/hostname   <span class="hljs-comment"># 内容写 hp</span>
+hostnamectl set-hostname hp   <span class="hljs-comment"># 或 reboot 生效</span>
+</code></pre>
+<h2 id="8配置hadoop">8、配置hadoop</h2>
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /opt/hadoop-2.7.3/etc/hadoop
 </code></pre>
 <pre><code class="lang-bash">vim hadoop-env.sh
-
-<span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">export</span> JAVA_HOME=/opt/jdk1.8.0_111
 </code></pre>
 <blockquote>
 <p>将 slave 的主机名写入到该文件(这里是单节点伪分布式所以只需要加入本机host)</p>
 </blockquote>
-<pre><code>vim slaves
-
-hadoop1
+<pre><code class="lang-bash">vim slaves
+</code></pre>
+<pre><code class="lang-text">hadoop1
 </code></pre>
 <p>配置 <code>core-site.xml</code> 与 <code>hdfs-site.xml</code> 时，使用<a href="hadoop_cluster.html#7%E7%BC%96%E8%BE%91core-sitexml">集群搭建</a>第 7、8 节中的 XML。单机的 <code>hadoop1</code> 要能解析到本机，<code>dfs.replication</code> 设为 <code>1</code>。数据目录使用持久路径，避免临时目录被系统清理。</p>
 <p>在同一套环境中读取实际生效的配置，期望分别为 <code>hdfs://hadoop1:9000</code> 和 <code>1</code>。</p>
 <pre><code class="lang-bash">hdfs getconf <span class="hljs-attr">-confKey</span> fs.defaultFS
 hdfs getconf <span class="hljs-attr">-confKey</span> dfs.replication
 </code></pre>
-<h2 id="10启动hadoop">10、启动hadoop</h2>
+<h2 id="9启动hadoop">9、启动hadoop</h2>
 <blockquote>
 <p>格式化只用于首次初始化空的 NameNode 数据目录。已有集群重启或出现启动错误时，跳过格式化，先检查元数据目录和日志。</p>
 </blockquote>
@@ -3179,11 +3178,11 @@ hdfs getconf <span class="hljs-attr">-confKey</span> dfs.replication
 <blockquote>
 <p>完成 Hadoop 格式化后，在namenode节点上启动Hadoop各个服务,使用jps命令验证相关服务是否运行起来。</p>
 </blockquote>
-<pre><code>start-dfs.sh
+<pre><code class="lang-bash">start-dfs.sh
 </code></pre>
-<pre><code>jps
-------
-58993 NameNode
+<pre><code class="lang-bash">jps
+</code></pre>
+<pre><code class="lang-text">58993 NameNode
 59601 Jps
 59459 SecondaryNameNode
 59304 DataNode
@@ -3192,26 +3191,23 @@ hdfs getconf <span class="hljs-attr">-confKey</span> dfs.replication
 <p>另外还需要在 Master 节点上通过命令 hdfs dfsadmin -report
 查看 DataNode 是否正常启动，如果 Live datanode 不为 0，则说明集群启动成功，</p>
 </blockquote>
-<pre><code class="lang-bash"> hdfs dfsadmin <span class="hljs-attr">-report</span>
+<pre><code class="lang-bash">hdfs dfsadmin <span class="hljs-attr">-report</span>
 </code></pre>
 <ul>
-<li>NameNode结点                <a href="http://hp:50070" target="_blank">http://hp:50070</a></li>
-<li>SecondaryNameNode    <a href="http://hp:50090" target="_blank">http://hp:50090</a></li>
+<li>NameNode结点 <a href="http://hadoop1:50070" target="_blank">http://hadoop1:50070</a></li>
+<li>SecondaryNameNode <a href="http://hadoop1:50090" target="_blank">http://hadoop1:50090</a></li>
 </ul>
-<h2 id="11运行hadoop伪分布式实例">11、运行hadoop伪分布式实例</h2>
+<h2 id="10运行hadoop伪分布式实例">10、运行hadoop伪分布式实例</h2>
 <blockquote>
-<p>单机模式，以grep例子读取的是本地数据，伪分布式读取的则是HDFS上的数据，要使用HDFS，首先要在</p>
-</blockquote>
-<blockquote>
-<p>HDFS中创建用户目录</p>
+<p>单机模式，以grep例子读取的是本地数据，伪分布式读取的则是HDFS上的数据，要使用HDFS，首先要在HDFS中创建用户目录</p>
 </blockquote>
 <pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-mkdir</span> <span class="hljs-attr">-p</span> /user/hadoop
 hdfs dfs <span class="hljs-attr">-mkdir</span> input
 </code></pre>
 <blockquote>
-<p>传输文件达到input目录</p>
+<p>传输文件到input目录</p>
 </blockquote>
-<pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-put</span> ./etc/hadoop/*.xml /input 
+<pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-put</span> /opt/hadoop-2.7.3/etc/hadoop/*.xml /input
 </code></pre>
 <blockquote>
 <p>查看</p>
@@ -3227,26 +3223,27 @@ hdfs dfs <span class="hljs-attr">-cat</span> output/*
 <pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-get</span> output/*
 </code></pre>
 <blockquote>
-<p>在运行mapreducer前，不能有output目录，如果已经存在，则会报错误 "output already exists"，要先删除output目录</p>
+<p>在运行 MapReduce 前，不能有output目录，如果已经存在，则会报错误 "output already exists"，要先删除output目录</p>
 </blockquote>
 <pre><code class="lang-bash">hdfs dfs <span class="hljs-attr">-rm</span> <span class="hljs-attr">-r</span> output
 </code></pre>
 <blockquote>
 <p>关闭hadoop：</p>
 </blockquote>
-<pre><code>sbin/stop-dfs.sh
+<pre><code class="lang-bash">sbin/stop-dfs.sh
 </code></pre>
-<h2 id="12关于yarn伪分布式不启动yarn也可以一般不会影响程序执行">12、关于yarn，伪分布式不启动yarn也可以，一般不会影响程序执行</h2>
+<h2 id="11配置-yarn伪分布式可选">11、配置 YARN（伪分布式可选）</h2>
+<p>伪分布式不启动 YARN 也可以，一般不会影响程序执行。</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">cp</span> mapred-site.xml.template mapred-site.xml
 </code></pre>
-<pre><code>vim mapred-site.xml
-
-&lt;configuration&gt;
-  &lt;property&gt;
-    &lt;name&gt;mapreduce.framework.name&lt;/name&gt;
-    &lt;value&gt;yarn&lt;/value&gt;
-  &lt;/property&gt;
-  &lt;!--
+<pre><code class="lang-bash">vim mapred-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>mapreduce.framework.name<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>yarn<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+  <span class="hljs-comment">&lt;!--
   &lt;property&gt;
     &lt;name&gt;mapreduce.jobhistory.address&lt;/name&gt;
     &lt;value&gt;hp:10020&lt;/value&gt;
@@ -3255,31 +3252,32 @@ hdfs dfs <span class="hljs-attr">-cat</span> output/*
     &lt;name&gt;mapreduce.jobhistory.webapp.address&lt;/name&gt;
     &lt;value&gt;hp:19888&lt;/value&gt;
   &lt;/property&gt;
-  --&gt;
-&lt;/configuration&gt;
+  --&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
-<pre><code>vim yarn-site.xml
-
-&lt;configuration&gt;
-&lt;!--
+<pre><code class="lang-bash">vim yarn-site.xml
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
+<span class="hljs-comment">&lt;!--
   &lt;property&gt;
-    &lt;name&gt;yarn.resoursemanager.hostname&lt;/name&gt;
+    &lt;name&gt;yarn.resourcemanager.hostname&lt;/name&gt;
     &lt;value&gt;hp&lt;/value&gt;
   &lt;/property&gt;
-  --&gt;
-  &lt;property&gt;
-    &lt;name&gt;yarn.nodemanager.aux-services&lt;/name&gt;
-    &lt;value&gt;mapreduce_shuffle&lt;/value&gt;
-  &lt;oproperty&gt;
-&lt;/configuration&gt;
+  --&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>yarn.nodemanager.aux-services<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>mapreduce_shuffle<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
-<h2 id="13如果是集群拷贝配置到所有其他节点伪分布式跳过此步">13、如果是集群，拷贝配置到所有其他节点，伪分布式跳过此步</h2>
-<h2 id="14开启yarn">14、开启yarn</h2>
-<pre><code>start-yarn.sh
+<h2 id="12拷贝配置到其他节点集群才需要">12、拷贝配置到其他节点（集群才需要）</h2>
+<p>伪分布式跳过此步。多节点部署见<a href="hadoop_cluster.html">集群搭建</a>。</p>
+<h2 id="13开启yarn">13、开启yarn</h2>
+<pre><code class="lang-bash">start-yarn.sh
 </code></pre>
-<pre><code>jps
-------
-58993 NameNode
+<pre><code class="lang-bash">jps
+</code></pre>
+<pre><code class="lang-text">58993 NameNode
 59649 ResourceManager
 59459 SecondaryNameNode
 60070 Jps
@@ -3288,32 +3286,29 @@ hdfs dfs <span class="hljs-attr">-cat</span> output/*
 </code></pre>
 <blockquote>
 <p>启动yarn有个好处是可以通过web界面查看任务运行情况
-<a href="http://192.168.0.10:8088/cluster" target="_blank">http://192.168.0.10:8088/cluster</a></p>
+<a href="http://hadoop1:8088/cluster" target="_blank">http://hadoop1:8088/cluster</a></p>
 </blockquote>
 <blockquote>
-<p>YARN 主要是为集群提供更好的资源管理与任务调度，然而这在单机上体现不出价
-值，反而会使程序跑得稍慢些。因此在单机上是否开启 YARN 就看实际情况了。
+<p>YARN 主要是为集群提供更好的资源管理与任务调度，然而这在单机上体现不出价值，反而会使程序跑得稍慢些。因此在单机上是否开启 YARN 就看实际情况了。
 • 不启动 YARN 需重命名 mapred-site.xml
-• 如果不想启动 YARN，务必把配置文件 mapred-site.xml 重命名，改成 mapredsite.xml.template，需要用时改回来就行。否则在该配置文件存在，而未开启
-YARN 的情况下，运行程序会提示 “Retrying connect to server:
-0.0.0.0/0.0.0.0:8032” 的错误，这也是为何该配置文件初始文件名为 mapredsite.xml.template。</p>
+• 如果不想启动 YARN，务必把配置文件 mapred-site.xml 重命名，改成 mapred-site.xml.template，需要用时改回来就行。否则在该配置文件存在，而未开启 YARN 的情况下，运行程序会提示 “Retrying connect to server: 0.0.0.0/0.0.0.0:8032” 的错误，这也是为何该配置文件初始文件名为 mapred-site.xml.template。</p>
 </blockquote>
 <blockquote>
 <p>关闭yarn：</p>
 </blockquote>
-<pre><code>stop-yarn.sh
+<pre><code class="lang-bash">stop-yarn.sh
 </code></pre>
 <blockquote>
 <p>通过命令 jps 可以查看各个节点所启动的进程。正确的话，在 Master 节点上可以看到
 NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 在 Slave 节点可以看到 DataNode 和 NodeManager 进程。</p>
 </blockquote>
-<h2 id="15开启历史服务器才能在web中查看任务运行情况">15、开启历史服务器，才能在web中查看任务运行情况</h2>
-<pre><code>mr-jobhistory-daemon.sh start historyserver
+<h2 id="14开启历史服务器才能在web中查看任务运行情况">14、开启历史服务器，才能在web中查看任务运行情况</h2>
+<pre><code class="lang-bash">mr-jobhistory-daemon.sh start historyserver
 </code></pre>
-<pre><code>jps
-------
-58993 NameNode
+<pre><code class="lang-bash">jps
+</code></pre>
+<pre><code class="lang-text">58993 NameNode
 59649 ResourceManager
 60147 Jps
 59459 SecondaryNameNode
@@ -3321,7 +3316,7 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 59304 DataNode
 60108 JobHistoryServer
 </code></pre>
-<h2 id="16验证hadoop">16、验证hadoop</h2>
+<h2 id="15验证hadoop">15、验证hadoop</h2>
 <blockquote>
 <p>另外还需要在Master节点(hadoop1)上通过命令</p>
 </blockquote>
@@ -3331,34 +3326,35 @@ NameNode,ResourceManager,SecondaryNameNode,JobHistoryServer 进程。
 <p>查看DataNode是否正常启动，如果Live datanode不为0，则说明集群启动成功</p>
 </blockquote>
 <ul>
-<li>HDFS管理界面(NameNode结点)            <a href="http://hadoop1:50070" target="_blank">http://hadoop1:50070</a></li>
-<li>(SecondaryNameNode)                          <a href="http://hadoop1:50090" target="_blank">http://hadoop1:50090</a></li>
-<li>ResourceManager管理界面（yarn）   <a href="http://hadoop1:8088" target="_blank">http://hadoop1:8088</a></li>
-<li>NameNode结点                                        <a href="http://hp:50070" target="_blank">http://hp:50070</a></li>
-<li>SecondaryNameNode                            <a href="http://hp:50090" target="_blank">http://hp:50090</a></li>
-<li>cluser                                                          <a href="http://192.168.0.10:8088/cluster" target="_blank">http://192.168.0.10:8088/cluster</a></li>
+<li>HDFS管理界面(NameNode结点) <a href="http://hadoop1:50070" target="_blank">http://hadoop1:50070</a></li>
+<li>SecondaryNameNode <a href="http://hadoop1:50090" target="_blank">http://hadoop1:50090</a></li>
+<li>ResourceManager管理界面（yarn） <a href="http://hadoop1:8088" target="_blank">http://hadoop1:8088</a></li>
+<li>YARN 任务列表 <a href="http://hadoop1:8088/cluster" target="_blank">http://hadoop1:8088/cluster</a></li>
 </ul>
-<h2 id="17系统正常启动跑个程序试试">17、系统正常启动，跑个程序试试</h2>
+<blockquote>
+<p>Hadoop 3.x 中以上 HDFS 端口默认改为 9870/9868，YARN 端口不变。</p>
+</blockquote>
+<h2 id="16系统正常启动跑个程序试试">16、系统正常启动，跑个程序试试</h2>
 <p><a href="http://hadoop.apache.org/docs/r1.0.4/cn/hdfs_shell.html" target="_blank">hdfs 常用命令</a></p>
-<pre><code>mkdir input
-cd input
-echo "hello world"&gt;test1.txt
-echo "hello hadoop"&gt;test2.txt
-cd ..
-bin/hadoop dfs -put input in
-bin/hadoop jar build/hadoop-0.20.2-examples.jar wordcount in out
-bin/hadoop dfs -cat out/*
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> input
+<span class="hljs-built_in">cd</span> input
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"hello world"</span>&gt;test1.txt
+<span class="hljs-built_in">echo</span> <span class="hljs-string">"hello hadoop"</span>&gt;test2.txt
+<span class="hljs-built_in">cd</span> ..
+hdfs dfs <span class="hljs-attr">-put</span> input <span class="hljs-keyword">in</span>
+hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar wordcount <span class="hljs-keyword">in</span> out
+hdfs dfs <span class="hljs-attr">-cat</span> out/*
 </code></pre>
 <blockquote>
 <p>Hadoop配置文件说明
 Hadoop 的运行方式是由配置文件决定的（运行 Hadoop 时会读取配置文件），因此如果需要从伪分布式模式切换回非分布式模式，需要删除 core-site.xml 中的配置项。</p>
 </blockquote>
 <blockquote>
-<p>此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoo-hadoop，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。</p>
+<p>此外，伪分布式虽然只需要配置 fs.defaultFS 和 dfs.replication 就可以运行（官方教程如此），不过若没有配置 hadoop.tmp.dir 参数，则默认使用的临时目录为 /tmp/hadoop-${user.name}，而这个目录在重启时有可能被系统清理掉，导致必须重新执行 format 才行。所以我们进行了设置，同时也指定 dfs.namenode.name.dir 和 dfs.datanode.data.dir，否则在接下来的步骤中可能会出错。</p>
 </blockquote>
-<h2 id="18用-python-验证-streaming">18、用 Python 验证 Streaming</h2>
+<h2 id="17用-python-验证-streaming">17、用 Python 验证 Streaming</h2>
 <p><a href="mapreduce.html">电影筛选与词频统计</a> 包含两个完整脚本、输入和预期输出。先在本机核对词频，再使用下一节的 HDFS 目录提交任务。</p>
-<h2 id="19实例">19、实例</h2>
+<h2 id="18实例">18、实例</h2>
 <pre><code class="lang-bash"><span class="hljs-comment">#查看帮助命令</span>
 hdfs dfs <span class="hljs-attr">-help</span>
 </code></pre>
@@ -3375,14 +3371,13 @@ hdfs dfs <span class="hljs-attr">-put</span> ./*.txt /data/input
 <pre><code class="lang-bash"><span class="hljs-comment">#查看hdfs上的文件</span>
 hdfs dfs <span class="hljs-attr">-ls</span> /data/input/
 </code></pre>
-<pre><code class="lang-bash"><span class="hljs-comment">#运行wordcunt（grep）方法进行计算</span>
-
+<pre><code class="lang-bash"><span class="hljs-comment">#运行wordcount（grep）方法进行计算</span>
 hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar wordcount /data/input/ output
 
 <span class="hljs-comment">#hadoop jar /opt/hadoop-2.7.3/share/hadoop/mapreduce/hadoop-mapreduce-examples-2.7.3.jar grep /data/input/ output 'hello'</span>
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-comment">#查看运行结果</span>
-hdfs dfs  <span class="hljs-attr">-cat</span> output/*
+hdfs dfs <span class="hljs-attr">-cat</span> output/*
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-comment">#将结果取回本地</span>
 hdfs dfs <span class="hljs-attr">-get</span> output ./output
@@ -3416,7 +3411,7 @@ hdfs dfs <span class="hljs-attr">-rm</span> <span class="hljs-attr">-r</span> ou
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"next":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"previous":{"title":"Hadoop 存储、调度与计算","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_single.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 单机伪分布式部署","level":"1.22.3","depth":2,"next":{"title":"Hadoop 集群搭建","level":"1.22.4","depth":2,"path":"notes/bigdata/hadoop_cluster.md","ref":"notes/bigdata/hadoop_cluster.md","articles":[]},"previous":{"title":"Hadoop 存储、调度与计算","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/hadoop_single.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3439,8 +3434,8 @@ hdfs dfs <span class="hljs-attr">-rm</span> <span class="hljs-attr">-r</span> ou
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

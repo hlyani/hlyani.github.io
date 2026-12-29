@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,20 +3079,24 @@
 <p>Libvirt调用QEMU创建虚拟机进程，在配置Libvirt XML文件的时候需要指定CPU Model和VendorID，把这些参数传递给QEMU，虚拟机才能正常启动。</p>
 <p>Openstack NOVA组件调用Libvirt接口控制虚拟机的生命周期，创建虚拟机的时候生成XML文件，原版的Openstack不会传递CPU的VendorID，需要做一些修改，传递相关的CPU参数才能生成正确的XML文件。</p>
 <h2 id="二配置方法">二、配置方法</h2>
-<h3 id="1给nova_compute打补丁将补丁文件hygon_openstack_trainpatch拷贝到usrlibpython27site-packagesnova目录">1、给nova_compute打补丁，将补丁文件Hygon_OpenStack_Train.patch拷贝到/usr/lib/python2.7/site-packages/nova目录</h3>
+<h3 id="1给nova_compute打补丁进入-nova-源码包目录">1、给nova_compute打补丁，进入 nova 源码包目录</h3>
+<p>原环境为 Kolla 容器部署（Train，CentOS 7 基础镜像，Python 2.7），nova 包在容器内的 venv 路径下；补丁文件为 <code>Hygon_OpenStack_Train.patch</code>。非容器部署时对应 <code>/usr/lib/python2.7/site-packages/nova</code>。</p>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /var/lib/kolla/venv/lib/python2.7/site-packages/nova
 </code></pre>
 <h3 id="2应用补丁">2、应用补丁</h3>
-<h3 id="补丁地址"><a href="https://github.com/hlyani/openstack_hygon_patch" target="_blank">补丁地址</a></h3>
+<p>补丁地址：<a href="https://github.com/hlyani/openstack_hygon_patch" target="_blank">https://github.com/hlyani/openstack_hygon_patch</a></p>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/hlyani/openstack_hygon_patch.git
 </code></pre>
-<pre><code>patch -p1 &lt; Hygon_OpenStack_Train.patch
+<pre><code class="lang-bash">patch <span class="hljs-attr">-p1</span> &lt; Hygon_OpenStack_Train.patch
 </code></pre>
-<h3 id="3重新nova-compute服务">3、重新nova-compute服务</h3>
+<h3 id="3重启nova-compute服务">3、重启nova-compute服务</h3>
 <pre><code class="lang-bash">systemctl restart openstack-nova-compute
 </code></pre>
+<blockquote>
+<p>Kolla 容器部署时在宿主机执行 <code>docker restart nova_compute</code>。</p>
+</blockquote>
 <h3 id="4先查看cpu型号">4、先查看cpu型号</h3>
-<pre><code># lscpu
+<pre><code class="lang-text"># lscpu
 
 Architecture:          x86_64
 CPU op-mode(s):        32-bit, 64-bit
@@ -3124,14 +3128,17 @@ NUMA node3 CPU(s):     12-15,28-31
 Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc art rep_good nopl nonstop_tsc extd_apicid amd_dcm aperfmperf eagerfpu pni monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_l2 hw_pstate retpoline_amd ssbd ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 clzero irperf xsaveerptr arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif overflow_recov succor smca
 </code></pre>
 <h3 id="5创建新的flavor">5、创建新的flavor</h3>
-<pre><code>nova flavor-create 4-8192-40-hygon 1000 8192 40 4
-# win10内核的一个bug，win10对EPYC的支持有问题，hw:cpu_name='EPYC'
-nova flavor-key 4-8192-40-hygon set hw:cpu_name='phenom'
-nova flavor-key 4-8192-40-hygon set hw:cpu_vendor='AuthenticAMD'
-nova flavor-key 4-8192-40-hygon set hw:cpu_model_id='Hygon C86 7151 16-core Processor'
-nova flavor-key 4-8192-40-hygon set hw:cpu_sockets=2
-nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
+<pre><code class="lang-bash">nova flavor-create 4-8192-40-hygon 1000 8192 40 4
+<span class="hljs-comment"># win10内核的一个bug，win10对EPYC的支持有问题，hw:cpu_name='EPYC'</span>
+nova flavor-key 4-8192-40-hygon <span class="hljs-built_in">set</span> hw:cpu_name=<span class="hljs-string">'phenom'</span>
+nova flavor-key 4-8192-40-hygon <span class="hljs-built_in">set</span> hw:cpu_vendor=<span class="hljs-string">'AuthenticAMD'</span>
+nova flavor-key 4-8192-40-hygon <span class="hljs-built_in">set</span> hw:cpu_model_id=<span class="hljs-string">'Hygon C86 7151 16-core Processor'</span>
+nova flavor-key 4-8192-40-hygon <span class="hljs-built_in">set</span> hw:cpu_sockets=2
+nova flavor-key 4-8192-40-hygon <span class="hljs-built_in">set</span> hw:cpu_cores=2
 </code></pre>
+<blockquote>
+<p><code>hw:cpu_name</code>、<code>hw:cpu_vendor</code>、<code>hw:cpu_model_id</code> 是该补丁自定义的 extra specs，不是上游 Nova 的标准键，未打补丁的环境设置无效；<code>hw:cpu_sockets</code>、<code>hw:cpu_cores</code> 是标准键。统一 CLI 等价写法：<code>openstack flavor create --id 1000 --ram 8192 --disk 40 --vcpus 4 4-8192-40-hygon</code>，再用 <code>openstack flavor set --property hw:cpu_name=phenom ... 4-8192-40-hygon</code> 逐项设置。</p>
+</blockquote>
 <h3 id="6基于新创的flavor创建虚拟机即可解决win10蓝屏问题">6、基于新创的flavor创建虚拟机即可解决win10蓝屏问题</h3>
 
                                 
@@ -3159,7 +3166,7 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 与海光 CPU 兼容记录","level":"1.19.14","depth":2,"next":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"previous":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_hygon_patch.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 与海光 CPU 兼容记录","level":"1.19.14","depth":2,"next":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"previous":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"path":"notes/openstack/migrate_to_other_platform.md","ref":"notes/openstack/migrate_to_other_platform.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack_hygon_patch.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3182,8 +3189,8 @@ nova flavor-key 4-8192-40-hygon set hw:cpu_cores=2
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

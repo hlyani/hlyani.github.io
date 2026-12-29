@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3081,19 +3081,19 @@ wget https://github.com/easzlab/kubeasz/releases/download/<span class="hljs-vari
 <span class="hljs-built_in">chmod</span> +x ./ezdown
 </code></pre>
 <h3 id="2下载kubeasz代码二进制默认容器镜像">2.下载kubeasz代码、二进制、默认容器镜像</h3>
-<pre><code># inside
-./ezdown -D
+<pre><code class="lang-bash"><span class="hljs-comment"># inside</span>
+./ezdown <span class="hljs-attr">-D</span>
 
-# outside
-./ezdown -D -m standard
+<span class="hljs-comment"># outside</span>
+./ezdown <span class="hljs-attr">-D</span> <span class="hljs-attr">-m</span> standard
 </code></pre>
 <h3 id="21下载额外容器镜像可选">2.1下载额外容器镜像（可选）</h3>
-<pre><code>./ezdown -X flannel
-./ezdown -X prometheus
-./ezdown -X cilium
+<pre><code class="lang-bash">./ezdown <span class="hljs-attr">-X</span> flannel
+./ezdown <span class="hljs-attr">-X</span> prometheus
+./ezdown <span class="hljs-attr">-X</span> cilium
 </code></pre>
 <h3 id="22下载离线系统包yumapt可选">2.2下载离线系统包（yum/apt）（可选）</h3>
-<pre><code>./ezdown -P
+<pre><code class="lang-bash">./ezdown <span class="hljs-attr">-P</span>
 </code></pre>
 <h3 id="3目录结构">3.目录结构</h3>
 <ul>
@@ -3106,7 +3106,7 @@ wget https://github.com/easzlab/kubeasz/releases/download/<span class="hljs-vari
 <blockquote>
 <p>容器化运行kubeasz</p>
 </blockquote>
-<pre><code>./ezdown -S
+<pre><code class="lang-bash">./ezdown <span class="hljs-attr">-S</span>
 </code></pre>
 <blockquote>
 <p>使用默认配置安装aio集群</p>
@@ -3127,36 +3127,38 @@ kubectl get svc <span class="hljs-attr">-A</span>
 </code></pre>
 <h2 id="四安装dashboard">四、安装dashboard</h2>
 <h3 id="1部署">1.部署</h3>
-<pre><code># ezctl 集成部署组件，xxxx 代表集群部署名
-# dashboard 部署文件位于 /etc/kubeasz/clusters/xxxx/yml/dashboard/ 目录
+<pre><code class="lang-bash"><span class="hljs-comment"># ezctl 集成部署组件，xxxx 代表集群部署名</span>
+<span class="hljs-comment"># dashboard 部署文件位于 /etc/kubeasz/clusters/xxxx/yml/dashboard/ 目录</span>
 ./ezctl setup xxxx 07
 </code></pre>
 <h3 id="2验证">2.验证</h3>
-<pre><code># 查看pod 运行状态
-kubectl get pod -n kube-system | grep dashboard
-dashboard-metrics-scraper-856586f554-l6bf4   1/1     Running   0          35m
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看pod 运行状态</span>
+kubectl get pod <span class="hljs-attr">-n</span> kube-system | grep dashboard
+</code></pre>
+<pre><code class="lang-text">dashboard-metrics-scraper-856586f554-l6bf4   1/1     Running   0          35m
 kubernetes-dashboard-698d4c759b-67gzg        1/1     Running   0          35m
-
-# 查看dashboard service
-kubectl get svc -n kube-system|grep dashboard
-kubernetes-dashboard   NodePort    10.68.219.38   &lt;none&gt;        443:24108/TCP                   53s
-
-# 查看pod 运行日志
-kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看dashboard service</span>
+kubectl get svc <span class="hljs-attr">-n</span> kube-system|grep dashboard
+</code></pre>
+<pre><code class="lang-text">kubernetes-dashboard   NodePort    10.68.219.38   &lt;none&gt;        443:24108/TCP                   53s
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># 查看pod 运行日志</span>
+kubectl logs <span class="hljs-attr">-n</span> kube-system kubernetes-dashboard-698d4c759b-67gzg
 </code></pre>
 <h3 id="3登录">3.登录</h3>
 <blockquote>
 <p>因为dashboard 作为k8s 原生UI，能够展示各种资源信息，甚至可以有修改、增加、删除权限，所以有必要对访问进行认证和控制，为演示方便这里使用 <code>https://NodeIP:NodePort</code> 方式访问 dashboard，支持两种登录方式：Kubeconfig、令牌(Token)</p>
 </blockquote>
-<h3 id="token令牌登录admin">Token令牌登录（admin）</h3>
-<pre><code class="lang-console"><span class="hljs-meta prompt_"># </span><span class="language-bash">获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl describe <span class="hljs-attr">-n</span> kube-system secrets admin-user</span> 
+<h4 id="token令牌登录admin">Token令牌登录（admin）</h4>
+<pre><code class="lang-bash"><span class="hljs-comment"># 获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分</span>
+$ kubectl describe <span class="hljs-attr">-n</span> kube-system secrets admin-user 
 </code></pre>
-<h3 id="token令牌登录只读">Token令牌登录（只读）</h3>
-<pre><code class="lang-console"><span class="hljs-meta prompt_"># </span><span class="language-bash">获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分</span>
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">kubectl describe <span class="hljs-attr">-n</span> kube-system secrets dashboard-read-user</span> 
+<h4 id="token令牌登录只读">Token令牌登录（只读）</h4>
+<pre><code class="lang-bash"><span class="hljs-comment"># 获取 Bearer Token，找到输出中 ‘token:’ 开头的后面部分</span>
+$ kubectl describe <span class="hljs-attr">-n</span> kube-system secrets dashboard-read-user 
 </code></pre>
-<h3 id="kubeconfig登录admin">Kubeconfig登录（admin）</h3>
+<h4 id="kubeconfig登录admin">Kubeconfig登录（admin）</h4>
 <blockquote>
 <p>Admin kubeconfig文件默认位置：<code>/root/.kube/config</code>，该文件中默认没有token字段，使用Kubeconfig方式登录，还需要将token追加到该文件中，完整的文件格式如下：</p>
 </blockquote>
@@ -3164,7 +3166,7 @@ kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
 <span class="hljs-attr">clusters:</span>
 <span class="hljs-bullet">-</span> <span class="hljs-attr">cluster:</span>
     <span class="hljs-attr">certificate-authority-data:</span> <span class="hljs-string">"&lt;REPLACE_ME&gt;"</span>
-    <span class="hljs-attr">server:</span> <span class="hljs-string">https://192.168.0.127:6443</span>
+    <span class="hljs-attr">server:</span> <span class="hljs-string">https://&lt;APISERVER_IP&gt;:6443</span>
   <span class="hljs-attr">name:</span> <span class="hljs-string">kubernetes</span>
 <span class="hljs-attr">contexts:</span>
 <span class="hljs-bullet">-</span> <span class="hljs-attr">context:</span>
@@ -3196,7 +3198,7 @@ kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
 
             
                 
-                <a href="k8s_advance.html" class="navigation navigation-prev " aria-label="Previous page: 上下文、命名空间与节点工具">
+                <a href="k8s_advance.html" class="navigation navigation-prev " aria-label="Previous page: Kubernetes 上下文、命名空间与节点调试">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3210,7 +3212,7 @@ kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeasz 集群部署","level":"1.13.6","depth":2,"next":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"previous":{"title":"上下文、命名空间与节点工具","level":"1.13.5","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeasz.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"kubeasz 集群部署","level":"1.13.6","depth":2,"next":{"title":"K3s 安装与使用","level":"1.13.7","depth":2,"path":"notes/docker/k3s_deploy.md","ref":"notes/docker/k3s_deploy.md","articles":[]},"previous":{"title":"Kubernetes 上下文、命名空间与节点调试","level":"1.13.5","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/kubeasz.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3233,8 +3235,8 @@ kubectl logs -n kube-system kubernetes-dashboard-698d4c759b-67gzg
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

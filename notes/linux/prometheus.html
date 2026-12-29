@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3083,19 +3083,19 @@
 <li>=~  与字符串正则匹配</li>
 <li>!~   与字符串正则不匹配</li>
 </ul>
-<pre><code>http_requests_total{handler=~"/api/v1/.*"}
+<pre><code class="lang-text">http_requests_total{handler=~"/api/v1/.*"}
 </code></pre>
 <h3 id="2范围查询">2、范围查询</h3>
 <blockquote>
 <p>ms, s, m, h, d, w, y</p>
 </blockquote>
-<pre><code>http_requests_total[5m]
+<pre><code class="lang-text">http_requests_total[5m]
 </code></pre>
 <h3 id="3时间位移">3、时间位移</h3>
 <blockquote>
 <p>查询的时间范围分别前移 5分钟</p>
 </blockquote>
-<pre><code>node_filesystem_free_bytes{mountpoint="/data00"} offset 5m
+<pre><code class="lang-text">node_filesystem_free_bytes{mountpoint="/data00"} offset 5m
 </code></pre>
 <h3 id="4操作符">4、操作符</h3>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/operators/" target="_blank">https://prometheus.io/docs/prometheus/latest/querying/operators/</a></p>
@@ -3109,10 +3109,10 @@
 <p>and, or, unless</p>
 </blockquote>
 <blockquote>
-<p>on, ignoring</p>
+<p>向量匹配：on, ignoring；多对一/一对多修饰：group_left, group_right</p>
 </blockquote>
 <blockquote>
-<p>roup_left, roup_right</p>
+<p>另有 atan2 等二元函数（按弧度计算）</p>
 </blockquote>
 <h3 id="5聚合操作">5、聚合操作</h3>
 <table>
@@ -3152,7 +3152,7 @@
 </tr>
 <tr>
 <td style="text-align:center">stdvar</td>
-<td style="text-align:center">标准方差</td>
+<td style="text-align:center">方差</td>
 </tr>
 <tr>
 <td style="text-align:center">bottomk</td>
@@ -3166,153 +3166,143 @@
 <td style="text-align:center">quantile</td>
 <td style="text-align:center">分位数</td>
 </tr>
-<tr>
-<td style="text-align:center">@</td>
-<td style="text-align:center">更改查询中各个即时和范围向量的计算时间</td>
-</tr>
-<tr>
-<td style="text-align:center">atan2</td>
-<td style="text-align:center">弧度计算</td>
-</tr>
 </tbody></table>
+<blockquote>
+<p><code>@</code> 不是聚合函数，而是修改即时/范围向量计算时间的修饰符（见下文示例）；<code>atan2</code> 是二元函数，见操作符一节。</p>
+</blockquote>
 <blockquote>
 <p>without用于从计算结果中移除列举的标签，而保留其它标签。</p>
 <p>by则正好相反，结果向量中只保留列出的标签，其余标签则移除。</p>
 </blockquote>
-<pre><code>sum(http_requests_total) without (instance)
-等价于
+<pre><code class="lang-text">sum(http_requests_total) without (instance)
+等价于（假设其余标签恰为 code,handler,job,method）
 sum(http_requests_total) by (code,handler,job,method)
 </code></pre>
-<pre><code># 获取HTTP请求数前5位的时序样本数据
+<pre><code class="lang-text"># 获取HTTP请求数前5位的时序样本数据
 topk(5, http_requests_total)
 </code></pre>
-<pre><code># quantile用于计算当前样本数据值的分布情况quantile(φ, express)其中0 ≤ φ ≤ 1。
+<pre><code class="lang-text"># quantile用于计算当前样本数据值的分布情况quantile(φ, express)其中0 ≤ φ ≤ 1。
 例如，当φ为0.5时，即表示找到当前样本数据中的中位数：
 quantile(0.5, http_requests_total)
 </code></pre>
-<pre><code>count by (namespace) (kube_pod_container_resource_limits: {ressource="cpu"})
-sum by (node) (node_memory_MemTotal_bytes — node_memory_MemAvailable_bytes)
+<pre><code class="lang-text">count by (namespace) (kube_pod_container_resource_limits{resource="cpu"})
+sum by (node) (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes)
 </code></pre>
-<pre><code>sum(http_requests_total{method="GET"} @ 1609746000) 
+<pre><code class="lang-text">sum(http_requests_total{method="GET"} @ 1609746000)
 </code></pre>
-<pre><code>rate(http_requests_total[5m])[30m:1m]
+<pre><code class="lang-text">rate(http_requests_total[5m])[30m:1m]
 </code></pre>
-<pre><code>sum(apisix_http_requests_total)[1h:]
+<pre><code class="lang-text">sum(apisix_http_requests_total)[1h:]
 </code></pre>
 <h3 id="6常用方法">6、常用方法</h3>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/functions/" target="_blank">https://prometheus.io/docs/prometheus/latest/querying/functions/</a></p>
-<h4 id="1increase">1.increase</h4>
+<h4 id="1increase">1、increase</h4>
 <blockquote>
-<p>获取区间向量中第一个样本和最后一个样本，并返回其增长量。</p>
+<p>获取区间向量中第一个样本和最后一个样本，并返回其增长量（会做外推，并自动处理计数器重置）。仅适用于 Counter。</p>
 </blockquote>
-<p>获取节点存储5分钟内的变化量</p>
-<pre><code>increase(node_filesystem_free_bytes{mountpoint="/data"}[5m])
+<p>获取 HTTP 请求数 5 分钟内的增长量：</p>
+<pre><code class="lang-text">increase(http_requests_total{job="apiserver"}[5m])
 </code></pre>
-<h4 id="2rateirate">2.rate、irate</h4>
+<h4 id="2rateirate">2、rate、irate</h4>
 <blockquote>
-<p>rate 计算区间向量在时间窗口内平均增长速率，会在单调性发生变化时自动中断。</p>
-<p>irate 计算区间向量的增长率，但其反应出的是瞬时增长率。</p>
+<p>rate 计算区间向量在时间窗口内平均增长速率，会自动处理计数器重置（单调性中断）。</p>
+<p>irate 基于区间内最后两个样本计算瞬时增长率。</p>
 <p>rate 与 irate 函数仅适用于 Counter 类型的 Metrics。</p>
 </blockquote>
 <p>获取 HTTP Request 请求5 分钟内的变化率。</p>
-<pre><code>rate(http_request_total{status="200", method="GET"}[5m])
+<pre><code class="lang-text">rate(http_requests_total{status="200", method="GET"}[5m])
 
-irate(http_request_total{status="200", method="GET"}[5m])
+irate(http_requests_total{status="200", method="GET"}[5m])
 </code></pre>
-<h4 id="3deltaidelta">3.delta、idelta</h4>
+<h4 id="3deltaidelta">3、delta、idelta</h4>
 <blockquote>
-<p>delta 计算一个区间向量的第一个元素和最后一个元素之间的差值。</p>
+<p>delta 计算一个区间向量的第一个元素和最后一个元素之间的差值（适用于 Gauge）。</p>
 <p>idelta与delta函数类似，不同的是它计算最新的2个样本之间的差值。</p>
 </blockquote>
 <p>获取最近两个小时 CPU 的温度差值。</p>
-<pre><code>delta(cpu_temp_celsius{host="zeus"}[2h])
+<pre><code class="lang-text">delta(cpu_temp_celsius{host="zeus"}[2h])
 </code></pre>
-<h4 id="4histogram_quantile">4.histogram_quantile</h4>
+<h4 id="4histogram_quantile">4、histogram_quantile</h4>
 <blockquote>
 <p>计算分位数</p>
 </blockquote>
 <p>计算延迟的 P99 值。</p>
-<pre><code>histogram_quantile(0.99 , rate(prometheus_tsdb_compaction_chunk_range_bucket[5m]))
+<pre><code class="lang-text">histogram_quantile(0.99 , rate(prometheus_tsdb_compaction_chunk_range_bucket[5m]))
 </code></pre>
-<h4 id="5absent">5.absent</h4>
+<h4 id="5absent">5、absent</h4>
 <blockquote>
 <p>一般用于验证 样本是否存在，如果存在则返回空，如果不存在，则返回 1。</p>
 </blockquote>
 <p>确认节点中 node exporter 是否存在。</p>
-<pre><code>absent(up{job="node-exporter", instance="127.0.0.1:9100"})
+<pre><code class="lang-text">absent(up{job="node-exporter", instance="127.0.0.1:9100"})
 </code></pre>
-<h4 id="6absceilfloor">6.abs、ceil、floor</h4>
+<h4 id="6absceilfloor">6、abs、ceil、floor</h4>
 <blockquote>
 <p>abs() 绝对值</p>
 <p>ceil() 向上取整</p>
 <p>floor() 向下取整</p>
 </blockquote>
-<h4 id="7label_replace">7.label_replace</h4>
+<h4 id="7label_replace">7、label_replace</h4>
 <blockquote>
 <p>动态标签替换</p>
 </blockquote>
-<pre><code>label_replace(node_boot_time_seconds{instance="10.13.1.10:9100"},"node","$1","instance","(.*):9100")
+<pre><code class="lang-text">label_replace(node_boot_time_seconds{instance="&lt;node-ip&gt;:9100"},"node","$1","instance","(.*):9100")
 </code></pre>
-<pre><code>label_replace(up, "host", "$1", "instance",  "(.*):.*")
+<pre><code class="lang-text">label_replace(up, "host", "$1", "instance",  "(.*):.*")
 </code></pre>
-<pre><code>label_replace(apisix_http_status,"path","$0","matched_uri",".*")
+<pre><code class="lang-text">label_replace(apisix_http_status,"path","$0","matched_uri",".*")
 </code></pre>
-<h4 id="8label_join">8.label_join</h4>
-<pre><code>label_join(up{job="api-server",src1="a",src2="b",src3="c"}, "foo", ",", "src1", "src2", "src3")
+<h4 id="8label_join">8、label_join</h4>
+<pre><code class="lang-text">label_join(up{job="api-server",src1="a",src2="b",src3="c"}, "foo", ",", "src1", "src2", "src3")
 </code></pre>
-<h4 id="9time">9.time</h4>
+<h4 id="9time">9、time</h4>
 <blockquote>
 <p>当前时间戳</p>
 </blockquote>
-<pre><code>(time()-node_boot_time_seconds)/60/60/24
+<pre><code class="lang-text">(time()-node_boot_time_seconds)/60/60/24
 </code></pre>
-<h4 id="10group_rightgroup_left">10.group_right/group_left</h4>
-<pre><code>a * on (foo, bar) b
+<h4 id="10group_rightgroup_left">10、group_right/group_left</h4>
+<pre><code class="lang-text">a * on (foo, bar) b
 </code></pre>
-<pre><code>a * ignoring (baz) b
+<pre><code class="lang-text">a * ignoring (baz) b
 </code></pre>
-<pre><code>a * on (foo, bar) group_left(baz) b
+<pre><code class="lang-text">a * on (foo, bar) group_left(baz) b
 </code></pre>
-<pre><code>kube_node_info * on (node) group_right() kube_node_status_condition{condition="Ready",status="true"} * on (node) group_right() label_replace(node_boot_time_seconds,"node","$1","instance","(.*):9100")
+<pre><code class="lang-text">kube_node_info * on (node) group_right() kube_node_status_condition{condition="Ready",status="true"} * on (node) group_right() label_replace(node_boot_time_seconds,"node","$1","instance","(.*):9100")
 </code></pre>
-<pre><code>(sum(label_replace(label_replace(apisix_http_status,"host","$0","matched_host",".*"),"path","$0","matched_uri",".*")) by (code,path,host)) * on (host,path) group_left(service_name,ingress,namespace,service_port) (kube_ingress_path)
+<p>以下 APISIX 入口指标示例配合 <a href="../docker/apisix.html">APISIX 安装与路由验证</a> 使用，指标含义见该篇。</p>
+<pre><code class="lang-text">(sum(label_replace(label_replace(apisix_http_status,"host","$0","matched_host",".*"),"path","$0","matched_uri",".*")) by (code,path,host)) * on (host,path) group_left(service_name,ingress,namespace,service_port) (kube_ingress_path)
 </code></pre>
-<pre><code>(sum(label_replace(label_replace(apisix_http_status,"host","$0","matched_host",".*"),"path","$1","matched_uri","(/[^/.]*).*")) by (code,path,host)) * on (host,path) group_left(service_name,ingress,namespace,service_port) (kube_ingress_path)
+<pre><code class="lang-text">(sum(label_replace(label_replace(apisix_http_status,"host","$0","matched_host",".*"),"path","$1","matched_uri","(/[^/.]*).*")) by (code,path,host)) * on (host,path) group_left(service_name,ingress,namespace,service_port) (kube_ingress_path)
 </code></pre>
-<pre><code>(sum(label_replace(apisix_http_status{code!="200"}, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"}) - 
+<pre><code class="lang-text">(sum(label_replace(apisix_http_status{code!="200"}, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"}) - 
  (sum(label_replace(apisix_http_status{code!="200"} offset 15s, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"})
 </code></pre>
-<pre><code>(sum(label_replace(increase(apisix_http_status[30s]), "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"})
+<pre><code class="lang-text">(sum(label_replace(increase(apisix_http_status[30s]), "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"})
 </code></pre>
-<pre><code>(sum(label_replace(apisix_http_status{code!="200"}, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name)) - (sum(label_replace(apisix_http_status{code!="200"} offset 1d, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name))
+<pre><code class="lang-text">(sum(label_replace(apisix_http_status{code!="200"}, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name)) - (sum(label_replace(apisix_http_status{code!="200"} offset 1d, "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(service_name) kube_ingress_path{service_name="default-svc-infer01"} or sum(kube_ingress_path{service_name="default-svc-infer01"}*0) by (host,service_name))
 </code></pre>
-<h4 id="11increase">11.increase</h4>
-<p>增长量</p>
-<pre><code>increase(http_requests_total{job="apiserver"}[5m])
-</code></pre>
-<h4 id="12vector">12.vector</h4>
-<pre><code>apisix_http_status or vector(0)
+<h4 id="11vector">11、vector</h4>
+<pre><code class="lang-text">apisix_http_status or vector(0)
 </code></pre>
 <h3 id="7常用指标">7、常用指标</h3>
-<h4 id="1qpsqueries-per-second-每秒查询率">1.QPS，Queries Per Second 每秒查询率</h4>
-<pre><code>sum(label_replace(rate(apisix_http_status[30s]), "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"}
+<h4 id="1qpsqueries-per-second-每秒查询率">1、QPS，Queries Per Second 每秒查询率</h4>
+<pre><code class="lang-text">sum(label_replace(rate(apisix_http_status[30s]), "host", "$0", "matched_host", ".*")) by (host) * on (host) group_left(ingress,namespace,path,service_name,service_port) kube_ingress_path{service_name="httpbin"}
 </code></pre>
-<h4 id="2rtresponse-time-响应时间">2.RT，Response Time 响应时间</h4>
-<p>rate 计算区间向量在时间窗口内平均增长速率，会在单调性发生变化时自动中断。</p>
-<p>过去5分钟内第90个百分位数的请求延迟</p>
-<p>过去5分钟内90%请求的平均响应时间</p>
-<pre><code>histogram_quantile(0.90, sum(rate(apisix_http_latency_bucket{type="request"}[5m])) by (le))
+<h4 id="2rtresponse-time-响应时间">2、RT，Response Time 响应时间</h4>
+<p>过去5分钟内第90个百分位数的请求延迟（P90 是分位数，不是平均值）：</p>
+<pre><code class="lang-text">histogram_quantile(0.90, sum(rate(apisix_http_latency_bucket{type="request"}[5m])) by (le))
 </code></pre>
 <p><code>{le="+Inf"}</code> 是一个特殊的标签选择器，用于选择直方图中所有桶（bucket）</p>
 <p>le  less than or equal to, &lt;=</p>
 <p>+Inf 正无穷大的“溢出”桶</p>
 <h2 id="二http-api">二、HTTP API</h2>
 <p><a href="https://prometheus.io/docs/prometheus/latest/querying/api/" target="_blank">https://prometheus.io/docs/prometheus/latest/querying/api/</a></p>
-<pre><code>curl -G 'http://192.168.0.127:32070/api/v1/query_range' \
---data-urlencode 'query=sum(apisix_http_requests_total)' \
---data-urlencode 'start=2024-07-15T20:10:30.781Z' \
---data-urlencode 'end=2024-07-15T20:10:30.781Z' \
---data-urlencode 'step=15s'
+<pre><code class="lang-bash">curl <span class="hljs-attr">-G</span> <span class="hljs-string">'http://192.168.0.127:32070/api/v1/query_range'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'query=sum(apisix_http_requests_total)'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'start=2024-07-15T20:10:30.781Z'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'end=2024-07-15T20:10:30.781Z'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'step=15s'</span>
 </code></pre>
 <h2 id="三自定义metric">三、自定义metric</h2>
 <pre><code class="lang-bash">go get github.com/prometheus/client_golang/prometheus
@@ -3350,52 +3340,53 @@ go get github.com/prometheus/client_golang/prometheus/promhttp
     http.ListenAndServe(<span class="hljs-string">":8080"</span>, <span class="hljs-literal">nil</span>)
 }
 </code></pre>
-<pre><code>vim prometheus-configmap.yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: prometheus-config
-data:
-  prometheus.yml: |
+<p><code>vim prometheus-configmap.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">ConfigMap</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">prometheus-config</span>
+<span class="hljs-attr">data:</span>
+  <span class="hljs-attr">prometheus.yml:</span> <span class="hljs-string">|
     global:
       scrape_interval: 15s
     scrape_configs:
       - job_name: 'my-custom-metrics'
         static_configs:
           - targets: ['localhost:8080']
-</code></pre>
+</span></code></pre>
 <h2 id="四kube-state-metrics">四、kube-state-metrics</h2>
 <p><a href="https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md" target="_blank">https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md</a></p>
-<h3 id="1允许labels">1、允许labels</h3>
-<pre><code>vim kubeasz/roles/kube-prometheus-stack/files/kube-prometheus-stack/charts/kube-state-metrics/values.yaml
-...
-extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowlist=nodes=[*]"]
-...
+<h3 id="1允许采集-labelsannotations">1、允许采集 labels/annotations</h3>
+<p><code>vim kubeasz/roles/kube-prometheus-stack/files/kube-prometheus-stack/charts/kube-state-metrics/values.yaml</code></p>
+<pre><code class="lang-yaml"><span class="hljs-string">...</span>
+<span class="hljs-attr">extraArgs:</span> [<span class="hljs-string">"--metric-labels-allowlist=nodes=[*]"</span>, <span class="hljs-string">"--metric-annotations-allowlist=nodes=[*]"</span>]
+<span class="hljs-string">...</span>
 </code></pre>
-<pre><code>--metric-labels-allowlist=pods=[*]
+<pre><code class="lang-text">--metric-labels-allowlist=pods=[*]
 </code></pre>
-<pre><code>--metric-labels-allowlist=nodes=[*],pods=[*],persistentvolumeclaims=[*],deployments=[*],statefulsets=[*],configmaps=[*],secrets=[*],services=[*],replicasets=[*]
+<pre><code class="lang-text">--metric-labels-allowlist=nodes=[*],pods=[*],persistentvolumeclaims=[*],deployments=[*],statefulsets=[*],configmaps=[*],secrets=[*],services=[*],replicasets=[*]
 </code></pre>
-<pre><code>--metric-labels-allowlist=*=[*]
+<pre><code class="lang-text">--metric-labels-allowlist=*=[*]
 </code></pre>
-<pre><code>--metric-annotations-allowlist=pods=[*]
+<pre><code class="lang-text">--metric-annotations-allowlist=pods=[*]
 </code></pre>
-<pre><code>--metric-labels-allowlist=pods=[*],nodes=[node,failure-domain.beta.kubernetes.io/zone,topology.kubernetes.io/zone]
+<pre><code class="lang-text">--metric-labels-allowlist=pods=[*],nodes=[node,failure-domain.beta.kubernetes.io/zone,topology.kubernetes.io/zone]
 </code></pre>
 <h3 id="2查询指标">2、查询指标</h3>
+<p>端口以实际部署为准：kube-state-metrics 自身 metrics 默认 8080，下例 9090/30127 为 Prometheus 查询入口（或端口转发）。</p>
 <pre><code class="lang-bash">curl <span class="hljs-string">'http://127.0.0.1:9090/metrics'</span>
 </code></pre>
-<pre><code>curl -G 'http://127.0.0.1:9090/api/v1/query' \
---data-urlencode 'query=count(kube_node_status_condition{condition="Ready", status="false"})/count(kubelet_node_name)*100'
+<pre><code class="lang-bash">curl <span class="hljs-attr">-G</span> <span class="hljs-string">'http://127.0.0.1:9090/api/v1/query'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'query=count(kube_node_status_condition{condition="Ready", status="false"})/count(kubelet_node_name)*100'</span>
 </code></pre>
-<pre><code>curl -G 'http://127.0.0.1:30127/api/v1/query_range' \
---data-urlencode 'query=sum(apisix_http_requests_total)' \
---data-urlencode 'start=1721062917' \
---data-urlencode 'end=1721116919' \
---data-urlencode 'step=15s'
+<pre><code class="lang-bash">curl <span class="hljs-attr">-G</span> <span class="hljs-string">'http://127.0.0.1:30127/api/v1/query_range'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'query=sum(apisix_http_requests_total)'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'start=1721062917'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'end=1721116919'</span> \
+<span class="hljs-attr">--data-urlencode</span> <span class="hljs-string">'step=15s'</span>
 </code></pre>
 <h3 id="3其他">3、其他</h3>
-<pre><code>--metric-denylist=kube_deployment_spec_.* 
+<pre><code class="lang-text">--metric-denylist=kube_deployment_spec_.*
 </code></pre>
 
                                 
@@ -3414,7 +3405,7 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
                 </a>
                 
                 
-                <a href="loki.html" class="navigation navigation-next " aria-label="Next page: Loki 日志与超时排查">
+                <a href="loki.html" class="navigation navigation-next " aria-label="Next page: Loki 日志查询与排查">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3423,7 +3414,7 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Prometheus 监控与 PromQL 查询","level":"1.16.1","depth":2,"next":{"title":"Loki 日志与超时排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"previous":{"title":"Apache 多端口与虚拟主机","level":"1.15.7","depth":2,"path":"notes/linux/apache_multi_ports.md","ref":"notes/linux/apache_multi_ports.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/prometheus.md","mtime":"2026-12-29T01:39:13.467Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Prometheus 监控与 PromQL 查询","level":"1.16.1","depth":2,"next":{"title":"Loki 日志查询与排查","level":"1.16.2","depth":2,"path":"notes/linux/loki.md","ref":"notes/linux/loki.md","articles":[]},"previous":{"title":"Apache 多端口与虚拟主机","level":"1.15.7","depth":2,"path":"notes/linux/apache_multi_ports.md","ref":"notes/linux/apache_multi_ports.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/prometheus.md","mtime":"2026-12-29T05:58:30.449Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3446,8 +3437,8 @@ extraArgs: ["--metric-labels-allowlist=nodes=[*]", "--metric-annotations-allowli
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

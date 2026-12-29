@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,19 +3076,22 @@
 <h2 id="一gcc-linaro">一、gcc-linaro</h2>
 <p><a href="https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/aarch64-linux-gnu/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.tar.xz" target="_blank">gcc-linaro-7.5.0</a></p>
 <h3 id="1dockerfile">1、dockerfile</h3>
-<pre><code>From ubuntu:20.04
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> ubuntu:<span class="hljs-number">20.04</span>
 
-ENV PATH=$PATH:/root/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu/bin
-ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu/lib
+<span class="hljs-keyword">ENV</span> PATH=$PATH:/root/gcc-linaro-<span class="hljs-number">7.5</span>.<span class="hljs-number">0</span>-<span class="hljs-number">2019.12</span>-x86_64_aarch64-linux-gnu/bin
+<span class="hljs-keyword">ENV</span> LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/gcc-linaro-<span class="hljs-number">7.5</span>.<span class="hljs-number">0</span>-<span class="hljs-number">2019.12</span>-x86_64_aarch64-linux-gnu/lib
 
-WORKDIR /root
+<span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /root</span>
 
-RUN sed -i s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list &amp;&amp; \
+<span class="hljs-keyword">RUN</span><span class="language-bash"> sed <span class="hljs-attr">-i</span> s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list &amp;&amp; \
     apt update &amp;&amp; \
-    DEBIAN_FRONTEND=noninteractive apt install -y dracut git make libncurses-dev libelf-dev bison flex libssl-dev bc &amp;&amp; \
-    git clone http://192.168.0.90/kdpf/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.git &amp;&amp; \
-    alias make='make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-'
+    DEBIAN_FRONTEND=noninteractive apt install <span class="hljs-attr">-y</span> dracut git make libncurses-dev libelf-dev bison flex libssl-dev bc &amp;&amp; \
+    git <span class="hljs-built_in">clone</span> http://&lt;内部Git&gt;/kdpf/gcc-linaro-7.5.0-2019.12-x86_64_aarch64-linux-gnu.git &amp;&amp; \
+    <span class="hljs-built_in">alias</span> make=<span class="hljs-string">'make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-'</span></span>
 </code></pre>
+<blockquote>
+<p>注意：<code>RUN</code> 中的 <code>alias</code> 不会保留到后续镜像层，非交互 shell 默认也不展开别名。更稳妥的写法是直接执行 <code>make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-</code>，下面的脚本记录保留了原始写法。</p>
+</blockquote>
 <h3 id="2make_kernel">2、make_kernel</h3>
 <pre><code class="lang-bash"><span class="hljs-meta">#!/bin/bash</span>
 
@@ -3096,7 +3099,7 @@ RUN sed -i s@/archive.ubuntu.com/@/mirrors.ustc.edu.cn/@g /etc/apt/sources.list 
 
 docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> <span class="hljs-attr">-v</span> <span class="hljs-variable">$PWD</span>/out:/out gcc-linaro:1.0.0 /bin/sh <span class="hljs-attr">-c</span> <span class="hljs-string">"sh &lt;&lt; EOF
 alias make='make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- -j20'
-git clone -b build --depth=1 http://192.168.0.90/kdpf/kernel.git
+git clone -b build --depth=1 http://&lt;内部Git&gt;/kdpf/kernel.git
 cd kernel/linux-4.19.37-rt/
 make &amp;&amp; make modules_install
 cd hacl &amp;&amp; make &amp;&amp; make install &amp;&amp; cd ..
@@ -3125,7 +3128,7 @@ tar <span class="hljs-attr">-zcf</span> 4.19.37-rt19.arm64.gz 4.19.37-rt19 &amp;
 </code></pre>
 <h2 id="二multiarch">二、multiarch</h2>
 <p><a href="https://github.com/multiarch/qemu-user-static" target="_blank">https://github.com/multiarch/qemu-user-static</a></p>
-<h3 id="一运行环境">一、运行环境</h3>
+<h3 id="1运行环境">1、运行环境</h3>
 <pre><code class="lang-bash"><span class="hljs-comment">#docker run --rm --privileged multiarch/qemu-user-static --reset -p yes</span>
 
 docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">--privileged</span> multiarch/qemu-user-static <span class="hljs-attr">--reset</span>
@@ -3134,10 +3137,10 @@ docker <span class="hljs-built_in">cp</span> $(docker create <span class="hljs-a
 </code></pre>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> <span class="hljs-attr">-v</span> /root/qemu-aarch64-static:/usr/bin/qemu-aarch64-static ubuntu bash
 </code></pre>
-<h3 id="二多阶段构建">二、多阶段构建</h3>
-<pre><code class="lang-dockerfile">vim Dockerfile
-
-<span class="hljs-keyword">FROM</span> multiarch/qemu-<span class="hljs-keyword">user</span>-static as qemu
+<h3 id="2多阶段构建">2、多阶段构建</h3>
+<pre><code class="lang-bash">vim Dockerfile
+</code></pre>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> multiarch/qemu-<span class="hljs-keyword">user</span>-static as qemu
 
 <span class="hljs-keyword">FROM</span> arm64v8/ubuntu:<span class="hljs-number">20.04</span>
 
@@ -3178,12 +3181,13 @@ docker <span class="hljs-built_in">cp</span> $(docker create <span class="hljs-a
 <span class="hljs-keyword">CMD</span><span class="language-bash"> [ <span class="hljs-string">"bash"</span>, <span class="hljs-string">"/a.sh"</span> ]</span>
 </code></pre>
 <h4 id="2运行-docker-实验功能">2)、运行 docker 实验功能</h4>
-<pre><code>vim /etc/docker/daemon.json
-{
-    "experimental": true
+<pre><code class="lang-bash">vim /etc/docker/daemon.json
+</code></pre>
+<pre><code class="lang-json">{
+    <span class="hljs-string">"experimental"</span>: <span class="hljs-literal">true</span>
 }
-
-systemctl daemon-reload
+</code></pre>
+<pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart docker
 </code></pre>
 <h4 id="3构建">3)、构建</h4>
@@ -3193,9 +3197,7 @@ systemctl restart docker
 <blockquote>
 <p>文件中指定在传递给 docker 引擎 时需要忽略掉的文件或文件夹</p>
 </blockquote>
-<pre><code>comment
-
-#代表根目录（上下文环境目录中）中以abc开头的任意直接子目录或者直接子文件将被忽略
+<pre><code class="lang-text">#代表根目录（上下文环境目录中）中以abc开头的任意直接子目录或者直接子文件将被忽略
 #如/abc  abc.txt
 /abc*
 
@@ -3207,7 +3209,7 @@ systemctl restart docker
 #如 /file1/file2/abc  /file1/file2/abc.txt
 */*/abc*
 
-#排除根目录中的文件和目录，其名称是单字符扩展名temp。例如，/tempa与/tempb被排除在外。
+#匹配 temp 后跟任意单个字符的文件或目录。例如，/tempa 与 /tempb 被排除在外。
 temp?    
 
 #Docker还支持一个**匹配任意数量目录（包括零）的特殊通配符字符串
@@ -3227,14 +3229,14 @@ README-secret.md
 README-secret.md
 !README*.md
 #README-secret.md 不会被忽略
-
-您甚至可以使用该.dockerignore文件来排除Dockerfile和.dockerignore文件。这些文件仍然发送到守护程序，因为它需要它们来完成它的工作。但是ADD和COPY命令不会将它们复制到图像中。
 </code></pre>
+<blockquote>
+<p>甚至可以使用 .dockerignore 文件来排除 Dockerfile 和 .dockerignore 文件。这些文件仍然会发送到守护进程，因为构建需要它们；但 ADD 和 COPY 命令不会将它们复制到镜像中。</p>
+</blockquote>
 <h3 id="3从-docker-image-拷贝文件">3、从 docker image 拷贝文件</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-v</span> <span class="hljs-variable">$PWD</span>:/opt/mount <span class="hljs-attr">--rm</span> <span class="hljs-attr">--entrypoint</span> <span class="hljs-built_in">cp</span> multiarch/qemu-user-static /usr/bin/qemu-aarch64-static /opt/mount/
 </code></pre>
-<pre><code class="lang-bash">docker <span class="hljs-built_in">cp</span> $(docker create <span class="hljs-attr">--rm</span> multiarch/qemu-user-static):/usr/bin/qemu-aarch64-static ./
-</code></pre>
+<p>另一种 <code>docker cp</code> 写法见上文「1、运行环境」小节。</p>
 <h3 id="4在-x86-运行-arm-容器">4、在 x86 运行 arm 容器</h3>
 <pre><code class="lang-bash">apt install qemu-user-static
 docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> <span class="hljs-attr">-v</span> /usr/bin/qemu-aarch64-static:/usr/bin/qemu-aarch64-static arm64v8/ubuntu:20.04 <span class="hljs-built_in">uname</span> <span class="hljs-attr">-m</span>
@@ -3265,7 +3267,7 @@ docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"多架构镜像与交叉编译","level":"1.12.9","depth":2,"next":{"title":"debootstrap 构建基础镜像","level":"1.12.10","depth":2,"path":"notes/docker/debootstrap.md","ref":"notes/docker/debootstrap.md","articles":[]},"previous":{"title":"Buildah 编译与镜像构建","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/multiarch.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"多架构镜像与交叉编译","level":"1.12.9","depth":2,"next":{"title":"debootstrap 构建基础镜像","level":"1.12.10","depth":2,"path":"notes/docker/debootstrap.md","ref":"notes/docker/debootstrap.md","articles":[]},"previous":{"title":"Buildah 编译与镜像构建","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/multiarch.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3288,8 +3290,8 @@ docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

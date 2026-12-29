@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3100,49 +3100,49 @@ git checkout v3.11
 git describe
 </code></pre>
 <h3 id="3修改依赖ansible的版本为27x">3、修改依赖ansible的版本为2.7.x</h3>
-<pre><code>vim requirements.txt
-ansible==2.7.12
+<pre><code class="lang-bash">vim requirements.txt
+</code></pre>
+<pre><code class="lang-text">ansible==2.7.12
 </code></pre>
 <h3 id="4安装依赖">4、安装依赖</h3>
 <pre><code class="lang-bash">pip install <span class="hljs-attr">-r</span> requirements.txt <span class="hljs-attr">-i</span> https://pypi.tuna.tsinghua.edu.cn/simple
 </code></pre>
 <h3 id="5编写hostslocalhost">5、编写hosts.localhost</h3>
-<pre><code>cat inventory/hosts.localhost
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> inventory/hosts.localhost
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-comment">#bare minimum hostfile</span>
 
-#bare minimum hostfile
-
-[OSEv3:children]
+<span class="hljs-section">[OSEv3:children]</span>
 masters
 nodes
 etcd
 
-[OSEv3:vars]
-# if your target hosts are Fedora uncomment this
-#ansible_python_interpreter=/usr/bin/python3
-openshift_deployment_type=origin
-openshift_portal_net=172.30.0.0/16
-# localhost likely doesn't meet the minimum requirements
-openshift_disable_check=disk_availability,memory_availability,docker_image_availability,docker_storage
+<span class="hljs-section">[OSEv3:vars]</span>
+<span class="hljs-comment"># if your target hosts are Fedora uncomment this</span>
+<span class="hljs-comment">#ansible_python_interpreter=/usr/bin/python3</span>
+<span class="hljs-attr">openshift_deployment_type</span>=origin
+<span class="hljs-attr">openshift_portal_net</span>=172.30.0.0/<span class="hljs-number">16</span>
+<span class="hljs-comment"># localhost likely doesn't meet the minimum requirements</span>
+<span class="hljs-attr">openshift_disable_check</span>=disk_availability,memory_availability,docker_image_availability,docker_storage
 
-openshift_node_groups=[{'name': 'node-config-all-in-one', 'labels': ['node-role.kubernetes.io/master=true', 'node-role.kubernetes.io/infra=true', 'node-role.kubernetes.io/compute=true']}]
+<span class="hljs-attr">openshift_node_groups</span>=[{<span class="hljs-string">'name'</span>: <span class="hljs-string">'node-config-all-in-one'</span>, <span class="hljs-string">'labels'</span>: [<span class="hljs-string">'node-role.kubernetes.io/master=true'</span>, <span class="hljs-string">'node-role.kubernetes.io/infra=true'</span>, <span class="hljs-string">'node-role.kubernetes.io/compute=true'</span>]}]
 
-[masters]
-localhost ansible_connection=local
+<span class="hljs-section">[masters]</span>
+localhost <span class="hljs-attr">ansible_connection</span>=local
 
-[etcd]
-localhost ansible_connection=local
+<span class="hljs-section">[etcd]</span>
+localhost <span class="hljs-attr">ansible_connection</span>=local
 
-[nodes]
-# openshift_node_group_name should refer to a dictionary with matching key of name in list openshift_node_groups.
-localhost ansible_connection=local openshift_node_group_name="node-config-all-in-one"
+<span class="hljs-section">[nodes]</span>
+<span class="hljs-comment"># openshift_node_group_name should refer to a dictionary with matching key of name in list openshift_node_groups.</span>
+localhost <span class="hljs-attr">ansible_connection</span>=local openshift_node_group_name=<span class="hljs-string">"node-config-all-in-one"</span>
 </code></pre>
 <h3 id="6做好本地对自己的免密修改hosts文件">6、做好本地对自己的免密，修改hosts文件</h3>
-<pre><code>cat /etc/hosts
-
-192.168.21.90 hl
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/hosts
+<span class="hljs-comment"># &lt;NODE_IP&gt; &lt;HOSTNAME&gt;</span>
 
 ssh-keygen
-ssh-copy-id hl
+ssh-copy-id &lt;HOSTNAME&gt;
 </code></pre>
 <h3 id="7准备">7、准备</h3>
 <pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-i</span> inventory/hosts.localhost playbooks/prerequisites.yml
@@ -3181,9 +3181,9 @@ ssh-copy-id hl
 <pre><code class="lang-bash">yum makecache fast
 </code></pre>
 <h3 id="9提前拉取镜像deploy_clusteryml会拉取">9、提前拉取镜像（deploy_cluster.yml会拉取）</h3>
-<pre><code>imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-plane:v3.11 docker.io/openshift/origin-deployer:v3.11 docker.io/openshift/origin-docker-registry:v3.11 docker.io/openshift/origin-pod:v3.11 quay.io/coreos/etcd:v3.2.22 docker.io/openshift/origin-haproxy-router:v3.11 docker.io/openshift/origin-control-plane:v3.11.0 docker.io/openshift/origin-deployer:v3.11.0 docker.io/openshift/origin-haproxy-router:v3.11.0 docker.io/openshift/origin-pod:v3.11.0  docker.io/openshift/origin-docker-registry:v3.11.0)
+<pre><code class="lang-bash">imgs=(docker.io/cockpit/kubernetes:latest docker.io/openshift/origin-control-plane:v3.11 docker.io/openshift/origin-deployer:v3.11 docker.io/openshift/origin-docker-registry:v3.11 docker.io/openshift/origin-pod:v3.11 quay.io/coreos/etcd:v3.2.22 docker.io/openshift/origin-haproxy-router:v3.11 docker.io/openshift/origin-control-plane:v3.11.0 docker.io/openshift/origin-deployer:v3.11.0 docker.io/openshift/origin-haproxy-router:v3.11.0 docker.io/openshift/origin-pod:v3.11.0  docker.io/openshift/origin-docker-registry:v3.11.0)
 
-for img in ${imgs[@]};do docker pull $img;done
+<span class="hljs-keyword">for</span> img <span class="hljs-keyword">in</span> <span class="hljs-variable">${imgs[@]}</span>;<span class="hljs-keyword">do</span> docker pull <span class="hljs-variable">$img</span>;<span class="hljs-keyword">done</span>
 </code></pre>
 <h3 id="10提前安装相关软件deploy_clusteryml会安装">10、提前安装相关软件（deploy_cluster.yml会安装）</h3>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install origin-node-3.11* origin-clients-3.11* origin-3.11* conntrack-tools
@@ -3197,77 +3197,81 @@ pip install pyOpenSSL cryptography
 <h3 id="12部署">12、部署</h3>
 <pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-i</span> inventory/hosts.localhost playbooks/deploy_cluster.yml
 </code></pre>
-<h3 id="13卸载部署失败是可用从第7步重新开始">13、卸载（部署失败是可用，从第7步重新开始）</h3>
+<h3 id="13卸载部署失败时可用从第7步重新开始">13、卸载（部署失败时可用，从第7步重新开始）</h3>
 <pre><code class="lang-bash">ansible-playbook <span class="hljs-attr">-i</span> inventory/hosts.localhost playbooks/adhoc/uninstall_openshift.yml
 </code></pre>
 <h3 id="14创建管理用户和密码">14、创建管理用户和密码</h3>
-<pre><code>htpasswd -c /etc/origin/master/htpasswd admin
+<pre><code class="lang-bash">htpasswd <span class="hljs-attr">-c</span> /etc/origin/master/htpasswd admin
 </code></pre>
 <h3 id="15登录">15、登录</h3>
-<pre><code>https://yani.srv.world:8443/console
+<pre><code class="lang-text">https://&lt;MASTER_HOST&gt;:8443/console
 </code></pre>
 <h2 id="二多节点部署">二、多节点部署</h2>
 <p><a href="https://docs.projectcalico.org/v3.7/getting-started/openshift/installation" target="_blank">配置calico</a></p>
 <h3 id="1hosts文件">1、hosts文件</h3>
-<pre><code>[OSEv3:children]
+<pre><code class="lang-ini"><span class="hljs-section">[OSEv3:children]</span>
 masters
 nodes
 etcd
 nfs
 
-[OSEv3:vars]
-ansible_ssh_user=root
-# If ansible_ssh_user is not root, ansible_become must be set to true
-#ansible_become=true
-openshift_deployment_type=origin
+<span class="hljs-section">[OSEv3:vars]</span>
+<span class="hljs-attr">ansible_ssh_user</span>=root
+<span class="hljs-comment"># If ansible_ssh_user is not root, ansible_become must be set to true</span>
+<span class="hljs-comment">#ansible_become=true</span>
+<span class="hljs-attr">openshift_deployment_type</span>=origin
 
-# openshift version
-openshift_image_tag=v3.11
-openshift_release=v3.11
+<span class="hljs-comment"># openshift version</span>
+<span class="hljs-attr">openshift_image_tag</span>=v3.11
+<span class="hljs-attr">openshift_release</span>=v3.11
 
-# use calico
-os_sdn_network_plugin_name=cni
-openshift_use_calico=true
-openshift_use_openshift_sdn=false
+<span class="hljs-comment"># use calico</span>
+<span class="hljs-attr">os_sdn_network_plugin_name</span>=cni
+<span class="hljs-attr">openshift_use_calico</span>=<span class="hljs-literal">true</span>
+<span class="hljs-attr">openshift_use_openshift_sdn</span>=<span class="hljs-literal">false</span>
 
-openshift_master_identity_providers=[{'name': 'htpasswd_auth', 'login': 'true', 'challenge': 'true', 'kind': 'HTPasswdPasswordIdentityProvider'}]
-#openshift_master_htpasswd_users={'admin': '$apr1$RbOvaj8r$LEqJqG6V/O/i7Pfyyyyyy.', 'user': '$apr1$MfsFK97I$enQjqHCh2LL8w4EBwNrrrr'}
-openshift_master_default_subdomain=apps.srv.world
-# allow unencrypted connection within cluster
-openshift_docker_insecure_registries=172.30.0.0/16
-#openshift_disable_check=disk_availability,docker_storage,memory_availability,docker_image_availability
-openshift_disable_check=docker_storage,docker_image_availability
+<span class="hljs-attr">openshift_master_identity_providers</span>=[{<span class="hljs-string">'name'</span>: <span class="hljs-string">'htpasswd_auth'</span>, <span class="hljs-string">'login'</span>: <span class="hljs-string">'true'</span>, <span class="hljs-string">'challenge'</span>: <span class="hljs-string">'true'</span>, <span class="hljs-string">'kind'</span>: <span class="hljs-string">'HTPasswdPasswordIdentityProvider'</span>}]
+<span class="hljs-comment">#openshift_master_htpasswd_users={'admin': '$apr1$RbOvaj8r$LEqJqG6V/O/i7Pfyyyyyy.', 'user': '$apr1$MfsFK97I$enQjqHCh2LL8w4EBwNrrrr'}</span>
+<span class="hljs-attr">openshift_master_default_subdomain</span>=apps.srv.world
+<span class="hljs-comment"># allow unencrypted connection within cluster</span>
+<span class="hljs-attr">openshift_docker_insecure_registries</span>=172.30.0.0/<span class="hljs-number">16</span>
+<span class="hljs-comment">#openshift_disable_check=disk_availability,docker_storage,memory_availability,docker_image_availability</span>
+<span class="hljs-attr">openshift_disable_check</span>=docker_storage,docker_image_availability
 
-[masters]
-master.srv.world openshift_schedulable=true containerized=false
+<span class="hljs-section">[masters]</span>
+master.srv.world <span class="hljs-attr">openshift_schedulable</span>=<span class="hljs-literal">true</span> containerized=<span class="hljs-literal">false</span>
 
-[etcd]
+<span class="hljs-section">[etcd]</span>
 master.srv.world
 
-[nfs]
+<span class="hljs-section">[nfs]</span>
 master.srv.world
 
-[nodes]
-# defined values for [openshift_node_group_name] in the file below
-# [/usr/share/ansible/openshift-ansible/roles/openshift_facts/defaults/main.yml]
-#master.srv.world openshift_node_group_name='node-config-master-infra'
-#master.srv.world openshift_node_group_name='node-config-master'
-#node2.srv.world openshift_node_group_name='node-config-infra'
-#master.srv.world openshift_node_group_name='node-config-all-in-one'
+<span class="hljs-section">[nodes]</span>
+<span class="hljs-comment"># defined values for [openshift_node_group_name] in the file below</span>
+<span class="hljs-comment"># [/usr/share/ansible/openshift-ansible/roles/openshift_facts/defaults/main.yml]</span>
+<span class="hljs-comment">#master.srv.world openshift_node_group_name='node-config-master-infra'</span>
+<span class="hljs-comment">#master.srv.world openshift_node_group_name='node-config-master'</span>
+<span class="hljs-comment">#node2.srv.world openshift_node_group_name='node-config-infra'</span>
+<span class="hljs-comment">#master.srv.world openshift_node_group_name='node-config-all-in-one'</span>
 
-master.srv.world openshift_node_group_name='node-config-master-infra'
-node1.srv.world openshift_node_group_name='node-config-compute'
+master.srv.world <span class="hljs-attr">openshift_node_group_name</span>=<span class="hljs-string">'node-config-master-infra'</span>
+node1.srv.world <span class="hljs-attr">openshift_node_group_name</span>=<span class="hljs-string">'node-config-compute'</span>
 </code></pre>
 <h3 id="2安装calicoctl客户端">2、安装calicoctl客户端</h3>
-<pre><code>curl -O -L https://github.com/projectcalico/calicoctl/releases/download/v3.1.3/calicoctl
-chmod a+x calicoctl
-mv calicoctl /bin
+<pre><code class="lang-bash">curl <span class="hljs-attr">-O</span> <span class="hljs-attr">-L</span> https://github.com/projectcalico/calicoctl/releases/download/v3.1.3/calicoctl
+<span class="hljs-built_in">chmod</span> a+x calicoctl
+<span class="hljs-built_in">mv</span> calicoctl /bin
 calicoctl node status
 </code></pre>
 <h3 id="3nfs">3、nfs</h3>
-<pre><code class="lang-console">[root@ctrl ~]# cat /etc/exports
-/var/nfsshare *(rw,sync,no_subtree_check,no_root_squash)
+<pre><code class="lang-bash">[root@ctrl ~]# <span class="hljs-built_in">cat</span> /etc/exports
 </code></pre>
+<pre><code class="lang-text">/var/nfsshare *(rw,sync,no_subtree_check,no_root_squash)
+</code></pre>
+<blockquote>
+<p>kubernetes-incubator/external-storage 仓库已归档，后续项目为 <a href="https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner" target="_blank">nfs-subdir-external-provisioner</a>。</p>
+</blockquote>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/kubernetes-incubator/external-storage.git
 <span class="hljs-built_in">cd</span> external-storage/nfs-client
 <span class="hljs-comment"># https://medium.com/faun/openshift-dynamic-nfs-persistent-volume-using-nfs-client-provisioner-fcbb8c9344e</span>
@@ -3275,31 +3279,35 @@ calicoctl node status
 kubectl patch storageclass managed-nfs-storage <span class="hljs-attr">-p</span> <span class="hljs-string">'{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'</span>
 </code></pre>
 <h3 id="4若要更改网络相关还需要删除cni相关的配置文件">4、若要更改网络相关，还需要删除cni相关的配置文件</h3>
+<blockquote>
+<p>仅在确认要重置节点网络配置时执行，会中断现有 Pod 网络。</p>
+</blockquote>
 <pre><code class="lang-bash"><span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /etc/cni/net.d/*
 </code></pre>
 <h2 id="三使用">三、使用</h2>
 <h3 id="1查看节点信息">1、查看节点信息</h3>
-<pre><code>oc get nodes
-oc get nodes --show-labels=true
+<pre><code class="lang-bash">oc get nodes
+oc get nodes <span class="hljs-attr">--show-labels</span>=<span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="2oc-client-tool">2、oc client tool</h3>
-<pre><code>oc whoami
-system:admin
+<pre><code class="lang-bash">oc <span class="hljs-built_in">whoami</span>
+</code></pre>
+<pre><code class="lang-text">system:admin
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># 在其他节点运行oc命令需要先登录</span>
+oc login https://&lt;MASTER_HOST&gt;:8443 <span class="hljs-attr">-u</span> developer
 
-在其他节点运行oc命令需要先登录
-oc login https://yani.srv.world:8443 -u developer
-
-退出
-os logout
+<span class="hljs-comment"># 退出</span>
+oc <span class="hljs-built_in">logout</span>
 </code></pre>
 <h3 id="3查看openshift资源类型">3、查看openshift资源类型</h3>
-<pre><code>oc api-resources
+<pre><code class="lang-bash">oc api-resources
 </code></pre>
 <h3 id="4查看pod">4、查看pod</h3>
-<pre><code>oc get pods
+<pre><code class="lang-bash">oc get pods
 </code></pre>
 <h3 id="5查看pod详细信息">5、查看pod详细信息</h3>
-<pre><code>oc describe pods
+<pre><code class="lang-bash">oc describe pods
 </code></pre>
 
                                 
@@ -3327,7 +3335,7 @@ os logout
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"next":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"previous":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/openshift.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenShift 3.11 单节点部署","level":"1.13.12","depth":2,"next":{"title":"Calico 网络与 BGP 路由","level":"1.13.13","depth":2,"path":"notes/docker/calico.md","ref":"notes/docker/calico.md","articles":[]},"previous":{"title":"KubeEdge 云边部署","level":"1.13.11","depth":2,"path":"notes/docker/kubeedge.md","ref":"notes/docker/kubeedge.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/openshift.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3350,8 +3358,8 @@ os logout
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

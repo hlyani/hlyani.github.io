@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3076,7 +3076,7 @@
 <blockquote>
 <p> jinja2 是 Flask 作者开发的一个模板系统 </p>
 </blockquote>
-<p><a href="https://jinja.palletsprojects.com/en/2.10.x/" target="_blank">jinja2 官网</a></p>
+<p><a href="https://jinja.palletsprojects.com/" target="_blank">jinja2 官网（当前版本文档）</a> · <a href="https://jinja.palletsprojects.com/en/2.10.x/" target="_blank">旧版 2.10.x 文档</a></p>
 <h2 id="一安装">一、安装</h2>
 <h3 id="1安装jinja2">1、安装jinja2</h3>
 <pre><code class="lang-bash">pip install jinja2
@@ -3098,20 +3098,20 @@
 </ul>
 <p>​        {# #}</p>
 <p>例子：</p>
-<pre><code>{# This is jinja code
+<pre><code class="lang-jinja"><span class="hljs-comment">{# This is jinja code
     {% for file in filenames %}
     ...
     {% endfor %}
-#}
-</code></pre>
+#}</span><span class="language-xml">
+</span></code></pre>
 <blockquote>
-<p> 可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor最为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。 </p>
+<p> 可以看到，for循环的使用方式和Python比较类似，但是没有了句尾的冒号，另外需要使用endfor作为结尾，其实在jinja2中，if也是一样的，结尾需要使用endif。</p>
 </blockquote>
 <h3 id="1变量">1、变量</h3>
-<pre><code>&lt;p&gt;this is a dicectory:{{ mydict['key'] }} &lt;/p&gt;
-&lt;p&gt;this is a list:{{ mylist[3] }} &lt;/p&gt;
-&lt;p&gt;this is a object:{{ myobject.something() }} &lt;/p&gt;
-</code></pre>
+<pre><code class="lang-jinja"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>this is a dicectory:</span><span class="hljs-template-variable">{{ mydict['key'] }}</span><span class="language-xml"> <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>this is a list:</span><span class="hljs-template-variable">{{ mylist[3] }}</span><span class="language-xml"> <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>this is a object:</span><span class="hljs-template-variable">{{ myobject.something() }}</span><span class="language-xml"> <span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+</span></code></pre>
 <h3 id="2过滤器">2、过滤器</h3>
 <blockquote>
 <p> 变量可以通过“过滤器”进行修改，过滤器可以理解为是jinja2里面的内置函数和字符串处理函数。 </p>
@@ -3128,8 +3128,8 @@
 <td>渲染时值不转义</td>
 </tr>
 <tr>
-<td>capitialize</td>
-<td>把值的首字母转换成大写，其他子母转换为小写</td>
+<td>capitalize</td>
+<td>把值的首字母转换成大写，其他字母转换为小写</td>
 </tr>
 <tr>
 <td>lower</td>
@@ -3168,57 +3168,60 @@
 <td>把值转换成整型</td>
 </tr>
 </tbody></table>
-<pre><code>{{ 'abc' | captialize  }}
+<pre><code class="lang-jinja"><span class="hljs-template-variable">{{ 'abc' | capitalize  }}</span><span class="language-xml">
 # Abc
  
-{{ 'abc' | upper  }}
+</span><span class="hljs-template-variable">{{ 'abc' | upper  }}</span><span class="language-xml">
 # ABC
  
-{{ 'hello world' | title  }}
+</span><span class="hljs-template-variable">{{ 'hello world' | title  }}</span><span class="language-xml">
 # Hello World
  
-{{ "hello world" | replace('world','daxin') | upper }}
+</span><span class="hljs-template-variable">{{ "hello world" | replace('world','daxin') | upper }}</span><span class="language-xml">
 # HELLO DAXIN
  
-{{ 18.18 | round | int }}
+</span><span class="hljs-template-variable">{{ 18.18 | round | int }}</span><span class="language-xml">
 # 18
-</code></pre>
+</span></code></pre>
 <h3 id="3控制结构">3、控制结构</h3>
-<pre><code>{% if daxin.safe %}
+<pre><code class="lang-jinja"><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">if</span></span> daxin.safe %}</span><span class="language-xml">
 daxin is safe.
-{% elif daxin.dead %}
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">elif</span></span> daxin.dead %}</span><span class="language-xml">
 daxin is dead
-{% else %}
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">else</span></span> %}</span><span class="language-xml">
 daxin is okay
-{% endif %}
-</code></pre>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endif</span></span> %}</span><span class="language-xml">
+</span></code></pre>
 <h3 id="4for-循环">4、for 循环</h3>
-<pre><code>&lt;title&gt;{% block title %}{% endblock %}&lt;/title&gt;
-&lt;ul&gt;
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>{% block title %}{% endblock %}<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
 {% for user in users %}
-  &lt;li&gt;&lt;a href="{{ user.url }}"&gt;{{ user.username }}&lt;/a&gt;&lt;/li&gt;
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"{{ user.url }}"</span>&gt;</span>{{ user.username }}<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
 {% endfor %}
-&lt;/ul&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
 </code></pre>
 <blockquote>
 <p>循环生成</p><li></li><p></p>
 </blockquote>
-<pre><code>&lt;ul&gt;
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
     {% for user in users %}
-    &lt;li&gt;{{ user.username|title }}&lt;/li&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>{{ user.username|title }}<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
     {% endfor %}
-&lt;/ul&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
 </code></pre>
 <blockquote>
 <p>迭代字典</p>
 </blockquote>
-<pre><code>&lt;dl&gt;
-    {% for key, value in my_dict.iteritems() %}
-    &lt;dt&gt;{{ key }}&lt;/dt&gt;
-    &lt;dd&gt;{{ value}}&lt;/dd&gt;
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">dl</span>&gt;</span>
+    {% for key, value in my_dict.items() %}
+    <span class="hljs-tag">&lt;<span class="hljs-name">dt</span>&gt;</span>{{ key }}<span class="hljs-tag">&lt;/<span class="hljs-name">dt</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">dd</span>&gt;</span>{{ value}}<span class="hljs-tag">&lt;/<span class="hljs-name">dd</span>&gt;</span>
     {% endfor %}
-&lt;/dl&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">dl</span>&gt;</span>
 </code></pre>
+<blockquote>
+<p>Python 3 的字典使用 <code>items()</code>；旧例中的 <code>iteritems()</code> 是 Python 2 方法，Python 3 下会报错。</p>
+</blockquote>
 <blockquote>
 <p> 在for循环中，jinja2还提供了一些特殊的变量，用以来获取当前的遍历状态 </p>
 </blockquote>
@@ -3283,26 +3286,26 @@ daxin is okay
 <blockquote>
 <p>使用继承， 这里定义了四处 block，即：head，title，content，footer。那怎么进行继承和变量替换呢？注意看下面的文件 </p>
 </blockquote>
-<pre><code>{% extend "base.html" %}       # 继承base.html文件
- 
-{% block title %} Dachenzi {% endblock %}   # 定制title部分的内容
- 
-{% block head %}
-    {{  super()  }}        # 用于获取原有的信息
-    &lt;style type='text/css'&gt;
-    .important { color: #FFFFFF }
-    &lt;/style&gt;
-{% endblock %}   
- 
-# 其他不修改的原封不动的继承
-</code></pre>
+<pre><code class="lang-jinja"><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">extends</span></span> "base.html" %}</span><span class="language-xml">       </span><span class="hljs-comment">{# 继承base.html文件，标签是 extends 不是 extend #}</span><span class="language-xml">
+
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">block</span></span> title %}</span><span class="language-xml"> Dachenzi </span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endblock</span></span> %}</span><span class="language-xml">   </span><span class="hljs-comment">{# 定制title部分的内容 #}</span><span class="language-xml">
+
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">block</span></span> head %}</span><span class="language-xml">
+    </span><span class="hljs-template-variable">{{  super()  }}</span><span class="language-xml">        </span><span class="hljs-comment">{# 用于获取原有的信息 #}</span><span class="language-xml">
+    <span class="hljs-tag">&lt;<span class="hljs-name">style</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'text/css'</span>&gt;</span><span class="language-css">
+    <span class="hljs-selector-class">.important</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#FFFFFF</span> }
+    </span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+</span><span class="hljs-template-tag">{% <span class="hljs-name"><span class="hljs-name">endblock</span></span> %}</span><span class="language-xml">   
+
+</span><span class="hljs-comment">{# 其他不修改的原封不动的继承 #}</span><span class="language-xml">
+</span></code></pre>
 <h2 id="三基本使用方法">三、基本使用方法</h2>
-<pre><code>&gt;&gt;&gt; from jinja2 import Template
-&gt;&gt;&gt; template = Template('Hello {{ name }}!')
-&gt;&gt;&gt; template.render(name='John Doe')
-u'Hello John Doe!'
+<pre><code class="lang-python"><span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-keyword">from</span> jinja2 <span class="hljs-keyword">import</span> Template
+<span class="hljs-meta">&gt;&gt;&gt; </span>template = Template(<span class="hljs-string">'Hello {{ name }}!'</span>)
+<span class="hljs-meta">&gt;&gt;&gt; </span>template.<span class="hljs-title function_ invoke__">render</span>(name=<span class="hljs-string">'John Doe'</span>)
+<span class="hljs-string">'Hello John Doe!'</span>
 </code></pre>
-<p>大多数应用都在初始化的时候撞见一个Environment对象，并用它加载模板。Environment支持两种加载方式：</p>
+<p>大多数应用都在初始化的时候创建一个Environment对象，并用它加载模板。Environment 通过加载器读取模板，常用的有：</p>
 <ul>
 <li>PackageLoader：包加载器</li>
 </ul>
@@ -3346,7 +3349,7 @@ template.<span class="hljs-title function_ invoke__">render</span>(name=<span cl
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Jinja2 模板渲染","level":"1.20.12","depth":2,"next":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"previous":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/jinja2.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Jinja2 模板渲染","level":"1.20.12","depth":2,"next":{"title":"SQLAlchemy 数据库连接与 ORM","level":"1.20.13","depth":2,"path":"notes/python/sqlalchemy.md","ref":"notes/python/sqlalchemy.md","articles":[]},"previous":{"title":"Django 最小健康检查","level":"1.20.11","depth":2,"path":"notes/python/django.md","ref":"notes/python/django.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/jinja2.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3369,8 +3372,8 @@ template.<span class="hljs-title function_ invoke__">render</span>(name=<span cl
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

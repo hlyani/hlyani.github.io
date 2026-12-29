@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3095,18 +3095,17 @@
 <h2 id="二概念">二、概念</h2>
 <p><strong>Epoch</strong>： 所有的样本数据都输入到模型中，称为一个<code>epoch</code>
 <strong>Iteration</strong>： 一个Batch的样本输入到模型中，称为一个<code>Iteration</code>
-<strong>Batchsize</strong>： 一个批次的大小，一个<code>Epoch=Batchsize*Iteration</code></p>
+<strong>Batchsize</strong>： 一个批次的大小；每个 Epoch 内：样本总数 = <code>Batchsize × Iteration</code>（Iteration 即批次数）</p>
 <ul>
 <li><p>torchrun作为PyTorch官方提供的分布式训练工具。torchrun通过简单的命令行接口，使得用户可以轻松地启动多进程训练，极大地降低了入门门槛。</p>
 </li>
-<li><p>accelerate则是Hugging Face推出的一款分布式训练工具，特别适合使用Hugging Face生态系统的用户。accelerate支持多种后端，包括PyTorch、TensorFlow等，具有很高的灵活性和可扩展性。</p>
+<li><p>accelerate则是Hugging Face推出的一款分布式训练工具，特别适合使用Hugging Face生态系统的用户。accelerate基于PyTorch，支持DeepSpeed、FSDP、Megatron-LM等多种后端，具有很高的灵活性和可扩展性。</p>
 </li>
 <li><p>deepspeed是由微软开发的一款高性能分布式训练库，特别适合对性能和训练规模有更高要求的用户。它提供了丰富的优化功能，如混合精度训练、梯度累积、ZeRO优化等，能够显著提高训练速度和内存利用率。deepspeed在大规模模型训练中表现出色，被广泛应用于诸如BERT、GPT-3等大型语言模型的训练。</p>
 </li>
 <li><p>Megatron则是由NVIDIA开发的一款专为大规模模型训练设计的分布式训练框架。它通过模型并行和数据并行相结合的方式，实现了高效的分布式训练。Megatron在处理超大规模模型时表现出色，能够充分利用多GPU和多节点的计算资源，显著缩短训练时间。</p>
-<ul>
-<li><strong>ZeRO (Zero Redundancy Optimizer)</strong> 零冗余优化器 (Zero Redundancy Optimizer，简称ZeRO，是微软DeepSpeed库的核心)。是一种用于大规模分布式深度学习模型训练的优化方法，由微软的 DeepSpeed 提出。其主要目标是通过<strong>优化显存利用率</strong>，实现超大规模模型（如数百亿或数万亿参数）的高效训练。ZeRO 通过减少冗余的数据存储和计算需求，使得在多 GPU 系统上高效训练成为可能。</li>
-</ul>
+</li>
+<li><p><strong>ZeRO (Zero Redundancy Optimizer)</strong> 零冗余优化器 (Zero Redundancy Optimizer，简称ZeRO，是微软DeepSpeed库的核心)。是一种用于大规模分布式深度学习模型训练的优化方法，由微软的 DeepSpeed 提出。其主要目标是通过<strong>优化显存利用率</strong>，实现超大规模模型（如数百亿或数万亿参数）的高效训练。ZeRO 通过减少冗余的数据存储和计算需求，使得在多 GPU 系统上高效训练成为可能。</p>
 </li>
 </ul>
 <p>大模型单位：</p>
@@ -3121,7 +3120,7 @@
 <li>“70b” 意味着模型有大约 700 亿个参数。</li>
 </ul>
 <p><strong>1.模型权重</strong></p>
-<p>模型权重是模型参数中的一部分，通常是指神经网络中连接权重（weights）。这些权重决定了输入特征与网络层之间的连接强度，以及在前向传播过程中特征的传递方式。所以模型</p>
+<p>模型权重是模型参数中的一部分，通常是指神经网络中连接权重（weights）。这些权重决定了输入特征与网络层之间的连接强度，以及在前向传播过程中特征的传递方式。</p>
 <p><strong>2.梯度</strong></p>
 <p>在训练过程中，计算梯度用于更新模型参数。梯度与模型参数的维度相同。</p>
 <p><strong>3.优化器参数</strong></p>
@@ -3140,44 +3139,44 @@
 <p>在计算过程中，可能需要一些临时缓冲区来存储临时数据，例如中间梯度计算结果等。减少中间变量也可以节省显存，这就体现出函数式编程语言的优势了。</p>
 <p><strong>7.硬件和依赖库的开销</strong></p>
 <p>显卡或其他硬件设备以及使用的深度学习框架在进行计算时也会占用一些显存。</p>
-<h2 id="ib">IB</h2>
-<pre><code>ibstat
+<h2 id="三ibinfiniband">三、IB（InfiniBand）</h2>
+<pre><code class="lang-bash">ibstat
 ibstatus
 ibv_devinfo
 ibv_devices
-rdma link
+rdma <span class="hljs-built_in">link</span>
 </code></pre>
-<pre><code>mlnx_perf -i ib0 | grep rdma
+<pre><code class="lang-bash">mlnx_perf <span class="hljs-attr">-i</span> ib0 | grep rdma
 </code></pre>
-<pre><code>  resources:
-    requests:
-      rdma/rdma_shared_device_a: 1
-    limits:
-      rdma/rdma_shared_device_a: 1
-  securityContext:
-    capabilities:
-      add:
-      - IPC_LOCK
+<pre><code class="lang-yaml">  <span class="hljs-attr">resources:</span>
+    <span class="hljs-attr">requests:</span>
+      <span class="hljs-attr">rdma/rdma_shared_device_a:</span> <span class="hljs-number">1</span>
+    <span class="hljs-attr">limits:</span>
+      <span class="hljs-attr">rdma/rdma_shared_device_a:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">securityContext:</span>
+    <span class="hljs-attr">capabilities:</span>
+      <span class="hljs-attr">add:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">IPC_LOCK</span>
 </code></pre>
-<h2 id="gpu">GPU</h2>
-<pre><code>nvidia-smi pmon
+<h2 id="四gpu">四、GPU</h2>
+<pre><code class="lang-bash">nvidia-smi pmon
 </code></pre>
-<pre><code>nvidia-smi -r
+<pre><code class="lang-bash">nvidia-smi <span class="hljs-attr">-r</span>
 </code></pre>
-<pre><code>docker run -it --rm \
-  -v /hl/megatron-deepspeed-llama2/megatron-deepspeed-llama2:/root/megatron-deepspeed-llama2 \
-  -w /root/megatron-deepspeed-llama2 \
-  -v /opt/hyhal:/opt/hyhal \
-  --device=/dev/kfd \
-  --device=/dev/dri \
-  --security-opt seccomp=unconfined \
-  --cap-add=SYS_PTRACE \
-  --shm-size=16G \
-  --net=host \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> \
+  <span class="hljs-attr">-v</span> /path/to/megatron-deepspeed-llama2:/root/megatron-deepspeed-llama2 \
+  <span class="hljs-attr">-w</span> /root/megatron-deepspeed-llama2 \
+  <span class="hljs-attr">-v</span> /opt/hyhal:/opt/hyhal \
+  <span class="hljs-attr">--device</span>=/dev/kfd \
+  <span class="hljs-attr">--device</span>=/dev/dri \
+  <span class="hljs-attr">--security-opt</span> seccomp=unconfined \
+  <span class="hljs-attr">--cap-add</span>=SYS_PTRACE \
+  <span class="hljs-attr">--shm-size</span>=16G \
+  <span class="hljs-attr">--net</span>=host \
   megatron-deepspeed-llama2 \
   bash
 </code></pre>
-<h2 id="pytorch">pytorch</h2>
+<h2 id="五pytorch">五、PyTorch</h2>
 <pre><code class="lang-bash">python <span class="hljs-attr">-c</span>  <span class="hljs-string">"import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"</span>
 </code></pre>
 <p>NCCL</p>
@@ -3209,7 +3208,7 @@ rdma link
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"next":{"title":"TensorFlow 与 Keras 环境配置","level":"1.8.8","depth":2,"path":"notes/ai/tensorflow_and_keras.md","ref":"notes/ai/tensorflow_and_keras.md","articles":[]},"previous":{"title":"Ollama 与 vLLM 模型服务","level":"1.8.6","depth":2,"path":"notes/ai/ollama_vllm.md","ref":"notes/ai/ollama_vllm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/ML.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"机器学习与分布式训练","level":"1.8.7","depth":2,"next":{"title":"TensorFlow 与 Keras 环境配置","level":"1.8.8","depth":2,"path":"notes/ai/tensorflow_and_keras.md","ref":"notes/ai/tensorflow_and_keras.md","articles":[]},"previous":{"title":"Ollama 与 vLLM 模型服务","level":"1.8.6","depth":2,"path":"notes/ai/ollama_vllm.md","ref":"notes/ai/ollama_vllm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/ML.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3232,8 +3231,8 @@ rdma link
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

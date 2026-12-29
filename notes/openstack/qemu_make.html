@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3081,29 +3081,35 @@
 </blockquote>
 <h2 id="一安装依赖">一、安装依赖</h2>
 <h3 id="1安装-ninja">1、安装 ninja</h3>
-<pre><code>git clone git://github.com/ninja-build/ninja.git &amp;&amp; cd ninja
- ./configure.py --bootstrap
-cp ninja /usr/bin/
-ninja --version
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/ninja-build/ninja.git &amp;&amp; <span class="hljs-built_in">cd</span> ninja
+ ./configure.py <span class="hljs-attr">--bootstrap</span>
+<span class="hljs-built_in">cp</span> ninja /usr/bin/
+ninja <span class="hljs-attr">--version</span>
 </code></pre>
+<blockquote>
+<p>GitHub 已停用 <code>git://</code> 协议，旧地址需换成 <code>https://</code>。</p>
+</blockquote>
 <h3 id="2安装其他依赖">2、安装其他依赖</h3>
-<pre><code>dnf install -y glib2 glib2-devel gtk2-devel
+<pre><code class="lang-bash">dnf install <span class="hljs-attr">-y</span> glib2 glib2-devel gtk2-devel
 </code></pre>
+<blockquote>
+<p>这是原环境补装的依赖；编译还需 gcc、make、python3 等基础工具，完整依赖以 QEMU 文档为准。</p>
+</blockquote>
 <h2 id="二编译-qemu">二、编译 QEMU</h2>
 <h3 id="1拉取源码">1、拉取源码</h3>
-<pre><code class="lang-bash">git clome https://github.com/qemu/qemu.git
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/qemu/qemu.git
 </code></pre>
 <h3 id="2开始构建">2、开始构建</h3>
-<pre><code>cd qemu/
-mkdir build
-cd build
-../configure --target-list=aarch64-softmmu,aarch64-linux-user
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> qemu/
+<span class="hljs-built_in">mkdir</span> build
+<span class="hljs-built_in">cd</span> build
+../configure <span class="hljs-attr">--target-list</span>=aarch64-softmmu,aarch64-linux-user
 </code></pre>
-<pre><code>../configure --target-list=aarch64-softmmu,aarch64-linux-user --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
+<pre><code class="lang-bash">../configure <span class="hljs-attr">--target-list</span>=aarch64-softmmu,aarch64-linux-user <span class="hljs-attr">--enable-spice</span> <span class="hljs-attr">--enable-vnc</span> <span class="hljs-attr">--enable-guest-agent</span> <span class="hljs-attr">--enable-libusb</span> <span class="hljs-attr">--enable-usb-redir</span>
 </code></pre>
-<pre><code>../configure --target-list=x86_64-softmmu,x86_64-linux-user --enable-kvm --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
+<pre><code class="lang-bash">../configure <span class="hljs-attr">--target-list</span>=x86_64-softmmu,x86_64-linux-user <span class="hljs-attr">--enable-kvm</span> <span class="hljs-attr">--enable-spice</span> <span class="hljs-attr">--enable-vnc</span> <span class="hljs-attr">--enable-guest-agent</span> <span class="hljs-attr">--enable-libusb</span> <span class="hljs-attr">--enable-usb-redir</span>
 </code></pre>
-<pre><code>../configure --target-list=aarch64-softmmu,aarch64-linux-user,x86_64-softmmu,x86_64-linux-user --enable-kvm --enable-spice --enable-vnc --enable-guest-agent --enable-libusb --enable-usb-redir
+<pre><code class="lang-bash">../configure <span class="hljs-attr">--target-list</span>=aarch64-softmmu,aarch64-linux-user,x86_64-softmmu,x86_64-linux-user <span class="hljs-attr">--enable-kvm</span> <span class="hljs-attr">--enable-spice</span> <span class="hljs-attr">--enable-vnc</span> <span class="hljs-attr">--enable-guest-agent</span> <span class="hljs-attr">--enable-libusb</span> <span class="hljs-attr">--enable-usb-redir</span>
 </code></pre>
 <blockquote>
 <p>--target-list 指定需要编译的 target（guest）</p>
@@ -3117,8 +3123,8 @@ cd build
 <pre><code class="lang-bash">make install
 </code></pre>
 <h3 id="5验证">5、验证</h3>
-<pre><code>qemu-system-aarch64 --version
-qemu-aarch64 --version
+<pre><code class="lang-bash">qemu-system-aarch64 <span class="hljs-attr">--version</span>
+qemu-aarch64 <span class="hljs-attr">--version</span>
 </code></pre>
 <blockquote>
 <p>qemu-aarch64 是用户模式的模拟器（更精确的表述应该是系统调用模拟器）</p>
@@ -3132,15 +3138,18 @@ qemu-aarch64 --version
 yum install edk2.git-aarch64
 </code></pre>
 <h3 id="2配置-qemu">2、配置 qemu</h3>
-<pre><code>vim /etc/libvirt/qemu.conf
-
-nvram = ["/usr/share/edk2.git/aarch64/QEMU_EFI-pflash.raw:/usr/share/edk2.git/aarch64/vars-template-pflash.raw"]
+<pre><code class="lang-bash">vim /etc/libvirt/qemu.conf
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-attr">nvram</span> = [<span class="hljs-string">"/usr/share/edk2.git/aarch64/QEMU_EFI-pflash.raw:/usr/share/edk2.git/aarch64/vars-template-pflash.raw"</span>]
 </code></pre>
 <h3 id="3重启-libvirt">3、重启 libvirt</h3>
 <pre><code class="lang-bash">systemctl restart libvirtd
 </code></pre>
 <h2 id="四configure-可选参数">四、configure 可选参数</h2>
-<pre><code class="lang-console">[root@centos8 build]# ../configure --help
+<blockquote>
+<p>以下为 QEMU 5.x 时期 <code>../configure --help</code> 的输出存档，可选参数随版本有增删，以当前源码的 <code>--help</code> 为准。</p>
+</blockquote>
+<pre><code class="lang-text">[root@centos8 build]# ../configure --help
 
 Usage: configure [options]
 Options: [defaults in brackets after descriptions]
@@ -3397,7 +3406,7 @@ NOTE: The object files are built at the place where configure is launched
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"QEMU 源码编译","level":"1.18.5","depth":2,"next":{"title":"QEMU Guest Agent 配置","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"previous":{"title":"qemu-img 磁盘镜像转换","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/qemu_make.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"QEMU 源码编译","level":"1.18.5","depth":2,"next":{"title":"QEMU Guest Agent 配置","level":"1.18.6","depth":2,"path":"notes/openstack/qga.md","ref":"notes/openstack/qga.md","articles":[]},"previous":{"title":"qemu-img 磁盘镜像转换","level":"1.18.4","depth":2,"path":"notes/linux/qemu_img.md","ref":"notes/linux/qemu_img.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/qemu_make.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3420,8 +3429,8 @@ NOTE: The object files are built at the place where configure is launched
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

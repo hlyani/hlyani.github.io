@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,20 +3073,23 @@
                                 
                                 <h1 id="selenium-webdriver-浏览器自动化">Selenium WebDriver 浏览器自动化</h1>
 <p>浏览器启动失败先核对浏览器、驱动与 Selenium 的版本。能打开页面却取不到元素时，检查元素是否在 iframe 内，再按可见或可点击条件显式等待。逐步调试可使用本地测试页。</p>
+<blockquote>
+<p>本文记录基于 Selenium 2.48 的旧版用法。<code>find_element_by_*</code> 系列方法在 Selenium 4.3 起已移除，新版请改用 <code>driver.find_element(By.NAME, "wd")</code> 形式（<code>from selenium.webdriver.common.by import By</code>）；Selenium 4.6+ 内置 Selenium Manager，可自动下载匹配的浏览器驱动，通常无需手动指定驱动路径。</p>
+</blockquote>
 <h2 id="一准备">一、准备</h2>
 <h3 id="1环境要求">1、环境要求</h3>
 <ul>
-<li>Window 操作系统</li>
+<li>Windows 操作系统</li>
 <li>Python3.5.0-amd64(64位)</li>
 <li>Selenium 2.48.0</li>
 <li>Pycharm(2017.1.1)</li>
 </ul>
 <h3 id="2selenium-with-python中文文档">2、Selenium with Python中文文档</h3>
-<p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">https://selenium-python-zh.readthedocs.io/en/latest/index.html</a></p>
+<p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">Selenium with Python 中文文档</a></p>
 <h3 id="3谷歌驱动">3、谷歌驱动</h3>
-<p><a href="https://sites.google.com/a/chromium.org/chromedriver/" target="_blank">https://sites.google.com/a/chromium.org/chromedriver/</a></p>
+<p>旧下载地址为 <a href="https://sites.google.com/a/chromium.org/chromedriver/" target="_blank">https://sites.google.com/a/chromium.org/chromedriver/</a>，现已迁移到 <a href="https://googlechromelabs.github.io/chrome-for-testing/" target="_blank">Chrome for Testing</a>，按浏览器版本下载匹配的 chromedriver。</p>
 <h3 id="4将驱动下载解压配置解压后的驱动位置">4、将驱动下载，解压，配置解压后的驱动位置</h3>
-<pre><code>driver = webdriver.Chrome(r"D:\chromedriver\chromedriver.exe")
+<pre><code class="lang-python">driver = webdriver.<span class="hljs-title function_ invoke__">Chrome</span>(<span class="hljs-string">r"D:\chromedriver\chromedriver.exe"</span>)
 </code></pre>
 <h3 id="5安装selenium又名webdriver">5、安装selenium（又名webdriver）</h3>
 <pre><code class="lang-bash">pip install selenium
@@ -3121,7 +3124,7 @@ elem.<span class="hljs-title function_ invoke__">send_keys</span>(<span class="h
 <span class="hljs-comment">#发送回车按键</span>
 elem.<span class="hljs-title function_ invoke__">send_keys</span>(Keys.<span class="hljs-property">RETURN</span>)
 
-<span class="hljs-comment">#判断返回内容中是否包含 "百度百科"</span>
+<span class="hljs-comment">#确认返回内容中不包含 "百度百科"</span>
 <span class="hljs-keyword">assert</span> <span class="hljs-string">"百度百科"</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> driver.<span class="hljs-property">page_source</span>
 
 <span class="hljs-comment">#关闭webdriver实例</span>
@@ -3132,16 +3135,16 @@ driver.<span class="hljs-title function_ invoke__">close</span>()
 </code></pre>
 <h2 id="三其他相关">三、其他相关</h2>
 <h3 id="1获取html-dom对象的常用方法">1、获取html dom对象的常用方法</h3>
-<pre><code>element = driver.find_element_by_id("passwd-id")
-element = driver.find_element_by_name("passwd")
-element = driver.find_element_by_xpath("//input[@id='passwd-id']")
+<pre><code class="lang-python">element = driver.<span class="hljs-title function_ invoke__">find_element_by_id</span>(<span class="hljs-string">"passwd-id"</span>)
+element = driver.<span class="hljs-title function_ invoke__">find_element_by_name</span>(<span class="hljs-string">"passwd"</span>)
+element = driver.<span class="hljs-title function_ invoke__">find_element_by_xpath</span>(<span class="hljs-string">"//input[@id='passwd-id']"</span>)
 </code></pre>
 <h3 id="2填写表格">2、填写表格</h3>
-<pre><code>element = driver.find_element_by_xpath("//select[@name='name']")
-all_options = element.find_elements_by_tag_name("option")
-for option in all_options:
-    print("Value is: %s" % option.get_attribute("value"))
-    option.click()
+<pre><code class="lang-python">element = driver.<span class="hljs-title function_ invoke__">find_element_by_xpath</span>(<span class="hljs-string">"//select[@name='name']"</span>)
+all_options = element.<span class="hljs-title function_ invoke__">find_elements_by_tag_name</span>(<span class="hljs-string">"option"</span>)
+<span class="hljs-keyword">for</span> option <span class="hljs-keyword">in</span> all_options:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">"Value is: %s"</span> % option.<span class="hljs-title function_ invoke__">get_attribute</span>(<span class="hljs-string">"value"</span>))
+    option.<span class="hljs-title function_ invoke__">click</span>()
 </code></pre>
 <h3 id="3选择">3、选择</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">from</span> selenium.webdriver.support.ui <span class="hljs-keyword">import</span> Select
@@ -3151,8 +3154,8 @@ select.<span class="hljs-title function_ invoke__">select_by_visible_text</span>
 select.<span class="hljs-title function_ invoke__">select_by_value</span>(value)
 </code></pre>
 <h3 id="4取消option选择">4、取消OPTION选择</h3>
-<pre><code>select = Select(driver.find_element_by_id('id'))
-select.deselect_all()
+<pre><code class="lang-python">select = Select(driver.<span class="hljs-title function_ invoke__">find_element_by_id</span>(<span class="hljs-string">'id'</span>))
+select.<span class="hljs-title function_ invoke__">deselect_all</span>()
 </code></pre>
 <h3 id="5拖放">5、拖放</h3>
 <pre><code class="lang-python">element = driver.<span class="hljs-title function_ invoke__">find_element_by_name</span>(<span class="hljs-string">"source"</span>)
@@ -3163,7 +3166,7 @@ action_chains = ActionChains(driver)
 action_chains.<span class="hljs-title function_ invoke__">drag_and_drop</span>(element, target).<span class="hljs-title function_ invoke__">perform</span>()
 </code></pre>
 <h3 id="6查找元素">6、查找元素</h3>
-<pre><code>find_element_by_id
+<pre><code class="lang-text">find_element_by_id
 find_element_by_name
 find_element_by_xpath
 find_element_by_link_text
@@ -3173,22 +3176,7 @@ find_element_by_class_name
 find_element_by_css_selector
 </code></pre>
 <h3 id="7其余请参照官网文档">7、其余请参照官网文档</h3>
-<p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">https://selenium-python-zh.readthedocs.io/en/latest/index.html</a></p>
-<h2 id="四例子">四、例子</h2>
-<pre><code class="lang-python"><span class="hljs-comment">#导包</span>
-<span class="hljs-keyword">from</span> selenium <span class="hljs-keyword">import</span> webdriver
-<span class="hljs-keyword">from</span> selenium.webdriver.common.keys <span class="hljs-keyword">import</span> Keys
-
-driver = webdriver.<span class="hljs-title function_ invoke__">Chrome</span>(<span class="hljs-string">r"D:\chromedriver\chromedriver.exe"</span>)
-driver.<span class="hljs-title function_ invoke__">get</span>(<span class="hljs-string">"http://www.baidu.com"</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-string">"百度一下"</span> <span class="hljs-keyword">in</span> driver.<span class="hljs-property">title</span>
-elem = driver.<span class="hljs-title function_ invoke__">find_element_by_name</span>(<span class="hljs-string">"wd"</span>)
-elem.<span class="hljs-title function_ invoke__">clear</span>()
-elem.<span class="hljs-title function_ invoke__">send_keys</span>(<span class="hljs-string">"hello"</span>)
-elem.<span class="hljs-title function_ invoke__">send_keys</span>(Keys.<span class="hljs-property">RETURN</span>)
-<span class="hljs-keyword">assert</span> <span class="hljs-string">"百度百科"</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> driver.<span class="hljs-property">page_source</span>
-driver.<span class="hljs-title function_ invoke__">close</span>()
-</code></pre>
+<p><a href="https://selenium-python-zh.readthedocs.io/en/latest/index.html" target="_blank">Selenium with Python 中文文档</a></p>
 
                                 
                                 </section>
@@ -3215,7 +3203,7 @@ driver.<span class="hljs-title function_ invoke__">close</span>()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Selenium WebDriver 浏览器自动化","level":"1.21.11","depth":2,"next":{"title":"Hadoop 与大数据环境部署","level":"1.22.1","depth":2,"path":"notes/bigdata/bigdata_deploy.md","ref":"notes/bigdata/bigdata_deploy.md","articles":[]},"previous":{"title":"Scrapy 项目与数据提取","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/webdriver.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Selenium WebDriver 浏览器自动化","level":"1.21.11","depth":2,"next":{"title":"Hadoop 与大数据环境部署","level":"1.22.1","depth":2,"path":"notes/bigdata/bigdata_deploy.md","ref":"notes/bigdata/bigdata_deploy.md","articles":[]},"previous":{"title":"Scrapy 项目与数据提取","level":"1.21.10","depth":2,"path":"notes/python/scrapy.md","ref":"notes/python/scrapy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/webdriver.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3238,8 +3226,8 @@ driver.<span class="hljs-title function_ invoke__">close</span>()
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

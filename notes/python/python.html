@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,31 +3074,38 @@
                                 <h1 id="python-环境与常用代码">Python 环境与常用代码</h1>
 <p>先用 <code>python -c "import sys; print(sys.executable)"</code> 和 <code>python -m pip --version</code> 核对环境。终端和 Notebook 导入结果不一致时，检查 <a href="../other/jupyter.html">Jupyter 内核</a>。隔离环境见 <a href="../linux/conda.html">Conda</a>。</p>
 <h2 id="一安装">一、安装</h2>
-<pre><code>wget https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tgz
-./configure --enable-optimizations --with-ensurepip=install --with-openssl=/usr/local/openssl-1.1.1 --with-openssl-rpath=auto
-make altinstall -j 20
+<pre><code class="lang-bash">wget https://www.python.org/ftp/python/3.13.0/Python-3.13.0.tgz
+tar <span class="hljs-attr">-xzf</span> Python-3.13.0.tgz
+<span class="hljs-built_in">cd</span> Python-3.13.0
+./configure <span class="hljs-attr">--enable-optimizations</span> <span class="hljs-attr">--with-ensurepip</span>=install <span class="hljs-attr">--with-openssl</span>=/usr/local/openssl-1.1.1 <span class="hljs-attr">--with-openssl-rpath</span>=auto
+make altinstall <span class="hljs-attr">-j</span> 20
 </code></pre>
 <h2 id="二查看-gpu-是否可用">二、查看 gpu 是否可用</h2>
 <pre><code class="lang-bash">python <span class="hljs-attr">-c</span>  <span class="hljs-string">"import torch; print(torch.cuda.is_available()); print(torch.cuda.device_count())"</span>
 python <span class="hljs-attr">-c</span> <span class="hljs-string">"import torch.distributed as dist; print(dist.is_nccl_available())"</span>
 </code></pre>
-<h2 id="三代码片断">三、代码片断</h2>
+<p>分布式训练与显存、IB 相关的进一步检查见 <a href="../ai/ML.html">机器学习与分布式训练</a>。</p>
+<h2 id="三代码片段">三、代码片段</h2>
 <h3 id="1enumerate-zip">1、enumerate， zip</h3>
-<pre><code>for i, v in enumerate(['tic', 'tac', 'toe']):
+<pre><code class="lang-python"><span class="hljs-keyword">for</span> i, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>([<span class="hljs-string">'tic'</span>, <span class="hljs-string">'tac'</span>, <span class="hljs-string">'toe'</span>]):
+    <span class="hljs-built_in">print</span>(i, v)
 
-for q, a in zip(questions, answers):
+<span class="hljs-keyword">for</span> q, a <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(questions, answers):
+    <span class="hljs-built_in">print</span>(q, a)
 
-&gt;&gt;&gt; for x in range(1, 11):
-...     print(repr(x).rjust(2), repr(x*x).rjust(3), end=' ')
-...     # 注意前一行 'end' 的使用
-...     print(repr(x*x*x).rjust(4))
+<span class="hljs-meta">&gt;&gt;&gt; </span><span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>):
+<span class="hljs-meta">... </span>    <span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(x).<span class="hljs-title function_ invoke__">rjust</span>(<span class="hljs-number">2</span>), <span class="hljs-built_in">repr</span>(x*x).<span class="hljs-title function_ invoke__">rjust</span>(<span class="hljs-number">3</span>), end=<span class="hljs-string">' '</span>)
+<span class="hljs-meta">... </span>    <span class="hljs-comment"># 注意前一行 'end' 的使用</span>
+<span class="hljs-meta">... </span>    <span class="hljs-built_in">print</span>(<span class="hljs-built_in">repr</span>(x*x*x).<span class="hljs-title function_ invoke__">rjust</span>(<span class="hljs-number">4</span>))
 
-for x in range(1, 11):
-...     print('{0:2d} {1:3d} {2:4d}'.format(x, x*x, x*x*x))
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">11</span>):
+<span class="hljs-meta">... </span>    <span class="hljs-built_in">print</span>(<span class="hljs-string">'{0:2d} {1:3d} {2:4d}'</span>.<span class="hljs-title function_ invoke__">format</span>(x, x*x, x*x*x))
 </code></pre>
 <h3 id="2remove_all_whitespace">2、remove_all_whitespace</h3>
-<pre><code>def remove_all_whitespace(text: str) -&gt; str:
-    """
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> re
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">remove_all_whitespace</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">"""
     移除字符串中的所有空白字符（包括空格、换行、制表符等）
 
     Args:
@@ -3106,8 +3113,8 @@ for x in range(1, 11):
 
     Returns:
         处理后的无空白字符文本
-    """
-    return re.sub(r'\s+', '', text)
+    """</span>
+    <span class="hljs-keyword">return</span> re.<span class="hljs-title function_ invoke__">sub</span>(<span class="hljs-string">r'\s+'</span>, <span class="hljs-string">''</span>, text)
 </code></pre>
 <h3 id="3collect_tools_from_modules">3、collect_tools_from_modules</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">collect_tools_from_modules</span>(<span class="hljs-params">module_paths</span>):
@@ -3125,6 +3132,9 @@ for x in range(1, 11):
 </code></pre>
 <h3 id="4load_modules">4、load_modules</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">load_modules</span>(<span class="hljs-params">package=<span class="hljs-string">"src.agents"</span></span>):
+    <span class="hljs-keyword">import</span> importlib
+    <span class="hljs-keyword">import</span> pkgutil
+
     <span class="hljs-keyword">for</span> _, module_name, _ <span class="hljs-keyword">in</span> pkgutil.<span class="hljs-title function_ invoke__">iter_modules</span>([package.<span class="hljs-title function_ invoke__">replace</span>(<span class="hljs-string">"."</span>, <span class="hljs-string">"/"</span>)]):
         <span class="hljs-comment"># 排除 agents.py</span>
         <span class="hljs-keyword">if</span> module_name <span class="hljs-keyword">in</span> [<span class="hljs-string">"agents"</span>]:
@@ -3145,14 +3155,15 @@ for x in range(1, 11):
             <span class="hljs-built_in">print</span>(<span class="hljs-string">f"加载模块 <span class="hljs-subst">{module_name}</span> 失败: <span class="hljs-subst">{e}</span>"</span>)
 </code></pre>
 <h3 id="5exc_infotrue">5、exc_info=True</h3>
-<pre><code>logger.error(f"Failed to connect to Redis: {e}", exc_info=True)
+<pre><code class="lang-python">logger.<span class="hljs-title function_ invoke__">error</span>(<span class="hljs-string">f"Failed to connect to Redis: <span class="hljs-subst">{e}</span>"</span>, exc_info=<span class="hljs-literal">True</span>)
 </code></pre>
+<p><code>exc_info=True</code> 会把当前异常栈写入日志。日志级别、处理器与轮转配置见 <a href="python_logging.html">Python logging</a>。</p>
 <h3 id="6列表推导式生成器表达式">6、列表推导式、生成器表达式</h3>
-<pre><code># 列表推导式
-lst = [x * 2 for x in range(5)]  # [0, 2, 4, 6, 8]
+<pre><code class="lang-python"><span class="hljs-comment"># 列表推导式</span>
+lst = [x * <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>)]  <span class="hljs-comment"># [0, 2, 4, 6, 8]</span>
 
-# 生成器表达式
-gen = (x * 2 for x in range(5))  # 生成器对象
+<span class="hljs-comment"># 生成器表达式</span>
+gen = (x * <span class="hljs-number">2</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5</span>))  <span class="hljs-comment"># 生成器对象</span>
 </code></pre>
 
                                 
@@ -3180,7 +3191,7 @@ gen = (x * 2 for x in range(5))  # 生成器对象
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 环境与常用代码","level":"1.20.1","depth":2,"next":{"title":"Conda 环境管理","level":"1.20.2","depth":2,"path":"notes/linux/conda.md","ref":"notes/linux/conda.md","articles":[]},"previous":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 环境与常用代码","level":"1.20.1","depth":2,"next":{"title":"Conda 环境管理","level":"1.20.2","depth":2,"path":"notes/linux/conda.md","ref":"notes/linux/conda.md","articles":[]},"previous":{"title":"LFS 上安装 OpenStack","level":"1.19.15","depth":2,"path":"notes/openstack/lsf_install_openstack.md","ref":"notes/openstack/lsf_install_openstack.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/python.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3203,8 +3214,8 @@ gen = (x * 2 for x in range(5))  # 生成器对象
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

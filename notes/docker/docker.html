@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,7 +3072,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="docker-安装与操作">Docker 安装与操作</h1>
-<p>常见问题可直接查看<a href="#%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3">磁盘空间不足</a>和<a href="#39%E5%AE%B9%E5%99%A8%E5%8F%8D%E5%A4%8D%E9%80%80%E5%87%BA%E4%B8%8E%E5%AD%98%E5%82%A8%E9%94%99%E8%AF%AF">容器反复退出</a>。多服务部署见 <a href="docker_compose.html">Docker Compose</a>。</p>
+<p>常见问题可直接查看<a href="#40%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3">磁盘空间不足</a>和<a href="#41%E5%AE%B9%E5%99%A8%E5%8F%8D%E5%A4%8D%E9%80%80%E5%87%BA%E4%B8%8E%E5%AD%98%E5%82%A8%E9%94%99%E8%AF%AF">容器反复退出</a>。多服务部署见 <a href="docker_compose.html">Docker Compose</a>。</p>
 <h2 id="一常用">一、常用</h2>
 <h3 id="1安装-docker-engine">1、安装 Docker Engine</h3>
 <p>按 <a href="https://docs.docker.com/engine/install/" target="_blank">Docker Engine 安装文档</a> 选择发行版和架构。安装后检查客户端、服务端、存储驱动和可用空间。</p>
@@ -3089,12 +3089,12 @@ curl <span class="hljs-attr">-sL</span> https://github.com/docker/buildx/release
 docker buildx version
 </code></pre>
 <h3 id="2二进制安装">2、二进制安装</h3>
-<pre><code>wget https://download.docker.com/linux/static/stable/aarch64/docker-20.10.8.tgz
+<pre><code class="lang-bash">wget https://download.docker.com/linux/static/stable/aarch64/docker-20.10.8.tgz
 
-#wget https://download.docker.com/linux/static/stable/x86_64/docker-20.10.8.tgz
+<span class="hljs-comment">#wget https://download.docker.com/linux/static/stable/x86_64/docker-20.10.8.tgz</span>
 
-tar -zxvf docker-20.10.8.tgz
-cp docker/* /usr/bin/
+tar <span class="hljs-attr">-zxvf</span> docker-20.10.8.tgz
+<span class="hljs-built_in">cp</span> docker/* /usr/bin/
 dockerd &amp;
 </code></pre>
 <blockquote>
@@ -3136,7 +3136,7 @@ dockerd &amp;
 <span class="hljs-attr">WantedBy</span>=multi-user.target
 </code></pre>
 <blockquote>
-<p>cat /etc/systemd/system/docker.socket </p>
+<p>cat /etc/systemd/system/docker.socket</p>
 </blockquote>
 <pre><code class="lang-ini"><span class="hljs-section">[Unit]</span>
 <span class="hljs-attr">Description</span>=Docker Socket for the API
@@ -3158,7 +3158,7 @@ docker save <span class="hljs-attr">-o</span> registry.tar.gz registry:latest
 docker load &lt; registry.tar.gz
 docker load <span class="hljs-attr">-i</span> registry.tar.gz
 </code></pre>
-<pre><code>docker export &lt;容器ID&gt; | docker import - &lt;镜像名&gt;[:标签]
+<pre><code class="lang-bash">docker <span class="hljs-built_in">export</span> &lt;容器ID&gt; | docker import - &lt;镜像名&gt;[:标签]
 </code></pre>
 <blockquote>
 <p>docker-squash</p>
@@ -3167,13 +3167,13 @@ docker load <span class="hljs-attr">-i</span> registry.tar.gz
 <pre><code class="lang-bash">docker save &lt;image <span class="hljs-built_in">id</span>&gt; | <span class="hljs-built_in">sudo</span> docker-squash <span class="hljs-attr">-t</span> newtag | docker load
 </code></pre>
 <h3 id="4启动容器">4、启动容器</h3>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/mysql:/etc/mysql <span class="hljs-attr">-p</span> 3306:3306 <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=qwe mariadb
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">--restart</span>=always <span class="hljs-attr">-v</span> /opt/mysql:/etc/mysql <span class="hljs-attr">-p</span> 3306:3306 <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=&lt;root密码&gt; mariadb
 
-docker run <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=123456 <span class="hljs-attr">-p</span> 3306:3306 <span class="hljs-attr">-v</span> /tmp/my.cnf:/etc/mysql/my.cnf <span class="hljs-attr">-d</span> mariadb
+docker run <span class="hljs-attr">--name</span> mariadb <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=&lt;root密码&gt; <span class="hljs-attr">-p</span> 3306:3306 <span class="hljs-attr">-v</span> /tmp/my.cnf:/etc/mysql/my.cnf <span class="hljs-attr">-d</span> mariadb
 </code></pre>
 <h3 id="5使用dockerpy">5、使用dockerpy</h3>
-<pre><code>&gt;&gt;&gt; import docker
-&gt;&gt;&gt; client = docker.DockerClient(base_url='unix://var/run/docker.sock')
+<pre><code class="lang-pycon"><span class="hljs-meta prompt_">&gt;&gt;&gt;</span> <span class="language-python"><span class="hljs-keyword">import</span> docker</span>
+<span class="hljs-meta prompt_">&gt;&gt;&gt;</span> <span class="language-python">client = docker.<span class="hljs-title function_ invoke__">DockerClient</span>(base_url=<span class="hljs-string">'unix://var/run/docker.sock'</span>)</span>
 </code></pre>
 <h3 id="6docker-update">6、docker update</h3>
 <pre><code class="lang-bash">docker update <span class="hljs-attr">--restart</span>=always wiki
@@ -3181,9 +3181,9 @@ docker update <span class="hljs-attr">--cpu-shares</span> 512 <span class="hljs-
 docker update <span class="hljs-attr">--kernel-memory</span> 80M <span class="hljs-built_in">test</span>
 </code></pre>
 <h3 id="7查看容器ip地址id">7、查看容器ip地址、id</h3>
-<pre><code class="lang-bash">docker inspect <span class="hljs-attr">-f</span> <span class="hljs-string">'\{\{.NetworkSettings.IPAddress\}\}'</span> wiki
-docker inspect <span class="hljs-attr">-f</span> <span class="hljs-string">'\{\{.Id\}\}'</span> registry
-docker inspect <span class="hljs-attr">--format</span> <span class="hljs-string">'\{\{.Id\}\}'</span> registry
+<pre><code class="lang-bash">docker inspect <span class="hljs-attr">-f</span> <span class="hljs-string">'{{.NetworkSettings.IPAddress}}'</span> wiki
+docker inspect <span class="hljs-attr">-f</span> <span class="hljs-string">'{{.Id}}'</span> registry
+docker inspect <span class="hljs-attr">--format</span> <span class="hljs-string">'{{.Id}}'</span> registry
 </code></pre>
 <h3 id="8查看全部容器id占用空间">8、查看全部容器id、占用空间</h3>
 <pre><code class="lang-bash">docker ps <span class="hljs-attr">-qa</span>
@@ -3200,25 +3200,31 @@ docker diff
 
 docker commit <span class="hljs-attr">--change</span>=<span class="hljs-string">'CMD ["gunicorn", "-b", "0.0.0.0:80", "httpbin:app", "-k", "gevent"]'</span> c24d49252bdc httpbin:<span class="hljs-built_in">test</span>
 </code></pre>
+<blockquote>
+<p>交互式登录建议用 <code>docker login --username=[userName] --password-stdin [registryURL]</code>，避免密码进入 shell 历史。</p>
+</blockquote>
 <h3 id="10--restart">10、--restart</h3>
-<pre><code>no – 默认值，如果容器挂掉不自动重启
+<pre><code class="lang-text">no – 默认值，如果容器挂掉不自动重启
 
 on-failure – 当容器以非 0 码退出时重启容器,同时可接受一个可选的最大重启次数参数 (e.g. on-failure:10)
 
 always – 不管退出码是多少都要重启
 </code></pre>
 <h3 id="11资源限制">11、资源限制</h3>
-<pre><code># 限制内存最大使用
--m 1024m --memory-swap=1024m
-# 限制容器使用CPU
---cpuset-cpus="0,1"
+<pre><code class="lang-bash"><span class="hljs-comment"># 限制内存最大使用</span>
+<span class="hljs-attr">-m</span> 1024m <span class="hljs-attr">--memory-swap</span>=1024m
+<span class="hljs-comment"># 限制容器使用CPU</span>
+<span class="hljs-attr">--cpuset-cpus</span>=<span class="hljs-string">"0,1"</span>
 </code></pre>
 <h3 id="12一个容器连接到另一个容器">12、一个容器连接到另一个容器</h3>
-<pre><code class="lang-bash">docker run <span class="hljs-attr">-i</span> <span class="hljs-attr">-t</span> <span class="hljs-attr">--name</span> sonar <span class="hljs-attr">-d</span> <span class="hljs-attr">-link</span> mmysql:db  tpires/sonar-server sonar
+<blockquote>
+<p><code>--link</code> 为遗留特性，新部署优先使用自定义网络（见 <a href="docker_net.html">Docker 网络与端口映射</a>）。</p>
+</blockquote>
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-i</span> <span class="hljs-attr">-t</span> <span class="hljs-attr">--name</span> sonar <span class="hljs-attr">-d</span> <span class="hljs-attr">--link</span> mmysql:db tpires/sonar-server sonar
 </code></pre>
 <h3 id="13构建自己的镜像">13、构建自己的镜像</h3>
-<pre><code>docker build -t &lt;镜像名&gt; &lt;Dockerfile路径&gt;
-docker build -t xx/gitlab .
+<pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> &lt;镜像名&gt; &lt;Dockerfile路径&gt;
+docker build <span class="hljs-attr">-t</span> xx/gitlab .
 </code></pre>
 <h3 id="14查看容器端口">14、查看容器端口</h3>
 <pre><code class="lang-bash">docker port registry
@@ -3237,6 +3243,9 @@ docker stats <span class="hljs-attr">--no-stream</span>
 <pre><code class="lang-bash">docker <span class="hljs-built_in">help</span>
 </code></pre>
 <h3 id="19login">19、login</h3>
+<blockquote>
+<p>新版 CLI 已移除 <code>--email</code> 参数，直接 <code>docker login [registryURL]</code> 即可。</p>
+</blockquote>
 <pre><code class="lang-bash">docker login <span class="hljs-attr">--username</span>=yourhubusername <span class="hljs-attr">--email</span>=youremail@company.com
 </code></pre>
 <h3 id="20删除已安装docker">20、删除已安装docker</h3>
@@ -3251,26 +3260,26 @@ yum remove <span class="hljs-attr">-y</span> docker-common.x86_64
 <pre><code class="lang-bash">docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">--volumes-from</span> gitlab <span class="hljs-attr">-v</span> /backup1:/backup2 ubuntu tar cvf /backup2/gitlab-etc.tar /etc/gitlab
 </code></pre>
 <h3 id="23清理前确认资源归属">23、清理前确认资源归属</h3>
-<p>先按<a href="#%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3">磁盘空间不足</a>定位占用来源。已停止的容器可能承载未导出的数据，未被挂载的卷也可能是备份。确认保留策略和恢复路径后再决定清理范围。</p>
+<p>先按<a href="#40%E7%A3%81%E7%9B%98%E7%A9%BA%E9%97%B4%E4%B8%8D%E8%B6%B3">磁盘空间不足</a>定位占用来源。已停止的容器可能承载未导出的数据，未被挂载的卷也可能是备份。确认保留策略和恢复路径后再决定清理范围。</p>
 <h3 id="24docker-代理">24、docker 代理</h3>
-<pre><code class="lang-ini">cat /etc/systemd/system/docker.service.d/http-proxy.conf
-
-<span class="hljs-section">[Service]</span>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/systemd/system/docker.service.d/http-proxy.conf
+</code></pre>
+<pre><code class="lang-ini"><span class="hljs-section">[Service]</span>
 <span class="hljs-attr">Environment</span>=<span class="hljs-string">"HTTP_PROXY=http://proxy.server:port"</span>
 <span class="hljs-attr">Environment</span>=<span class="hljs-string">"HTTPS_PROXY=http://proxy.server:port"</span>
 <span class="hljs-attr">Environment</span>=<span class="hljs-string">"NO_PROXY=localhost,127.0.0.1"</span>
-
-systemctl daemon-reload
+</code></pre>
+<pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart docker
 </code></pre>
 <h3 id="25使用本地仓库">25、使用本地仓库</h3>
-<pre><code>vim /etc/docker/daemon.json
-
-{
-    "insecure-registries": ["192.168.0.11:30002"]
+<pre><code class="lang-bash">vim /etc/docker/daemon.json
+</code></pre>
+<pre><code class="lang-json">{
+    <span class="hljs-string">"insecure-registries"</span>: [<span class="hljs-string">"&lt;registry-host&gt;:30002"</span>]
 }
-
-systemctl daemon-reload
+</code></pre>
+<pre><code class="lang-bash">systemctl daemon-reload
 systemctl restart docker
 </code></pre>
 <h3 id="26azk8scn-旧版镜像映射记录">26、azk8s.cn 旧版镜像映射记录</h3>
@@ -3306,6 +3315,9 @@ systemctl restart docker
 </tr>
 </tbody></table>
 <h3 id="27docker-in-docker">27、docker in docker</h3>
+<blockquote>
+<p>挂载宿主机 socket 的方式实为 DooD（Docker outside of Docker）：容器内操作的是宿主机守护进程。真正的 DinD 使用 <code>docker:dind</code> 镜像。</p>
+</blockquote>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--privileged</span>=<span class="hljs-literal">true</span> <span class="hljs-attr">-v</span> /var/run/docker.sock:/var/run/docker.sock <span class="hljs-attr">-v</span> $(<span class="hljs-built_in">which</span> docker):/bin/docker <span class="hljs-attr">--name</span> centos centos
 </code></pre>
 <h3 id="28不裁剪输出">28、不裁剪输出</h3>
@@ -3317,7 +3329,7 @@ systemctl restart docker
 </blockquote>
 <pre><code class="lang-bash">docker network create docker01 <span class="hljs-attr">--subnet</span>=10.10.10.0/24 <span class="hljs-attr">-o</span> com.docker.network.bridge.name=docker01
 </code></pre>
-<pre><code>docker run -itd --net docker01 --ip 10.10.10.51  镜像名
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> <span class="hljs-attr">--net</span> docker01 <span class="hljs-attr">--ip</span> 10.10.10.51  镜像名
 </code></pre>
 <h3 id="30多阶段构建">30、多阶段构建</h3>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> gcc AS mybuildstage
@@ -3328,7 +3340,7 @@ systemctl restart docker
 <span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"./hello"</span>]</span>
 </code></pre>
 <h3 id="31修改-cgroupdriver">31、修改 cgroupdriver</h3>
-<pre><code>vim /etc/systemd/system/docker.service.d/docker-options.conf
+<pre><code class="lang-text">vim /etc/systemd/system/docker.service.d/docker-options.conf
 ...
 --exec-opt native.cgroupdriver=systemd
 ...
@@ -3339,11 +3351,11 @@ systemctl restart docker
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> DEBIAN_FRONTEND=noninteractive
 </code></pre>
 <h3 id="33以非root用户运行docker">33、以非root用户运行docker</h3>
-<pre><code>sudo groupadd docker 
-sudo usermod –aG docker $USER 
+<pre><code class="lang-bash"><span class="hljs-built_in">sudo</span> groupadd docker
+<span class="hljs-built_in">sudo</span> usermod <span class="hljs-attr">-aG</span> docker <span class="hljs-variable">$USER</span>
 </code></pre>
-<h3 id="32qt-in-docker">32、qt in docker</h3>
-<pre><code>xhost + &gt; /dev/null 2&gt;&amp;1
+<h3 id="34qt-in-docker">34、qt in docker</h3>
+<pre><code class="lang-bash">xhost + &gt; /dev/null 2&gt;&amp;1
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-meta">#!/bin/bash</span>
 
@@ -3378,33 +3390,37 @@ create_data_volume poky:1.0.0
     <span class="hljs-attr">--name</span> qt5.6.3 qt5.6.3:1.0.0
 <span class="hljs-keyword">fi</span>
 </code></pre>
-<h3 id="33最小化安装应用">33、最小化安装应用</h3>
+<h3 id="35最小化安装应用">35、最小化安装应用</h3>
 <pre><code class="lang-bash">apt install <span class="hljs-attr">--no-install-recommends</span> <span class="hljs-attr">--no-install-suggests</span>
 <span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /var/lib/apt/lists/*
 </code></pre>
-<pre><code>apk add --no-cache
-rm -rf /var/cache/apk/*
+<pre><code class="lang-bash">apk add <span class="hljs-attr">--no-cache</span>
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /var/cache/apk/*
 </code></pre>
 <pre><code class="lang-bash">pip install <span class="hljs-attr">--no-cache-dir</span>
 docker build <span class="hljs-attr">--no-cache</span>
 </code></pre>
-<h3 id="34使用cache构建镜像">34、使用cache构建镜像</h3>
-<pre><code class="lang-bash">docker build –cache-from mongo:3.2 <span class="hljs-attr">-t</span> mongo:3.2.1 .
+<h3 id="36使用cache构建镜像">36、使用cache构建镜像</h3>
+<pre><code class="lang-bash">docker build <span class="hljs-attr">--cache-from</span> mongo:3.2 <span class="hljs-attr">-t</span> mongo:3.2.1 .
 </code></pre>
-<h3 id="35docker远程访问">35、docker远程访问</h3>
-<pre><code>vim /lib/systemd/system/docker.service
-ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H fd:// --containerd=/run/containerd/containerd.sock
+<h3 id="37docker远程访问">37、docker远程访问</h3>
+<blockquote>
+<p>警告：未启用 TLS 的 TCP 端口相当于把 root 权限开放给能访问该端口的任何人，仅限受信网络测试；生产使用 TLS（2376 惯例为 TLS 端口）。</p>
+</blockquote>
+<pre><code class="lang-bash">vim /lib/systemd/system/docker.service
 </code></pre>
-<pre><code>systemctl daemon-reload
+<pre><code class="lang-ini"><span class="hljs-attr">ExecStart</span>=/usr/bin/dockerd -H tcp://0.0.0.0:<span class="hljs-number">2376</span> -H fd:// --containerd=/run/containerd/containerd.sock
+</code></pre>
+<pre><code class="lang-bash">systemctl daemon-reload
 service docker restart
 </code></pre>
-<pre><code class="lang-bash">curl http://localhost:2375/version
+<pre><code class="lang-bash">curl http://localhost:2376/version
 </code></pre>
-<pre><code>tcp://192.168.0.127:2376
+<pre><code class="lang-text">tcp://&lt;docker-host&gt;:2376
 </code></pre>
-<h3 id="36访问-kubernetes-api">36、访问 Kubernetes API</h3>
+<h3 id="38访问-kubernetes-api">38、访问 Kubernetes API</h3>
 <p>参见 <a href="k8s_use.html">kubectl 本地代理</a>。</p>
-<h3 id="37docker-目录迁移">37、docker 目录迁移</h3>
+<h3 id="39docker-目录迁移">39、docker 目录迁移</h3>
 <h4 id="方法一">方法一</h4>
 <pre><code class="lang-bash">systemctl stop docker
 <span class="hljs-built_in">mv</span> /var/lib/docker /data/
@@ -3413,21 +3429,20 @@ service docker restart
 systemctl start docker
 </code></pre>
 <h4 id="方法二">方法二</h4>
-<pre><code>vim /lib/systemd/system/docker.service
-ExecStart=/usr/bin/dockerd --graph=/data/docker/
+<blockquote>
+<p><code>--graph</code>/<code>-g</code> 与 daemon.json 的 <code>graph</code> 键已废弃（且 <code>graph</code> 应为字符串而非数组），新版本使用 <code>--data-root</code> / <code>data-root</code>。</p>
+</blockquote>
+<pre><code class="lang-bash">vim /lib/systemd/system/docker.service
 </code></pre>
-<pre><code>vim /etc/docker/daemon.json
-{
-    "live-restore": true,
-    "graph": [ "/data/docker/" ]
+<pre><code class="lang-ini"><span class="hljs-attr">ExecStart</span>=/usr/bin/dockerd --data-root=/data/docker/
+</code></pre>
+<pre><code class="lang-bash">vim /etc/docker/daemon.json
+</code></pre>
+<pre><code class="lang-json">{
+    <span class="hljs-string">"data-root"</span>: <span class="hljs-string">"/data/docker/"</span>
 }
 </code></pre>
-<pre><code>vim /etc/docker/daemon.json
-{
-    "data-root": "/data/docker/",
-}
-</code></pre>
-<h3 id="磁盘空间不足">磁盘空间不足</h3>
+<h3 id="40磁盘空间不足">40、磁盘空间不足</h3>
 <p>报错 <code>No space left on device</code> 时，先在运行 Docker 守护进程的 Linux 主机检查真实数据目录。使用远程 Docker 上下文时，客户端本机的磁盘数据无法反映远端容量。</p>
 <pre><code class="lang-bash">docker info <span class="hljs-attr">--format</span> <span class="hljs-string">'数据目录 {{.DockerRootDir}}，存储驱动 {{.Driver}}'</span>
 docker system <span class="hljs-built_in">df</span> <span class="hljs-attr">-v</span>
@@ -3458,7 +3473,7 @@ docker system <span class="hljs-built_in">df</span> <span class="hljs-attr">-v</
 </tr>
 </tbody></table>
 <p>避免直接删除 Docker 数据目录或手工截断运行时管理的文件。针对已确认的来源设置日志轮转、调整存储容量或清理可再生的测试产物。处理后复查两个使用率，再重试原来失败的写入。参见 <a href="https://docs.docker.com/reference/cli/docker/system/df/" target="_blank">Docker 磁盘用量说明</a>。</p>
-<h3 id="39容器反复退出与存储错误">39、容器反复退出与存储错误</h3>
+<h3 id="41容器反复退出与存储错误">41、容器反复退出与存储错误</h3>
 <p>先用 <code>docker ps -a</code> 确认容器名和退出时间。将 <code>example-app</code> 替换为实际名称。</p>
 <pre><code class="lang-bash">name=example-app
 docker inspect <span class="hljs-attr">--format</span> <span class="hljs-string">'退出码 {{.State.ExitCode}}，内存终止 {{.State.OOMKilled}}，错误 {{.State.Error}}'</span> <span class="hljs-string">"<span class="hljs-variable">$name</span>"</span>
@@ -3470,31 +3485,35 @@ docker logs <span class="hljs-attr">--tail</span> 100 <span class="hljs-attr">--
 <li>旧环境出现 <code>devicemapper: Error running deviceCreate</code> 时，先保存守护进程日志并核对存储后端健康状况。不要直接删除容器元数据或强行清除检查标记。</li>
 </ul>
 <p>复查容器运行时长和应用响应。Kubernetes 管理的容器参见 <a href="k8s_troubleshooting.html#crashloopbackoff">CrashLoopBackOff</a>。</p>
-<h3 id="40docker-容器优雅的重启">40、docker 容器优雅的重启</h3>
+<h3 id="42docker-容器优雅的重启">42、docker 容器优雅的重启</h3>
 <blockquote>
 <p>不停止服务器上面的容器，重启dockerd服务。</p>
 </blockquote>
 <blockquote>
 <p>从docker-ce1.12开始，可以配置live-restore参数，以便在守护进程变得不可用时容器保持运行。</p>
 </blockquote>
-<pre><code>vim /etc/docker/daemon.yaml
-{
-  "live-restore": true
+<pre><code class="lang-bash">vim /etc/docker/daemon.json
+</code></pre>
+<pre><code class="lang-json">{
+  <span class="hljs-string">"live-restore"</span>: <span class="hljs-literal">true</span>
 }
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># 在守护进程停机期间保持容器存活</span>
+dockerd <span class="hljs-attr">--live-restore</span>
 
-# 在守护进程停机期间保持容器存活
-dockerd --live-restore
-
-# 只能使用reload重载
-# 相当于发送SIGHUP信号量给dockerd守护进程
+<span class="hljs-comment"># 只能使用reload重载</span>
+<span class="hljs-comment"># 相当于发送SIGHUP信号量给dockerd守护进程</span>
 systemctl reload docker
 
-# 但是对应网络的设置需要restart才能生效
+<span class="hljs-comment"># 但是对应网络的设置需要restart才能生效</span>
 systemctl restart docker
 </code></pre>
-<h3 id="41docker-容器无法删除">41、docker 容器无法删除</h3>
+<h3 id="43docker-容器无法删除">43、docker 容器无法删除</h3>
 <blockquote>
 <p>Error response from daemon: Conflict, cannot remove the default name of the container</p>
+</blockquote>
+<blockquote>
+<p>谨慎：手工删除数据目录仅限元数据损坏且已备份的场景，优先尝试 <code>docker rm -f</code>；误删会丢失其他容器共享的数据。</p>
 </blockquote>
 <pre><code class="lang-bash"><span class="hljs-comment"># 删除容器文件</span>
 <span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> /var/lib/docker/containers/f8e8c3...65720
@@ -3502,61 +3521,64 @@ systemctl restart docker
 <span class="hljs-comment"># 重启服务</span>
 systemctl restart docker.service
 </code></pre>
-<h3 id="42docker-容器中文异常">42、docker 容器中文异常</h3>
-<pre><code># 临时解决
-docker exec -it some-mysql env LANG=C.UTF-8 /bin/bash
+<h3 id="44docker-容器中文异常">44、docker 容器中文异常</h3>
+<pre><code class="lang-bash"><span class="hljs-comment"># 临时解决</span>
+docker <span class="hljs-built_in">exec</span> <span class="hljs-attr">-it</span> some-mysql <span class="hljs-built_in">env</span> LANG=C.UTF-8 /bin/bash
 
-# 永久解决
-docker run --name some-mysql \
-    -e MYSQL_ROOT_PASSWORD=my-secret-pw \
-    -d mysql:tag --character-set-server=utf8mb4 \
-    --collation-server=utf8mb4_unicode_ci
+<span class="hljs-comment"># 永久解决</span>
+docker run <span class="hljs-attr">--name</span> some-mysql \
+    <span class="hljs-attr">-e</span> MYSQL_ROOT_PASSWORD=my-secret-pw \
+    <span class="hljs-attr">-d</span> mysql:tag <span class="hljs-attr">--character-set-server</span>=utf8mb4 \
+    <span class="hljs-attr">--collation-server</span>=utf8mb4_unicode_ci
 </code></pre>
-<h3 id="43docker容器总线错误">43、docker容器总线错误</h3>
+<h3 id="45docker容器总线错误">45、docker容器总线错误</h3>
 <blockquote>
 <p>Bus error (core dumped)</p>
 </blockquote>
 <blockquote>
 <p>原因是在 <code>docker</code> 运行的时候，<code>shm</code> 分区设置太小导致 <code>share memory</code> 不够。不设置 <code>--shm-size</code> 参数时，<code>docker</code> 给容器默认分配的 <code>shm</code> 大小为 <code>64M</code>，导致程序启动时不足。具体原因还是因为安装 <code>pytorch</code> 包导致了，多进程跑任务的时候，<code>docker</code> 容器分配的共享内存太小，导致 <code>torch</code> 要在 <code>tmpfs</code> 上面放模型数据用于子线程的 共享不足，就出现报错了。</p>
 </blockquote>
-<pre><code># 问题原因
+<pre><code class="lang-text"># 问题原因
 df -TH
 Filesystem     Type     Size  Used Avail Use% Mounted on
 overlay        overlay  2.0T  221G  1.4T   3% /
 tmpfs          tmpfs     68M     0   68M   0% /dev
 shm            tmpfs     68M   41k   68M   1% /dev/shm
-
-# 启动docker的时候加上--shm-size参数(单位为b,k,m或g)
-docker run -it --rm --shm-size=200m pytorch/pytorch:latest
-
-# 在docker-compose添加对应配置
-shm_size: '2gb'
 </code></pre>
-<h3 id="44docker配置默认网段">44、docker配置默认网段</h3>
-<pre><code>cat /etc/docker/daemon.json
-{
-    "registry-mirrors": ["https://XXXX"],
-    "default-address-pools":[{"base":"172.17.0.0/12", "size":24}],
-    "experimental": true,
-    "default-runtime": "nvidia",
-    "live-restore": true,
-    "runtimes": {
-        "nvidia": {
-            "path": "/usr/bin/nvidia-container-runtime",
-            "runtimeArgs": []
+<pre><code class="lang-bash"><span class="hljs-comment"># 启动docker的时候加上--shm-size参数(单位为b,k,m或g)</span>
+docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> <span class="hljs-attr">--shm-size</span>=200m pytorch/pytorch:latest
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-comment"># 在docker-compose添加对应配置</span>
+<span class="hljs-attr">shm_size:</span> <span class="hljs-string">'2gb'</span>
+</code></pre>
+<h3 id="46docker配置默认网段">46、docker配置默认网段</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> /etc/docker/daemon.json
+</code></pre>
+<pre><code class="lang-json">{
+    <span class="hljs-string">"registry-mirrors"</span>: [<span class="hljs-string">"https://XXXX"</span>],
+    <span class="hljs-string">"default-address-pools"</span>:[{<span class="hljs-string">"base"</span>:<span class="hljs-string">"172.17.0.0/12"</span>, <span class="hljs-string">"size"</span>:<span class="hljs-number">24</span>}],
+    <span class="hljs-string">"experimental"</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-string">"default-runtime"</span>: <span class="hljs-string">"nvidia"</span>,
+    <span class="hljs-string">"live-restore"</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-string">"runtimes"</span>: {
+        <span class="hljs-string">"nvidia"</span>: {
+            <span class="hljs-string">"path"</span>: <span class="hljs-string">"/usr/bin/nvidia-container-runtime"</span>,
+            <span class="hljs-string">"runtimeArgs"</span>: []
         }
     }
 }
-
-docker network inspect app | grep Subnet
 </code></pre>
-<h3 id="45docker定时任务">45、docker定时任务</h3>
-<pre><code># Crontab定时任务
-0 */6 * * * \
-    docker exec -t &lt;container_name&gt; sh -c \
-        'exec mysqldump --all-databases -uroot -ppassword ......'
+<p><code>base</code> 的 /12 边界应写 <code>172.16.0.0/12</code>；原记录 <code>172.17.0.0/12</code> 不是 /12 边界，解析时会被掩码归整到 172.16.0.0/12，新配置请直接写边界地址。</p>
+<pre><code class="lang-bash">docker network inspect app | grep Subnet
 </code></pre>
-<h3 id="46docker删除镜像报错">46、docker删除镜像报错</h3>
+<h3 id="47docker定时任务">47、docker定时任务</h3>
+<blockquote>
+<p>crontab 条目不支持反斜杠换行，命令需写在同一行。</p>
+</blockquote>
+<pre><code class="lang-text"># Crontab定时任务
+0 */6 * * * docker exec -t &lt;container_name&gt; sh -c 'exec mysqldump --all-databases -uroot -p&lt;密码&gt;' &gt; /backup/all-databases.sql
+</code></pre>
+<h3 id="48docker删除镜像报错">48、docker删除镜像报错</h3>
 <pre><code class="lang-bash"><span class="hljs-comment"># 查询依赖 - image_id表示镜像名称</span>
 docker image inspect <span class="hljs-attr">--format</span>=<span class="hljs-string">'{{.RepoTags}} {{.Id}} {{.Parent}}'</span> $(docker image <span class="hljs-built_in">ls</span> <span class="hljs-attr">-q</span> <span class="hljs-attr">--filter</span> since=&lt;image_id&gt;)
 
@@ -3566,22 +3588,23 @@ docker rmi <span class="hljs-attr">-f</span> c565xxxxc87f
 <span class="hljs-comment"># 删除悬空镜像</span>
 docker rmi $(docker images <span class="hljs-attr">--filter</span> <span class="hljs-string">"dangling=true"</span> <span class="hljs-attr">-q</span> <span class="hljs-attr">--no-trunc</span>)
 </code></pre>
-<h3 id="47scratch镜像">47、scratch镜像</h3>
+<h3 id="49scratch镜像">49、scratch镜像</h3>
 <p><a href="https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch" target="_blank">https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch</a></p>
+<p>完整 rootfs 构建另见 <a href="debootstrap.html">debootstrap 构建基础镜像</a>。</p>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> scratch
 <span class="hljs-keyword">ADD</span><span class="language-bash"> hello /</span>
 <span class="hljs-keyword">CMD</span><span class="language-bash"> [<span class="hljs-string">"/hello"</span>]</span>
 </code></pre>
-<pre><code>apt-get install build-essential
-gcc -o hello -static hello.c
+<pre><code class="lang-bash">apt-get install build-essential
+gcc <span class="hljs-attr">-o</span> hello <span class="hljs-attr">-static</span> hello.c
 
-musl-gcc -o hello -static hello.c
+musl-gcc <span class="hljs-attr">-o</span> hello <span class="hljs-attr">-static</span> hello.c
 </code></pre>
-<h3 id="48通过镜像提取dockerfile">48、通过镜像提取dockerfile</h3>
-<pre><code>alias dfimage="docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"
-dfimage -sV=1.36 mariadb:10.4
+<h3 id="50通过镜像提取dockerfile">50、通过镜像提取dockerfile</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">alias</span> dfimage=<span class="hljs-string">"docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"</span>
+dfimage <span class="hljs-attr">-sV</span>=1.36 mariadb:10.4
 </code></pre>
-<h3 id="49distroless镜像">49、distroless镜像</h3>
+<h3 id="51distroless镜像">51、distroless镜像</h3>
 <p><a href="https://github.com/GoogleContainerTools/distroless" target="_blank">distroless</a></p>
 <p><a href="https://github.com/bazelbuild/rules_docker" target="_blank">rules_docker</a></p>
 <blockquote>
@@ -3594,6 +3617,9 @@ dfimage -sV=1.36 mariadb:10.4
 <p>nonroot</p>
 <p>debug</p>
 <p>debug-nonroot</p>
+</blockquote>
+<blockquote>
+<p>第三方代理地址（gcr.dockerproxy.com）可用性随时间变化，拉取失败时换回官方源。</p>
 </blockquote>
 <pre><code class="lang-bash">docker pull gcr.io/distroless/base
 docker pull gcr.dockerproxy.com/distroless/static:nonroot
@@ -3628,10 +3654,10 @@ docker pull gcr.dockerproxy.com/distroless/static-debian10
 docker pull gcr.dockerproxy.com/distroless/static-debian11
 docker pull gcr.dockerproxy.com/distroless/static-debian9
 </code></pre>
-<h3 id="50清除未使用容器">50、清除未使用容器</h3>
+<h3 id="52清除未使用容器">52、清除未使用容器</h3>
 <pre><code class="lang-bash">docker system prune
 </code></pre>
-<h3 id="51dockermoby-官方工具">51、docker/moby 官方工具</h3>
+<h3 id="53dockermoby-官方工具">53、docker/moby 官方工具</h3>
 <p><a href="https://github.com/moby/moby/tree/master/contrib" target="_blank">https://github.com/moby/moby/tree/master/contrib</a></p>
 <ul>
 <li><p>check-config.sh 检查内核是否支持容器相关功能</p>
@@ -3639,45 +3665,45 @@ docker pull gcr.dockerproxy.com/distroless/static-debian9
 <li><p>download-frozen-image-v2.sh 通过sh拉取镜像</p>
 </li>
 </ul>
-<h3 id="52拉取arm镜像">52、拉取arm镜像</h3>
+<h3 id="54拉取arm镜像">54、拉取arm镜像</h3>
 <pre><code class="lang-bash">docker pull arm64v8/alpine:3.18
 </code></pre>
-<h3 id="53daemonjson-常用配置">53、daemon.json 常用配置</h3>
+<h3 id="55daemonjson-常用配置">55、daemon.json 常用配置</h3>
 <p>默认使用受信任的 HTTPS 仓库。测试环境确实需要 HTTP 仓库时，限制到单个内部地址，避免在公网使用。镜像缓存另见<a href="../proxy.html">代理与镜像说明</a>。</p>
 <pre><code class="lang-json">{
   <span class="hljs-string">"insecure-registries"</span>: [<span class="hljs-string">"registry.example.test:5000"</span>]
 }
 </code></pre>
-<h3 id="54dozzle-日志查看器">54、Dozzle 日志查看器</h3>
+<h3 id="56dozzle-日志查看器">56、Dozzle 日志查看器</h3>
 <p><a href="https://github.com/amir20/dozzle" target="_blank">https://github.com/amir20/dozzle</a></p>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">--name</span> dozzle <span class="hljs-attr">-d</span> <span class="hljs-attr">--volume</span>=/var/run/docker.sock:/var/run/docker.sock:ro <span class="hljs-attr">-p</span> 8888:8080 amir20/dozzle:latest
 </code></pre>
-<h3 id="55区分镜像清理范围">55、区分镜像清理范围</h3>
+<h3 id="57区分镜像清理范围">57、区分镜像清理范围</h3>
 <p>先用 <code>docker image ls --filter dangling=true</code> 列出悬空镜像。<code>docker image prune</code> 默认针对悬空镜像，加 <code>-a</code> 会扩大到所有未被容器引用的镜像，包括可能需要的回退版本。<code>docker system prune</code> 还涉及停止的容器、未使用的网络与构建缓存。使用 nerdctl 时另行核对 containerd 的命名空间。</p>
-<h3 id="56容器调试">56、容器调试</h3>
+<h3 id="58容器调试">58、容器调试</h3>
 <p>本地容器先查 <code>docker ps -a</code>、<code>docker logs --tail 50 容器名</code> 和 <code>docker inspect 容器名</code>。若工作负载由 Kubernetes 管理，先看 <a href="k8s_use.html">Pod 状态与日志</a>。</p>
-<h3 id="57pod-的访问身份">57、Pod 的访问身份</h3>
+<h3 id="59pod-的访问身份">59、Pod 的访问身份</h3>
 <p>使用 <a href="k8s_yaml.html#serviceaccount">ServiceAccount 与授权示例</a> 区分应用身份和管理员身份。CA 证书只能用于验证服务端，不能作为完整的 kubeconfig。</p>
-<h3 id="58docker-build-proxy">58、docker build proxy</h3>
-<pre><code class="lang-bash">docker build <span class="hljs-attr">--build-arg</span> HTTP_PROXY=http://192.168.0.127:1080 <span class="hljs-attr">--build-arg</span> HTTPS_PROXY=http://192.168.0.127:1080 .
+<h3 id="60docker-build-proxy">60、docker build proxy</h3>
+<pre><code class="lang-bash">docker build <span class="hljs-attr">--build-arg</span> HTTP_PROXY=http://&lt;proxy-host&gt;:1080 <span class="hljs-attr">--build-arg</span> HTTPS_PROXY=http://&lt;proxy-host&gt;:1080 .
 </code></pre>
-<h3 id="59docker-build----build-arg">59、docker build  --build-arg</h3>
-<pre><code>ARG REGISTRY=image.aa.cn:5000/
-ARG NAME_TAG=uv:python3.12-bookworm-slim
-ARG IMAGE=${REGISTRY}/${NAME_TAG}
-FROM ${IMAGE} AS builder
+<h3 id="61docker-build---build-arg">61、docker build --build-arg</h3>
+<pre><code class="lang-dockerfile"><span class="hljs-keyword">ARG</span> REGISTRY=image.aa.cn:<span class="hljs-number">5000</span>/
+<span class="hljs-keyword">ARG</span> NAME_TAG=uv:python3.<span class="hljs-number">12</span>-bookworm-slim
+<span class="hljs-keyword">ARG</span> IMAGE=${REGISTRY}/${NAME_TAG}
+<span class="hljs-keyword">FROM</span> ${IMAGE} AS builder
 </code></pre>
 <pre><code class="lang-bash">docker build <span class="hljs-attr">-t</span> a:latest <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr">--build-arg</span> REGISTRY=image.bb.cn:5000 .
 </code></pre>
-<h3 id="60构建并导出">60、构建并导出</h3>
+<h3 id="62构建并导出">62、构建并导出</h3>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> golang:<span class="hljs-number">1.26</span>-bookworm AS builder
 
 <span class="hljs-keyword">WORKDIR</span><span class="language-bash"> /src</span>
 
 <span class="hljs-keyword">ARG</span> GOPROXY=https://goproxy.cn,direct
 <span class="hljs-keyword">ARG</span> GOSUMDB=sum.golang.org
-<span class="hljs-keyword">ARG</span> HTTP_PROXY=http://<span class="hljs-number">10.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
-<span class="hljs-keyword">ARG</span> HTTPS_PROXY=http://<span class="hljs-number">10.0</span>.<span class="hljs-number">0.1</span>:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> HTTP_PROXY=http://&lt;proxy-host&gt;:<span class="hljs-number">1080</span>
+<span class="hljs-keyword">ARG</span> HTTPS_PROXY=http://&lt;proxy-host&gt;:<span class="hljs-number">1080</span>
 <span class="hljs-keyword">ARG</span> NO_PROXY
 <span class="hljs-keyword">ENV</span> GOPROXY=${GOPROXY}
 <span class="hljs-keyword">ENV</span> GOSUMDB=${GOSUMDB}
@@ -3708,7 +3734,7 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <p>Linux 提供的主要的 NameSpace</p>
 <ul>
 <li>Mount NameSpace- 用于隔离文件系统的挂载点</li>
-<li>UTS NameSpace- 用于隔离 HostName 和 DomianName</li>
+<li>UTS NameSpace- 用于隔离 HostName 和 DomainName</li>
 <li>IPC NameSpace- 用于隔离进程间通信</li>
 <li>PID NameSpace- 用于隔离进程 ID</li>
 <li>Network NameSpace- 用于隔离网络</li>
@@ -3724,7 +3750,21 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <blockquote>
 <p>从左边看到了多个只读层，它们重叠在一起。除了最下面一层，其它层都会有一个指针指向下一层。这些层是Docker内部的实现细节，并且能够在主机（运行Docker的机器）的文件系统上访问到。统一文件系统（union file system）技术能够将不同的层整合成一个文件系统，为这些层提供了一个统一的视角，这样就隐藏了多层的存在，在用户的角度看来，只存在一个文件系统。就可以在图片的右边看到这个视角的形式。可以在主机文件系统上找到有关这些层的文件。需要注意的是，在一个运行中的容器内部，这些层是不可见的。在我的主机上，我发现它们存在于/var/lib/docker/aufs目录下。</p>
 </blockquote>
-<pre><code>sudo tree -L 1 /var/lib/docker//var/lib/docker/├── aufs├── containers├── graph├── init├── linkgraph.db├── repositories-aufs├── tmp├── trust└── volumes7 directories, 2 files
+<blockquote>
+<p>下文为早期 aufs/graph 存储驱动的目录结构；现代 overlay2 的目录与分层见 <a href="overlay2.html">overlay2 镜像分层与存储</a>。</p>
+</blockquote>
+<pre><code class="lang-text">sudo tree -L 1 /var/lib/docker/
+/var/lib/docker/
+├── aufs
+├── containers
+├── graph
+├── init
+├── linkgraph.db
+├── repositories-aufs
+├── tmp
+├── trust
+└── volumes
+7 directories, 2 files
 </code></pre>
 <h3 id="container-definition">Container Definition</h3>
 <blockquote>
@@ -3751,7 +3791,9 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <blockquote>
 <p>即便是这个ubuntu容器不再运行，依旧能够在主机的文件系统上找到这个新文件。</p>
 </blockquote>
-<pre><code class="lang-bash">find / <span class="hljs-attr">-name</span> happiness.txt/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
+<pre><code class="lang-bash">find / <span class="hljs-attr">-name</span> happiness.txt
+</code></pre>
+<pre><code class="lang-text">/var/lib/docker/aufs/diff/860a7b...889/happiness.txt
 </code></pre>
 <h3 id="image-layer-definition">Image Layer Definition</h3>
 <blockquote>
@@ -3770,7 +3812,7 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <blockquote>
 <p>我发现在我自己的主机上，镜像层（image layer）的元数据被保存在名为”json”的文件中，比如说：</p>
 </blockquote>
-<pre><code>/var/lib/docker/graph/e809f156dc985.../json
+<pre><code class="lang-text">/var/lib/docker/graph/e809f156dc985.../json
 </code></pre>
 <blockquote>
 <p>e809f156dc985...就是这层的id</p>
@@ -3811,11 +3853,11 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <blockquote>
 <p>docker ps 命令会列出所有运行中的容器。这隐藏了非运行态容器的存在，如果想要找出这些容器，我们需要使用下面这个命令。</p>
 </blockquote>
-<pre><code class="lang-bash">docker ps –a
+<pre><code class="lang-bash">docker ps <span class="hljs-attr">-a</span>
 </code></pre>
 <p><img src="../../imgs/docker_ps_a.jpg" alt="深入理解Docker容器和镜像"></p>
 <blockquote>
-<p>docker ps –a命令会列出所有的容器，不管是运行的，还是停止的。</p>
+<p>docker ps -a命令会列出所有的容器，不管是运行的，还是停止的。</p>
 </blockquote>
 <pre><code class="lang-bash">docker images
 </code></pre>
@@ -3823,11 +3865,11 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <blockquote>
 <p>docker images命令会列出了所有顶层（top-level）镜像。实际上，在这里我们没有办法区分一个镜像和一个只读层，所以我们提出了top-level镜像。只有创建容器时使用的镜像或者是直接pull下来的镜像能被称为顶层（top-level）镜像，并且每一个顶层镜像下面都隐藏了多个镜像层。</p>
 </blockquote>
-<pre><code class="lang-bash">docker images –a
+<pre><code class="lang-bash">docker images <span class="hljs-attr">-a</span>
 </code></pre>
 <p><img src="../../imgs/docker_image_a.jpg" alt="深入理解Docker容器和镜像"></p>
 <blockquote>
-<p>docker images –a命令列出了所有的镜像，也可以说是列出了所有的可读层。如果想要查看某一个image-id下的所有层，可以使用docker history来查看。</p>
+<p>docker images -a命令列出了所有的镜像，也可以说是列出了所有的可读层。如果想要查看某一个image-id下的所有层，可以使用docker history来查看。</p>
 </blockquote>
 <pre><code class="lang-bash">docker stop &lt;container-id&gt;
 </code></pre>
@@ -3898,7 +3940,7 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 </code></pre>
 <p><img src="../../imgs/docker_export.jpg" alt="深入理解Docker容器和镜像"></p>
 <blockquote>
-<p>docker export命令创建一个tar文件，并且移除了元数据和不必要的层，将多个层整合成了一个层，只保存了当前统一视角看到的内容（译者注：expoxt后的容器再import到Docker中，通过docker images –tree命令只能看到一个镜像；而save后的镜像则不同，它能够看到这个镜像的历史镜像）。</p>
+<p>docker export命令创建一个tar文件，并且移除了元数据和不必要的层，将多个层整合成了一个层，只保存了当前统一视角看到的内容（译者注：export后的容器再import到Docker中，通过docker images --tree命令只能看到一个镜像；而save后的镜像则不同，它能够看到这个镜像的历史镜像。--tree 为旧版命令，现已移除）。</p>
 </blockquote>
 <pre><code class="lang-bash">docker <span class="hljs-built_in">history</span> &lt;image-id&gt;
 </code></pre>
@@ -3956,30 +3998,29 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 <h2 id="五在-docker-中运行-windows">五、在 Docker 中运行 Windows</h2>
 <p><a href="https://github.com/dockur/windows" target="_blank">dockur/windows</a></p>
 <p><a href="https://hub.docker.com/r/dockurr/windows" target="_blank">dockerhub_dockurr/windows</a></p>
-<h3 id="1提前准备windows-ios">1、提前准备windows ios</h3>
+<h3 id="1提前准备-windows-iso">1、提前准备 Windows ISO</h3>
 <blockquote>
-<p>必须使用custom.iso</p>
+<p>自定义 ISO 需绑定到容器内的 <code>/custom.iso</code>，此时 <code>VERSION</code> 环境变量被忽略；也可用 <code>VERSION</code> 指定 ISO 的下载 URL。</p>
 </blockquote>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /storage
-<span class="hljs-built_in">cp</span> *.ios /storage/custom.iso
+<span class="hljs-built_in">cp</span> *.iso /storage/custom.iso
 </code></pre>
 <h3 id="2启动容器">2、启动容器</h3>
-<pre><code>docker run -itd \
-    -p 8006:8006 \
-    -p 3389:3389 \
-    --device=/dev/kvm \
-    --cap-add NET_ADMIN \
-    --stop-timeout 120 \
-    -e VERSION="custom.iso" \
-    -e RAM_SIZE="10G" \
-    -e CPU_CORES="10" \
-    -e DISK_SIZE="100G" \
-    -v /storage:/storage \
-    --name win11 \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-itd</span> \
+    <span class="hljs-attr">-p</span> 8006:8006 \
+    <span class="hljs-attr">-p</span> 3389:3389 \
+    <span class="hljs-attr">--device</span>=/dev/kvm \
+    <span class="hljs-attr">--cap-add</span> NET_ADMIN \
+    <span class="hljs-attr">--stop-timeout</span> 120 \
+    <span class="hljs-attr">-e</span> RAM_SIZE=<span class="hljs-string">"10G"</span> \
+    <span class="hljs-attr">-e</span> CPU_CORES=<span class="hljs-string">"10"</span> \
+    <span class="hljs-attr">-e</span> DISK_SIZE=<span class="hljs-string">"100G"</span> \
+    <span class="hljs-attr">-v</span> /storage/custom.iso:/custom.iso \
+    <span class="hljs-attr">--name</span> win11 \
     dockurr/windows
 </code></pre>
 <h3 id="3通过浏览器安装">3、通过浏览器安装</h3>
-<pre><code>http://{IP}:8006
+<pre><code class="lang-text">http://{IP}:8006
 </code></pre>
 <h2 id="六在-docker-中运行-macos">六、在 Docker 中运行 macOS</h2>
 <blockquote>
@@ -3987,17 +4028,17 @@ docker build <span class="hljs-attr">-f</span> Dockerfile <span class="hljs-attr
 </blockquote>
 <p><a href="https://meta.appinn.net/t/topic/47790" target="_blank">https://meta.appinn.net/t/topic/47790</a></p>
 <p><a href="https://github.com/macOScontainers/homebrew-formula" target="_blank">https://github.com/macOScontainers/homebrew-formula</a></p>
-<pre><code># Install packages
-brew install --cask macfuse
+<pre><code class="lang-bash"><span class="hljs-comment"># Install packages</span>
+brew install <span class="hljs-attr">--cask</span> macfuse
 brew install docker docker-buildx macOScontainers/formula/bindfs macOScontainers/formula/containerd macOScontainers/formula/dockerd macOScontainers/formula/rund 
 
-# Start services 
-sudo brew services start containerd 
-sudo brew services start dockerd 
+<span class="hljs-comment"># Start services </span>
+<span class="hljs-built_in">sudo</span> brew services start containerd 
+<span class="hljs-built_in">sudo</span> brew services start dockerd 
 
-# Set up BuildKit 
-mkdir -p ~/.docker/cli-plugins 
-ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
+<span class="hljs-comment"># Set up BuildKit </span>
+<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/.docker/cli-plugins 
+<span class="hljs-built_in">ln</span> <span class="hljs-attr">-sfn</span> /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">echo</span> &lt;YOUR_ACCESS_TOKEN&gt; | docker login ghcr.io <span class="hljs-attr">-u</span> &lt;GITHUB_USERNAME&gt; <span class="hljs-attr">--password-stdin</span>
 </code></pre>
@@ -4029,7 +4070,7 @@ ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"next":{"title":"Docker Compose 服务编排","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"previous":{"title":"虚拟机路由与网络转发","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Docker 安装与操作","level":"1.12.1","depth":2,"next":{"title":"Docker Compose 服务编排","level":"1.12.2","depth":2,"path":"notes/docker/docker_compose.md","ref":"notes/docker/docker_compose.md","articles":[]},"previous":{"title":"虚拟机路由与网络转发","level":"1.11.15","depth":2,"path":"notes/linux/vm_to_router.md","ref":"notes/linux/vm_to_router.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/docker.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4052,8 +4093,8 @@ ln -sfn /opt/homebrew/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

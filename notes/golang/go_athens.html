@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,32 +3079,31 @@
     <span class="hljs-attr">-p</span> 3000:3000 \
     <span class="hljs-attr">-v</span> <span class="hljs-variable">${PWD}</span>/config.toml:/config/config.toml \
     <span class="hljs-attr">-v</span> <span class="hljs-variable">${PWD}</span>/goproxy:/root/go \
-    <span class="hljs-attr">-e</span> all_proxy=http://192.168.0.1:1080  \
-    <span class="hljs-attr">-e</span> https_proxy=http://192.168.0.1:1080  \
-    <span class="hljs-attr">-e</span> http_proxy=http://192.168.0.1:1080  \
+    <span class="hljs-attr">-e</span> all_proxy=http://&lt;代理服务器IP&gt;:1080  \
+    <span class="hljs-attr">-e</span> https_proxy=http://&lt;代理服务器IP&gt;:1080  \
+    <span class="hljs-attr">-e</span> http_proxy=http://&lt;代理服务器IP&gt;:1080  \
     <span class="hljs-attr">--name</span> athens \
     gomods/athens:latest
 </code></pre>
 <h3 id="1configtoml">1、config.toml</h3>
-<pre><code>GoBinaryEnvVars = ["GOPROXY=https://goproxy.cn", "GOSUMDB=off"]
-GoGetWorkers = 100
-StorageType = "disk"
-#GlobalEndpoint = "https://goproxy.cn,https://proxy.golang.org,https://goproxy.io,direct"
-#GlobalEndpoint = "https://proxy.golang.org,direct"
-#GlobalEndpoint = "https://proxy.golang.org,direct"
-#GlobalEndpoint = "https://goproxy.io,direct"
-#GlobalEndpoint = "https://proxy.golang.org"
-GlobalEndpoint = "https://mirrors.aliyun.com/goproxy/"
-#SumDBs = ["https://sum.golang.org"]
-SumDBs = ["https://sum.golang.google.cn/"]
-#DownloadMode = "sync"
-DownloadMode = "file:/root/go/download.toml"
-[Storage]
-    [Storage.Disk]
-        RootPath = "/root/go"
+<pre><code class="lang-toml"><span class="hljs-attr">GoBinaryEnvVars</span> = [<span class="hljs-string">"GOPROXY=https://goproxy.cn"</span>, <span class="hljs-string">"GOSUMDB=off"</span>]
+<span class="hljs-attr">GoGetWorkers</span> = <span class="hljs-number">100</span>
+<span class="hljs-attr">StorageType</span> = <span class="hljs-string">"disk"</span>
+<span class="hljs-comment">#GlobalEndpoint = "https://goproxy.cn,https://proxy.golang.org,https://goproxy.io,direct"</span>
+<span class="hljs-comment">#GlobalEndpoint = "https://proxy.golang.org,direct"</span>
+<span class="hljs-comment">#GlobalEndpoint = "https://goproxy.io,direct"</span>
+<span class="hljs-comment">#GlobalEndpoint = "https://proxy.golang.org"</span>
+<span class="hljs-attr">GlobalEndpoint</span> = <span class="hljs-string">"https://mirrors.aliyun.com/goproxy/"</span>
+<span class="hljs-comment">#SumDBs = ["https://sum.golang.org"]</span>
+<span class="hljs-attr">SumDBs</span> = [<span class="hljs-string">"https://sum.golang.google.cn/"</span>]
+<span class="hljs-comment">#DownloadMode = "sync"</span>
+<span class="hljs-attr">DownloadMode</span> = <span class="hljs-string">"file:/root/go/download.toml"</span>
+<span class="hljs-section">[Storage]</span>
+    <span class="hljs-section">[Storage.Disk]</span>
+        <span class="hljs-attr">RootPath</span> = <span class="hljs-string">"/root/go"</span>
 </code></pre>
 <h3 id="2rootgodownloadtoml">2、/root/go/download.toml</h3>
-<pre><code>downloadURL = "https://mirrors.aliyun.com/goproxy/"
+<pre><code class="lang-text">downloadURL = "https://mirrors.aliyun.com/goproxy/"
 
 mode = "sync"
 
@@ -3114,12 +3113,13 @@ download "golang.zx2c4.com/go118/*" {
 }
 </code></pre>
 <h2 id="二使用">二、使用</h2>
+<p>本篇指向自建 Athens；公共 GOPROXY 代理的配置见 <a href="../proxy.html">proxy 相关</a>。</p>
 <h3 id="1浏览器查看已同步包">1、浏览器查看已同步包</h3>
-<pre><code>http://192.168.0.10:3000/catalog
+<pre><code class="lang-text">http://&lt;Athens服务器IP&gt;:3000/catalog
 </code></pre>
 <h3 id="2使用">2、使用</h3>
-<pre><code class="lang-bash"><span class="hljs-comment"># export GOPROXY=http://192.168.0.10:3000</span>
-go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOPROXY=http://192.168.0.10:3000
+<pre><code class="lang-bash"><span class="hljs-comment"># export GOPROXY=http://&lt;Athens服务器IP&gt;:3000</span>
+go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOPROXY=http://&lt;Athens服务器IP&gt;:3000
 go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOSUMDB=off
 </code></pre>
 
@@ -3148,7 +3148,7 @@ go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOSU
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"next":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"path":"notes/linux/ssh.md","ref":"notes/linux/ssh.md","articles":[]},"previous":{"title":"Python 应用的 RPM 打包","level":"1.10.5","depth":2,"path":"notes/linux/rpm_build.md","ref":"notes/linux/rpm_build.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go_athens.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go Athens 模块代理","level":"1.10.6","depth":2,"next":{"title":"SSH 登录、保活与排障","level":"1.11.1","depth":2,"path":"notes/linux/ssh.md","ref":"notes/linux/ssh.md","articles":[]},"previous":{"title":"Python 应用的 RPM 打包","level":"1.10.5","depth":2,"path":"notes/linux/rpm_build.md","ref":"notes/linux/rpm_build.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go_athens.md","mtime":"2026-12-29T05:58:30.447Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3171,8 +3171,8 @@ go <span class="hljs-built_in">env</span> <span class="hljs-attr">-w</span> GOSU
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

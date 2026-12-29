@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,72 +3073,78 @@
                                 
                                 <h1 id="devstack-实验环境搭建">DevStack 实验环境搭建</h1>
 <h2 id="1添加stack-userdevstack需要运行在非root用户">1、添加stack user，devstack需要运行在非root用户。</h2>
-<pre><code> sudo useradd -s /bin/bash -d /opt/stack -m stack
+<pre><code class="lang-bash"> <span class="hljs-built_in">sudo</span> useradd <span class="hljs-attr">-s</span> /bin/bash <span class="hljs-attr">-d</span> /opt/stack <span class="hljs-attr">-m</span> stack
 </code></pre>
 <h2 id="2给用户提供sudo权限">2、给用户提供sudo权限。</h2>
-<pre><code>echo "stack ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/stack
-sudo su - stack
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"stack ALL=(ALL) NOPASSWD: ALL"</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> /etc/sudoers.d/stack
+<span class="hljs-built_in">sudo</span> su - stack
 </code></pre>
 <h2 id="3下载-devstack">3、下载 devstack</h2>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://git.openstack.org/openstack-dev/devstack
 <span class="hljs-built_in">cd</span> devstack
 </code></pre>
+<blockquote>
+<p><code>git.openstack.org</code> 已迁移到 OpenDev，现地址为 <a href="https://opendev.org/openstack/devstack" target="_blank">https://opendev.org/openstack/devstack</a>；复现旧分支时注意源码与约束文件的归档位置。</p>
+</blockquote>
 <h2 id="4修改pip源软件源">4、修改pip源、软件源</h2>
 <p>分别核对 <a href="../pip.html">pip 源</a>和<a href="../linux_source.html">系统软件源</a>。下文使用历史 Mitaka 分支，软件源、约束文件和 Python 版本要匹配。只在隔离测试机上复现，不要覆盖宿主机全局配置。</p>
 <h2 id="5创建localconf文件以下是mitaka版本的配置文件">5、创建local.conf文件，以下是mitaka版本的配置文件。</h2>
-<pre><code>[[local|localrc]]
-# use TryStack git mirror
-GIT_BASE=http://git.trystack.cn
-NOVNC_REPO=http://git.trystack.cn/kanaka/noVNC.git
-SPICE_REPO=http://git.trystack.cn/git/spice/spice-html5.git
+<blockquote>
+<p>Mitaka 已停止维护，此配置仅供历史环境复现。口令与现场地址已替换为占位符，<code>&lt;主机IP&gt;</code> 等需按实际环境填写。</p>
+</blockquote>
+<pre><code class="lang-ini"><span class="hljs-section">[[local|localrc]]</span>
+<span class="hljs-comment"># use TryStack git mirror</span>
+<span class="hljs-attr">GIT_BASE</span>=http://git.trystack.cn
+<span class="hljs-attr">NOVNC_REPO</span>=http://git.trystack.cn/kanaka/noVNC.git
+<span class="hljs-attr">SPICE_REPO</span>=http://git.trystack.cn/git/spice/spice-html5.git
 
-# Define images to be automatically downloaded during the DevStack built process.
-DOWNLOAD_DEFAULT_IMAGES=False
-IMAGE_URLS="http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img"
+<span class="hljs-comment"># Define images to be automatically downloaded during the DevStack built process.</span>
+<span class="hljs-attr">DOWNLOAD_DEFAULT_IMAGES</span>=<span class="hljs-literal">False</span>
+<span class="hljs-attr">IMAGE_URLS</span>=<span class="hljs-string">"http://download.cirros-cloud.net/0.3.4/cirros-0.3.4-x86_64-disk.img"</span>
 
-# Credentials
-DATABASE_PASSWORD=0127
-ADMIN_PASSWORD=0127
-SERVICE_PASSWORD=0127
-SERVICE_TOKEN=0127
-RABBIT_PASSWORD=0127
-#FLAT_INTERFACE=eth0
+<span class="hljs-comment"># Credentials</span>
+<span class="hljs-attr">DATABASE_PASSWORD</span>=&lt;口令&gt;
+<span class="hljs-attr">ADMIN_PASSWORD</span>=&lt;口令&gt;
+<span class="hljs-attr">SERVICE_PASSWORD</span>=&lt;口令&gt;
+<span class="hljs-attr">SERVICE_TOKEN</span>=&lt;口令&gt;
+<span class="hljs-attr">RABBIT_PASSWORD</span>=&lt;口令&gt;
+<span class="hljs-comment">#FLAT_INTERFACE=eth0</span>
 
-HOST_IP=172.18.20.157
-SERVICE_HOST=172.18.20.157
-MYSQL_HOST=172.18.20.157
-RABBIT_HOST=172.18.20.157
-GLANCE_HOSTPORT=172.18.20.157:9292
+<span class="hljs-attr">HOST_IP</span>=&lt;主机IP&gt;
+<span class="hljs-attr">SERVICE_HOST</span>=&lt;主机IP&gt;
+<span class="hljs-attr">MYSQL_HOST</span>=&lt;主机IP&gt;
+<span class="hljs-attr">RABBIT_HOST</span>=&lt;主机IP&gt;
+<span class="hljs-attr">GLANCE_HOSTPORT</span>=&lt;主机IP&gt;:<span class="hljs-number">9292</span>
 
-# Database Backend MySQL
+<span class="hljs-comment"># Database Backend MySQL</span>
 enable_service mysql
 
-# RPC Backend RabbitMQ
+<span class="hljs-comment"># RPC Backend RabbitMQ</span>
 enable_service rabbit
 
-# Enable Keystone - OpenStack Identity Service
+<span class="hljs-comment"># Enable Keystone - OpenStack Identity Service</span>
 enable_service key
 
-# Horizon - OpenStack Dashboard Service
+<span class="hljs-comment"># Horizon - OpenStack Dashboard Service</span>
 enable_service horizon
 
-# Enable Glance - OpenStack Image service
+<span class="hljs-comment"># Enable Glance - OpenStack Image service</span>
 enable_service g-api g-reg
 
-# Enable Cinder - Block Storage service for OpenStack
-VOLUME_GROUP="cinder-volumes"
+<span class="hljs-comment"># Enable Cinder - Block Storage service for OpenStack</span>
+<span class="hljs-attr">VOLUME_GROUP</span>=<span class="hljs-string">"cinder-volumes"</span>
 enable_service cinder c-api c-vol c-sch c-bak
 
-# Enable Heat (orchestration) Service
+<span class="hljs-comment"># Enable Heat (orchestration) Service</span>
 enable_service heat h-api h-api-cfn h-api-cw h-eng
 
-# Enable Tempest - The OpenStack Integration Test Suite
+<span class="hljs-comment"># Enable Tempest - The OpenStack Integration Test Suite</span>
 enable_service tempest
 
-# Enable NoVNC
+<span class="hljs-comment"># Enable NoVNC</span>
 enable_service n-novnc
 
-# Enabling Neutron (network) Service
+<span class="hljs-comment"># Enabling Neutron (network) Service</span>
 disable_service n-net
 enable_service q-svc
 enable_service q-agt
@@ -3148,53 +3154,53 @@ enable_service q-meta
 enable_service q-metering
 enable_service neutron
 
-## Neutron options
-Q_USE_SECGROUP=True
-FLOATING_RANGE="172.18.20.0/24"
-FIXED_RANGE="10.0.1.0/24"
-NETWORK_GATEWAY="10.0.1.254"
-Q_FLOATING_ALLOCATION_POOL=start=172.18.20.180,end=172.18.20.186
-PUBLIC_NETWORK_GATEWAY="172.18.20.254"
-Q_L3_ENABLED=True
-PUBLIC_INTERFACE=eth0
-Q_USE_PROVIDERNET_FOR_PUBLIC=True
-OVS_PHYSICAL_BRIDGE=br-ex
-PUBLIC_BRIDGE=br-ex
-OVS_BRIDGE_MAPPINGS=public:br-ex
+<span class="hljs-comment">## Neutron options</span>
+<span class="hljs-attr">Q_USE_SECGROUP</span>=<span class="hljs-literal">True</span>
+<span class="hljs-attr">FLOATING_RANGE</span>=<span class="hljs-string">"&lt;浮动IP网段&gt;/24"</span>
+<span class="hljs-attr">FIXED_RANGE</span>=<span class="hljs-string">"10.0.1.0/24"</span>
+<span class="hljs-attr">NETWORK_GATEWAY</span>=<span class="hljs-string">"10.0.1.254"</span>
+<span class="hljs-attr">Q_FLOATING_ALLOCATION_POOL</span>=start=&lt;浮动池起始IP&gt;,end=&lt;浮动池结束IP&gt;
+<span class="hljs-attr">PUBLIC_NETWORK_GATEWAY</span>=&lt;浮动IP网关&gt;
+<span class="hljs-attr">Q_L3_ENABLED</span>=<span class="hljs-literal">True</span>
+<span class="hljs-attr">PUBLIC_INTERFACE</span>=eth0
+<span class="hljs-attr">Q_USE_PROVIDERNET_FOR_PUBLIC</span>=<span class="hljs-literal">True</span>
+<span class="hljs-attr">OVS_PHYSICAL_BRIDGE</span>=br-ex
+<span class="hljs-attr">PUBLIC_BRIDGE</span>=br-ex
+<span class="hljs-attr">OVS_BRIDGE_MAPPINGS</span>=public:br-ex
 
-# VLAN configuration.
-Q_PLUGIN=ml2
-ENABLE_TENANT_VLANS=True
+<span class="hljs-comment"># VLAN configuration.</span>
+<span class="hljs-attr">Q_PLUGIN</span>=ml2
+<span class="hljs-attr">ENABLE_TENANT_VLANS</span>=<span class="hljs-literal">True</span>
 
-# Branches
-KEYSTONE_BRANCH=stable/mitaka
-NOVA_BRANCH=stable/mitaka
-NEUTRON_BRANCH=stable/mitaka
-GLANCE_BRANCH=stable/mitaka
-CINDER_BRANCH=stable/mitaka
-HEAT_BRANCH=stable/mitaka
-HORIZON_BRANCH=stable/mitaka
+<span class="hljs-comment"># Branches</span>
+<span class="hljs-attr">KEYSTONE_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">NOVA_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">NEUTRON_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">GLANCE_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">CINDER_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">HEAT_BRANCH</span>=stable/mitaka
+<span class="hljs-attr">HORIZON_BRANCH</span>=stable/mitaka
 
-# Select Keystone's token format
-# Choose from 'UUID', 'PKI', or 'PKIZ'
-# INSERT THIS LINE...
-KEYSTONE_TOKEN_FORMAT=${KEYSTONE_TOKEN_FORMAT:-UUID}
-KEYSTONE_TOKEN_FORMAT=$(echo ${KEYSTONE_TOKEN_FORMAT} | tr '[:upper:]' '[:lower:]')
+<span class="hljs-comment"># Select Keystone's token format</span>
+<span class="hljs-comment"># 原文注释为 'UUID'、'PKI'、'PKIZ'；PKI/PKIZ 已在 Mitaka 移除，实际只能用 UUID（或 Fernet）</span>
+<span class="hljs-comment"># INSERT THIS LINE...</span>
+<span class="hljs-attr">KEYSTONE_TOKEN_FORMAT</span>=<span class="hljs-variable">${KEYSTONE_TOKEN_FORMAT:-UUID}</span>
+<span class="hljs-attr">KEYSTONE_TOKEN_FORMAT</span>=$(echo <span class="hljs-variable">${KEYSTONE_TOKEN_FORMAT}</span> | tr <span class="hljs-string">'[:upper:]'</span> <span class="hljs-string">'[:lower:]'</span>)
 
-# Work offline
-#OFFLINE=True
-# Reclone each time
-RECLONE=yes
+<span class="hljs-comment"># Work offline</span>
+<span class="hljs-comment">#OFFLINE=True</span>
+<span class="hljs-comment"># Reclone each time</span>
+<span class="hljs-attr">RECLONE</span>=<span class="hljs-literal">yes</span>
 
-# Logging
-DEST=/home/stack.mitaka
-LOGFILE=/home/stack.mitaka/logs/stack.sh.log
-VERBOSE=True
-LOG_COLOR=True
-SCREEN_LOGDIR=/home/stack.mitaka/logs
+<span class="hljs-comment"># Logging</span>
+<span class="hljs-attr">DEST</span>=/opt/stack.mitaka
+<span class="hljs-attr">LOGFILE</span>=/opt/stack.mitaka/logs/stack.sh.log
+<span class="hljs-attr">VERBOSE</span>=<span class="hljs-literal">True</span>
+<span class="hljs-attr">LOG_COLOR</span>=<span class="hljs-literal">True</span>
+<span class="hljs-attr">SCREEN_LOGDIR</span>=/opt/stack.mitaka/logs
 </code></pre>
 <h2 id="6运行安装">6、运行安装</h2>
-<pre><code>./stack.sh
+<pre><code class="lang-bash">./stack.sh
 </code></pre>
 <h2 id="7官网地址">7、官网地址</h2>
 <p><a href="https://docs.openstack.org/devstack/latest/" target="_blank">devstack</a></p>
@@ -3224,7 +3230,7 @@ SCREEN_LOGDIR=/home/stack.mitaka/logs
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"DevStack 实验环境搭建","level":"1.19.6","depth":2,"next":{"title":"Heat 编排模板与资源关系","level":"1.19.7","depth":2,"path":"notes/openstack/heat.md","ref":"notes/openstack/heat.md","articles":[]},"previous":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/devstack.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"DevStack 实验环境搭建","level":"1.19.6","depth":2,"next":{"title":"Heat 编排模板与资源关系","level":"1.19.7","depth":2,"path":"notes/openstack/heat.md","ref":"notes/openstack/heat.md","articles":[]},"previous":{"title":"Kolla 镜像构建","level":"1.19.5","depth":2,"path":"notes/openstack/kolla_image_build.md","ref":"notes/openstack/kolla_image_build.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/devstack.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3247,8 +3253,8 @@ SCREEN_LOGDIR=/home/stack.mitaka/logs
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

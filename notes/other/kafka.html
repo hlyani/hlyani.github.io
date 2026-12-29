@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3072,24 +3072,17 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="kafka-部署与消息收发">Kafka 部署与消息收发</h1>
-<p>用同一个测试主题对照生产与消费。消费者组没有新消息时，比较各分区的当前位置和日志末尾偏移，再检查是否发生重平衡。原文保留了依赖 ZooKeeper 的旧版部署方式。</p>
+<p>用同一个测试主题对照生产与消费。消费者组没有新消息时，比较各分区的当前位置和日志末尾偏移，再检查是否发生重平衡。原文保留了依赖 ZooKeeper 的旧版部署方式；Kafka 2.8+ 引入 KRaft，3.x 起逐步移除 ZooKeeper，<code>--zookeeper</code> 参数在新版中已不可用，请改用 <code>--bootstrap-server</code>。</p>
+<blockquote>
+<p>下文 IP 均为示例地址（192.0.2.0/24 与 203.0.113.0/24 文档保留段），部署时替换为实际规划。</p>
+</blockquote>
 <h2 id="一kafka介绍">一、kafka介绍</h2>
-<pre><code>   一个topic是对一组消息的归纳。对每个topic，Kafka 对它的日志进行了分区。
-</code></pre>
-<pre><code>Produce
-   将消息发布到它指定的topic中，并负责决定发布到哪个分区。通常简单的由负责均衡机制随机选择分区，但也可以通过特定的分区函数选择分区。使用更多的是第二种。
-</code></pre>
-<pre><code>consumer
-   发布消息通常有两种模式：队列模式（queuing）和发布-订阅模式(publish-subscribe)。队列模式中，consumers可以同时从服务端读取消息，每个消息只被其中一个consumer读到；发布-订阅模式中消息被广播到所有的consumer中。Consumers可以加入一个consumer
-组，共同竞争一个topic，topic中的消息将被分发到组中的一个成员中。同一组中的consumer可以在不同的程序中，也可以在不同的机器上。如果所有的consumer都在一个组中，这就成为了传统的队列模式，在各consumer中实现负载均衡。如果所有的consumer都不在不同的组中，这就成为了发布-订阅模式，所有的消息都被分发到所有的consumer中。更常见的是，每个topic都有若干数量的consumer组，每个组都是一个逻辑上的“订阅者”，为了容错和更好的稳定性，每个组由若干consumer组成。这其实就是一个发布-订阅模式，只不过订阅者是个组而不是单个consumer。
-</code></pre>
-<pre><code>   相比传统的消息系统，Kafka可以很好的保证有序性。
-传统的队列在服务器上保存有序的消息，如果多个consumers同时从这个服务器消费消息，服务器就会以消息存储的顺序向consumer分发消息。虽然服务器按顺序发布消息，但是消息是被异步的分发到各consumer上，所以当消息到达时可能已经失去了原来的顺序，这意味着并发消费将导致顺序错乱。为了避免故障，这样的消息系统通常使用“专用consumer”的概念，其实就是只允许一个消费者消费消息，当然这就意味着失去了并发性。
-
-   在这方面Kafka做的更好，通过分区的概念，Kafka可以在多个consumer组并发的情况下提供较好的有序性和负载均衡。将每个分区分只分发给一个consumer组，这样一个分区就只被这个组的一个consumer消费，就可以顺序的消费这个分区的消息。因为有多个分区，依然可以在多个consumer组之间进行负载均衡。注意consumer组的数量不能多于分区的数量，也就是有多少分区就允许多少并发消费。
-
-   Kafka只能保证一个分区之内消息的有序性，在不同的分区之间是不可以的，这已经可以满足大部分应用的需求。如果需要topic中所有消息的有序性，那就只能让这个topic只有一个分区，当然也就只有一个consumer组消费它。
-</code></pre>
+<p><strong>topic</strong>：一个 topic 是对一组消息的归纳。对每个 topic，Kafka 对它的日志进行了分区。</p>
+<p><strong>Producer</strong>：将消息发布到它指定的 topic 中，并负责决定发布到哪个分区。通常简单地由负载均衡机制随机选择分区，但也可以通过特定的分区函数选择分区，使用更多的是第二种。</p>
+<p><strong>Consumer</strong>：消息消费通常有两种模式：队列模式（queuing）和发布-订阅模式（publish-subscribe）。队列模式中，consumers 可以同时从服务端读取消息，每个消息只被其中一个 consumer 读到；发布-订阅模式中消息被广播到所有的 consumer 中。Consumers 可以加入一个 consumer 组，共同消费一个 topic，topic 中的消息将被分发到组中的一个成员中。同一组中的 consumer 可以在不同的程序中，也可以在不同的机器上。如果所有的 consumer 都在一个组中，这就成为了传统的队列模式，在各 consumer 中实现负载均衡；如果所有的 consumer 都在不同的组中，这就成为了发布-订阅模式，所有的消息都被分发到所有的 consumer 中。更常见的是，每个 topic 都有若干数量的 consumer 组，每个组都是一个逻辑上的“订阅者”，为了容错和更好的稳定性，每个组由若干 consumer 组成。这其实就是一个发布-订阅模式，只不过订阅者是个组而不是单个 consumer。</p>
+<p><strong>有序性</strong>：相比传统的消息系统，Kafka 可以很好地保证有序性。传统的队列在服务器上保存有序的消息，如果多个 consumers 同时从这个服务器消费消息，服务器就会以消息存储的顺序向 consumer 分发消息。虽然服务器按顺序发布消息，但是消息是被异步地分发到各 consumer 上，所以当消息到达时可能已经失去了原来的顺序，这意味着并发消费将导致顺序错乱。为了避免故障，这样的消息系统通常使用“专用 consumer”的概念，其实就是只允许一个消费者消费消息，当然这就意味着失去了并发性。</p>
+<p>在这方面 Kafka 做得更好，通过分区的概念，Kafka 可以在多个 consumer 组并发的情况下提供较好的有序性和负载均衡。每个分区只被组内的一个 consumer 消费，就可以顺序地消费这个分区的消息；因为有多个分区，依然可以在多个 consumer 组之间进行负载均衡。注意同一 consumer 组内的 consumer 数量不能多于分区的数量，也就是有多少分区就允许组内多少并发消费（consumer 组的数量本身不受此限制）。</p>
+<p>Kafka 只能保证一个分区之内消息的有序性，在不同的分区之间是不可以的，这已经可以满足大部分应用的需求。如果需要 topic 中所有消息的有序性，那就只能让这个 topic 只有一个分区，组内也就只有一个 consumer 能消费它。</p>
 <h2 id="二安装">二、安装</h2>
 <h3 id="1拉取zookeeperkafkakafka-manager镜像">1、拉取zookeeper、kafka、kafka-manager镜像</h3>
 <pre><code class="lang-bash">docker pull zookeeper
@@ -3097,16 +3090,16 @@ docker pull ches/kafka
 docker pull sheepkiller/kafka-manager
 </code></pre>
 <h3 id="2使用docker启动相关容器">2、使用docker启动相关容器</h3>
-<pre><code>docker network create kafka-net
-docker run -d --name zookeeper --network kafka-net -p 2181:2181 zookeeper
-docker run -d --name kafka --network kafka-net --env ZOOKEEPER_IP=zookeeper -p 7203:7203 -p 9092:9092 ches/kafka
+<pre><code class="lang-bash">docker network create kafka-net
+docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> zookeeper <span class="hljs-attr">--network</span> kafka-net <span class="hljs-attr">-p</span> 2181:2181 zookeeper
+docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--name</span> kafka <span class="hljs-attr">--network</span> kafka-net <span class="hljs-attr">--env</span> ZOOKEEPER_IP=zookeeper <span class="hljs-attr">-p</span> 7203:7203 <span class="hljs-attr">-p</span> 9092:9092 ches/kafka
 
-#外网访问
-docker run -d \
-    --hostname localhost \
-    --name kafka \
-    --publish 9092:9092 --publish 7203:7203 \
-    --env KAFKA_ADVERTISED_HOST_NAME=110.202.198.96 --env ZOOKEEPER_IP=110.202.198.96 --env KAFKA_ADVERTISED_PORT=50007 --env ZOOKEEPER_PORT=50008 \
+<span class="hljs-comment"># 外网访问</span>
+docker run <span class="hljs-attr">-d</span> \
+    <span class="hljs-attr">--hostname</span> localhost \
+    <span class="hljs-attr">--name</span> kafka \
+    <span class="hljs-attr">--publish</span> 9092:9092 <span class="hljs-attr">--publish</span> 7203:7203 \
+    <span class="hljs-attr">--env</span> KAFKA_ADVERTISED_HOST_NAME=203.0.113.10 <span class="hljs-attr">--env</span> ZOOKEEPER_IP=203.0.113.10 <span class="hljs-attr">--env</span> KAFKA_ADVERTISED_PORT=50007 <span class="hljs-attr">--env</span> ZOOKEEPER_PORT=50008 \
     ches/kafka
 </code></pre>
 <h3 id="3使用docker-swarm启动相关容器">3、使用docker swarm启动相关容器</h3>
@@ -3116,7 +3109,7 @@ docker run -d \
 <span class="hljs-attr">networks:</span>
   <span class="hljs-attr">kafka_net_218aacad-5a9d-4f70-86a4-309031c76ea8:</span>
     <span class="hljs-attr">driver:</span> <span class="hljs-string">overlay</span>
-    <span class="hljs-attr">name:</span> <span class="hljs-string">kafaka_net_218aacad-5a9d-4f70-86a4-309031c76ea8</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">kafka_net_218aacad-5a9d-4f70-86a4-309031c76ea8</span>
 <span class="hljs-attr">services:</span>
   <span class="hljs-attr">my_kafka1:</span>
     <span class="hljs-attr">depends_on:</span>
@@ -3124,10 +3117,10 @@ docker run -d \
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk2</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk3</span>
     <span class="hljs-attr">environment:</span>
-      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.192</span>
+      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span>
       <span class="hljs-attr">KAFKA_ADVERTISED_PORT:</span> <span class="hljs-number">20229</span>
       <span class="hljs-attr">KAFKA_BROKER_ID:</span> <span class="hljs-number">1</span>
-      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181,</span>
+      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181</span>
     <span class="hljs-attr">healthcheck:</span>
       <span class="hljs-attr">interval:</span> <span class="hljs-string">5s</span>
       <span class="hljs-attr">retries:</span> <span class="hljs-number">30</span>
@@ -3138,7 +3131,7 @@ docker run -d \
       <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk1</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'2181'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=kafka</span>
     <span class="hljs-attr">networks:</span>
@@ -3156,10 +3149,10 @@ docker run -d \
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk2</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk3</span>
     <span class="hljs-attr">environment:</span>
-      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.192</span>
+      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span>
       <span class="hljs-attr">KAFKA_ADVERTISED_PORT:</span> <span class="hljs-number">20230</span>
       <span class="hljs-attr">KAFKA_BROKER_ID:</span> <span class="hljs-number">2</span>
-      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181,</span>
+      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181</span>
     <span class="hljs-attr">healthcheck:</span>
       <span class="hljs-attr">interval:</span> <span class="hljs-string">5s</span>
       <span class="hljs-attr">retries:</span> <span class="hljs-number">30</span>
@@ -3170,7 +3163,7 @@ docker run -d \
       <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk1</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'2181'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=kafka</span>
     <span class="hljs-attr">networks:</span>
@@ -3188,10 +3181,10 @@ docker run -d \
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk2</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk3</span>
     <span class="hljs-attr">environment:</span>
-      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.192</span>
+      <span class="hljs-attr">KAFKA_ADVERTISED_HOST_NAME:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span>
       <span class="hljs-attr">KAFKA_ADVERTISED_PORT:</span> <span class="hljs-number">20231</span>
       <span class="hljs-attr">KAFKA_BROKER_ID:</span> <span class="hljs-number">3</span>
-      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181,</span>
+      <span class="hljs-attr">KAFKA_ZOOKEEPER_CONNECT:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181</span>
     <span class="hljs-attr">healthcheck:</span>
       <span class="hljs-attr">interval:</span> <span class="hljs-string">5s</span>
       <span class="hljs-attr">retries:</span> <span class="hljs-number">30</span>
@@ -3202,7 +3195,7 @@ docker run -d \
       <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk1</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">'2181'</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">10s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka:2.12-2.1.0</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=kafka</span>
     <span class="hljs-attr">networks:</span>
@@ -3220,7 +3213,7 @@ docker run -d \
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk2</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">my_kafka_zk3</span>
     <span class="hljs-attr">environment:</span>
-      <span class="hljs-attr">ZK_HOSTS:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181,</span>
+      <span class="hljs-attr">ZK_HOSTS:</span> <span class="hljs-string">my_kafka_zk1:2181,my_kafka_zk2:2181,my_kafka_zk3:2181</span>
     <span class="hljs-attr">healthcheck:</span>
       <span class="hljs-attr">interval:</span> <span class="hljs-string">10s</span>
       <span class="hljs-attr">retries:</span> <span class="hljs-number">30</span>
@@ -3228,7 +3221,7 @@ docker run -d \
       <span class="hljs-bullet">-</span> <span class="hljs-string">CMD-SHELL</span>
       <span class="hljs-bullet">-</span> <span class="hljs-string">curl</span> <span class="hljs-number">127.0</span><span class="hljs-number">.0</span><span class="hljs-number">.1</span><span class="hljs-string">:9000</span> <span class="hljs-string">|</span> <span class="hljs-string">grep</span> <span class="hljs-string">Active</span>
       <span class="hljs-attr">timeout:</span> <span class="hljs-string">15s</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka-manager:1.3.1.8</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/kafka-manager:1.3.1.8</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=kafka_manager</span>
     <span class="hljs-attr">networks:</span>
@@ -3246,7 +3239,7 @@ docker run -d \
       <span class="hljs-attr">ZOO_SERVERS:</span> <span class="hljs-string">server.1=my_kafka_zk1:2888:3888</span> <span class="hljs-string">server.2=my_kafka_zk2:2888:3888</span>
         <span class="hljs-string">server.3=my_kafka_zk3:2888:3888</span>
     <span class="hljs-attr">hostname:</span> <span class="hljs-string">my_kafka_zk1</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=zookeeper</span>
     <span class="hljs-attr">networks:</span>
@@ -3264,7 +3257,7 @@ docker run -d \
       <span class="hljs-attr">ZOO_SERVERS:</span> <span class="hljs-string">server.1=my_kafka_zk1:2888:3888</span> <span class="hljs-string">server.2=my_kafka_zk2:2888:3888</span>
         <span class="hljs-string">server.3=my_kafka_zk3:2888:3888</span>
     <span class="hljs-attr">hostname:</span> <span class="hljs-string">my_kafka_zk2</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=zookeeper</span>
     <span class="hljs-attr">networks:</span>
@@ -3282,7 +3275,7 @@ docker run -d \
       <span class="hljs-attr">ZOO_SERVERS:</span> <span class="hljs-string">server.1=my_kafka_zk1:2888:3888</span> <span class="hljs-string">server.2=my_kafka_zk2:2888:3888</span>
         <span class="hljs-string">server.3=my_kafka_zk3:2888:3888</span>
     <span class="hljs-attr">hostname:</span> <span class="hljs-string">my_kafka_zk3</span>
-    <span class="hljs-attr">image:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.21</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.12</span><span class="hljs-string">:5000/tmp/zookeeper:3.4.13</span>
     <span class="hljs-attr">labels:</span>
     <span class="hljs-bullet">-</span> <span class="hljs-string">com.tmp.kafka.role=zookeeper</span>
     <span class="hljs-attr">networks:</span>
@@ -3299,59 +3292,60 @@ docker run -d \
 </code></pre>
 <h3 id="4使用">4、使用</h3>
 <p><a href="https://kafka.apache.org/downloads" target="_blank">下载kafka</a></p>
-<pre><code>yum -y install java-1.8.0-openjdk
+<pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install java-1.8.0-openjdk
 
-curl -O http://mirrors.tuna.tsinghua.edu.cn/apache/kafka/2.3.0/kafka_2.12-2.3.0.tgz 
-tar -zxvf kafka_2.12-2.3.0.tgz 
-cd kafka_2.12-2.3.0/bin
+<span class="hljs-comment"># 旧版本已从镜像站移除，可从 Apache 归档下载</span>
+curl <span class="hljs-attr">-O</span> https://archive.apache.org/dist/kafka/2.3.0/kafka_2.12-2.3.0.tgz
+tar <span class="hljs-attr">-zxvf</span> kafka_2.12-2.3.0.tgz
+<span class="hljs-built_in">cd</span> kafka_2.12-2.3.0/bin
 
-./kafka-topics.sh --list --zookeeper 192.168.110.224:12181,192.168.110.224:22181,192.168.110.224:32181
+./kafka-topics.sh <span class="hljs-attr">--list</span> <span class="hljs-attr">--zookeeper</span> 192.0.2.20:12181,192.0.2.20:22181,192.0.2.20:32181
 
-./kafka-topics.sh --create --topic test --replication-factor 1 --partitions 1 --zookeeper 192.168.110.224:12181,192.168.110.224:22181,192.168.110.224:32181
+./kafka-topics.sh <span class="hljs-attr">--create</span> <span class="hljs-attr">--topic</span> <span class="hljs-built_in">test</span> <span class="hljs-attr">--replication-factor</span> 1 <span class="hljs-attr">--partitions</span> 1 <span class="hljs-attr">--zookeeper</span> 192.0.2.20:12181,192.0.2.20:22181,192.0.2.20:32181
 
-./kafka-console-consumer.sh --topic test --from-beginning --bootstrap-server 192.168.110.224:19092,192.168.110.224:29092,192.168.110.224:39092
+./kafka-console-consumer.sh <span class="hljs-attr">--topic</span> <span class="hljs-built_in">test</span> <span class="hljs-attr">--from-beginning</span> <span class="hljs-attr">--bootstrap-server</span> 192.0.2.20:19092,192.0.2.20:29092,192.0.2.20:39092
 
-./kafka-console-producer.sh --topic test --broker-list 192.168.110.224:19092,192.168.110.224:29092,192.168.110.224:39092
+./kafka-console-producer.sh <span class="hljs-attr">--topic</span> <span class="hljs-built_in">test</span> <span class="hljs-attr">--broker-list</span> 192.0.2.20:19092,192.0.2.20:29092,192.0.2.20:39092
 
 
-#查看topic
-docker run --rm --network kafka-net ches/kafka kafka-topics.sh --list --zookeeper zookeeper:2181
+<span class="hljs-comment"># 查看topic</span>
+docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">--network</span> kafka-net ches/kafka kafka-topics.sh <span class="hljs-attr">--list</span> <span class="hljs-attr">--zookeeper</span> zookeeper:2181
 
-#查看topic详情
-docker run --rm --network kafka-net ches/kafka kafka-topics.sh --describe --zookeeper zookeeper:2181 --topic test
+<span class="hljs-comment"># 查看topic详情</span>
+docker run <span class="hljs-attr">--rm</span> <span class="hljs-attr">--network</span> kafka-net ches/kafka kafka-topics.sh <span class="hljs-attr">--describe</span> <span class="hljs-attr">--zookeeper</span> zookeeper:2181 <span class="hljs-attr">--topic</span> <span class="hljs-built_in">test</span>
 </code></pre>
 <h3 id="5更新env允许外网能访问">5、更新env允许外网能访问</h3>
-<p><a href="https://docs.docker.com/engine/reference/commandline/service_update/" target="_blank">https://docs.docker.com/engine/reference/commandline/service_update/</a></p>
+<p><a href="https://docs.docker.com/engine/reference/commandline/service_update/" target="_blank">docker service update 参考</a></p>
 <pre><code class="lang-bash">docker service <span class="hljs-built_in">ls</span>|grep kafka
 
-docker service update <span class="hljs-attr">--env-add</span> KAFKA_ADVERTISED_HOST_NAME=61.136.145.19 <span class="hljs-attr">--env-add</span> ZOOKEEPER_IP=61.136.145.19 <span class="hljs-attr">--env-add</span> KAFKA_ADVERTISED_PORT=20029 <span class="hljs-attr">--env-add</span> ZOOKEEPER_PORT=20026  m4yxp38h3jrs
+docker service update <span class="hljs-attr">--env-add</span> KAFKA_ADVERTISED_HOST_NAME=203.0.113.19 <span class="hljs-attr">--env-add</span> ZOOKEEPER_IP=203.0.113.19 <span class="hljs-attr">--env-add</span> KAFKA_ADVERTISED_PORT=20029 <span class="hljs-attr">--env-add</span> ZOOKEEPER_PORT=20026  m4yxp38h3jrs
 </code></pre>
 <h3 id="6kafkacat">6、kafkacat</h3>
-<p><a href="https://github.com/edenhill/kafkacat" target="_blank">github kafkacat</a></p>
-<pre><code># Publish
-kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -P -t test
+<p><a href="https://github.com/edenhill/kafkacat" target="_blank">github kafkacat</a>（项目已更名为 <a href="https://github.com/edenhill/kcat" target="_blank">kcat</a>，命令用法兼容）</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># Publish</span>
+kafkacat <span class="hljs-attr">-b</span> 192.0.2.2:32000,192.0.2.2:32001 <span class="hljs-attr">-P</span> <span class="hljs-attr">-t</span> <span class="hljs-built_in">test</span>
 
-# Consume
-kafkacat -b 192.168.1.2:32000,192.168.1.2:32001 -C -t test
+<span class="hljs-comment"># Consume</span>
+kafkacat <span class="hljs-attr">-b</span> 192.0.2.2:32000,192.0.2.2:32001 <span class="hljs-attr">-C</span> <span class="hljs-attr">-t</span> <span class="hljs-built_in">test</span>
 </code></pre>
 <h3 id="7helm-kafka">7、helm kafka</h3>
-<pre><code># 外部可访问
-externalAccess:
-  enabled: true
-  service:
-    type: NodePort
-    port: 19092
-    loadBalancerIPs: []
-    loadBalancerSourceRanges: []
-    nodePorts: [31117,31118,31119]
-    domain: 61.136.145.205
-# 持续存储
-persistence:
-  enabled: true
-  storageClass: "ceph-rbd"
-  accessModes:
-    - ReadWriteOnce
-  size: 8Gi
+<pre><code class="lang-yaml"><span class="hljs-comment"># 外部可访问</span>
+<span class="hljs-attr">externalAccess:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">service:</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">NodePort</span>
+    <span class="hljs-attr">port:</span> <span class="hljs-number">19092</span>
+    <span class="hljs-attr">loadBalancerIPs:</span> []
+    <span class="hljs-attr">loadBalancerSourceRanges:</span> []
+    <span class="hljs-attr">nodePorts:</span> [<span class="hljs-number">31117</span>,<span class="hljs-number">31118</span>,<span class="hljs-number">31119</span>]
+    <span class="hljs-attr">domain:</span> <span class="hljs-number">203.0</span><span class="hljs-number">.113</span><span class="hljs-number">.205</span>
+<span class="hljs-comment"># 持续存储</span>
+<span class="hljs-attr">persistence:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">storageClass:</span> <span class="hljs-string">"ceph-rbd"</span>
+  <span class="hljs-attr">accessModes:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-string">ReadWriteOnce</span>
+  <span class="hljs-attr">size:</span> <span class="hljs-string">8Gi</span>
 </code></pre>
 
                                 
@@ -3365,7 +3359,7 @@ persistence:
 
             
                 
-                <a href="../bigdata/elasticsearch.html" class="navigation navigation-prev " aria-label="Previous page: Elasticsearch 集群健康">
+                <a href="../bigdata/elasticsearch.html" class="navigation navigation-prev " aria-label="Previous page: Elasticsearch 集群健康检查">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3379,7 +3373,7 @@ persistence:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kafka 部署与消息收发","level":"1.16.7","depth":2,"next":{"title":"MQTT 服务与消息订阅","level":"1.16.8","depth":2,"path":"notes/other/mqtt.md","ref":"notes/other/mqtt.md","articles":[]},"previous":{"title":"Elasticsearch 集群健康","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/kafka.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kafka 部署与消息收发","level":"1.16.7","depth":2,"next":{"title":"MQTT 服务与消息订阅","level":"1.16.8","depth":2,"path":"notes/other/mqtt.md","ref":"notes/other/mqtt.md","articles":[]},"previous":{"title":"Elasticsearch 集群健康检查","level":"1.16.6","depth":2,"path":"notes/bigdata/elasticsearch.md","ref":"notes/bigdata/elasticsearch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/kafka.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3402,8 +3396,8 @@ persistence:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

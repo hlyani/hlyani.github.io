@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3083,7 +3083,7 @@
 <p><a href="https://blog.csdn.net/Notzuonotdied/article/details/77876080" target="_blank">https://blog.csdn.net/Notzuonotdied/article/details/77876080</a></p>
 <p><a href="https://blog.csdn.net/ScarlettYellow/article/details/80458797" target="_blank">https://blog.csdn.net/ScarlettYellow/article/details/80458797</a></p>
 <h2 id="二柱状图">二、柱状图</h2>
-<pre><code>plt.bar(X, +Y1, facecolor='#9999ff', edgecolor='white')
+<pre><code class="lang-python">plt.<span class="hljs-title function_ invoke__">bar</span>(X, +Y1, facecolor=<span class="hljs-string">'#9999ff'</span>, edgecolor=<span class="hljs-string">'white'</span>)
 </code></pre>
 <h2 id="三折线图">三、折线图</h2>
 <p><a href="http://www.jb51.net/article/104916.htm" target="_blank">绘制折线图教程</a></p>
@@ -3103,7 +3103,8 @@ plt.<span class="hljs-title function_ invoke__">ylabel</span>(<span class="hljs-
 
 plt.<span class="hljs-title function_ invoke__">show</span>()
 </code></pre>
-<h3 id="2图例在plot的时候指定label然后调用legend方法可以绘制图例例如">2、图例，在plot的时候指定label，然后调用legend方法可以绘制图例。例如：</h3>
+<h3 id="2图例">2、图例</h3>
+<p>在plot的时候指定label，然后调用legend方法可以绘制图例。例如：</p>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
 
@@ -3115,7 +3116,7 @@ plt.<span class="hljs-title function_ invoke__">plot</span>(x, y2, label=<span c
 plt.<span class="hljs-title function_ invoke__">legend</span>()
 plt.<span class="hljs-title function_ invoke__">show</span>()
 </code></pre>
-<pre><code>legend方法可接受一个loc关键字参数来设定图例的位置，可取值为数字或字符串：
+<pre><code class="lang-text">legend方法可接受一个loc关键字参数来设定图例的位置，可取值为数字或字符串：
      0: ‘best'
      1: ‘upper right'
      2: ‘upper left'
@@ -3132,7 +3133,7 @@ plt.<span class="hljs-title function_ invoke__">show</span>()
 <ul>
 <li><p>颜色
 plot方法的关键字参数color(或c)用来设置线的颜色。可取值为：</p>
-<pre><code>1、颜色名称或简写
+<pre><code class="lang-text">1、颜色名称或简写
   b: blue
   g: green
   r: red
@@ -3148,7 +3149,7 @@ plot方法的关键字参数color(或c)用来设置线的颜色。可取值为�
 </li>
 <li><p>样式
 plot方法的关键字参数linestyle(或ls)用来设置线的样式。可取值为：</p>
-<pre><code>-, solid
+<pre><code class="lang-text">-, solid
 --, dashed
 -., dashdot
 :, dotted
@@ -3170,7 +3171,7 @@ plt.<span class="hljs-title function_ invoke__">show</span>()
 </li>
 <li><p>marker
 以下关键字参数可以用来设置marker的样式：</p>
-<pre><code>marker
+<pre><code class="lang-text">marker
 markeredgecolor 或 mec
 markeredgewidth 或 mew
 markerfacecolor 或 mfc
@@ -3225,25 +3226,28 @@ plt.<span class="hljs-title function_ invoke__">show</span>()
 </li>
 </ul>
 <h3 id="4创建图表">4、创建图表</h3>
-<pre><code>plt.figure(1)
+<pre><code class="lang-python">plt.<span class="hljs-title function_ invoke__">figure</span>(<span class="hljs-number">1</span>)
 </code></pre>
+<blockquote>
+<p>版本注意：<code>left</code>/<code>height</code> 是旧版 Matplotlib（1.x）的关键字参数，2.0 起改名为 <code>x</code>/<code>height</code>，新版请写 <code>plt.bar(x=..., height=...)</code>。</p>
+</blockquote>
 <ul>
 <li>left(表示直方图开始位置)</li>
 <li>height(直方图的高度)</li>
 <li>width(直方图宽度)</li>
-<li>yerr(防止直方图触顶)</li>
+<li>yerr(误差线，不是防止触顶的参数)</li>
 <li>color(直方图颜色)</li>
 </ul>
-<pre><code>rects =plt.bar(left = (1,2,3),height = (1,2,3),color=('r','g','b'),width = 0.5,align="center",yerr=0.000001)
+<pre><code class="lang-python">rects =plt.<span class="hljs-title function_ invoke__">bar</span>(left = (<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>),height = (<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>),color=(<span class="hljs-string">'r'</span>,<span class="hljs-string">'g'</span>,<span class="hljs-string">'b'</span>),width = <span class="hljs-number">0.5</span>,align=<span class="hljs-string">"center"</span>,yerr=<span class="hljs-number">0.000001</span>)
 
-#x1=[0,2,4]
-x1=range(3)
-y1=[100,230,60]
-#x1=range(0,10) 
+<span class="hljs-comment">#x1=[0,2,4]</span>
+x1=<span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>)
+y1=[<span class="hljs-number">100</span>,<span class="hljs-number">230</span>,<span class="hljs-number">60</span>]
+<span class="hljs-comment">#x1=range(0,10) </span>
 
-rects1 =plt.bar(left = x1,height = y1,color=('g'),label=(('no1')),width = 0.5,align="center",yerr=0.000001)
-#rects1 =plt.bar(left = (0.2),height = (0.5),color=('g'),label=(('no1')),width = 0.2,align="center",yerr=0.000001)
-#rects2 =plt.bar(left = (1),height = (1),color=('r'),label=(('no2')),width = 0.2,align="center",yerr=0.000001)
+rects1 =plt.<span class="hljs-title function_ invoke__">bar</span>(left = x1,height = y1,color=(<span class="hljs-string">'g'</span>),label=((<span class="hljs-string">'no1'</span>)),width = <span class="hljs-number">0.5</span>,align=<span class="hljs-string">"center"</span>,yerr=<span class="hljs-number">0.000001</span>)
+<span class="hljs-comment">#rects1 =plt.bar(left = (0.2),height = (0.5),color=('g'),label=(('no1')),width = 0.2,align="center",yerr=0.000001)</span>
+<span class="hljs-comment">#rects2 =plt.bar(left = (1),height = (1),color=('r'),label=(('no2')),width = 0.2,align="center",yerr=0.000001)</span>
 </code></pre>
 <h3 id="5直方图上显示具体数字自动编号">5、直方图上显示具体数字（自动编号）</h3>
 <pre><code class="lang-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">autolabel</span>(<span class="hljs-params">rects</span>):
@@ -3254,16 +3258,19 @@ autolabel(rects1)
 <span class="hljs-comment">#autolabel(rects2)</span>
 </code></pre>
 <h3 id="6直方图脚注">6、直方图脚注</h3>
-<pre><code>plt.xticks(x1,('a','b','c'))
+<blockquote>
+<p>Python 2 旧例：<code>.decode('utf-8')</code> 只适用于 Python 2 的字节串；Python 3 中直接写中文字符串即可，如 <code>plt.title('周平均票房')</code>。</p>
+</blockquote>
+<pre><code class="lang-python">plt.<span class="hljs-title function_ invoke__">xticks</span>(x1,(<span class="hljs-string">'a'</span>,<span class="hljs-string">'b'</span>,<span class="hljs-string">'c'</span>))
 
-plt.title('周平均票房'.decode('utf-8'))
-plt.xlabel('电影名称'.decode('utf-8'))
-plt.ylabel('票房收入(万元)'.decode('utf-8'))
+plt.<span class="hljs-title function_ invoke__">title</span>(<span class="hljs-string">'周平均票房'</span>.<span class="hljs-title function_ invoke__">decode</span>(<span class="hljs-string">'utf-8'</span>))
+plt.<span class="hljs-title function_ invoke__">xlabel</span>(<span class="hljs-string">'电影名称'</span>.<span class="hljs-title function_ invoke__">decode</span>(<span class="hljs-string">'utf-8'</span>))
+plt.<span class="hljs-title function_ invoke__">ylabel</span>(<span class="hljs-string">'票房收入(万元)'</span>.<span class="hljs-title function_ invoke__">decode</span>(<span class="hljs-string">'utf-8'</span>))
 
-#图注
-plt.legend()
+<span class="hljs-comment">#图注</span>
+plt.<span class="hljs-title function_ invoke__">legend</span>()
 
-plt.show()
+plt.<span class="hljs-title function_ invoke__">show</span>()
 </code></pre>
 <h3 id="7实例">7、实例</h3>
 <pre><code class="lang-python"><span class="hljs-comment"># -*- coding: UTF-8 -*-</span>
@@ -3314,7 +3321,7 @@ plt.<span class="hljs-title function_ invoke__">show</span>()
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Matplotlib 绘图示例","level":"1.21.4","depth":2,"next":{"title":"pyecharts 交互图表","level":"1.21.5","depth":2,"path":"notes/bigdata/pyecharts.md","ref":"notes/bigdata/pyecharts.md","articles":[]},"previous":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/matplotlib.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Matplotlib 绘图示例","level":"1.21.4","depth":2,"next":{"title":"pyecharts 交互图表","level":"1.21.5","depth":2,"path":"notes/bigdata/pyecharts.md","ref":"notes/bigdata/pyecharts.md","articles":[]},"previous":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"path":"notes/bigdata/pandas.md","ref":"notes/bigdata/pandas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/matplotlib.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3337,8 +3344,8 @@ plt.<span class="hljs-title function_ invoke__">show</span>()
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

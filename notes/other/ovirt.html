@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,23 +3075,23 @@
 <p>先确认问题发生在 Engine 管理服务还是 VDSM 主机代理。这里保留旧开发环境的构建与启动记录，生产环境的身份集成、备份和恢复见 <a href="ovirt_admin.html">oVirt 运维</a>。</p>
 <h2 id="一介绍">一、介绍</h2>
 <blockquote>
-<p>oVirt是一个开源服务，是部署在操作系统（CentOS、Red Hat Enterprise Linux）上的桌面虚拟化平台。</p>
+<p>oVirt 是一个开源的服务器虚拟化管理平台（Red Hat Virtualization 的上游社区项目），部署在操作系统（CentOS、Red Hat Enterprise Linux）之上。</p>
 </blockquote>
 <h3 id="1ovirt-engine">1、oVirt-engine</h3>
 <blockquote>
-<p>虚拟机允许你配置你的网络，存储，节点还有镜像，虚拟机也提供了命令行工具ovirt-engine-cli和很实用的API（ovirt-engine-api），包含了python包装器，这个wrapper可以允许开发者整合功能到第三方的shell脚本中管理。</p>
+<p>Engine 允许你配置网络、存储、节点还有镜像，也提供了命令行工具 ovirt-engine-cli 和很实用的 API（ovirt-engine-api），包含 python 包装器，这个 wrapper 可以允许开发者整合功能到第三方的 shell 脚本中管理。</p>
 </blockquote>
 <h3 id="2vdsm">2、VDSM</h3>
 <blockquote>
-<p>这个虚拟桌面和服务管理守护进程运行在oVirt的管理节点上，允许oVirt远程的部署，开始，停止monitor端的机器。</p>
+<p>虚拟桌面与服务器管理守护进程（Virtual Desktop and Server Manager）运行在各虚拟化主机（节点）上，允许 oVirt Engine 远程部署、启动、停止和监控主机上的虚拟机。</p>
 </blockquote>
 <h3 id="3ovirt-node">3、oVirt-node</h3>
 <blockquote>
-<p>虚拟节点仅是一个运行在虚拟机上的操作系统，他也可以把一个标准发行版的linux转换成一个节点，这个节点可以通过 ovirt-engine管理，通过VDSM和其他依赖安装。</p>
+<p>oVirt Node 是安装在物理服务器上的精简操作系统镜像，专门用作虚拟化主机；也可以给标准发行版的 Linux 安装 VDSM 和其他依赖，把它转换成一个节点，通过 ovirt-engine 管理。</p>
 </blockquote>
 <h3 id="4dwh-and-reports">4、dwh and reports</h3>
 <blockquote>
-<p>对于ovirt-engine，报告和数据仓库的这个组件是可选择的，并且是分别分装和开发的。</p>
+<p>对于ovirt-engine，报告和数据仓库的这个组件是可选择的，并且是分别封装和开发的。</p>
 </blockquote>
 <h3 id="5基本概念">5、基本概念</h3>
 <ul>
@@ -3113,7 +3113,7 @@
 </li>
 <li><p>快照：快照是指某一个时间点虚拟机操作系统的所有内容的一个状态。快照有很多用途，比如在升级虚拟机或者修改虚拟机内容的时候，可以建立一个快照，当升级完系统出问题的时候，可以用快照恢复到之前的状态。</p>
 </li>
-<li><p>用户类型：系统支持不同级别的管理员和用户权限。系统管理员管理物力资源，比如数据中心，主机，存储资源等。是系统管理员建立的虚拟机池和虚拟机，用户具有访问这些虚拟机的能力。</p>
+<li><p>用户类型：系统支持不同级别的管理员和用户权限。系统管理员管理物理资源，比如数据中心，主机，存储资源等。是系统管理员建立的虚拟机池和虚拟机，用户具有访问这些虚拟机的能力。</p>
 </li>
 <li><p>事件和监控：报警，警告和其它关于系统的通知可以帮助系统管理员更好的了解整个系统的性能和资源的状态。</p>
 </li>
@@ -3153,48 +3153,46 @@ yum <span class="hljs-attr">-y</span> update
 yum <span class="hljs-attr">-y</span> install nfs-utils ovirt-engine
 </code></pre>
 <h3 id="2配置ovirt-engine">2、配置ovirt-engine</h3>
-<pre><code>engine-setup
+<pre><code class="lang-bash">engine-setup
 </code></pre>
 <h3 id="3连接到管理员界面">3、连接到管理员界面</h3>
 <blockquote>
 <p>在浏览器输入地址，<a href="https://your-manager-fqdn/ovirt-engine%EF%BC%8C%E7%AC%AC%E4%B8%80%E6%AC%A1%E7%99%BB%E9%99%86%E7%94%A8%E6%88%B7%E5%90%8Dadmin%E3%80%82" target="_blank">https://your-manager-fqdn/ovirt-engine，第一次登陆用户名admin。</a></p>
 </blockquote>
-<pre><code># vim /etc/ovirt-engine/engine.conf.d/99-custom-sso-setup.conf
-SSO_ALTERNATE_ENGINE_FQDNS="alias1.example.com alias2.example.com"
-
-admin@internal
-http://myovirt:80/ovirt-engine
-https://myovirt:443/ovirt-engine
+<p>登录用户名为 admin@internal，访问地址如 <a href="http://myovirt:80/ovirt-engine" target="_blank">http://myovirt:80/ovirt-engine</a> 或 <a href="https://myovirt:443/ovirt-engine%E3%80%82%E9%9C%80%E8%A6%81%E5%88%AB%E5%90%8D%E8%AE%BF%E9%97%AE%E6%97%B6%E9%85%8D%E7%BD%AE%E5%A4%87%E7%94%A8" target="_blank">https://myovirt:443/ovirt-engine。需要别名访问时配置备用</a> FQDN：</p>
+<pre><code class="lang-bash">vim /etc/ovirt-engine/engine.conf.d/99-custom-sso-setup.conf
+</code></pre>
+<pre><code class="lang-text">SSO_ALTERNATE_ENGINE_FQDNS="alias1.example.com alias2.example.com"
 </code></pre>
 <h3 id="4添加存储">4、添加存储</h3>
-<pre><code>systemctl start rpcbind
-systemctl enable rpcbind
+<pre><code class="lang-bash">systemctl start rpcbind
+systemctl <span class="hljs-built_in">enable</span> rpcbind
 
-mkdir /iso /data /import_export
-chown -R vdsm:kvm /iso 
-chown -R vdsm:kvm /data
-chown -R vdsm:kvm /import_export
-
-在exports中添加相关内容
-vim /etc/exports
+<span class="hljs-built_in">mkdir</span> /iso /data /import_export
+<span class="hljs-built_in">chown</span> <span class="hljs-attr">-R</span> vdsm:kvm /iso
+<span class="hljs-built_in">chown</span> <span class="hljs-attr">-R</span> vdsm:kvm /data
+<span class="hljs-built_in">chown</span> <span class="hljs-attr">-R</span> vdsm:kvm /import_export
+</code></pre>
+<p>在 exports 中添加相关内容（anonuid/anongid 36 对应 vdsm:kvm）：</p>
+<pre><code class="lang-bash">vim /etc/exports
 vim /etc/exports.d/ovirt-engine-iso-domain.exports
-
-/iso            *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
+</code></pre>
+<pre><code class="lang-text">/iso            *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
 /data           *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
 /import_export  *(rw,sync,no_subtree_check,all_squash,anonuid=36,anongid=36)
-
-systemctl restart rpcbind
+</code></pre>
+<pre><code class="lang-bash">systemctl restart rpcbind
 systemctl restart nfs
 
-exportfs -r
+exportfs <span class="hljs-attr">-r</span>
 
 service ovirt-engine restart
 </code></pre>
 <h3 id="5上传iso镜像">5、上传iso镜像</h3>
-<pre><code>engine-iso-uploader -i iso upload /root/cirros-0.3.4-x86_64-disk.iso
+<pre><code class="lang-bash">engine-iso-uploader <span class="hljs-attr">-i</span> iso upload /root/cirros-0.3.4-x86_64-disk.iso
 </code></pre>
 <h3 id="6查看ovirt-engine日志">6、查看ovirt-engine日志</h3>
-<pre><code>tailf /var/log/ovirt-engine/engine.log
+<pre><code class="lang-bash">tailf /var/log/ovirt-engine/engine.log
 </code></pre>
 <h3 id="7ovirt-node">7、ovirt node</h3>
 <blockquote>
@@ -3204,48 +3202,46 @@ service ovirt-engine restart
 <p>centos7 node 修改hosts文件engine加进去</p>
 </blockquote>
 <h3 id="8使用virsh-list">8、使用virsh list</h3>
-<pre><code>virsh list
-
-vdsm@ovirt
-shibboleth
-
-hosted-engine --help
+<pre><code class="lang-bash">virsh list
+</code></pre>
+<p>virsh 连接 qemu:///system 时使用 SASL 认证，用户名 vdsm@ovirt，密码为安装时生成的默认值（见 <a href="ovirt_admin.html">oVirt 运维</a> 的 NAT 网络一节）。</p>
+<pre><code class="lang-bash">hosted-engine <span class="hljs-attr">--help</span>
 </code></pre>
 <h2 id="四ovirt编译">四、ovirt编译</h2>
 <h3 id="一使用rpm方式编译">（一）、使用rpm方式编译</h3>
-<pre><code>wget http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
-//axel -n 4 http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
-rpm -i ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
- 
+<pre><code class="lang-bash">wget http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
+
+<span class="hljs-comment"># axel -n 4 http://resources.ovirt.org/pub/ovirt-4.1/rpm/el7Workstation/SRPMS/ovirt-engine-4.1.4.2-1.el7.centos.src.rpm</span>
+
+rpm <span class="hljs-attr">-i</span> ovirt-engine-4.1.4.2-1.el7.centos.src.rpm
+
 vim ~/rpmbuild/SPECS/ovirt-engine.spec
- 
-rpm -ql ovirt-engine |grep jar
- 
-yum -y install rpm-build
- 
-rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //根据 spec 文件同时构建二进制 RPM 和源代码 RPM 
- 
-//rpm -U
+
+rpm <span class="hljs-attr">-ql</span> ovirt-engine |grep jar
+
+yum <span class="hljs-attr">-y</span> install rpm-build
+
+<span class="hljs-comment"># 根据 spec 文件同时构建二进制 RPM 和源代码 RPM</span>
+rpmbuild <span class="hljs-attr">-ba</span> ~/rpmbuild/SPECS/ovirt-engine.spec
 </code></pre>
 <blockquote>
 <p>Building locales requires more than 10240 available file descriptors, currently 1024</p>
 </blockquote>
-<pre><code>ulimit -n 10240
+<pre><code class="lang-bash"><span class="hljs-built_in">ulimit</span> <span class="hljs-attr">-n</span> 10240
 </code></pre>
 <blockquote>
 <p>[ERROR] OutOfMemoryError: Increase heap size or lower gwt.jjs.maxThreads</p>
 </blockquote>
-<pre><code>cd /root/rpmbuild/SOURCES
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /root/rpmbuild/SOURCES
 
-tar -zxvf ovirt-engine-4.1.4.2.tar.gz
+tar <span class="hljs-attr">-zxvf</span> ovirt-engine-4.1.4.2.tar.gz
 
 vim frontend/webadmin/modules/pom.xml
+</code></pre>
+<p>修改 pom.xml 中的 GWT 编译参数（-Xmx 为最大堆，-Xms 为初始堆）：</p>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">gwt.jvmArgs</span>&gt;</span>-Xms8g -Xmx8g -XX:MaxDirectMemorySize=4096m<span class="hljs-tag">&lt;/<span class="hljs-name">gwt.jvmArgs</span>&gt;</span>
 
-&lt;gwt.jvmArgs&gt;-Xms8g -Xmx8g -XX:MaxDirectMemorySize=4096m&lt;/gwt.jvmArgs&gt;  //Two JVM options are often used to tune JVM heap size: -Xmx for maximum heap size, and -Xms for initial heap size.
-
-&lt;gwt-plugin.extraJvmArgs&gt;
+<span class="hljs-tag">&lt;<span class="hljs-name">gwt-plugin.extraJvmArgs</span>&gt;</span>
   -Dgwt.jjs.permutationWorkerFactory=com.google.gwt.dev.ThreadedPermutationWorkerFactory \
   -Dgwt.jjs.maxThreads=1 \
   -Djava.io.tmpdir="${project.build.directory}/tmp" \
@@ -3253,13 +3249,14 @@ vim frontend/webadmin/modules/pom.xml
   -Djava.util.prefs.userRoot="${project.build.directory}/tmp" \
   -Djava.util.logging.config.class=org.ovirt.engine.ui.gwtextension.JavaLoggingConfig \
   ${gwt.jvmArgs}
-&lt;/gwt-plugin.extraJvmArgs&gt;
+<span class="hljs-tag">&lt;/<span class="hljs-name">gwt-plugin.extraJvmArgs</span>&gt;</span>
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> ovirt-engine-4.1.4.2.tar.gz
 
-rm -rf ovirt-engine-4.1.4.2.tar.gz
+tar <span class="hljs-attr">-zcvf</span> ovirt-engine-4.1.4.2.tar.gz *
 
-tar -zcvf ovirt-engine-4.1.4.2.tar.gz *
-
-rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //重新编译 
+<span class="hljs-comment"># 重新编译</span>
+rpmbuild <span class="hljs-attr">-ba</span> ~/rpmbuild/SPECS/ovirt-engine.spec
 </code></pre>
 <h3 id="二搭建环境并使用build方式编译">（二）、搭建环境并使用build方式编译</h3>
 <h4 id="一安装构建环境">一、安装构建环境</h4>
@@ -3271,33 +3268,33 @@ rpmbuild -ba ~/rpmbuild/SPECS/ovirt-engine.spec //重新编译
 </code></pre>
 <h5 id="3检查-jdk">3、检查 JDK</h5>
 <p>使用“alternatives”命令验证javac是否已经指向已安装的Jdk1.8路径。</p>
-<pre><code>alternatives --display javac
+<pre><code class="lang-bash">alternatives <span class="hljs-attr">--display</span> javac
 </code></pre>
 <p>如果javac没有指向正确的目录，那么可以使用以下命令进行设置。</p>
-<pre><code>alternatives --set javac /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.141-1.b16.el7_3.x86_64/bin/javac
+<pre><code class="lang-bash">alternatives <span class="hljs-attr">--set</span> javac /usr/lib/jvm/java-1.8.0-openjdk-1.8.0.141-1.b16.el7_3.x86_64/bin/javac
 </code></pre>
-<h5 id="4检查-maven">4.检查 maven</h5>
+<h5 id="4检查-maven">4、检查 maven</h5>
 <p>验证Maven的环境变量已经设置成功</p>
-<pre><code>mvn -version
+<pre><code class="lang-bash">mvn <span class="hljs-attr">-version</span>
 </code></pre>
 <p>Maven 设置</p>
 <p>设置 ~/.m2/ directory 库。</p>
 <p>将下列内容拷贝到配置settings文件中。</p>
-<pre><code>cat &gt; ~/.m2/settings.xml &lt;&lt;"EOT"
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt; ~/.m2/settings.xml &lt;&lt;<span class="hljs-string">"EOT"</span>
 
-&lt;settings xmlns="http://maven.apache.org/POM/4.0.0"
-     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                         http://maven.apache.org/xsd/settings-1.0.0.xsd"&gt;
+&lt;settings xmlns=<span class="hljs-string">"http://maven.apache.org/POM/4.0.0"</span>
+     xmlns:xsi=<span class="hljs-string">"http://www.w3.org/2001/XMLSchema-instance"</span>
+     xsi:schemaLocation=<span class="hljs-string">"http://maven.apache.org/POM/4.0.0
+                         http://maven.apache.org/xsd/settings-1.0.0.xsd"</span>&gt;
      &lt;activeProfiles&gt;
           &lt;activeProfile&gt;oVirtEnvSettings&lt;/activeProfile&gt;
      &lt;/activeProfiles&gt;
      &lt;profiles&gt;
           &lt;profile&gt;
-               &lt;id&gt;oVirtEnvSettings&lt;/id&gt;
+               &lt;<span class="hljs-built_in">id</span>&gt;oVirtEnvSettings&lt;/id&gt;
                &lt;properties&gt;                               
-                    &lt;jbossHome&gt;${env.JBOSS_HOME}&lt;/jbossHome&gt;
-                    &lt;JAVA_HOME&gt;${env.JAVA_HOME}&lt;/JAVA_HOME&gt;
+                    &lt;jbossHome&gt;<span class="hljs-variable">${env.JBOSS_HOME}</span>&lt;/jbossHome&gt;
+                    &lt;JAVA_HOME&gt;<span class="hljs-variable">${env.JAVA_HOME}</span>&lt;/JAVA_HOME&gt;
                &lt;/properties&gt;
           &lt;/profile&gt;
       &lt;/profiles&gt;
@@ -3312,52 +3309,47 @@ EOT
 <span class="hljs-built_in">export</span> JBOSS_HOME=/usr/share/jboss-as
 </code></pre>
 <h4 id="二安装jboss-as">二、安装JBoss AS</h4>
-<pre><code>cd /usr/share
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /usr/share
 wget http://download.jboss.org/jbossas/7.1/jboss-as-7.1.1.Final/jboss-as-7.1.1.Final.tar.gz
-tar -zxvf jboss-as-7.1.1.Final.tar.gz --no-same-owner
-ln -s /usr/share/jboss-as-7.1.1.Final /usr/share/jboss-as
-su - -c 'chmod -R 777 /usr/share/jboss-as'
+tar <span class="hljs-attr">-zxvf</span> jboss-as-7.1.1.Final.tar.gz <span class="hljs-attr">--no-same-owner</span>
+<span class="hljs-built_in">ln</span> <span class="hljs-attr">-s</span> /usr/share/jboss-as-7.1.1.Final /usr/share/jboss-as
+su - <span class="hljs-attr">-c</span> <span class="hljs-string">'chmod -R 777 /usr/share/jboss-as'</span>
 </code></pre>
 <p>校验是否安装成功</p>
-<pre><code>/usr/share/jboss-as/bin/standalone.sh
+<pre><code class="lang-bash">/usr/share/jboss-as/bin/standalone.sh
 </code></pre>
 <p>请确保对于$JBOSS_HOME/standalone/deployments文件夹有写权限，该目录是ovirt-engine的部署目录。</p>
 <p>TroubleShooting</p>
-<h5 id="1下面是一些有用的java_opts的设置可以添加到standaloneconf脚本中">1.下面是一些有用的JAVA_OPTS的设置，可以添加到standalone.conf脚本中：</h5>
-<pre><code>· -Xmx512m - maximum Java heap size of 512m
+<h5 id="1下面是一些有用的java_opts的设置可以添加到standaloneconf脚本中">1、下面是一些有用的JAVA_OPTS的设置，可以添加到standalone.conf脚本中：</h5>
+<ul>
+<li><code>-Xmx512m</code>：最大 Java 堆 512m</li>
+<li><code>-Xdebug</code>：开启调试</li>
+</ul>
+<h5 id="2在运行时添加-b-0000用于绑定所有的ip">2、在运行时添加-b 0.0.0.0用于绑定所有的IP</h5>
+<h5 id="3确定8080或者8009端口未被占用其他可能需要的端口号有8443808310904457">3、确定8080或者8009端口未被占用。其他可能需要的端口号有:8443/8083/1090/4457</h5>
+<h5 id="4jboss会绑定主机名称确认该主机名称已经被添加到etchosts文件中">4、JBoss会绑定主机名称，确认该主机名称已经被添加到/etc/hosts文件中。</h5>
+<h5 id="5如果部署后的文件并不是最新的代码可以使用下面的语句移除已经先部署的代码">5、如果部署后的文件并不是最新的代码，可以使用下面的语句移除已经先部署的代码。</h5>
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> <span class="hljs-variable">$JBOSS_HOME</span>/standalone
 
-· -Xdebug - include debugging
-</code></pre>
-<h5 id="2在运行时添加-b-0000用于绑定所有的ip">2.在运行时添加-b 0.0.0.0用于绑定所有的IP</h5>
-<h5 id="3确定8080或者8009端口未被占用其他可能需要的端口号有8443808310904457">3.确定8080或者8009端口未被占用。其他可能需要的端口号有:8443/8083/1090/4457</h5>
-<h5 id="4jboss会绑定主机名称确认该主机名称已经被添加到etchosts目录下">4.JBoss会绑定主机名称，确认该主机名称已经被添加到/etc/hosts目录下。</h5>
-<h5 id="5如果部署后的文件并不是最新的代码可以使用下面的语句移除已经先部署的代码">5.如果部署后的文件并不是最新的代码，可以使用下面的语句移除已经先部署的代码。</h5>
-<pre><code># &gt; cd $JBOSS_HOME/standalone
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> deployments/engine.ear
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> deployments/engine.ear.deployed
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> tmp
+<span class="hljs-comment"># 仅在开发环境执行</span>
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> data
 
-# &gt; rm -rf deployments/engine.ear 
-
-# &gt; rm -rf deployments/engine.ear.deployed 
-
-# &gt; rm -rf tmp
-
-# &gt; rm -rf data (should be done only in development environment)    
-
-# &gt; # Change the JBOSS_HOME environment variable to the new location
-
-# &gt; su - -c 'chmod -R 777 /usr/share/jboss-as'
-
-# &gt; # Change the Jboss home in ~/.m2/settings.xml file to point to the new location
+<span class="hljs-comment"># 如更换了 JBOSS_HOME，同步修改环境变量、目录权限和 ~/.m2/settings.xml</span>
+su - <span class="hljs-attr">-c</span> <span class="hljs-string">'chmod -R 777 /usr/share/jboss-as'</span>
 </code></pre>
 <h4 id="三安装postgresql">三、安装PostgreSQL</h4>
 <p>初始化数据库</p>
-<pre><code>service postgresql initdb
+<pre><code class="lang-bash">service postgresql initdb
 chkconfig postgresql on
 service postgresql restart
 </code></pre>
 <p>修改数据库连接</p>
 <pre><code class="lang-bash">vim /var/lib/pgsql/data/pg_hba.conf
 </code></pre>
-<pre><code>默认：
+<pre><code class="lang-text">默认：
 # TYPE  DATABASE    USER        CIDR-ADDRESS          METHOD
 # "local" is for Unix domain socket connections only
 local   all         all                               peer
@@ -3376,208 +3368,203 @@ host    all         all         127.0.0.1/32          password
 host    all         all         ::1/128               password
 </code></pre>
 <p>重启：</p>
-<pre><code>service postgresql restart
+<pre><code class="lang-bash">service postgresql restart
 </code></pre>
 <p>创建数据库</p>
-<pre><code>su - postgres -c "psql -d template1 -c \"create user engine password 'engine';\""
+<pre><code class="lang-bash">su - postgres <span class="hljs-attr">-c</span> <span class="hljs-string">"psql -d template1 -c \"create user engine password 'engine';\""</span>
 </code></pre>
-<pre><code># CREATE ROLE
+<pre><code class="lang-bash"><span class="hljs-comment"># CREATE ROLE</span>
 
-su - postgres -c "psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""
+su - postgres <span class="hljs-attr">-c</span> <span class="hljs-string">"psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""</span>
 
-# CREATE DATABASE
+<span class="hljs-comment"># CREATE DATABASE</span>
 </code></pre>
 <h4 id="四编译ovirt-engine源码切换至普通用户模式">四、编译oVirt-engine源码（切换至普通用户模式）</h4>
 <ol>
 <li><strong>获取源码</strong></li>
 </ol>
-<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> git://gerrit.ovirt.org/ovirt-engine
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://gerrit.ovirt.org/ovirt-engine
 </code></pre>
 <p>编译（必须在ovirt-engine目录下）</p>
 <pre><code class="lang-bash">make install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span>
 </code></pre>
-<h4 id="五setup安装切换至普通用户模式">五、Setup安装（切换至普通用户模式</h4>
-<pre><code>HOME/ovirt-engine/bin/engine-setup
+<h4 id="五setup安装切换至普通用户模式">五、Setup安装（切换至普通用户模式）</h4>
+<pre><code class="lang-bash"><span class="hljs-variable">$HOME</span>/ovirt-engine/bin/engine-setup
 </code></pre>
 <h4 id="六启动服务切换至普通用户模式">六、启动服务（切换至普通用户模式）</h4>
-<pre><code>HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
+<pre><code class="lang-bash"><span class="hljs-variable">$HOME</span>/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
 </code></pre>
 <h4 id="七修改代码后">七、修改代码后</h4>
 <p>重新安装： </p>
-<pre><code class="lang-bash">make install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span> 
+<pre><code class="lang-bash">make install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span>
 </code></pre>
 <p>重新编译： </p>
-<pre><code class="lang-bash">make clean install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span> 
+<pre><code class="lang-bash">make clean install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span>
 </code></pre>
 <p>重新编译指定模块： </p>
-<pre><code>make clean install-dev PREFIX=$HOME/ovirt-engine \ 
-EXTRA_BUILD_FLAGS="-pl org.ovirt.engine.core:webadmin" 
+<pre><code class="lang-bash">make clean install-dev PREFIX=<span class="hljs-variable">$HOME</span>/ovirt-engine \
+EXTRA_BUILD_FLAGS=<span class="hljs-string">"-pl org.ovirt.engine.core:webadmin"</span>
 </code></pre>
 <p>GWT调试模式：</p>
-<pre><code>make install-dev PREFIX="$HOME/ovirt-engine" 
-make gwt-debug DEBUG_MODULE=&lt;module&gt; 
-While &lt;module&gt; is webadmin or userportal-gwtp. 
+<pre><code class="lang-bash">make install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span>
+make gwt-debug DEBUG_MODULE=&lt;module&gt;
 </code></pre>
-<h4 id="三编译开发">(三)、编译开发</h4>
-<h3 id="添加ovirt42源">添加ovirt42源</h3>
-<pre><code class="lang-ini">yum install http://resources.ovirt.org/pub/yum-repo/ovirt-release42.rpm
-touch /etc/yum.repos.d/ovirt-snapshots.repo
-
-<span class="hljs-section">[ovirt-snapshots]</span>
-<span class="hljs-attr">name</span>=local
-<span class="hljs-attr">baseurl</span>=http://resources.ovirt.org/pub/ovirt-master-snapshot/rpm/el<span class="hljs-variable">$releasever</span>
-<span class="hljs-attr">enabled</span>=<span class="hljs-number">1</span>
-<span class="hljs-attr">gpgcheck</span>=<span class="hljs-number">0</span>
-<span class="hljs-attr">priority</span>=<span class="hljs-number">10</span>
-
-<span class="hljs-section">[ovirt-snapshots-static]</span>
-<span class="hljs-attr">name</span>=local
-<span class="hljs-attr">baseurl</span>=http://resources.ovirt.org/pub/ovirt-master-snapshot-static/rpm/el<span class="hljs-variable">$releasever</span>
-<span class="hljs-attr">enabled</span>=<span class="hljs-number">1</span>
-<span class="hljs-attr">gpgcheck</span>=<span class="hljs-number">0</span>
-<span class="hljs-attr">priority</span>=<span class="hljs-number">10</span>
+<p>其中 <module> 为 webadmin 或 userportal-gwtp。</module></p>
+<h3 id="三编译开发">（三）、编译开发</h3>
+<h4 id="添加ovirt42源">添加ovirt42源</h4>
+<pre><code class="lang-bash">yum install http://resources.ovirt.org/pub/yum-repo/ovirt-release42.rpm
+<span class="hljs-built_in">touch</span> /etc/yum.repos.d/ovirt-snapshots.repo
 </code></pre>
-<h3 id="安装第三方包">安装第三方包</h3>
-<pre><code>yum -y install git java-devel maven openssl postgresql-server \
+<pre><code class="lang-text">[ovirt-snapshots]
+name=local
+baseurl=http://resources.ovirt.org/pub/ovirt-master-snapshot/rpm/el$releasever
+enabled=1
+gpgcheck=0
+priority=10
+
+[ovirt-snapshots-static]
+name=local
+baseurl=http://resources.ovirt.org/pub/ovirt-master-snapshot-static/rpm/el$releasever
+enabled=1
+gpgcheck=0
+priority=10
+</code></pre>
+<h4 id="安装第三方包">安装第三方包</h4>
+<pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install git java-devel maven openssl postgresql-server \
      m2crypto python-psycopg2 python-cheetah python-daemon libxml2-python \
      unzip pyflakes python-pep8 python-docker-py mailcap python-jinja2 \
      python-dateutil bind-utils
 </code></pre>
-<h3 id="wildfly-82-for-ovirt-36-development">WildFly 8.2 for oVirt 3.6+ development</h3>
+<h4 id="wildfly-82-for-ovirt-36-development">WildFly 8.2 for oVirt 3.6+ development</h4>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install ovirt-engine-wildfly ovirt-engine-wildfly-overlay
 </code></pre>
-<h3 id="jboss-711-for-backporting-changes-to-ovirt-35">JBoss 7.1.1 for backporting changes to oVirt 3.5</h3>
+<h4 id="jboss-711-for-backporting-changes-to-ovirt-35">JBoss 7.1.1 for backporting changes to oVirt 3.5</h4>
 <pre><code class="lang-bash">yum <span class="hljs-attr">-y</span> install ovirt-engine-jboss-as
 </code></pre>
-<h3 id="安装ovirt包">安装ovirt包</h3>
+<h4 id="安装ovirt包">安装ovirt包</h4>
 <pre><code class="lang-bash">yum install ovirt-host-deploy ovirt-setup-lib ovirt-js-dependencies
 </code></pre>
-<h3 id="make-sure-openjdk-is-the-java-preferred">Make sure openjdk is the java preferred:</h3>
-<pre><code>alternatives --config java
-alternatives --config javac
+<h4 id="make-sure-openjdk-is-the-java-preferred">Make sure openjdk is the java preferred:</h4>
+<pre><code class="lang-bash">alternatives <span class="hljs-attr">--config</span> java
+alternatives <span class="hljs-attr">--config</span> javac
 </code></pre>
-<h3 id="数据库配置">数据库配置</h3>
-<pre><code>#postgresql-setup -D /data/psql initdb
+<h4 id="数据库配置">数据库配置</h4>
+<pre><code class="lang-bash"><span class="hljs-comment"># postgresql-setup -D /data/psql initdb</span>
 postgresql-setup initdb
 
 vim /var/lib/pgsql/data/pg_hba.conf
-...
-host    all             all             192.168.21.0/24            trust
-...
-
-systemctl restart postgresql.service
-systemctl enable postgresql.service
-
-su - postgres -c "psql -d template1 -c \"create user engine password 'engine';\""
-su - postgres -c "psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""
 </code></pre>
-<h3 id="编译">编译</h3>
-<pre><code>mkdir -p "$HOME"
-cd "$HOME"
-git clone git://gerrit.ovirt.org/ovirt-engine
-
-cd ovirt-engine
-make install-dev PREFIX="$HOME/ovirt-engine"
-
-If WildFly 8.2 should be used, then it's required to manually setup ovirt-engine-wildfly-overlay using following command:
-
-echo "ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${ENGINE_JAVA_MODULEPATH}"" \
-  &gt; $PREFIX/etc/ovirt-engine/engine.conf.d/20-setup-jboss-overlay.conf
+<pre><code class="lang-text">host    all             all             192.0.2.0/24            trust
 </code></pre>
-<h3 id="运行">运行</h3>
-<pre><code>$HOME/ovirt-engine/bin/engine-setup
+<pre><code class="lang-bash">systemctl restart postgresql.service
+systemctl <span class="hljs-built_in">enable</span> postgresql.service
+
+su - postgres <span class="hljs-attr">-c</span> <span class="hljs-string">"psql -d template1 -c \"create user engine password 'engine';\""</span>
+su - postgres <span class="hljs-attr">-c</span> <span class="hljs-string">"psql -d template1 -c \"create database engine owner engine template template0 encoding 'UTF8' lc_collate 'en_US.UTF-8' lc_ctype 'en_US.UTF-8';\""</span>
 </code></pre>
-<h3 id="ovirt运行起来过后开启ovirt-engine服务">ovirt运行起来过后，开启ovirt-engine服务</h3>
-<pre><code>$HOME/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
+<h4 id="编译">编译</h4>
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> <span class="hljs-string">"<span class="hljs-variable">$HOME</span>"</span>
+<span class="hljs-built_in">cd</span> <span class="hljs-string">"<span class="hljs-variable">$HOME</span>"</span>
+git <span class="hljs-built_in">clone</span> https://gerrit.ovirt.org/ovirt-engine
+
+<span class="hljs-built_in">cd</span> ovirt-engine
+make install-dev PREFIX=<span class="hljs-string">"<span class="hljs-variable">$HOME</span>/ovirt-engine"</span>
+</code></pre>
+<p>如果要用 WildFly 8.2，需要手动配置 ovirt-engine-wildfly-overlay：</p>
+<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">'ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${ENGINE_JAVA_MODULEPATH}"'</span> \
+  &gt; <span class="hljs-variable">$PREFIX</span>/etc/ovirt-engine/engine.conf.d/20-setup-jboss-overlay.conf
+</code></pre>
+<h4 id="运行">运行</h4>
+<pre><code class="lang-bash"><span class="hljs-variable">$HOME</span>/ovirt-engine/bin/engine-setup
+</code></pre>
+<h4 id="ovirt运行起来过后开启ovirt-engine服务">ovirt运行起来过后，开启ovirt-engine服务</h4>
+<pre><code class="lang-bash"><span class="hljs-variable">$HOME</span>/ovirt-engine/share/ovirt-engine/services/ovirt-engine/ovirt-engine.py start
 </code></pre>
 <h2 id="五定制化图标">五、定制化图标</h2>
 <h3 id="1ovirt_top_logopng">1、ovirt_top_logo.png</h3>
-<pre><code>/usr/share/ovirt-engine/branding/ovirt.brand/images/ovirt_top_logo.png
+<pre><code class="lang-text">/usr/share/ovirt-engine/branding/ovirt.brand/images/ovirt_top_logo.png
 </code></pre>
 <h3 id="2usrshareovirt-enginebrandingovirtbrandwelcome_pagetemplate">2、/usr/share/ovirt-engine/branding/ovirt.brand/welcome_page.template</h3>
-<pre><code>&lt;script&gt;
-    //document.location = "webadmin/?locale={userLocale}";
-    document.location = "webadmin/?locale=zh_CN";
-&lt;/script&gt;
+<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-comment">//document.location = "webadmin/?locale={userLocale}";</span>
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">location</span> = <span class="hljs-string">"webadmin/?locale=zh_CN"</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
 </code></pre>
 <h3 id="3vim-backendmanagermoduleswelcomesrcmainwebappweb-infovirt-enginejsp">3、vim backend/manager/modules/welcome/src/main/webapp/WEB-INF/ovirt-engine.jsp</h3>
-<pre><code class="lang-html"><span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"obrand_background"</span> <span class="hljs-attr">style</span>=<span class="hljs-string">"display:none"</span>&gt;</span>
+<pre><code class="lang-text">&lt;html class="obrand_background" style="display:none"&gt;
 
-//document.write('<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">"version-text"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">fmt:message</span> <span class="hljs-attr">key</span>=<span class="hljs-string">"obrand.welcome.version"</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">fmt:param</span> <span class="hljs-attr">value</span>=<span class="hljs-string">"${requestScope[\'version\']}"</span> /&gt;</span> <span class="hljs-tag">&lt;/<span class="hljs-name">fmt:message</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>')
+//document.write('&lt;span class="version-text"&gt;&lt;fmt:message key="obrand.welcome.version"&gt;&lt;fmt:param value="${requestScope[\'version\']}" /&gt; &lt;/fmt:message&gt;&lt;/span&gt;')
 </code></pre>
 <h3 id="4commoncss">4、common.css</h3>
-<pre><code>.obrand_loginPageLogoImage {
-    /background-image: url(images/ovirt_top_right_logo.png);/
+<pre><code class="lang-css"><span class="hljs-selector-class">.obrand_loginPageLogoImage</span> {
+    <span class="hljs-comment">/*background-image: url(images/ovirt_top_right_logo.png);*/</span>
+}
 </code></pre>
-<p>.obrand_loginPageLogoImage {
-    /<em>background-image: url(images/ovirt_top_right_logo.png);</em>/</p>
 <h3 id="5brandingovirtbrandexternal_resourcesproperties">5、branding/ovirt.brand/external_resources.properties</h3>
-<pre><code>//注释所有
-</code></pre>
+<p>将该文件中的条目全部注释掉。</p>
 <h3 id="6vim-messages_zh_cnproperties">6、vim messages_zh_CN.properties</h3>
-<pre><code>oVirt -&gt; tmpCloud
-</code></pre>
+<p>把文案中的 oVirt 替换为 tmpCloud。</p>
 <h2 id="六add-license">六、add license</h2>
 <blockquote>
 <p> 本地开发环境打包，打包结果如enginesso.war文件夹，将目录下所有文件拷贝至服务器engine部署目录，例如/usr/share/ovirt-engine/engine.ear/enginesso.war/，然后重启服务即可 </p>
 </blockquote>
-<pre><code>org.ovirt.engine.core.sso.servlets.InteractiveAuthServlet
+<pre><code class="lang-java">org.ovirt.engine.core.sso.servlets.InteractiveAuthServlet
 
-/**
+<span class="hljs-comment">/**
              * 注册码验证开始
-             */
-            boolean checkRes = true;
-            try {
-                String filepath = "/etc/ovirt-engine/license";
-                File file = new File(filepath);
-                if(!file.exists()){
-                    response.sendRedirect(request.getContextPath() + "/fileNotException.html");
-                    return;
+             */</span>
+            <span class="hljs-type">boolean</span> <span class="hljs-variable">checkRes</span> <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>;
+            <span class="hljs-keyword">try</span> {
+                <span class="hljs-type">String</span> <span class="hljs-variable">filepath</span> <span class="hljs-operator">=</span> <span class="hljs-string">"/etc/ovirt-engine/license"</span>;
+                <span class="hljs-type">File</span> <span class="hljs-variable">file</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(filepath);
+                <span class="hljs-keyword">if</span>(!file.exists()){
+                    response.sendRedirect(request.getContextPath() + <span class="hljs-string">"/fileNotException.html"</span>);
+                    <span class="hljs-keyword">return</span>;
                 }
-                BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(filepath)));
-                String firstLine = reader.readLine();
+                <span class="hljs-type">BufferedReader</span> <span class="hljs-variable">reader</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferedReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">InputStreamReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FileInputStream</span>(filepath)));
+                <span class="hljs-type">String</span> <span class="hljs-variable">firstLine</span> <span class="hljs-operator">=</span> reader.readLine();
 
-                String reg = firstLine.substring(0,36);
-                String mac2 = firstLine.substring(36);
+                <span class="hljs-type">String</span> <span class="hljs-variable">reg</span> <span class="hljs-operator">=</span> firstLine.substring(<span class="hljs-number">0</span>,<span class="hljs-number">36</span>);
+                <span class="hljs-type">String</span> <span class="hljs-variable">mac2</span> <span class="hljs-operator">=</span> firstLine.substring(<span class="hljs-number">36</span>);
 
-                String mac = getStr1(reg) + mac2;
-                String regCode = getStr2(reg);
+                <span class="hljs-type">String</span> <span class="hljs-variable">mac</span> <span class="hljs-operator">=</span> getStr1(reg) + mac2;
+                <span class="hljs-type">String</span> <span class="hljs-variable">regCode</span> <span class="hljs-operator">=</span> getStr2(reg);
 
-                if(!(regCode.contains("base") | regCode.contains("super"))){
-                    log.error("error user");
-                    response.sendRedirect(request.getContextPath() + "/roleException.html");
-                    return;
-                }else {
-                    Long timeString = Long.valueOf(regCode.substring(0,10));
-                    Long nowtime = System.currentTimeMillis()/1000;
-                    if(nowtime&gt;timeString){
-                        log.error("error time");
-                        response.sendRedirect(request.getContextPath() + "/timeException.html");
-                        return;
+                <span class="hljs-keyword">if</span>(!(regCode.contains(<span class="hljs-string">"base"</span>) | regCode.contains(<span class="hljs-string">"super"</span>))){
+                    log.error(<span class="hljs-string">"error user"</span>);
+                    response.sendRedirect(request.getContextPath() + <span class="hljs-string">"/roleException.html"</span>);
+                    <span class="hljs-keyword">return</span>;
+                }<span class="hljs-keyword">else</span> {
+                    <span class="hljs-type">Long</span> <span class="hljs-variable">timeString</span> <span class="hljs-operator">=</span> Long.valueOf(regCode.substring(<span class="hljs-number">0</span>,<span class="hljs-number">10</span>));
+                    <span class="hljs-type">Long</span> <span class="hljs-variable">nowtime</span> <span class="hljs-operator">=</span> System.currentTimeMillis()/<span class="hljs-number">1000</span>;
+                    <span class="hljs-keyword">if</span>(nowtime&gt;timeString){
+                        log.error(<span class="hljs-string">"error time"</span>);
+                        response.sendRedirect(request.getContextPath() + <span class="hljs-string">"/timeException.html"</span>);
+                        <span class="hljs-keyword">return</span>;
                     }
                 }
-                if(regCode.contains("base")){
-                    String machineCodePath = "/etc/ovirt-engine/product_uuid";
-                    reader = new BufferedReader(new InputStreamReader(new FileInputStream(machineCodePath)));
-                    String machineCode = reader.readLine().replace("/","");
+                <span class="hljs-keyword">if</span>(regCode.contains(<span class="hljs-string">"base"</span>)){
+                    <span class="hljs-type">String</span> <span class="hljs-variable">machineCodePath</span> <span class="hljs-operator">=</span> <span class="hljs-string">"/etc/ovirt-engine/product_uuid"</span>;
+                    reader = <span class="hljs-keyword">new</span> <span class="hljs-title class_">BufferedReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">InputStreamReader</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">FileInputStream</span>(machineCodePath)));
+                    <span class="hljs-type">String</span> <span class="hljs-variable">machineCode</span> <span class="hljs-operator">=</span> reader.readLine().replace(<span class="hljs-string">"/"</span>,<span class="hljs-string">""</span>);
 
-                    String publicKey = RSAUtils.loadKeyByFile("/etc/ovirt-engine/license_public_key.pem");
+                    <span class="hljs-type">String</span> <span class="hljs-variable">publicKey</span> <span class="hljs-operator">=</span> RSAUtils.loadKeyByFile(<span class="hljs-string">"/etc/ovirt-engine/license_public_key.pem"</span>);
 
                     checkRes = RSAUtils.verify(BaseEncoding.base64().decode(publicKey), machineCode.getBytes(), BaseEncoding.base64().decode(mac));
-                    if (checkRes == false){
-                        response.sendRedirect(request.getContextPath() + "/systemStand.html");
-                        return;
+                    <span class="hljs-keyword">if</span> (checkRes == <span class="hljs-literal">false</span>){
+                        response.sendRedirect(request.getContextPath() + <span class="hljs-string">"/systemStand.html"</span>);
+                        <span class="hljs-keyword">return</span>;
                     }
                 }
                 reader.close();
-            } catch (Exception e) {
+            } <span class="hljs-keyword">catch</span> (Exception e) {
                 log.error(e.getMessage());
-                log.error("-------------解析license信息发生异常--------------");
-                response.sendRedirect(request.getContextPath() + "/fileException.html");
-                return;
+                log.error(<span class="hljs-string">"-------------解析license信息发生异常--------------"</span>);
+                response.sendRedirect(request.getContextPath() + <span class="hljs-string">"/fileException.html"</span>);
+                <span class="hljs-keyword">return</span>;
             }
 </code></pre>
-<h2 id="运维">运维</h2>
+<h2 id="七运维">七、运维</h2>
 <p><a href="ovirt_admin.html">Hosted Engine、身份集成、Cinder、备份与恢复</a></p>
 
                                 
@@ -3596,7 +3583,7 @@ echo "ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${
                 </a>
                 
                 
-                <a href="ovirt_admin.html" class="navigation navigation-next " aria-label="Next page: oVirt 身份集成与运维">
+                <a href="ovirt_admin.html" class="navigation navigation-next " aria-label="Next page: oVirt 身份集成、备份和运维">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3605,7 +3592,7 @@ echo "ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"oVirt 安装与编译","level":"1.18.9","depth":2,"next":{"title":"oVirt 身份集成与运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"previous":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ovirt.md","mtime":"2026-12-29T01:39:13.471Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"oVirt 安装与编译","level":"1.18.9","depth":2,"next":{"title":"oVirt 身份集成、备份和运维","level":"1.18.10","depth":2,"path":"notes/other/ovirt_admin.md","ref":"notes/other/ovirt_admin.md","articles":[]},"previous":{"title":"嵌套虚拟化","level":"1.18.8","depth":2,"path":"notes/linux/nested.md","ref":"notes/linux/nested.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/ovirt.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3628,8 +3615,8 @@ echo "ENGINE_JAVA_MODULEPATH="/usr/share/ovirt-engine-wildfly-overlay/modules:${
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

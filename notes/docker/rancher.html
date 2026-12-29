@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3073,23 +3073,24 @@
                                 
                                 <h1 id="rancher-构建与运行">Rancher 构建与运行</h1>
 <p>这里记录源码构建过程。先锁定 Rancher 分支及其依赖的 Go、Node.js 和 Kubernetes 版本。编译通过后分别检查管理服务日志和下游集群注册状态，区分构建失败与连接失败。</p>
-<h2 id="一编译rancher-dashborad">一、编译rancher dashborad</h2>
+<h2 id="一编译-rancher-dashboard">一、编译 rancher dashboard</h2>
 <h3 id="1依赖安装">1、依赖安装</h3>
-<pre><code>wget https://nodejs.org/dist/v16.14.2/node-v16.14.2-linux-x64.tar.xz
-tar -vxf node-v16.14.2-linux-x64.tar.xz
-cp -r node-v16.14.2-linux-x64 /usr/local/
-cd node-v16.14.2-linux-x64/
-./bin/node -v
-v16.14.2
+<pre><code class="lang-bash">wget https://nodejs.org/dist/v16.14.2/node-v16.14.2-linux-x64.tar.xz
+tar <span class="hljs-attr">-vxf</span> node-v16.14.2-linux-x64.tar.xz
+<span class="hljs-built_in">cp</span> <span class="hljs-attr">-r</span> node-v16.14.2-linux-x64 /usr/local/
+<span class="hljs-built_in">cd</span> node-v16.14.2-linux-x64/
+./bin/node <span class="hljs-attr">-v</span>
+</code></pre>
+<pre><code class="lang-text">v16.14.2
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /usr/local/node-v16.14.2-linux-x64/
+<span class="hljs-built_in">ln</span> <span class="hljs-attr">-s</span> /usr/local/node-v16.14.2-linux-x64/bin/npm /usr/bin/
+<span class="hljs-built_in">ln</span> <span class="hljs-attr">-s</span> /usr/local/node-v16.14.2-linux-x64/bin/node /usr/bin/
 
-cd /usr/local/node-v16.14.2-linux-x64/
-ln -s /usr/local/node-v16.14.2-linux-x64/bin/npm /usr/bin/
-ln -s /usr/local/node-v16.14.2-linux-x64/bin/node /usr/bin/
-
-npm config set registry=https://registry.npmmirror.com
-npm install -g cnpm --registry=https://registry.npmmirror.com
-npm install --global yarn
-yarn config set registry https://registry.npmmirror.com
+npm config <span class="hljs-built_in">set</span> registry=https://registry.npmmirror.com
+npm install <span class="hljs-attr">-g</span> cnpm <span class="hljs-attr">--registry</span>=https://registry.npmmirror.com
+npm install <span class="hljs-attr">--global</span> yarn
+yarn config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com
 </code></pre>
 <blockquote>
 <p>可能存在preset-env报错问题</p>
@@ -3101,33 +3102,33 @@ npm install @babel/preset-env@7.12.13
 <blockquote>
 <p>依赖rancher server的运行，需提前部署</p>
 </blockquote>
-<pre><code>git clone https://github.com/rancher/dashboard.git
-cd dashboard/
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/rancher/dashboard.git
+<span class="hljs-built_in">cd</span> dashboard/
 
 yarn install
-API=https://192.168.0.31:30000 yarn dev
+API=https://&lt;RANCHER_SERVER_IP&gt;:30000 yarn dev
 </code></pre>
 <h3 id="3容器开发">3、容器开发</h3>
 <pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--net</span>=host <span class="hljs-attr">--name</span> dev <span class="hljs-attr">-v</span> /git/dashboard:/src rancher/dashboard:dev bash
 </code></pre>
 <h3 id="4代码修改">4、代码修改</h3>
-<pre><code>vim pkg/settings/setting.go
-UIIndex                           = NewSetting("ui-index", "/usr/share/rancher/ui/index.html")
-UIDashboardIndex                  = NewSetting("ui-dashboard-index", "https://releases.rancher.com/dashboard/latest/index.html")
+<pre><code class="lang-go">vim pkg/settings/setting.<span class="hljs-keyword">go</span>
+UIIndex                           = NewSetting(<span class="hljs-string">"ui-index"</span>, <span class="hljs-string">"/usr/share/rancher/ui/index.html"</span>)
+UIDashboardIndex                  = NewSetting(<span class="hljs-string">"ui-dashboard-index"</span>, <span class="hljs-string">"https://releases.rancher.com/dashboard/latest/index.html"</span>)
 </code></pre>
 <h3 id="5静态编译">5、静态编译</h3>
 <blockquote>
-<p>编译完成将生成文件，拷贝到<a href="http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz%E4%B8%AD" target="_blank">http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz中</a></p>
+<p>编译完成将生成文件，拷贝到构建服务器的 <code>http://&lt;BUILD_SERVER_IP&gt;:81/dashboard/v2.6.3-beta1.tar.gz</code> 中</p>
 </blockquote>
-<pre><code>./scripts/build-embedded
-ls dist
+<pre><code class="lang-bash">./scripts/build-embedded
+<span class="hljs-built_in">ls</span> dist
 </code></pre>
 <h3 id="6编译rancher">6、编译rancher</h3>
 <blockquote>
 <p>clone rancher 源码进行相应容器镜像编译</p>
 </blockquote>
 <pre><code class="lang-bash">vim package/Dockerfile
-curl <span class="hljs-attr">-sL</span> http://192.168.0.31:81/dashboard/v2.6.3-beta1.tar.gz | tar xvzf - <span class="hljs-attr">--strip-components</span>=2 &amp;&amp; \
+curl <span class="hljs-attr">-sL</span> http://&lt;BUILD_SERVER_IP&gt;:81/dashboard/v2.6.3-beta1.tar.gz | tar xvzf - <span class="hljs-attr">--strip-components</span>=2 &amp;&amp; \
 </code></pre>
 <h3 id="7重置dashboard密码">7、重置dashboard密码</h3>
 <blockquote>
@@ -3137,31 +3138,33 @@ curl <span class="hljs-attr">-sL</span> http://192.168.0.31:81/dashboard/v2.6.3-
 </code></pre>
 <h2 id="二部署运行rancher">二、部署运行rancher</h2>
 <h3 id="1通过k8s部署">1、通过k8s部署</h3>
-<pre><code>kubectl create namespace cattle-system
+<pre><code class="lang-bash">kubectl create namespace cattle-system
 
-kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.7.1/cert-manager.crds.yaml
+kubectl apply <span class="hljs-attr">-f</span> https://github.com/jetstack/cert-manager/releases/download/v1.7.1/cert-manager.crds.yaml
 helm repo add jetstack https://charts.jetstack.io
 helm repo update
 helm install cert-manager jetstack/cert-manager \
-  --namespace cert-manager \
-  --create-namespace \
-  --version v1.7.1
+  <span class="hljs-attr">--namespace</span> cert-manager \
+  <span class="hljs-attr">--create-namespace</span> \
+  <span class="hljs-attr">--version</span> v1.7.1
 
+helm repo add rancher-latest https://releases.rancher.com/server-charts/latest
 helm install rancher rancher-latest/rancher \
-  --namespace cattle-system \
-  --set hostname=rancher.my.org \
-  --set bootstrapPassword=admin
+  <span class="hljs-attr">--namespace</span> cattle-system \
+  <span class="hljs-attr">--set</span> hostname=rancher.my.org \
+  <span class="hljs-attr">--set</span> bootstrapPassword=&lt;BOOTSTRAP_PASSWORD&gt;
 
-helm install rancher . --namespace cattle-system
+<span class="hljs-comment"># 或使用本地修改后的 chart</span>
+helm install rancher . <span class="hljs-attr">--namespace</span> cattle-system
 
-helm uninstall rancher --namespace cattle-system
+helm uninstall rancher <span class="hljs-attr">--namespace</span> cattle-system
 </code></pre>
 <blockquote>
 <p>修改rancher为NodePort</p>
 </blockquote>
-<pre><code>vim rancher/templates/service.yaml
-
-apiVersion: v1
+<pre><code class="lang-bash">vim rancher/templates/service.yaml
+</code></pre>
+<pre><code class="lang-text">apiVersion: v1
 kind: Service
 metadata:
   name: {{ template "rancher.fullname" . }}
@@ -3184,12 +3187,11 @@ spec:
     app: {{ template "rancher.fullname" . }}
 </code></pre>
 <h3 id="2通过容器部署">2、通过容器部署</h3>
-<pre><code>docker run -d --restart=unless-stopped \
-  --net="host" \
-  --restart always \
-  -v /etc/docker/certs.d/local.com:/container/certs \
-  -e SSL_CERT_DIR="/container/certs" \
-  --name rancher \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-d</span> <span class="hljs-attr">--restart</span>=unless-stopped \
+  <span class="hljs-attr">--net</span>=<span class="hljs-string">"host"</span> \
+  <span class="hljs-attr">-v</span> /etc/docker/certs.d/local.com:/container/certs \
+  <span class="hljs-attr">-e</span> SSL_CERT_DIR=<span class="hljs-string">"/container/certs"</span> \
+  <span class="hljs-attr">--name</span> rancher \
   rancher/rancher:latest
 </code></pre>
 <h2 id="三编译rancher-ui">三、编译rancher-ui</h2>
@@ -3197,23 +3199,23 @@ spec:
 <pre><code class="lang-bash">npm config <span class="hljs-built_in">set</span> registry=https://registry.npmmirror.com
 yarn config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com
 npm install <span class="hljs-attr">-g</span> cnpm <span class="hljs-attr">--registry</span>=https://registry.npmmirror.com
-yum <span class="hljs-attr">-y</span> install gcc+ gcc-c++
+yum <span class="hljs-attr">-y</span> install gcc gcc-c++
 </code></pre>
-<h3 id="2更新nodejs">2、更新nodejs</h3>
+<h3 id="2更新-npm-与-node-gyp">2、更新 npm 与 node-gyp</h3>
 <pre><code class="lang-bash">npm install <span class="hljs-attr">-g</span> npm@latest
 npm install <span class="hljs-attr">-g</span> node-gyp
 </code></pre>
 <h3 id="3编译rancher-ui">3、编译rancher-ui</h3>
-<pre><code>git clone 'https://github.com/rancher/ui'
-cd 'ui'
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-string">'https://github.com/rancher/ui'</span>
+<span class="hljs-built_in">cd</span> <span class="hljs-string">'ui'</span>
 npm install
 yarn upgrade
 ./scripts/update-dependencies
 </code></pre>
 <h3 id="4运行">4、运行</h3>
-<pre><code>yarn start
-RANCHER="https://rancher-server" yarn start
-RANCHER="https://192.168.0.10" yarn start
+<pre><code class="lang-bash">yarn start
+RANCHER=<span class="hljs-string">"https://rancher-server"</span> yarn start
+RANCHER=<span class="hljs-string">"https://&lt;RANCHER_SERVER_IP&gt;"</span> yarn start
 </code></pre>
 <h2 id="四通过-helm-安装-rancher">四、通过 helm 安装 rancher</h2>
 <h3 id="1创建命名空间">1、创建命名空间</h3>
@@ -3237,12 +3239,12 @@ alpha：预览版，未来版本的实验性预览。</p>
 <pre><code class="lang-bash">helm pull rancher-latest/rancher <span class="hljs-attr">--untar</span>
 </code></pre>
 <h3 id="6修改配置">6、修改配置</h3>
-<pre><code>vim rancher/value.yaml
-
-hostname: dashboard
-ingress:
-    tls:
-        source: secret
+<pre><code class="lang-bash">vim rancher/values.yaml
+</code></pre>
+<pre><code class="lang-yaml"><span class="hljs-attr">hostname:</span> <span class="hljs-string">dashboard</span>
+<span class="hljs-attr">ingress:</span>
+  <span class="hljs-attr">tls:</span>
+    <span class="hljs-attr">source:</span> <span class="hljs-string">secret</span>
 </code></pre>
 <h3 id="7安装">7、安装</h3>
 <pre><code class="lang-bash">helm <span class="hljs-attr">-n</span> cattle-system install rancher .
@@ -3281,7 +3283,7 @@ ingress:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"next":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"previous":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/rancher.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Rancher 构建与运行","level":"1.13.9","depth":2,"next":{"title":"Kubebuilder 开发环境","level":"1.13.10","depth":2,"path":"notes/docker/kubebuilder.md","ref":"notes/docker/kubebuilder.md","articles":[]},"previous":{"title":"K3s 源码编译","level":"1.13.8","depth":2,"path":"notes/docker/k3s_make.md","ref":"notes/docker/k3s_make.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/rancher.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3304,8 +3306,8 @@ ingress:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

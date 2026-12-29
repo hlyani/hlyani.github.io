@@ -3,7 +3,7 @@
 <html lang="zh-hans" >
     <head>
         <meta charset="UTF-8">
-        <title>skills · harley的技术笔记</title>
+        <title>桌面系统与办公技巧 · harley的技术笔记</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 8.1.0">
@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3058,7 +3058,7 @@
     <!-- Title -->
     <h1>
         <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >skills</a>
+        <a href=".." >桌面系统与办公技巧</a>
     </h1>
 </div>
 
@@ -3079,34 +3079,34 @@
 <blockquote>
 <p>Windows的Format命令已经支持安全擦除整个分区。Format命令加上/P参数后，就会把每个扇区先清零，再用随机数覆盖。而且可以覆盖多次。比如“format D: /P:8”就表示把D盘用随机数覆盖8次。</p>
 </blockquote>
-<pre><code>format D: /P:8
+<pre><code class="lang-bat"><span class="hljs-built_in">format</span> D: /P:<span class="hljs-number">8</span>
 </code></pre>
 <blockquote>
 <p>Cipher命令本来是用于磁盘加密的，但有个/W参数可对磁盘上未使用的空间进行覆盖。比如你刚刚删除了D:\Private目录下的几个文件，那么执行一下“cipher /w:D:\Private”。D盘上未使用空间就会被覆盖三次：一次0x00、一次0xFF，一次随机数。所有被删除的文件就都不可能被恢复了。</p>
 </blockquote>
-<pre><code>cipher.exe /w:D:\
+<pre><code class="lang-bat">cipher.exe /w:D:\
 </code></pre>
 <h2 id="二跳过microsoft登录">二、跳过Microsoft登录</h2>
 <blockquote>
 <p>跳过登录Microsoft账户可能会影响某些微软服务的使用，如OneDrive和商店等。因此，是否跳过登录取决于个人偏好和需求。</p>
 </blockquote>
-<h6 id="1在安装windows-11时不要连接到wi-fi网络使用有线连接完成系统安装后会出现需要登录microsoft账户的界面此时拔掉网线断开网络连接然后点击左上角的返回箭头即可跳过登录">1.在安装Windows 11时，不要连接到Wi-Fi网络，使用有线连接。完成系统安装后，会出现需要登录Microsoft账户的界面。此时，拔掉网线，断开网络连接，然后点击左上角的“返回箭头”即可跳过登录。</h6>
-<h6 id="2如果已经安装了windows-11可以通过更改账户设置来跳过登录进入设置账户登录选项将登录方式从密码更改为pin码并设置一个简单的pin码这样就可以实现自动登录">2.如果已经安装了Windows 11，可以通过更改账户设置来跳过登录。进入“设置”&gt;“账户”&gt;“登录选项”，将登录方式从“密码”更改为“PIN码”，并设置一个简单的PIN码，这样就可以实现自动登录。</h6>
-<h6 id="3在开机时按下shiftf10键打开命令提示符然后输入特定的命令如oobebypassnrocmd或taskmgr来绕过登录界面">3.在开机时按下Shift+F10键，打开命令提示符，然后输入特定的命令，如“oobe\bypassnro.cmd”或“taskmgr”，来绕过登录界面。</h6>
-<h6 id="4在联网界面选择我没有internet连接然后继续执行在许可协议界面接受后可以创建本地账户">4.在联网界面选择“我没有Internet连接”，然后继续执行，在许可协议界面接受后，可以创建本地账户。</h6>
+<h3 id="1在安装windows-11时不要连接到wi-fi网络使用有线连接完成系统安装后会出现需要登录microsoft账户的界面此时拔掉网线断开网络连接然后点击左上角的返回箭头即可跳过登录">1.在安装Windows 11时，不要连接到Wi-Fi网络，使用有线连接。完成系统安装后，会出现需要登录Microsoft账户的界面。此时，拔掉网线，断开网络连接，然后点击左上角的“返回箭头”即可跳过登录。</h3>
+<h3 id="2如果已经安装了windows-11并登录了microsoft账户可以改用本地账户进入设置账户你的信息选择改用本地账户登录按提示设置本地用户名和密码仅把登录方式改成pin码不会跳过microsoft账户">2.如果已经安装了Windows 11并登录了Microsoft账户，可以改用本地账户：进入“设置”&gt;“账户”&gt;“你的信息”，选择“改用本地账户登录”，按提示设置本地用户名和密码。仅把登录方式改成PIN码不会跳过Microsoft账户。</h3>
+<h3 id="3在安装向导oobe界面按下shiftf10键打开命令提示符然后输入特定的命令如oobebypassnro或taskmgr来绕过联网要求注意较新版本的windows-11可能已移除bypassnro脚本">3.在安装向导（OOBE）界面按下Shift+F10键，打开命令提示符，然后输入特定的命令，如“oobe\bypassnro”或“taskmgr”，来绕过联网要求。注意：较新版本的Windows 11可能已移除bypassnro脚本。</h3>
+<h3 id="4在联网界面选择我没有internet连接然后继续执行在许可协议界面接受后可以创建本地账户">4.在联网界面选择“我没有Internet连接”，然后继续执行，在许可协议界面接受后，可以创建本地账户。</h3>
 <h2 id="三word-快捷键">三、word 快捷键</h2>
-<pre><code>Ctrl+Shift+n 清除格式
+<pre><code class="lang-text">Ctrl+Shift+n 应用“正文”样式，清除段落格式
 Ctrl+e 居中
-Ctrl+l
-Ctrl+r
-Ctrl+a F9 更新所有域
+Ctrl+l 左对齐
+Ctrl+r 右对齐
+Ctrl+a 全选后按 F9 更新所有域
 Ctrl+1 单倍行距
-Ctrl+Shift+Home 文档第一页
+Ctrl+Shift+Home 选中从光标到文档开头的内容
 F12 另存为
 </code></pre>
 <h2 id="四ios安装历史版本应用">四、iOS安装历史版本应用</h2>
 <p><a href="https://www.52pojie.cn/thread-1756628-1-1.html" target="_blank">https://www.52pojie.cn/thread-1756628-1-1.html</a></p>
-<pre><code>iTunes 12.6.5
+<pre><code class="lang-text">iTunes 12.6.5
 
 iOS任意版本号APP下载v6.0
 
@@ -3120,24 +3120,28 @@ PS：暂时没有通过版本ID，查版本号的接口，所以抓下来，看�
 <blockquote>
 <p>win10 你不能访问此共享文件夹，因为你组织的安全策略...</p>
 </blockquote>
-<pre><code>此问题需要修改Win10网络策略
-
-按window+R键输入gpedit.msc 来启动本地组策略编辑器。
-依次找到“计算机配置-管理模板-网络-Lanman工作站”这个节点，在右侧内容区可以看到“启用不安全的来宾登录”这一条策略设置。状态是“未配置”。
-</code></pre>
-<h2 id="六一键自动化-下载安装激活-office-的利器">六、一键自动化 下载、安装、激活 Office 的利器。</h2>
+<p>此问题需要修改Win10网络策略：</p>
+<ol>
+<li>按window+R键输入gpedit.msc 来启动本地组策略编辑器。</li>
+<li>依次找到“计算机配置-管理模板-网络-Lanman工作站”这个节点，在右侧内容区可以看到“启用不安全的来宾登录”这一条策略设置，状态是“未配置”。</li>
+<li>双击该策略，设置为“已启用”，确定后运行 <code>gpupdate /force</code> 或重启使策略生效。</li>
+</ol>
+<h2 id="六一键自动化下载安装激活-office-的利器">六、一键自动化下载、安装、激活 Office 的利器</h2>
 <p><a href="https://github.com/OdysseusYuan/LKY_OfficeTools" target="_blank">office激活</a></p>
 <h2 id="七diamond">七、diamond</h2>
 <p>预算1-3万：选50分，颜色G-H，净度VS，3EX切工，无荧光。</p>
 <h2 id="八禁用默认windows输入法">八、禁用默认windows输入法</h2>
-<p>输入语言热键，禁用所有快捷键</p>
-<h2 id="九win11系统在administered账户下无法登录微软账户显示哎呀出错了解决方法">九、Win11系统在administered账户下无法登录微软账户显示：哎呀，出错了。解决方法。</h2>
-<p>帐户：阻止 Microsoft 帐户：选择此策略已禁用
-用户帐户控制：用于内置管理员帐户的管理员批准模式：启用
-用户帐户控制：以管理员批准模式运行所有管理员 ：禁用</p>
+<p>在“设置 &gt; 时间和语言 &gt; 输入 &gt; 高级键盘设置 &gt; 输入语言热键”中，把切换输入语言/键盘布局的快捷键改为“未分配”。</p>
+<h2 id="九win11系统在administrator账户下无法登录微软账户显示哎呀出错了的解决方法">九、Win11系统在Administrator账户下无法登录微软账户显示“哎呀，出错了”的解决方法</h2>
+<p>在本地安全策略（secpol.msc）&gt;“本地策略 &gt; 安全选项”中调整：</p>
+<ul>
+<li>帐户：阻止 Microsoft 帐户：选择“此策略已禁用”。</li>
+<li>用户帐户控制：用于内置管理员帐户的管理员批准模式：启用。</li>
+<li>用户帐户控制：以管理员批准模式运行所有管理员：禁用。</li>
+</ul>
 <h2 id="十win端口冲突">十、win端口冲突</h2>
-<pre><code>netstat -ano |findstr :8080
-taskkill /PID 19152 /F
+<pre><code class="lang-bat">netstat -ano |<span class="hljs-built_in">findstr</span> :<span class="hljs-number">8080</span>
+<span class="hljs-built_in">taskkill</span> /PID <span class="hljs-number">19152</span> /F
 </code></pre>
 
                                 
@@ -3151,7 +3155,7 @@ taskkill /PID 19152 /F
 
             
                 
-                <a href="git.html" class="navigation navigation-prev " aria-label="Previous page: git 相关">
+                <a href="git.html" class="navigation navigation-prev " aria-label="Previous page: Git 常用命令与 GitLab 运维">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -3165,7 +3169,7 @@ taskkill /PID 19152 /F
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"skills","level":"1.6","depth":1,"next":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"path":"notes/linux/gitlab.md","ref":"notes/linux/gitlab.md","articles":[]},"previous":{"title":"git 相关","level":"1.5","depth":1,"path":"notes/git.md","ref":"notes/git.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/skills.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"桌面系统与办公技巧","level":"1.6","depth":1,"next":{"title":"GitLab、Runner 与 CI","level":"1.7.1","depth":2,"path":"notes/linux/gitlab.md","ref":"notes/linux/gitlab.md","articles":[]},"previous":{"title":"Git 常用命令与 GitLab 运维","level":"1.5","depth":1,"path":"notes/git.md","ref":"notes/git.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/skills.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"..","book":{"language":""}}</script>
 </div>
 
         
@@ -3188,8 +3192,8 @@ taskkill /PID 19152 /F
         
     
 
-    <script src="../styles/search.js?v=1798508361737" defer></script>
-    <script src="../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../styles/search.js?v=1798523920753" defer></script>
+    <script src="../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

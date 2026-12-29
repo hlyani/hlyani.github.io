@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,38 +3074,38 @@
                                 <h1 id="haproxy-配置检查与调试">HAProxy 配置检查与调试</h1>
 <p>修改配置后先检查语法。服务仍不可用时，区分前端是否监听、后端健康检查是否通过、请求是否命中预期的 ACL。若由 systemd 管理，避免同时手工启动第二个进程。</p>
 <h2 id="1检查配置文件语法">1、检查配置文件语法</h2>
-<pre><code>haproxy -c -f /etc/haproxy/haproxy.cfg
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-c</span> <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg
 </code></pre>
-<h2 id="2以daemon模式启动以systemd管理的daemon模式启动">2、以daemon模式启动，以systemd管理的daemon模式启动</h2>
-<pre><code>haproxy -D -f /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
-haproxy -Ds -f /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
+<h2 id="2以-daemon-模式启动或以-systemd-管理的方式启动">2、以 daemon 模式启动，或以 systemd 管理的方式启动</h2>
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-D</span> <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
+haproxy <span class="hljs-attr">-Ws</span> <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg [-p /var/run/haproxy.pid]
 </code></pre>
+<p><code>-D</code> 为后台 daemon 模式；<code>-Ws</code> 为 master-worker 加 systemd 通知模式（强制前台，配合 <code>Type=notify</code>）。旧版本的 <code>-Ds</code>（systemd 模式）在新版中已由 <code>-Ws</code> 取代。</p>
 <h2 id="3启动调试功能将显示所有连接和处理信息在屏幕">3、启动调试功能，将显示所有连接和处理信息在屏幕</h2>
-<pre><code>haproxy -d -f /etc/haproxy/haproxy.cfg
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-d</span> <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg
 </code></pre>
-<h2 id="4restart需要使用st选项指定pid列表">4、restart，需要使用st选项指定pid列表</h2>
-<pre><code>haproxy -f /etc/haproxy.cfg [-p /var/run/haproxy.pid] -st `cat /var/run/haproxy.pid
+<h2 id="4restart需要使用-st-选项指定-pid-列表">4、restart，需要使用 st 选项指定 pid 列表</h2>
+<p><code>-st</code> 让旧进程立即终止（断开活动会话），必须放在命令最后：</p>
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg <span class="hljs-attr">-p</span> /var/run/haproxy.pid <span class="hljs-attr">-st</span> $(<span class="hljs-built_in">cat</span> /var/run/haproxy.pid)
 </code></pre>
-<h2 id="5graceful-restart即reload需要使用sf选项指定pid列表">5、graceful restart，即reload。需要使用sf选项指定pid列表</h2>
-<pre><code>haproxy -f /etc/haproxy.cfg [-p /var/run/haproxy.pid] -sf `cat /var/run/haproxy.pid
+<h2 id="5graceful-restart即-reload需要使用-sf-选项指定-pid-列表">5、graceful restart，即 reload。需要使用 sf 选项指定 pid 列表</h2>
+<p><code>-sf</code> 让旧进程处理完现有会话后退出，必须放在命令最后：</p>
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg <span class="hljs-attr">-p</span> /var/run/haproxy.pid <span class="hljs-attr">-sf</span> $(<span class="hljs-built_in">cat</span> /var/run/haproxy.pid)
 </code></pre>
-<h2 id="6显示haproxy编译和启动信息">6、显示haproxy编译和启动信息</h2>
-<pre><code>haproxy -vv
+<h2 id="6显示-haproxy-编译和启动信息">6、显示 haproxy 编译和启动信息</h2>
+<pre><code class="lang-bash">haproxy <span class="hljs-attr">-vv</span>
 </code></pre>
 <h2 id="7配置实例">7、配置实例</h2>
-<pre><code>yum install haproxy -y
+<pre><code class="lang-bash">yum install haproxy <span class="hljs-attr">-y</span>
 
-# 然后启动Haproxy
+<span class="hljs-comment"># 然后启动Haproxy</span>
+haproxy <span class="hljs-attr">-f</span> /etc/haproxy/haproxy.cfg
 
-haproxy -f /usr/local/haproxy/etc/haproxy.cfg
-
-# 停止Haproxy
-
+<span class="hljs-comment"># 停止Haproxy</span>
 killall haproxy
-
-vim /etc/haproxy/haproxy.cfg
-
-global
+</code></pre>
+<p><code>vim /etc/haproxy/haproxy.cfg</code>（后端地址为占位符）：</p>
+<pre><code class="lang-text">global
   chroot /var/lib/haproxy
   user haproxy
   group haproxy
@@ -3140,17 +3140,19 @@ frontend openstack
 
 backend stratos_backend
   mode tcp
-  option tcplog
   stick-table type ip size 200k expire 30m
   stick on src
   option ssl-hello-chk
-  server stratos 192.168.21.31:1234
+  server stratos &lt;stratos-ip&gt;:1234
 
 backend openstack_backend
   http-request del-header X-Forwarded-Proto if { ssl_fc }
   http-request set-header X-Forwarded-Proto https if { ssl_fc }
-  server kolla 192.168.21.100:80 check inter 2000 rise 2 fall 5
+  server kolla &lt;openstack-ip&gt;:80 check inter 2000 rise 2 fall 5
 </code></pre>
+<blockquote>
+<p><code>option tcplog</code> 只能用于 defaults/frontend/listen，不能写在 backend 中（原例已移除）。<code>ssl_fc</code> 等 TLS 相关 ACL 只在 bind 启用 ssl 时才有意义。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -3177,7 +3179,7 @@ backend openstack_backend
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"HAProxy 配置检查与调试","level":"1.15.5","depth":2,"next":{"title":"Keepalived 与 LVS 高可用","level":"1.15.6","depth":2,"path":"notes/other/keepalived.md","ref":"notes/other/keepalived.md","articles":[]},"previous":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/haproxy.md","mtime":"2026-12-29T01:39:13.466Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"HAProxy 配置检查与调试","level":"1.15.5","depth":2,"next":{"title":"Keepalived 与 LVS 高可用","level":"1.15.6","depth":2,"path":"notes/other/keepalived.md","ref":"notes/other/keepalived.md","articles":[]},"previous":{"title":"NGINX 代理与服务配置","level":"1.15.4","depth":2,"path":"notes/linux/nginx.md","ref":"notes/linux/nginx.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/linux/haproxy.md","mtime":"2026-12-29T05:58:30.448Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3200,8 +3202,8 @@ backend openstack_backend
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

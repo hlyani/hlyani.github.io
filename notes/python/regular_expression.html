@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3183,7 +3183,7 @@
 <p>Python里数量词默认是贪婪的</p>
 <p>例：正则表达式"ab*"，如果用于查找"abbbc"，将找到"abbb"。如果用非贪婪模式的数量词"ab*?"，将找到"a"。</p>
 </blockquote>
-<pre><code>源字符串：aa&lt;div&gt;test1&lt;/div&gt;bb&lt;div&gt;test2&lt;/div&gt;cc 
+<pre><code class="lang-text">源字符串：aa&lt;div&gt;test1&lt;/div&gt;bb&lt;div&gt;test2&lt;/div&gt;cc 
 
 正则表达式一：&lt;div&gt;.*&lt;/div&gt; # 贪婪模式
 
@@ -3200,37 +3200,42 @@
 <h3 id="3flags">3、flags</h3>
 <ul>
 <li>re.I(全拼：IGNORECASE): 忽略大小写（括号内是完整写法，下同）</li>
-<li>re.M(全拼：MULTILINE): 多行模式，改变'^'和'$'的行为（参见上图）</li>
+<li>re.M(全拼：MULTILINE): 多行模式，改变'^'和'$'的行为</li>
 <li>re.S(全拼：DOTALL): 点任意匹配模式，改变'.'的行为</li>
 <li>re.L(全拼：LOCALE): 使预定字符类 \w \W \b \B \s \S 取决于当前区域设定</li>
 <li>re.U(全拼：UNICODE): 使预定字符类 \w \W \b \B \s \S \d \D 取决于unicode定义的字符属性</li>
 <li>re.X(全拼：VERBOSE): 详细模式。这个模式下正则表达式可以是多行，忽略空白字符，并可以加入注释。</li>
 </ul>
+<blockquote>
+<p>Python 3 的 <code>str</code> 模式默认按 Unicode 匹配，<code>re.U</code> 已无实际作用；<code>re.L</code> 只适用于 bytes 模式。</p>
+</blockquote>
 <h3 id="4group">4、group</h3>
 <blockquote>
 <p>除了简单地判断是否匹配之外，正则表达式还有提取子串的强大功能。用<code>()</code>表示的就是要提取的分组（Group）。比如：<code>^(\d{3})-(\d{3,8})$</code>分别定义了两个组，可以直接从匹配的字符串中提取出区号和本地号码 </p>
 </blockquote>
-<pre><code>m = re.match(r'^(\d{3})-(\d{3,8})$', '010-12345')
-print(m.group(0))
-print(m.group(1))
-print(m.group(2))
+<pre><code class="lang-python">m = re.<span class="hljs-title function_ invoke__">match</span>(<span class="hljs-string">r'^(\d{3})-(\d{3,8})$'</span>, <span class="hljs-string">'010-12345'</span>)
+<span class="hljs-built_in">print</span>(m.<span class="hljs-title function_ invoke__">group</span>(<span class="hljs-number">0</span>))
+<span class="hljs-built_in">print</span>(m.<span class="hljs-title function_ invoke__">group</span>(<span class="hljs-number">1</span>))
+<span class="hljs-built_in">print</span>(m.<span class="hljs-title function_ invoke__">group</span>(<span class="hljs-number">2</span>))
 
-# 010-12345
-# 010
-# 12345
+<span class="hljs-comment"># 010-12345</span>
+<span class="hljs-comment"># 010</span>
+<span class="hljs-comment"># 12345</span>
 </code></pre>
 <h2 id="三常用方法">三、常用方法</h2>
 <h3 id="1match">1、match</h3>
 <blockquote>
 <p> re.match 尝试从字符串的起始位置匹配一个模式，如果不是起始位置匹配成功的话，match()就返回none。 </p>
 </blockquote>
-<pre><code>print(re.match('com', 'www.test.com'))
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(re.<span class="hljs-title function_ invoke__">match</span>(<span class="hljs-string">'com'</span>, <span class="hljs-string">'www.test.com'</span>))
+<span class="hljs-comment"># None</span>
 </code></pre>
 <h3 id="2search">2、search</h3>
 <blockquote>
 <p>  扫描整个字符串并返回第一个成功的匹配 </p>
 </blockquote>
-<pre><code>print(re.search('www', 'www.test.com').span()) 
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(re.<span class="hljs-title function_ invoke__">search</span>(<span class="hljs-string">'www'</span>, <span class="hljs-string">'www.test.com'</span>).<span class="hljs-title function_ invoke__">span</span>()) 
+<span class="hljs-comment"># (0, 3)</span>
 </code></pre>
 <h3 id="3findall">3、findall</h3>
 <blockquote>
@@ -3239,7 +3244,7 @@ print(m.group(2))
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> re
  
 p = re.<span class="hljs-title function_ invoke__">compile</span>(<span class="hljs-string">r'\d+'</span>)
-<span class="hljs-built_in">print</span> p.<span class="hljs-title function_ invoke__">findall</span>(<span class="hljs-string">'one1two2three3four4'</span>)
+<span class="hljs-built_in">print</span>(p.<span class="hljs-title function_ invoke__">findall</span>(<span class="hljs-string">'one1two2three3four4'</span>))
  
 <span class="hljs-comment">### output ###</span>
 <span class="hljs-comment"># ['1', '2', '3', '4']</span>
@@ -3248,36 +3253,36 @@ p = re.<span class="hljs-title function_ invoke__">compile</span>(<span class="h
 <blockquote>
 <p> sub用于替换字符串中的匹配项 </p>
 </blockquote>
-<pre><code>phone = "2004-959-559 # 这是一个电话号码"
+<pre><code class="lang-python">phone = <span class="hljs-string">"2004-959-559 # 这是一个电话号码"</span>
  
-# 删除注释
-num = re.sub(r'#.*$', "", phone)
-print ("电话号码 : ", num)
+<span class="hljs-comment"># 删除注释</span>
+num = re.<span class="hljs-title function_ invoke__">sub</span>(<span class="hljs-string">r'#.*$'</span>, <span class="hljs-string">""</span>, phone)
+<span class="hljs-built_in">print</span> (<span class="hljs-string">"电话号码 : "</span>, num)
 </code></pre>
 <h3 id="5split">5、split</h3>
 <blockquote>
 <p> split 方法按照能够匹配的子串将字符串分割后返回列表 </p>
 </blockquote>
-<pre><code>re.split('\W+', 'runoob, runoob, runoob.')
-['runoob', 'runoob', 'runoob', '']
+<pre><code class="lang-python">re.<span class="hljs-title function_ invoke__">split</span>(<span class="hljs-string">r'\W+'</span>, <span class="hljs-string">'runoob, runoob, runoob.'</span>)
+<span class="hljs-comment"># ['runoob', 'runoob', 'runoob', '']</span>
 </code></pre>
 <h3 id="6compile">6、compile</h3>
 <blockquote>
 <p> compile 函数用于编译正则表达式，生成一个正则表达式（ Pattern ）对象，供 match() 和 search() 这两个函数使用。 </p>
 <p> 如果一个正则表达式要重复使用几千次，出于效率的考虑，我们可以预编译该正则表达式 </p>
 </blockquote>
-<pre><code># 编译
-tele = re.compile(r'^(\d{3})-(\d{3,8})$')
-# 使用：
-print(tele.match('010-12345').groups())
+<pre><code class="lang-python"><span class="hljs-comment"># 编译</span>
+tele = re.<span class="hljs-title function_ invoke__">compile</span>(<span class="hljs-string">r'^(\d{3})-(\d{3,8})$'</span>)
+<span class="hljs-comment"># 使用：</span>
+<span class="hljs-built_in">print</span>(tele.<span class="hljs-title function_ invoke__">match</span>(<span class="hljs-string">'010-12345'</span>).<span class="hljs-title function_ invoke__">groups</span>())
 </code></pre>
 <h3 id="7finditer">7、finditer</h3>
 <blockquote>
 <p> 和 findall 类似，在字符串中找到正则表达式所匹配的所有子串，并把它们作为一个迭代器返回 </p>
 </blockquote>
-<pre><code>it = re.finditer(r"\d+","12a32bc43jf3") 
-for match in it: 
-    print (match.group() )
+<pre><code class="lang-python">it = re.<span class="hljs-title function_ invoke__">finditer</span>(<span class="hljs-string">r"\d+"</span>,<span class="hljs-string">"12a32bc43jf3"</span>) 
+<span class="hljs-keyword">for</span> <span class="hljs-keyword">match</span> <span class="hljs-keyword">in</span> it: 
+    <span class="hljs-built_in">print</span> (<span class="hljs-keyword">match</span>.<span class="hljs-title function_ invoke__">group</span>() )
 </code></pre>
 
                                 
@@ -3305,7 +3310,7 @@ for match in it:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 正则表达式与匹配示例","level":"1.20.9","depth":2,"next":{"title":"Flask 路由、模板与请求处理","level":"1.20.10","depth":2,"path":"notes/python/flask.md","ref":"notes/python/flask.md","articles":[]},"previous":{"title":"Python 生成器与 yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/regular_expression.md","mtime":"2026-12-29T01:39:13.472Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Python 正则表达式与匹配示例","level":"1.20.9","depth":2,"next":{"title":"Flask 路由、模板与请求处理","level":"1.20.10","depth":2,"path":"notes/python/flask.md","ref":"notes/python/flask.md","articles":[]},"previous":{"title":"Python 生成器与 yield","level":"1.20.8","depth":2,"path":"notes/python/yield.md","ref":"notes/python/yield.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/python/regular_expression.md","mtime":"2026-12-29T05:58:30.455Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3328,8 +3333,8 @@ for match in it:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

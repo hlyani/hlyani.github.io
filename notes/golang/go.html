@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3082,9 +3082,9 @@
 </blockquote>
 <p>golang中有一个协程的概念，更轻量级的调度单元。</p>
 <ul>
-<li>占用栈空间小（2KB～2GB）</li>
+<li>占用栈空间小（初始 2KB，64 位系统默认上限 1GB）</li>
 <li>上下文都在用户态切换，不会涉及到内核态</li>
-<li>协程切换速度大约1～2微秒，golang中协程切换速度为0.2微秒左右。</li>
+<li>操作系统线程切换大约1～2微秒，Go中协程切换速度为0.2微秒左右。</li>
 </ul>
 <h4 id="gmp的模型如何设计">GMP的模型如何设计？</h4>
 <blockquote>
@@ -3098,17 +3098,17 @@
 <p>2、g有自己的运行栈、状态、以及执行的任务函数（用户通过go func指定）</p>
 <p>3、g需要绑定到p才能执行，在g的视角中，p是它的cpu</p>
 <p>4、G需要调度到M上才能运行，M是真正的执行者，调度器最多可以创建1万个线程。</p>
-<p>5、当一个goroutine阻塞或执行完毕时，对应的m会返回给p，p将m标记为空闲状态，并从队列中取出下一个goroutine映射到该m上执行。</p>
-<p>goroutin有三个状态：</p>
+<p>5、当一个goroutine执行完毕时，M会从P的队列中取出下一个goroutine继续执行；当goroutine因系统调用阻塞时，M与P分离，P改由其他空闲M（或新建M）服务。</p>
+<p>goroutine 有三个状态：</p>
 <ul>
 <li>Waiting：goroutine正在等待systemcall执行完毕，或正在等待锁。</li>
-<li>Runable：goroutine想要在M上执行指令。</li>
+<li>Runnable：goroutine已就绪，等待调度到M上执行。</li>
 <li>Executing：goroutine正在M上执行指令当中。</li>
 </ul>
 <h4 id="p">p</h4>
 <p>1、p是调度器Processor，联系g与m</p>
 <p>2、p的数量决定了g最大并行数量，可由用户通过GOMAXPROCS进行设定（超过CPU核数无意义）</p>
-<p>3、go语言中的中阶层，负责将goroutine映射到m(OS thread)上执行，同时也负责调度和管理m(OS thread)。</p>
+<p>3、go语言中的中间层，负责将goroutine映射到m(OS thread)上执行，同时也负责调度和管理m(OS thread)。</p>
 <p>4、p负责协程的调度和管理，维护了一个goroutine队列，用于存储待执行的goroutine，当一个goroutine需要执行时，p会从队列中取出一个goroutine，并将其映射到一个空闲的m上执行。</p>
 <p>5、p的数量由启动时环境变量$GOMAXPROCS或者由runtime的方法GOMAXPROCS()决定，因为M需要和P绑定才能运行G，P的个数取决于设置的GOMAXPROCS，默认被设置为可用的CPU核数。</p>
 <h4 id="m">m</h4>
@@ -3125,9 +3125,9 @@
 <h4 id="g在mp模型中流动过程">G在MP模型中流动过程？</h4>
 <p>1、调用go func()创建一个goroutine。</p>
 <p>2、新创建的G优先保存在P的本地队列中，如果P的本地队列已经满了就会保存在全局队列中。</p>
-<p>3、M需要在P的本地队列弹出一个可执行的G，如果P的本地队列为空，则先会去全局队列在中获取G，如果全局队列也为空则去其他P中偷取一半的G放到自己的P中。</p>
+<p>3、M需要在P的本地队列弹出一个可执行的G，如果P的本地队列为空，则先会去全局队列中获取G，如果全局队列也为空则去其他P中偷取一半的G放到自己的P中。</p>
 <p>4、G将相关参数传输给M，为M执行G做准备。</p>
-<p>5、当M执行某一个G时，如果发生了系统调用会导致M阻塞，如果当前P队列中有一些G，runtime会将线程M和P分离，然后再获取空闲的线程或创建一个新的内核级线程来服务这个P，阻塞调用完成后G被销毁将值返回。</p>
+<p>5、当M执行某一个G时，如果发生了系统调用会导致M阻塞，如果当前P队列中有一些G，runtime会将线程M和P分离，然后再获取空闲的线程或创建一个新的内核级线程来服务这个P，阻塞调用完成后G重新变为可运行状态，等待调度继续执行。</p>
 <p>6、销毁G，将执行结果返回。</p>
 <p>7、当M系统调用结束后，这个M会尝试获取一个空闲的P执行，如果获取不到P，那么这个线程M变成休眠状态，加入到空闲线程。</p>
 <h3 id="2并发">2、并发</h3>
@@ -3143,12 +3143,12 @@
 <li>Unlock释放锁</li>
 <li>TryLock尝试获取锁，如果锁已经被占用则不会等待直接返回</li>
 </ul>
-<pre><code>var count int
-var mutex sync.Mutex
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> count <span class="hljs-type">int</span>
+<span class="hljs-keyword">var</span> mutex sync.Mutex
 
-func increase() {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">increase</span><span class="hljs-params">()</span></span> {
     mutex.Lock()
-    defer mutex.Unlock()
+    <span class="hljs-keyword">defer</span> mutex.Unlock()
 
     count++
 }
@@ -3161,19 +3161,19 @@ func increase() {
 <li>Lock获取写锁</li>
 <li>Unlock释放写锁</li>
 </ul>
-<pre><code>var count int
-var rwMutex sync.RWMutex
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> count <span class="hljs-type">int</span>
+<span class="hljs-keyword">var</span> rwMutex sync.RWMutex
 
-func read() {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">read</span><span class="hljs-params">()</span></span> {
     rwMutex.RLock()
-    defer rwMutex.RUnlock()
+    <span class="hljs-keyword">defer</span> rwMutex.RUnlock()
 
-    print(count)
+    <span class="hljs-built_in">print</span>(count)
 }
 
-func write() {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">write</span><span class="hljs-params">()</span></span> {
     rwMutex.Lock()
-    defer rwMutex.Unlock()
+    <span class="hljs-keyword">defer</span> rwMutex.Unlock()
 
     count++
 }
@@ -3185,85 +3185,91 @@ func write() {
 <li>Done表示一个等待单位完成</li>
 <li>Wait阻塞直到所有等待单位完成</li>
 </ul>
-<pre><code>
-var wg sync.WaitGroup
+<pre><code class="lang-go">
+<span class="hljs-keyword">var</span> wg sync.WaitGroup
 
-func worker() {
-    defer wg.Done()
-    // do work
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">worker</span><span class="hljs-params">()</span></span> {
+    <span class="hljs-keyword">defer</span> wg.Done()
+    <span class="hljs-comment">// do work</span>
 }
 
-wg.Add(1)
-go worker()
-wg.Wait() // 等待worker完成
+wg.Add(<span class="hljs-number">1</span>)
+<span class="hljs-keyword">go</span> worker()
+wg.Wait() <span class="hljs-comment">// 等待worker完成</span>
 </code></pre>
 <h4 id="4synconce一次性初始化">4.sync.Once一次性初始化</h4>
 <p>提供一次性初始化的功能，确保某个初始化逻辑只执行一次。单例模式。</p>
-<pre><code>var once sync.Once
-var config *Config
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> once sync.Once
+<span class="hljs-keyword">var</span> config *Config
 
-func initialize() {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">initialize</span><span class="hljs-params">()</span></span> {
     config = loadConfig()
 }
 
-func GetConfig() *Config {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">GetConfig</span><span class="hljs-params">()</span></span> *Config {
     once.Do(initialize)
-    return config
+    <span class="hljs-keyword">return</span> config
 }
 </code></pre>
 <h4 id="5syncmap并发安全的映射">5.sync.Map并发安全的映射</h4>
 <p>一个可以并发安全使用的map</p>
 <p>内部使用锁机制来保证并发安全，相比传统map有更好的扩展性。</p>
-<pre><code>var configMap sync.Map
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> configMap sync.Map
 
-configMap.Store("timeout", 500)
+configMap.Store(<span class="hljs-string">"timeout"</span>, <span class="hljs-number">500</span>)
 
-if _, ok := configMap.Load("timeout"); ok {
-// 使用超时
+<span class="hljs-keyword">if</span> _, ok := configMap.Load(<span class="hljs-string">"timeout"</span>); ok {
+<span class="hljs-comment">// 使用超时</span>
 }
 </code></pre>
 <h4 id="6syncpool对象池">6.sync.Pool对象池</h4>
 <p>实现了一个可以重用的对象池</p>
 <p>对象池可以有效的减少对象频繁创建和销毁的性能开销</p>
-<pre><code>var bufferPool sync.Pool
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> bufferPool sync.Pool
 
-func NewBuffer() *Buffer {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">NewBuffer</span><span class="hljs-params">()</span></span> *Buffer {
 v := bufferPool.Get()
-if v == nil {
-    return &amp;Buffer{} 
+<span class="hljs-keyword">if</span> v == <span class="hljs-literal">nil</span> {
+    <span class="hljs-keyword">return</span> &amp;Buffer{} 
 }
-    return v.(*Buffer)
+    <span class="hljs-keyword">return</span> v.(*Buffer)
 }
 
 bufferPool.Put(b)
 
 bufferPool.Get()
 </code></pre>
-<h4 id="实现一个阻塞式的消息队列支持多个接受者">实现一个阻塞式的消息队列，支持多个接受者</h4>
-<pre><code>type MessageQueue struct {
-    queue []interface{}
-    mutex sync.RWMutex
+<h4 id="7实现一个阻塞式的消息队列支持多个接受者">7.实现一个阻塞式的消息队列，支持多个接受者</h4>
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> MessageQueue <span class="hljs-keyword">struct</span> {
+    queue []<span class="hljs-keyword">interface</span>{}
+    mutex sync.Mutex
+    cond  *sync.Cond
 }
 
-func NewMessageQueue() *MessageQueue {
-    return &amp;MessageQueue{queue: make([]interface{}, 0)}
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">NewMessageQueue</span><span class="hljs-params">()</span></span> *MessageQueue {
+    q := &amp;MessageQueue{}
+    q.cond = sync.NewCond(&amp;q.mutex)
+    <span class="hljs-keyword">return</span> q
 }
 
-func (q *MessageQueue) Enqueue(msg interface{}) {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(q *MessageQueue)</span> <span class="hljs-title">Enqueue</span><span class="hljs-params">(msg <span class="hljs-keyword">interface</span>{})</span></span> {
     q.mutex.Lock()
-    defer q.mutex.Unlock()
+    <span class="hljs-keyword">defer</span> q.mutex.Unlock()
 
-​    q.queue = append(q.queue, msg)
+    q.queue = <span class="hljs-built_in">append</span>(q.queue, msg)
+    q.cond.Signal() <span class="hljs-comment">// 唤醒一个等待的接收者</span>
 }
 
-func (q *MessageQueue) Dequeue() interface{} {
-    q.mutex.RLock()
-    defer q.mutex.RUnlock()
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(q *MessageQueue)</span> <span class="hljs-title">Dequeue</span><span class="hljs-params">()</span></span> <span class="hljs-keyword">interface</span>{} {
+    q.mutex.Lock()
+    <span class="hljs-keyword">defer</span> q.mutex.Unlock()
 
-​    // 获取首元素
-​    msg := q.queue[0]
-​    q.queue = q.queue[1:]
-​    return msg
+    <span class="hljs-keyword">for</span> <span class="hljs-built_in">len</span>(q.queue) == <span class="hljs-number">0</span> {
+        q.cond.Wait() <span class="hljs-comment">// 队列为空时阻塞等待</span>
+    }
+    msg := q.queue[<span class="hljs-number">0</span>]
+    q.queue = q.queue[<span class="hljs-number">1</span>:]
+    <span class="hljs-keyword">return</span> msg
 }
 </code></pre>
 <h2 id="反射">反射</h2>
@@ -3321,30 +3327,31 @@ fmt.Println(a.Name, a.Tags[<span class="hljs-number">0</span>])
 <p>需要超出 <code>int64</code> 范围的整数时，可以用 <code>n, ok := new(big.Int).SetString("18446744073709551616", 10)</code> 解析。先检查 <code>ok</code>。<code>new(big.Int).Add(n, n)</code> 把和写进新对象，<code>n.Add(n, n)</code> 会改动原值。</p>
 <h3 id="os">os</h3>
 <p>1.os.Args 获取命令行参数</p>
-<pre><code>// os.Args[0] 是启动程序时使用的名称，os.Args[1:] 是传入的参数。
+<pre><code class="lang-go"><span class="hljs-comment">// os.Args[0] 是启动程序时使用的名称，os.Args[1:] 是传入的参数。</span>
 
 
-for _, arg := range os.Args[1:] {
+<span class="hljs-keyword">for</span> _, arg := <span class="hljs-keyword">range</span> os.Args[<span class="hljs-number">1</span>:] {
     fmt.Println(arg) 
 }
 </code></pre>
 <p>2.os.Create 创建文件</p>
-<pre><code>file, err := os.Create("test.txt")
-if err != nil {
-    return err
+<pre><code class="lang-go">file, err := os.Create(<span class="hljs-string">"test.txt"</span>)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-keyword">return</span> err
 }
-defer file.Close()
+<span class="hljs-keyword">defer</span> file.Close()
 </code></pre>
 <p>3.os.Open 打开文件</p>
-<pre><code>file, err := os.Open("test.txt") 
-if err != nil {
-    return err
+<pre><code class="lang-go">file, err := os.Open(<span class="hljs-string">"test.txt"</span>) 
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
+    <span class="hljs-keyword">return</span> err
 }
-defer file.Close()
+<span class="hljs-keyword">defer</span> file.Close()
 </code></pre>
 <p>4.os.StartProcess启动新进程</p>
-<pre><code>executable := "/path/to/test"
-args := []string{"-a", "123"}
+<pre><code class="lang-go">executable := <span class="hljs-string">"/path/to/test"</span>
+<span class="hljs-comment">// argv 第一个元素约定为程序名</span>
+args := []<span class="hljs-type">string</span>{<span class="hljs-string">"test"</span>, <span class="hljs-string">"-a"</span>, <span class="hljs-string">"123"</span>}
 
 attr := &amp;os.ProcAttr{
     Files: []*os.File{os.Stdin, os.Stdout, os.Stderr},
@@ -3355,10 +3362,10 @@ _, err := os.StartProcess(executable, args, attr)
 <p>5.os.Getenv 获取环境变量</p>
 <p>6.os.Chdir切换当前工作目录</p>
 <p>7.os.Mkdir 创建目录</p>
-<pre><code>func main() {
-  err := os.Mkdir("testdir", 0755)
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+  err := os.Mkdir(<span class="hljs-string">"testdir"</span>, <span class="hljs-number">0755</span>)
 
-  if err != nil {
+  <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
   }
 
@@ -3367,15 +3374,15 @@ _, err := os.StartProcess(executable, args, attr)
 <p>8.os.Remove 删除文件</p>
 <p>9.os.Rename 重命名文件</p>
 <p>10.os.Truncate 可以对文件进行截断,使得文件只保留截断之前的内容。</p>
-<pre><code>func main() {
-  f, err := os.OpenFile("test.txt", os.O_RDWR, 0644)
-  if err != nil {
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+  f, err := os.OpenFile(<span class="hljs-string">"test.txt"</span>, os.O_RDWR, <span class="hljs-number">0644</span>)
+  <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
   }
-  defer f.Close()
+  <span class="hljs-keyword">defer</span> f.Close()
 
-  err = os.Truncate("test.txt", 10)
-  if err != nil {
+  err = os.Truncate(<span class="hljs-string">"test.txt"</span>, <span class="hljs-number">10</span>)
+  <span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
   }
 }
@@ -3384,40 +3391,40 @@ _, err := os.StartProcess(executable, args, attr)
 <p>12.os.Getwd 可以获取当前进程的工作目录。</p>
 <p>13.os.Hostname 可以获取主机的名称。</p>
 <p>14.os.Environ 获取环境变量</p>
-<pre><code>env := os.Environ()
-for _, v := range env {
+<pre><code class="lang-go">env := os.Environ()
+<span class="hljs-keyword">for</span> _, v := <span class="hljs-keyword">range</span> env {
     fmt.Println(v)
 }
 </code></pre>
 <p>15.os.Exit 退出当前进程</p>
-<p>16.os.IsExist 判断文件或文件夹是否存在</p>
-<pre><code>func main() {
-  if _, err := os.Stat("/path/to/file"); os.IsNotExist(err) {
-    fmt.Println("file does not exist")
+<p>16.os.IsExist / os.IsNotExist 判断错误类型：文件已存在 / 文件不存在</p>
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+  <span class="hljs-keyword">if</span> _, err := os.Stat(<span class="hljs-string">"/path/to/file"</span>); os.IsNotExist(err) {
+    fmt.Println(<span class="hljs-string">"file does not exist"</span>)
   }
 }
 </code></pre>
 <p>17.os.Stat 获取文件信息</p>
-<pre><code>info, err := os.Stat("test.txt")
-if err != nil {
+<pre><code class="lang-go">info, err := os.Stat(<span class="hljs-string">"test.txt"</span>)
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
 }
-fmt.Println(info.Size()) // 文件大小
+fmt.Println(info.Size()) <span class="hljs-comment">// 文件大小</span>
 </code></pre>
 <p>18.os.ReadFile 读取整个文件</p>
-<pre><code>data, err := os.ReadFile("test.txt") 
-if err != nil {
+<pre><code class="lang-go">data, err := os.ReadFile(<span class="hljs-string">"test.txt"</span>) 
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
    
 }
-fmt.Print(string(data))
+fmt.Print(<span class="hljs-type">string</span>(data))
 </code></pre>
 <p>19.os.WriteFile 写入文件</p>
-<pre><code>data := []byte("Hello World") 
+<pre><code class="lang-go">data := []<span class="hljs-type">byte</span>(<span class="hljs-string">"Hello World"</span>) 
 
-err := os.WriteFile("data.txt", data, 0644)
+err := os.WriteFile(<span class="hljs-string">"data.txt"</span>, data, <span class="hljs-number">0644</span>)
 
-if err != nil {
+<span class="hljs-keyword">if</span> err != <span class="hljs-literal">nil</span> {
     log.Fatal(err)
 }
 </code></pre>
@@ -3479,7 +3486,7 @@ if err != nil {
 )
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
-  <span class="hljs-comment">// 获取时区</span>
+  <span class="hljs-comment">// 获取当前本地时间</span>
   local := time.Now()
 
   fmt.Println(<span class="hljs-string">"Local time:"</span>, local)
@@ -3582,17 +3589,17 @@ if err != nil {
 <p>用 <code>n, err := io.Copy(dst, src)</code> 流式复制，检查 <code>err</code> 和实际字节数 <code>n</code>。它不会替调用方关闭文件。若 <code>dst</code> 是 <code>bufio.Writer</code>，返回前还要检查 <code>Flush()</code> 的错误。</p>
 <h2 id="常用">常用</h2>
 <h3 id="1调试显示代码位置">1、调试显示代码位置</h3>
-<pre><code>log.SetFlags(log.Llongfile)
-log.Print("") 
+<pre><code class="lang-go">log.SetFlags(log.Llongfile)
+log.Print(<span class="hljs-string">""</span>) 
 </code></pre>
-<pre><code>  where := func() {
-    _, file, line, _ := runtime.Caller(1)
-    log.Printf("%s:%d", file, line)
+<pre><code class="lang-go">  where := <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> {
+    _, file, line, _ := runtime.Caller(<span class="hljs-number">1</span>)
+    log.Printf(<span class="hljs-string">"%s:%d"</span>, file, line)
   }
   where()
 </code></pre>
 <h3 id="2go-mod">2、go mod</h3>
-<pre><code>go mod download  下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）
+<pre><code class="lang-text">go mod download  下载依赖的module到本地cache（默认为$GOPATH/pkg/mod目录）
 go mod edit      编辑go.mod文件
 go mod graph     打印模块依赖图
 go mod init      初始化当前文件夹, 创建go.mod文件
@@ -3603,18 +3610,20 @@ go mod why       解释为什么需要依赖
 </code></pre>
 <h3 id="3清理缓存">3、清理缓存</h3>
 <pre><code class="lang-bash">go clean <span class="hljs-attr">-modcache</span>
-<span class="hljs-built_in">rm</span> <span class="hljs-attr">-rf</span> mod.sum
+<span class="hljs-built_in">rm</span> <span class="hljs-attr">-f</span> go.sum
 go mod tidy
 </code></pre>
 <h3 id="4gomod-replace-本地源">4、go.mod replace 本地源</h3>
 <blockquote>
 <p>go.mod</p>
 </blockquote>
-<pre><code>//go env -w GOPRIVATE=192.168.0.10 GOINSECURE=192.168.0.10
-github.com/containerd/containerd =&gt; 192.168.0.10/aaa/containerd v1.0.0
+<pre><code class="lang-text">// go env -w GOPRIVATE=&lt;内网Git主机&gt; GOINSECURE=&lt;内网Git主机&gt;
+github.com/containerd/containerd =&gt; &lt;内网Git主机&gt;/aaa/containerd v1.0.0
 </code></pre>
-<pre><code>git clone --single-branch --branch=v1.0.0 --depth=1 http://192.168.0.10/aaa/containerd build/aaa/containerd 
-replace github.com/containerd/containerd =&gt; build/aaa/containerd 
+<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> <span class="hljs-attr">--single-branch</span> <span class="hljs-attr">--branch</span>=v1.0.0 <span class="hljs-attr">--depth</span>=1 http://&lt;内网Git主机&gt;/aaa/containerd build/aaa/containerd
+</code></pre>
+<p>go.mod 中的 replace（相对路径必须以 ./ 开头）：</p>
+<pre><code class="lang-text">replace github.com/containerd/containerd =&gt; ./build/aaa/containerd
 </code></pre>
 <h3 id="5编译">5、编译</h3>
 <pre><code class="lang-bash">go tool compile <span class="hljs-attr">-d</span> <span class="hljs-built_in">help</span>
@@ -3623,8 +3632,8 @@ replace github.com/containerd/containerd =&gt; build/aaa/containerd
 </code></pre>
 <blockquote>
 <p>-s 忽略符号表和调试信息
--w 忽略DWARFv3调试信息，使用该选项后将无法使用gdb进行调试</p>
-<p>-gcflags="-l -N"可以关闭代码优化，从而缩短编译时间</p>
+-w 忽略DWARF调试信息，使用该选项后将无法使用gdb进行调试</p>
+<p>-gcflags="all=-N -l" 关闭优化和内联，便于断点调试（-N 关闭优化，-l 关闭内联）</p>
 </blockquote>
 <h3 id="6静态编译">6、静态编译</h3>
 <pre><code class="lang-bash">go build <span class="hljs-attr">-o</span> output.exe <span class="hljs-attr">-ldflags</span>=<span class="hljs-string">"-s -w -extldflags '-static'"</span>
@@ -3632,95 +3641,98 @@ replace github.com/containerd/containerd =&gt; build/aaa/containerd
 <blockquote>
 <p>-ldflags="-s -w -extldflags '-static'" 用于去除可执行文件中的符号表和调试信息，并将所有的依赖库链接为静态库</p>
 </blockquote>
-<pre><code>CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o output -ldflags="-s -w -extldflags '-static'"
+<pre><code class="lang-bash">CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build <span class="hljs-attr">-o</span> output <span class="hljs-attr">-ldflags</span>=<span class="hljs-string">"-s -w -extldflags '-static'"</span>
 </code></pre>
 <h3 id="7压缩">7、压缩</h3>
-<pre><code>upx
-1-9，9代表最高压缩率  
-go build -ldflags="-s -w" -o main main.go &amp;&amp; upx -9 main
+<p>upx 压缩级别 1-9，9 代表最高压缩率：</p>
+<pre><code class="lang-bash">go build <span class="hljs-attr">-ldflags</span>=<span class="hljs-string">"-s -w"</span> <span class="hljs-attr">-o</span> main main.go &amp;&amp; upx <span class="hljs-attr">-9</span> main
 </code></pre>
 <h3 id="8定位模块依赖来源">8、定位模块依赖来源</h3>
 <p>先用 <code>go list -m all</code> 查询选中的模块版本，再用 <code>go mod why -m 模块路径</code> 找最短引用链。要查看是哪个依赖声明了某个版本，可以在 <code>go mod graph</code> 中按模块路径过滤。调整后复查 <code>git diff -- go.mod go.sum</code>。</p>
 <h3 id="9交叉编译">9、交叉编译</h3>
-<pre><code>GOOS=linux GOARCH=arm64 go build ...
+<pre><code class="lang-bash">GOOS=linux GOARCH=arm64 go build ...
 GOOS=linux GOARCH=amd64 go build ...
 </code></pre>
 <h3 id="10调试打印">10、调试打印</h3>
-<pre><code>func pp(values ...interface{}) {
-    for _, v := range values {
-        fmt.Println("-----------------------------------------------------------------------------------")
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">pp</span><span class="hljs-params">(values ...<span class="hljs-keyword">interface</span>{})</span></span> {
+    <span class="hljs-keyword">for</span> _, v := <span class="hljs-keyword">range</span> values {
+        fmt.Println(<span class="hljs-string">"-----------------------------------------------------------------------------------"</span>)
         fmt.Println(v)
-        fmt.Println("-----------------------------------------------------------------------------------")
+        fmt.Println(<span class="hljs-string">"-----------------------------------------------------------------------------------"</span>)
     }
 }
 </code></pre>
 <h3 id="11获取变量类型">11、获取变量类型</h3>
-<pre><code>type := reflect.TypeOf(num)
+<pre><code class="lang-go">t := reflect.TypeOf(num)
 
-switch val.(type)
+<span class="hljs-comment">// 类型开关：num 需为接口类型</span>
+<span class="hljs-keyword">switch</span> v := num.(<span class="hljs-keyword">type</span>) {
+<span class="hljs-keyword">case</span> <span class="hljs-type">int</span>:
+    fmt.Println(<span class="hljs-string">"int"</span>, v)
+}
 
-fmt.Printf("The type of num is: %T\n", num)
+fmt.Printf(<span class="hljs-string">"The type of num is: %T\n"</span>, num)
 </code></pre>
 <h2 id="go-语言环境安装">Go 语言环境安装</h2>
-<p><a href="https://golang.org/dl/" target="_blank">https://golang.org/dl/</a></p>
-<pre><code>wget -O /usr/local/go1.23.4.linux-amd64.tar.gz https://golang.org/dl/go1.23.4.linux-amd64.tar.gz
-tar -C /usr/local -zxvf /usr/local/go1.23.4.linux-amd64.tar.gz
-echo "export PATH=$PATH:/usr/local/go/bin" |tee &gt;&gt; /etc/profile
-source /etc/profile
+<p><a href="https://go.dev/dl/" target="_blank">https://go.dev/dl/</a></p>
+<pre><code class="lang-bash">wget <span class="hljs-attr">-O</span> /usr/local/go1.23.4.linux-amd64.tar.gz https://go.dev/dl/go1.23.4.linux-amd64.tar.gz
+tar <span class="hljs-attr">-C</span> /usr/local <span class="hljs-attr">-zxvf</span> /usr/local/go1.23.4.linux-amd64.tar.gz
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'export PATH=$PATH:/usr/local/go/bin'</span> | <span class="hljs-built_in">sudo</span> <span class="hljs-built_in">tee</span> <span class="hljs-attr">-a</span> /etc/profile
+<span class="hljs-built_in">source</span> /etc/profile
 </code></pre>
 <h2 id="基础语法">基础语法</h2>
 <h3 id="1第一个程序">1、第一个程序</h3>
-<pre><code>vim hello.go
+<pre><code class="lang-bash">vim hello.go
+</code></pre>
+<pre><code class="lang-go"><span class="hljs-keyword">package</span> main
 
-package main
+<span class="hljs-keyword">import</span> <span class="hljs-string">"fmt"</span>
 
-import "fmt"
-
-func main() {
-  fmt.Println("Hello World!")
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+  fmt.Println(<span class="hljs-string">"Hello World!"</span>)
 }
-
-go run hello.go
+</code></pre>
+<pre><code class="lang-bash">go run hello.go
 </code></pre>
 <blockquote>
 <p>func main() 是程序开始执行的函数。main 函数是每一个可执行程序所必须包含的，一般来说都是在启动后第一个执行的函数（如果有 init() 函数则会先执行该函数）。</p>
 </blockquote>
 <h3 id="2声明">2、声明</h3>
-<pre><code>var a int = 10
-var b = 10
-c := 10
-k1, k2, k3 = 1, 2, 3
-_, b = 5, 7
-var balance = [5]float32{1000.0, 2.0, 3.4, 7.0, 50.0}
-a := [3][4]int{  
- {0, 1, 2, 3},
- {4, 5, 6, 7},
- {8, 9, 10, 11},
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> a <span class="hljs-type">int</span> = <span class="hljs-number">10</span>
+<span class="hljs-keyword">var</span> b = <span class="hljs-number">10</span>
+c := <span class="hljs-number">10</span>
+k1, k2, k3 := <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>
+_, b = <span class="hljs-number">5</span>, <span class="hljs-number">7</span>
+<span class="hljs-keyword">var</span> balance = [<span class="hljs-number">5</span>]<span class="hljs-type">float32</span>{<span class="hljs-number">1000.0</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">3.4</span>, <span class="hljs-number">7.0</span>, <span class="hljs-number">50.0</span>}
+a := [<span class="hljs-number">3</span>][<span class="hljs-number">4</span>]<span class="hljs-type">int</span>{  
+ {<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>},
+ {<span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>},
+ {<span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">11</span>},
 }
 
-// 这种不带声明格式的只能在函数体中出现
+<span class="hljs-comment">// 这种不带声明格式的只能在函数体中出现</span>
 vname1, vname2, vname3 := v1, v2, v3
 
-// 这种因式分解关键字的写法一般用于声明全局变量
-var (
+<span class="hljs-comment">// 这种因式分解关键字的写法一般用于声明全局变量</span>
+<span class="hljs-keyword">var</span> (
     vname1 v_type1
     vname2 v_type2
 )
 
-空白标识符 _
+<span class="hljs-comment">// 空白标识符 _</span>
 
-常量的定义格式：
-const identifier [type] = value
+<span class="hljs-comment">// 常量的定义格式：</span>
+<span class="hljs-comment">// const identifier [type] = value</span>
 </code></pre>
 <h3 id="3字符串相关操作">3、字符串相关操作</h3>
-<pre><code>// 拼接
-fmt.Println("hello" + "world")
+<pre><code class="lang-go"><span class="hljs-comment">// 拼接</span>
+fmt.Println(<span class="hljs-string">"hello"</span> + <span class="hljs-string">"world"</span>)
 
-// %d 表示整型数字，%s 表示字符串
-var stockcode=123
-var enddate="2020-12-31"
-var url="Code=%d &amp; endDate=%s"
-var target_url=fmt.Sprintf(url,stockcode,enddate)
+<span class="hljs-comment">// %d 表示整型数字，%s 表示字符串</span>
+<span class="hljs-keyword">var</span> stockcode=<span class="hljs-number">123</span>
+<span class="hljs-keyword">var</span> enddate=<span class="hljs-string">"2020-12-31"</span>
+<span class="hljs-keyword">var</span> url=<span class="hljs-string">"Code=%d &amp; endDate=%s"</span>
+<span class="hljs-keyword">var</span> target_url=fmt.Sprintf(url,stockcode,enddate)
 fmt.Println(target_url)
 </code></pre>
 <h3 id="4运算符">4、运算符</h3>
@@ -3760,7 +3772,7 @@ fmt.Println(target_url)
 <td>*a，指针变量</td>
 </tr>
 </tbody></table>
-<pre><code>A=60 B=13
+<pre><code class="lang-text">A=60 B=13
 A = 0011 1100
 B = 0000 1101
 </code></pre>
@@ -3799,109 +3811,109 @@ B = 0000 1101
 </tr>
 </tbody></table>
 <h3 id="5条件语句循环语句">5、条件语句、循环语句</h3>
-<pre><code>if a &lt; 20 {
-    fmt.Printf("a 小于 20\n" );
-} else if a == 20 {
-    fmt.Printf("a 等于 20\n" );
-} else {
-    fmt.Printf("a 大于 20\n" );
+<pre><code class="lang-go"><span class="hljs-keyword">if</span> a &lt; <span class="hljs-number">20</span> {
+    fmt.Printf(<span class="hljs-string">"a 小于 20\n"</span> );
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> a == <span class="hljs-number">20</span> {
+    fmt.Printf(<span class="hljs-string">"a 等于 20\n"</span> );
+} <span class="hljs-keyword">else</span> {
+    fmt.Printf(<span class="hljs-string">"a 大于 20\n"</span> );
 }
 </code></pre>
-<pre><code>switch {
-    case grade == "A" :
-        fmt.Printf("优秀!\n" )    
-    case grade == "B", grade == "C" :
-        fmt.Printf("良好\n" )      
-    default:
-        fmt.Printf("差\n" );
+<pre><code class="lang-go"><span class="hljs-keyword">switch</span> {
+    <span class="hljs-keyword">case</span> grade == <span class="hljs-string">"A"</span> :
+        fmt.Printf(<span class="hljs-string">"优秀!\n"</span> )    
+    <span class="hljs-keyword">case</span> grade == <span class="hljs-string">"B"</span>, grade == <span class="hljs-string">"C"</span> :
+        fmt.Printf(<span class="hljs-string">"良好\n"</span> )      
+    <span class="hljs-keyword">default</span>:
+        fmt.Printf(<span class="hljs-string">"差\n"</span> );
 }
 
-fallthrough ?
+<span class="hljs-comment">// fallthrough 可显式穿透到下一个 case（Go 的 switch 默认不穿透）</span>
 </code></pre>
-<pre><code>func main() {
-    var c1, c2, c3 chan int
-    var i1, i2 int
-    select {
-    case i1 = &lt;-c1:
-        fmt.Printf("recived", i1, "from c1\n")
-    case c2 &lt;- i2:
-        fmt.Printf("send", i2, "to c2\n")
-    case i3, ok := (&lt;-c3):
-        if ok {
-            fmt.Printf("recived", i3, "from c3\n")
-        } else {
-            fmt.Printf("c3 is closed\n")
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+    <span class="hljs-keyword">var</span> c1, c2, c3 <span class="hljs-keyword">chan</span> <span class="hljs-type">int</span>
+    <span class="hljs-keyword">var</span> i1, i2 <span class="hljs-type">int</span>
+    <span class="hljs-keyword">select</span> {
+    <span class="hljs-keyword">case</span> i1 = &lt;-c1:
+        fmt.Printf(<span class="hljs-string">"received %d from c1\n"</span>, i1)
+    <span class="hljs-keyword">case</span> c2 &lt;- i2:
+        fmt.Printf(<span class="hljs-string">"send %d to c2\n"</span>, i2)
+    <span class="hljs-keyword">case</span> i3, ok := (&lt;-c3):
+        <span class="hljs-keyword">if</span> ok {
+            fmt.Printf(<span class="hljs-string">"received %d from c3\n"</span>, i3)
+        } <span class="hljs-keyword">else</span> {
+            fmt.Printf(<span class="hljs-string">"c3 is closed\n"</span>)
         }
-    default:
-        fmt.Printf("no\n")
+    <span class="hljs-keyword">default</span>:
+        fmt.Printf(<span class="hljs-string">"no\n"</span>)
     }
 }
 </code></pre>
-<pre><code>sum := 0
-for i := 0; i &lt;= 10; i++ {
-    sum += 1
+<pre><code class="lang-go">sum := <span class="hljs-number">0</span>
+<span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt;= <span class="hljs-number">10</span>; i++ {
+    sum += <span class="hljs-number">1</span>
 }
 </code></pre>
-<pre><code>for sum &lt;= 10 {
+<pre><code class="lang-go"><span class="hljs-keyword">for</span> sum &lt;= <span class="hljs-number">10</span> {
     sum += sum
 }
 </code></pre>
-<pre><code>numbers := [6]int{1, 2, 3, 5}
-    for i,x:= range numbers {
-        fmt.Printf("第 %d 位 x 的值 = %d\n", i,x)
+<pre><code class="lang-go">numbers := [<span class="hljs-number">6</span>]<span class="hljs-type">int</span>{<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>}
+    <span class="hljs-keyword">for</span> i,x:= <span class="hljs-keyword">range</span> numbers {
+        fmt.Printf(<span class="hljs-string">"第 %d 位 x 的值 = %d\n"</span>, i,x)
     }
 </code></pre>
-<pre><code>var a int = 10
-LOOP: for a &lt; 20 {
-    if a == 15 {
-        /* 跳过迭代 */
-        a = a + 1
-        goto LOOP
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> a <span class="hljs-type">int</span> = <span class="hljs-number">10</span>
+LOOP: <span class="hljs-keyword">for</span> a &lt; <span class="hljs-number">20</span> {
+    <span class="hljs-keyword">if</span> a == <span class="hljs-number">15</span> {
+        <span class="hljs-comment">/* 跳过迭代 */</span>
+        a = a + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">goto</span> LOOP
     }
-    fmt.Printf("a的值为 : %d\n", a)
+    fmt.Printf(<span class="hljs-string">"a的值为 : %d\n"</span>, a)
     a++    
 }  
 </code></pre>
-<pre><code>for true  {
-    fmt.Printf("这是无限循环。\n");
+<pre><code class="lang-go"><span class="hljs-keyword">for</span> <span class="hljs-literal">true</span>  {
+    fmt.Printf(<span class="hljs-string">"这是无限循环。\n"</span>);
 }
 
-for {
-    fmt.Printf("这是无限循环。\n");
+<span class="hljs-keyword">for</span> {
+    fmt.Printf(<span class="hljs-string">"这是无限循环。\n"</span>);
 }
 </code></pre>
 <h3 id="6指针">6、指针</h3>
 <blockquote>
 <p>一个指针变量指向一个值的内存地址</p>
 </blockquote>
-<pre><code>var ip *int /*指向整型*/
-var fp *float32 /*指向浮点型*/
-if(ptr != nil)     /* ptr 不是空指针 */
-if(ptr == nil)    /* ptr 是空指针 */
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> ip *<span class="hljs-type">int</span> <span class="hljs-comment">/*指向整型*/</span>
+<span class="hljs-keyword">var</span> fp *<span class="hljs-type">float32</span> <span class="hljs-comment">/*指向浮点型*/</span>
+<span class="hljs-keyword">if</span>(ptr != <span class="hljs-literal">nil</span>)     <span class="hljs-comment">/* ptr 不是空指针 */</span>
+<span class="hljs-keyword">if</span>(ptr == <span class="hljs-literal">nil</span>)    <span class="hljs-comment">/* ptr 是空指针 */</span>
 </code></pre>
-<pre><code>var a int = 20    /*声明实际变量*/
-var ip *int       /*声明指针参数*/
-ip = &amp;a           /*指针变量赋值*/
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> a <span class="hljs-type">int</span> = <span class="hljs-number">20</span>    <span class="hljs-comment">/*声明实际变量*/</span>
+<span class="hljs-keyword">var</span> ip *<span class="hljs-type">int</span>       <span class="hljs-comment">/*声明指针参数*/</span>
+ip = &amp;a           <span class="hljs-comment">/*指针变量赋值*/</span>
 
-fmt.Printf("a 变量的内存地址：%x\n", &amp;a)
-// 0xc0000160b0
+fmt.Printf(<span class="hljs-string">"a 变量的内存地址：%x\n"</span>, &amp;a)
+<span class="hljs-comment">// 0xc0000160b0</span>
 
-fmt.Printf("ip 变量存储的指针地址：%x\n", ip)
-// 0xc0000160b0
+fmt.Printf(<span class="hljs-string">"ip 变量存储的指针地址：%x\n"</span>, ip)
+<span class="hljs-comment">// 0xc0000160b0</span>
 
-fmt.Printf("*ip 变量的值：%d\n", *ip)
-// 20
+fmt.Printf(<span class="hljs-string">"*ip 变量的值：%d\n"</span>, *ip)
+<span class="hljs-comment">// 20</span>
 </code></pre>
 <h3 id="7函数">7、函数</h3>
-<pre><code>func max(num1, num2 int) int {
-   var result int
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">max</span><span class="hljs-params">(num1, num2 <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> {
+   <span class="hljs-keyword">var</span> result <span class="hljs-type">int</span>
 
-   if (num1 &gt; num2) {
+   <span class="hljs-keyword">if</span> (num1 &gt; num2) {
       result = num1
-   } else {
+   } <span class="hljs-keyword">else</span> {
       result = num2
    }
-   return result
+   <span class="hljs-keyword">return</span> result
 }
 </code></pre>
 <blockquote>
@@ -3927,131 +3939,131 @@ fmt.Printf("*ip 变量的值：%d\n", *ip)
 <blockquote>
 <p>闭包，可以直接使用函数内的变量，不必申明。</p>
 </blockquote>
-<pre><code>func getSequence() func() int {
-    i := 0
-    return func() int {
-        i += 1
-        return i
+<pre><code class="lang-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">getSequence</span><span class="hljs-params">()</span></span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+    i := <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-function"><span class="hljs-keyword">func</span><span class="hljs-params">()</span></span> <span class="hljs-type">int</span> {
+        i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> i
     }
 }
 </code></pre>
 <h3 id="8结构体">8、结构体</h3>
-<pre><code>type Books struct {
-   title string
-   author string
-   subject string
-   book_id int
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> Books <span class="hljs-keyword">struct</span> {
+   title <span class="hljs-type">string</span>
+   author <span class="hljs-type">string</span>
+   subject <span class="hljs-type">string</span>
+   book_id <span class="hljs-type">int</span>
 }
 
-func main(){
-    var Book1 Books
-    Book1.title = "test"
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+    <span class="hljs-keyword">var</span> Book1 Books
+    Book1.title = <span class="hljs-string">"test"</span>
     
-    var struct_pointer *Books
+    <span class="hljs-keyword">var</span> struct_pointer *Books
     struct_pointer = &amp;Book1
-    struct_pointer.title
+    fmt.Println(struct_pointer.title)
 }
 </code></pre>
 <h3 id="9切片-slice">9、切片 Slice</h3>
-<pre><code>var slice1 []type = make([]type, length, capacity)
-slice1 := make([]type, len)
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> slice1 []<span class="hljs-keyword">type</span> = <span class="hljs-built_in">make</span>([]<span class="hljs-keyword">type</span>, length, capacity)
+slice1 := <span class="hljs-built_in">make</span>([]<span class="hljs-keyword">type</span>, <span class="hljs-built_in">len</span>)
 
-var numbers = make([]int,3,5)
-if(numbers == nil){
-    fmt.Printf("切片是空的")
+<span class="hljs-keyword">var</span> numbers = <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>,<span class="hljs-number">3</span>,<span class="hljs-number">5</span>)
+<span class="hljs-keyword">if</span>(numbers == <span class="hljs-literal">nil</span>){
+    fmt.Printf(<span class="hljs-string">"切片是空的"</span>)
 }
-fmt.Printf("len=%d cap=%d slice=%v\n",len(numbers),cap(numbers),numbers)
-// len()获取长度，cap()切片最长可以达多少
+fmt.Printf(<span class="hljs-string">"len=%d cap=%d slice=%v\n"</span>,<span class="hljs-built_in">len</span>(numbers),<span class="hljs-built_in">cap</span>(numbers),numbers)
+<span class="hljs-comment">// len()获取长度，cap()切片最长可以达多少</span>
 </code></pre>
-<pre><code>numbers := []int{0,1,2,3,4,5,6,7,8}  
+<pre><code class="lang-go">numbers := []<span class="hljs-type">int</span>{<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">4</span>,<span class="hljs-number">5</span>,<span class="hljs-number">6</span>,<span class="hljs-number">7</span>,<span class="hljs-number">8</span>}  
 printSlice(numbers)
-fmt.Println("numbers[1:4] ==", numbers[1:4])
+fmt.Println(<span class="hljs-string">"numbers[1:4] =="</span>, numbers[<span class="hljs-number">1</span>:<span class="hljs-number">4</span>])
 
-// 末尾插入0
-numbers = append(numbers, 0)
+<span class="hljs-comment">// 末尾插入0</span>
+numbers = <span class="hljs-built_in">append</span>(numbers, <span class="hljs-number">0</span>)
 
-// 保存到一个临时的切片
-tmp := append([]int{}, slice[2:]...)
+<span class="hljs-comment">// 保存到一个临时的切片</span>
+tmp := <span class="hljs-built_in">append</span>([]<span class="hljs-type">int</span>{}, slice[<span class="hljs-number">2</span>:]...)
 
-// 拷贝 numbers 的内容到 numbers1
-numbers1 := make([]int, len(numbers), (cap(numbers))*2)
-copy(numbers1, numbers)
+<span class="hljs-comment">// 拷贝 numbers 的内容到 numbers1</span>
+numbers1 := <span class="hljs-built_in">make</span>([]<span class="hljs-type">int</span>, <span class="hljs-built_in">len</span>(numbers), (<span class="hljs-built_in">cap</span>(numbers))*<span class="hljs-number">2</span>)
+<span class="hljs-built_in">copy</span>(numbers1, numbers)
 
-// 删除下标为index的元素
-slice = append(slice[:index], slice[index+1:]...)
+<span class="hljs-comment">// 删除下标为index的元素</span>
+slice = <span class="hljs-built_in">append</span>(slice[:index], slice[index+<span class="hljs-number">1</span>:]...)
 
-// 删除index1~index2之间的元素
-slice = append(slice[:index1], slice[index2:]...)
+<span class="hljs-comment">// 删除index1~index2之间的元素</span>
+slice = <span class="hljs-built_in">append</span>(slice[:index1], slice[index2:]...)
 </code></pre>
 <h3 id="10范围-range">10、范围 Range</h3>
-<pre><code>nums := []int{2, 3, 4}
-for k, v := range nums {
+<pre><code class="lang-go">nums := []<span class="hljs-type">int</span>{<span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>}
+<span class="hljs-keyword">for</span> k, v := <span class="hljs-keyword">range</span> nums {
     fmt.Println(k, v)
 }
 </code></pre>
 <h3 id="11集合-map">11、集合 Map</h3>
-<pre><code>var map_variable map[key_data_type]value_data_type
-或
-map_variable := make(map[key_data_type]value_data_type)
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> map_variable <span class="hljs-keyword">map</span>[key_data_type]value_data_type
+<span class="hljs-comment">// 或</span>
+map_variable := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">map</span>[key_data_type]value_data_type)
 
-countryCapitalMap := map[string]string{"France": "Paris", "Italy": "Rome"}
+countryCapitalMap := <span class="hljs-keyword">map</span>[<span class="hljs-type">string</span>]<span class="hljs-type">string</span>{<span class="hljs-string">"France"</span>: <span class="hljs-string">"Paris"</span>, <span class="hljs-string">"Italy"</span>: <span class="hljs-string">"Rome"</span>}
 
-countryCapitalMap [ "France" ] = "巴黎"
-countryCapitalMap [ "Italy" ] = "罗马"
+countryCapitalMap [ <span class="hljs-string">"France"</span> ] = <span class="hljs-string">"巴黎"</span>
+countryCapitalMap [ <span class="hljs-string">"Italy"</span> ] = <span class="hljs-string">"罗马"</span>
 
-delete(countryCapitalMap, "France")
+<span class="hljs-built_in">delete</span>(countryCapitalMap, <span class="hljs-string">"France"</span>)
 </code></pre>
 <h3 id="12类型转换">12、类型转换</h3>
-<pre><code>var sum int = 17
-var count int = 5
-var mean float32
-mean = float32(sum)/float32(count)
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> sum <span class="hljs-type">int</span> = <span class="hljs-number">17</span>
+<span class="hljs-keyword">var</span> count <span class="hljs-type">int</span> = <span class="hljs-number">5</span>
+<span class="hljs-keyword">var</span> mean <span class="hljs-type">float32</span>
+mean = <span class="hljs-type">float32</span>(sum)/<span class="hljs-type">float32</span>(count)
 
-var a int64 = 3
-var b int32
-b = int32(a)
+<span class="hljs-keyword">var</span> a <span class="hljs-type">int64</span> = <span class="hljs-number">3</span>
+<span class="hljs-keyword">var</span> b <span class="hljs-type">int32</span>
+b = <span class="hljs-type">int32</span>(a)
 </code></pre>
 <h3 id="13错误处理">13、错误处理</h3>
-<pre><code>type error interface {
-    Error() string
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> <span class="hljs-type">error</span> <span class="hljs-keyword">interface</span> {
+    Error() <span class="hljs-type">string</span>
 }
 </code></pre>
-<pre><code>type DivideError struct {
-    dividee int
-    divider int
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> DivideError <span class="hljs-keyword">struct</span> {
+    dividee <span class="hljs-type">int</span>
+    divider <span class="hljs-type">int</span>
 }
 
-func (de *DivideError) Error() string {
-    strFormat := `
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(de *DivideError)</span> <span class="hljs-title">Error</span><span class="hljs-params">()</span></span> <span class="hljs-type">string</span> {
+    strFormat := <span class="hljs-string">`
     Cannot proceed, the divider is zero.
     dividee: %d
     divider: 0
-`
-    return fmt.Sprintf(strFormat, de.dividee)
+`</span>
+    <span class="hljs-keyword">return</span> fmt.Sprintf(strFormat, de.dividee)
 }
 
-func Divide(varDividee int, varDivider int) (result int, errorMsg string) {
-    if varDivider == 0 {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Divide</span><span class="hljs-params">(varDividee <span class="hljs-type">int</span>, varDivider <span class="hljs-type">int</span>)</span></span> (result <span class="hljs-type">int</span>, errorMsg <span class="hljs-type">string</span>) {
+    <span class="hljs-keyword">if</span> varDivider == <span class="hljs-number">0</span> {
             dData := DivideError{
                     dividee: varDividee,
                     divider: varDivider,
             }
             errorMsg = dData.Error()
-            return
-    } else {
-            return varDividee / varDivider, ""
+            <span class="hljs-keyword">return</span>
+    } <span class="hljs-keyword">else</span> {
+            <span class="hljs-keyword">return</span> varDividee / varDivider, <span class="hljs-string">""</span>
     }
 
 }
 
-func main() {
-    // 正常情况
-    if result, errorMsg := Divide(100, 10); errorMsg == "" {
-            fmt.Println("100/10 = ", result)
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span> {
+    <span class="hljs-comment">// 正常情况</span>
+    <span class="hljs-keyword">if</span> result, errorMsg := Divide(<span class="hljs-number">100</span>, <span class="hljs-number">10</span>); errorMsg == <span class="hljs-string">""</span> {
+            fmt.Println(<span class="hljs-string">"100/10 = "</span>, result)
     }
-    // 当除数为零的时候会返回错误信息
-    if _, errorMsg := Divide(100, 0); errorMsg != "" {
-            fmt.Println("errorMsg is: ", errorMsg)
+    <span class="hljs-comment">// 当除数为零的时候会返回错误信息</span>
+    <span class="hljs-keyword">if</span> _, errorMsg := Divide(<span class="hljs-number">100</span>, <span class="hljs-number">0</span>); errorMsg != <span class="hljs-string">""</span> {
+            fmt.Println(<span class="hljs-string">"errorMsg is: "</span>, errorMsg)
     }
 
 }
@@ -4089,49 +4101,49 @@ func main() {
 <blockquote>
 <p>如果通道不带缓冲区，发送方会阻塞直到接收方从通道中接受到了值。如果通道带缓冲，发送方则会阻塞直到发送的值被拷贝到缓冲区内；如果缓冲区已满，则意味着需要等待直到某个接收方获取到一个值，接收方在有值可以接受之前一直阻塞。</p>
 </blockquote>
-<pre><code>ch &lt;- v   // 把 v 发送到通道 ch
-v := &lt;-ch // 从 ch 接受数据，并把值赋值给 v
+<pre><code class="lang-go">ch &lt;- v   <span class="hljs-comment">// 把 v 发送到通道 ch</span>
+v := &lt;-ch <span class="hljs-comment">// 从 ch 接受数据，并把值赋值给 v</span>
 
-ch := make(chan int, 100) // 通过 make 的第二个参数指定缓冲区大小
+ch := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">int</span>, <span class="hljs-number">100</span>) <span class="hljs-comment">// 通过 make 的第二个参数指定缓冲区大小</span>
 </code></pre>
 <blockquote>
-<p>如果通道接受不到数据后 ok 就为 false，这时通道就可以使用 close() 函数来关闭。</p>
+<p>v, ok := &lt;-ch 中 ok 为 false 表示通道已被发送方关闭且缓冲区已取空。关闭通道由发送方调用 close(ch) 完成，接收方不应关闭通道。</p>
 </blockquote>
-<pre><code>v, ok := &lt;-ch
+<pre><code class="lang-go">v, ok := &lt;-ch
 
-func fibonacci(n int, c chan int) {
-        x, y := 0, 1
-        for i := 0; i &lt; n; i++ {
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">fibonacci</span><span class="hljs-params">(n <span class="hljs-type">int</span>, c <span class="hljs-keyword">chan</span> <span class="hljs-type">int</span>)</span></span> {
+        x, y := <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> i := <span class="hljs-number">0</span>; i &lt; n; i++ {
                 c &lt;- x
                 x, y = y, x+y
         }
-        close(c)
+        <span class="hljs-built_in">close</span>(c)
 }
 </code></pre>
 <h2 id="实例">实例</h2>
-<pre><code>type MinStack struct {
-    stack []int
-    minStack []int
+<pre><code class="lang-go"><span class="hljs-keyword">type</span> MinStack <span class="hljs-keyword">struct</span> {
+    stack []<span class="hljs-type">int</span>
+    minStack []<span class="hljs-type">int</span>
 }
 
 
-func Constructor() MinStack {
-    return MinStack{
-        stack: []int{},
-        minStack: []int{math.MaxInt64},
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Constructor</span><span class="hljs-params">()</span></span> MinStack {
+    <span class="hljs-keyword">return</span> MinStack{
+        stack: []<span class="hljs-type">int</span>{},
+        minStack: []<span class="hljs-type">int</span>{math.MaxInt64},
     }
 }
 
 
-func (this *MinStack) Push(val int)  {
-    this.stack = append(this.stack, val)
-    this.minStack = append(this.minStack, Min(val, this.minStack[len(this.minStack) - 1]))
+<span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-params">(this *MinStack)</span> <span class="hljs-title">Push</span><span class="hljs-params">(val <span class="hljs-type">int</span>)</span></span>  {
+    this.stack = <span class="hljs-built_in">append</span>(this.stack, val)
+    this.minStack = <span class="hljs-built_in">append</span>(this.minStack, <span class="hljs-built_in">min</span>(val, this.minStack[<span class="hljs-built_in">len</span>(this.minStack)<span class="hljs-number">-1</span>])) <span class="hljs-comment">// min 为 Go 1.21+ 内置函数</span>
 }
 </code></pre>
-<pre><code>nums []int
+<pre><code class="lang-go"><span class="hljs-keyword">var</span> nums []<span class="hljs-type">int</span>
 sort.Ints(nums)
 
-math.inf
+math.Inf(<span class="hljs-number">1</span>) <span class="hljs-comment">// 正无穷；Go 没有 math.inf 常量</span>
 
 math.MaxInt64
 </code></pre>
@@ -4140,10 +4152,11 @@ math.MaxInt64
 <pre><code class="lang-bash">go install github.com/go-delve/delve/cmd/dlv@latest
 </code></pre>
 <h3 id="2编译程序">2、编译程序</h3>
-<pre><code>GODEBUG=1 make
+<p>关闭优化和内联、保留调试信息，便于断点调试（GODEBUG 是运行时环境变量，不是编译开关）：</p>
+<pre><code class="lang-bash">go build <span class="hljs-attr">-gcflags</span>=<span class="hljs-string">"all=-N -l"</span> <span class="hljs-attr">-o</span> bin/containerd ./cmd/containerd
 </code></pre>
 <h3 id="3通过dlv运行程序">3、通过dlv运行程序</h3>
-<pre><code>/opt/go/bin/dlv exec ./bin/containerd --headless --listen 127.0.0.1:2345 --api-version 2
+<pre><code class="lang-bash">/opt/go/bin/dlv <span class="hljs-built_in">exec</span> ./bin/containerd <span class="hljs-attr">--headless</span> <span class="hljs-attr">--listen</span> 127.0.0.1:2345 <span class="hljs-attr">--api-version</span> 2
 </code></pre>
 <h3 id="4配置vscode">4、配置vscode</h3>
 <p><code>.vscode/launch.json</code> 示例，使用本机调试端口。</p>
@@ -4184,7 +4197,7 @@ math.MaxInt64
 
             
                 
-                <a href="../bigdata/storm.html" class="navigation navigation-prev " aria-label="Previous page: Storm 拓扑与计数">
+                <a href="../bigdata/storm.html" class="navigation navigation-prev " aria-label="Previous page: Storm 拓扑与计数核对">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
@@ -4198,7 +4211,7 @@ math.MaxInt64
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go 语法、并发与调试","level":"1.23.1","depth":2,"next":{"title":"Java 基础、集合与垃圾回收","level":"1.23.2","depth":2,"path":"notes/other/java.md","ref":"notes/other/java.md","articles":[]},"previous":{"title":"Storm 拓扑与计数","level":"1.22.14","depth":2,"path":"notes/bigdata/storm.md","ref":"notes/bigdata/storm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Go 语法、并发与调试","level":"1.23.1","depth":2,"next":{"title":"Java 基础、集合与垃圾回收","level":"1.23.2","depth":2,"path":"notes/other/java.md","ref":"notes/other/java.md","articles":[]},"previous":{"title":"Storm 拓扑与计数核对","level":"1.22.14","depth":2,"path":"notes/bigdata/storm.md","ref":"notes/bigdata/storm.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/golang/go.md","mtime":"2026-12-29T05:58:30.447Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4221,8 +4234,8 @@ math.MaxInt64
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

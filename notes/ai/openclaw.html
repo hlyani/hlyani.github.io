@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,17 +3074,21 @@
                                 <h1 id="openclaw-安装与配置">OpenClaw 安装与配置</h1>
 <p>本文记录一次特定版本的安装。先确定运行在宿主机还是容器里，再在实际运行环境中执行 <code>node -v</code>。首次测试只连接测试工作区，确认配置目录可持久化，再启用外部消息渠道。</p>
 <h2 id="一安装">一、安装</h2>
-<p>nodejs &gt; 22</p>
-<pre><code>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+<p>Node.js ≥ 22（本次记录时的要求）。</p>
+<blockquote>
+<p>版本提示：当前官方文档要求 Node 24.16.0+（24.x）或 26.1.0+，Node 22/23/25 已不再支持；下文 <code>nvm install 25</code> 与 node:25 镜像为当时记录，新装请改用受支持版本。见 <a href="https://docs.openclaw.ai/install/node" target="_blank">Node.js 要求</a>。</p>
+</blockquote>
+<pre><code class="lang-bash">curl <span class="hljs-attr">-o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 nvm install 25
-nvm -v
+nvm <span class="hljs-attr">-v</span>
 </code></pre>
 <pre><code class="lang-bash">docker pull node:25.5.0-alpine3.23
 </code></pre>
 <pre><code class="lang-bash">npm install <span class="hljs-attr">-g</span> openclaw@latest
 </code></pre>
 <h2 id="二初始化">二、初始化</h2>
-<pre><code>moltbot onboard
+<p>项目曾名 Clawdbot / Moltbot，CLI 与 npm 包现已统一为 openclaw；<code>moltbot</code>、<code>clawdbot</code> 命令对应旧版本。</p>
+<pre><code class="lang-bash">openclaw onboard
 </code></pre>
 <p>配置</p>
 <p>~/.openclaw/openclaw.json</p>
@@ -3135,7 +3139,7 @@ nvm -v
       <span class="hljs-string">"models"</span>: {
         <span class="hljs-string">"local/Qwen3-30B-A3B"</span>: {}
       },
-      <span class="hljs-string">"workspace"</span>: <span class="hljs-string">"C:\\Users\\Admin\\openclaw"</span>,
+      <span class="hljs-string">"workspace"</span>: <span class="hljs-string">"C:\\Users\\&lt;用户名&gt;\\openclaw"</span>,
       <span class="hljs-string">"compaction"</span>: {
         <span class="hljs-string">"mode"</span>: <span class="hljs-string">"safeguard"</span>
       },
@@ -3165,15 +3169,16 @@ nvm -v
     },
     <span class="hljs-string">"remote"</span>: {
       <span class="hljs-string">"url"</span>: <span class="hljs-string">"ws://0.0.0.0:18789"</span>,
-      <span class="hljs-string">"token"</span>: <span class="hljs-string">"aaa"</span>
+      <span class="hljs-string">"token"</span>: <span class="hljs-string">"YOUR_GATEWAY_TOKEN"</span>
     }
   }
 }
 </code></pre>
+<p>配置中的 <code>0.0.0.0</code> 是监听地址写法；客户端连接 <code>gateway.remote.url</code> 时应使用实际主机 IP 或域名。</p>
 <h2 id="三启动">三、启动</h2>
-<pre><code>openclaw gateway --token aaa
+<pre><code class="lang-bash">openclaw gateway <span class="hljs-attr">--token</span> YOUR_GATEWAY_TOKEN
 </code></pre>
-<pre><code>http://localhost:18789/?token=aaa
+<pre><code class="lang-text">http://localhost:18789/?token=YOUR_GATEWAY_TOKEN
 </code></pre>
 <h2 id="四其他">四、其他</h2>
 <pre><code class="lang-bash"><span class="hljs-built_in">export</span> http_proxy=http://127.0.0.1:7890
@@ -3187,15 +3192,16 @@ npm config <span class="hljs-built_in">set</span> https-proxy http://127.0.0.1:7
 </code></pre>
 <pre><code class="lang-bash">npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com
 </code></pre>
-<pre><code class="lang-bash">npm uninstall <span class="hljs-attr">-g</span> moltbot
+<pre><code class="lang-bash"><span class="hljs-comment"># 历史包名迁移记录；新装直接使用 openclaw</span>
+npm uninstall <span class="hljs-attr">-g</span> moltbot
 npm install <span class="hljs-attr">-g</span> moltbot@latest
 npm list <span class="hljs-attr">-g</span> <span class="hljs-attr">--depth</span>=0
 </code></pre>
-<pre><code>openclaw config set models.providers.local.apiKey "aa"
+<pre><code class="lang-bash">openclaw config <span class="hljs-built_in">set</span> models.providers.local.apiKey <span class="hljs-string">"YOUR_API_KEY"</span>
 </code></pre>
-<pre><code>openclaw reset --scope full --yes
+<pre><code class="lang-bash">openclaw reset <span class="hljs-attr">--scope</span> full <span class="hljs-attr">--yes</span>
 </code></pre>
-<pre><code>ssh -R 9999:localhost:8888 user@你的本机IP
+<pre><code class="lang-bash">ssh <span class="hljs-attr">-R</span> 9999:localhost:8888 user@你的本机IP
 </code></pre>
 <pre><code class="lang-dockerfile"><span class="hljs-keyword">FROM</span> node:<span class="hljs-number">25.5</span>.<span class="hljs-number">0</span>-alpine3.<span class="hljs-number">23</span>
 
@@ -3205,17 +3211,18 @@ npm list <span class="hljs-attr">-g</span> <span class="hljs-attr">--depth</span
 <span class="hljs-keyword">ENV</span> HTTP_PROXY=$http_proxy
 <span class="hljs-keyword">ENV</span> HTTPS_PROXY=$http_proxy
 
-<span class="hljs-keyword">RUN</span><span class="language-bash"> apk update &amp;&amp; apk add git &amp;&amp; npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com &amp;&amp; npm i <span class="hljs-attr">-g</span> clawdbot</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> apk update &amp;&amp; apk add git &amp;&amp; npm config <span class="hljs-built_in">set</span> registry https://registry.npmmirror.com &amp;&amp; npm i <span class="hljs-attr">-g</span> openclaw</span>
 </code></pre>
-<pre><code>docker run -it --rm \
--e HTTP_PROXY=http://127.0.0.1:7890 \
--e HTTPS_PROXY=http://127.0.0.1:7890 \
--e NODE_OPTIONS="--use-env-proxy" \
--v /hl/openclaw/openclaw_conf:/root/.openclaw \
--p 18789:18789 \
+<pre><code class="lang-bash">docker run <span class="hljs-attr">-it</span> <span class="hljs-attr">--rm</span> \
+<span class="hljs-attr">-e</span> HTTP_PROXY=http://127.0.0.1:7890 \
+<span class="hljs-attr">-e</span> HTTPS_PROXY=http://127.0.0.1:7890 \
+<span class="hljs-attr">-e</span> NODE_OPTIONS=<span class="hljs-string">"--use-env-proxy"</span> \
+<span class="hljs-attr">-v</span> /path/to/openclaw_conf:/root/.openclaw \
+<span class="hljs-attr">-p</span> 18789:18789 \
 openclaw_base:1.0.0 sh
 </code></pre>
-<pre><code>帮我安装插件，指令是：openclaw plugins install @m1heng-clawd/feishu
+<p>安装飞书插件示例（可直接发给助手执行）：</p>
+<pre><code class="lang-bash">openclaw plugins install @m1heng-clawd/feishu
 </code></pre>
 
                                 
@@ -3243,7 +3250,7 @@ openclaw_base:1.0.0 sh
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenClaw 安装与配置","level":"1.8.3","depth":2,"next":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"path":"notes/ai/mcp_functioncall.md","ref":"notes/ai/mcp_functioncall.md","articles":[]},"previous":{"title":"AI 助手工作规范模板","level":"1.8.2","depth":2,"path":"notes/ai/assistant_templates.md","ref":"notes/ai/assistant_templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/openclaw.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenClaw 安装与配置","level":"1.8.3","depth":2,"next":{"title":"MCP 与函数调用","level":"1.8.4","depth":2,"path":"notes/ai/mcp_functioncall.md","ref":"notes/ai/mcp_functioncall.md","articles":[]},"previous":{"title":"AI 助手工作规范模板","level":"1.8.2","depth":2,"path":"notes/ai/assistant_templates.md","ref":"notes/ai/assistant_templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/ai/openclaw.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3266,8 +3273,8 @@ openclaw_base:1.0.0 sh
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

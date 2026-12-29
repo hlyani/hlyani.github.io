@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3083,14 +3083,13 @@ helm pull volcano-sh/volcano
 helm install volcano volcano-sh/volcano <span class="hljs-attr">-n</span> volcano-system <span class="hljs-attr">--create-namespace</span>
 </code></pre>
 <h3 id="2镜像">2、镜像</h3>
-<pre><code>volcanosh/vc-controller-manager:v1.9.0
+<pre><code class="lang-text">volcanosh/vc-controller-manager:v1.9.0
 volcanosh/vc-webhook-manager:v1.9.0
 volcanosh/vc-scheduler:v1.9.0
 </code></pre>
 <h2 id="二binpack">二、binpack</h2>
 <blockquote>
-<p>priority，优先调度，逻辑是打分机制，默认打分机制是0-100，根据资源情况使用情况，使用越高，分数越低。</p>
-<p>binpack 刚好相反，资源使用越低，分数越低。这种调度算法能够尽可能减小节点内的碎片，在空闲的机器上为申请了更大资源请求的Pod预留足够的资源空间，使集群下空闲资源得到最大化的利用。LeastRequestedPriority</p>
+<p>priority 按任务优先级排序调度。节点打分方面，leastrequested（LeastRequestedPriority）资源使用越低分数越高；binpack（MostRequestedPriority）刚好相反，资源使用越高分数越高，尽可能填满已用节点、减小碎片，为申请更大资源请求的 Pod 预留整块空闲节点，使集群空闲资源得到最大化利用。</p>
 </blockquote>
 <h3 id="1queue">1、queue</h3>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">scheduling.volcano.sh/v1beta1</span>
@@ -3153,99 +3152,76 @@ volcanosh/vc-scheduler:v1.9.0
             <span class="hljs-attr">requests:</span>
               <span class="hljs-attr">cpu:</span> <span class="hljs-string">100m</span>
 </code></pre>
-<pre><code>cat volcano-scheduler-binpack.conf 
-actions: "enqueue, allocate, backfill"
-tiers:
-- plugins:
-  - name: binpack
-  - name: gang
-    enablePreemptable: false
-  - name: conformance
-- plugins:
-  - name: overcommit
-    enablePreemptable: false
-  - name: predicates
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> volcano-scheduler-binpack.conf 
 </code></pre>
-<pre><code>cat volcano-scheduler-default.conf 
-actions: "enqueue, allocate, backfill"
-tiers:
-- plugins:
-  - name: priority
-  - name: gang
-    enablePreemptable: false
-  - name: conformance
-- plugins:
-  - name: overcommit
-  - name: drf
-    enablePreemptable: false
-  - name: predicates
-  - name: proportion
-  - name: nodeorder
-  - name: binpack
+<pre><code class="lang-yaml"><span class="hljs-attr">actions:</span> <span class="hljs-string">"enqueue, allocate, backfill"</span>
+<span class="hljs-attr">tiers:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">binpack</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">conformance</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">overcommit</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">predicates</span>
 </code></pre>
-<pre><code>actions: "enqueue, allocate, backfill"
-tiers:
-- plugins:
-  - name: gang                          # gang插件没有参数，开启即可。 podgroup的minMember依赖于gang插件
-  - name: predicates
-    arguments:
-      predicate.ProportionalEnable: true
-      predicate.resources: nvidia.com/gpu
-      predicate.resources.nvidia.com/gpu.cpu: 8
-      predicate.resources.nvidia.com/gpu.memory: 8
-  - name: nodeorder
-    arguments:
-      leastrequested.weight: 1
-      mostrequested.weight: 0
-      nodeaffinity.weight: 1
-      podaffinity.weight: 1
-      balancedresource.weight: 1
-      tainttoleration.weight: 1
-      imagelocality.weight: 2
-  - plugins:
-    - name: binpack
-      arguments:
-        binpack.weight: 10              # binpack插件的权重（allocate action有许多计算插件，可以把某个插件权重调大，作为主要计算标准）
-        binpack.cpu: 2                  # binpack计算时，cpu所占权重较高
-        binpack.memory: 1               # binpack计算时，mem所占权重较低
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> volcano-scheduler-default.conf 
 </code></pre>
-<h3 id="volcano-scheduler">volcano scheduler</h3>
-<pre><code>colocation_enable: ''
-default_scheduler_conf:
-  actions: 'allocate, backfill, preempt'
-  tiers:
-    - plugins:
-        - name: 'priority'
-        - name: 'gang'
-        - name: 'conformance'
-        - name: 'lifecycle'
-          arguments:
-            lifecycle.MaxGrade: 10
-            lifecycle.MaxScore: 200.0
-            lifecycle.SaturatedTresh: 1.0
-            lifecycle.WindowSize: 10
-    - plugins:
-        - name: 'drf'
-        - name: 'predicates'
-        - name: 'nodeorder'
-    - plugins:
-        - name: 'cce-gpu-topology-predicate'
-        - name: 'cce-gpu-topology-priority'
-        - name: 'cce-gpu'
-    - plugins:
-        - name: 'nodelocalvolume'
-        - name: 'nodeemptydirvolume'
-        - name: 'nodeCSIscheduling'
-        - name: 'networkresource'
-tolerations:
-  - effect: NoExecute
-    key: node.kubernetes.io/not-ready
-    operator: Exists
-    tolerationSeconds: 60
-  - effect: NoExecute
-    key: node.kubernetes.io/unreachable
-    operator: Exists
-    tolerationSeconds: 60
+<pre><code class="lang-yaml"><span class="hljs-attr">actions:</span> <span class="hljs-string">"enqueue, allocate, backfill"</span>
+<span class="hljs-attr">tiers:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">priority</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">conformance</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">overcommit</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">drf</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">predicates</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">proportion</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nodeorder</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">binpack</span>
+</code></pre>
+<p>gang/predicates/nodeorder/binpack 的组合配置示例见<a href="#5%E6%8F%92%E4%BB%B6">三.5 插件</a>。</p>
+<h3 id="2volcano-scheduler">2、volcano scheduler</h3>
+<pre><code class="lang-yaml"><span class="hljs-attr">colocation_enable:</span> <span class="hljs-string">''</span>
+<span class="hljs-attr">default_scheduler_conf:</span>
+  <span class="hljs-attr">actions:</span> <span class="hljs-string">'allocate, backfill, preempt'</span>
+  <span class="hljs-attr">tiers:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'priority'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'gang'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'conformance'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'lifecycle'</span>
+          <span class="hljs-attr">arguments:</span>
+            <span class="hljs-attr">lifecycle.MaxGrade:</span> <span class="hljs-number">10</span>
+            <span class="hljs-attr">lifecycle.MaxScore:</span> <span class="hljs-number">200.0</span>
+            <span class="hljs-attr">lifecycle.SaturatedTresh:</span> <span class="hljs-number">1.0</span>
+            <span class="hljs-attr">lifecycle.WindowSize:</span> <span class="hljs-number">10</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'drf'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'predicates'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodeorder'</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'cce-gpu-topology-predicate'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'cce-gpu-topology-priority'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'cce-gpu'</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodelocalvolume'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodeemptydirvolume'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodeCSIscheduling'</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'networkresource'</span>
+<span class="hljs-attr">tolerations:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">effect:</span> <span class="hljs-string">NoExecute</span>
+    <span class="hljs-attr">key:</span> <span class="hljs-string">node.kubernetes.io/not-ready</span>
+    <span class="hljs-attr">operator:</span> <span class="hljs-string">Exists</span>
+    <span class="hljs-attr">tolerationSeconds:</span> <span class="hljs-number">60</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">effect:</span> <span class="hljs-string">NoExecute</span>
+    <span class="hljs-attr">key:</span> <span class="hljs-string">node.kubernetes.io/unreachable</span>
+    <span class="hljs-attr">operator:</span> <span class="hljs-string">Exists</span>
+    <span class="hljs-attr">tolerationSeconds:</span> <span class="hljs-number">60</span>
 </code></pre>
 <h4 id="actions">actions</h4>
 <p>The following options are supported:</p>
@@ -3257,81 +3233,81 @@ tolerations:
 </ul>
 <h4 id="plugins">plugins</h4>
 <h5 id="1binpack">1.binpack</h5>
-<pre><code>- plugins:
-  - name: binpack
-    arguments:
-      binpack.weight: 10
-      binpack.cpu: 1
-      binpack.memory: 1
-      binpack.resources: nvidia.com/gpu, example.com/foo
-      binpack.resources.nvidia.com/gpu: 2
-      binpack.resources.example.com/foo: 3
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">binpack</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">binpack.weight:</span> <span class="hljs-number">10</span>
+      <span class="hljs-attr">binpack.cpu:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">binpack.memory:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">binpack.resources:</span> <span class="hljs-string">nvidia.com/gpu,</span> <span class="hljs-string">example.com/foo</span>
+      <span class="hljs-attr">binpack.resources.nvidia.com/gpu:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">binpack.resources.example.com/foo:</span> <span class="hljs-number">3</span>
 </code></pre>
 <h5 id="2conformance">2.conformance</h5>
-<pre><code>- plugins:
-  - name: 'priority'
-  - name: 'gang'
-    enablePreemptable: false
-  - name: 'conformance'
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'priority'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'gang'</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'conformance'</span>
 </code></pre>
 <h5 id="3lifecycle">3.lifecycle</h5>
-<pre><code>- plugins:
-  - name: priority
-  - name: gang
-    enablePreemptable: false
-  - name: conformance
-  - name: lifecycle
-    arguments:
-      lifecycle.MaxGrade: 10
-      lifecycle.MaxScore: 200.0
-      lifecycle.SaturatedTresh: 1.0
-      lifecycle.WindowSize: 10
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">priority</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">conformance</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">lifecycle</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">lifecycle.MaxGrade:</span> <span class="hljs-number">10</span>
+      <span class="hljs-attr">lifecycle.MaxScore:</span> <span class="hljs-number">200.0</span>
+      <span class="hljs-attr">lifecycle.SaturatedTresh:</span> <span class="hljs-number">1.0</span>
+      <span class="hljs-attr">lifecycle.WindowSize:</span> <span class="hljs-number">10</span>
 </code></pre>
 <h5 id="4gang">4.Gang</h5>
-<pre><code>- plugins:
-  - name: priority
-  - name: gang
-    enablePreemptable: false
-    enableJobStarving: false
-  - name: conformance
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">priority</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+    <span class="hljs-attr">enableJobStarving:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">conformance</span>
 </code></pre>
 <h5 id="5priority">5.priority</h5>
-<pre><code>- plugins:
-  - name: priority
-  - name: gang
-    enablePreemptable: false
-  - name: conformance
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">priority</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>
+    <span class="hljs-attr">enablePreemptable:</span> <span class="hljs-literal">false</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">conformance</span>
 </code></pre>
 <h5 id="6overcommit">6.overcommit</h5>
-<pre><code>- plugins:
-  - name: overcommit
-    arguments:
-      overcommit-factor: 2.0
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">overcommit</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">overcommit-factor:</span> <span class="hljs-number">2.0</span>
 </code></pre>
 <h5 id="7drf">7.drf</h5>
-<pre><code>- plugins:
-  - name: 'drf'
-  - name: 'predicates'
-  - name: 'nodeorder'
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'drf'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'predicates'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodeorder'</span>
 </code></pre>
 <h5 id="8predicates">8.predicates</h5>
-<pre><code>- plugins:
-  - name: 'drf'
-  - name: 'predicates'
-  - name: 'nodeorder'
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'drf'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'predicates'</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">'nodeorder'</span>
 </code></pre>
 <h5 id="9nodeorder">9.nodeorder</h5>
-<pre><code>- plugins:
-  - name: nodeorder
-    arguments:
-      leastrequested.weight: 1
-      mostrequested.weight: 0
-      nodeaffinity.weight: 2
-      podaffinity.weight: 2
-      balancedresource.weight: 1
-      tainttoleration.weight: 3
-      imagelocality.weight: 1
-      podtopologyspread.weight: 2
+<pre><code class="lang-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nodeorder</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">leastrequested.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">mostrequested.weight:</span> <span class="hljs-number">0</span>
+      <span class="hljs-attr">nodeaffinity.weight:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">podaffinity.weight:</span> <span class="hljs-number">2</span>
+      <span class="hljs-attr">balancedresource.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">tainttoleration.weight:</span> <span class="hljs-number">3</span>
+      <span class="hljs-attr">imagelocality.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">podtopologyspread.weight:</span> <span class="hljs-number">2</span>
 </code></pre>
 <h2 id="三架构">三、架构</h2>
 <p>Volcano 核心组件主要包含三个：Admission、ControllerManager、Scheduler</p>
@@ -3348,11 +3324,11 @@ tolerations:
   <span class="hljs-attr">name:</span> <span class="hljs-string">test</span>
   <span class="hljs-attr">namespace:</span> <span class="hljs-string">default</span>
 <span class="hljs-attr">spec:</span>
-  <span class="hljs-attr">minMember:</span> <span class="hljs-number">1</span>               <span class="hljs-comment"># 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足miniMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。</span>
+  <span class="hljs-attr">minMember:</span> <span class="hljs-number">1</span>               <span class="hljs-comment"># 被gang插件使用，表示该podgroup下最少需要运行的pod数量。如果集群资源不满足minMember数量的pod运行，调度器将不会调度任何一个该podgroup内的pod。</span>
   <span class="hljs-attr">minResources:</span>              <span class="hljs-comment"># minResources表示运行该podgroup所需要的最少资源。当集群可分配资源不满足minResources时，调度器将不会调度任何一个该podgroup内的pod。</span>
     <span class="hljs-attr">cpu:</span> <span class="hljs-string">"3"</span>
     <span class="hljs-attr">memory:</span> <span class="hljs-string">"2048Mi"</span>
-  <span class="hljs-attr">priorityClassName:</span> <span class="hljs-string">high-prority</span>
+  <span class="hljs-attr">priorityClassName:</span> <span class="hljs-string">high-priority</span>
   <span class="hljs-attr">queue:</span> <span class="hljs-string">default</span>             <span class="hljs-comment"># queue表示该podgroup所属的queue。queue必须提前已创建且状态为open。</span>
 </code></pre>
 <h3 id="2queue">2.Queue</h3>
@@ -3394,31 +3370,31 @@ tolerations:
 <p>Queue 是一个 PodGroup 队列，PodGroup 是一组强关联的 Pod 集合。</p>
 <p>vcjob 对应的下一级资源是 PodGroup。</p>
 <h3 id="5插件">5.插件</h3>
-<pre><code>actions: "enqueue, allocate, backfill"
-tiers:
-- plugins:
-  - name: gang                          ## gang插件没有参数，开启即可。 podgroup的minMember依赖于gang插件
-  - name: predicates
-    arguments:
-      predicate.ProportionalEnable: true
-      predicate.resources: nvidia.com/gpu
-      predicate.resources.nvidia.com/gpu.cpu: 8
-      predicate.resources.nvidia.com/gpu.memory: 8
-  - name: nodeorder
-    arguments:
-      leastrequested.weight: 1
-      mostrequested.weight: 0
-      nodeaffinity.weight: 1
-      podaffinity.weight: 1
-      balancedresource.weight: 1
-      tainttoleration.weight: 1
-      imagelocality.weight: 2
-  - plugins:
-    - name: binpack
-      arguments:
-        binpack.weight: 10              ## binpack插件的权重（allocate action有许多计算插件，可以把某个插件权重调大，作为主要计算标准）
-        binpack.cpu: 2                  ## binpack计算时，cpu所占权重较高
-        binpack.memory: 1               ## binpack计算时，mem所占权重较低
+<pre><code class="lang-yaml"><span class="hljs-attr">actions:</span> <span class="hljs-string">"enqueue, allocate, backfill"</span>
+<span class="hljs-attr">tiers:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">gang</span>                          <span class="hljs-comment">## gang插件没有参数，开启即可。 podgroup的minMember依赖于gang插件</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">predicates</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">predicate.ProportionalEnable:</span> <span class="hljs-literal">true</span>
+      <span class="hljs-attr">predicate.resources:</span> <span class="hljs-string">nvidia.com/gpu</span>
+      <span class="hljs-attr">predicate.resources.nvidia.com/gpu.cpu:</span> <span class="hljs-number">8</span>
+      <span class="hljs-attr">predicate.resources.nvidia.com/gpu.memory:</span> <span class="hljs-number">8</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">nodeorder</span>
+    <span class="hljs-attr">arguments:</span>
+      <span class="hljs-attr">leastrequested.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">mostrequested.weight:</span> <span class="hljs-number">0</span>
+      <span class="hljs-attr">nodeaffinity.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">podaffinity.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">balancedresource.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">tainttoleration.weight:</span> <span class="hljs-number">1</span>
+      <span class="hljs-attr">imagelocality.weight:</span> <span class="hljs-number">2</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">plugins:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">binpack</span>
+      <span class="hljs-attr">arguments:</span>
+        <span class="hljs-attr">binpack.weight:</span> <span class="hljs-number">10</span>              <span class="hljs-comment">## binpack插件的权重（allocate action有许多计算插件，可以把某个插件权重调大，作为主要计算标准）</span>
+        <span class="hljs-attr">binpack.cpu:</span> <span class="hljs-number">2</span>                  <span class="hljs-comment">## binpack计算时，cpu所占权重较高</span>
+        <span class="hljs-attr">binpack.memory:</span> <span class="hljs-number">1</span>               <span class="hljs-comment">## binpack计算时，mem所占权重较低</span>
 </code></pre>
 
                                 
@@ -3446,7 +3422,7 @@ tiers:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Volcano 任务调度与队列","level":"1.14.2","depth":2,"next":{"title":"HPA 与 KEDA 自动扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"previous":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/volcano.md","mtime":"2026-12-29T01:39:13.465Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Volcano 任务调度与队列","level":"1.14.2","depth":2,"next":{"title":"HPA 与 KEDA 自动扩缩容","level":"1.14.3","depth":2,"path":"notes/docker/k8s_hpa.md","ref":"notes/docker/k8s_hpa.md","articles":[]},"previous":{"title":"kube-scheduler 调度器配置","level":"1.14.1","depth":2,"path":"notes/docker/kube-scheduler.md","ref":"notes/docker/kube-scheduler.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/volcano.md","mtime":"2026-12-29T05:58:30.446Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3469,8 +3445,8 @@ tiers:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

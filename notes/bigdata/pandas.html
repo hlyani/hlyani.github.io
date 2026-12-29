@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3086,7 +3086,10 @@ apt install python-tk
 <blockquote>
 <p>Series方法与DataFrame差不多，这里只介绍后者如何使用，前者相似。</p>
 </blockquote>
-<pre><code>df = pd.DataFrame(np.arange(12).reshape(3,4),columns=['A', 'B', 'C', 'D'])
+<blockquote>
+<p>版本注意：本文示例多来自 pandas 0.x / Python 2 时代。<code>ix</code>、<code>DataFrame.sort</code>、<code>read_csv(prefix=...)</code> 在 pandas 1.0+ 已移除，分别改用 <code>loc/iloc</code>、<code>sort_values</code>、<code>names</code>；<code>fillna(method='ffill')</code> 在 pandas 2.x 推荐改写为 <code>df.ffill()</code>。</p>
+</blockquote>
+<pre><code class="lang-text">df = pd.DataFrame(np.arange(12).reshape(3,4),columns=['A', 'B', 'C', 'D'])
 
 In [4]: df
 Out[4]:
@@ -3097,7 +3100,7 @@ Out[4]:
 axis=1（按列方向操作）、inplace=True（修改完数据，在原数据上保存）
 </code></pre>
 <h3 id="1按标签来删除列">1、按标签来删除列</h3>
-<pre><code>df.drop(['B','C'],axis=1,inplace=True)
+<pre><code class="lang-text">df.drop(['B','C'],axis=1,inplace=True)
 
    A   D
 0  0   3
@@ -3105,7 +3108,7 @@ axis=1（按列方向操作）、inplace=True（修改完数据，在原数据�
 2  8  11
 </code></pre>
 <h3 id="2按序号来删除列">2、按序号来删除列</h3>
-<pre><code>x = [1,2]    #删除多列需给定列表，否则参数过多
+<pre><code class="lang-text">x = [1,2]    #删除多列需给定列表，否则参数过多
 
 df.drop(df.columns[x],axis=1,inplace=True)
 
@@ -3115,7 +3118,7 @@ df.drop(df.columns[x],axis=1,inplace=True)
 2  8  11
 </code></pre>
 <h3 id="3按序号来删除行">3、按序号来删除行</h3>
-<pre><code>df.drop([0,1],inplace=True)        #默认axis=0
+<pre><code class="lang-text">df.drop([0,1],inplace=True)        #默认axis=0
 
    A  B   C   D
 2  8  9  10  11
@@ -3136,252 +3139,255 @@ df = pd.<span class="hljs-title function_ invoke__">DataFrame</span>({<span clas
 <blockquote>
 <p>查看维度</p>
 </blockquote>
-<pre><code>df.shape
+<pre><code class="lang-python">df.<span class="hljs-property">shape</span>
 </code></pre>
 <blockquote>
 <p>数据表基本信息（维度、列名称、数据格式、所占空间等）</p>
 </blockquote>
-<pre><code>df.info()
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">info</span>()
 </code></pre>
 <blockquote>
 <p>每一列数据的格式</p>
 </blockquote>
-<pre><code>df.dtypes
+<pre><code class="lang-python">df.<span class="hljs-property">dtypes</span>
 </code></pre>
 <blockquote>
 <p>某一列格式</p>
 </blockquote>
-<pre><code>df['id'].dtype
+<pre><code class="lang-python">df[<span class="hljs-string">'id'</span>].<span class="hljs-property">dtype</span>
 </code></pre>
 <blockquote>
 <p>空值</p>
 </blockquote>
-<pre><code>df.isnull()
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">isnull</span>()
 </code></pre>
 <blockquote>
 <p>查看某一列的唯一值</p>
 </blockquote>
-<pre><code>df['id'].unique()
+<pre><code class="lang-python">df[<span class="hljs-string">'id'</span>].<span class="hljs-title function_ invoke__">unique</span>()
 </code></pre>
 <blockquote>
 <p>查看数据表的值</p>
 </blockquote>
-<pre><code>df.values 
+<pre><code class="lang-python">df.<span class="hljs-property">values</span> 
 </code></pre>
 <blockquote>
 <p>查看列名称</p>
 </blockquote>
-<pre><code>df.columns
+<pre><code class="lang-python">df.<span class="hljs-property">columns</span>
 </code></pre>
 <blockquote>
-<p>查看前10行数据、后10行数据</p>
+<p>查看前5行数据、后5行数据</p>
 </blockquote>
-<pre><code>df.head() #默认前10行数据
-df.tail()    #默认后10 行数据
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">head</span>() <span class="hljs-comment">#默认前5行数据</span>
+df.<span class="hljs-title function_ invoke__">tail</span>()    <span class="hljs-comment">#默认后5行数据</span>
 </code></pre>
 <h3 id="5数据表清洗">5、数据表清洗</h3>
 <blockquote>
 <p>用数字0填充空值</p>
 </blockquote>
-<pre><code>df.fillna(value=0)
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">fillna</span>(value=<span class="hljs-number">0</span>)
 </code></pre>
 <blockquote>
-<p>使用列prince的均值对NA进行填充</p>
+<p>使用列price的均值对NA进行填充</p>
 </blockquote>
-<pre><code>df['prince'].fillna(df['prince'].mean())
+<pre><code class="lang-python">df[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">fillna</span>(df[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">mean</span>())
 </code></pre>
 <blockquote>
-<p>清楚city字段的字符空格</p>
+<p>清除city字段的字符空格</p>
 </blockquote>
-<pre><code>df['city']=df['city'].map(str.strip)
+<pre><code class="lang-python">df[<span class="hljs-string">'city'</span>]=df[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">map</span>(<span class="hljs-built_in">str</span>.<span class="hljs-property">strip</span>)
 </code></pre>
 <blockquote>
 <p>大小写转换</p>
 </blockquote>
-<pre><code>df['city']=df['city'].str.lower()
+<pre><code class="lang-python">df[<span class="hljs-string">'city'</span>]=df[<span class="hljs-string">'city'</span>].<span class="hljs-property">str</span>.<span class="hljs-title function_ invoke__">lower</span>()
 </code></pre>
 <blockquote>
 <p>更改数据格式</p>
 </blockquote>
-<pre><code>df['price'].astype('int')    
+<pre><code class="lang-python">df[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">astype</span>(<span class="hljs-string">'int'</span>)    
 </code></pre>
 <blockquote>
 <p>更改列名称</p>
 </blockquote>
-<pre><code>df.rename(columns={'category': 'category-size'}) 
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">rename</span>(columns={<span class="hljs-string">'category'</span>: <span class="hljs-string">'category-size'</span>}) 
 </code></pre>
 <blockquote>
 <p>删除后出现的重复值</p>
 </blockquote>
-<pre><code>df['city'].drop_duplicates()
+<pre><code class="lang-python">df[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">drop_duplicates</span>()
 </code></pre>
 <blockquote>
 <p>删除先出现的重复值</p>
 </blockquote>
-<pre><code>df['city'].drop_duplicates(keep='last')
+<pre><code class="lang-python">df[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">drop_duplicates</span>(keep=<span class="hljs-string">'last'</span>)
 </code></pre>
 <blockquote>
 <p>数据替换</p>
 </blockquote>
-<pre><code>df['city'].replace('sh', 'shanghai')
+<pre><code class="lang-python">df[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">replace</span>(<span class="hljs-string">'sh'</span>, <span class="hljs-string">'shanghai'</span>)
 </code></pre>
 <blockquote>
 <p>返回的是个true或false的Series对象（掩码对象），进而筛选出我们需要的特定数据。</p>
 </blockquote>
-<pre><code>df[df.isnull()]  
+<pre><code class="lang-python">df[df.<span class="hljs-title function_ invoke__">isnull</span>()]  
 
-df[df.notnull()]
+df[df.<span class="hljs-title function_ invoke__">notnull</span>()]
 </code></pre>
 <blockquote>
 <p>将所有含有nan项的row删除</p>
 </blockquote>
-<pre><code>df.dropna()
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">dropna</span>()
 </code></pre>
 <blockquote>
-<p>将在列的方向上三个为NaN的项删除</p>
+<p>按列方向筛选：只保留至少有 3 个非 NaN 值的列</p>
 </blockquote>
-<pre><code>df.dropna(axis=1,thresh=3)
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">dropna</span>(axis=<span class="hljs-number">1</span>,thresh=<span class="hljs-number">3</span>)
 </code></pre>
 <blockquote>
 <p>将全部项都是nan的row删除</p>
 </blockquote>
-<pre><code>df.dropna(how='ALL')
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">dropna</span>(how=<span class="hljs-string">'all'</span>)
 </code></pre>
 <blockquote>
-<p>此处：print data.dropna() 和 print data[data.notnull()] 结果一样</p>
+<p>注意：dropna() 会删除含 NaN 的行；data[data.notnull()] 只是把 NaN 位置掩码为 NaN，并不删行，两者结果不同。</p>
 </blockquote>
 <blockquote>
 <p>填充无效值</p>
 </blockquote>
-<pre><code>df.fillna(0)
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">fillna</span>(<span class="hljs-number">0</span>)
 </code></pre>
 <blockquote>
-<p>对第一列nan值赋0，第二列赋值0.5</p>
+<p>按列名填充：名为 1 的列填 0，名为 2 的列填 0.5（键是列标签，不是位置）</p>
 </blockquote>
-<pre><code>df.fillna({1:0, 2:0.5})
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">fillna</span>({<span class="hljs-number">1</span>:<span class="hljs-number">0</span>, <span class="hljs-number">2</span>:<span class="hljs-number">0.5</span>})
 </code></pre>
 <blockquote>
-<p>在列方向上以前一个值作为值赋给NaN</p>
+<p>沿行方向用前一个值填充 NaN（pandas 2.x 推荐 df.ffill()）</p>
 </blockquote>
-<pre><code>df.fillna(method='ffill')
+<pre><code class="lang-python">df.<span class="hljs-title function_ invoke__">fillna</span>(method=<span class="hljs-string">'ffill'</span>)
 </code></pre>
 <blockquote>
 <p>删除行</p>
 </blockquote>
-<pre><code>print frame.drop(['a'])
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(frame.<span class="hljs-title function_ invoke__">drop</span>([<span class="hljs-string">'a'</span>]))
 </code></pre>
 <blockquote>
 <p>删除列，drop函数默认删除行，列需要加axis = 1</p>
 </blockquote>
-<pre><code>print frame.drop(['Ohio'], axis = 1)
+<pre><code class="lang-python"><span class="hljs-built_in">print</span>(frame.<span class="hljs-title function_ invoke__">drop</span>([<span class="hljs-string">'Ohio'</span>], axis = <span class="hljs-number">1</span>))
 </code></pre>
 <h3 id="6数据预处理">6、数据预处理</h3>
-<pre><code>df1=pd.DataFrame({"id":[1001,1002,1003,1004,1005,1006,1007,1008], 
-"gender":['male','female','male','female','male','female','male','female'],
-"pay":['Y','N','Y','Y','N','Y','N','Y',],
-"m-point":[10,12,20,40,40,40,30,20]})
+<pre><code class="lang-python">df1=pd.<span class="hljs-title function_ invoke__">DataFrame</span>({<span class="hljs-string">"id"</span>:[<span class="hljs-number">1001</span>,<span class="hljs-number">1002</span>,<span class="hljs-number">1003</span>,<span class="hljs-number">1004</span>,<span class="hljs-number">1005</span>,<span class="hljs-number">1006</span>,<span class="hljs-number">1007</span>,<span class="hljs-number">1008</span>], 
+<span class="hljs-string">"gender"</span>:[<span class="hljs-string">'male'</span>,<span class="hljs-string">'female'</span>,<span class="hljs-string">'male'</span>,<span class="hljs-string">'female'</span>,<span class="hljs-string">'male'</span>,<span class="hljs-string">'female'</span>,<span class="hljs-string">'male'</span>,<span class="hljs-string">'female'</span>],
+<span class="hljs-string">"pay"</span>:[<span class="hljs-string">'Y'</span>,<span class="hljs-string">'N'</span>,<span class="hljs-string">'Y'</span>,<span class="hljs-string">'Y'</span>,<span class="hljs-string">'N'</span>,<span class="hljs-string">'Y'</span>,<span class="hljs-string">'N'</span>,<span class="hljs-string">'Y'</span>,],
+<span class="hljs-string">"m-point"</span>:[<span class="hljs-number">10</span>,<span class="hljs-number">12</span>,<span class="hljs-number">20</span>,<span class="hljs-number">40</span>,<span class="hljs-number">40</span>,<span class="hljs-number">40</span>,<span class="hljs-number">30</span>,<span class="hljs-number">20</span>]})
 </code></pre>
 <blockquote>
 <p>数据表合并</p>
 </blockquote>
-<pre><code>df_inner=pd.merge(df,df1,how='inner')  # 匹配合并，交集
-df_left=pd.merge(df,df1,how='left')        #
-df_right=pd.merge(df,df1,how='right')
-df_outer=pd.merge(df,df1,how='outer')  #并集
+<pre><code class="lang-python">df_inner=pd.<span class="hljs-title function_ invoke__">merge</span>(df,df1,how=<span class="hljs-string">'inner'</span>)  <span class="hljs-comment"># 匹配合并，交集</span>
+df_left=pd.<span class="hljs-title function_ invoke__">merge</span>(df,df1,how=<span class="hljs-string">'left'</span>)        <span class="hljs-comment">#</span>
+df_right=pd.<span class="hljs-title function_ invoke__">merge</span>(df,df1,how=<span class="hljs-string">'right'</span>)
+df_outer=pd.<span class="hljs-title function_ invoke__">merge</span>(df,df1,how=<span class="hljs-string">'outer'</span>)  <span class="hljs-comment">#并集</span>
 </code></pre>
 <blockquote>
 <p>设置索引列</p>
 </blockquote>
-<pre><code>df_inner.set_index('id')
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">set_index</span>(<span class="hljs-string">'id'</span>)
 </code></pre>
 <blockquote>
 <p>按照特定列的值排序</p>
 </blockquote>
-<pre><code>df_inner.sort_values(by=['age'])
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">sort_values</span>(by=[<span class="hljs-string">'age'</span>])
 </code></pre>
 <blockquote>
 <p>按照索引列排序</p>
 </blockquote>
-<pre><code>df_inner.sort_index()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">sort_index</span>()
 </code></pre>
 <blockquote>
-<p>如果prince列的值&gt;3000，group列显示high，否则显示low</p>
+<p>如果price列的值&gt;3000，group列显示high，否则显示low</p>
 </blockquote>
-<pre><code>df_inner['group'] = np.where(df_inner['price'] &gt; 3000,'high','low')
+<pre><code class="lang-python">df_inner[<span class="hljs-string">'group'</span>] = np.<span class="hljs-title function_ invoke__">where</span>(df_inner[<span class="hljs-string">'price'</span>] &gt; <span class="hljs-number">3000</span>,<span class="hljs-string">'high'</span>,<span class="hljs-string">'low'</span>)
 </code></pre>
 <blockquote>
 <p>对复合多个条件的数据进行分组标记</p>
 </blockquote>
-<pre><code>df_inner.loc[(df_inner['city'] == 'beijing') &amp; (df_inner['price'] &gt;= 4000), 'sign']=1
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[(df_inner[<span class="hljs-string">'city'</span>] == <span class="hljs-string">'beijing'</span>) &amp; (df_inner[<span class="hljs-string">'price'</span>] &gt;= <span class="hljs-number">4000</span>), <span class="hljs-string">'sign'</span>]=<span class="hljs-number">1</span>
 </code></pre>
 <blockquote>
 <p>对category字段的值依次进行分列，并创建数据表，索引值为df_inner的索引列，列名称为category和size</p>
 </blockquote>
-<pre><code>pd.DataFrame((x.split('-') for x in df_inner['category']),index=df_inner.index,columns=['category','size']))
+<pre><code class="lang-python">split = pd.<span class="hljs-title function_ invoke__">DataFrame</span>((x.<span class="hljs-title function_ invoke__">split</span>(<span class="hljs-string">'-'</span>) <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> df_inner[<span class="hljs-string">'category'</span>]),index=df_inner.<span class="hljs-property">index</span>,columns=[<span class="hljs-string">'category'</span>,<span class="hljs-string">'size'</span>])
 </code></pre>
 <blockquote>
 <p>将完成分裂后的数据表和原df_inner数据表进行匹配</p>
 </blockquote>
-<pre><code>df_inner=pd.merge(df_inner,split,right_index=True, left_index=True)
+<pre><code class="lang-python">df_inner=pd.<span class="hljs-title function_ invoke__">merge</span>(df_inner,split,right_index=<span class="hljs-literal">True</span>, left_index=<span class="hljs-literal">True</span>)
 </code></pre>
 <h3 id="7数据提取">7、数据提取</h3>
 <blockquote>
 <p>主要用到的三个函数：loc,iloc和ix，loc函数按标签值进行提取，iloc按位置进行提取，ix可以同时按标签和位置进行提取。 </p>
 </blockquote>
 <blockquote>
+<p>版本注意：ix 已在 pandas 1.0 移除，混合提取请改用 loc/iloc。</p>
+</blockquote>
+<blockquote>
 <p>按索引提取单行的数值</p>
 </blockquote>
-<pre><code>df_inner.loc[3]
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[<span class="hljs-number">3</span>]
 </code></pre>
 <blockquote>
 <p>按索引提取区域行数值</p>
 </blockquote>
-<pre><code>df_inner.iloc[0:5]
+<pre><code class="lang-python">df_inner.<span class="hljs-property">ilo</span>c[<span class="hljs-number">0</span>:<span class="hljs-number">5</span>]
 </code></pre>
 <blockquote>
 <p>重设索引</p>
 </blockquote>
-<pre><code>df_inner.reset_index()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">reset_index</span>()
 </code></pre>
 <blockquote>
 <p>设置日期为索引</p>
 </blockquote>
-<pre><code>df_inner=df_inner.set_index('date') 
+<pre><code class="lang-python">df_inner=df_inner.<span class="hljs-title function_ invoke__">set_index</span>(<span class="hljs-string">'date'</span>) 
 </code></pre>
 <blockquote>
 <p>提取4日之前的所有数据</p>
 </blockquote>
-<pre><code>df_inner[:'2013-01-04']
+<pre><code class="lang-python">df_inner[:<span class="hljs-string">'2013-01-04'</span>]
 </code></pre>
 <blockquote>
 <p>使用iloc按位置区域提取数据</p>
 </blockquote>
-<pre><code>df_inner.iloc[:3,:2] #冒号前后的数字不再是索引的标签名称，而是数据所在的位置，从0开始，前三行，前两列。
+<pre><code class="lang-python">df_inner.<span class="hljs-property">ilo</span>c[:<span class="hljs-number">3</span>,:<span class="hljs-number">2</span>] <span class="hljs-comment">#冒号前后的数字不再是索引的标签名称，而是数据所在的位置，从0开始，前三行，前两列。</span>
 </code></pre>
 <blockquote>
-<p>适应iloc按位置单独提起数据</p>
+<p>使用iloc按位置单独提取数据</p>
 </blockquote>
-<pre><code>df_inner.iloc[[0,2,5],[4,5]] #提取第0、2、5行，4、5列
+<pre><code class="lang-python">df_inner.<span class="hljs-property">ilo</span>c[[<span class="hljs-number">0</span>,<span class="hljs-number">2</span>,<span class="hljs-number">5</span>],[<span class="hljs-number">4</span>,<span class="hljs-number">5</span>]] <span class="hljs-comment">#提取第0、2、5行，4、5列</span>
 </code></pre>
 <blockquote>
 <p>使用ix按索引标签和位置混合提取数据</p>
 </blockquote>
-<pre><code>df_inner.ix[:'2013-01-03',:4] #2013-01-03号之前，前四列数据
+<pre><code class="lang-python">df_inner.<span class="hljs-property">i</span>x[:<span class="hljs-string">'2013-01-03'</span>,:<span class="hljs-number">4</span>] <span class="hljs-comment">#2013-01-03号之前，前四列数据</span>
 </code></pre>
 <blockquote>
 <p>判断city列的值是否为北京</p>
 </blockquote>
-<pre><code>df_inner['city'].isin(['beijing'])
+<pre><code class="lang-python">df_inner[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">isin</span>([<span class="hljs-string">'beijing'</span>])
 </code></pre>
 <blockquote>
 <p>判断city列里是否包含beijing和shanghai，然后将符合条件的数据提取出来</p>
 </blockquote>
-<pre><code>df_inner.loc[df_inner['city'].isin(['beijing','shanghai'])] 
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[df_inner[<span class="hljs-string">'city'</span>].<span class="hljs-title function_ invoke__">isin</span>([<span class="hljs-string">'beijing'</span>,<span class="hljs-string">'shanghai'</span>])] 
 </code></pre>
 <blockquote>
 <p>提取前三个字符，并生成数据表</p>
 </blockquote>
-<pre><code>pd.DataFrame(category.str[:3])
+<pre><code class="lang-python">pd.<span class="hljs-title function_ invoke__">DataFrame</span>(df_inner[<span class="hljs-string">'category'</span>].<span class="hljs-property">st</span>r[:<span class="hljs-number">3</span>])
 </code></pre>
 <h3 id="8数据筛选">8、数据筛选</h3>
 <blockquote>
@@ -3390,56 +3396,56 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 <blockquote>
 <p>使用“与”进行筛选</p>
 </blockquote>
-<pre><code>df_inner.loc[(df_inner['age'] &gt; 25) &amp; (df_inner['city'] == 'beijing'), ['id','city','age','category','gender']]
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[(df_inner[<span class="hljs-string">'age'</span>] &gt; <span class="hljs-number">25</span>) &amp; (df_inner[<span class="hljs-string">'city'</span>] == <span class="hljs-string">'beijing'</span>), [<span class="hljs-string">'id'</span>,<span class="hljs-string">'city'</span>,<span class="hljs-string">'age'</span>,<span class="hljs-string">'category'</span>,<span class="hljs-string">'gender'</span>]]
 </code></pre>
 <blockquote>
 <p>使用“或”进行筛选</p>
 </blockquote>
-<pre><code>df_inner.loc[(df_inner['age'] &gt; 25) | (df_inner['city'] == 'beijing'), ['id','city','age','category','gender']].sort(['age']) 
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[(df_inner[<span class="hljs-string">'age'</span>] &gt; <span class="hljs-number">25</span>) | (df_inner[<span class="hljs-string">'city'</span>] == <span class="hljs-string">'beijing'</span>), [<span class="hljs-string">'id'</span>,<span class="hljs-string">'city'</span>,<span class="hljs-string">'age'</span>,<span class="hljs-string">'category'</span>,<span class="hljs-string">'gender'</span>]].<span class="hljs-title function_ invoke__">sort_values</span>(by=[<span class="hljs-string">'age'</span>])
 </code></pre>
 <blockquote>
 <p>使用“非”条件进行筛选</p>
 </blockquote>
-<pre><code>df_inner.loc[(df_inner['city'] != 'beijing'), ['id','city','age','category','gender']].sort(['id']) 
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[(df_inner[<span class="hljs-string">'city'</span>] != <span class="hljs-string">'beijing'</span>), [<span class="hljs-string">'id'</span>,<span class="hljs-string">'city'</span>,<span class="hljs-string">'age'</span>,<span class="hljs-string">'category'</span>,<span class="hljs-string">'gender'</span>]].<span class="hljs-title function_ invoke__">sort_values</span>(by=[<span class="hljs-string">'id'</span>])
 </code></pre>
 <blockquote>
 <p>对筛选后的数据按city列进行计数</p>
 </blockquote>
-<pre><code>df_inner.loc[(df_inner['city'] != 'beijing'), ['id','city','age','category','gender']].sort(['id']).city.count()
+<pre><code class="lang-python">df_inner.<span class="hljs-property">lo</span>c[(df_inner[<span class="hljs-string">'city'</span>] != <span class="hljs-string">'beijing'</span>), [<span class="hljs-string">'id'</span>,<span class="hljs-string">'city'</span>,<span class="hljs-string">'age'</span>,<span class="hljs-string">'category'</span>,<span class="hljs-string">'gender'</span>]].<span class="hljs-title function_ invoke__">sort_values</span>(by=[<span class="hljs-string">'id'</span>]).<span class="hljs-property">city</span>.<span class="hljs-title function_ invoke__">count</span>()
 </code></pre>
 <blockquote>
 <p>使用query函数进行筛选</p>
 </blockquote>
-<pre><code>df_inner.query('city == ["beijing", "shanghai"]')
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">'city == ["beijing", "shanghai"]'</span>)
 </code></pre>
 <blockquote>
-<p>对筛选后的结果按prince进行求和</p>
+<p>对筛选后的结果按price进行求和</p>
 </blockquote>
-<pre><code>df_inner.query('city == ["beijing", "shanghai"]').price.sum()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">'city == ["beijing", "shanghai"]'</span>).<span class="hljs-property">price</span>.<span class="hljs-title function_ invoke__">sum</span>()
 </code></pre>
 <h3 id="9数据汇总">9、数据汇总</h3>
 <blockquote>
-<p>主要函数是groupby和pivote_table </p>
+<p>主要函数是groupby和pivot_table</p>
 </blockquote>
 <blockquote>
 <p>对所有的列进行计数汇总</p>
 </blockquote>
-<pre><code>df_inner.groupby('city').count()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">groupby</span>(<span class="hljs-string">'city'</span>).<span class="hljs-title function_ invoke__">count</span>()
 </code></pre>
 <blockquote>
 <p>按城市对id字段进行计数</p>
 </blockquote>
-<pre><code>df_inner.groupby('city')['id'].count()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">groupby</span>(<span class="hljs-string">'city'</span>)[<span class="hljs-string">'id'</span>].<span class="hljs-title function_ invoke__">count</span>()
 </code></pre>
 <blockquote>
 <p>对两个字段进行汇总计数</p>
 </blockquote>
-<pre><code>df_inner.groupby(['city','size'])['id'].count()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">groupby</span>([<span class="hljs-string">'city'</span>,<span class="hljs-string">'size'</span>])[<span class="hljs-string">'id'</span>].<span class="hljs-title function_ invoke__">count</span>()
 </code></pre>
 <blockquote>
-<p>对city字段进行汇总，并分别计算prince的合计和均值</p>
+<p>对city字段进行汇总，并分别计算price的合计和均值</p>
 </blockquote>
-<pre><code>df_inner.groupby('city')['price'].agg([len,np.sum, np.mean]) 
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">groupby</span>(<span class="hljs-string">'city'</span>)[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">agg</span>([<span class="hljs-built_in">len</span>,np.<span class="hljs-property">sum</span>, np.<span class="hljs-property">mean</span>]) 
 </code></pre>
 <h3 id="10数据统计">10、数据统计</h3>
 <blockquote>
@@ -3448,53 +3454,53 @@ df_outer=pd.merge(df,df1,how='outer')  #并集
 <blockquote>
 <p>简单的数据采样</p>
 </blockquote>
-<pre><code>df_inner.sample(n=3) 
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">sample</span>(n=<span class="hljs-number">3</span>) 
 </code></pre>
 <blockquote>
 <p>手动设置采样权重</p>
 </blockquote>
-<pre><code>weights = [0, 0, 0, 0, 0.5, 0.5]
-df_inner.sample(n=2, weights=weights) 
+<pre><code class="lang-python">weights = [<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>]
+df_inner.<span class="hljs-title function_ invoke__">sample</span>(n=<span class="hljs-number">2</span>, weights=weights) 
 </code></pre>
 <blockquote>
 <p>采样后不放回</p>
 </blockquote>
-<pre><code>df_inner.sample(n=6, replace=False) 
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">sample</span>(n=<span class="hljs-number">6</span>, replace=<span class="hljs-literal">False</span>) 
 </code></pre>
 <blockquote>
 <p>采样后放回</p>
 </blockquote>
-<pre><code>df_inner.sample(n=6, replace=True)
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">sample</span>(n=<span class="hljs-number">6</span>, replace=<span class="hljs-literal">True</span>)
 </code></pre>
 <blockquote>
 <p>数据表描述性统计</p>
 </blockquote>
-<pre><code>df_inner.describe().round(2).T #round函数设置显示小数位，T表示转置
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">describe</span>().<span class="hljs-title function_ invoke__">round</span>(<span class="hljs-number">2</span>).<span class="hljs-property">T</span> <span class="hljs-comment">#round函数设置显示小数位，T表示转置</span>
 </code></pre>
 <blockquote>
 <p>计算列的标准差</p>
 </blockquote>
-<pre><code>df_inner['price'].std()
+<pre><code class="lang-python">df_inner[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">std</span>()
 </code></pre>
 <blockquote>
 <p>计算两个字段间的协方差</p>
 </blockquote>
-<pre><code>df_inner['price'].cov(df_inner['m-point']) 
+<pre><code class="lang-python">df_inner[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">cov</span>(df_inner[<span class="hljs-string">'m-point'</span>]) 
 </code></pre>
 <blockquote>
 <p>数据表中所有字段间的协方差</p>
 </blockquote>
-<pre><code>df_inner.cov()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">cov</span>()
 </code></pre>
 <blockquote>
 <p>两个字段的相关性分析</p>
 </blockquote>
-<pre><code>df_inner['price'].corr(df_inner['m-point']) #相关系数在-1到1之间，接近1为正相关，接近-1为负相关，0为不相关
+<pre><code class="lang-python">df_inner[<span class="hljs-string">'price'</span>].<span class="hljs-title function_ invoke__">corr</span>(df_inner[<span class="hljs-string">'m-point'</span>]) <span class="hljs-comment">#相关系数在-1到1之间，接近1为正相关，接近-1为负相关，0为不相关</span>
 </code></pre>
 <blockquote>
 <p>数据表的相关性分析</p>
 </blockquote>
-<pre><code>df_inner.corr()
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">corr</span>()
 </code></pre>
 <h3 id="11数据输出">11、数据输出</h3>
 <blockquote>
@@ -3503,14 +3509,17 @@ df_inner.sample(n=2, weights=weights)
 <blockquote>
 <p>写入Excel</p>
 </blockquote>
-<pre><code>df_inner.to_excel('excel_to_python.xlsx', sheet_name='bluewhale_cc') 
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">to_excel</span>(<span class="hljs-string">'excel_to_python.xlsx'</span>, sheet_name=<span class="hljs-string">'bluewhale_cc'</span>) 
 </code></pre>
 <blockquote>
 <p>写入到CSV</p>
 </blockquote>
-<pre><code>df_inner.to_csv('excel_to_python.csv') 
+<pre><code class="lang-python">df_inner.<span class="hljs-title function_ invoke__">to_csv</span>(<span class="hljs-string">'excel_to_python.csv'</span>) 
 </code></pre>
 <h2 id="三实例">三、实例</h2>
+<blockquote>
+<p>Python 2 + pandas 0.x 旧例：<code>print</code> 语句、<code>ix</code>、<code>read_csv(prefix=...)</code> 在新版中不可用，分别改为 <code>print()</code>、<code>loc/iloc</code>、<code>names=...</code>。另外示例把第 7 列命名为 score，按 <a href="hive.html">Hive 笔记</a>中 film.csv 的列序该列是“票房/万”，评分在第 8 列，以实际文件为准（待核实）。</p>
+</blockquote>
 <pre><code class="lang-python"><span class="hljs-comment"># -*- coding: UTF-8 -*-</span>
 
 <span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
@@ -3567,7 +3576,7 @@ movie = movie_split.<span class="hljs-property">i</span>x[:,[<span class="hljs-n
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"next":{"title":"Matplotlib 绘图示例","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"previous":{"title":"NumPy 数组与维度变换","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pandas.md","mtime":"2026-12-29T01:39:13.461Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"pandas 数据处理","level":"1.21.3","depth":2,"next":{"title":"Matplotlib 绘图示例","level":"1.21.4","depth":2,"path":"notes/bigdata/matplotlib.md","ref":"notes/bigdata/matplotlib.md","articles":[]},"previous":{"title":"NumPy 数组与维度变换","level":"1.21.2","depth":2,"path":"notes/bigdata/numpy.md","ref":"notes/bigdata/numpy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/pandas.md","mtime":"2026-12-29T05:58:30.444Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3590,8 +3599,8 @@ movie = movie_split.<span class="hljs-property">i</span>x[:,[<span class="hljs-n
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

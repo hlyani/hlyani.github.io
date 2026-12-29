@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3137,10 +3137,10 @@ kubectl port-forward svc/test-service 18080:80
       <span class="hljs-bullet">-</span> <span class="hljs-attr">hostnames:</span>
         <span class="hljs-bullet">-</span> <span class="hljs-string">test.aa.com</span>
         <span class="hljs-bullet">-</span> <span class="hljs-string">test.bb.com</span>
-        <span class="hljs-attr">ip:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.127</span>
+        <span class="hljs-attr">ip:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.10</span>
       <span class="hljs-bullet">-</span> <span class="hljs-attr">hostnames:</span>
         <span class="hljs-bullet">-</span> <span class="hljs-string">test.cc.com</span>
-        <span class="hljs-attr">ip:</span> <span class="hljs-number">192.168</span><span class="hljs-number">.0</span><span class="hljs-number">.128</span>
+        <span class="hljs-attr">ip:</span> <span class="hljs-number">192.0</span><span class="hljs-number">.2</span><span class="hljs-number">.11</span>
       <span class="hljs-attr">tolerations:</span>
       <span class="hljs-bullet">-</span> <span class="hljs-attr">key:</span> <span class="hljs-string">"CriticalAddonsOnly"</span>
         <span class="hljs-attr">operator:</span> <span class="hljs-string">"Exists"</span>
@@ -3346,7 +3346,6 @@ kubectl port-forward svc/test-service 18080:80
   <span class="hljs-attr">failedJobsHistoryLimit:</span> <span class="hljs-number">1</span>
 </code></pre>
 <p>保存为 <code>cronjob.yaml</code>，在测试命名空间先运行 <code>kubectl apply --dry-run=server -f cronjob.yaml</code>。实际创建后用 <code>kubectl get cronjob,jobs</code> 检查调度结果，测试完删除本例 CronJob。参见 <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/" target="_blank">CronJob 调度语法</a>。</p>
-<p>下面是旧环境下挂载 kubeconfig 的例子，需要自备镜像和 Secret。实际应用优先使用最小权限的 ServiceAccount。</p>
 <h3 id="调度和保留策略">调度和保留策略</h3>
 <ul>
 <li><code>0 8-9 * * *</code> 在调度时区的每天 8 点、9 点执行。<code>0,59 8-10 * * *</code> 在 8、9、10 点的第 0 和 59 分钟触发。</li>
@@ -3387,10 +3386,10 @@ data:
   start-script.sh: |
     {{- .Values.script | nindent 4 }}
 </code></pre>
-<pre><code>script: |
+<pre><code class="lang-yaml"><span class="hljs-attr">script:</span> <span class="hljs-string">|
   #!/bin/sh
   echo "hl" &gt; /tmp/yani
-</code></pre>
+</span></code></pre>
 <h2 id="serviceaccount">ServiceAccount</h2>
 <p>两个示例各自独立。上文 Deployment 使用 <code>test-deployment</code> 命名空间中的 <code>service-account-sa</code>，不调用 API。查询节点的 CronJob 使用 <code>hpa</code> 命名空间中的 <code>node-reader</code>。先确认对应命名空间存在，仅创建实际需要的对象。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
@@ -3466,6 +3465,7 @@ kubectl auth can-i delete nodes <span class="hljs-attr">--as</span>=system:servi
 </code></pre>
 <p>执行 <code>kubectl get pods -l app=dns-check -o wide</code> 查看调度位置，用 <code>kubectl logs -l app=dns-check --prefix</code> 对照不同节点的 DNS 配置。</p>
 <h2 id="service">Service</h2>
+<p>下面是从集群导出的 Service 示例。新建 Service 时通常省略 <code>clusterIP</code>/<code>clusterIPs</code>，由集群自动分配。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Service</span>
 <span class="hljs-attr">metadata:</span>
@@ -3482,9 +3482,6 @@ kubectl auth can-i delete nodes <span class="hljs-attr">--as</span>=system:servi
   <span class="hljs-attr">name:</span> <span class="hljs-string">apisix-etcd</span>
   <span class="hljs-attr">namespace:</span> <span class="hljs-string">ingress-apisix</span>
 <span class="hljs-attr">spec:</span>
-  <span class="hljs-attr">clusterIP:</span> <span class="hljs-number">10.127</span><span class="hljs-number">.15</span><span class="hljs-number">.211</span>
-  <span class="hljs-attr">clusterIPs:</span>
-  <span class="hljs-bullet">-</span> <span class="hljs-number">10.127</span><span class="hljs-number">.15</span><span class="hljs-number">.211</span>
   <span class="hljs-attr">internalTrafficPolicy:</span> <span class="hljs-string">Cluster</span>
   <span class="hljs-attr">ipFamilies:</span>
   <span class="hljs-bullet">-</span> <span class="hljs-string">IPv4</span>
@@ -3505,7 +3502,8 @@ kubectl auth can-i delete nodes <span class="hljs-attr">--as</span>=system:servi
   <span class="hljs-attr">sessionAffinity:</span> <span class="hljs-string">None</span>
   <span class="hljs-attr">type:</span> <span class="hljs-string">ClusterIP</span>
 </code></pre>
-<pre><code>{{- $serviceType := .Values.service.type -}}
+<p>下面是 Helm 模板片段，需要在对应 Chart 中用 <code>helm template</code> 渲染后检查。</p>
+<pre><code class="lang-text">{{- $serviceType := .Values.service.type -}}
 apiVersion: v1
 kind: Service
 metadata:
@@ -3544,12 +3542,13 @@ spec:
     {{- end }}
   selector: {{- include "common.labels.matchLabels" . | nindent 4 }}
 </code></pre>
-<pre><code>service:
-  type: ClusterIP # clusterIP LoadBalancer NodePort
-  ports:
-    - name: http
-      port: 80
-      targetPort: http
+<p>对应的 values 片段：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">service:</span>
+  <span class="hljs-attr">type:</span> <span class="hljs-string">ClusterIP</span> <span class="hljs-comment"># clusterIP LoadBalancer NodePort</span>
+  <span class="hljs-attr">ports:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">http</span>
+      <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
+      <span class="hljs-attr">targetPort:</span> <span class="hljs-string">http</span>
 </code></pre>
 <h2 id="ingress">Ingress</h2>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">networking.k8s.io/v1</span>
@@ -3576,7 +3575,8 @@ spec:
         <span class="hljs-attr">path:</span> <span class="hljs-string">/</span>
         <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
 </code></pre>
-<pre><code>{{- if .Values.ingress.enabled -}}
+<p>下面是 Helm 模板片段，需要在对应 Chart 中用 <code>helm template</code> 渲染后检查。</p>
+<pre><code class="lang-text">{{- if .Values.ingress.enabled -}}
 {{- $fullName := include "common.names.fullname" . -}}
 {{- $httpPort := .Values.service.port -}}
 {{- $pathType := .Values.ingress.pathType -}}
@@ -3610,18 +3610,19 @@ spec:
   {{- end }}
 {{- end }}
 </code></pre>
-<pre><code>ingress:
-  enabled: true
-  ingressClassName: nginx
-  pathType: Prefix
-  apiVersion: "networking.k8s.io/v1"
-  hosts:
-  - host: hl.test.com
-    paths:
-    - path: /
-      port: 80
+<p>对应的 values 片段：</p>
+<pre><code class="lang-yaml"><span class="hljs-attr">ingress:</span>
+  <span class="hljs-attr">enabled:</span> <span class="hljs-literal">true</span>
+  <span class="hljs-attr">ingressClassName:</span> <span class="hljs-string">nginx</span>
+  <span class="hljs-attr">pathType:</span> <span class="hljs-string">Prefix</span>
+  <span class="hljs-attr">apiVersion:</span> <span class="hljs-string">"networking.k8s.io/v1"</span>
+  <span class="hljs-attr">hosts:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">host:</span> <span class="hljs-string">hl.test.com</span>
+    <span class="hljs-attr">paths:</span>
+    <span class="hljs-bullet">-</span> <span class="hljs-attr">path:</span> <span class="hljs-string">/</span>
+      <span class="hljs-attr">port:</span> <span class="hljs-number">80</span>
 </code></pre>
-<h2 id="pod">pod</h2>
+<h2 id="pod">Pod</h2>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">Pod</span>
 <span class="hljs-attr">metadata:</span>
@@ -3711,7 +3712,7 @@ spec:
   <span class="hljs-attr">name:</span> <span class="hljs-string">aaa</span>
 </code></pre>
 <h2 id="api-resources">api-resources</h2>
-<pre><code>NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
+<pre><code class="lang-text">NAME                              SHORTNAMES   APIVERSION                             NAMESPACED   KIND
 bindings                                       v1                                     true         Binding
 componentstatuses                 cs           v1                                     false        ComponentStatus
 configmaps                        cm           v1                                     true         ConfigMap
@@ -3788,7 +3789,7 @@ storageclasses                    sc           storage.k8s.io/v1                
 volumeattachments                              storage.k8s.io/v1                      false        VolumeAttachment
 </code></pre>
 <h2 id="hostaliases">hostAliases</h2>
-<pre><code>cat &lt;&lt;EOF| kubectl apply -f -
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF| kubectl apply -f -
 apiVersion: v1
 kind: Pod
 metadata:
@@ -3797,19 +3798,20 @@ spec:
   hostAliases:
   - hostnames:
     - test.aa.com
-    ip: 10.0.0.1
+    ip: 192.0.2.1
   - hostnames:
     - test1.aa.com
     - test2.aa.com
-    ip: 10.0.0.2
+    ip: 192.0.2.2
   containers:
   - name: test
     image: busybox:1.28
     imagePullPolicy: IfNotPresent
     command: ["/bin/sh", "-c", "sleep 3000"]
-EOF
+EOF</span>
 </code></pre>
-<h2 id="demo">Demo</h2>
+<h2 id="apisix-etcd-监控示例">APISIX etcd 监控示例</h2>
+<p>两种等价方案：直接用 PodMonitor 抓取 Pod 指标，或经 Service 用 ServiceMonitor 抓取。镜像地址为离线仓库示例，按现场替换。</p>
 <pre><code class="lang-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
 <span class="hljs-attr">kind:</span> <span class="hljs-string">DaemonSet</span>
 <span class="hljs-attr">metadata:</span>
@@ -3925,12 +3927,13 @@ EOF
     <span class="hljs-attr">matchLabels:</span>
       <span class="hljs-attr">app:</span> <span class="hljs-string">apisix-etcd-monitor-svc</span>
 </code></pre>
-<h2 id="j2">j2</h2>
+<h2 id="jinja2-模板片段">Jinja2 模板片段</h2>
+<p>以下 dnsmasq 部署片段与 <a href="../linux/dns.html">dnsmasq 本地 DNS 服务配置</a> 互补。</p>
 <blockquote>
 <p>indent=0 指定转换时不增加额外的缩进。
 indent(2)：在生成的 YAML 内容前面添加 2 个空格的缩进，以便在嵌套上下文中正确对齐。</p>
 </blockquote>
-<pre><code># vars/main.yaml
+<pre><code class="lang-text"># vars/main.yaml
 dnsmasq_replica_count: "{{ groups['dnsmasq'] | length }}"
 resources:
   requests:
@@ -4004,13 +4007,14 @@ nameserver {{ item }}
 {% endfor %}
 options timeout:1 attempts:3 rotate
 </code></pre>
-<pre><code>nodeSelector:
-  ingress: "true"
-  
-  nodeSelector:
-    {{ ingress_label }}: "true"
+<pre><code class="lang-yaml"><span class="hljs-attr">nodeSelector:</span>
+  <span class="hljs-attr">ingress:</span> <span class="hljs-string">"true"</span>
 </code></pre>
-<pre><code>  tolerations:
+<p>模板化写法（在 Ansible/Jinja2 中渲染）：</p>
+<pre><code class="lang-text">nodeSelector:
+  {{ ingress_label }}: "true"
+</code></pre>
+<pre><code class="lang-text">  tolerations:
   - key: CriticalAddonsOnly
     operator: Exists
   - effect: NoSchedule
@@ -4023,8 +4027,8 @@ options timeout:1 attempts:3 rotate
   tolerations:
   {{ tolerations | to_nice_yaml(indent=0) | indent(2) }}
 </code></pre>
-<h2 id="ansible">ansible</h2>
-<pre><code># file/chart/templates/test.yaml
+<h2 id="ansible-部署片段">Ansible 部署片段</h2>
+<pre><code class="lang-text"># file/chart/templates/test.yaml
 ...
         resources:
           {{- toYaml .Values.resources | nindent 10 }}
@@ -4089,7 +4093,7 @@ data:
                 </a>
                 
                 
-                <a href="k8s_advance.html" class="navigation navigation-next " aria-label="Next page: 上下文、命名空间与节点工具">
+                <a href="k8s_advance.html" class="navigation navigation-next " aria-label="Next page: Kubernetes 上下文、命名空间与节点调试">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -4098,7 +4102,7 @@ data:
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 工作负载与 YAML 清单","level":"1.13.4","depth":2,"next":{"title":"上下文、命名空间与节点工具","level":"1.13.5","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"previous":{"title":"kubectl 常用命令与集群排障","level":"1.13.3","depth":2,"path":"notes/docker/k8s_use.md","ref":"notes/docker/k8s_use.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_yaml.md","mtime":"2026-12-29T01:39:13.464Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 工作负载与 YAML 清单","level":"1.13.4","depth":2,"next":{"title":"Kubernetes 上下文、命名空间与节点调试","level":"1.13.5","depth":2,"path":"notes/docker/k8s_advance.md","ref":"notes/docker/k8s_advance.md","articles":[]},"previous":{"title":"kubectl 常用命令与集群排障","level":"1.13.3","depth":2,"path":"notes/docker/k8s_use.md","ref":"notes/docker/k8s_use.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_yaml.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -4121,8 +4125,8 @@ data:
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

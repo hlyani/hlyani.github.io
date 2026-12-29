@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3075,6 +3075,7 @@
 <blockquote>
 <p>2019 年的实验环境记录，包含早期组件和安全设置。新环境请重新核对版本，避免在生产主机照搬关闭防火墙等操作。</p>
 </blockquote>
+<p>本文是 NameNode HA + ResourceManager HA 的三节点部署（Hadoop 2.6.0、ZooKeeper 3.4.5、HBase 1.2.0、Hive 1.1.0）。非 HA 的集群搭建见<a href="hadoop_cluster.html">Hadoop 集群搭建</a>，单机练习见<a href="hadoop_single.html">单机伪分布式部署</a>；两套记录的版本与目录不同，勿混用。</p>
 <h2 id="一基础准备">一、基础准备</h2>
 <h3 id="1关闭防火墙等所有虚拟机都执行">1、关闭防火墙等（所有虚拟机都执行）</h3>
 <h4 id="1关闭-firewalld">1）、关闭 firewalld</h4>
@@ -3083,41 +3084,42 @@ systemctl <span class="hljs-built_in">disable</span> firewalld
 systemctl status firewalld
 </code></pre>
 <h4 id="2关闭-selinux">2)、关闭 selinux</h4>
-<pre><code>getenforce
+<pre><code class="lang-bash">getenforce
 setenforce 0
 
 vim /etc/selinux/config
-SELINUX=disabled
-
-# 重启虚拟机
+</code></pre>
+<pre><code class="lang-text">SELINUX=disabled
+</code></pre>
+<pre><code class="lang-bash"><span class="hljs-comment"># 重启虚拟机</span>
 reboot
 </code></pre>
 <h3 id="2修改-hostname-和-hosts所有虚拟机都执行">2、修改 hostname 和 hosts（所有虚拟机都执行）</h3>
 <h4 id="1vim-etchostname">1）、vim /etc/hostname</h4>
-<pre><code>hp1
+<pre><code class="lang-text">hp1
 </code></pre>
 <h4 id="2使-hostname-生效">2）、使 hostname 生效</h4>
 <ul>
 <li><p>重启虚拟机</p>
-<pre><code>reboot
+<pre><code class="lang-bash">reboot
 </code></pre>
 </li>
 <li><p>或执行以下命令，然后重新登录</p>
-<pre><code>hostnamectl set-hostname hp1
+<pre><code class="lang-bash">hostnamectl set-hostname hp1
 </code></pre>
 </li>
 </ul>
 <h4 id="3vim-etchosts">3）、vim /etc/hosts</h4>
-<pre><code>192.168.1.11 hp1
-192.168.1.12 hp2
-192.168.1.13 hp3
+<pre><code class="lang-text">&lt;hp1 的 IP&gt; hp1
+&lt;hp2 的 IP&gt; hp2
+&lt;hp3 的 IP&gt; hp3
 </code></pre>
 <h3 id="3设置免密">3、设置免密</h3>
 <h4 id="1生成秘钥对">1）、生成秘钥对</h4>
-<pre><code>ssh-keygen
+<pre><code class="lang-bash">ssh-keygen
 </code></pre>
 <h4 id="2将公钥拷贝到其他节点实现免密">2）、将公钥拷贝到其他节点实现免密</h4>
-<pre><code>ssh-copy-id hp1
+<pre><code class="lang-bash">ssh-copy-id hp1
 ssh-copy-id hp2
 ssh-copy-id hp3
 </code></pre>
@@ -3131,19 +3133,19 @@ systemctl start mariadb
 systemctl status mariadb
 </code></pre>
 <h4 id="3初始化-mysql-数据库">3）、初始化 mysql 数据库</h4>
-<pre><code>mysql_secure_installation
+<pre><code class="lang-text">mysql_secure_installation
 
 Enter current password for root (enter for none): (enter)
 Change the root password? [Y/n] (y)
-New password:  (qwe)
-Re-enter new password: (qwe)
+New password  (输入&lt;新密码&gt;)
+Re-enter new password  (再次输入&lt;新密码&gt;)
 Remove anonymous users? [Y/n] (n)
 Disallow root login remotely? [Y/n] (n)
 Remove test database and access to it? [Y/n] (y)
 Reload privilege tables now? [Y/n] (y)
 </code></pre>
 <h4 id="4连接测试">4）、连接测试</h4>
-<pre><code>mysql -uroot -pqwe
+<pre><code class="lang-bash">mysql <span class="hljs-attr">-uroot</span> <span class="hljs-attr">-p</span>   <span class="hljs-comment"># 回车后交互输入密码</span>
 </code></pre>
 <h2 id="二开始安装">二、开始安装</h2>
 <h3 id="1解压相关软件包">1、解压相关软件包</h3>
@@ -3198,25 +3200,25 @@ scp <span class="hljs-attr">-r</span> /etc/profile hp3:/etc
 <blockquote>
 <p>dataDir 数据存放路径</p>
 </blockquote>
-<pre><code>tickTime=2000
-clientPort=2181
-initLimit=5
-syncLimit=2
-&lt;!-- 以上可选 --&gt;
+<pre><code class="lang-properties"><span class="hljs-attr">tickTime</span>=<span class="hljs-string">2000</span>
+<span class="hljs-attr">clientPort</span>=<span class="hljs-string">2181</span>
+<span class="hljs-attr">initLimit</span>=<span class="hljs-string">5</span>
+<span class="hljs-attr">syncLimit</span>=<span class="hljs-string">2</span>
+<span class="hljs-comment"># 以上可选</span>
 
-dataDir=/usr/local/src/zookeeper/data
+<span class="hljs-attr">dataDir</span>=<span class="hljs-string">/usr/local/src/zookeeper/data</span>
 
-server.0=hp1:2888:3888
-server.1=hp2:2888:3888
-server.2=hp3:2888:3888
+<span class="hljs-attr">server.0</span>=<span class="hljs-string">hp1:2888:3888</span>
+<span class="hljs-attr">server.1</span>=<span class="hljs-string">hp2:2888:3888</span>
+<span class="hljs-attr">server.2</span>=<span class="hljs-string">hp3:2888:3888</span>
 </code></pre>
 <blockquote>
 <p>接下来分别在 hp1、hp2、hp3 节点上的/usr/local/src/zookeeper/data 目录下创建一
 个名为 myid 的文件，并在hp1节点上的 myid 文件里输入 0，在hp2节点上的myid输入
 1，在hp3节点上的 myid 文件里输入 2</p>
 </blockquote>
-<pre><code>mkdir /usr/local/src/zookeeper/data
-echo 0 &gt;&gt; /usr/local/src/zookeeper/data/myid
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /usr/local/src/zookeeper/data
+<span class="hljs-built_in">echo</span> 0 &gt;&gt; /usr/local/src/zookeeper/data/myid
 </code></pre>
 <h4 id="4拷贝jdk-zookeeper-配置到所有其他节点">4)、拷贝jdk、 zookeeper 配置到所有其他节点</h4>
 <pre><code class="lang-bash">scp <span class="hljs-attr">-r</span> /usr/local/src/jdk hp2:/usr/local/src/
@@ -3226,28 +3228,28 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/zookeeper hp2:/usr/local/sr
 scp <span class="hljs-attr">-r</span> /usr/local/src/zookeeper hp3:/usr/local/src/
 </code></pre>
 <h4 id="5每个节点启动zkserver">5）、每个节点启动zkserver</h4>
-<pre><code>zkServer.sh start
+<pre><code class="lang-bash">zkServer.sh start
 </code></pre>
-<pre><code class="lang-console">[root@hp1 ~]# jps
+<pre><code class="lang-text">[root@hp1 ~]# jps
 12427 Jps
 12380 QuorumPeerMain
 </code></pre>
 <blockquote>
 <p>验证 ZooKeeper 服务，三台节点必须是 1 个 leader 2 个 follower 的状态才算配置正确</p>
 </blockquote>
-<pre><code>zkServer.sh status
+<pre><code class="lang-bash">zkServer.sh status
 </code></pre>
-<pre><code class="lang-console">[root@hp2 ~]# zkServer.sh status 
+<pre><code class="lang-text">[root@hp2 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
 Mode: leader
 </code></pre>
-<pre><code class="lang-console">[root@hp1 ~]# zkServer.sh status 
+<pre><code class="lang-text">[root@hp1 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
 Mode: follower
 </code></pre>
-<pre><code class="lang-console">[root@hp3 ~]# zkServer.sh status 
+<pre><code class="lang-text">[root@hp3 ~]# zkServer.sh status 
 JMX enabled by default
 Using config: /usr/local/src/zookeeper/bin/../conf/zoo.cfg
 Mode: follower
@@ -3261,7 +3263,7 @@ Mode: follower
 <span class="hljs-built_in">export</span> HADOOP_HOME=/usr/local/src/hadoop
 </code></pre>
 <h4 id="3编辑-slaves将-slave-的主机名写入到该文件中vim-slaves">3）、编辑 slaves，将 slave 的主机名写入到该文件中。（vim slaves）</h4>
-<pre><code>hp3
+<pre><code class="lang-text">hp3
 </code></pre>
 <h4 id="4编辑-core-sitexmlvim-core-sitexml">4）、编辑 core-site.xml，（vim core-site.xml）</h4>
 <pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
@@ -3353,7 +3355,7 @@ Mode: follower
         <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>file:/usr/local/src/hadoop/dfs/name<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
-        <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.datanode.name.dir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>dfs.datanode.data.dir<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>file:/usr/local/src/hadoop/dfs/data<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
@@ -3361,7 +3363,7 @@ Mode: follower
 <h4 id="6复制一份-mapred-sitexml-配置文件">6）、复制一份 mapred-site.xml 配置文件.</h4>
 <pre><code class="lang-bash"><span class="hljs-built_in">cp</span> mapred-site.xml.template mapred-site.xml
 </code></pre>
-<h4 id="编辑配置文件-mapred-sitexmlvim-mapred-sitexml">编辑配置文件 mapred-site.xml，（vim mapred-site.xml）</h4>
+<p>编辑配置文件 mapred-site.xml（vim mapred-site.xml）：</p>
 <pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>mapreduce.framework.name<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
@@ -3369,7 +3371,7 @@ Mode: follower
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
-<h4 id="7编辑-yarn-site-配置文件vim-yarn-sitexml">7、）编辑 yarn-site 配置文件，（vim yarn-site.xml）</h4>
+<h4 id="7编辑-yarn-site-配置文件vim-yarn-sitexml">7）、编辑 yarn-site 配置文件，（vim yarn-site.xml）</h4>
 <pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
     <span class="hljs-comment">&lt;!-- 开启RM高可用 --&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
@@ -3406,7 +3408,7 @@ Mode: follower
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
-<h4 id="8拷贝配置到所有其他节点">8、）拷贝配置到所有其他节点</h4>
+<h4 id="8拷贝配置到所有其他节点">8）、拷贝配置到所有其他节点</h4>
 <pre><code class="lang-bash">scp <span class="hljs-attr">-r</span> /usr/local/src/hadoop hp2:/usr/local/src/
 scp <span class="hljs-attr">-r</span> /usr/local/src/hadoop hp3:/usr/local/src/
 </code></pre>
@@ -3416,26 +3418,26 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/hadoop hp3:/usr/local/src/
 <h4 id="9ha-模式启动服务">9)、HA 模式启动服务</h4>
 <ul>
 <li><p>1、首先启动各个节点的 Zookeeper，在各个节点执行以下命令</p>
-<pre><code>zkServer.sh start
+<pre><code class="lang-bash">zkServer.sh start
 </code></pre>
-<pre><code class="lang-console">[root@hp1 ~]# jps
+<pre><code class="lang-text">[root@hp1 ~]# jps
 2147 QuorumPeerMain
 2277 Jps
 </code></pre>
 </li>
 <li><p>2、在各个节点启动 journalnode 服务，在各个节点执行以下命令</p>
-<pre><code>hadoop-daemon.sh start journalnode
+<pre><code class="lang-bash">hadoop-daemon.sh start journalnode
 </code></pre>
-<pre><code class="lang-console">[root@hp1 ~]# jps
+<pre><code class="lang-text">[root@hp1 ~]# jps
 2336 Jps
 2147 QuorumPeerMain
 2301 JournalNode
 </code></pre>
 </li>
-<li><p>3、在主 namenode 节点（hp1）格式化 namenode 和 journalnode 目录</p>
+<li><p>3、在主 namenode 节点（hp1）格式化 namenode</p>
 <pre><code class="lang-bash">hdfs namenode <span class="hljs-attr">-format</span>
 </code></pre>
-<pre><code>19/11/05 09:30:11 INFO common.Storage: Storage directory /usr/local/src/hadoop/dfs/name has been successfully formatted.
+<pre><code class="lang-text">19/11/05 09:30:11 INFO common.Storage: Storage directory /usr/local/src/hadoop/dfs/name has been successfully formatted.
 19/11/05 09:30:13 INFO namenode.NNStorageRetentionManager: Going to retain 1 images with txid &gt;= 0
 19/11/05 09:30:13 INFO util.ExitUtil: Exiting with status 0
 19/11/05 09:30:13 INFO namenode.NameNode: SHUTDOWN_MSG: 
@@ -3449,7 +3451,7 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/hadoop hp3:/usr/local/src/
 <li><p>4、在某一个 namenode 节点（hp1）执行如下命令，创建命名空间</p>
 <pre><code class="lang-bash">hdfs zkfc <span class="hljs-attr">-formatZK</span>
 </code></pre>
-<pre><code>Proceed formatting /hadoop-ha/ns? (Y or N) 19/11/05 09:31:16 INFO ha.ActiveStandbyElector: Session connected.
+<pre><code class="lang-text">Proceed formatting /hadoop-ha/ns? (Y or N) 19/11/05 09:31:16 INFO ha.ActiveStandbyElector: Session connected.
 y
 19/11/05 09:31:46 INFO ha.ActiveStandbyElector: Recursively deleting /hadoop-ha/ns from ZK...
 19/11/05 09:31:47 INFO ha.ActiveStandbyElector: Successfully deleted /hadoop-ha/ns from ZK.
@@ -3457,9 +3459,9 @@ y
 </code></pre>
 </li>
 <li><p>5、在主 namenode 节点（hp1）启动 namenode 进程</p>
-<pre><code>hadoop-daemon.sh start namenode
+<pre><code class="lang-bash">hadoop-daemon.sh start namenode
 </code></pre>
-<pre><code class="lang-console">[root@hp1 ~]# hadoop-daemon.sh start namenode
+<pre><code class="lang-text">[root@hp1 ~]# hadoop-daemon.sh start namenode
 starting namenode, logging to /usr/local/src/hadoop/logs/hadoop-root-namenode-hp1.out
 [root@hp1 ~]# jps
 2147 QuorumPeerMain
@@ -3471,11 +3473,11 @@ starting namenode, logging to /usr/local/src/hadoop/logs/hadoop-root-namenode-hp
 <li><p>6、在备 namenode 节点 （hp2）执行第一行命令，这个是把备 namenode 节点的目录格式化并把元数据从主 namenode 节点 copy 过来，并且这个命令不会把 journalnode 目录再格式化了！然后用第二个命令启动备 namenode 进程！</p>
 <pre><code class="lang-bash">hdfs namenode <span class="hljs-attr">-bootstrapStandby</span>
 </code></pre>
-<pre><code># 19/11/05 09:34:46 INFO util.ExitUtil: Exiting with status 0
+<pre><code class="lang-text"># 19/11/05 09:34:46 INFO util.ExitUtil: Exiting with status 0
 </code></pre>
-<pre><code>hadoop-daemon.sh start namenode
+<pre><code class="lang-bash">hadoop-daemon.sh start namenode
 </code></pre>
-<pre><code class="lang-console">[root@hp2 ~]# jps
+<pre><code class="lang-text">[root@hp2 ~]# jps
 1619 JournalNode
 1749 NameNode
 1785 Jps
@@ -3483,9 +3485,9 @@ starting namenode, logging to /usr/local/src/hadoop/logs/hadoop-root-namenode-hp
 </code></pre>
 </li>
 <li><p>7、在两个 namenode 节点（hp1,hp2）都执行以下命令</p>
-<pre><code>hadoop-daemon.sh start zkfc
+<pre><code class="lang-bash">hadoop-daemon.sh start zkfc
 </code></pre>
-<pre><code>2147 QuorumPeerMain
+<pre><code class="lang-text">2147 QuorumPeerMain
 2500 NameNode
 2596 JournalNode
 2681 DFSZKFailoverController
@@ -3493,17 +3495,20 @@ starting namenode, logging to /usr/local/src/hadoop/logs/hadoop-root-namenode-hp
 </code></pre>
 </li>
 <li><p>8、在所有 datanode 节点都执行以下命令启动 datanode</p>
-<pre><code>hadoop-daemon.sh start datanode
+<pre><code class="lang-bash">hadoop-daemon.sh start datanode
 </code></pre>
-<pre><code>1665 DataNode
+<pre><code class="lang-text">1665 DataNode
 1733 Jps
 1514 QuorumPeerMain
 1595 JournalNode
 </code></pre>
 </li>
 <li><p>9、启动 yarn (hp1)</p>
-<pre><code>start-yarn.sh
+<pre><code class="lang-bash">start-yarn.sh
 </code></pre>
+<blockquote>
+<p>开启了 RM HA 时，start-yarn.sh 只会启动本机的 ResourceManager；还需在 hp2 上执行 <code>yarn-daemon.sh start resourcemanager</code> 启动 rm2。</p>
+</blockquote>
 </li>
 <li><p>10、查看 namenode 状态</p>
 <pre><code class="lang-bash">hdfs haadmin <span class="hljs-attr">-getServiceState</span> nn1
@@ -3577,7 +3582,7 @@ hdfs dfs <span class="hljs-attr">-cat</span> /out/*
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
 <h4 id="4编辑-vim-regionservers">4）、编辑 （vim regionservers）</h4>
-<pre><code>hp1
+<pre><code class="lang-text">hp1
 hp2
 hp3
 </code></pre>
@@ -3593,18 +3598,19 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/hbase/ hp3:/usr/local/src/
 <blockquote>
 <p>如果正常，在 master 节点上执行以下命令启动 HBase 集群:</p>
 </blockquote>
-<pre><code>start-hbase.sh
-     
+<pre><code class="lang-bash">start-hbase.sh
+</code></pre>
+<pre><code class="lang-text">jps 输出示例：
 3924 HMaster
 4038 HRegionServer
 </code></pre>
 <h4 id="7测试">7）、测试</h4>
-<pre><code>hbase shell
+<pre><code class="lang-bash">hbase shell
 </code></pre>
 <h4 id="8web-访问-hbase">8）、web 访问 hbase</h4>
-<pre><code>http://hp1:16010
+<pre><code class="lang-text">http://hp1:16010
 </code></pre>
-<h3 id="8配置-hive">8、配置 hive</h3>
+<h3 id="7配置-hive">7、配置 hive</h3>
 <h4 id="1进入配置文件目录-3">1）、进入配置文件目录</h4>
 <pre><code class="lang-bash"><span class="hljs-built_in">cd</span> /usr/local/src/hive/conf
 </code></pre>
@@ -3623,7 +3629,7 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/hbase/ hp3:/usr/local/src/
 </code></pre>
 <h4 id="4编辑-vim-hive-sitexml">4)、编辑 （vim hive-site.xml）</h4>
 <blockquote>
-<p>注意修改数据库连接密码 qwe</p>
+<p>注意修改数据库连接密码（下面用占位符表示）</p>
 <p>没有的 property 则添加，有的则根据需求修改</p>
 </blockquote>
 <pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">configuration</span>&gt;</span>
@@ -3645,7 +3651,7 @@ scp <span class="hljs-attr">-r</span> /usr/local/src/hbase/ hp3:/usr/local/src/
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">property</span>&gt;</span>
         <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>javax.jdo.option.ConnectionPassword<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
-        <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>qwe<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">value</span>&gt;</span>DB_PASSWORD<span class="hljs-tag">&lt;/<span class="hljs-name">value</span>&gt;</span>
     <span class="hljs-tag">&lt;/<span class="hljs-name">property</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">configuration</span>&gt;</span>
 </code></pre>
@@ -3663,9 +3669,9 @@ hdfs dfs <span class="hljs-attr">-chmod</span> <span class="hljs-attr">-R</span>
 hdfs dfs <span class="hljs-attr">-chmod</span> <span class="hljs-attr">-R</span> 777 /usr/local/src/hive/log
 </code></pre>
 <h4 id="7初始化-hive">7）、初始化 hive</h4>
-<pre><code>schematool -dbType mysql -initSchema
-
-Metastore connection URL:     jdbc:mysql://hp:3306/hive?createDatabaseIfNotExist=true
+<pre><code class="lang-bash">schematool <span class="hljs-attr">-dbType</span> mysql <span class="hljs-attr">-initSchema</span>
+</code></pre>
+<pre><code class="lang-text">Metastore connection URL:     jdbc:mysql://hp1:3306/hive?createDatabaseIfNotExist=true
 Metastore Connection Driver :     com.mysql.jdbc.Driver
 Metastore connection User:     root
 Starting metastore schema initialization to 1.1.0
@@ -3677,7 +3683,7 @@ schemaTool completed
 <p>如果没有以上返回，则初始化失败，见常见问题</p>
 </blockquote>
 <h4 id="8安装hive到此结束进入hive命令行">8）、安装hive到此结束，进入hive命令行</h4>
-<pre><code>hive
+<pre><code class="lang-bash">hive
 </code></pre>
 <h4 id="9常见问题">9）、常见问题</h4>
 <p><a href="http://www.itkeyword.com/doc/985187200597055x509" target="_blank">常见问题</a></p>
@@ -3691,42 +3697,44 @@ schemaTool completed
 <blockquote>
 <p>初始化后如果想要再重启服务</p>
 </blockquote>
-<pre><code>hive --service metastore &amp;
-hive --service hiveserver2 &amp;
+<pre><code class="lang-bash">hive <span class="hljs-attr">--service</span> metastore &amp;
+hive <span class="hljs-attr">--service</span> hiveserver2 &amp;
 </code></pre>
 <blockquote>
-<p>这个在1.4.7中需要配置，否则在执行数据导入到hive时会报错</p>
-<pre><code>Could not load org.apache.hadoop.hive.conf.HiveConf. Make sure HIVE_CONF_DIR is set correctly.
+<p>旧版 Hive 需要配置 HIVE_CONF_DIR（原文记为 1.4.7，该版本号待核实），否则在执行数据导入到hive时会报错</p>
+<pre><code class="lang-text">Could not load org.apache.hadoop.hive.conf.HiveConf. Make sure HIVE_CONF_DIR is set correctly.
 </code></pre>
 </blockquote>
-<pre><code>
+<h3 id="8重启-hadoop-相关环境">8、重启 hadoop 相关环境</h3>
+<h4 id="1启动各个节点hp1hp2hp3的zookeeper服务">1、启动各个节点（hp1、hp2、hp3）的zookeeper服务</h4>
+<pre><code class="lang-bash">zkServer.sh start
 </code></pre>
-<h3 id="9重启-hadoop-相关环境">9、重启 hadoop 相关环境</h3>
-<h4 id="1启动各个节点hp1hp2hp3的zookeper服务">1、启动各个节点（hp1、hp2、hp3）的zookeper服务</h4>
-<pre><code>zkServer.sh start
-</code></pre>
-<pre><code>zkServer.sh status
+<pre><code class="lang-bash">zkServer.sh status
 </code></pre>
 <h4 id="2启动各个节点hp1hp2hp3的-journalnode-服务">2、启动各个节点（hp1、hp2、hp3）的 journalnode 服务</h4>
-<pre><code>hadoop-daemon.sh start journalnode
+<pre><code class="lang-bash">hadoop-daemon.sh start journalnode
 </code></pre>
 <h4 id="3启动主节点hp1的-namenode-服务">3、启动主节点（hp1）的 namenode 服务</h4>
-<pre><code>hadoop-daemon.sh start namenode
+<pre><code class="lang-bash">hadoop-daemon.sh start namenode
 </code></pre>
 <h4 id="4启动备用节点hp2的-namenode-服务">4、启动备用节点（hp2）的 namenode 服务</h4>
-<pre><code class="lang-bash">hdfs namenode <span class="hljs-attr">-bootstrapStandby</span>
-</code></pre>
-<pre><code>hadoop-daemon.sh start namenode
+<blockquote>
+<p><code>hdfs namenode -bootstrapStandby</code> 只在首次搭建备 NameNode 时执行；日常重启直接启动 namenode 即可。</p>
+</blockquote>
+<pre><code class="lang-bash">hadoop-daemon.sh start namenode
 </code></pre>
 <h4 id="5启动各个节点hp1hp2hp3的-datanode-服务">5、启动各个节点（hp1、hp2、hp3）的 datanode 服务</h4>
-<pre><code>hadoop-daemon.sh start datanode
+<pre><code class="lang-bash">hadoop-daemon.sh start datanode
 </code></pre>
 <h4 id="6在两个-namenode-节点hp1hp2分别启动zkfc服务">6、在两个 namenode 节点（hp1、hp2）分别启动zkfc服务</h4>
-<pre><code>hadoop-daemon.sh start zkfc
+<pre><code class="lang-bash">hadoop-daemon.sh start zkfc
 </code></pre>
 <h4 id="7启动-yarn-服务">7、启动 yarn 服务</h4>
-<pre><code>start-yarn.sh
+<pre><code class="lang-bash">start-yarn.sh
 </code></pre>
+<blockquote>
+<p>同前：hp2 上的 rm2 需另行执行 <code>yarn-daemon.sh start resourcemanager</code>。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -3753,7 +3761,7 @@ hive --service hiveserver2 &amp;
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 与大数据环境部署","level":"1.22.1","depth":2,"next":{"title":"Hadoop 存储、调度与计算","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"previous":{"title":"Selenium WebDriver 浏览器自动化","level":"1.21.11","depth":2,"path":"notes/other/webdriver.md","ref":"notes/other/webdriver.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/bigdata_deploy.md","mtime":"2026-12-29T01:39:13.460Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Hadoop 与大数据环境部署","level":"1.22.1","depth":2,"next":{"title":"Hadoop 存储、调度与计算","level":"1.22.2","depth":2,"path":"notes/bigdata/hadoop.md","ref":"notes/bigdata/hadoop.md","articles":[]},"previous":{"title":"Selenium WebDriver 浏览器自动化","level":"1.21.11","depth":2,"path":"notes/other/webdriver.md","ref":"notes/other/webdriver.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/bigdata/bigdata_deploy.md","mtime":"2026-12-29T05:58:30.443Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3776,8 +3784,8 @@ hive --service hiveserver2 &amp;
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3077,95 +3077,115 @@
 <pre><code class="lang-bash">openstack console url show novatest
 </code></pre>
 <h2 id="二虚拟机开机启动">二、虚拟机开机启动</h2>
-<pre><code>resume_guests_state_on_host_boot=true
+<p>计算节点 <code>nova.conf</code>，宿主机重启后自动恢复实例运行状态：</p>
+<pre><code class="lang-ini"><span class="hljs-section">[DEFAULT]</span>
+<span class="hljs-attr">resume_guests_state_on_host_boot</span>=<span class="hljs-literal">true</span>
 </code></pre>
 <h2 id="三将虚拟机状态改为active">三、将虚拟机状态改为active</h2>
-<pre><code>nova reset-state --active fcfcb78b-4a58-49da-af39-d6c08a109db7
+<pre><code class="lang-bash">nova reset-state <span class="hljs-attr">--active</span> fcfcb78b-4a58-49da-af39-d6c08a109db7
 </code></pre>
+<blockquote>
+<p>统一 CLI 等价命令：<code>openstack server set --state active &lt;实例ID&gt;</code>。重置只修改数据库中的状态，不会修复实际故障，操作前先核对计算节点上的真实运行情况。</p>
+</blockquote>
 <h2 id="四扩展传统模式根磁盘">四、扩展传统模式根磁盘</h2>
-<pre><code>qemu-img info aa.qcow2 
+<blockquote>
+<p>适用于本地直接管理的磁盘文件。扩展前先关机并备份；由 Nova/Cinder 管理的磁盘应优先走 <code>openstack server resize</code> 或卷扩容流程，直接在宿主机改文件会造成平台记录与实际不一致。</p>
+</blockquote>
+<pre><code class="lang-bash"><span class="hljs-comment"># 宿主机：查看并扩展磁盘文件</span>
+qemu-img info aa.qcow2 
 qemu-img resize aa.qcow2 +10G
 
+<span class="hljs-comment"># 客户机：确认分区后扩展文件系统</span>
 lsblk
+<span class="hljs-comment"># ext4：</span>
 resize2fs /dev/vda1
+<span class="hljs-comment"># xfs（先挂载，/mnt 换成实际挂载点）：</span>
 yum install xfsprogs
-xfs_growfs -d /mnt
+xfs_growfs <span class="hljs-attr">-d</span> /mnt
 
 lsblk
 
-df -h
+<span class="hljs-built_in">df</span> <span class="hljs-attr">-h</span>
 </code></pre>
 <h2 id="五使用virsh挂载卷">五、使用virsh挂载卷</h2>
-<pre><code>pvcreate /dev/xvdb4    使用pvcreate转换
+<blockquote>
+<p>在宿主机用 LVM 准备逻辑卷，再通过 virsh 直挂给实例。此方式绕过 Cinder，平台不会记录该卷，仅用于应急或实验；正式环境用 <code>openstack server add volume</code>。</p>
+</blockquote>
+<pre><code class="lang-bash"><span class="hljs-comment"># 使用pvcreate转换</span>
+pvcreate /dev/xvdb4
+<span class="hljs-comment"># 查看已经存在的pv</span>
+pvdisplay
+<span class="hljs-comment"># 创建VG，同一VG名下的一组PV构成一个VG</span>
+vgcreate myVG /dev/xvdb4
+<span class="hljs-comment"># 查看VG，创建完成VG之后，才能从VG中划分一个LV</span>
+vgdisplay
+<span class="hljs-comment"># 用全部剩余空间创建LV</span>
+lvcreate <span class="hljs-attr">-l</span> 100%FREE <span class="hljs-attr">-n</span> myLV myVG
+<span class="hljs-comment"># 或按指定大小创建LV</span>
+lvcreate <span class="hljs-attr">-L</span> 500G <span class="hljs-attr">-n</span> edu myVG
 
-pvdisplay    查看已经存在的pv
+mkfs <span class="hljs-attr">-t</span> ext4 /dev/myVG/myLV
+mkfs <span class="hljs-attr">-t</span> ext4 /dev/myVG/edu
+blkid /dev/myVG/myLV
 
-vgcreate myVG /dev/xvdb4  创建VG，可利用已经存在的VG名（myVG），同一VG名下的一组PV构成一个VG
-
-vgdisplay   查看VG  创建完成VG之后，才能从VG中划分一个LV
-
-lvcreate -l 100%FREE -n myLV  myVG
-
-mkfs -t ext4 /dev/vg/instances
-mkfs -t ext4 /dev/vg/edu
-blkid /dev/myVG/myLV 
-lvcreate -L 500G -n edu  vg
-
-virsh attach-disk --domain instance-00000110 --source /dev/mysdb/edu --target vdb --persistent
+virsh attach-disk <span class="hljs-attr">--domain</span> instance-00000110 <span class="hljs-attr">--source</span> /dev/myVG/edu <span class="hljs-attr">--target</span> vdb <span class="hljs-attr">--persistent</span>
 </code></pre>
 <h2 id="六resize迁移功能">六、resize、迁移功能</h2>
-<pre><code class="lang-console">修改nova配置
-nova.conf中，将allow_resize_to_same_host=True注释掉
+<p>修改 nova 配置：<code>allow_resize_to_same_host=True</code> 允许 resize 到原宿主机（默认 False）；相关配置说明见 <a href="openstack_faq.html">OpenStack 常见故障与处理记录</a> 的 nova 配置一节。</p>
+<p>配置计算节点间 nova 用户 SSH 互信与 libvirt 监听（旧 Ubuntu upstart 环境示例）：</p>
+<pre><code class="lang-bash"><span class="hljs-comment"># 一、nova 用户 SSH 互信（RSA 1024 位已过时，改用 4096 或 ed25519）</span>
+ssh-keygen <span class="hljs-attr">-f</span> id_rsa <span class="hljs-attr">-b</span> 4096 <span class="hljs-attr">-P</span> <span class="hljs-string">""</span>
+<span class="hljs-built_in">cp</span> <span class="hljs-attr">-a</span> /var/lib/nova/.ssh/id_rsa.pub /var/lib/nova/.ssh/authorized_keys
 
-一、
-<span class="hljs-meta prompt_">
-$ </span><span class="language-bash">ssh-keygen <span class="hljs-attr">-f</span> id_rsa <span class="hljs-attr">-b</span> 1024 <span class="hljs-attr">-P</span> <span class="hljs-string">""</span></span>  
-<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">cp</span> <span class="hljs-attr">-a</span> /var/lib/nova/.ssh/id_rsa.pub /var/lib/nova/.ssh/authorized_keys</span>  
-<span class="hljs-meta prompt_">
-$ </span><span class="language-bash">scp /var/lib/nova/.ssh/id_rsa root@otherHost:/var/lib/nova/.ssh/id_rsa</span>  
-<span class="hljs-meta prompt_">$ </span><span class="language-bash">scp /var/lib/nova/.ssh/authorized_keys root@otherHost:/var/lib/nova/.ssh/authorized_keys</span>  
-<span class="hljs-meta prompt_">
-# </span><span class="language-bash"><span class="hljs-built_in">chown</span> nova:nova /var/lib/nova/.ssh/id_rsa /var/lib/nova/.ssh/authorized_keys</span>  
+scp /var/lib/nova/.ssh/id_rsa root@otherHost:/var/lib/nova/.ssh/id_rsa
+scp /var/lib/nova/.ssh/authorized_keys root@otherHost:/var/lib/nova/.ssh/authorized_keys
 
+<span class="hljs-built_in">chown</span> nova:nova /var/lib/nova/.ssh/id_rsa /var/lib/nova/.ssh/authorized_keys
 
-二、
-
+<span class="hljs-comment"># 二、libvirt 监听配置</span>
 vim /etc/libvirt/libvirtd.conf
-listen_tls = 0
-listen_tcp = 1
-tcp_port = "16509"
-listen_addr = "0.0.0.0"
-unix_sock_group = "root"
-auth_tcp = "none"
-
-vim /etc/init/libvirt-bin.conf
-env libvirtd_opts="-d -l"
-
-vim /etc/init/nova-compute.conf
-exec start-stop-daemon --start --chuid root --exec /usr/bin/nova-compute -- --config-file=/etc/nova/nova.conf --config-file=/etc/nova/nova-compute.conf
-
-service libvirt-bin restart
-
-virsh -c qemu+tcp://compute2/system
 </code></pre>
+<pre><code class="lang-ini"><span class="hljs-attr">listen_tls</span> = <span class="hljs-number">0</span>
+<span class="hljs-attr">listen_tcp</span> = <span class="hljs-number">1</span>
+<span class="hljs-attr">tcp_port</span> = <span class="hljs-string">"16509"</span>
+<span class="hljs-attr">listen_addr</span> = <span class="hljs-string">"0.0.0.0"</span>
+<span class="hljs-attr">unix_sock_group</span> = <span class="hljs-string">"root"</span>
+<span class="hljs-attr">auth_tcp</span> = <span class="hljs-string">"none"</span>
+</code></pre>
+<blockquote>
+<p><code>auth_tcp = "none"</code> 表示 TCP 连接不认证，只能用于隔离的管理网络；生产环境应使用 TLS 或 SASL。<code>unix_sock_group</code> 按发行版设置（常见为 <code>libvirt</code>/<code>libvirtd</code>）。</p>
+</blockquote>
+<pre><code class="lang-bash">vim /etc/init/libvirt-bin.conf
+</code></pre>
+<pre><code class="lang-text">env libvirtd_opts="-d -l"
+</code></pre>
+<pre><code class="lang-bash">vim /etc/init/nova-compute.conf
+</code></pre>
+<pre><code class="lang-text">exec start-stop-daemon --start --chuid root --exec /usr/bin/nova-compute -- --config-file=/etc/nova/nova.conf --config-file=/etc/nova/nova-compute.conf
+</code></pre>
+<pre><code class="lang-bash">service libvirt-bin restart
+
+virsh <span class="hljs-attr">-c</span> qemu+tcp://compute2/system
+</code></pre>
+<blockquote>
+<p><code>/etc/init/*.conf</code> 与 <code>service libvirt-bin</code> 仅适用于旧 Ubuntu upstart 环境；systemd 环境改 <code>/etc/libvirt/libvirtd.conf</code> 后用 <code>systemctl restart libvirtd</code>，监听参数由 <code>libvirtd -l</code> 或 socket 激活控制。</p>
+</blockquote>
 <h2 id="七修改linux密码">七、修改linux密码</h2>
-<p>#cloud-config</p>
-<pre><code>userdata = '''
-
-chpasswd:
-  list: |
-    root:{password}
-  expire: False
-
-'''
-
-nova boot --user-data=userdata
+<p>cloud-config 用户数据示例（写入 userdata 文件，首行必须是 <code>#cloud-config</code>）：</p>
+<pre><code class="lang-yaml"><span class="hljs-comment">#cloud-config</span>
+<span class="hljs-attr">chpasswd:</span>
+  <span class="hljs-attr">list:</span> <span class="hljs-string">|
+    root:&lt;口令&gt;
+</span>  <span class="hljs-attr">expire:</span> <span class="hljs-literal">False</span>
 </code></pre>
-<pre><code>#/bin/sh
-passwd &lt;&lt;EOF
-123456
-123456
-EOF
+<pre><code class="lang-bash">openstack server create <span class="hljs-attr">--user-data</span> userdata <span class="hljs-attr">--flavor</span> &lt;flavor&gt; <span class="hljs-attr">--image</span> &lt;镜像ID&gt; <span class="hljs-attr">--network</span> &lt;网络ID&gt; &lt;实例名&gt;
+</code></pre>
+<p>或直接传入脚本（旧写法为 <code>nova boot --user-data=userdata ...</code>，需补齐 flavor、image 等参数）：</p>
+<pre><code class="lang-bash"><span class="hljs-meta">#!/bin/sh</span>
+passwd &lt;&lt;<span class="hljs-string">EOF
+&lt;口令&gt;
+&lt;口令&gt;
+EOF</span>
 </code></pre>
 <h2 id="八修改cpu-quota">八、修改cpu quota</h2>
 <pre><code class="lang-bash">openstack quota list <span class="hljs-attr">--compute</span>
@@ -3177,36 +3197,36 @@ openstack quota <span class="hljs-built_in">set</span> <span class="hljs-attr">-
 <p>可能是因为该虚拟机所属的宿主机down机了，但上面虚拟机一直处于硬重启状态，所以这台虚拟机肯定是无法迁移或疏散出去的，因此疏散主机就会报下面错误咯。</p>
 </blockquote>
 <h3 id="1找出该vm的id">1、找出该VM的id。</h3>
-<h3 id="2查找数据库中该id状态">2、查找数据库中该id状态</h3>
-<pre><code>use nova;
-
-select * from instances where uuid='xxxxx'\G;
-
-update instances set vm_state='active' where uuid='xxxxx';
-
-update instances set power_state=1 where uuid='xxxxx';
+<pre><code class="lang-bash">openstack server list <span class="hljs-attr">--all-projects</span>
 </code></pre>
-<pre><code>openstack 虚拟机错误状态恢复
+<h3 id="2重置状态并重启">2、重置状态并重启</h3>
+<pre><code class="lang-bash"><span class="hljs-comment"># 重置错误状态（统一 CLI：openstack server set --state active &lt;uuid&gt;）</span>
+nova reset-state <span class="hljs-attr">--active</span> &lt;uuid&gt;
 
-# 查看虚拟机列表
-nova list
+<span class="hljs-comment"># 软重启</span>
+nova reboot &lt;uuid&gt;
 
-# 重置错误状态
-nova reset-state --active uuid
+<span class="hljs-comment"># 硬重启</span>
+nova reboot <span class="hljs-attr">--hard</span> &lt;uuid&gt;
 
-# 软重启
-nova reboot uuid
+<span class="hljs-comment"># 关机</span>
+nova stop &lt;uuid&gt;
 
-# 硬重启
-nova reboot --hard uuid
-
-# 关机
-nova stop uuid
-
-# 开机
-nova start uuid
+<span class="hljs-comment"># 开机</span>
+nova start &lt;uuid&gt;
 </code></pre>
-<h3 id="3硬重启该vm即可">3、硬重启该VM即可。</h3>
+<h3 id="3数据库订正仅限最后手段">3、数据库订正（仅限最后手段）</h3>
+<blockquote>
+<p>直接改库会绕过 Nova 的状态机，可能造成平台记录与宿主机实际状态不一致。仅在服务异常、常规命令无效时使用：先备份数据库、确认实例真实电源状态，必要时停掉相关 nova 服务后再操作，改完用硬重启复验。</p>
+</blockquote>
+<pre><code class="lang-sql">use nova;
+
+<span class="hljs-keyword">select</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">from</span> instances <span class="hljs-keyword">where</span> uuid<span class="hljs-operator">=</span><span class="hljs-string">'xxxxx'</span>\G;
+
+<span class="hljs-keyword">update</span> instances <span class="hljs-keyword">set</span> vm_state<span class="hljs-operator">=</span><span class="hljs-string">'active'</span> <span class="hljs-keyword">where</span> uuid<span class="hljs-operator">=</span><span class="hljs-string">'xxxxx'</span>;
+
+<span class="hljs-keyword">update</span> instances <span class="hljs-keyword">set</span> power_state<span class="hljs-operator">=</span><span class="hljs-number">1</span> <span class="hljs-keyword">where</span> uuid<span class="hljs-operator">=</span><span class="hljs-string">'xxxxx'</span>;
+</code></pre>
 
                                 
                                 </section>
@@ -3233,7 +3253,7 @@ nova start uuid
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 实例管理","level":"1.19.1","depth":2,"next":{"title":"OpenStack 常见故障与处理记录","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"previous":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"OpenStack 实例管理","level":"1.19.1","depth":2,"next":{"title":"OpenStack 常见故障与处理记录","level":"1.19.2","depth":2,"path":"notes/openstack/openstack_faq.md","ref":"notes/openstack/openstack_faq.md","articles":[]},"previous":{"title":"Cloud Foundry 应用启动排查","level":"1.18.12","depth":2,"path":"notes/other/cloudfoundry.md","ref":"notes/other/cloudfoundry.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/openstack.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3256,8 +3276,8 @@ nova start uuid
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

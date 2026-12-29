@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,12 +3074,12 @@
                                 <h1 id="迁移虚拟机到其他平台">迁移虚拟机到其他平台</h1>
 <p>迁移前记录固件类型、磁盘格式与后端链、网卡型号及 IP 配置。先在隔离网络中对副本试启动，确认应用与数据完整后再切换，防止两台实例同时使用相同地址。</p>
 <h2 id="1查看虚拟机基本信息">1、查看虚拟机基本信息</h2>
-<pre><code>openstack server list --all-project|grep hl_cirros
+<pre><code class="lang-text">openstack server list --all-projects|grep hl_cirros
 
-bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G/1核/1GB |
+bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.0.2.7|| 1G/1核/1GB |
 </code></pre>
 <h2 id="2查看虚拟机详情">2、查看虚拟机详情</h2>
-<pre><code>openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
+<pre><code class="lang-text">openstack server  show bf8f03d1-5e96-4f63-8348-5e703d2c8c01
 
 +-------------------------------------+----------------------------------------------------------+
 | Field                               | Value                                                    |
@@ -3096,7 +3096,7 @@ bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G
 | OS-SRV-USG:terminated_at            | None                                                     |
 | accessIPv4                          |                                                          |
 | accessIPv6                          |                                                          |
-| addresses                           | hl=192.168.10.7                                          |
+| addresses                           | hl=192.0.2.7                                             |
 | config_drive                        |                                                          |
 | created                             | 2019-01-10T13:40:20Z                                     |
 | flavor                              | 1G/1核/1GB (03ee3258-8e54-4b4f-ba58-86250b98bbb4)        |
@@ -3117,12 +3117,12 @@ bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G
 +-------------------------------------+----------------------------------------------------------+
 </code></pre>
 <h2 id="3查看磁盘信息">3、查看磁盘信息</h2>
-<pre><code>openstack volume list --all-project|grep hl_cirros
+<pre><code class="lang-text">openstack volume list --all-projects|grep hl_cirros
 
 |7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b|hl_cirros|in-use|1|Attached to bf8f03d1-5e96-4f63-8348-5e703d2c8c01 on /dev/vdb|
 </code></pre>
 <h2 id="4查看磁盘详情">4、查看磁盘详情</h2>
-<pre><code>openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
+<pre><code class="lang-text">openstack volume show 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 
 +--------------------------------+------------------------------------------------------------------------------------------+
 | attachments                    | [{u'server_id': u'bf8f03d1-5e96-4f63-8348-5e703d2c8c01',
@@ -3154,7 +3154,7 @@ bf8f03d1-5e96-4f63-8348-5e703d2c8c01 | hl_cirros | ACTIVE | hl=192.168.10.7|| 1G
 | updated_at                     | 2019-01-10T13:47:52.000000           
 | user_id                        | 8cf334fc34814d62acdaef2a7a862654     
 </code></pre>
-<pre><code>openstack volume show b0db72fd-2440-4aba-bbf9-d768c966571a
+<pre><code class="lang-text">openstack volume show b0db72fd-2440-4aba-bbf9-d768c966571a
 
 +--------------------------------+-----------------------------------------------------------------------------+
 | attachments                    | [{u'server_id': u'bf8f03d1-5e96-4f63-8348-5e703d2c8c01',
@@ -3193,7 +3193,7 @@ u'checksum': u'ba3cd24377dde5dfdd58728894004abb',
 +--------------------------------+-------------------------------------------------+
 </code></pre>
 <h2 id="5查看ceph存储池">5、查看ceph存储池</h2>
-<pre><code>(ceph-mon)[root@tmp1 opt]# rados lspools
+<pre><code class="lang-text">(ceph-mon)[root@tmp1 opt]# rados lspools
 .rgw.root
 default.rgw.control
 default.rgw.meta
@@ -3212,223 +3212,230 @@ c_bak
 <pre><code class="lang-bash">rbd <span class="hljs-attr">-p</span> vms <span class="hljs-built_in">ls</span>
 </code></pre>
 <h2 id="7查看-volumes-pool">7、查看 volumes pool</h2>
-<pre><code>rbd -p volumes ls|grep b0db72fd-2440-4aba-bbf9-d768c966571a
+<pre><code class="lang-text">rbd -p volumes ls|grep b0db72fd-2440-4aba-bbf9-d768c966571a
 volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
 rbd -p volumes ls|grep 7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 </code></pre>
 <h2 id="8导出volumes-rbd">8、导出volumes rbd</h2>
+<blockquote>
+<p>对 in-use 卷直接导出只能得到崩溃一致性数据；条件允许时先关机或暂停业务写入再导出。</p>
+</blockquote>
 <pre><code class="lang-bash">rbd <span class="hljs-built_in">export</span>  volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a  /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a
 
 rbd <span class="hljs-built_in">export</span>  volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b  /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b
 </code></pre>
 <h2 id="9重新导入volumes-rbd">9、重新导入volumes rbd</h2>
+<blockquote>
+<p>在目标平台/目标 Ceph 集群执行导入；同名 image 已存在时会失败，先确认目标池状态。</p>
+</blockquote>
 <pre><code class="lang-bash">rbd import /opt/volume-b0db72fd-2440-4aba-bbf9-d768c966571a volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a <span class="hljs-attr">--image-format</span> 2
 
 rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b <span class="hljs-attr">--image-format</span> 2
 </code></pre>
 <h2 id="10查看虚拟机xml配置文件">10、查看虚拟机xml配置文件</h2>
-<pre><code>virsh # dumpxml instance-000028ae 
-&lt;domain type='kvm' id='53'&gt;
-  &lt;name&gt;instance-000028ae&lt;/name&gt;
-  &lt;uuid&gt;bf8f03d1-5e96-4f63-8348-5e703d2c8c01&lt;/uuid&gt;
-  &lt;metadata&gt;
-    &lt;nova:instance xmlns:nova="http://openstack.org/xmlns/libvirt/nova/1.0"&gt;
-      &lt;nova:package version="17.0.2"/&gt;
-      &lt;nova:name&gt;hl_cirros&lt;/nova:name&gt;
-      &lt;nova:creationTime&gt;2019-01-10 13:40:29&lt;/nova:creationTime&gt;
-      &lt;nova:flavor name="1G/1&amp;#x6838;/1GB"&gt;
-        &lt;nova:memory&gt;1024&lt;/nova:memory&gt;
-        &lt;nova:disk&gt;1&lt;/nova:disk&gt;
-        &lt;nova:swap&gt;0&lt;/nova:swap&gt;
-        &lt;nova:ephemeral&gt;0&lt;/nova:ephemeral&gt;
-        &lt;nova:vcpus&gt;1&lt;/nova:vcpus&gt;
-      &lt;/nova:flavor&gt;
-      &lt;nova:owner&gt;
-        &lt;nova:user uuid="8cf334fc34814d62acdaef2a7a862654"&gt;admin&lt;/nova:user&gt;
-        &lt;nova:project uuid="14f974575ad04ce4ae60790c1470d707"&gt;hl&lt;/nova:project&gt;
-      &lt;/nova:owner&gt;
-    &lt;/nova:instance&gt;
-  &lt;/metadata&gt;
-  &lt;memory unit='KiB'&gt;1048576&lt;/memory&gt;
-  &lt;currentMemory unit='KiB'&gt;1048576&lt;/currentMemory&gt;
-  &lt;vcpu placement='static'&gt;1&lt;/vcpu&gt;
-  &lt;cputune&gt;
-    &lt;shares&gt;1024&lt;/shares&gt;
-  &lt;/cputune&gt;
-  &lt;resource&gt;
-    &lt;partition&gt;/machine&lt;/partition&gt;
-  &lt;/resource&gt;
-  &lt;sysinfo type='smbios'&gt;
-    &lt;system&gt;
-      &lt;entry name='manufacturer'&gt;OpenStack Foundation&lt;/entry&gt;
-      &lt;entry name='product'&gt;OpenStack Nova&lt;/entry&gt;
-      &lt;entry name='version'&gt;17.0.2&lt;/entry&gt;
-      &lt;entry name='serial'&gt;4c4c4544-004a-5410-8056-b9c04f4c5032&lt;/entry&gt;
-      &lt;entry name='uuid'&gt;bf8f03d1-5e96-4f63-8348-5e703d2c8c01&lt;/entry&gt;
-      &lt;entry name='family'&gt;Virtual Machine&lt;/entry&gt;
-    &lt;/system&gt;
-  &lt;/sysinfo&gt;
-  &lt;os&gt;
-    &lt;type arch='x86_64' machine='pc-i440fx-rhel7.5.0'&gt;hvm&lt;/type&gt;
-    &lt;boot dev='hd'/&gt;
-    &lt;smbios mode='sysinfo'/&gt;
-  &lt;/os&gt;
-  &lt;features&gt;
-    &lt;acpi/&gt;
-    &lt;apic/&gt;
-    &lt;hyperv&gt;
-      &lt;relaxed state='on'/&gt;
-      &lt;vapic state='on'/&gt;
-      &lt;spinlocks state='on' retries='8191'/&gt;
-    &lt;/hyperv&gt;
-  &lt;/features&gt;
-  &lt;cpu mode='custom' match='exact' check='full'&gt;
-    &lt;model fallback='forbid'&gt;Broadwell&lt;/model&gt;
-    &lt;topology sockets='1' cores='1' threads='1'/&gt;
-    &lt;feature policy='require' name='vme'/&gt;
-    &lt;feature policy='require' name='f16c'/&gt;
-    &lt;feature policy='require' name='rdrand'/&gt;
-    &lt;feature policy='require' name='hypervisor'/&gt;
-    &lt;feature policy='require' name='arat'/&gt;
-    &lt;feature policy='require' name='xsaveopt'/&gt;
-    &lt;feature policy='require' name='abm'/&gt;
-  &lt;/cpu&gt;
-  &lt;clock offset='localtime'&gt;
-    &lt;timer name='pit' tickpolicy='delay'/&gt;
-    &lt;timer name='rtc' tickpolicy='catchup'/&gt;
-    &lt;timer name='hpet' present='no'/&gt;
-    &lt;timer name='hypervclock' present='yes'/&gt;
-  &lt;/clock&gt;
-  &lt;on_poweroff&gt;destroy&lt;/on_poweroff&gt;
-  &lt;on_reboot&gt;restart&lt;/on_reboot&gt;
-  &lt;on_crash&gt;destroy&lt;/on_crash&gt;
-  &lt;devices&gt;
-    &lt;emulator&gt;/usr/libexec/qemu-kvm&lt;/emulator&gt;
-    &lt;disk type='network' device='disk'&gt;
-      &lt;driver name='qemu' type='raw' cache='writeback' discard='unmap'/&gt;
-      &lt;auth username='cinder'&gt;
-        &lt;secret type='ceph' uuid='3f22f224-7591-4837-aa78-792a5e61eb4d'/&gt;
-      &lt;/auth&gt;
-      &lt;source protocol='rbd' name='volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a'&gt;
-        &lt;host name='192.168.110.1' port='6789'/&gt;
-        &lt;host name='192.168.110.2' port='6789'/&gt;
-        &lt;host name='192.168.110.4' port='6789'/&gt;
-      &lt;/source&gt;
-      &lt;target dev='vda' bus='virtio'/&gt;
-      &lt;serial&gt;b0db72fd-2440-4aba-bbf9-d768c966571a&lt;/serial&gt;
-      &lt;alias name='virtio-disk0'/&gt;
+<pre><code class="lang-bash">virsh dumpxml instance-000028ae
+</code></pre>
+<pre><code class="lang-xml"><span class="hljs-tag">&lt;<span class="hljs-name">domain</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'kvm'</span> <span class="hljs-attr">id</span>=<span class="hljs-string">'53'</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">name</span>&gt;</span>instance-000028ae<span class="hljs-tag">&lt;/<span class="hljs-name">name</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">uuid</span>&gt;</span>bf8f03d1-5e96-4f63-8348-5e703d2c8c01<span class="hljs-tag">&lt;/<span class="hljs-name">uuid</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">metadata</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nova:instance</span> <span class="hljs-attr">xmlns:nova</span>=<span class="hljs-string">"http://openstack.org/xmlns/libvirt/nova/1.0"</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nova:package</span> <span class="hljs-attr">version</span>=<span class="hljs-string">"17.0.2"</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nova:name</span>&gt;</span>hl_cirros<span class="hljs-tag">&lt;/<span class="hljs-name">nova:name</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nova:creationTime</span>&gt;</span>2019-01-10 13:40:29<span class="hljs-tag">&lt;/<span class="hljs-name">nova:creationTime</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nova:flavor</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"1G/1<span class="hljs-symbol">&amp;#x6838;</span>/1GB"</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:memory</span>&gt;</span>1024<span class="hljs-tag">&lt;/<span class="hljs-name">nova:memory</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:disk</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">nova:disk</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:swap</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">nova:swap</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:ephemeral</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">nova:ephemeral</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:vcpus</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">nova:vcpus</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">nova:flavor</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">nova:owner</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:user</span> <span class="hljs-attr">uuid</span>=<span class="hljs-string">"8cf334fc34814d62acdaef2a7a862654"</span>&gt;</span>admin<span class="hljs-tag">&lt;/<span class="hljs-name">nova:user</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nova:project</span> <span class="hljs-attr">uuid</span>=<span class="hljs-string">"14f974575ad04ce4ae60790c1470d707"</span>&gt;</span>hl<span class="hljs-tag">&lt;/<span class="hljs-name">nova:project</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">nova:owner</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nova:instance</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">metadata</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">memory</span> <span class="hljs-attr">unit</span>=<span class="hljs-string">'KiB'</span>&gt;</span>1048576<span class="hljs-tag">&lt;/<span class="hljs-name">memory</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">currentMemory</span> <span class="hljs-attr">unit</span>=<span class="hljs-string">'KiB'</span>&gt;</span>1048576<span class="hljs-tag">&lt;/<span class="hljs-name">currentMemory</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">vcpu</span> <span class="hljs-attr">placement</span>=<span class="hljs-string">'static'</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">vcpu</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">cputune</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">shares</span>&gt;</span>1024<span class="hljs-tag">&lt;/<span class="hljs-name">shares</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">cputune</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">resource</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">partition</span>&gt;</span>/machine<span class="hljs-tag">&lt;/<span class="hljs-name">partition</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">resource</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">sysinfo</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'smbios'</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">system</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'manufacturer'</span>&gt;</span>OpenStack Foundation<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'product'</span>&gt;</span>OpenStack Nova<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'version'</span>&gt;</span>17.0.2<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'serial'</span>&gt;</span>4c4c4544-004a-5410-8056-b9c04f4c5032<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'uuid'</span>&gt;</span>bf8f03d1-5e96-4f63-8348-5e703d2c8c01<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">entry</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'family'</span>&gt;</span>Virtual Machine<span class="hljs-tag">&lt;/<span class="hljs-name">entry</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">system</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">sysinfo</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">os</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">type</span> <span class="hljs-attr">arch</span>=<span class="hljs-string">'x86_64'</span> <span class="hljs-attr">machine</span>=<span class="hljs-string">'pc-i440fx-rhel7.5.0'</span>&gt;</span>hvm<span class="hljs-tag">&lt;/<span class="hljs-name">type</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">boot</span> <span class="hljs-attr">dev</span>=<span class="hljs-string">'hd'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">smbios</span> <span class="hljs-attr">mode</span>=<span class="hljs-string">'sysinfo'</span>/&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">os</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">features</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">acpi</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">apic</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">hyperv</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">relaxed</span> <span class="hljs-attr">state</span>=<span class="hljs-string">'on'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">vapic</span> <span class="hljs-attr">state</span>=<span class="hljs-string">'on'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">spinlocks</span> <span class="hljs-attr">state</span>=<span class="hljs-string">'on'</span> <span class="hljs-attr">retries</span>=<span class="hljs-string">'8191'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">hyperv</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">features</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">cpu</span> <span class="hljs-attr">mode</span>=<span class="hljs-string">'custom'</span> <span class="hljs-attr">match</span>=<span class="hljs-string">'exact'</span> <span class="hljs-attr">check</span>=<span class="hljs-string">'full'</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">model</span> <span class="hljs-attr">fallback</span>=<span class="hljs-string">'forbid'</span>&gt;</span>Broadwell<span class="hljs-tag">&lt;/<span class="hljs-name">model</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">topology</span> <span class="hljs-attr">sockets</span>=<span class="hljs-string">'1'</span> <span class="hljs-attr">cores</span>=<span class="hljs-string">'1'</span> <span class="hljs-attr">threads</span>=<span class="hljs-string">'1'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'vme'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'f16c'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'rdrand'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'hypervisor'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'arat'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'xsaveopt'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">feature</span> <span class="hljs-attr">policy</span>=<span class="hljs-string">'require'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'abm'</span>/&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">cpu</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">clock</span> <span class="hljs-attr">offset</span>=<span class="hljs-string">'localtime'</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">timer</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'pit'</span> <span class="hljs-attr">tickpolicy</span>=<span class="hljs-string">'delay'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">timer</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'rtc'</span> <span class="hljs-attr">tickpolicy</span>=<span class="hljs-string">'catchup'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">timer</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'hpet'</span> <span class="hljs-attr">present</span>=<span class="hljs-string">'no'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">timer</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'hypervclock'</span> <span class="hljs-attr">present</span>=<span class="hljs-string">'yes'</span>/&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">clock</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">on_poweroff</span>&gt;</span>destroy<span class="hljs-tag">&lt;/<span class="hljs-name">on_poweroff</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">on_reboot</span>&gt;</span>restart<span class="hljs-tag">&lt;/<span class="hljs-name">on_reboot</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">on_crash</span>&gt;</span>destroy<span class="hljs-tag">&lt;/<span class="hljs-name">on_crash</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">devices</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">emulator</span>&gt;</span>/usr/libexec/qemu-kvm<span class="hljs-tag">&lt;/<span class="hljs-name">emulator</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">disk</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'network'</span> <span class="hljs-attr">device</span>=<span class="hljs-string">'disk'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">driver</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'qemu'</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'raw'</span> <span class="hljs-attr">cache</span>=<span class="hljs-string">'writeback'</span> <span class="hljs-attr">discard</span>=<span class="hljs-string">'unmap'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">auth</span> <span class="hljs-attr">username</span>=<span class="hljs-string">'cinder'</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">secret</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'ceph'</span> <span class="hljs-attr">uuid</span>=<span class="hljs-string">'3f22f224-7591-4837-aa78-792a5e61eb4d'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">auth</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">protocol</span>=<span class="hljs-string">'rbd'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'volumes/volume-b0db72fd-2440-4aba-bbf9-d768c966571a'</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.1'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.2'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.4'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">source</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">target</span> <span class="hljs-attr">dev</span>=<span class="hljs-string">'vda'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'virtio'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">serial</span>&gt;</span>b0db72fd-2440-4aba-bbf9-d768c966571a<span class="hljs-tag">&lt;/<span class="hljs-name">serial</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'virtio-disk0'</span>/&gt;</span>
 
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x04' function='0x0'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x04'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x0'</span>/&gt;</span>
 
-​    &lt;/disk&gt;
-​    &lt;disk type='network' device='disk'&gt;
-​      &lt;driver name='qemu' type='raw' cache='writeback' discard='unmap'/&gt;
-​      &lt;auth username='cinder'&gt;
-​        &lt;secret type='ceph' uuid='3f22f224-7591-4837-aa78-792a5e61eb4d'/&gt;
-​      &lt;/auth&gt;
-​      &lt;source protocol='rbd' name='volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b'&gt;
-​        &lt;host name='192.168.110.1' port='6789'/&gt;
-​        &lt;host name='192.168.110.2' port='6789'/&gt;
-​        &lt;host name='192.168.110.4' port='6789'/&gt;
-​      &lt;/source&gt;
-​      &lt;target dev='vdb' bus='virtio'/&gt;
-​      &lt;serial&gt;7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b&lt;/serial&gt;
-​      &lt;alias name='virtio-disk1'/&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">disk</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">disk</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'network'</span> <span class="hljs-attr">device</span>=<span class="hljs-string">'disk'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">driver</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'qemu'</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'raw'</span> <span class="hljs-attr">cache</span>=<span class="hljs-string">'writeback'</span> <span class="hljs-attr">discard</span>=<span class="hljs-string">'unmap'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">auth</span> <span class="hljs-attr">username</span>=<span class="hljs-string">'cinder'</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">secret</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'ceph'</span> <span class="hljs-attr">uuid</span>=<span class="hljs-string">'3f22f224-7591-4837-aa78-792a5e61eb4d'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">auth</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">protocol</span>=<span class="hljs-string">'rbd'</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'volumes/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b'</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.1'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.2'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">host</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'198.51.100.4'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'6789'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">source</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">target</span> <span class="hljs-attr">dev</span>=<span class="hljs-string">'vdb'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'virtio'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">serial</span>&gt;</span>7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b<span class="hljs-tag">&lt;/<span class="hljs-name">serial</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'virtio-disk1'</span>/&gt;</span>
 
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x06' function='0x0'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x06'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x0'</span>/&gt;</span>
 
-​    &lt;/disk&gt;
-​    &lt;controller type='usb' index='0' model='piix3-uhci'&gt;
-​      &lt;alias name='usb'/&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">disk</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">controller</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'usb'</span> <span class="hljs-attr">index</span>=<span class="hljs-string">'0'</span> <span class="hljs-attr">model</span>=<span class="hljs-string">'piix3-uhci'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'usb'</span>/&gt;</span>
 
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x01' function='0x2'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x01'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x2'</span>/&gt;</span>
 
-​    &lt;/controller&gt;
-​    &lt;controller type='pci' index='0' model='pci-root'&gt;
-​      &lt;alias name='pci.0'/&gt;
-​    &lt;/controller&gt;
-​    &lt;interface type='bridge'&gt;
-​      &lt;mac address='fa:16:3e:3e:b0:96'/&gt;
-​      &lt;source bridge='qbrb7ddd311-c0'/&gt;
-​      &lt;target dev='tapb7ddd311-c0'/&gt;
-​      &lt;model type='virtio'/&gt;
-​      &lt;alias name='net0'/&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">controller</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">controller</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">index</span>=<span class="hljs-string">'0'</span> <span class="hljs-attr">model</span>=<span class="hljs-string">'pci-root'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'pci.0'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">controller</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">interface</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'bridge'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">mac</span> <span class="hljs-attr">address</span>=<span class="hljs-string">'fa:16:3e:3e:b0:96'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">bridge</span>=<span class="hljs-string">'qbrb7ddd311-c0'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">target</span> <span class="hljs-attr">dev</span>=<span class="hljs-string">'tapb7ddd311-c0'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">model</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'virtio'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'net0'</span>/&gt;</span>
 
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x03' function='0x0'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x03'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x0'</span>/&gt;</span>
 
-​    &lt;/interface&gt;
-​    &lt;serial type='pty'&gt;
-​      &lt;source path='/dev/pts/8'/&gt;
-​      &lt;log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/&gt;
-​      &lt;target type='isa-serial' port='0'&gt;
-​        &lt;model name='isa-serial'/&gt;
-​      &lt;/target&gt;
-​      &lt;alias name='serial0'/&gt;
-​    &lt;/serial&gt;
-​    &lt;console type='pty' tty='/dev/pts/8'&gt;
-​      &lt;source path='/dev/pts/8'/&gt;
-​      &lt;log file='/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log' append='off'/&gt;
-​      &lt;target type='serial' port='0'/&gt;
-​      &lt;alias name='serial0'/&gt;
-​    &lt;/console&gt;
-​    &lt;input type='tablet' bus='usb'&gt;
-​      &lt;alias name='input0'/&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">interface</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">serial</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pty'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">path</span>=<span class="hljs-string">'/dev/pts/8'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">log</span> <span class="hljs-attr">file</span>=<span class="hljs-string">'/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log'</span> <span class="hljs-attr">append</span>=<span class="hljs-string">'off'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">target</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'isa-serial'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'0'</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">model</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'isa-serial'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">target</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'serial0'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">serial</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">console</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pty'</span> <span class="hljs-attr">tty</span>=<span class="hljs-string">'/dev/pts/8'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">path</span>=<span class="hljs-string">'/dev/pts/8'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">log</span> <span class="hljs-attr">file</span>=<span class="hljs-string">'/var/lib/nova/instances/bf8f03d1-5e96-4f63-8348-5e703d2c8c01/console.log'</span> <span class="hljs-attr">append</span>=<span class="hljs-string">'off'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">target</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'serial'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'0'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'serial0'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">console</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'tablet'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'usb'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'input0'</span>/&gt;</span>
 
-      &lt;address type='usb' bus='0' port='1'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'usb'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'1'</span>/&gt;</span>
 
-​    &lt;/input&gt;
-​    &lt;input type='mouse' bus='ps2'&gt;
-​      &lt;alias name='input1'/&gt;
-​    &lt;/input&gt;
-​    &lt;input type='keyboard' bus='ps2'&gt;
-​      &lt;alias name='input2'/&gt;
-​    &lt;/input&gt;
-​    &lt;graphics type='vnc' port='5906' autoport='yes' listen='192.168.110.1' keymap='en-us'&gt;
-​      &lt;listen type='address' address='192.168.110.1'/&gt;
-​    &lt;/graphics&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">input</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'mouse'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'ps2'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'input1'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">input</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'keyboard'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'ps2'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'input2'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">input</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">graphics</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'vnc'</span> <span class="hljs-attr">port</span>=<span class="hljs-string">'5906'</span> <span class="hljs-attr">autoport</span>=<span class="hljs-string">'yes'</span> <span class="hljs-attr">listen</span>=<span class="hljs-string">'198.51.100.1'</span> <span class="hljs-attr">keymap</span>=<span class="hljs-string">'en-us'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">listen</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'address'</span> <span class="hljs-attr">address</span>=<span class="hljs-string">'198.51.100.1'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">graphics</span>&gt;</span>
 
-    &lt;video&gt;
-      &lt;model type='cirrus' vram='16384' heads='1' primary='yes'/&gt;
-      &lt;alias name='video0'/&gt;
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x02' function='0x0'/&gt;
-    &lt;/video&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">video</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">model</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'cirrus'</span> <span class="hljs-attr">vram</span>=<span class="hljs-string">'16384'</span> <span class="hljs-attr">heads</span>=<span class="hljs-string">'1'</span> <span class="hljs-attr">primary</span>=<span class="hljs-string">'yes'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'video0'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x02'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x0'</span>/&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">video</span>&gt;</span>
 
-​    &lt;memballoon model='virtio'&gt;
-​      &lt;stats period='10'/&gt;
-​      &lt;alias name='balloon0'/&gt;
+    <span class="hljs-tag">&lt;<span class="hljs-name">memballoon</span> <span class="hljs-attr">model</span>=<span class="hljs-string">'virtio'</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">stats</span> <span class="hljs-attr">period</span>=<span class="hljs-string">'10'</span>/&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">alias</span> <span class="hljs-attr">name</span>=<span class="hljs-string">'balloon0'</span>/&gt;</span>
 
-      &lt;address type='pci' domain='0x0000' bus='0x00' slot='0x05' function='0x0'/&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">address</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'pci'</span> <span class="hljs-attr">domain</span>=<span class="hljs-string">'0x0000'</span> <span class="hljs-attr">bus</span>=<span class="hljs-string">'0x00'</span> <span class="hljs-attr">slot</span>=<span class="hljs-string">'0x05'</span> <span class="hljs-attr">function</span>=<span class="hljs-string">'0x0'</span>/&gt;</span>
 
-​    &lt;/memballoon&gt;
-  &lt;/devices&gt;
-  &lt;seclabel type='dynamic' model='dac' relabel='yes'&gt;
-​    &lt;label&gt;+42436:+42436&lt;/label&gt;
-​    &lt;imagelabel&gt;+42436:+42436&lt;/imagelabel&gt;
-  &lt;/seclabel&gt;
-&lt;/domain&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">memballoon</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">devices</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">seclabel</span> <span class="hljs-attr">type</span>=<span class="hljs-string">'dynamic'</span> <span class="hljs-attr">model</span>=<span class="hljs-string">'dac'</span> <span class="hljs-attr">relabel</span>=<span class="hljs-string">'yes'</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>+42436:+42436<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">imagelabel</span>&gt;</span>+42436:+42436<span class="hljs-tag">&lt;/<span class="hljs-name">imagelabel</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">seclabel</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">domain</span>&gt;</span>
 </code></pre>
 <h2 id="11查看虚拟机网络信息">11、查看虚拟机网络信息</h2>
-<pre><code>openstack network list|grep hl
+<pre><code class="lang-text">openstack network list|grep hl
 | 1221dbf4-fb34-4517-8f2e-738a14070271 | hl      | fd08b9a6-5429-4015-a8ad-02df4c4103b0 |
 </code></pre>
 <h2 id="12查看网络子网信息">12、查看网络子网信息</h2>
-<pre><code>openstack subnet list |grep fd08b9a6-5429-4015-a8ad-02df4c4103b0
-| fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.168.10.0/24  |
+<pre><code class="lang-text">openstack subnet list |grep fd08b9a6-5429-4015-a8ad-02df4c4103b0
+| fd08b9a6-5429-4015-a8ad-02df4c4103b0 | tmp-subnet-1221dbf4-fb34-4517-8f2e-738a14070271 | 1221dbf4-fb34-4517-8f2e-738a14070271 | 192.0.2.0/24  |
 </code></pre>
 <h2 id="13查看子网详情">13、查看子网详情</h2>
-<pre><code>openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
+<pre><code class="lang-text">openstack subnet show fd08b9a6-5429-4015-a8ad-02df4c4103b0
 +-------------------+-----------------------------------------------------+
 | Field             | Value                                               |
 +-------------------+-----------------------------------------------------+
-| allocation_pools  | 192.168.10.2-192.168.10.254                         |
-| cidr              | 192.168.10.0/24                                     |
+| allocation_pools  | 192.0.2.2-192.0.2.254                               |
+| cidr              | 192.0.2.0/24                                        |
 | created_at        | 2019-01-04T03:24:05Z                                |
 | description       |                                                     |
 | dns_nameservers   | 114.114.114.114                                     |
 | enable_dhcp       | True                                                |
-| gateway_ip        | 192.168.10.1                                        |
+| gateway_ip        | 192.0.2.1                                           |
 | host_routes       |                                                     |
 | id                | fd08b9a6-5429-4015-a8ad-02df4c4103b0                |
 | ip_version        | 4                                                   |
@@ -3446,7 +3453,7 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
 +-------------------+-----------------------------------------------------+
 </code></pre>
 <h2 id="14查看网络详情">14、查看网络详情</h2>
-<pre><code>openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
+<pre><code class="lang-text">openstack network show 1221dbf4-fb34-4517-8f2e-738a14070271
 
 +---------------------------+--------------------------------------+
 | Field                     | Value                                |
@@ -3488,38 +3495,37 @@ rbd import /opt/volume-7b7b6f1b-56dc-4502-8e13-9bcfa3a7168b volumes/volume-7b7b6
 openstack security group rule create <span class="hljs-attr">--proto</span> tcp <span class="hljs-attr">--dst-port</span> 22 default
 </code></pre>
 <h2 id="17创建网络">17、创建网络</h2>
-<pre><code>openstack network create hl --provider-network-type vxlan
-openstack subnet create hl-subnet --network hl --subnet-range 192.168.10.0/24
-openstack network create --external --provider-physical-network physnet1 \
-    --provider-network-type flat public1
-openstack subnet create --no-dhcp \
-    --allocation-pool start=192.168.21.120,end=192.168.21.130 --network public1 \
-    --subnet-range 192.168.21.0/24 --gateway 192.168.21.1 public1-subnet
+<pre><code class="lang-bash">openstack network create hl <span class="hljs-attr">--provider-network-type</span> vxlan
+openstack subnet create hl-subnet <span class="hljs-attr">--network</span> hl <span class="hljs-attr">--subnet-range</span> 192.0.2.0/24
+openstack network create <span class="hljs-attr">--external</span> <span class="hljs-attr">--provider-physical-network</span> physnet1 \
+    <span class="hljs-attr">--provider-network-type</span> flat public1
+openstack subnet create <span class="hljs-attr">--no-dhcp</span> \
+    <span class="hljs-attr">--allocation-pool</span> start=203.0.113.120,end=203.0.113.130 <span class="hljs-attr">--network</span> public1 \
+    <span class="hljs-attr">--subnet-range</span> 203.0.113.0/24 <span class="hljs-attr">--gateway</span> 203.0.113.1 public1-subnet
     
-openstack network create --provider-network-type vxlan --share --enable demo-net
-openstack subnet create --subnet-range 10.0.0.0/24 --network demo-net \
-    --gateway 10.0.0.1 --dns-nameserver 114.114.114.114 demo-subnet
+openstack network create <span class="hljs-attr">--provider-network-type</span> vxlan <span class="hljs-attr">--share</span> <span class="hljs-attr">--enable</span> demo-net
+openstack subnet create <span class="hljs-attr">--subnet-range</span> 10.0.0.0/24 <span class="hljs-attr">--network</span> demo-net \
+    <span class="hljs-attr">--gateway</span> 10.0.0.1 <span class="hljs-attr">--dns-nameserver</span> 114.114.114.114 demo-subnet
 openstack router create demo-router
 openstack router add subnet demo-router demo-subnet
-openstack router set --external-gateway public1 demo-router
+openstack router <span class="hljs-built_in">set</span> <span class="hljs-attr">--external-gateway</span> public1 demo-router
 </code></pre>
 <h2 id="18创建虚拟机">18、创建虚拟机</h2>
-<pre><code>nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
+<pre><code class="lang-bash">nova boot <span class="hljs-attr">--flavor</span> 0 <span class="hljs-attr">--image</span> 796cabf0-6ac1-4520-ad5c-c726fa370d9d <span class="hljs-attr">--nic</span> auto hl
+nova boot <span class="hljs-attr">--flavor</span> 03ee3258-8e54-4b4f-ba58-86250b98bbb4 <span class="hljs-attr">--image</span> 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 <span class="hljs-attr">--nic</span> auto hl
 </code></pre>
+<blockquote>
+<p><code>nova boot</code> 为旧 CLI，<code>--nic auto</code> 表示自动分配项目可用网络。统一 CLI 等价命令：<code>openstack server create --flavor &lt;flavor&gt; --image &lt;镜像ID&gt; --network &lt;网络ID&gt; hl</code>。</p>
+</blockquote>
 <p>原问答已不可访问。使用对应版本的 <a href="https://docs.openstack.org/nova/latest/admin/" target="_blank">Nova 管理文档</a> 核对实例和 libvirt 配置。</p>
 <h2 id="19查看数据库中虚拟机信息">19、查看数据库中虚拟机信息</h2>
-<pre><code>MariaDB [nova]&gt; select*from block_device_mapping where instance_uuid='a168e661-73d5-4c9b-ba00-7c16557f7fe8';
+<pre><code class="lang-text">MariaDB [nova]&gt; select*from block_device_mapping where instance_uuid='a168e661-73d5-4c9b-ba00-7c16557f7fe8';
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 | created_at          | updated_at          | deleted_at | id    | device_name | delete_on_termination | snapshot_id | volume_id | volume_size | no_device | connection_info | instance_uuid                        | deleted | source_type | destination_type | guest_format | device_type | disk_bus | boot_index | image_id                             | tag  | attachment_id | uuid                                 |
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 | 2019-01-15 08:23:48 | 2019-01-15 08:23:48 | NULL       | 51874 | /dev/vda    |                     1 | NULL        | NULL      |        NULL |         0 | NULL            | a168e661-73d5-4c9b-ba00-7c16557f7fe8 |       0 | image       | local            | NULL         | disk        | NULL     |          0 | 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 | NULL | NULL          | 2febe1b0-9730-4c4a-9a73-34f9bccffb01 |
 +---------------------+---------------------+------------+-------+-------------+-----------------------+-------------+-----------+-------------+-----------+-----------------+--------------------------------------+---------+-------------+------------------+--------------+-------------+----------+------------+--------------------------------------+------+---------------+--------------------------------------+
 1 row in set (0.00 sec)
-</code></pre>
-<h2 id="20创建虚拟机">20、创建虚拟机</h2>
-<pre><code>nova boot --flavor 03ee3258-8e54-4b4f-ba58-86250b98bbb4 --image 8b7e3b42-c5f3-4d4c-b083-a0aeaaf7df86 --nic auto hl
-
-nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
 </code></pre>
 
                                 
@@ -3547,7 +3553,7 @@ nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"next":{"title":"OpenStack 与海光 CPU 兼容记录","level":"1.19.14","depth":2,"path":"notes/openstack/openstack_hygon_patch.md","ref":"notes/openstack/openstack_hygon_patch.md","articles":[]},"previous":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/migrate_to_other_platform.md","mtime":"2026-12-29T01:39:13.469Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"迁移虚拟机到其他平台","level":"1.19.13","depth":2,"next":{"title":"OpenStack 与海光 CPU 兼容记录","level":"1.19.14","depth":2,"path":"notes/openstack/openstack_hygon_patch.md","ref":"notes/openstack/openstack_hygon_patch.md","articles":[]},"previous":{"title":"OpenStack Windows 虚拟机分辨率问题","level":"1.19.12","depth":2,"path":"notes/openstack/openstack_win_vm_diaplay.md","ref":"notes/openstack/openstack_win_vm_diaplay.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/openstack/migrate_to_other_platform.md","mtime":"2026-12-29T05:58:30.452Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3570,8 +3576,8 @@ nova boot --flavor 0 --image 796cabf0-6ac1-4520-ad5c-c726fa370d9d --nic auto hl
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

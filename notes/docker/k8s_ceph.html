@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3079,25 +3079,29 @@
 <li>新建存储先核对 <a href="../ceph/ceph.html">Ceph 集群健康和存储池</a>。</li>
 </ul>
 <h2 id="1创建pool">1、创建pool</h2>
+<blockquote>
+<p>新版 Ceph 可省略 PG 数交由 autoscaler 分配，旧版需显式指定，如 <code>ceph osd pool create k8s 32 32</code>。</p>
+</blockquote>
 <pre><code class="lang-bash">ceph osd pool create k8s
 rbd pool init k8s
 </code></pre>
 <h2 id="2配置-ceph-csi">2、配置 ceph-csi</h2>
 <h3 id="1生成-ceph-client-认证">1、生成 ceph client 认证</h3>
-<pre><code>ceph auth get-or-create client.k8s mon 'profile rbd' osd 'profile rbd pool=k8s' mgr 'profile rbd pool=k8s'
+<pre><code class="lang-bash">ceph auth get-or-create client.k8s mon <span class="hljs-string">'profile rbd'</span> osd <span class="hljs-string">'profile rbd pool=k8s'</span> mgr <span class="hljs-string">'profile rbd pool=k8s'</span>
 [client.k8s]
     key = &lt;CEPH_CLIENT_KEY&gt;
 </code></pre>
 <h3 id="2生成-ceph-csi-configmap">2、生成 ceph-csi configmap</h3>
-<pre><code>ceph mon dump
-&lt;...&gt;
+<pre><code class="lang-bash">ceph mon dump
+</code></pre>
+<pre><code class="lang-text">&lt;...&gt;
 fsid b9127830-b0cc-4e34-aa47-9d1a2e9949a8
 &lt;...&gt;
-0: [v2:192.168.1.1:3300/0,v1:192.168.1.1:6789/0] mon.a
-1: [v2:192.168.1.2:3300/0,v1:192.168.1.2:6789/0] mon.b
-2: [v2:192.168.1.3:3300/0,v1:192.168.1.3:6789/0] mon.c
+0: [v2:&lt;MON_IP_1&gt;:3300/0,v1:&lt;MON_IP_1&gt;:6789/0] mon.a
+1: [v2:&lt;MON_IP_2&gt;:3300/0,v1:&lt;MON_IP_2&gt;:6789/0] mon.b
+2: [v2:&lt;MON_IP_3&gt;:3300/0,v1:&lt;MON_IP_3&gt;:6789/0] mon.c
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; csi-config-map.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-config-map.yaml
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -3107,19 +3111,19 @@ data:
       {
         "clusterID": "b9127830-b0cc-4e34-aa47-9d1a2e9949a8",
         "monitors": [
-          "192.168.1.1:6789",
-          "192.168.1.2:6789",
-          "192.168.1.3:6789"
+          "&lt;MON_IP_1&gt;:6789",
+          "&lt;MON_IP_2&gt;:6789",
+          "&lt;MON_IP_3&gt;:6789"
         ]
       }
     ]
 metadata:
   name: ceph-csi-config
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> csi-config-map.yaml
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; csi-kms-config-map.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-kms-config-map.yaml
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -3128,11 +3132,11 @@ data:
     {}
 metadata:
   name: ceph-csi-encryption-kms-config
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> csi-kms-config-map.yaml
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; ceph-config-map.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; ceph-config-map.yaml
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -3146,12 +3150,12 @@ data:
   keyring: |
 metadata:
   name: ceph-config
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> ceph-config-map.yaml
 </code></pre>
 <h3 id="3生成-ceph-csi-cephx-secret">3、生成 ceph-csi cephx secret</h3>
-<pre><code>cat &lt;&lt;EOF &gt; csi-rbd-secret.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-rbd-secret.yaml
 ---
 apiVersion: v1
 kind: Secret
@@ -3161,12 +3165,12 @@ metadata:
 stringData:
   userID: k8s
   userKey: &lt;CEPH_CLIENT_KEY&gt;
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> csi-rbd-secret.yaml
 </code></pre>
 <h3 id="4配置-ceph-csi-插件">4、配置 ceph-csi 插件</h3>
-<pre><code>cat &lt;&lt;EOF &gt; csi-provisioner-rbac.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-provisioner-rbac.yaml
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -3278,9 +3282,9 @@ roleRef:
   kind: Role
   name: rbd-external-provisioner-cfg
   apiGroup: rbac.authorization.k8s.io
-EOF
+EOF</span>
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; csi-nodeplugin-rbac.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-nodeplugin-rbac.yaml
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -3327,12 +3331,12 @@ roleRef:
   kind: ClusterRole
   name: rbd-csi-nodeplugin
   apiGroup: rbac.authorization.k8s.io
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-provisioner-rbac.yaml
 kubectl apply <span class="hljs-attr">-f</span> https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-nodeplugin-rbac.yaml
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; csi-rbdplugin-provisioner.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-rbdplugin-provisioner.yaml
 ---
 kind: Service
 apiVersion: v1
@@ -3566,9 +3570,9 @@ spec:
           emptyDir: {
             medium: "Memory"
           }
-EOF
+EOF</span>
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; csi-rbdplugin.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-rbdplugin.yaml
 ---
 kind: DaemonSet
 apiVersion: apps/v1
@@ -3778,7 +3782,7 @@ spec:
       targetPort: 8680
   selector:
     app: csi-rbdplugin
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">wget https://raw.githubusercontent.com/ceph/ceph-csi/master/deploy/rbd/kubernetes/csi-rbdplugin-provisioner.yaml
 kubectl apply <span class="hljs-attr">-f</span> csi-rbdplugin-provisioner.yaml
@@ -3787,7 +3791,7 @@ kubectl apply <span class="hljs-attr">-f</span> csi-rbdplugin.yaml
 </code></pre>
 <h2 id="3使用-ceph-块设备">3、使用 ceph 块设备</h2>
 <h3 id="1创建-storageclass">1、创建 storageclass</h3>
-<pre><code>cat &lt;&lt;EOF &gt; csi-rbd-sc.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; csi-rbd-sc.yaml
 ---
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -3808,12 +3812,12 @@ reclaimPolicy: Delete
 allowVolumeExpansion: true
 mountOptions:
    - discard
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> csi-rbd-sc.yaml
 </code></pre>
-<h3 id="2创建-pesistentvolumeclaim">2、创建 PesistentVolumeClaim</h3>
-<pre><code>cat &lt;&lt;EOF &gt; raw-block-pvc.yaml
+<h3 id="2创建-persistentvolumeclaim">2、创建 PersistentVolumeClaim</h3>
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; raw-block-pvc.yaml
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -3827,11 +3831,11 @@ spec:
     requests:
       storage: 1Gi
   storageClassName: csi-rbd-sc
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> raw-block-pvc.yaml
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; raw-block-pod.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; raw-block-pod.yaml
 ---
 apiVersion: v1
 kind: Pod
@@ -3850,11 +3854,11 @@ spec:
     - name: data
       persistentVolumeClaim:
         claimName: raw-block-pvc
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> raw-block-pod.yaml
 </code></pre>
-<pre><code>cat &lt;&lt;EOF &gt; pvc.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; pvc.yaml
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -3868,12 +3872,12 @@ spec:
     requests:
       storage: 1Gi
   storageClassName: csi-rbd-sc
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> pvc.yaml
 </code></pre>
 <h2 id="4使用-demo">4、使用 demo</h2>
-<pre><code>cat &lt;&lt;EOF &gt; pod.yaml
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">EOF &gt; pod.yaml
 ---
 apiVersion: v1
 kind: Pod
@@ -3891,7 +3895,7 @@ spec:
       persistentVolumeClaim:
         claimName: rbd-pvc
         readOnly: false
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">kubectl apply <span class="hljs-attr">-f</span> pod.yaml
 </code></pre>
@@ -3921,7 +3925,7 @@ EOF
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"next":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"previous":{"title":"Ceph 配置与性能调优","level":"1.17.3","depth":2,"path":"notes/ceph/cephconf.md","ref":"notes/ceph/cephconf.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_ceph.md","mtime":"2026-12-29T01:39:13.463Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Kubernetes 接入 Ceph CSI","level":"1.17.4","depth":2,"next":{"title":"MinIO 对象存储","level":"1.17.5","depth":2,"path":"notes/linux/minio.md","ref":"notes/linux/minio.md","articles":[]},"previous":{"title":"Ceph 配置与性能调优","level":"1.17.3","depth":2,"path":"notes/ceph/cephconf.md","ref":"notes/ceph/cephconf.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/k8s_ceph.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3944,8 +3948,8 @@ EOF
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

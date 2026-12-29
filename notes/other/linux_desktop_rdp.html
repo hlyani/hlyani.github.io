@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="../docker/k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="../docker/apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3162,8 +3162,7 @@
 <p>CentOS</p>
 </blockquote>
 <pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> epel-release
-</code></pre>
-<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> xrdp
+yum install <span class="hljs-attr">-y</span> xrdp
 </code></pre>
 <blockquote>
 <p>Ubuntu</p>
@@ -3178,12 +3177,12 @@ systemctl <span class="hljs-built_in">enable</span> xrdp
 <pre><code class="lang-bash">netstat <span class="hljs-attr">-antup</span> | grep xrdp
 </code></pre>
 <h3 id="4其他关闭防火墙或允许-3389">4、其他，关闭防火墙或允许 3389</h3>
-<pre><code>firewall-cmd --permanent --zone=public --add-port=3389/tcp
-firewall-cmd –reload
+<pre><code class="lang-bash">firewall-cmd <span class="hljs-attr">--permanent</span> <span class="hljs-attr">--zone</span>=public <span class="hljs-attr">--add-port</span>=3389/tcp
+firewall-cmd <span class="hljs-attr">--reload</span>
 
-# seliunux 设置
-chcon --type=bin_t /usr/sbin/xrdp
-chcon --type=bin_t /usr/sbin/xrdp-sesman
+<span class="hljs-comment"># SELinux 设置</span>
+<span class="hljs-built_in">chcon</span> <span class="hljs-attr">--type</span>=bin_t /usr/sbin/xrdp
+<span class="hljs-built_in">chcon</span> <span class="hljs-attr">--type</span>=bin_t /usr/sbin/xrdp-sesman
 </code></pre>
 <h2 id="三安装桌面">三、安装桌面</h2>
 <h3 id="1安装-xfce-desktop">1、安装 xfce Desktop</h3>
@@ -3191,27 +3190,27 @@ chcon --type=bin_t /usr/sbin/xrdp-sesman
 <p>XFCE是最轻量级的桌面环境之一。它速度快，系统资源少，但在视觉上仍然很吸引人。此外，它有一个非常活跃的社区，因此有许多定制选项可用。</p>
 </blockquote>
 <h4 id="1-安装">1) 安装</h4>
-<pre><code>yum install -y epel-release
-yum groupinstall -y "Xfce"            
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> epel-release
+yum groupinstall <span class="hljs-attr">-y</span> <span class="hljs-string">"Xfce"</span>
 reboot
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"xfce4-session"</span> &gt; ~/.Xclients
 <span class="hljs-built_in">chmod</span> a+x ~/.Xclients
 </code></pre>
-<h4 id="2卸载">2）卸载</h4>
+<h4 id="2-卸载">2) 卸载</h4>
 <pre><code class="lang-bash">yum groupremove <span class="hljs-attr">-y</span> <span class="hljs-string">"Xfce"</span>
 yum remove <span class="hljs-attr">-y</span> libxfce4*
 </code></pre>
 <h3 id="2安装mate-desktop">2、安装MATE Desktop</h3>
 <h4 id="1-安装-1">1) 安装</h4>
-<pre><code>yum install -y epel-release
-yum groupinstall -y "MATE Desktop"
+<pre><code class="lang-bash">yum install <span class="hljs-attr">-y</span> epel-release
+yum groupinstall <span class="hljs-attr">-y</span> <span class="hljs-string">"MATE Desktop"</span>
 reboot
 </code></pre>
 <pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"mate-session"</span> &gt; ~/.Xclients
 <span class="hljs-built_in">chmod</span> a+x ~/.Xclients
 </code></pre>
-<h4 id="2卸载-1">2）卸载</h4>
+<h4 id="2-卸载-1">2) 卸载</h4>
 <pre><code class="lang-bash">yum groupremove <span class="hljs-attr">-y</span> <span class="hljs-string">"MATE Desktop"</span>
 yum autoremove <span class="hljs-attr">-y</span>
 </code></pre>
@@ -3219,7 +3218,7 @@ yum autoremove <span class="hljs-attr">-y</span>
 <h4 id="1-安装-2">1) 安装</h4>
 <pre><code class="lang-bash">yum groupinstall <span class="hljs-string">"GNOME DESKTOP"</span> <span class="hljs-attr">-y</span>
 </code></pre>
-<h4 id="2启动">2）启动</h4>
+<h4 id="2-启动">2) 启动</h4>
 <pre><code class="lang-bash">systemctl get-default
 </code></pre>
 <blockquote>
@@ -3234,16 +3233,17 @@ yum autoremove <span class="hljs-attr">-y</span>
 </blockquote>
 <pre><code class="lang-bash">systemctl isolate graphical.target
 </code></pre>
-<h3 id="4卸载">4、卸载</h3>
+<h3 id="4卸载-gnome-desktop">4、卸载 GNOME Desktop</h3>
 <pre><code class="lang-bash">yum groupremove <span class="hljs-attr">-y</span> <span class="hljs-string">"GNOME Desktop"</span>
 yum autoremove <span class="hljs-attr">-y</span>
 </code></pre>
 <h2 id="四rdp-连接工具">四、RDP 连接工具</h2>
+<p>更多跨平台工具见下文<a href="#%E4%BA%94%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86">远程连接工具合集</a>。</p>
 <h3 id="1mremoteng">1、mRemoteNG</h3>
 <p><a href="https://github.com/mRemoteNG/mRemoteNG" target="_blank">mRemoteNG</a></p>
 <h3 id="2multidesk">2、multidesk</h3>
 <p><a href="https://www.syvik.com/multidesk/index_chs.htm" target="_blank">multidesk</a></p>
-<h3 id="3remmia">3、remmia</h3>
+<h3 id="3remmina">3、Remmina</h3>
 <blockquote>
 <p>Debian/Ubuntu</p>
 </blockquote>
@@ -3257,8 +3257,8 @@ yum autoremove <span class="hljs-attr">-y</span>
 <blockquote>
 <p>Fedora 22</p>
 </blockquote>
-<pre><code>dnf copr enable hubbitus/remmina-next
-dnf upgrade --refresh 'remmina*' 'freerdp*'
+<pre><code class="lang-bash">dnf copr <span class="hljs-built_in">enable</span> hubbitus/remmina-next
+dnf upgrade <span class="hljs-attr">--refresh</span> <span class="hljs-string">'remmina*'</span> <span class="hljs-string">'freerdp*'</span>
 </code></pre>
 <h2 id="五远程连接工具合集">五、远程连接工具合集</h2>
 <table>
@@ -3273,151 +3273,151 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
 <tbody><tr>
 <td>teamviewer</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cudGVhbXZpZXdlci5jb20v" target="_blank">https://www.teamviewer.com/</a></td>
+<td><a href="https://www.teamviewer.com/" target="_blank">https://www.teamviewer.com/</a></td>
 <td>远程桌面工具，私有远程tv协议</td>
 </tr>
 <tr>
 <td>anydesk</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9hbnlkZXNrLmNvbS8=" target="_blank">https://anydesk.com/</a></td>
+<td><a href="https://anydesk.com/" target="_blank">https://anydesk.com/</a></td>
 <td>类似teamviewer</td>
 </tr>
 <tr>
 <td>Radmin</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5yYWRtaW4uY24v" target="_blank">http://www.radmin.cn/</a></td>
+<td><a href="http://www.radmin.cn/" target="_blank">http://www.radmin.cn/</a></td>
 <td>远程桌面工具</td>
 </tr>
 <tr>
 <td>xt800</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy54dDgwMC5jbg==" target="_blank">http://www.xt800.cn</a>/</td>
+<td><a href="http://www.xt800.cn" target="_blank">http://www.xt800.cn</a></td>
 <td>国内首家支持多平台、多终端的远程运维和支持平台</td>
 </tr>
 <tr>
 <td>GoToMyPC</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9nb3RvbXlwYy5lbi5zb2Z0b25pYy5jb20=" target="_blank">https://gotomypc.en.softonic.com</a></td>
+<td><a href="https://gotomypc.en.softonic.com" target="_blank">https://gotomypc.en.softonic.com</a></td>
 <td>GoToMyPC是美国Citrix公司推出的远程控制软件，类似于国内网络人远程控制软件。</td>
 </tr>
 <tr>
 <td>网络人netman123</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL25ldG1hbjEyMy5jbg==" target="_blank">http://netman123.cn</a></td>
+<td><a href="http://netman123.cn" target="_blank">http://netman123.cn</a></td>
 <td></td>
 </tr>
 <tr>
 <td>Ammyy Admin</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5hbW15eS5jb20vY24vaW5kZXguaHRtbA==" target="_blank">http://www.ammyy.com/cn/index.html</a></td>
+<td><a href="http://www.ammyy.com/cn/index.html" target="_blank">http://www.ammyy.com/cn/index.html</a></td>
 <td></td>
 </tr>
 <tr>
 <td>FastX</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cuc3Rhcm5ldC5jb20vZmFzdHg=" target="_blank">https://www.starnet.com/fastx</a></td>
+<td><a href="https://www.starnet.com/fastx" target="_blank">https://www.starnet.com/fastx</a></td>
 <td></td>
 </tr>
 <tr>
 <td>3389远程服务器批量管理器</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi90aHJlYWQtNDgwOTYxLTEtMS5odG1s" target="_blank">http://www.46603.cn/</a> <a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cuNTJwb2ppZS5jbi90aHJlYWQtNDgwOTYxLTEtMS5odG1s" target="_blank">https://www.52pojie.cn/thread-480961-1-1.html</a></td>
+<td><a href="http://www.46603.cn/" target="_blank">http://www.46603.cn/</a> · <a href="https://www.52pojie.cn/thread-480961-1-1.html" target="_blank">https://www.52pojie.cn/thread-480961-1-1.html</a></td>
 <td>批量连接windows桌面</td>
 </tr>
 <tr>
 <td>multidesk</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5zeXZpay5jb20vbXVsdGlkZXNrL2luZGV4X2Nocy5odG0=" target="_blank">http://www.syvik.com/multidesk/index_chs.htm</a></td>
+<td><a href="http://www.syvik.com/multidesk/index_chs.htm" target="_blank">http://www.syvik.com/multidesk/index_chs.htm</a></td>
 <td>批量连接windows桌面</td>
 </tr>
 <tr>
 <td>Remmina</td>
 <td>linux</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5yZW1taW5hLm9yZy93cC8=" target="_blank">http://www.remmina.org/wp/</a></td>
+<td><a href="http://www.remmina.org/wp/" target="_blank">http://www.remmina.org/wp/</a></td>
 <td>Linux平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>PAC Manager</td>
 <td>linux</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9zb3VyY2Vmb3JnZS5uZXQvcHJvamVjdHMvcGFjbWFuYWdlci8=" target="_blank">https://sourceforge.net/projects/pacmanager/</a></td>
-<td>Linux平台全协议RDP/VNC/SSH等</td>
+<td><a href="https://sourceforge.net/projects/pacmanager/" target="_blank">https://sourceforge.net/projects/pacmanager/</a></td>
+<td>Linux平台SSH/Telnet等连接管理</td>
 </tr>
 <tr>
 <td>mRemoteNG</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9naXRodWIuY29tL21SZW1vdGVORy9tUmVtb3RlTkc=" target="_blank">https://github.com/mRemoteNG/mRemoteNG</a></td>
+<td><a href="https://github.com/mRemoteNG/mRemoteNG" target="_blank">https://github.com/mRemoteNG/mRemoteNG</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>MobaXterm</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9tb2JheHRlcm0ubW9iYXRlay5uZXQv" target="_blank">https://mobaxterm.mobatek.net/</a></td>
+<td><a href="https://mobaxterm.mobatek.net/" target="_blank">https://mobaxterm.mobatek.net/</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>FinalShell</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5ob3N0YnVmLmNvbS8=" target="_blank">http://www.hostbuf.com/</a></td>
+<td><a href="http://www.hostbuf.com/" target="_blank">http://www.hostbuf.com/</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>Remote Desktop Manager</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9yZW1vdGVkZXNrdG9wbWFuYWdlci5jb20v" target="_blank">https://remotedesktopmanager.com/</a></td>
+<td><a href="https://remotedesktopmanager.com/" target="_blank">https://remotedesktopmanager.com/</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>Terminals</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9naXRodWIuY29tL3Rlcm1pbmFscy1PcmlnaW4vVGVybWluYWxz" target="_blank">https://github.com/terminals-Origin/Terminals</a></td>
+<td><a href="https://github.com/terminals-Origin/Terminals" target="_blank">https://github.com/terminals-Origin/Terminals</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>Royal TSX</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cucm95YWxhcHBsaWNhdGlvbnMuY29tL3RzL3dpbi9mZWF0dXJlcw==" target="_blank">https://www.royalapplications.com/ts/win/features</a></td>
+<td><a href="https://www.royalapplications.com/ts/win/features" target="_blank">https://www.royalapplications.com/ts/win/features</a></td>
 <td>win平台全协议RDP/VNC/SSH等</td>
 </tr>
 <tr>
 <td>putty</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cucHV0dHkub3JnLw==" target="_blank">https://www.putty.org/</a></td>
+<td><a href="https://www.putty.org/" target="_blank">https://www.putty.org/</a></td>
 <td>简单的ssh工具</td>
 </tr>
 <tr>
 <td>KiTTY</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy45YmlzLm5ldC9raXR0eS8=" target="_blank">http://www.9bis.net/kitty/</a></td>
+<td><a href="http://www.9bis.net/kitty/" target="_blank">http://www.9bis.net/kitty/</a></td>
 <td>fork自putty的ssh工具</td>
 </tr>
 <tr>
 <td>Cmder</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9ibGlrZXIuZ2l0aHViLmlvL2NtZGVyLw==" target="_blank">https://bliker.github.io/cmder/</a></td>
+<td><a href="https://cmder.app/" target="_blank">https://cmder.app/</a></td>
 <td>win下的命令行扩展，配合kitty使用</td>
 </tr>
 <tr>
 <td>SecureCRT</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cudmFuZHlrZS5jb20vcHJvZHVjdHMvc2VjdXJlY3J0L2luZGV4Lmh0bWw=" target="_blank">https://www.vandyke.com/products/securecrt/index.html</a></td>
+<td><a href="https://www.vandyke.com/products/securecrt/index.html" target="_blank">https://www.vandyke.com/products/securecrt/index.html</a></td>
 <td>ssh的终端仿真工具</td>
 </tr>
 <tr>
 <td>VNC Connect</td>
 <td>多平台</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cucmVhbHZuYy5jb20vZW4vY29ubmVjdC9kb3dubG9hZC92bmMv" target="_blank">https://www.realvnc.com/en/connect/download/vnc/</a></td>
+<td><a href="https://www.realvnc.com/en/connect/download/vnc/" target="_blank">https://www.realvnc.com/en/connect/download/vnc/</a></td>
 <td>连接VNC server的客户端</td>
 </tr>
 <tr>
 <td>rdesktop</td>
 <td>linux</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3d3dy5yZGVza3RvcC5vcmcv" target="_blank">http://www.rdesktop.org/</a></td>
+<td><a href="http://www.rdesktop.org/" target="_blank">http://www.rdesktop.org/</a></td>
 <td>linux下远程连接windows的工具</td>
 </tr>
 <tr>
 <td>ConnectBot</td>
 <td>安卓</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9jb25uZWN0Ym90Lm9yZw==" target="_blank">https://connectbot.org</a></td>
+<td><a href="https://connectbot.org" target="_blank">https://connectbot.org</a></td>
 <td></td>
 </tr>
 <tr>
@@ -3429,67 +3429,67 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
 <tr>
 <td>Bitvise SSH Client</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cuYml0dmlzZS5jb20v" target="_blank">https://www.bitvise.com/</a></td>
+<td><a href="https://www.bitvise.com/" target="_blank">https://www.bitvise.com/</a></td>
 <td></td>
 </tr>
 <tr>
 <td>Xshell</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cubmV0c2FyYW5nLmNvbS9wcm9kdWN0cy94c2hfb3ZlcnZpZXcuaHRtbA==" target="_blank">https://www.netsarang.com/products/xsh_overview.html</a></td>
-<td>widows下的ssh连接工具</td>
+<td><a href="https://www.netsarang.com/products/xsh_overview.html" target="_blank">https://www.netsarang.com/products/xsh_overview.html</a></td>
+<td>Windows下的ssh连接工具</td>
 </tr>
 <tr>
 <td>Chrome Secure Shell</td>
 <td>浏览器</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9jaHJvbWUuZ29vZ2xlLmNvbS93ZWJzdG9yZS9kZXRhaWwvc2VjdXJlLXNoZWxsL3BuaGVjaGFwZmFpbmRqaG9tcGJuZmxjbGRhYmJnaGpv" target="_blank">https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo</a></td>
+<td><a href="https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo" target="_blank">https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo</a></td>
 <td>基于浏览器(Chrome)的ssh客户端</td>
 </tr>
 <tr>
-<td>FIreSSH</td>
+<td>FireSSH</td>
 <td>浏览器</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL2ZpcmVzc2gubmV0Lw==" target="_blank">http://firessh.net/</a></td>
+<td><a href="http://firessh.net/" target="_blank">http://firessh.net/</a></td>
 <td>基于浏览器(Firefox)的ssh客户端</td>
 </tr>
 <tr>
 <td>Butterfly</td>
 <td>浏览器</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly9naXRodWIuY29tL3BhcmFkb3h4eHplcm8vYnV0dGVyZmx5" target="_blank">https://github.com/paradoxxxzero/butterfly</a></td>
+<td><a href="https://github.com/paradoxxxzero/butterfly" target="_blank">https://github.com/paradoxxxzero/butterfly</a></td>
 <td>浏览器中运行的xterm.js兼容终端</td>
 </tr>
 <tr>
 <td>xterm.js</td>
 <td>浏览器</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly94dGVybWpzLm9yZy8=" target="_blank">https://xtermjs.org/</a></td>
-<td>基于浏览器的ssh客户端</td>
+<td><a href="https://xtermjs.org/" target="_blank">https://xtermjs.org/</a></td>
+<td>浏览器终端组件，需自行实现SSH等连接</td>
 </tr>
 <tr>
 <td>SSH Secure Shell Client</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cuc3NoLmNvbS9zc2gv" target="_blank">https://www.ssh.com/ssh/</a></td>
+<td><a href="https://www.ssh.com/ssh/" target="_blank">https://www.ssh.com/ssh/</a></td>
 <td></td>
 </tr>
 <tr>
 <td>NoMachine</td>
 <td>多平台</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cubm9tYWNoaW5lLmNvbS8=" target="_blank">https://www.nomachine.com/</a></td>
+<td><a href="https://www.nomachine.com/" target="_blank">https://www.nomachine.com/</a></td>
 <td>私有远程NX协议、SSH协议</td>
 </tr>
 <tr>
 <td>xpra</td>
 <td>多平台</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cDovL3hwcmEub3Jn" target="_blank">http://xpra.org</a></td>
+<td><a href="http://xpra.org" target="_blank">http://xpra.org</a></td>
 <td>私有远程xpra协议、SSH协议</td>
 </tr>
 <tr>
 <td>winscp</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93aW5zY3AubmV0L2VuZy9kb2NzL2xhbmc6Y2hz" target="_blank">https://winscp.net/eng/docs/lang:chs</a></td>
+<td><a href="https://winscp.net/eng/docs/lang:chs" target="_blank">https://winscp.net/eng/docs/lang:chs</a></td>
 <td>windows下向Linux的传输文件工具</td>
 </tr>
 <tr>
 <td>Xftp</td>
 <td>windows</td>
-<td><a href="https://www.yangxingzhen.com/wp-content/themes/begin/go.php?url=aHR0cHM6Ly93d3cubmV0c2FyYW5nLmNvbS9wcm9kdWN0cy94ZnBfb3ZlcnZpZXcuaHRtbA==" target="_blank">https://www.netsarang.com/products/xfp_overview.html</a></td>
+<td><a href="https://www.netsarang.com/products/xfp_overview.html" target="_blank">https://www.netsarang.com/products/xfp_overview.html</a></td>
 <td>windows下向Linux的传输文件工具</td>
 </tr>
 </tbody></table>
@@ -3510,7 +3510,7 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
                 </a>
                 
                 
-                <a href="obsidian.html" class="navigation navigation-next " aria-label="Next page: Obsidian">
+                <a href="obsidian.html" class="navigation navigation-next " aria-label="Next page: Obsidian 插件与 LLM Wiki">
                     <i class="fa fa-angle-right"></i>
                 </a>
                 
@@ -3519,7 +3519,7 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 远程桌面与 xrdp","level":"1.24.2","depth":2,"next":{"title":"Obsidian","level":"1.24.3","depth":2,"path":"notes/other/obsidian.md","ref":"notes/other/obsidian.md","articles":[]},"previous":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/linux_desktop_rdp.md","mtime":"2026-12-29T01:39:13.470Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Linux 远程桌面与 xrdp","level":"1.24.2","depth":2,"next":{"title":"Obsidian 插件与 LLM Wiki","level":"1.24.3","depth":2,"path":"notes/other/obsidian.md","ref":"notes/other/obsidian.md","articles":[]},"previous":{"title":"Android 调试桥（ADB）","level":"1.24.1","depth":2,"path":"notes/linux/adb.md","ref":"notes/linux/adb.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/other/linux_desktop_rdp.md","mtime":"2026-12-29T05:58:30.453Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3542,8 +3542,8 @@ dnf upgrade --refresh 'remmina*' 'freerdp*'
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>

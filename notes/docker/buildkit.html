@@ -42,7 +42,7 @@
         
     
 
-    <link rel="stylesheet" href="../../styles/reader.css?v=1798508361737">
+    <link rel="stylesheet" href="../../styles/reader.css?v=1798523920753">
 
         
     
@@ -104,7 +104,7 @@
                 <a href="../proxy.html">
             
                     
-                    proxy 相关
+                    Linux 与开发工具代理配置
             
                 </a>
             
@@ -117,7 +117,7 @@
                 <a href="../pip.html">
             
                     
-                    pip 源相关
+                    pip 与 uv 镜像源
             
                 </a>
             
@@ -130,7 +130,7 @@
                 <a href="../linux_source.html">
             
                     
-                    linux 源相关
+                    Alpine 与 Ubuntu 切换软件源
             
                 </a>
             
@@ -143,7 +143,7 @@
                 <a href="../git.html">
             
                     
-                    git 相关
+                    Git 常用命令与 GitLab 运维
             
                 </a>
             
@@ -156,7 +156,7 @@
                 <a href="../skills.html">
             
                     
-                    skills
+                    桌面系统与办公技巧
             
                 </a>
             
@@ -345,7 +345,7 @@
                 <a href="../ai/langgraph.html">
             
                     
-                    LangGraph
+                    LangGraph 开发环境
             
                 </a>
             
@@ -410,7 +410,7 @@
                 <a href="../ai/darknet_to_caffe.html">
             
                     
-                    Darknet to Caffe
+                    Darknet 转 Caffe 与 Ascend OM 模型转换
             
                 </a>
             
@@ -669,7 +669,7 @@
                 <a href="../linux/yum_install_conf.html">
             
                     
-                    YUM 安装文件冲突
+                    YUM 安装时的文件冲突
             
                 </a>
             
@@ -1233,7 +1233,7 @@
                 <a href="k8s_advance.html">
             
                     
-                    上下文、命名空间与节点工具
+                    Kubernetes 上下文、命名空间与节点调试
             
                 </a>
             
@@ -1505,7 +1505,7 @@
                 <a href="apisix_tuning.html">
             
                     
-                    APISIX 限速、压测与调优
+                    APISIX 限速、压测与 Nginx 调优
             
                 </a>
             
@@ -1602,7 +1602,7 @@
                 <a href="../linux/loki.html">
             
                     
-                    Loki 日志与超时排查
+                    Loki 日志查询与排查
             
                 </a>
             
@@ -1654,7 +1654,7 @@
                 <a href="../bigdata/elasticsearch.html">
             
                     
-                    Elasticsearch 集群健康
+                    Elasticsearch 集群健康检查
             
                 </a>
             
@@ -2017,7 +2017,7 @@
                 <a href="../other/ovirt_admin.html">
             
                     
-                    oVirt 身份集成与运维
+                    oVirt 身份集成、备份和运维
             
                 </a>
             
@@ -2568,7 +2568,7 @@
                 <a href="../bigdata/etl.html">
             
                     
-                    ETL 校验与去重
+                    ETL 入门：按订单号去重并核对金额
             
                 </a>
             
@@ -2594,7 +2594,7 @@
                 <a href="../python/urllib2.html">
             
                     
-                    Python 3 请求与 urllib2 旧例
+                    Python 网页请求与 urllib2 旧例
             
                 </a>
             
@@ -2821,7 +2821,7 @@
                 <a href="../bigdata/flume.html">
             
                     
-                    Flume 采集验证
+                    Flume 本地采集验证
             
                 </a>
             
@@ -2834,7 +2834,7 @@
                 <a href="../bigdata/storm.html">
             
                     
-                    Storm 拓扑与计数
+                    Storm 拓扑与计数核对
             
                 </a>
             
@@ -2957,7 +2957,7 @@
                 <a href="../other/ionic_cordova.html">
             
                     
-                    Ionic 与 Cordova 构建 Android
+                    Ionic 与 Cordova 构建 Android 应用
             
                 </a>
             
@@ -3015,7 +3015,7 @@
                 <a href="../other/obsidian.html">
             
                     
-                    Obsidian
+                    Obsidian 插件与 LLM Wiki
             
                 </a>
             
@@ -3074,33 +3074,34 @@
                                 <h1 id="buildkit-与-nerdctl-构建镜像">BuildKit 与 nerdctl 构建镜像</h1>
 <p>构建前用 <code>docker buildx ls</code> 确认选中的构建器和目标平台。构建成功后看输出方式，<code>--load</code> 用于将单平台产物装入本地镜像库，<code>--push</code> 会写入远程仓库。跨架构示例见<a href="multiarch.html">多平台构建</a>。</p>
 <h2 id="一部署">一、部署</h2>
-<h3 id="docker-buildxbuildkit">docker buildx/buildkit</h3>
+<h3 id="1安装-buildx-插件">1、安装 buildx 插件</h3>
 <pre><code class="lang-bash">wget https://github.com/docker/buildx/releases/download/v0.25.0/buildx-v0.25.0.linux-amd64
 <span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/.docker/cli-plugins
 <span class="hljs-built_in">cp</span> buildx-v0.25.0.linux-amd64 ~/.docker/cli-plugins/docker-buildx
 <span class="hljs-built_in">chmod</span> +x ~/.docker/cli-plugins/docker-buildx
 </code></pre>
-<h3 id="1下载">1、下载</h3>
+<h3 id="2下载">2、下载</h3>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> https://github.com/moby/buildkit/releases/download/v0.11.6/buildkit-v0.11.6.linux-amd64.tar.gz
 </code></pre>
-<h3 id="2安装">2、安装</h3>
+<h3 id="3安装">3、安装</h3>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> buildkit-v0.11.6.linux-amd64.tar.gz
 <span class="hljs-built_in">cp</span> bin/* /usr/bin/
 </code></pre>
-<h3 id="3启动">3、启动</h3>
+<h3 id="4启动">4、启动</h3>
 <h4 id="a用参数启动">a、用参数启动</h4>
-<pre><code>buildkitd &amp;
+<pre><code class="lang-bash">buildkitd &amp;
 
-buildkitd --oci-worker=false --containerd-worker=true &amp; 
+buildkitd <span class="hljs-attr">--oci-worker</span>=<span class="hljs-literal">false</span> <span class="hljs-attr">--containerd-worker</span>=<span class="hljs-literal">true</span> &amp; 
 </code></pre>
 <blockquote>
 <p>使用 --oci-worker=false --containerd-worker=true 参数,可以让buildkitd服务使用containerd后端</p>
+<p>containerd 的部署与 ctr/crictl 用法见 <a href="containerd.html">containerd、ctr 与 crictl</a>。</p>
 </blockquote>
 <h4 id="b使用配置文件启动">b、使用配置文件启动</h4>
 <p><a href="https://github.com/moby/buildkit/blob/master/docs/buildkitd.toml.md" target="_blank">buildkitd.toml</a></p>
 <pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /etc/buildkit/
 </code></pre>
-<pre><code>cat &gt; /etc/buildkit/buildkitd.toml &lt;&lt; EOF
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt; /etc/buildkit/buildkitd.toml &lt;&lt; <span class="hljs-string">EOF
 [worker.oci]
   enabled = false
 
@@ -3113,59 +3114,56 @@ buildkitd --oci-worker=false --containerd-worker=true &amp;
   # gckeepstorage sets storage limit for default gc profile, in MB.
   gckeepstorage = 9000
   
- [registry."192.168.0.127:3000"]
+ [registry."&lt;registry-host&gt;:3000"]
   http = true
   insecure = true
-EOF
+EOF</span>
 </code></pre>
 <blockquote>
-<p>配置使用containerd后端，禁用oic后端</p>
+<p>配置使用containerd后端，禁用oci后端</p>
 <p>配置命名空间default</p>
-<p>配置平台amd64</p>
+<p>配置平台amd64/arm64</p>
 <p>配置垃圾回收空间限制</p>
 </blockquote>
-<pre><code>buildkitd --config /etc/buildkit/buildkitd.toml &amp; 
+<pre><code class="lang-bash">buildkitd <span class="hljs-attr">--config</span> /etc/buildkit/buildkitd.toml &amp;
 </code></pre>
 <h4 id="c用-systemd-启动">c、用 systemd 启动</h4>
-<pre><code class="lang-ini">cat &gt; /usr/lib/systemd/system/buildkitd.service &lt;&lt;EOF
-<span class="hljs-section">[Unit]</span>
-<span class="hljs-attr">Description</span>=/usr/bin/buildkitd
-<span class="hljs-attr">ConditionPathExists</span>=/usr/bin/buildkitd
-<span class="hljs-attr">After</span>=containerd.service
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt; /usr/lib/systemd/system/buildkitd.service &lt;&lt;<span class="hljs-string">EOF
+[Unit]
+Description=/usr/bin/buildkitd
+ConditionPathExists=/usr/bin/buildkitd
+After=containerd.service
 
-<span class="hljs-section">[Service]</span>
-<span class="hljs-attr">Type</span>=simple
-<span class="hljs-attr">ExecStart</span>=/usr/bin/buildkitd
-<span class="hljs-attr">User</span>=root
-<span class="hljs-attr">Restart</span>=<span class="hljs-literal">on</span>-failure
-<span class="hljs-attr">RestartSec</span>=<span class="hljs-number">1500</span>ms
+[Service]
+Type=simple
+ExecStart=/usr/bin/buildkitd
+User=root
+Restart=on-failure
+RestartSec=1500ms
 
-<span class="hljs-section">[Install]</span>
-<span class="hljs-attr">WantedBy</span>=multi-user.target
-EOF
+[Install]
+WantedBy=multi-user.target
+EOF</span>
 </code></pre>
-<pre><code class="lang-ini">cat &gt; /usr/lib/systemd/system/buildkit.socket &lt;&lt;EOF
-<span class="hljs-section">[Unit]</span>
-<span class="hljs-attr">Description</span>=BuildKit
-<span class="hljs-attr">Documentation</span>=https://github.com/moby/buildkit
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt; /usr/lib/systemd/system/buildkit.socket &lt;&lt;<span class="hljs-string">EOF
+[Unit]
+Description=BuildKit
+Documentation=https://github.com/moby/buildkit
 
-<span class="hljs-section">[Socket]</span>
-<span class="hljs-attr">ListenStream</span>=%t/buildkit/buildkitd.sock
-<span class="hljs-attr">SocketMode</span>=<span class="hljs-number">0660</span>
+[Socket]
+ListenStream=%t/buildkit/buildkitd.sock
+SocketMode=0660
 
-<span class="hljs-section">[Install]</span>
-<span class="hljs-attr">WantedBy</span>=sockets.target
-EOF
+[Install]
+WantedBy=sockets.target
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">systemctl daemon-reload &amp;&amp; systemctl restart buildkitd &amp;&amp; systemctl <span class="hljs-built_in">enable</span> buildkitd
 </code></pre>
 <h2 id="二使用">二、使用</h2>
 <h3 id="1基本构建">1、基本构建</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. --output type=image,name=tmp:1.0.0
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">--output</span> <span class="hljs-built_in">type</span>=image,name=tmp:1.0.0
 </code></pre>
-<blockquote>
-<p>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. --output type=image,name=tmp:1.0.0</p>
-</blockquote>
 <blockquote>
 <p>frontend：使用dockerfile作为前端，也可以使用gateway.v0（未测试）。</p>
 </blockquote>
@@ -3177,45 +3175,48 @@ EOF
 </blockquote>
 <blockquote>
 <p>output 的 name： 表示构建的镜像名称</p>
+<p>注意：<code>type=image</code> 未加 <code>push=true</code> 时结果只留在构建缓存中，不会出现在 docker/nerdctl 的镜像列表；装入本地镜像库用 <code>type=docker</code>（见下文导出到 docker）。</p>
 </blockquote>
 <h3 id="2构建并推送">2、构建并推送</h3>
-<pre><code>buildctl build --frontend dockerfile.v0 --opt target=foo --opt build-arg:foo=bar --local context=. --local dockerfile=. --output type=image,name=docker.io/username/image,push=true
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span> dockerfile.v0 <span class="hljs-attr">--opt</span> target=foo <span class="hljs-attr">--opt</span> build-arg:foo=bar <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">--output</span> <span class="hljs-built_in">type</span>=image,name=docker.io/username/image,push=<span class="hljs-literal">true</span>
 </code></pre>
 <h3 id="3导出到本地目录">3、导出到本地目录</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. -o type=local,dest=./a
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">-o</span> <span class="hljs-built_in">type</span>=<span class="hljs-built_in">local</span>,dest=./a
 </code></pre>
 <h3 id="4导出到本地tar包">4、导出到本地tar包</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. -o type=docker,dest=./a.tar
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">-o</span> <span class="hljs-built_in">type</span>=docker,dest=./a.tar
 </code></pre>
 <h3 id="5导出到docker">5、导出到docker</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. -o type=docker,name=tmp:1.0.0 | docker load
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">-o</span> <span class="hljs-built_in">type</span>=docker,name=tmp:1.0.0 | docker load
 </code></pre>
 <h3 id="6导出为oci-tar-包">6、导出为oci tar 包</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --local context=. --local dockerfile=. -o type=oci,name=./a.tar
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">-o</span> <span class="hljs-built_in">type</span>=oci,dest=./a.tar
 </code></pre>
 <h3 id="7构建多平台镜像">7、构建多平台镜像</h3>
-<pre><code>buildctl build --frontend=dockerfile.v0 --opt platform=linux/amd64,linux/arm64 --local context=. --local dockerfile=. --output type=image,name=tmp:1.0.0
+<p>多平台构建需要 worker 支持对应平台（containerd worker 或 QEMU 模拟），跨架构准备见<a href="multiarch.html">多架构镜像与交叉编译</a>。</p>
+<pre><code class="lang-bash">buildctl build <span class="hljs-attr">--frontend</span>=dockerfile.v0 <span class="hljs-attr">--opt</span> platform=linux/amd64,linux/arm64 <span class="hljs-attr">--local</span> context=. <span class="hljs-attr">--local</span> dockerfile=. <span class="hljs-attr">--output</span> <span class="hljs-built_in">type</span>=image,name=tmp:1.0.0
 </code></pre>
 <h3 id="8查看缓存">8、查看缓存</h3>
-<pre><code>buildctl du -v
+<pre><code class="lang-bash">buildctl <span class="hljs-built_in">du</span> <span class="hljs-attr">-v</span>
 </code></pre>
 <h3 id="9清理缓存">9、清理缓存</h3>
-<pre><code>buildctl prune
+<pre><code class="lang-bash">buildctl prune
 </code></pre>
 <h2 id="三结合nerdctl">三、结合nerdctl</h2>
-<h3 id="1下载-1">1、下载</h3>
+<h3 id="1下载">1、下载</h3>
 <pre><code class="lang-bash">curl <span class="hljs-attr">-LO</span> https://github.com/containerd/nerdctl/releases/download/v1.5.0/nerdctl-1.5.0-linux-amd64.tar.gz
 </code></pre>
 <pre><code class="lang-bash">tar <span class="hljs-attr">-zxvf</span> nerdctl-1.5.0-linux-amd64.tar.gz
 </code></pre>
 <h3 id="2自动补全">2、自动补全</h3>
-<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">"source &lt;(nerdctl completion bash)"</span> &gt;/etc/profile
-<span class="hljs-built_in">source</span> /etc/profile
+<pre><code class="lang-bash"><span class="hljs-comment"># 写入独立的 profile.d 文件，避免覆盖 /etc/profile</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">'source &lt;(nerdctl completion bash)'</span> &gt; /etc/profile.d/nerdctl-completion.sh
+<span class="hljs-built_in">source</span> /etc/profile.d/nerdctl-completion.sh
 </code></pre>
 <h3 id="3配置文件">3、配置文件</h3>
-<pre><code>mkdir /etc/nerdctl
+<pre><code class="lang-bash"><span class="hljs-built_in">mkdir</span> /etc/nerdctl
 
-cat &gt; /etc/nerdctl/nerdctl.toml &lt;&lt;EOF 
+<span class="hljs-built_in">cat</span> &gt; /etc/nerdctl/nerdctl.toml &lt;&lt;<span class="hljs-string">EOF 
 debug             = false
 debug_full        = false
 insecure_registry = true
@@ -3225,7 +3226,7 @@ snapshotter       = "overlayfs"
 cgroup_manager    = "cgroupfs"
 hosts_dir         = ["/etc/containerd/certs.d"]
 experimental      = true
-EOF
+EOF</span>
 </code></pre>
 <h3 id="4基础使用">4、基础使用</h3>
 <pre><code class="lang-bash">nerdctl ns <span class="hljs-built_in">ls</span>
@@ -3240,17 +3241,17 @@ EOF
 </code></pre>
 <pre><code class="lang-bash">nerdctl build <span class="hljs-attr">-t</span> hl:1.0.0 .
 </code></pre>
-<pre><code class="lang-bash">nerdctl login <span class="hljs-attr">-u</span> admin <span class="hljs-attr">-p</span> 123456 <span class="hljs-attr">--insecure-registry</span> 192.168.0.127:5000
+<pre><code class="lang-bash">nerdctl login <span class="hljs-attr">-u</span> &lt;用户名&gt; <span class="hljs-attr">-p</span> &lt;密码&gt; <span class="hljs-attr">--insecure-registry</span> &lt;registry-host&gt;:5000
 </code></pre>
-<pre><code class="lang-bash">nerdctl <span class="hljs-attr">-n</span> k8s.io push <span class="hljs-attr">--insecure-registry</span> 192.168.0.127:5000/tmp/test:1.0.0
+<pre><code class="lang-bash">nerdctl <span class="hljs-attr">-n</span> k8s.io push <span class="hljs-attr">--insecure-registry</span> &lt;registry-host&gt;:5000/tmp/test:1.0.0
 </code></pre>
-<pre><code class="lang-bash">nerdctl <span class="hljs-attr">-n</span> k8s.io <span class="hljs-attr">--address</span> /run/containerd/containerd.sock commit 008dcf8b52b3 192.168.0.127:5000/test:1.0.0
+<pre><code class="lang-bash">nerdctl <span class="hljs-attr">-n</span> k8s.io <span class="hljs-attr">--address</span> /run/containerd/containerd.sock commit 008dcf8b52b3 &lt;registry-host&gt;:5000/test:1.0.0
 </code></pre>
 <pre><code class="lang-bash">nerdctl <span class="hljs-attr">-n</span> k8s.io inspect <span class="hljs-attr">--format</span> <span class="hljs-string">'{{.State.Status}}'</span> ID
 </code></pre>
-<pre><code class="lang-bash">nerdctl tag 192.168.0.127:5000/test:1.0.0 192.168.0.127:5000/test:2.0.0
+<pre><code class="lang-bash">nerdctl tag &lt;registry-host&gt;:5000/test:1.0.0 &lt;registry-host&gt;:5000/test:2.0.0
 </code></pre>
-<pre><code class="lang-bash">docker save 192.168.0.127:5000/test:1.0.0 | nerdctl load
+<pre><code class="lang-bash">docker save &lt;registry-host&gt;:5000/test:1.0.0 | nerdctl load
 </code></pre>
 <pre><code class="lang-bash">nerdctl images <span class="hljs-attr">--format</span> <span class="hljs-string">"{{.Repository}}:{{.Tag}}"</span>
 nerdctl inspect <span class="hljs-attr">--format</span> <span class="hljs-string">'{{.RepoTags}}'</span> image_name
@@ -3283,7 +3284,7 @@ EOT
 print(<span class="hljs-string">"hello world"</span>)
 EOT
 </code></pre>
-<pre><code>cat &gt; demo.txt &lt;&lt;EOF
+<pre><code class="lang-text">cat &gt; demo.txt &lt;&lt;EOF
 &gt; 123
 &gt; asdb
 &gt; EOF
@@ -3295,45 +3296,41 @@ EOT
 EOT
 <span class="hljs-keyword">RUN</span><span class="language-bash"><span class="hljs-string"> FOO=abc ash /app/script.sh</span></span>
 </code></pre>
-<h2 id="五构建">五、构建</h2>
+<h2 id="五源码编译与多架构构建">五、源码编译与多架构构建</h2>
 <h3 id="1拉取代码">1、拉取代码</h3>
 <pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/moby/buildkit.git
 </code></pre>
 <h3 id="2安装-buildx-插件buildkit">2、安装 buildx 插件(buildkit)</h3>
-<pre><code class="lang-bash">wget https://github.com/docker/buildx/releases/download/v0.23.0/buildx-v0.23.0.linux-amd64
-<span class="hljs-built_in">chmod</span> a+x buildx-v0.23.0.linux-amd64
-<span class="hljs-built_in">mkdir</span> <span class="hljs-attr">-p</span> ~/.docker/cli-plugins
-<span class="hljs-built_in">mv</span> buildx-v0.23.0.linux-amd64 ~/.docker/cli-plugins/docker-buildx
-</code></pre>
+<p>buildx 插件安装见上文「一、部署」的「1、安装 buildx 插件」，此处不再重复。</p>
 <h3 id="3编译">3、编译</h3>
 <pre><code class="lang-bash">make
 </code></pre>
 <h3 id="4多架构构建">4、多架构构建</h3>
-<pre><code>cat &gt; /etc/buildkitd.toml &lt;&lt; EOF
+<pre><code class="lang-bash"><span class="hljs-built_in">cat</span> &gt; /etc/buildkitd.toml &lt;&lt; <span class="hljs-string">EOF
 debug = true
 root = "/var/lib/buildkit"
 
-[registry."192.168.0.10:3000"]
+[registry."&lt;registry-host&gt;:3000"]
 http = true
 insecure = true
 
 [registry."docker.io"]
-mirrors = ["192.168.0.10:3000"]
+mirrors = ["&lt;registry-host&gt;:3000"]
 http = true
 insecure = true
-EOF
+EOF</span>
 </code></pre>
 <pre><code class="lang-bash">docker buildx <span class="hljs-built_in">ls</span>
 </code></pre>
-<pre><code>docker buildx create \
-  --driver docker-container \
-  --platform linux/arm64,linux/amd64 \
-  --use \
-  --bootstrap \
-  --config /etc/buildkitd.toml \
-  --name multi
+<pre><code class="lang-bash">docker buildx create \
+  <span class="hljs-attr">--driver</span> docker-container \
+  <span class="hljs-attr">--platform</span> linux/arm64,linux/amd64 \
+  <span class="hljs-attr">--use</span> \
+  <span class="hljs-attr">--bootstrap</span> \
+  <span class="hljs-attr">--config</span> /etc/buildkitd.toml \
+  <span class="hljs-attr">--name</span> multi
 </code></pre>
-<pre><code>docker buildx ls
+<pre><code class="lang-text">docker buildx ls
 NAME/NODE DRIVER/ENDPOINT             STATUS  BUILDKIT             PLATFORMS
 multi *   docker-container   multi0  unix:///var/run/docker.sock running v0.12.4  linux/arm64*, linux/amd64*, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
 default   docker            default default                     running v0.11.6+0a15675913b7 linux/amd64, linux/amd64/v2, linux/amd64/v3, linux/amd64/v4, linux/386
@@ -3361,15 +3358,13 @@ default   docker            default default                     running v0.11.6+
 <blockquote>
 <p>使用配置</p>
 </blockquote>
-<pre><code>Makefile
-
-.PHONY: cross
-cross:
-    $(BUILDX_CMD) bake binaries-cross
+<p>Makefile 片段：</p>
+<pre><code class="lang-makefile"><span class="hljs-meta"><span class="hljs-keyword">.PHONY</span>: cross</span>
+<span class="hljs-section">cross:</span>
+    <span class="hljs-variable">$(BUILDX_CMD)</span> bake binaries-cross
 </code></pre>
-<pre><code>docker-bake.hcl
-
-target "binaries-cross" {
+<p>docker-bake.hcl 片段：</p>
+<pre><code class="lang-hcl">target "binaries-cross" {
   inherits = ["binaries"]
   output = [bindir("cross")]
   platforms = [
@@ -3404,7 +3399,7 @@ target "binaries-cross" {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"BuildKit 与 nerdctl 构建镜像","level":"1.12.7","depth":2,"next":{"title":"Buildah 编译与镜像构建","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"previous":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildkit.md","mtime":"2026-12-29T01:39:13.462Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T01:39:21.737Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"BuildKit 与 nerdctl 构建镜像","level":"1.12.7","depth":2,"next":{"title":"Buildah 编译与镜像构建","level":"1.12.8","depth":2,"path":"notes/docker/buildah.md","ref":"notes/docker/buildah.md","articles":[]},"previous":{"title":"containerd、ctr 与 crictl","level":"1.12.6","depth":2,"path":"notes/docker/containerd.md","ref":"notes/docker/containerd.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","notes-reader","-sharing","back-to-top-button","github","hide-element"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"github":{"url":"https://github.com/hlyani/hlyani.github.io/tree/source"},"hide-element":{"elements":[".gitbook-link"]},"notes-reader":{},"back-to-top-button":{},"highlight":{},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"hlyani","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"harley的技术笔记","language":"zh-hans","gitbook":"*","description":"Linux、容器与 Kubernetes、存储、开发工具和 AI 实践"},"file":{"path":"notes/docker/buildkit.md","mtime":"2026-12-29T05:58:30.445Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-12-29T05:58:40.753Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
@@ -3427,8 +3422,8 @@ target "binaries-cross" {
         
     
 
-    <script src="../../styles/search.js?v=1798508361737" defer></script>
-    <script src="../../styles/navigation.js?v=1798508361737" defer></script>
+    <script src="../../styles/search.js?v=1798523920753" defer></script>
+    <script src="../../styles/navigation.js?v=1798523920753" defer></script>
 
     </body>
 </html>
