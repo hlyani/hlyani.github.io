@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="578" height="593" viewBox="36 16 578 593">
+<rect x="36" y="16" width="578" height="593" fill="#ffffff"/>
+<rect x="60" y="40" width="300" height="440" rx="0" fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="110" y="70" width="200" height="54" rx="10.8" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#1971c2" text-anchor="middle"><tspan x="210" y="99.8">container</tspan></text>
+<rect x="110" y="170" width="200" height="64" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="210" y="195.25">Pause</tspan><tspan x="210" y="214">10.1.10.4</tspan></text>
+<rect x="110" y="280" width="200" height="64" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#2f9e44" text-anchor="middle"><tspan x="210" y="305.25">Docker0</tspan><tspan x="210" y="324">10.1.10.1</tspan></text>
+<rect x="150" y="380" width="120" height="80" rx="12" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1e1e1e" text-anchor="middle"><tspan x="210" y="413.25">K8s</tspan><tspan x="210" y="432">宿主机</tspan></text>
+<rect x="110" y="510" width="200" height="64" rx="12" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="210" y="535.25">Node1</tspan><tspan x="210" y="554">192.168.1.10</tspan></text>
+<ellipse cx="510" cy="545" rx="80" ry="40" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" fill="#1971c2" text-anchor="middle"><tspan x="510" y="547.625">其他网络</tspan></text>
+<path d="M210,124 L210,170" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#495057" text-anchor="start"><tspan x="225" y="143.4">80 端口转发</tspan></text>
+<path d="M210,234 L210,280" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210,344 L210,380" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210,460 L210,510" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310,542 L430,542" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -31,9 +31,9 @@ Kubernetes 是一个开源容器编排引擎，用于容器化应用的自动化
 - 弹性伸缩
 - 负载均衡
 
-![[k8s-basic.excalidraw]]
+![Kubernetes 基本组件关系](../../imgs/k8s-basic.svg)
 
-![[k8s-arch.excalidraw]]
+![Kubernetes 架构总览](../../imgs/k8s-arch.svg)
 
 ### 控制平面组件：
 
@@ -278,9 +278,9 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 
   - Pod中的数据在发出时，需要有一个机制知道对方的pod ip在哪个node上
 
-![[k8s-net.excalidraw]]
+![Kubernetes 网络模型](../../imgs/k8s-net.svg)
 
-![[k8s-net-topology.excalidraw]]
+![跨节点 Pod 通信拓扑](../../imgs/k8s-net-topology.svg)
 
 以下以早期 Docker 部署为例；使用 containerd + CNI 时由 cni0 等网桥承担类似角色。
 
@@ -288,9 +288,9 @@ k8s 基本调度单元，表示由一个或多个容器组成的分组。Pod 里
 2. k8s中，每个node上的网桥都是可以被路由到的，也就是说，在同一个集群内，各个主机都是可以访问其他主机上的pod ip，并不需要在主机上做端口映射。
 3. 当启动pod时，同一pod下的所有容器都使用同一个网络命名空间（如：同一个ip），所以必须要使用容器网络的container模式，如果将所有pod中的容器做成一个链式的结构，中间任何一个容器出问题，都会引起连锁反应，所以在每个pod中引入了一个pause，其他容器都链接到这个容器，由pause持有网络命名空间。如下图：
 
-![[k8s-pause.excalidraw]]
+![pause 容器持有网络命名空间](../../imgs/k8s-pause.svg)
 
-![[cni-drivers.excalidraw]]
+![CNI 驱动与网络方案](../../imgs/cni-drivers.svg)
 
 k8s采用Container Networking Interface(CNI)规范。 目前Kubernetes 支持的网络方案，比如 Flannel、Calico、Canal、Weave Net 等。
 
@@ -302,9 +302,9 @@ Flannel是Overlay网络的一种，也是将源数据包封装在另一种网络
 
 * 它能给这些IP地址之间建立一个覆盖网络，通过覆盖网络，将数据包原封不动的传递到目标容器内。
 
-![[flannel-networking.excalidraw]]
+![Flannel 覆盖网络](../../imgs/flannel-networking.svg)
 
-![[flannel-principle.excalidraw]]
+![Flannel 转发原理](../../imgs/flannel-principle.svg)
 
 ### 4、Calico（IPIP、BGP）
 
@@ -332,9 +332,9 @@ Calico的主要组件如下：
 - Calicoctl：Calico命令行管理工具。
 
 
-![[calico-overview.excalidraw]]
+![Calico 网络概览](../../imgs/calico-overview.svg)
 
-![[calico-arch.excalidraw]]
+![Calico 组件架构](../../imgs/calico-arch.svg)
 
 ## 三、PreStop
 

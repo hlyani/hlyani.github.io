@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1042" height="498" viewBox="16 16 1042 498">
+<rect x="16" y="16" width="1042" height="498" fill="#ffffff"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="620" y="56">Flannel 原理</tspan></text>
+<rect x="40" y="40" width="540" height="200" rx="0" fill="none" stroke="#e03131" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="start"><tspan x="55" y="61.2">CoreOS Machine（Node1）</tspan></text>
+<rect x="60" y="95" width="140" height="54" rx="10.8" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="130" y="116.15">Web App</tspan><tspan x="130" y="132.4">Frontend</tspan></text>
+<rect x="230" y="95" width="120" height="64" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2f9e44" text-anchor="middle"><tspan x="290" y="121.6">docker0</tspan><tspan x="290" y="136.6">10.1.15.1/24</tspan></text>
+<rect x="380" y="95" width="90" height="64" rx="12" fill="#ffd8a8" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#f08c00" text-anchor="middle"><tspan x="425" y="129.1">flannel0</tspan></text>
+<rect x="495" y="95" width="70" height="64" rx="12" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="530" y="129.275">eth0</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#495057" text-anchor="start"><tspan x="478" y="173.8">192.168.0.100</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2f9e44" text-anchor="start"><tspan x="385" y="174.6">flanneld</tspan></text>
+<path d="M200,124.1875 L230,125.125" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350,127 L380,127" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470,127 L495,127" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="290" width="540" height="200" rx="0" fill="none" stroke="#e03131" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#495057" text-anchor="start"><tspan x="55" y="311.2">CoreOS Machine（Node2）</tspan></text>
+<rect x="60" y="345" width="140" height="54" rx="10.8" fill="#a5d8ff" stroke="#1971c2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#1971c2" text-anchor="middle"><tspan x="130" y="366.15">Backend</tspan><tspan x="130" y="382.4">Service</tspan></text>
+<rect x="230" y="345" width="120" height="64" rx="12" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2f9e44" text-anchor="middle"><tspan x="290" y="371.6">docker0</tspan><tspan x="290" y="386.6">10.1.20.1/24</tspan></text>
+<rect x="380" y="345" width="90" height="64" rx="12" fill="#ffd8a8" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#f08c00" text-anchor="middle"><tspan x="425" y="379.1">flannel0</tspan></text>
+<rect x="495" y="345" width="70" height="64" rx="12" fill="#e9ecef" stroke="#868e96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#868e96" text-anchor="middle"><tspan x="530" y="379.275">eth0</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11" fill="#495057" text-anchor="start"><tspan x="478" y="423.8">192.168.0.200</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2f9e44" text-anchor="start"><tspan x="385" y="424.6">flanneld</tspan></text>
+<path d="M200,374.1875 L230,375.125" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350,377 L380,377" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470,377 L495,377" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="620" y="90" width="130" height="60" rx="12" fill="#ffec99" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="16" fill="#f08c00" text-anchor="middle"><tspan x="685" y="122.8">etcd</tspan></text>
+<path d="M425,95 L425,72 L685,72 L685,90" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M679.6726227164138,79.2473700296937 L685,90 L690.3273772835862,79.2473700296937" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M580,390 L685,390 L685,150" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M690.3273772835862,160.75262997030632 L685,150 L679.6726227164138,160.75262997030632" fill="none" stroke="#f08c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16 8"/>
+<path d="M565,127 L600,127 L600,377 L570,377" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580.7526299703063,371.67262271641374 L570,377 L580.7526299703063,382.32737728358626" fill="none" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="565" y="235" width="70" height="30" rx="6" fill="#b2f2bb" stroke="#2f9e44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" fill="#2f9e44" text-anchor="middle"><tspan x="600" y="252.1">packet</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" fill="#2f9e44" text-anchor="start"><tspan x="500" y="255.4">UDP 封装</tspan><tspan x="500" y="271.65">（vxlan）</tspan></text>
+<text font-family="Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" fill="#343a40" text-anchor="start"><tspan x="770" y="101.2">数据包从源容器发出，经宿主机</tspan><tspan x="770" y="118.7">docker0 转发到 flannel0 虚拟网卡。</tspan><tspan x="770" y="136.2"></tspan><tspan x="770" y="153.7">flanneld 监听 flannel0 的另一端，</tspan><tspan x="770" y="171.2">通过 etcd 维护节点间的路由表。</tspan><tspan x="770" y="188.7"></tspan><tspan x="770" y="206.2">源 flanneld 将数据 UDP 封装后，</tspan><tspan x="770" y="223.7">按路由表投递给目的节点的</tspan><tspan x="770" y="241.2">flanneld 服务。</tspan><tspan x="770" y="258.7"></tspan><tspan x="770" y="276.2">目的 flanneld 解封装，数据进入</tspan><tspan x="770" y="293.7">目的 flannel0 → docker0，</tspan><tspan x="770" y="311.2">最终转发给目标容器。</tspan></text>
+</svg>
